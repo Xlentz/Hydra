@@ -81,7 +81,7 @@ function homeHTML(){
  <div class="home-progress" aria-label="Kampagnenfortschritt"><div class="home-progress-head"><span>KAMPAGNENFORTSCHRITT</span><b>${progress}%</b></div><div class="home-progress-track"><i style="width:${progress}%"></i></div></div>
  <div class="home-stats"><div><strong>${allCompleted()}<small>/${Levels.length}</small></strong><span>Level gelöst</span></div><div><strong>${saveData.xp.toLocaleString("de-DE")}</strong><span>Erfahrungspunkte</span></div><div><strong>${progress}%</strong><span>Fortschritt</span></div></div>
  <div class="menu-grid"><button class="menu-card" data-nav="levels"><span class="menu-icon">▦</span><strong>Level auswählen</strong><small>${Levels.length} Missionen verfügbar</small></button><button class="menu-card" data-nav="profile"><span class="menu-icon">◈</span><strong>Dein Fortschritt</strong><small>XP und Erfolge</small></button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.7.1</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.7.2</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -293,8 +293,8 @@ function runFlow(){
  const challenge=currentLevel.switchChallenge;
  let phaseBranch;
  if(challenge){
-  const sw=placements.get(Engine.indexOf(challenge.cell.x,challenge.cell.y,currentLevel.cols));
-  phaseBranch=sw?.type==="switch"?(sw.branch===1?1:0):null;
+  const found=Engine.findSwitch(currentLevel,placements);
+  phaseBranch=found?(found.piece.branch===1?1:0):null;
   lastResult=Engine.simulate(currentLevel,placements,{phaseBranch});
  }else lastResult=Engine.simulate(currentLevel,placements);
  tactile(lastResult.ok?"success":"error");
@@ -361,7 +361,7 @@ function bindSettings(){
 }
 if(saveData.settings.reducedMotion)document.documentElement.classList.add("reduce-motion");
 render();
-// --- Automatische Updates (V2.7.1): version.json gegen den laufenden Build vergleichen und bei Abweichung neu laden.
+// --- Automatische Updates (V2.7.2): version.json gegen den laufenden Build vergleichen und bei Abweichung neu laden.
 if("serviceWorker" in navigator&&canUpdate()){navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>{swReg=r}).catch(()=>{})}
 if(canUpdate()){
  window.addEventListener("load",()=>setTimeout(()=>checkForUpdate(false),1200));

@@ -32,7 +32,7 @@
 | `par` | Anzahl Teile der Referenzlösung |
 | `xp` | streng höher als beim vorherigen Level |
 | `hints` | genau 3, vom Allgemeinen zum Konkreten |
-| `switchChallenge` | nur für Weichen-Level (Weichenfeld und Phasen) |
+| `switchChallenge` | nur für Weichen-Level: `cell` = Position der Weiche in der Referenzlösung (der Spieler darf sie überall setzen, der Strom muss aber durch sie laufen), `stages` = Prüfphasen mit Zielsenke |
 | `boardVersion` | erhöhen, wenn ein bereits veröffentlichtes Level geändert wird (verwirft gespeicherte Bretter, Abschluss bleibt) |
 
 Koordinaten: `x` von links, `y` von oben, beginnend bei 0. Richtungen: 0 = Nord, 1 = Ost, 2 = Süd, 3 = West.

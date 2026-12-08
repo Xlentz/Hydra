@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.7.1_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.7.2_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -72,7 +72,7 @@ with sync_playwright() as p:
     for i in range(2,8):cell(i)
     pg.click('#testBtn');check('Level 17: alte Randroute scheitert',modal() is None);close();pg.click('#exitGame')
     # B2: L8 ohne Weiche
-    fresh(8);piece('straight');cell(13);pg.click('#testBtn');fb=pg.inner_text('#gameFeedback');check('L8 ohne Weiche: passende Meldung','Weiche fehlt' in fb,fb);pg.click('#exitGame')
+    fresh(8);piece('straight');cell(13);pg.click('#testBtn');fb=pg.inner_text('#gameFeedback');check('L8 ohne Weiche: passende Meldung','Setze die Weiche' in fb,fb);pg.click('#exitGame')
     # B1: Weiche mit vorgedrehter Auswahl
     fresh(8);piece('straight');cell(13);piece('switch');pg.click('#rotateBtn');pg.click('#rotateBtn');cell(14)
     check('Weiche richtet Eingang nach Westen aus (0°)',pg.inner_text('#rotationLabel').startswith('0'),pg.inner_text('#rotationLabel'));pg.click('#exitGame')

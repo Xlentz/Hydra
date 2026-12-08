@@ -114,16 +114,27 @@
     return merged;
   }
 
+  // Findet die gesetzte Weiche: bevorzugt auf dem Referenzfeld, sonst die einzige gesetzte Weiche.
+  function findSwitch(level, placements) {
+    const map = placements instanceof Map ? placements : new Map(Object.entries(placements || {}).map(([k,v]) => [Number(k),v]));
+    const c = level.switchChallenge && level.switchChallenge.cell;
+    if (c) { const i = indexOf(c.x, c.y, level.cols), p = map.get(i); if (p && p.type === "switch") return { index:i, piece:p }; }
+    const all = [...map.entries()].filter(([,p]) => p && p.type === "switch");
+    return all.length ? { index:all[0][0], piece:all[0][1] } : null;
+  }
+
   function simulate(level, placements, options = {}) {
     const validation = validateLevel(level);
     if (!validation.valid) return { ok:false, errors:validation.errors, routes:[] };
     let placeMap = placements instanceof Map ? placements : new Map(Object.entries(placements || {}).map(([k,v]) => [Number(k),v]));
     const cols=level.cols, rows=level.rows, errors=[], routes=[];
-    let phase = null;
+    let phase = null, switchIndexFound = null;
     if (level.switchChallenge) {
-      const switchIndex = indexOf(level.switchChallenge.cell.x, level.switchChallenge.cell.y, cols);
-      const switchPiece = placeMap.get(switchIndex);
-      if (!switchPiece || switchPiece.type !== "switch") return { ok:false, errors:["Die Weiche fehlt auf dem markierten Verzweigungsfeld."], routes:[], phase:null };
+      // V2.7.2: Die Weiche darf auf jedem Feld stehen; switchChallenge.cell ist nur die Position in der Referenzlösung.
+      const found = findSwitch(level, placeMap);
+      if (!found) return { ok:false, errors:["Setze die Weiche in die Leitung, bevor du den Fluss testest."], routes:[], phase:null };
+      switchIndexFound = found.index;
+      const switchPiece = found.piece;
       phase = level.switchChallenge.stages.find(stage => stage.branch === options.phaseBranch);
       if (!phase) return { ok:false, errors:["Wähle eine Weichenstellung und teste jeden Abgang einzeln."], routes:[], phase:null };
       if ((switchPiece.branch === 1 ? 1 : 0) !== phase.branch) return { ok:false, errors:[`Stelle die Weiche auf ${phase.label || (phase.branch === 1 ? "Norden" : "Osten")} und teste erneut.`], routes:[], phase };
@@ -228,6 +239,7 @@
       route.ok=result.ok;route.reason=result.reason||"";route.path=result.path;route.branches=result.branches||[];
       // V2.5.1: Alle Senken mit der Kennung der Quelle müssen versorgt werden (Ausnahme: Weichenphase, dort zählt das Phasenziel).
       const phaseSource=!!phase&&(!phase.sourceId||phase.sourceId===source.id);
+      if(route.ok&&phaseSource&&switchIndexFound!==null&&!route.path.some(seg=>seg.index===switchIndexFound)){route.ok=false;route.reason="Der Strom muss über die Weiche laufen."}
       if(route.ok&&!phaseSource){
         const reached=new Set(route.path.filter(seg=>seg.kind==="target").map(seg=>seg.index));
         const missing=level.targets.filter(t=>t.id===source.id&&!reached.has(indexOf(t.x,t.y,cols)));
@@ -308,5 +320,5 @@
     ]));
   }
 
-  root.HydraEngine = Object.freeze({ DIR, OPP, PIECES, portsFor, switchDirections, indexOf, validateLevel, simulate, suggestPlacement, solutionMap, withFixed });
+  root.HydraEngine = Object.freeze({ DIR, OPP, PIECES, portsFor, switchDirections, indexOf, validateLevel, simulate, suggestPlacement, solutionMap, withFixed, findSwitch });
 })(typeof window !== "undefined" ? window : globalThis);

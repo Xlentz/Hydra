@@ -1,4 +1,4 @@
-// Regressionstests zu den Befunden des Audits (V2.5.0 -> V2.7.1)
+// Regressionstests zu den Befunden des Audits (V2.5.0 -> V2.7.2)
 const assert = require('node:assert/strict');
 const fs = require('fs');
 require('../src/engine.js'); require('../src/levels.js');
@@ -26,7 +26,7 @@ for (const l of L.filter(x => x.switchChallenge)) for (const st of l.switchChall
 for (const id of [8, 20]) {
   const l = lvl(id), m = new Map(E.solutionMap(l)); m.delete(E.indexOf(l.switchChallenge.cell.x, l.switchChallenge.cell.y, l.cols));
   const r = E.simulate(l, m, { phaseBranch: null });
-  assert.equal(r.ok, false); assert.match(r.errors.join(' '), /Weiche fehlt/);
+  assert.equal(r.ok, false); assert.match(r.errors.join(' '), /Setze die Weiche/);
 }
 // B4: Portalpaar darf nicht von zwei Farben gemeinsam benutzt werden
 {
@@ -103,4 +103,17 @@ assert.ok(!/completed=false/.test(app.slice(app.indexOf('boardNeedsMigration){')
   assert.ok(/checkForUpdate/.test(app) && /visibilitychange/.test(app) && /updateViaCache:"none"/.test(app), 'Update-Prüfung beim Zurückkehren');
   assert.ok(/cache:"no-cache"/.test(fs.readFileSync('sw.js', 'utf8')), 'Service Worker fragt den Server immer nach dem aktuellen Stand');
 }
-console.log('PASS V2.7.1: Regressionstests zu A1–A3, B1–B8, C1–C5 bestanden.');
+// Level 20: Die Weiche darf auch auf einem anderen Feld stehen (Lösung des Spielers, 12 statt 14 Geraden)
+{
+  const l = lvl(20), S2 = (x, y, r = 0) => ({ x, y, type: 'straight', rotation: r });
+  const base = [S2(1,3), S2(2,3), S2(3,3), S2(4,2,1), { x:4, y:1, type:'elbow', rotation:1 }, S2(5,1), ...[1,2,3,4,5,6,7].map(x => S2(x,6))];
+  for (const branch of [0, 1]) {
+    const m = map(l, [...base, { x:4, y:3, type:'switch', rotation:0, branch }]);
+    const r = E.simulate(l, m, { phaseBranch: branch });
+    assert.equal(r.ok, true, `Level 20 mit Weiche neben der Ostsenke, Phase ${branch}: ${r.errors.join(' ')}`);
+  }
+  // Weiche abseits der Leitung zählt nicht
+  const off = map(l, [S2(1,3), S2(2,3), S2(3,3), S2(4,3), ...[1,2,3,4,5,6,7].map(x => S2(x,6)), { x:0, y:0, type:'switch', rotation:0, branch:0 }]);
+  assert.equal(E.simulate(l, off, { phaseBranch: 0 }).ok, false, 'Weiche außerhalb der Leitung darf nicht genügen');
+}
+console.log('PASS V2.7.2: Regressionstests zu A1–A3, B1–B8, C1–C5 bestanden.');

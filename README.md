@@ -1,10 +1,10 @@
-# Hydra-Logic V2.7.1
+# Hydra-Logic V2.7.2
 
 Rohr-Puzzle über gerichtete Energieflüsse, 20 Level, lokal spielbar (iPhone-optimiert), ohne externe Bibliotheken.
 
 ## Starten
 - `index.html` im Browser öffnen oder über einen lokalen/gehosteten Webserver ausliefern (dann ist der Service Worker aktiv und die App offline spielbar).
-- `Hydra-Logic_V2.7.1_Standalone.html` ist eine einzelne Datei mit allem eingebettet.
+- `Hydra-Logic_V2.7.2_Standalone.html` ist eine einzelne Datei mit allem eingebettet.
 
 ## Veröffentlichen (Online-Version und installierte App)
 1. `npm run build` – erzeugt u. a. `index.html` mit Versionsmarken (`?v=<Build>`) und `version.json`.

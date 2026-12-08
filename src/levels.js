@@ -2314,7 +2314,7 @@ const levels = [
     "xp": 1000,
     "hints": [
       "Beide Leitungen müssen in jeder Prüfphase funktionieren.",
-      "Die Weiche sitzt auf dem zweiten Feld rechts neben der Quelle der cyanfarbenen Leitung und wird von Westen gespeist.",
+      "Die Weiche gehört in die cyanfarbene Leitung und wird von Westen gespeist. Ihr Ostabgang führt zur Senke Ost, ihr Nordabgang über einen Bogen zur Senke Nord.",
       "Prüfe zuerst den Ostabgang, stelle die Weiche danach auf Norden und starte die zweite Prüfung."
     ],
     "solution": [

@@ -1,0 +1,8 @@
+Hydra-Logic V2.7.2 – Testprotokoll
+
+npm test: alle Gruppen PASS, inkl. Regressionstest „Level 20 mit Weiche neben der Ostsenke“ (beide Schaltstellungen gültig) und „Weiche außerhalb der Leitung genügt nicht“.
+Oberfläche (Chromium, 390x844): gemeldeter Aufbau aus dem Screenshot nachgebaut – Phase Ost erfolgreich, Phase Nord -> „MISSION ERFÜLLT“. Referenzlösung ebenfalls gelöst.
+E2E-Browsertest (index.html und Standalone): alle Checks bestanden.
+Update-Test (tests/e2e_update.py): alle Checks bestanden.
+
+Nicht geprüft: echtes iPhone/Safari.
