@@ -1,0 +1,844 @@
+{
+  "chapter": 1,
+  "title": "Grundlagen",
+  "levels": [
+    {
+      "id": 1,
+      "title": "Der erste Impuls",
+      "sector": "Grundlagen",
+      "difficulty": "Einfach",
+      "inventory": {
+        "straight": 3
+      },
+      "cols": 5,
+      "rows": 5,
+      "description": "Leite den cyanfarbenen Fluss geradeaus zur passenden Senke.",
+      "sources": [
+        {
+          "x": 0,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 1
+        }
+      ],
+      "targets": [
+        {
+          "x": 4,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 3
+        }
+      ],
+      "walls": [],
+      "par": 3,
+      "xp": 100,
+      "hints": [
+        "Die Quelle zeigt mit ihrem Pfeil nach rechts. Der Fluss bewegt sich von links nach rechts.",
+        "Zwischen Quelle und Senke liegen genau drei freie Felder.",
+        "Setze auf alle drei Felder ein gerades Rohr in waagerechter Ausrichtung."
+      ],
+      "solution": [
+        {
+          "x": 1,
+          "y": 2,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "type": "straight",
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Die erste Kurve",
+      "sector": "Grundlagen",
+      "difficulty": "Einfach",
+      "inventory": {
+        "straight": 3,
+        "elbow": 2
+      },
+      "cols": 5,
+      "rows": 5,
+      "description": "Führe den Fluss nach rechts und anschließend nach unten.",
+      "sources": [
+        {
+          "x": 0,
+          "y": 1,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 1
+        }
+      ],
+      "targets": [
+        {
+          "x": 4,
+          "y": 3,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 3
+        }
+      ],
+      "walls": [
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "par": 5,
+      "xp": 130,
+      "hints": [
+        "Der Startpfeil zeigt nach rechts. Die Senke liegt zwei Reihen tiefer.",
+        "Nach dem ersten geraden Rohr biegst du nach Süden ab. Nach einem senkrechten Rohr biegst du wieder nach Osten.",
+        "Setze den ersten Bogen auf das zweite Feld hinter der Quelle (Fluss nach unten) und den zweiten Bogen zwei Felder tiefer (Fluss nach rechts)."
+      ],
+      "solution": [
+        {
+          "x": 1,
+          "y": 1,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "type": "straight",
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Der Umweg",
+      "sector": "Grundlagen",
+      "difficulty": "Mittel",
+      "inventory": {
+        "straight": 4,
+        "elbow": 4
+      },
+      "cols": 6,
+      "rows": 6,
+      "description": "Umschiffe die Sperre und erreiche die Senke von links.",
+      "sources": [
+        {
+          "x": 0,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 1
+        }
+      ],
+      "targets": [
+        {
+          "x": 5,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 3
+        }
+      ],
+      "walls": [
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 3
+        }
+      ],
+      "par": 8,
+      "xp": 170,
+      "hints": [
+        "Die Sperre blockiert den direkten Weg in der Mitte.",
+        "Führe den Fluss zunächst nach rechts, dann nach oben oder unten um die Sperre herum und anschließend wieder zur Senke.",
+        "Du brauchst vier gerade Rohre und vier Bögen. Die Umleitung funktioniert oben (Zeile ganz oben) und unten herum."
+      ],
+      "solution": [
+        {
+          "x": 1,
+          "y": 2,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "type": "elbow",
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Zwei Energiekanäle",
+      "sector": "Doppelströme",
+      "difficulty": "Mittel",
+      "inventory": {
+        "straight": 8
+      },
+      "cols": 6,
+      "rows": 6,
+      "description": "Verbinde beide Quellen, ohne die Energiekanäle zu vermischen.",
+      "sources": [
+        {
+          "x": 0,
+          "y": 1,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 1
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 1
+        }
+      ],
+      "targets": [
+        {
+          "x": 5,
+          "y": 1,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 3
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 3
+        }
+      ],
+      "walls": [
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 3
+        }
+      ],
+      "par": 8,
+      "xp": 220,
+      "hints": [
+        "Cyan gehört zu A, Violett gehört zu B. Die Kennungen stehen direkt an Quelle und Senke.",
+        "Beide Kanäle verlaufen in getrennten Reihen. Kein Rohr darf von beiden Farben gemeinsam genutzt werden.",
+        "Verbinde die obere Reihe für A und die untere Reihe für B jeweils mit vier waagerechten Rohren."
+      ],
+      "solution": [
+        {
+          "x": 1,
+          "y": 1,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "type": "straight",
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Die große Umleitung",
+      "sector": "Doppelströme",
+      "difficulty": "Schwer",
+      "inventory": {
+        "straight": 8,
+        "elbow": 4
+      },
+      "cols": 6,
+      "rows": 6,
+      "description": "Führe den cyanfarbenen Kanal um die Sperren. Violett nimmt den direkten unteren Weg.",
+      "sources": [
+        {
+          "x": 0,
+          "y": 0,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 1
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 1
+        }
+      ],
+      "targets": [
+        {
+          "x": 5,
+          "y": 4,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 3
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 3
+        }
+      ],
+      "walls": [
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 2
+        }
+      ],
+      "par": 12,
+      "xp": 280,
+      "hints": [
+        "A startet oben links und muss bis zur vorletzten Zeile nach unten geführt werden. B verläuft unten geradeaus.",
+        "Der cyanfarbene Weg: nach rechts, nach unten, wieder nach rechts, erneut nach unten und dann zum Ziel.",
+        "A benötigt vier Bögen und vier gerade Rohre. B benötigt vier gerade Rohre."
+      ],
+      "solution": [
+        {
+          "x": 1,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Das getrennte System",
+      "sector": "Doppelströme",
+      "difficulty": "Schwer",
+      "inventory": {
+        "straight": 8,
+        "elbow": 2
+      },
+      "cols": 6,
+      "rows": 6,
+      "description": "Zwei verschieden lange Wege müssen gleichzeitig funktionieren.",
+      "sources": [
+        {
+          "x": 0,
+          "y": 0,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 1
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 1
+        }
+      ],
+      "targets": [
+        {
+          "x": 5,
+          "y": 0,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 3
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 3
+        }
+      ],
+      "walls": [
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "par": 10,
+      "xp": 320,
+      "hints": [
+        "A bleibt oben auf einer geraden Strecke. B muss nach rechts, nach oben und wieder nach rechts.",
+        "Die violette Route läuft erst nach rechts, steigt dann zwei Reihen auf und läuft in der Reihe der Senke weiter nach rechts. Wo sie aufsteigt, ist frei wählbar.",
+        "A: vier gerade Rohre. B: zwei Bögen und vier gerade Rohre."
+      ],
+      "solution": [
+        {
+          "x": 1,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "type": "straight",
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "boardVersion": 2,
+      "title": "Der enge Umweg",
+      "sector": "Routenplanung",
+      "difficulty": "Mittel",
+      "inventory": {
+        "straight": 4,
+        "elbow": 2
+      },
+      "cols": 5,
+      "rows": 5,
+      "description": "Umgehe die versperrten Felder und leite den Energiefluss über den oberen Korridor zur Senke.",
+      "sources": [
+        {
+          "x": 0,
+          "y": 3,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 1
+        }
+      ],
+      "targets": [
+        {
+          "x": 4,
+          "y": 0,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 3
+        }
+      ],
+      "walls": [
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 3,
+          "y": 1
+        }
+      ],
+      "par": 6,
+      "xp": 380,
+      "hints": [
+        "Der direkte Weg nach Osten ist durch Hindernisse versperrt. Du musst zuerst nach Norden ausweichen.",
+        "Der Weg führt vom Start nach Osten, dann nach Norden und oben wieder nach Osten.",
+        "Nutze vier gerade Rohre und zwei Bögen. Jedes Rohr wird für den Umweg benötigt."
+      ],
+      "solution": [
+        {
+          "x": 1,
+          "y": 3,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "boardVersion": 3,
+      "title": "Die doppelte Weichenprobe",
+      "sector": "Schaltlogik",
+      "difficulty": "Schwer",
+      "inventory": {
+        "straight": 4,
+        "switch": 1
+      },
+      "cols": 6,
+      "rows": 5,
+      "description": "Verbinde beide Abgänge der Weiche. Teste den Energiefluss zuerst nach Osten zu SA2 und danach nach Norden zu SA1. Die Mission ist erst erfüllt, wenn beide Schaltstellungen nacheinander erfolgreich waren.",
+      "sources": [
+        {
+          "x": 0,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 1
+        }
+      ],
+      "targets": [
+        {
+          "x": 2,
+          "y": 0,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 2,
+          "label": "SA1"
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 3,
+          "label": "SA2"
+        }
+      ],
+      "walls": [],
+      "switchChallenge": {
+        "cell": {
+          "x": 2,
+          "y": 2
+        },
+        "stages": [
+          {
+            "branch": 0,
+            "label": "Osten",
+            "target": {
+              "x": 5,
+              "y": 2
+            },
+            "sourceId": "A"
+          },
+          {
+            "branch": 1,
+            "label": "Norden",
+            "target": {
+              "x": 2,
+              "y": 0
+            },
+            "sourceId": "A"
+          }
+        ]
+      },
+      "par": 5,
+      "xp": 450,
+      "hints": [
+        "Die Quelle führt von links zur Weiche. Platziere die Weiche so, dass ihr Eingang nach Westen zeigt.",
+        "Baue beide Abgänge vollständig: einen nach Osten zu SA2 und einen nach Norden zu SA1.",
+        "Teste zuerst die Oststellung. Tippe danach die Weiche an, stelle auf Norden um und teste erneut. Beide Prüfungen sind erforderlich."
+      ],
+      "solution": [
+        {
+          "x": 1,
+          "y": 2,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": "switch",
+          "rotation": 0,
+          "branch": 0
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "hydra-logic",
+  "version": "2.6.0",
+  "private": true,
+  "description": "Hydra-Logic V2.6.0 – Kampagne mit 20 Leveln, Audit-Korrekturen",
+  "scripts": {
+    "test": "node tests/engine.test.cjs && node tests/ui.test.cjs && node tests/visual.test.cjs && node tests/balance.test.cjs && node tests/startup.test.cjs && node tests/special-levels.test.cjs && node tests/campaign.test.cjs && node tests/regression.test.cjs && node tools/levelcheck.cjs --quiet && node tools/build.cjs --check",
+    "build": "node tools/build.cjs",
+    "levelcheck": "node tools/levelcheck.cjs"
+  }
+}

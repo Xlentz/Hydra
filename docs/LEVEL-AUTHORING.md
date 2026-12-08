@@ -1,0 +1,49 @@
+# Neue Level anlegen (Hydra-Logic ab V2.6.0)
+
+## Ablauf
+1. Level im passenden Paket in `levels/` eintragen oder ein neues Paket anlegen (`levels/pack-03-name.json`).
+2. `npm run levelcheck` – prüft alle Level und zählt per Solver die Lösungen.
+3. `npm run build` – erzeugt `src/levels.js` und die Standalone-HTML.
+4. `npm test` – komplette Prüfung (enthält Levelcheck und Build-Check).
+5. Optional: `python3 tests/e2e_ui.py` – Browser-Test im iPhone-Viewport.
+
+`src/levels.js` ist generiert und wird nie von Hand bearbeitet.
+
+## Paketformat
+```json
+{ "chapter": 3, "title": "Kapitelname", "levels": [ { …Level… } ] }
+```
+- Kapitelnummern und Level-IDs laufen lückenlos ab 1 über alle Pakete. Der Build bricht sonst ab.
+- Empfehlung: 20 Level pro Kapitel, ein Kapitel pro Paketdatei.
+
+## Level-Felder
+| Feld | Bedeutung |
+|---|---|
+| `id` | fortlaufende Nummer |
+| `title`, `sector`, `description` | Texte; Titel eindeutig |
+| `difficulty` | `Einfach`, `Mittel`, `Schwer` oder `Experte` |
+| `cols`, `rows` | Brettgröße; für das iPhone höchstens 9 Spalten, besser bis 8 |
+| `sources` | `{id, x, y, color, out}` – `out` = Austrittsrichtung |
+| `targets` | `{id, x, y, color, entry, label?}` – `entry` = Seite, von der der Fluss ankommt; `label` höchstens 4 Zeichen |
+| `walls` | `{x, y}` |
+| `fixedPortals` | optional, `{x, y, pairId}`; je Paar genau zwei, `pairId` im Format `P-1`, `P-2` … |
+| `inventory` | z. B. `{"straight": 6, "elbow": 4}` – muss exakt der Referenzlösung entsprechen |
+| `solution` | Referenzlösung `{x, y, type, rotation, pairId?}` |
+| `par` | Anzahl Teile der Referenzlösung |
+| `xp` | streng höher als beim vorherigen Level |
+| `hints` | genau 3, vom Allgemeinen zum Konkreten |
+| `switchChallenge` | nur für Weichen-Level (Weichenfeld und Phasen) |
+| `boardVersion` | erhöhen, wenn ein bereits veröffentlichtes Level geändert wird (verwirft gespeicherte Bretter, Abschluss bleibt) |
+
+Koordinaten: `x` von links, `y` von oben, beginnend bei 0. Richtungen: 0 = Nord, 1 = Ost, 2 = Süd, 3 = West.
+Drehung `rotation` in 90°-Schritten im Uhrzeigersinn. Grundstellung (Rotation 0): Gerade Ost–West, Bogen Nord–Ost, Weiche/Splitter Eingang West, Ausgänge Ost und Nord.
+Leitungsfarben bisher: `#19e5ff` (cyan), `#b28aff` (violett), `#ffbd59` (orange).
+
+## Regeln für Texte
+- Keine Koordinaten wie „(3,4)“ oder „Zeile 2“ – das Brett hat keine Beschriftung. Relativ beschreiben („zwei Felder rechts der Quelle“).
+- Hat ein Level mehrere Lösungen (Levelcheck zeigt die Anzahl), dürfen Hinweise keinen bestimmten Weg voraussetzen.
+- Keine Platzhalter; jede Beschreibung erklärt die Aufgabe des Levels.
+
+## Solver
+`tools/solver.cjs` zählt Lösungen für Level mit geraden Rohren, Bögen und festen Portalen. Level mit Weiche, Splitter oder vom Spieler gesetzten Portalen prüft der Levelcheck nur über die Referenzlösung.
+Gute Level haben wenige Lösungen (1–3); der Levelcheck warnt ab 10 und bei Lösungen mit weniger Teilen als die Referenz.

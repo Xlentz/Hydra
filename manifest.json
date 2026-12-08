@@ -1,17 +1,20 @@
 {
-  "short_name": "HydraLogic",
-  "name": "Hydra-Logic: Flow Puzzles",
+  "name": "Hydra-Logic V2.6.0",
+  "short_name": "Hydra-Logic",
+  "description": "Hydra-Logic V2.6.0 – 20 Level, begrenztes Level-Inventar, Splitter, Portale, Zwei-Phasen-Weiche und intelligente Rohrplatzierung",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050d20",
+  "theme_color": "#050d20",
   "icons": [
     {
-      "src": "logo.png",
+      "src": "assets/hydra-icon.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ],
-  "start_url": "./index.html",
-  "display": "standalone",
-  "theme_color": "#0f172a",
-  "background_color": "#0f172a",
-  "orientation": "portrait"
+  "id": "./index.html"
 }

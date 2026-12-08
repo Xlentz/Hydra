@@ -1,0 +1,124 @@
+# Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.6.0_Standalone.html]
+import json,os,sys
+from playwright.sync_api import sync_playwright
+target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
+URL='file://'+os.path.abspath(target)
+fails=[];errs=[]
+def check(name,cond,info=''):
+    print(('PASS ' if cond else 'FAIL ')+name+(' | '+str(info) if info!='' else ''))
+    if not cond:fails.append(name)
+with sync_playwright() as p:
+    b=p.chromium.launch();ctx=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,is_mobile=True,has_touch=True,accept_downloads=True);pg=ctx.new_page()
+    pg.on('pageerror',lambda e:errs.append(str(e)[:200]));pg.on('console',lambda m:errs.append(m.text[:200]) if m.type=='error' else None)
+    pg.goto(URL);pg.wait_for_selector('.home-screen')
+    pg.evaluate("document.querySelector('[data-nav=levels]').click()");pg.wait_for_selector('.level-list')
+    locked=pg.eval_on_selector_all('.level-card:disabled','e=>e.length')
+    check('Frischer Spielstand: nur Level 1 spielbar',locked==19,locked)
+    pg.evaluate("document.querySelector('[data-nav=home]').click()");pg.click('[data-nav=settings]');pg.check('#unlockAll')
+    pg.evaluate("document.querySelector('[data-nav=home]').click()");pg.evaluate("document.querySelector('[data-nav=levels]').click()")
+    check('Einstellung schaltet alle Missionen frei',pg.eval_on_selector_all('.level-card:disabled','e=>e.length')==0)
+    pg.evaluate("document.querySelector('[data-nav=home]').click()")
+    def open_level(n):
+        pg.evaluate("document.querySelector('[data-nav=levels]')?.click()");pg.wait_for_selector('.level-list');pg.evaluate(f"(()=>{{const d=document.querySelector('[data-level=\"{n}\"]')?.closest('details');if(d)d.open=true}})()");pg.click(f'[data-level="{n}"]');pg.wait_for_selector('.game-screen')
+    def fresh(n):
+        open_level(n)
+        pg.click('#resetBtn')
+        if pg.is_visible('#modalBackdrop.show'):pg.click('#confirmYes')
+    def piece(t):pg.click(f'[data-piece="{t}"]')
+    def cell(i):pg.click(f'[data-cell="{i}"]')
+    def modal():
+        try:pg.wait_for_selector('#modalBackdrop.show',timeout=2500);return pg.inner_text('#modalTitle')+' | '+pg.inner_text('#modalBody')
+        except Exception:return None
+    def close():
+        if pg.is_visible('#modalBackdrop.show'):pg.click('#modalBackdrop [data-modal-close]')
+    # L1: Sieg, 3 Sterne ohne Hinweis
+    open_level(1);piece('straight')
+    for i in (11,12,13):cell(i)
+    pg.click('#testBtn');m=modal();check('L1 Sieg mit 3 Sternen',m and '3 von 3 Sternen' in m,m);close();pg.click('#exitGame')
+    # L1 mit Hinweis: 2 Sterne
+    fresh(1);pg.click('#hintBtn');check('Hinweis-Dialog nennt Sternewertung','Sternewertung' in pg.inner_text('#modalExtra'));close()
+    piece('straight')
+    for i in (11,12,13):cell(i)
+    pg.click('#testBtn');m=modal();check('L1 mit Hinweis = 2 Sterne',m and '2 von 3 Sternen' in m,m);close();pg.click('#exitGame')
+    # A1: L10 ohne Splitter
+    fresh(10);piece('straight')
+    for i in (22,23,24,25,26):cell(i)
+    pg.click('#testBtn');m=modal();fb=pg.inner_text('#gameFeedback')
+    check('L10 ohne Splitter kein Sieg',m is None and 'Nicht alle Senken' in fb,fb);close();pg.click('#exitGame')
+    # L10 vollständig lösen (Splitter-Ausrichtung automatisch)
+    fresh(10);piece('straight')
+    for i in (22,):cell(i)
+    piece('splitter');cell(23)
+    piece('straight')
+    for i in (24,25,26,16,9):cell(i)  # Ost: (4,3),(5,3),(6,3)? Senke liegt bei (6,3)
+    pg.click('#testBtn');m=modal();fb=pg.inner_text('#gameFeedback');print('   (L10 Selbstbau)',m or fb);close();pg.click('#exitGame')
+    # Referenzlösungen über die Oberfläche nachbauen (Level 17 und 19 neu gestaltet)
+    import re
+    def play_solution(n):
+        fresh(n);lv=pg.evaluate(f"HydraLevels.find(l=>l.id=={n})");cols=lv['cols']
+        for p in lv['solution']:
+            i=p['y']*cols+p['x'];piece(p['type']);cell(i)
+            if p['type'] in('straight','elbow'):
+                for _ in range(4):
+                    m=re.search(r'(\d+) ?(?:Grad|°)',pg.get_attribute(f'[data-cell="{i}"]','aria-label') or '')
+                    if m and int(m.group(1))==p['rotation']*90:break
+                    cell(i)
+        pg.click('#testBtn');m=modal();close();pg.click('#exitGame');return m
+    for n in (17,18,19):
+        m=play_solution(n);check(f'Level {n}: Referenzlösung per UI gelöst',bool(m) and 'MISSION' in m,(m or 'kein Sieg')[:90])
+    # Level 17/19 sind nicht mehr trivial: gerade Randroute bzw. Portale ohne Bögen scheitern
+    fresh(17);piece('straight')
+    for i in range(2,8):cell(i)
+    pg.click('#testBtn');check('Level 17: alte Randroute scheitert',modal() is None);close();pg.click('#exitGame')
+    # B2: L8 ohne Weiche
+    fresh(8);piece('straight');cell(13);pg.click('#testBtn');fb=pg.inner_text('#gameFeedback');check('L8 ohne Weiche: passende Meldung','Weiche fehlt' in fb,fb);pg.click('#exitGame')
+    # B1: Weiche mit vorgedrehter Auswahl
+    fresh(8);piece('straight');cell(13);piece('switch');pg.click('#rotateBtn');pg.click('#rotateBtn');cell(14)
+    check('Weiche richtet Eingang nach Westen aus (0°)',pg.inner_text('#rotationLabel').startswith('0'),pg.inner_text('#rotationLabel'));pg.click('#exitGame')
+    # B3: Portale
+    pg.evaluate("HydraLevels.find(l=>l.id===18).inventory.portal=4")  # Testaufbau: mehr Portale als im Level
+    fresh(18);piece('portal');cell(1);cell(5);piece('portal');cell(9);
+    labs=[pg.eval_on_selector(f'[data-cell="{i}"] text','e=>e.textContent') for i in (1,5,9)]
+    check('Portalbeschriftung 1,1,2',labs==['1','1','2'],labs);pg.click('#exitGame')
+    fresh(18);piece('portal')
+    for i in (1,9,5,13):cell(i)   # falsche Reihenfolge: Paar 1 = (1,9), Paar 2 = (5,13)
+    lab=lambda: [pg.eval_on_selector(f'[data-cell="{i}"] text','e=>e.textContent') for i in (1,5,9,13)]
+    check('Falsche Reihenfolge koppelt falsch',lab()==['1','2','1','2'],lab())
+    cell(9)
+    check('Antippen mit Portal-Werkzeug koppelt um',lab()==['1','1','2','2'],lab());pg.click('#exitGame')
+    # A2: Import-Roundtrip
+    save={'version':2,'xp':1180,'levels':{'1':{'completed':True,'stars':3,'bestPieces':3,'board':[]},'7':{'completed':True,'stars':3,'bestPieces':6,'board':[],'boardVersion':2},'8':{'completed':True,'stars':3,'bestPieces':5,'board':[],'boardVersion':3,'switchVerifiedBranches':[0,1]},'17':{'completed':True,'stars':3,'bestPieces':12,'board':[{'index':2,'type':'straight','rotation':0}]}},'settings':{'reducedMotion':False,'sound':False,'autoConnect':True,'unlockAll':True}}
+    pg.evaluate("s=>localStorage.setItem('hydra-logic-v2-save',s)",json.dumps(save));pg.reload();pg.wait_for_selector('.home-screen')
+    pg.click('[data-nav=settings]')
+    with pg.expect_download() as d:pg.click('#exportSave')
+    d.value.save_as('/tmp/export251.json');pg.set_input_files('#importSave','/tmp/export251.json');pg.wait_for_selector('.profile-hero')
+    pg.evaluate("document.querySelector('[data-nav=levels]')?.click()");pg.wait_for_selector('.level-list')
+    for n in (7,8,17):
+        pg.click(f'[data-level="{n}"]');pg.wait_for_selector('.game-screen');pg.click('#exitGame');pg.wait_for_selector('.level-list')
+    done=pg.eval_on_selector_all('.level-card.done','e=>e.map(x=>x.dataset.level)')
+    sv=json.loads(pg.evaluate("localStorage.getItem('hydra-logic-v2-save')"))
+    check('Import/Migration behält gelöste Level 1,7,8,17',sorted(done)==['1','17','7','8'],done);check('XP unverändert',sv['xp']==1180,sv['xp'])
+    # Profil/Rang
+    pg.evaluate("document.querySelector('[data-nav=home]')?.click()");pg.click('[data-nav=profile]') if pg.query_selector('[data-nav=profile]') else None
+    # Layout
+    rows=[]
+    for w in (390,320):
+        pg.set_viewport_size({'width':w,'height':844});pg.evaluate("document.querySelector('[data-nav=home]')?.click()")
+        pg.evaluate("document.querySelector('[data-nav=levels]')?.click()");pg.wait_for_selector('.level-list')
+        for n in range(1,21):
+            pg.click(f'[data-level="{n}"]');pg.wait_for_selector('.board')
+            r=pg.evaluate("()=>({c:document.querySelector('.cell').getBoundingClientRect().width,o:document.documentElement.scrollWidth>innerWidth})")
+            rows.append((w,n,round(r['c'],1),r['o']));pg.click('#exitGame');pg.wait_for_selector('.level-list')
+    for w in (390,320):
+        s=[r for r in rows if r[0]==w];print(f'   Zellgröße bei {w}px: min {min(x[2] for x in s)}px, <44px in {sum(1 for x in s if x[2]<44)}/20 Leveln')
+        check(f'Kein horizontaler Überlauf bei {w}px',not any(x[3] for x in s))
+    pg.set_viewport_size({'width':390,'height':844});pg.click('[data-level="19"]');pg.wait_for_selector('.board')
+    sz=pg.evaluate("()=>{const r=s=>{const b=document.querySelector(s).getBoundingClientRect();return Math.round(b.width)+'x'+Math.round(b.height)};return {rot:r('.mini-rotate'),auto:r('.auto-connect')}}");print('   Touch-Ziele',sz)
+    # Escape schließt Modal
+    pg.click('#hintBtn');pg.keyboard.press('Escape');check('Escape schließt Dialog',not pg.is_visible('#modalBackdrop.show'))
+    pg.click('#exitGame')
+    check('Keine Konsolenfehler',not errs,errs)
+    b.close()
+print('FEHLER:',fails) if fails else print('ALLE E2E-CHECKS BESTANDEN')
+sys.exit(1 if fails else 0)

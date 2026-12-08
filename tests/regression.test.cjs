@@ -1,0 +1,94 @@
+// Regressionstests zu den Befunden des Audits (V2.5.0 -> V2.6.0)
+const assert = require('node:assert/strict');
+const fs = require('fs');
+require('../src/engine.js'); require('../src/levels.js');
+const E = globalThis.HydraEngine, L = globalThis.HydraLevels;
+const lvl = id => L.find(l => l.id === id);
+const map = (level, arr) => new Map(arr.map(p => [E.indexOf(p.x, p.y, level.cols), p]));
+const S = (x, y) => ({ x, y, type: 'straight', rotation: 0 });
+
+// A1: Level 10 darf nicht ohne Splitter/zweite Senke lösbar sein
+{
+  const l = lvl(10);
+  const bypass = E.simulate(l, map(l, [1, 2, 3, 4, 5].map(x => S(x, 3))));
+  assert.equal(bypass.ok, false, 'Level 10 ohne Splitter muss scheitern');
+  assert.match(bypass.errors.join(' '), /Nicht alle Senken/);
+  assert.equal(E.simulate(l, E.solutionMap(l)).ok, true, 'Referenzlösung Level 10 bleibt gültig');
+}
+// Alle Referenzlösungen (außer Weichenlevel, dort phasenweise) bleiben gültig
+for (const l of L) if (!l.switchChallenge) assert.equal(E.simulate(l, E.solutionMap(l)).ok, true, `Level ${l.id}`);
+for (const l of L.filter(x => x.switchChallenge)) for (const st of l.switchChallenge.stages) {
+  const m = new Map(E.solutionMap(l)); const i = E.indexOf(l.switchChallenge.cell.x, l.switchChallenge.cell.y, l.cols);
+  m.set(i, { ...m.get(i), branch: st.branch });
+  assert.equal(E.simulate(l, m, { phaseBranch: st.branch }).ok, true, `Level ${l.id} ${st.label}`);
+}
+// B2: fehlende Weiche meldet das korrekt
+for (const id of [8, 20]) {
+  const l = lvl(id), m = new Map(E.solutionMap(l)); m.delete(E.indexOf(l.switchChallenge.cell.x, l.switchChallenge.cell.y, l.cols));
+  const r = E.simulate(l, m, { phaseBranch: null });
+  assert.equal(r.ok, false); assert.match(r.errors.join(' '), /Weiche fehlt/);
+}
+// B4: Portalpaar darf nicht von zwei Farben gemeinsam benutzt werden
+{
+  const mini = { cols: 7, rows: 5, inventory: { portal: 2 }, walls: [],
+    sources: [{ x: 0, y: 1, id: 'A', color: '#1', out: 1 }, { x: 5, y: 4, id: 'B', color: '#2', out: 0 }],
+    targets: [{ x: 6, y: 3, id: 'A', color: '#1', entry: 3 }, { x: 1, y: 0, id: 'B', color: '#2', entry: 2 }] };
+  const r = E.simulate(mini, map(mini, [{ x: 1, y: 1, type: 'portal', rotation: 0, pairId: 'Z' }, { x: 5, y: 3, type: 'portal', rotation: 0, pairId: 'Z' }]));
+  assert.equal(r.ok, false, 'geteiltes Portalpaar muss abgelehnt werden');
+}
+// B5: Level ohne Quellen darf nicht abstürzen
+assert.doesNotThrow(() => { const r = E.simulate({ cols: 3, rows: 3, inventory: { straight: 1 }, targets: [], walls: [] }, new Map()); assert.equal(r.ok, false); });
+// B1: Auto-Ausrichtung von Weiche/Splitter richtet den Eingang zum Nachbarn aus
+for (const [id, type, at, feeder] of [[8, 'switch', [2, 2], [1, 2]], [10, 'splitter', [2, 3], [1, 3]]]) {
+  const l = lvl(id), m = map(l, [S(...feeder)]);
+  for (let pref = 0; pref < 4; pref++) {
+    const s = E.suggestPlacement(l, m, E.indexOf(at[0], at[1], l.cols), type, pref);
+    assert.equal(E.switchDirections({ rotation: s.rotation }).input, 3, `${type} Vorgabe ${pref}: Eingang muss nach Westen zeigen`);
+  }
+}
+// C1-C4: Hinweise
+const seen = new Set();
+for (const l of L) {
+  assert.equal((l.hints || []).length, 3, `Level ${l.id}: genau 3 Hinweise`);
+  const key = l.hints.join('|'); assert.ok(!seen.has(key), `Level ${l.id}: Hinweise doppelt`); seen.add(key);
+  for (const t of [l.description, ...l.hints]) {
+    assert.ok(t && t.length > 15, `Level ${l.id}: Text zu kurz`);
+    assert.ok(!/Referenzroute|Hindernisstruktur/.test(t), `Level ${l.id}: Platzhaltertext`);
+    assert.ok(!/\(\d+\s*,\s*\d+\)/.test(t), `Level ${l.id}: Koordinaten im Text`);
+  }
+}
+assert.ok(!/Jede Route benötigt vor und nach dem Portal eine Gerade/.test(lvl(19).hints.join(' ')));
+// C5: XP streng ansteigend
+for (let i = 1; i < L.length; i++) assert.ok(L[i].xp > L[i - 1].xp, `XP-Kurve bricht bei Level ${L[i].id}`);
+// Struktur: CSS-Quelle, Service Worker, Versionen
+const html = fs.readFileSync('index.html', 'utf8'), app = fs.readFileSync('src/app.js', 'utf8'), pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+assert.ok(html.includes('<link rel="stylesheet" href="styles.css">') && !/<style>[^<]*\.pipe/.test(html), 'styles.css ist die einzige CSS-Quelle');
+assert.ok(html.includes('apple-touch-icon'));
+assert.ok(app.includes('serviceWorker.register'), 'Service Worker wird registriert');
+assert.ok(fs.readFileSync('sw.js', 'utf8').includes(`hydra-logic-v${pkg.version}`), 'SW-Cache-Version = Paketversion');
+assert.ok(JSON.parse(fs.readFileSync('manifest.json', 'utf8')).name.includes(pkg.version));
+assert.ok(!/V2\.0 ·/.test(app), 'Versionstext');
+assert.ok(app.includes('boardVersion:item.boardVersion'), 'Import übernimmt boardVersion');
+assert.ok(app.includes('function repairPortal(')&&app.includes('function isUnlocked('),'Umkoppeln und Freischaltung vorhanden');
+// Neugestaltete Level 17/19: alte triviale Lösungen scheitern, neue Referenz gilt
+{
+  const l17=lvl(17), old=[...[2,3,4,5,6].map(x=>S(x,0)),{x:7,y:0,type:'elbow',rotation:2},...[1,2,3,4,5].map(y=>({x:7,y,type:'straight',rotation:1})),{x:7,y:6,type:'elbow',rotation:3}];
+  assert.equal(E.simulate(l17,map(l17,old)).ok,false,'alte Randroute in Level 17 muss scheitern');
+  const l19=lvl(19), olds=[S(1,1),{x:2,y:1,type:'portal',rotation:0,pairId:'a'},{x:6,y:1,type:'portal',rotation:0,pairId:'a'},S(7,1),S(1,5),{x:2,y:5,type:'portal',rotation:0,pairId:'b'},{x:6,y:5,type:'portal',rotation:0,pairId:'b'},S(7,5)];
+  assert.equal(E.simulate(l19,map(l19,olds)).ok,false,'Level 19 verlangt jetzt Bögen nach dem Portal');
+  assert.ok(l19.inventory.elbow>=4&&l17.inventory.elbow>=6);
+}
+assert.ok(!/completed=false/.test(app.slice(app.indexOf('boardNeedsMigration){'),app.indexOf('boardNeedsMigration){')+200)),'Migration behält Abschluss');
+// Feste Portale und Solver
+{
+  const { enumerate } = require('../tools/solver.cjs');
+  const l19 = lvl(19);
+  assert.equal(enumerate(l19, { cap: 50 }).count, 1, 'Level 19 ist eindeutig lösbar');
+  assert.equal(enumerate(lvl(17), { cap: 50 }).count, 2, 'Level 17 hat genau zwei Lösungen');
+  const fp = l19.fixedPortals[0], m = new Map(); m.set(E.indexOf(fp.x, fp.y, l19.cols), { type: 'straight', rotation: 0 });
+  assert.ok(E.simulate(l19, m).errors.some(e => /festes Portal/.test(e)), 'Teile auf festen Portalen werden abgelehnt');
+  const bad = { ...l19, fixedPortals: [l19.fixedPortals[0]] };
+  assert.equal(E.validateLevel(bad).valid, false, 'unvollständiges festes Paar wird erkannt');
+  assert.equal(E.withFixed(l19, new Map()).size, 4);
+}
+console.log('PASS V2.6.0: Regressionstests zu A1–A3, B1–B8, C1–C5 bestanden.');
