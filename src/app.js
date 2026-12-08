@@ -55,7 +55,7 @@ function homeHTML(){
  <div class="home-progress" aria-label="Kampagnenfortschritt"><div class="home-progress-head"><span>KAMPAGNENFORTSCHRITT</span><b>${progress}%</b></div><div class="home-progress-track"><i style="width:${progress}%"></i></div></div>
  <div class="home-stats"><div><strong>${allCompleted()}<small>/${Levels.length}</small></strong><span>Level gelöst</span></div><div><strong>${saveData.xp.toLocaleString("de-DE")}</strong><span>Erfahrungspunkte</span></div><div><strong>${progress}%</strong><span>Fortschritt</span></div></div>
  <div class="menu-grid"><button class="menu-card" data-nav="levels"><span class="menu-icon">▦</span><strong>Level auswählen</strong><small>${Levels.length} Missionen verfügbar</small></button><button class="menu-card" data-nav="profile"><span class="menu-icon">◈</span><strong>Dein Fortschritt</strong><small>XP und Erfolge</small></button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.6.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.7.0</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -74,76 +74,111 @@ function levelsHTML(){
  ${chaptersHTML()}
  <div class="bottom-note">DEIN FORTSCHRITT WIRD AUTOMATISCH GESPEICHERT</div></section>`;
 }
+const ICON={
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+ info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+ rotate:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>',
+ undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>',
+ reset:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v5h5"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>',
+ hint:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+ star:'<svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>'
+};
+function starsHTML(n){return [0,1,2].map(i=>`<span class="gs-star ${i<n?"on":""}">${ICON.star}</span>`).join("")}
+function objectiveChipsHTML(l){
+ if(l.switchChallenge)return l.switchChallenge.stages.map((stage,i)=>`<div class="gs-chip" style="--pair:var(--cyan)"><b>${i+1}</b><span>${esc(stage.label)} → ${esc((l.targets.find(t=>t.x===stage.target.x&&t.y===stage.target.y)||{}).label||"Senke")}</span><i data-switch-stage="${stage.branch}">${switchVerified.has(stage.branch)?"✓":"○"}</i></div>`).join("");
+ const short=l.sources.length>2;
+ return l.sources.map(s=>`<div class="gs-chip" style="--pair:${s.color}"><span class="dot"></span><span>${short?`${esc(s.id)} → ${esc(s.id)}`:`Quelle ${esc(s.id)} → Senke ${esc(s.id)}`}</span></div>`).join("");
+}
+function hintCountLabel(){const n=(currentLevel.hints||[]).length;return `${hintsUsed?Math.min(hintIndex+1,n):0}/${n}`}
 function gameHTML(){
- const l=currentLevel,p=levelProgress(l.id);
- return `<section class="game-screen">
- <header class="game-header"><button class="back-btn" id="exitGame" aria-label="Zurück">←</button><div class="game-title"><div class="eyebrow">${esc(l.sector)} · MISSION ${String(l.id).padStart(2,"0")}</div><h2>${esc(l.title)}</h2></div><div class="xp-pill">✦ ${saveData.xp} XP</div></header><div class="level-progress-line"><span>MISSION ${l.id} / ${Levels.length}</span><div><i style="width:${Math.round((l.id-1)/Levels.length*100)}%"></i></div><b>${Math.round((l.id-1)/Levels.length*100)}%</b></div>
- <div class="objective"><div class="obj-top"><span>MISSION ${String(l.id).padStart(2,"0")}</span><span>${esc(l.difficulty.toUpperCase())}</span></div><p>${esc(l.description)}</p><div class="pair-legend">${l.switchChallenge?l.switchChallenge.stages.map((stage,i)=>`<div class="pair-tag" style="--pair:var(--cyan)"><b>${i+1}</b><span>${esc(stage.label)} → ${esc((l.targets.find(t=>t.x===stage.target.x&&t.y===stage.target.y)||{}).label||"Senke")}</span><i data-switch-stage="${stage.branch}">${switchVerified.has(stage.branch)?"✓":"○"}</i></div>`).join(""):l.sources.map(s=>`<div class="pair-tag" style="--pair:${s.color}"><b>${esc(s.id)}</b><span>Quelle ${esc(s.id)}</span><i>→</i><span>Senke ${esc(s.id)}</span></div>`).join("")}</div></div>
- <div class="board-panel"><div class="board-header"><span>LEITUNGSRASTER <b>${l.cols} × ${l.rows}</b></span><span class="flow-state" id="flowState">● BEREIT</span></div><div class="board" id="board" style="--cols:${l.cols};--rows:${l.rows}" role="group" aria-label="Spielfeld">${boardHTML()}</div></div>
- <div class="control-panel"><div class="controls-title"><strong>ROHRMODULE</strong><span>Modul wählen · Feld antippen</span></div><div class="piece-picker">
-  ${Object.entries(Engine.PIECES).filter(([type])=>(l.inventory[type]||0)>0).map(([type,p])=>`<button class="piece-btn ${selectedType===type?"active":""}" data-piece="${type}" ${inventoryRemaining(type)===0?"disabled":""}><span class="piece-preview">${pieceIcon(type)}</span><small>${p.label}</small><span class="piece-count" data-count="${type}">${inventoryRemaining(type)}/${l.inventory[type]}</span></button>`).join("")}
-  <button class="piece-btn erase ${selectedType==="erase"?"active":""}" data-piece="erase"><span class="piece-preview">⌫</span><small>Entfernen</small></button>
- </div><div class="inventory-line"><span>INVENTAR</span><b id="inventorySummary">${esc(inventorySummary())}</b></div><div class="selected-line"><span>AKTIV</span><b id="selectedLabel">${selectedType==="erase"?"Entfernen":Engine.PIECES[selectedType].label}</b><span class="spacer"></span><button id="autoConnectBtn" class="auto-connect ${saveData.settings.autoConnect?"on":""}" aria-pressed="${!!saveData.settings.autoConnect}">AUTO ${saveData.settings.autoConnect?"AN":"AUS"}</button><span id="rotationLabel">${rotation*90}°</span><button id="rotateBtn" class="mini-rotate" aria-label="Ausgewähltes Bauteil drehen">↻</button></div>${l.switchChallenge?`<p class="module-help">WEICHE: Beide Abgänge müssen vollständig angeschlossen sein. Teste ${l.switchChallenge.stages.map(stage=>stage.label).join(" und ")} nacheinander. Tippe die Weiche an, um den Abzweig umzuschalten.</p>`:""}</div>
- <div class="game-actions"><button class="action-btn" id="undoBtn">↶ <span>Zurück</span></button><button class="action-btn" id="resetBtn">⟲ <span>Neu starten</span></button><button class="action-btn primary" id="testBtn">▶ <span>Fluss testen</span></button><button class="action-btn help" id="hintBtn">✧ <span>Hinweis</span></button></div>
- <div class="game-feedback" id="gameFeedback" role="status" aria-live="polite"><b>Bereit.</b> Quelle und Senke zeigen dir die Flussrichtung. Jedes Rohr muss an beiden Enden exakt anschließen.</div>
- <div class="game-foot"><span>${p.completed?`BESTLEISTUNG · ${p.stars} STERNE`:"NOCH NICHT ABGESCHLOSSEN"}</span><span>GESPEICHERT</span></div>
+ const l=currentLevel,p=levelProgress(l.id),auto=!!saveData.settings.autoConnect;
+ const tools=Object.entries(Engine.PIECES).filter(([type])=>(l.inventory[type]||0)>0).map(([type,pc])=>`<button class="piece-btn ${selectedType===type?"active":""}" data-piece="${type}" ${inventoryRemaining(type)===0?"disabled":""}><span class="piece-preview">${pieceIcon(type)}</span><span class="gs-tile-label">${pc.label} <b data-count="${type}">${inventoryRemaining(type)}/${l.inventory[type]}</b></span></button>`).join("");
+ return `<section class="game-screen gs">
+ <header class="gs-head"><button class="gs-icon-btn" id="exitGame" aria-label="Zurück zur Missionsübersicht">${ICON.back}</button><div class="gs-title"><div class="gs-kicker">MISSION ${l.id} · ${esc(l.sector.toUpperCase())}</div><h2>${esc(l.title)}</h2></div><div class="gs-xp">${saveData.xp.toLocaleString("de-DE")} XP</div></header>
+ <div class="gs-card">
+  <div class="gs-row"><span class="gs-diff">${esc(l.difficulty.toUpperCase())}</span><span class="gs-stars" aria-label="${p.stars} von 3 Sternen">${starsHTML(p.stars)}</span><button id="autoConnectBtn" class="gs-pill auto-connect ${auto?"on":""}" aria-pressed="${auto}">Auto ${auto?"an":"aus"}</button><button id="infoBtn" class="gs-pill" aria-expanded="false" aria-controls="gameDesc" aria-label="Aufgabe anzeigen">${ICON.info}<span>Aufgabe</span></button></div>
+  <div class="gs-desc" id="gameDesc" hidden><p>${esc(l.description)}</p>${l.switchChallenge?`<p class="module-help">Weiche: Beide Abgänge müssen vollständig angeschlossen sein. Teste ${l.switchChallenge.stages.map(stage=>esc(stage.label)).join(" und ")} nacheinander. Tippe die Weiche an, um den Abzweig umzuschalten.</p>`:""}</div>
+  <div class="gs-chips">${objectiveChipsHTML(l)}</div>
+ </div>
+ <div class="board-panel gs-board"><div class="board-header"><span>LEITUNGSRASTER ${l.cols} × ${l.rows}</span><span class="flow-state" id="flowState">● BEREIT</span></div><div class="board" id="board" style="--cols:${l.cols};--rows:${l.rows}" role="group" aria-label="Spielfeld">${boardHTML()}</div></div>
+ <div class="game-feedback gs-msg" id="gameFeedback" role="status" aria-live="polite"><b>Aufgabe.</b> ${esc(l.description)}</div>
+ <div class="gs-dock">${tools}<button class="piece-btn erase ${selectedType==="erase"?"active":""}" data-piece="erase"><span class="piece-preview"><svg viewBox="0 0 48 30" aria-hidden="true"><path d="M16 7L32 23M32 7L16 23"/></svg></span><span class="gs-tile-label">Entfernen</span></button><button id="rotateBtn" class="gs-rotate" aria-label="Ausgewähltes Bauteil drehen">${ICON.rotate}<span id="rotationLabel">${rotation*90}°</span></button></div>
+ <div class="gs-actions"><button class="gs-icon-btn lg" id="undoBtn" aria-label="Rückgängig">${ICON.undo}</button><button class="gs-icon-btn lg" id="resetBtn" aria-label="Neu starten">${ICON.reset}</button><button class="gs-test" id="testBtn">${ICON.play}<span>Fluss testen</span></button><button class="gs-hint" id="hintBtn" aria-label="Hinweis anzeigen">${ICON.hint}<span id="hintCount">${hintCountLabel()}</span></button></div>
  </section>${modalHTML()}`;
 }
+function toggleInfo(){const d=$("#gameDesc"),b=$("#infoBtn");if(!d||!b)return;const open=d.hidden;d.hidden=!open;b.setAttribute("aria-expanded",String(open));b.querySelector("span").textContent=open?"Ausblenden":"Aufgabe";b.setAttribute("aria-label",open?"Aufgabe ausblenden":"Aufgabe anzeigen")}
+
 function pieceIcon(type){
- if(type==="straight")return `<svg viewBox="0 0 48 36"><path d="M4 18H44"/></svg>`;
+ if(type==="straight")return `<svg viewBox="0 0 48 30" aria-hidden="true"><path d="M5 15H43"/></svg>`;
  if(type==="switch"||type==="splitter")return `<svg viewBox="0 0 48 36"><path d="M3 27H22L43 7M22 27H43"/><path d="M22 27V4"/></svg>`;
- if(type==="portal")return `<svg viewBox="0 0 48 36"><ellipse cx="24" cy="18" rx="17" ry="13"/><ellipse cx="24" cy="18" rx="9" ry="7"/></svg>`;
- return `<svg viewBox="0 0 48 36"><path d="M12 3V16Q12 18 15 18H44"/></svg>`;
+ if(type==="portal")return `<svg viewBox="0 0 48 36"><circle cx="24" cy="18" r="14"/><path d="M24 9A9 9 0 0 1 33 18M24 27A9 9 0 0 1 15 18"/></svg>`;
+ return `<svg viewBox="0 0 48 30" aria-hidden="true"><path d="M14 4V12Q14 15 17 15H43"/></svg>`;
 }
 function boardHTML(){
  const l=currentLevel,wallSet=new Set((l.walls||[]).map(w=>Engine.indexOf(w.x,w.y,l.cols))),sourceAt=new Map(l.sources.map(s=>[Engine.indexOf(s.x,s.y,l.cols),s])),targetAt=new Map(l.targets.map(t=>[Engine.indexOf(t.x,t.y,l.cols),t]));
  let html="";const fixedPortalAt=new Map((l.fixedPortals||[]).map(p=>[Engine.indexOf(p.x,p.y,l.cols),{type:"portal",rotation:0,pairId:p.pairId,fixed:true}]));
  for(let y=0;y<l.rows;y++)for(let x=0;x<l.cols;x++){const i=Engine.indexOf(x,y,l.cols),s=sourceAt.get(i),t=targetAt.get(i),piece=placements.get(i)||fixedPortalAt.get(i),wall=wallSet.has(i),route=routeSegment(i);
    let cls="cell"+(wall?" wall":"")+(s?" source":"")+(t?" target":"")+(piece&&piece.fixed?" fixed-portal":"")+(selectedCell===i?" selected":"")+(route?" flowed":"");
-   let content=s?endpointHTML(s,true):t?endpointHTML(t,false):wall?'<span class="wall-glyph">▧</span>':piece?pipeHTML(piece,route,i):'<span class="empty-plus">+</span>';
-   html+=`<button class="${cls}" data-cell="${i}" aria-label="${s?`Quelle ${s.id}, Richtung ${dirLabel(s.out)}`:t?`Senke ${t.label||t.id}, Eingang ${dirLabel(t.entry)}`:wall?"Hindernis":piece?`${Engine.PIECES[piece.type].label}, ${piece.rotation*90} Grad${piece.type==="switch"?(piece.branch===1?", Abzweig Norden":", Abzweig Osten"):piece.type==="portal"?`, ${piece.fixed?"festes ":""}Portal ${pairLabel(piece.pairId)}`:""}`:"Freies Feld"}">${content}</button>`;
+   let content=s?endpointHTML(s,true):t?endpointHTML(t,false):wall?WALL_SVG:piece?pipeHTML(piece,route,i):'<span class="cell-dot" aria-hidden="true"></span>';
+   html+=`<button class="${cls}" data-cell="${i}"${s||t?` style="--endpoint:${(s||t).color}"`:""} aria-label="${s?`Quelle ${s.id}, Richtung ${dirLabel(s.out)}`:t?`Senke ${t.label||t.id}, Eingang ${dirLabel(t.entry)}`:wall?"Hindernis":piece?`${Engine.PIECES[piece.type].label}, ${piece.rotation*90} Grad${piece.type==="switch"?(piece.branch===1?", Abzweig Norden":", Abzweig Osten"):piece.type==="portal"?`, ${piece.fixed?"festes ":""}Portal ${pairLabel(piece.pairId)}`:""}`:"Freies Feld"}">${content}</button>`;
  }
  return html;
 }
 function dirLabel(d){return ["N","E","S","W"][d]}
+const WALL_SVG='<svg class="plate" viewBox="0 0 100 100" aria-hidden="true"><path d="M18 82L82 18M40 88L88 40M12 60L60 12" stroke="#4a6180" stroke-width="5" opacity=".55"/><circle cx="16" cy="16" r="6" fill="#7d93ad"/><circle cx="84" cy="16" r="6" fill="#7d93ad"/><circle cx="16" cy="84" r="6" fill="#7d93ad"/><circle cx="84" cy="84" r="6" fill="#7d93ad"/></svg>';
+// Quelle: gefüllter Flansch mit Austrittsstutzen. Senke: offener Ring mit Einlass. Grundstellung Stutzen Ost, Einlass West.
 function endpointHTML(endpoint,isSource){
- const d=isSource?endpoint.out:endpoint.entry;
- const xy=[[50,5],[95,50],[50,95],[5,50]][d];
- const start=isSource?[50,50]:xy,end=isSource?xy:[50,50];
- const color=endpoint.color;
- return `<svg class="endpoint-svg" viewBox="0 0 100 100" style="--flow:${color}"><defs><marker id="ep${endpoint.id}${endpoint.label||""}${isSource?"s":"t"}" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${color}"/></marker></defs><circle cx="50" cy="50" r="31" fill="${color}" opacity=".11"/><path d="M${start[0]} ${start[1]} L${end[0]} ${end[1]}" stroke="${color}" stroke-width="8" stroke-linecap="round" fill="none" marker-end="url(#ep${endpoint.id}${endpoint.label||""}${isSource?"s":"t"})"/><circle cx="50" cy="50" r="12" fill="${color}"/></svg><span class="endpoint-label">${endpoint.label||((isSource?"Q":"S")+endpoint.id)}</span>`;
+ const c=endpoint.color,id=esc(endpoint.id);
+ if(isSource){const r=((endpoint.out+3)%4)*90;
+  return `<svg class="endpoint-svg ep-source" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${r} 50 50)"><rect x="62" y="38" width="38" height="24" rx="4" fill="${c}"/></g><circle cx="50" cy="50" r="33" fill="#0b1c30" stroke="${c}" stroke-width="6"/><circle cx="50" cy="50" r="22" fill="${c}"/><text x="50" y="61" text-anchor="middle" font-size="32" font-weight="800" fill="#06121f">${id}</text></svg>`}
+ const r=((endpoint.entry+1)%4)*90;
+ const dup=currentLevel.targets.filter(t=>t.id===endpoint.id).length>1;
+ const badge=dup&&endpoint.label?((/(\d+)$/.exec(endpoint.label)||[])[1]||endpoint.label[0].toUpperCase()):"";
+ return `<svg class="endpoint-svg ep-target" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${r} 50 50)"><rect x="0" y="40" width="22" height="20" rx="3" fill="${c}"/></g><circle cx="50" cy="50" r="31" fill="#08182a" stroke="${c}" stroke-width="5"/><circle cx="50" cy="50" r="22" fill="none" stroke="${c}" stroke-width="3" opacity=".45"/><text x="50" y="61" text-anchor="middle" font-size="32" font-weight="800" fill="${c}">${id}</text>${badge?`<circle cx="80" cy="20" r="16" fill="${c}"/><text x="80" y="26.5" text-anchor="middle" font-size="18" font-weight="800" fill="#06121f">${esc(badge)}</text>`:""}</svg>`;
 }
 function routeSegment(index){if(!lastResult)return null;for(const r of lastResult.routes)for(const seg of r.path)if(seg.index===index)return {...seg,color:r.color,routeOk:r.ok};return null}
 function coordsFor(dir){return [[50,0],[100,50],[50,100],[0,50]][dir]}
 function pipeBasePath(type,rotation,id,active,piece={}){
- const d=type==="straight"?"M0 50H100":type==="switch"||type==="splitter"?"M0 50H50 M50 50V0 M50 50H100":type==="portal"?"":"M50 0V29Q50 50 71 50H100";
- const body="";
+ const d=type==="straight"?"M0 50H100":type==="switch"||type==="splitter"?"M0 50H50 M50 50V0 M50 50H100":"M50 0V29Q50 50 71 50H100";
  const switchMarks=(type==="switch"||type==="splitter")?`<g transform="rotate(${rotation*90} 50 50)"><circle cx="50" cy="50" r="8" fill="#0a1a30" stroke="#d7e8f7" stroke-width="3"/><path d="M50 50L${piece.branch===1?"50 8":"92 50"}" stroke="#19e5ff" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="8" r="4" fill="${piece.branch===1?"#19e5ff":"#536d86"}"/><circle cx="92" cy="50" r="4" fill="${piece.branch===0?"#19e5ff":"#536d86"}"/></g>`:"";
- // Die beiden Lichtkanten liegen auf den Außenflanken desselben Rohrprofils.
- // Für Gerade und Bogen werden korrespondierende Offset-Pfade verwendet.
- const edgeA=(type==="straight")?"M0 42H100":"M43 0V29Q43 43 57 43H100";
- const edgeB=(type==="straight")?"M0 58H100":"M57 0V29Q57 57 71 57H100";
- return `<defs><linearGradient id="hydraMetal${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0f8ff"/><stop offset=".16" stop-color="#b9d0e4"/><stop offset=".42" stop-color="#718da8"/><stop offset=".68" stop-color="#38536e"/><stop offset=".88" stop-color="#6d89a4"/><stop offset="1" stop-color="#d6e7f5"/></linearGradient><linearGradient id="hydraFlowMetal${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3fdff"/><stop offset=".22" stop-color="var(--flow)"/><stop offset=".72" stop-color="var(--flow)"/><stop offset="1" stop-color="#31536f"/></linearGradient></defs><g transform="rotate(${rotation*90} 50 50)"><path class="pipe-metal-shadow" d="${d}"/><path class="pipe-metal" d="${d}" style="stroke:url(#${active?`hydraFlowMetal${id}`:`hydraMetal${id}`})"/><path class="pipe-inner" d="${d}"/><path class="pipe-edge-light" d="${edgeA}"/><path class="pipe-edge-light-soft" d="${edgeB}"/></g>${body}${switchMarks}`;
+ // Ein Renderer für alle Rohrformen: Schatten, Mantel, Körper, Glanz, Kanal. Bei Gerade und Bogen leuchtet der Kanal im Fluss.
+ const channel=active&&(type==="straight"||type==="elbow")?"var(--flow)":"#091421";
+ return `<g class="pipe-body" transform="rotate(${rotation*90} 50 50)"><path class="pipe-metal-shadow" d="${d}"/><path class="pipe-rim" d="${d}"/><path class="pipe-metal" d="${d}"/><path class="pipe-sheen" d="${d}"/><path class="pipe-inner" d="${d}" style="stroke:${channel}"/></g>${switchMarks}`;
 }
 function directedPath(entry,exit){
  const p=coordsFor(entry),q=coordsFor(exit);
  if((entry+2)%4===exit)return `M${p[0]} ${p[1]}L${q[0]} ${q[1]}`;
  return `M${p[0]} ${p[1]}L${(p[0]+50)/2} ${(p[1]+50)/2}Q50 50 ${(q[0]+50)/2} ${(q[1]+50)/2}L${q[0]} ${q[1]}`;
 }
+function portalSVG(piece,seg,index){
+ const c=pairColor(piece.pairId),lbl=pairLabel(piece.pairId),gid=`pglow${index}`;
+ const active=seg&&lastResult?.ok,flow=seg?.color||c;
+ const bolts=piece.fixed?[[11,11],[89,11],[11,89],[89,89]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.2" fill="#4d6784" stroke="#b7cde2" stroke-width="1.4"/><path d="M${x-2.4} ${y}H${x+2.4}" stroke="#1b2f46" stroke-width="1.3"/>`).join(""):"";
+ let stub="";
+ if(active){
+  const edge=d=>coordsFor(d),rim=d=>[[50,21],[79,50],[50,79],[21,50]][d];
+  if(seg.kind==="portal"&&seg.entry!==null){const p=edge(seg.entry),q=rim(seg.entry);stub=`<path class="portal-flow" d="M${p[0]} ${p[1]}L${q[0]} ${q[1]}" stroke="${flow}" marker-end="url(#pin${index})"/>`}
+  if(seg.kind==="portal-exit"&&seg.exit!==null){const p=rim(seg.exit),q=edge(seg.exit);stub=`<path class="portal-flow" d="M${p[0]} ${p[1]}L${q[0]} ${q[1]}" stroke="${flow}" marker-end="url(#pin${index})"/>`}
+  if(stub)stub=`<defs><marker id="pin${index}" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="${flow}"/></marker></defs>`+stub;
+ }
+ return `<svg class="pipe-svg portal-svg ${active?"flowing":""}" viewBox="0 0 100 100" style="--pair:${c}"><defs><radialGradient id="${gid}"><stop offset="0" stop-color="${c}" stop-opacity=".6"/><stop offset=".6" stop-color="${c}" stop-opacity=".14"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>${bolts}<circle cx="50" cy="50" r="35" fill="#06182c" stroke="#24405f" stroke-width="2"/><circle cx="50" cy="50" r="33" fill="url(#${gid})"/>${stub}<circle cx="50" cy="50" r="31" fill="none" stroke="${c}" stroke-width="5"/><g class="portal-swirl"><path d="M50 27A23 23 0 0 1 73 50" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".85"/><path d="M50 73A23 23 0 0 1 27 50" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".85"/></g><circle cx="50" cy="50" r="14" fill="#051222" stroke="${c}" stroke-width="1.5" opacity=".95"/><text x="50" y="57.5" text-anchor="middle" font-size="20" font-weight="900" fill="#ffffff">${lbl}</text></svg>`;
+}
 function pipeHTML(piece,seg,index){
+ if(piece.type==="portal")return portalSVG(piece,seg,index);
  const color=seg?.color||"#819ab6";
  let active=seg&&lastResult?.ok;
  const hasFlow=seg&&lastResult;
  let flowD=hasFlow?directedPath(seg.entry===null?seg.exit:seg.entry,seg.exit===null?seg.entry:seg.exit):"";
  const stateMark=piece.type==="portal"?`<circle cx="50" cy="50" r="29" fill="#102b48" stroke="${active?"var(--flow)":pairColor(piece.pairId)}" stroke-width="6"/><circle cx="50" cy="50" r="17" fill="none" stroke="#b28aff" stroke-width="4" stroke-dasharray="5 4"/><text x="50" y="58" text-anchor="middle" font-size="22" font-weight="900" fill="#f4f8ff">${pairLabel(piece.pairId)}</text>`:piece.type==="switch"||piece.type==="splitter"?`<g transform="rotate(${piece.rotation*90} 50 50)"><text x="50" y="77" text-anchor="middle" font-size="9" font-weight="900" fill="#dffaff">${piece.branch===1?"N":"O"}</text></g>`:"";
- return `<svg class="pipe-svg ${active?"flowing":""}" viewBox="0 0 100 100" style="--flow:${color}">${pipeBasePath(piece.type,piece.rotation,index,active,piece)}${stateMark}${active?`<defs><marker id="flowArrow${seg.index}" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="${color}"/></marker></defs><path class="water-path" d="${flowD}" marker-end="url(#flowArrow${seg.index})"/>`:''}</svg>`;
+ return `<svg class="pipe-svg ${active?"flowing":""}" viewBox="0 0 100 100" style="--flow:${color}">${pipeBasePath(piece.type,piece.rotation,index,active,piece)}${stateMark}${active&&(piece.type==="switch"||piece.type==="splitter")?`<defs><marker id="flowArrow${seg.index}" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="${color}"/></marker></defs><path class="water-path" d="${flowD}" marker-end="url(#flowArrow${seg.index})"/>`:''}</svg>`;
 }
 function modalHTML(){return `<div class="modal-backdrop" id="modalBackdrop"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-kicker" id="modalKicker">HYDRA SYSTEM</div><h3 id="modalTitle"></h3><p id="modalBody"></p><div id="modalExtra"></div><div class="modal-actions" id="modalActions"></div></div></div>`}
 function profileHTML(){const r=rankInfo(saveData.xp);
  return `<section class="page-screen"><div class="page-head"><button class="back-btn" data-nav="home">←</button><div><div class="eyebrow">PERSÖNLICHER STATUS</div><h2>Dein Fortschritt</h2></div></div><div class="profile-hero"><div class="profile-level">${esc(r.name.toUpperCase())}</div><strong>${saveData.xp.toLocaleString("de-DE")} <small>XP</small></strong><div class="profile-progress"><i style="width:${r.pct}%"></i></div><small>${esc(r.label)} · ${allCompleted()} von ${Levels.length} Missionen abgeschlossen</small></div><div class="profile-stats"><div><strong>${allCompleted()}</strong><span>Level gelöst</span></div><div><strong>${Levels.reduce((n,l)=>n+levelProgress(l.id).stars,0)}</strong><span>Sterne</span></div><div><strong>${saveData.xp}</strong><span>XP</span></div></div><button class="wide-btn" data-nav="levels">Missionen ansehen →</button></section>`;
 }
 function settingsHTML(){
- return `<section class="page-screen"><div class="page-head"><button class="back-btn" data-nav="home">←</button><div><div class="eyebrow">SYSTEM</div><h2>Einstellungen</h2></div></div><div class="settings-group"><label class="setting-row"><span><b>Animationen reduzieren</b><small>Weniger Bewegung und Effekte</small></span><input id="reducedMotion" type="checkbox" ${saveData.settings.reducedMotion?"checked":""}></label><label class="setting-row"><span><b>Soundeffekte</b><small>Kurzes Feedback bei Aktionen</small></span><input id="sound" type="checkbox" ${saveData.settings.sound?"checked":""}></label><label class="setting-row"><span><b>Rohre automatisch ausrichten</b><small>Neue Rohre drehen sich passend zu benachbarten offenen Anschlüssen</small></span><input id="autoConnectSetting" type="checkbox" ${saveData.settings.autoConnect?"checked":""}></label><label class="setting-row"><span><b>Alle Missionen freischalten</b><small>Sonst wird die nächste Mission erst nach der vorherigen frei</small></span><input id="unlockAll" type="checkbox" ${saveData.settings.unlockAll?"checked":""}></label></div><div class="settings-group"><h3>Spielstand</h3><button class="wide-btn" id="exportSave">Spielstand exportieren ↓</button><label class="wide-btn file-btn">Spielstand importieren ↑<input id="importSave" type="file" accept="application/json"></label><button class="wide-btn danger" id="resetAll">Gesamten Fortschritt zurücksetzen</button></div><p class="bottom-note">Hydra-Logic V2.6.0 · Läuft lokal ohne externe Bibliotheken. Mit levelbezogenem Bauteil-Inventar, Zwei-Phasen-Weiche, Splitter und Portalen.</p></section>`;
+ return `<section class="page-screen"><div class="page-head"><button class="back-btn" data-nav="home">←</button><div><div class="eyebrow">SYSTEM</div><h2>Einstellungen</h2></div></div><div class="settings-group"><label class="setting-row"><span><b>Animationen reduzieren</b><small>Weniger Bewegung und Effekte</small></span><input id="reducedMotion" type="checkbox" ${saveData.settings.reducedMotion?"checked":""}></label><label class="setting-row"><span><b>Soundeffekte</b><small>Kurzes Feedback bei Aktionen</small></span><input id="sound" type="checkbox" ${saveData.settings.sound?"checked":""}></label><label class="setting-row"><span><b>Rohre automatisch ausrichten</b><small>Neue Rohre drehen sich passend zu benachbarten offenen Anschlüssen</small></span><input id="autoConnectSetting" type="checkbox" ${saveData.settings.autoConnect?"checked":""}></label><label class="setting-row"><span><b>Alle Missionen freischalten</b><small>Sonst wird die nächste Mission erst nach der vorherigen frei</small></span><input id="unlockAll" type="checkbox" ${saveData.settings.unlockAll?"checked":""}></label></div><div class="settings-group"><h3>Spielstand</h3><button class="wide-btn" id="exportSave">Spielstand exportieren ↓</button><label class="wide-btn file-btn">Spielstand importieren ↑<input id="importSave" type="file" accept="application/json"></label><button class="wide-btn danger" id="resetAll">Gesamten Fortschritt zurücksetzen</button></div><p class="bottom-note">Hydra-Logic V2.7.0 · Läuft lokal ohne externe Bibliotheken. Mit levelbezogenem Bauteil-Inventar, Zwei-Phasen-Weiche, Splitter und Portalen.</p></section>`;
 }
 function bindCommon(){
  document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>show(b.dataset.nav));
@@ -170,9 +205,10 @@ function bindGame(){
  $("#resetBtn").onclick=()=>confirmModal("Mission neu starten","Alle aktuell platzierten Rohre dieses Levels entfernen?",()=>{placements.clear();history=[];selectedCell=null;lastResult=null;resetSwitchVerification();saveBoard();refreshGame();setFeedback("Raster zurückgesetzt.","Setze die Leitungen neu.")});
  $("#testBtn").onclick=runFlow;
  $("#hintBtn").onclick=showHint;
+ $("#infoBtn").onclick=toggleInfo;
  $("#modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")closeModal()};
 }
-function refreshGame(){const old=$("#board");if(!old)return;old.innerHTML=boardHTML();old.querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));document.querySelectorAll("[data-piece]").forEach(b=>{b.classList.toggle("active",b.dataset.piece===selectedType);const isErase=b.dataset.piece==="erase";const left=isErase?null:inventoryRemaining(b.dataset.piece);b.disabled=isErase?false:left===0;const count=b.querySelector("[data-count]");if(count)count.textContent=`${left}/${currentLevel.inventory[b.dataset.piece]||0}`;});const inv=$("#inventorySummary");if(inv)inv.textContent=inventorySummary();document.querySelectorAll("[data-switch-stage]").forEach(el=>{el.textContent=switchVerified.has(Number(el.dataset.switchStage))?"✓":"○"});$("#selectedLabel").textContent=selectedType==="erase"?"Entfernen":Engine.PIECES[selectedType].label;$("#rotationLabel").textContent=(rotation*90)+"°";const autoBtn=$("#autoConnectBtn");if(autoBtn){autoBtn.textContent=`AUTO ${saveData.settings.autoConnect?"AN":"AUS"}`;autoBtn.classList.toggle("on",!!saveData.settings.autoConnect);autoBtn.setAttribute("aria-pressed",String(!!saveData.settings.autoConnect));}refreshFlowState();saveBoard()}
+function refreshGame(){const old=$("#board");if(!old)return;old.innerHTML=boardHTML();old.querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));document.querySelectorAll("[data-piece]").forEach(b=>{b.classList.toggle("active",b.dataset.piece===selectedType);const isErase=b.dataset.piece==="erase";const left=isErase?null:inventoryRemaining(b.dataset.piece);b.disabled=isErase?false:left===0;const count=b.querySelector("[data-count]");if(count)count.textContent=`${left}/${currentLevel.inventory[b.dataset.piece]||0}`;});const inv=$("#inventorySummary");if(inv)inv.textContent=inventorySummary();document.querySelectorAll("[data-switch-stage]").forEach(el=>{el.textContent=switchVerified.has(Number(el.dataset.switchStage))?"✓":"○"});const sel=$("#selectedLabel");if(sel)sel.textContent=selectedType==="erase"?"Entfernen":Engine.PIECES[selectedType].label;$("#rotationLabel").textContent=(rotation*90)+"°";const autoBtn=$("#autoConnectBtn");if(autoBtn){autoBtn.textContent=`Auto ${saveData.settings.autoConnect?"an":"aus"}`;autoBtn.classList.toggle("on",!!saveData.settings.autoConnect);autoBtn.setAttribute("aria-pressed",String(!!saveData.settings.autoConnect));}refreshFlowState();saveBoard()}
 function tapCell(index){
  const x=index%currentLevel.cols,y=Math.floor(index/currentLevel.cols);
  const isFixed=currentLevel.sources.some(s=>s.x===x&&s.y===y)||currentLevel.targets.some(t=>t.x===x&&t.y===y)||(currentLevel.walls||[]).some(w=>w.x===x&&w.y===y)||(currentLevel.fixedPortals||[]).some(p=>p.x===x&&p.y===y);
@@ -200,9 +236,10 @@ function tapCell(index){
 function maxCompletedId(){return Levels.reduce((m,l)=>levelProgress(l.id).completed?Math.max(m,l.id):m,0)}
 function isUnlocked(id){return !!saveData.settings.unlockAll||id<=maxCompletedId()+1}
 function repairPortal(index){
- const ps=[...placements.entries()].filter(([,p])=>p.type==="portal"),k=Math.ceil(ps.length/2);
- if(k<2){setFeedback("Kein weiteres Paar vorhanden.","Setze mindestens drei Portale, um Portale einem anderen Paar zuzuordnen.");return}
- const piece=placements.get(index),old=piece.pairId,target=`P-${Number(pairLabel(old))%k+1}`;
+ const ps=[...placements.entries()].filter(([,p])=>p.type==="portal");
+ const ids=[...new Set(ps.map(([,p])=>p.pairId))].sort((x,y)=>Number(pairLabel(x))-Number(pairLabel(y)));
+ if(ids.length<2){setFeedback("Kein weiteres Paar vorhanden.","Setze mindestens drei Portale, um Portale einem anderen Paar zuzuordnen.");return}
+ const piece=placements.get(index),old=piece.pairId,target=ids[(ids.indexOf(old)+1)%ids.length];
  pushHistory();tactile("rotate");resetSwitchVerification();
  const mates=ps.filter(([i,p])=>i!==index&&p.pairId===target);
  if(mates.length>=2)mates[0][1].pairId=old;
@@ -273,7 +310,7 @@ function refreshFlowState(){
  else{$("#flowState").textContent=lastResult?"● FLUSS UNTERBROCHEN":"● BEREIT";$("#flowState").classList.remove("success");}
 }
 function setFeedback(a,b){const el=$("#gameFeedback");if(el)el.innerHTML=`<b>${esc(a)}</b> ${esc(b)}`}
-function showHint(){const hints=currentLevel.hints||[];hintIndex=Math.min(hintIndex,hints.length-1);hintsUsed=1;openModal(`HINWEIS ${hintIndex+1} / ${hints.length}`,hints[hintIndex],`<button class="action-btn" data-modal-close>Schließen</button>${hintIndex<hints.length-1?'<button class="action-btn primary" id="nextHint">Nächster Hinweis →</button>':''}`);$("#modalExtra").textContent="Hinweise senken die Sternewertung um einen Stern.";$("#nextHint")?.addEventListener("click",()=>{hintIndex=Math.min(hintIndex+1,hints.length-1);showHint()})}
+function showHint(){const hints=currentLevel.hints||[];hintIndex=Math.min(hintIndex,hints.length-1);hintsUsed=1;const hc=$("#hintCount");if(hc)hc.textContent=hintCountLabel();openModal(`HINWEIS ${hintIndex+1} / ${hints.length}`,hints[hintIndex],`<button class="action-btn" data-modal-close>Schließen</button>${hintIndex<hints.length-1?'<button class="action-btn primary" id="nextHint">Nächster Hinweis →</button>':''}`);$("#modalExtra").textContent="Hinweise senken die Sternewertung um einen Stern.";$("#nextHint")?.addEventListener("click",()=>{hintIndex=Math.min(hintIndex+1,hints.length-1);showHint()})}
 function openModal(title,body,actions){tactile("tap");if(!$("#modalBackdrop").classList.contains("show"))lastFocus=document.activeElement;$("#modalTitle").textContent=title;$("#modalBody").textContent=body;$("#modalBody").classList.remove("win-message");$("#modalExtra").textContent="";$("#modalActions").innerHTML=actions||'<button class="action-btn" data-modal-close>Schließen</button>';$("#modalBackdrop").classList.add("show");document.querySelectorAll("[data-modal-close]").forEach(b=>b.onclick=closeModal);$("#modalActions button")?.focus()}
 function closeModal(){$("#modalBackdrop")?.classList.remove("show");try{if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}catch(e){}lastFocus=null}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#modalBackdrop")?.classList.contains("show"))closeModal()});

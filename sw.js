@@ -1,8 +1,8 @@
-const CACHE="hydra-logic-v2.6.0";
+const CACHE="hydra-logic-v2.7.0";
 const ASSETS=["./","./index.html","./styles.css","./src/engine.js","./src/levels.js","./src/app.js","./manifest.json","./assets/hydra-icon.png"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("hydra-logic-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-// V2.6.0: Network-first für alle gleich-originären GET-Anfragen, Cache nur als Offline-Rückfall.
+// Seit V2.5.1: Network-first für alle gleich-originären GET-Anfragen, Cache nur als Offline-Rückfall.
 // So können nie Dateien verschiedener Versionen gemischt werden.
 self.addEventListener("fetch",event=>{
  if(event.request.method!=="GET")return;

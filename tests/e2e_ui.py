@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.6.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.7.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -80,13 +80,15 @@ with sync_playwright() as p:
     pg.evaluate("HydraLevels.find(l=>l.id===18).inventory.portal=4")  # Testaufbau: mehr Portale als im Level
     fresh(18);piece('portal');cell(1);cell(5);piece('portal');cell(9);
     labs=[pg.eval_on_selector(f'[data-cell="{i}"] text','e=>e.textContent') for i in (1,5,9)]
-    check('Portalbeschriftung 1,1,2',labs==['1','1','2'],labs);pg.click('#exitGame')
+    check('Portalbeschriftung 2,2,3 (Paar 1 ist fest)',labs==['2','2','3'],labs);pg.click('#exitGame')
     fresh(18);piece('portal')
     for i in (1,9,5,13):cell(i)   # falsche Reihenfolge: Paar 1 = (1,9), Paar 2 = (5,13)
     lab=lambda: [pg.eval_on_selector(f'[data-cell="{i}"] text','e=>e.textContent') for i in (1,5,9,13)]
-    check('Falsche Reihenfolge koppelt falsch',lab()==['1','2','1','2'],lab())
+    check('Falsche Reihenfolge koppelt falsch',lab()==['2','3','2','3'],lab())
     cell(9)
-    check('Antippen mit Portal-Werkzeug koppelt um',lab()==['1','1','2','2'],lab());pg.click('#exitGame')
+    check('Antippen mit Portal-Werkzeug koppelt um',lab()==['2','2','3','3'],lab())
+    fixed=[pg.eval_on_selector(f'[data-cell="{i}"] text','e=>e.textContent') for i in (26,46)]
+    check('Festes Paar bleibt beim Umkoppeln unverändert',fixed==['1','1'],fixed);pg.click('#exitGame')
     # A2: Import-Roundtrip
     save={'version':2,'xp':1180,'levels':{'1':{'completed':True,'stars':3,'bestPieces':3,'board':[]},'7':{'completed':True,'stars':3,'bestPieces':6,'board':[],'boardVersion':2},'8':{'completed':True,'stars':3,'bestPieces':5,'board':[],'boardVersion':3,'switchVerifiedBranches':[0,1]},'17':{'completed':True,'stars':3,'bestPieces':12,'board':[{'index':2,'type':'straight','rotation':0}]}},'settings':{'reducedMotion':False,'sound':False,'autoConnect':True,'unlockAll':True}}
     pg.evaluate("s=>localStorage.setItem('hydra-logic-v2-save',s)",json.dumps(save));pg.reload();pg.wait_for_selector('.home-screen')
@@ -114,7 +116,7 @@ with sync_playwright() as p:
         s=[r for r in rows if r[0]==w];print(f'   Zellgröße bei {w}px: min {min(x[2] for x in s)}px, <44px in {sum(1 for x in s if x[2]<44)}/20 Leveln')
         check(f'Kein horizontaler Überlauf bei {w}px',not any(x[3] for x in s))
     pg.set_viewport_size({'width':390,'height':844});pg.click('[data-level="19"]');pg.wait_for_selector('.board')
-    sz=pg.evaluate("()=>{const r=s=>{const b=document.querySelector(s).getBoundingClientRect();return Math.round(b.width)+'x'+Math.round(b.height)};return {rot:r('.mini-rotate'),auto:r('.auto-connect')}}");print('   Touch-Ziele',sz)
+    sz=pg.evaluate("()=>{const r=s=>{const b=document.querySelector(s).getBoundingClientRect();return Math.round(b.width)+'x'+Math.round(b.height)};return {rot:r('#rotateBtn'),auto:r('.auto-connect')}}");print('   Touch-Ziele',sz)
     # Escape schließt Modal
     pg.click('#hintBtn');pg.keyboard.press('Escape');check('Escape schließt Dialog',not pg.is_visible('#modalBackdrop.show'))
     pg.click('#exitGame')

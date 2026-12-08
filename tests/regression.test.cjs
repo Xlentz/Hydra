@@ -1,4 +1,4 @@
-// Regressionstests zu den Befunden des Audits (V2.5.0 -> V2.6.0)
+// Regressionstests zu den Befunden des Audits (V2.5.0 -> V2.7.0)
 const assert = require('node:assert/strict');
 const fs = require('fs');
 require('../src/engine.js'); require('../src/levels.js');
@@ -85,10 +85,13 @@ assert.ok(!/completed=false/.test(app.slice(app.indexOf('boardNeedsMigration){')
   const l19 = lvl(19);
   assert.equal(enumerate(l19, { cap: 50 }).count, 1, 'Level 19 ist eindeutig lösbar');
   assert.equal(enumerate(lvl(17), { cap: 50 }).count, 2, 'Level 17 hat genau zwei Lösungen');
+  assert.equal(enumerate(lvl(18), { cap: 50 }).count, 1, 'Level 18 ist eindeutig lösbar');
+  const app2 = fs.readFileSync('src/app.js', 'utf8');
+  assert.ok(/function portalSVG\(/.test(app2) && /if\(piece\.type==="portal"\)return portalSVG/.test(app2), 'Portale nutzen einen eigenen Renderer ohne Rohrstummel');
   const fp = l19.fixedPortals[0], m = new Map(); m.set(E.indexOf(fp.x, fp.y, l19.cols), { type: 'straight', rotation: 0 });
   assert.ok(E.simulate(l19, m).errors.some(e => /festes Portal/.test(e)), 'Teile auf festen Portalen werden abgelehnt');
   const bad = { ...l19, fixedPortals: [l19.fixedPortals[0]] };
   assert.equal(E.validateLevel(bad).valid, false, 'unvollständiges festes Paar wird erkannt');
   assert.equal(E.withFixed(l19, new Map()).size, 4);
 }
-console.log('PASS V2.6.0: Regressionstests zu A1–A3, B1–B8, C1–C5 bestanden.');
+console.log('PASS V2.7.0: Regressionstests zu A1–A3, B1–B8, C1–C5 bestanden.');

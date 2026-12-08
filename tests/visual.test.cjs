@@ -1,14 +1,13 @@
+// Rohrgrafik-Standard „Technische Leitwarte“ (freigegeben mit V2.7.0)
 const fs = require('fs');
 const app = fs.readFileSync('src/app.js', 'utf8');
 const css = fs.readFileSync('styles.css', 'utf8');
-if (!app.includes('function pipeBasePath(')) throw new Error('pipeBasePath fehlt');
-if (!app.includes('class="pipe-inner" d="${d}"')) throw new Error('Gemeinsamer Rohr-Innenkanal fehlt');
-if (!app.includes('class="pipe-edge-light" d="${edgeA}"')) throw new Error('Helle erste Außenkante fehlt');
-if (!app.includes('class="pipe-edge-light-soft" d="${edgeB}"')) throw new Error('Helle zweite Außenkante fehlt');
 const fn = app.slice(app.indexOf('function pipeBasePath('), app.indexOf('function directedPath('));
-if (!fn.includes('const edgeA=(type==="straight")?"M0 42H100"')) throw new Error('Gerade Rohrkante entspricht nicht dem freigegebenen Profil');
-if (!fn.includes('const edgeB=(type==="straight")?"M0 58H100"')) throw new Error('Zweite Gerade Rohrkante fehlt');
-if (fn.includes('valve') || fn.includes('Ventil')) throw new Error('Ventilgrafik ist noch vorhanden');
-if (!css.includes('.pipe-edge-light{stroke:#f7fcff;stroke-width:2.8')) throw new Error('Helle Rohrkante nicht gestaltet');
-if (!css.includes('.pipe-metal{stroke-width:21')) throw new Error('Gemeinsame Rohrwandstärke fehlt');
-console.log('PASS: freigegebener gemeinsamer Rohrgrafikstandard unverändert; Ventildarstellung entfernt.');
+for (const layer of ['pipe-metal-shadow', 'pipe-rim', 'pipe-metal', 'pipe-sheen', 'pipe-inner'])
+  if (!fn.includes(`class="${layer}" d="\${d}"`)) throw new Error('Rohrschicht fehlt: ' + layer);
+if (!fn.includes('const channel=active&&(type==="straight"||type==="elbow")?"var(--flow)":"#091421"')) throw new Error('Leuchtender Kanal im Fluss fehlt');
+for (const rule of ['.gs .board .cell .pipe-rim{stroke:#2c4058;stroke-width:28}', '.gs .board .cell .pipe-metal{stroke:#7e97b1;stroke-width:22;filter:none}', '.gs .board .cell .pipe-inner{stroke-width:11}'])
+  if (!css.includes(rule)) throw new Error('Rohrstil fehlt: ' + rule);
+if (!app.includes('function portalSVG(') || !app.includes('const WALL_SVG=')) throw new Error('Portal- oder Hindernisgrafik fehlt');
+if (/valve|Ventil/.test(fn)) throw new Error('Ventilgrafik ist noch vorhanden');
+console.log('PASS: Rohr-, Portal- und Hindernisgrafik nach freigegebenem Leitwarten-Standard.');

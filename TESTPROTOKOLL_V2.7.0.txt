@@ -1,0 +1,11 @@
+Hydra-Logic V2.7.0 – Testprotokoll
+
+npm test: alle Gruppen PASS (engine, ui, visual, balance, startup, special-levels, campaign, regression, levelcheck, build-check).
+E2E (Chromium, Playwright, iPhone-Viewport 390x844; index.html und Standalone): alle Checks PASS (Freischaltung, Sterne, Level 10, Weiche,
+ Portale und Umkoppeln, Level 17/18/19 per Oberfläche gelöst, Import/Migration, kein Seitenüberlauf, Escape, keine Konsolenfehler).
+Layout-Messung (alle 20 Level):
+ - 390x844: Aktionsleiste endet bei max. 814 px (Median 746 px); Feldgröße 39–52 px, unter 44 px nur in Level 19 und 20.
+ - 320 px Breite: Feldgröße min. 31 px, kein seitlicher Überlauf; „Aufgabe“ erscheint dort nur als Symbol. Bei 568 px Höhe muss gescrollt werden.
+Sichtprüfung per Screenshot: Level 19 (in Arbeit und gelöst), Level 8.
+
+Nicht geprüft: echtes iPhone/Safari (WebKit), Darstellung der Systemschriften auf iOS, Höhe im installierten PWA-Modus, Haptik/Sound.

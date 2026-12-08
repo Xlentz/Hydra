@@ -1950,17 +1950,16 @@ const levels = [
     "sector": "Raumversetzung",
     "difficulty": "Mittel",
     "inventory": {
-      "straight": 2,
-      "elbow": 2,
-      "portal": 2
+      "straight": 5,
+      "elbow": 2
     },
     "cols": 8,
     "rows": 6,
-    "description": "Eine durchgehende Sperrwand trennt Quelle und Senke. Setze dein erstes Portalpaar und lenke den Strom danach zur Senke.",
+    "description": "Eine durchgehende Sperrwand trennt Quelle und Senke. Ein fest eingebautes Portalpaar überbrückt sie – aber nur, wenn du es aus der richtigen Richtung betrittst.",
     "sources": [
       {
         "x": 0,
-        "y": 2,
+        "y": 5,
         "id": "A",
         "color": "#19e5ff",
         "out": 1
@@ -1969,7 +1968,7 @@ const levels = [
     "targets": [
       {
         "x": 7,
-        "y": 4,
+        "y": 1,
         "id": "A",
         "color": "#19e5ff",
         "entry": 3
@@ -2001,39 +2000,37 @@ const levels = [
         "y": 5
       }
     ],
-    "par": 6,
+    "par": 7,
     "xp": 880,
     "hints": [
-      "Die Sperrwand trennt Quelle und Senke vollständig. Nur ein Portalpaar überbrückt sie.",
-      "Setze ein Portal vor die Wand und das zweite dahinter. Der Strom tritt am zweiten Portal in derselben Richtung aus, in der er eingetreten ist.",
-      "Die Senke liegt zwei Reihen tiefer: Nach dem Austritt brauchst du einen Bogen nach unten, ein senkrechtes Rohr und einen Bogen nach rechts."
+      "Die Sperrwand trennt Quelle und Senke vollständig. Nur das fest eingebaute Portalpaar verbindet beide Seiten.",
+      "Der Strom verlässt das zweite Portal in derselben Richtung, in der er das erste betreten hat. Überlege zuerst, in welche Richtung er hinter der Wand weiterlaufen muss.",
+      "Führe die Leitung von unten in das linke Portal. Hinter der Wand steigt sie drei Felder auf und biegt dann nach rechts in die Senke ab."
     ],
     "solution": [
       {
         "x": 1,
-        "y": 2,
+        "y": 5,
         "type": "straight",
         "rotation": 0
       },
       {
         "x": 2,
-        "y": 2,
-        "type": "portal",
-        "rotation": 0,
-        "pairId": "P-1"
+        "y": 5,
+        "type": "elbow",
+        "rotation": 3
       },
       {
-        "x": 5,
-        "y": 2,
-        "type": "portal",
-        "rotation": 0,
-        "pairId": "P-1"
+        "x": 2,
+        "y": 4,
+        "type": "straight",
+        "rotation": 1
       },
       {
         "x": 6,
-        "y": 2,
-        "type": "elbow",
-        "rotation": 2
+        "y": 4,
+        "type": "straight",
+        "rotation": 1
       },
       {
         "x": 6,
@@ -2043,12 +2040,30 @@ const levels = [
       },
       {
         "x": 6,
-        "y": 4,
+        "y": 2,
+        "type": "straight",
+        "rotation": 1
+      },
+      {
+        "x": 6,
+        "y": 1,
         "type": "elbow",
-        "rotation": 0
+        "rotation": 1
       }
     ],
-    "boardVersion": 1
+    "boardVersion": 2,
+    "fixedPortals": [
+      {
+        "x": 2,
+        "y": 3,
+        "pairId": "P-1"
+      },
+      {
+        "x": 6,
+        "y": 5,
+        "pairId": "P-1"
+      }
+    ]
   },
   {
     "id": 19,
