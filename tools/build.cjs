@@ -1,6 +1,6 @@
 // Erzeugt aus den Quelldateien alle abgeleiteten Dateien.
 // Quellen: index.html, styles.css, src/engine.js, src/app.js, levels/pack-*.json.
-// Abgeleitet: src/levels.js (Level-Bundle) und die Standalone-HTML.
+// Abgeleitet: src/levels.js (Level-Bundle), src/build-info.js und version.json (Build-Kennung) sowie die Standalone-HTML.
 //   node tools/build.cjs          -> schreibt Standalone-HTML und Level-JSONs
 //   node tools/build.cjs --check  -> bricht mit Fehler ab, wenn abgeleitete Dateien veraltet sind
 const fs = require('fs'), path = require('path');
@@ -22,15 +22,37 @@ allLevels.forEach((l, i) => { if (l.id !== i + 1) throw new Error(`Level-IDs mü
 chapters.forEach((c, i) => { if (c.chapter !== i + 1) throw new Error(`Kapitelnummern müssen lückenlos ab 1 laufen (${packs[i].file}).`); });
 const levelsJs = '(function(root){\n"use strict";\n// GENERIERT aus levels/*.json durch tools/build.cjs – nicht von Hand bearbeiten.\nconst levels = ' + JSON.stringify(allLevels, null, 2) + ';\nroot.HydraLevels = Object.freeze(levels);\nroot.HydraChapters = Object.freeze(' + JSON.stringify(chapters) + ');\n})(typeof window !== "undefined" ? window : globalThis);\n';
 const levelsSource = levelsJs;
-let html = read('index.html');
+// --- Build-Kennung: Hash über alle ausgelieferten Quellen. Jede Änderung ergibt eine neue Kennung,
+// an der die installierte App erkennt, dass sie neu laden muss (version.json vs. src/build-info.js).
+const crypto = require('crypto');
+const hash = crypto.createHash('sha256');
+// index.html wird ohne Versionsmarken gehasht (die Marken leiten sich aus dem Hash ab).
+const indexSource = read('index.html').replace(/\?v=[0-9a-f]+/g, '');
+for (const part of [indexSource, read('styles.css'), read('src/engine.js'), levelsJs, read('src/app.js'), read('sw.js'), read('manifest.json')]) hash.update(part);
+hash.update(fs.readFileSync(path.join(root, 'assets/hydra-icon.png')));
+const BUILD = hash.digest('hex').slice(0, 10);
+const buildInfoJs = `// GENERIERT durch tools/build.cjs – nicht von Hand bearbeiten.\n(function(root){root.HydraBuild=Object.freeze(${JSON.stringify({ version: V, build: BUILD })});})(typeof window !== "undefined" ? window : globalThis);\n`;
+const versionJson = JSON.stringify({ version: V, build: BUILD }, null, 2) + '\n';
+// Versionsmarken (?v=<Build>) an Stylesheet und Skripten: jede Version hat eigene Adressen,
+// daher kann weder Browser-Cache noch Server-Cache eine alte Datei an eine neue Seite ausliefern.
+const indexOut = indexSource
+  .replace(/<link rel="stylesheet" href="styles\.css">/, `<link rel="stylesheet" href="styles.css?v=${BUILD}">`)
+  .replace(/<script src="(src\/[a-z-]+\.js)"><\/script>/g, (m, f) => `<script src="${f}?v=${BUILD}"></script>`);
+let html = indexSource;
 const swap = (from, to) => { if (!html.includes(from)) throw new Error('Build: Marker fehlt: ' + from); html = html.replace(from, () => to); };
 swap('<link rel="stylesheet" href="styles.css">', '<style>\n' + read('styles.css') + '\n</style>');
+swap('<script src="src/build-info.js"></script>', '<script>\n' + buildInfoJs + '</script>');
 for (const f of ['engine', 'levels', 'app']) swap(`<script src="src/${f}.js"></script>`, '<script>\n' + (f === 'levels' ? levelsSource : read(`src/${f}.js`)) + '\n</script>');
 html = html.replace(/<link rel="manifest"[^>]*>\n?/, '');
 html = html.replace(/href="assets\/hydra-icon\.png"/g, `href="${icon}"`);
 const out = {
   'src/levels.js': levelsJs,
-  [`Hydra-Logic_V${V}_Standalone.html`]: html
+  'src/build-info.js': buildInfoJs,
+  'index.html': indexOut,
+  [`Hydra-Logic_V${V}_Standalone.html`]: html,
+  // version.json IMMER zuletzt schreiben (und beim Hochladen zuletzt veröffentlichen):
+  // Sie signalisiert der installierten App, dass alle anderen Dateien bereitliegen.
+  'version.json': versionJson
 };
 let stale = [];
 for (const [file, content] of Object.entries(out)) {

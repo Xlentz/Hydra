@@ -1,14 +1,21 @@
-# Hydra-Logic V2.7.0
+# Hydra-Logic V2.7.1
 
 Rohr-Puzzle über gerichtete Energieflüsse, 20 Level, lokal spielbar (iPhone-optimiert), ohne externe Bibliotheken.
 
 ## Starten
 - `index.html` im Browser öffnen oder über einen lokalen/gehosteten Webserver ausliefern (dann ist der Service Worker aktiv und die App offline spielbar).
-- `Hydra-Logic_V2.7.0_Standalone.html` ist eine einzelne Datei mit allem eingebettet.
+- `Hydra-Logic_V2.7.1_Standalone.html` ist eine einzelne Datei mit allem eingebettet.
+
+## Veröffentlichen (Online-Version und installierte App)
+1. `npm run build` – erzeugt u. a. `index.html` mit Versionsmarken (`?v=<Build>`) und `version.json`.
+2. Alle Dateien hochladen, **`version.json` zuletzt**. Sie signalisiert der installierten App, dass der neue Stand vollständig bereitliegt.
+3. Die installierte App (PWA) prüft beim Start, bei jeder Rückkehr in die App, wenn wieder Netz da ist, und alle 15 Minuten, ob `version.json` eine neue Build-Kennung meldet. Dann lädt sie automatisch neu, während einer Mission erst beim Verlassen. Ohne Netz startet die zuletzt geladene Version.
+4. In den Einstellungen stehen Version und Build-Kennung; dort gibt es auch „Nach Update suchen“.
+5. Optional: `python3 tests/e2e_update.py` prüft den kompletten Update-Ablauf über einen lokalen Webserver.
 
 ## Entwicklung
 - Quellen: `index.html`, `styles.css`, `src/engine.js`, `src/app.js` und die Level-Pakete in `levels/`.
-- Generiert (nie von Hand ändern): `src/levels.js` und die Standalone-HTML – `npm run build`.
+- Generiert (nie von Hand ändern): `src/levels.js`, `src/build-info.js`, `version.json`, die Versionsmarken in `index.html` und die Standalone-HTML – `npm run build`.
 - `npm run levelcheck` prüft alle Level (Referenzlösung, Inventar, Texte, XP, Lösungsanzahl per Solver).
 - Neue Level: siehe `docs/LEVEL-AUTHORING.md`.
 - `npm test` führt alle Node-Tests aus und prüft, dass die abgeleiteten Dateien aktuell sind.

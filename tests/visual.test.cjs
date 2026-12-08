@@ -1,4 +1,4 @@
-// Rohrgrafik-Standard „Technische Leitwarte“ (freigegeben mit V2.7.0)
+// Rohrgrafik-Standard „Technische Leitwarte“ (freigegeben mit V2.7.1)
 const fs = require('fs');
 const app = fs.readFileSync('src/app.js', 'utf8');
 const css = fs.readFileSync('styles.css', 'utf8');

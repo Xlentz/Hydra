@@ -1,4 +1,4 @@
-// Regressionstests zu den Befunden des Audits (V2.5.0 -> V2.7.0)
+// Regressionstests zu den Befunden des Audits (V2.5.0 -> V2.7.1)
 const assert = require('node:assert/strict');
 const fs = require('fs');
 require('../src/engine.js'); require('../src/levels.js');
@@ -62,7 +62,7 @@ assert.ok(!/Jede Route benötigt vor und nach dem Portal eine Gerade/.test(lvl(1
 for (let i = 1; i < L.length; i++) assert.ok(L[i].xp > L[i - 1].xp, `XP-Kurve bricht bei Level ${L[i].id}`);
 // Struktur: CSS-Quelle, Service Worker, Versionen
 const html = fs.readFileSync('index.html', 'utf8'), app = fs.readFileSync('src/app.js', 'utf8'), pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-assert.ok(html.includes('<link rel="stylesheet" href="styles.css">') && !/<style>[^<]*\.pipe/.test(html), 'styles.css ist die einzige CSS-Quelle');
+assert.ok(/<link rel="stylesheet" href="styles\.css(\?v=[0-9a-f]+)?">/.test(html) && !/<style>[^<]*\.pipe/.test(html), 'styles.css ist die einzige CSS-Quelle');
 assert.ok(html.includes('apple-touch-icon'));
 assert.ok(app.includes('serviceWorker.register'), 'Service Worker wird registriert');
 assert.ok(fs.readFileSync('sw.js', 'utf8').includes(`hydra-logic-v${pkg.version}`), 'SW-Cache-Version = Paketversion');
@@ -94,4 +94,13 @@ assert.ok(!/completed=false/.test(app.slice(app.indexOf('boardNeedsMigration){')
   assert.equal(E.validateLevel(bad).valid, false, 'unvollständiges festes Paar wird erkannt');
   assert.equal(E.withFixed(l19, new Map()).size, 4);
 }
-console.log('PASS V2.7.0: Regressionstests zu A1–A3, B1–B8, C1–C5 bestanden.');
+// Automatische Updates: Versionsmarken, Build-Kennung und Update-Prüfung
+{
+  const ver = JSON.parse(fs.readFileSync('version.json', 'utf8'));
+  assert.ok(/^[0-9a-f]{10}$/.test(ver.build) && ver.version === pkg.version, 'version.json mit Build-Kennung');
+  assert.ok(fs.readFileSync('src/build-info.js', 'utf8').includes(ver.build), 'build-info.js passt zu version.json');
+  for (const f of ['styles.css', 'src/engine.js', 'src/levels.js', 'src/build-info.js', 'src/app.js']) assert.ok(html.includes(`${f}?v=${ver.build}`), 'Versionsmarke fehlt: ' + f);
+  assert.ok(/checkForUpdate/.test(app) && /visibilitychange/.test(app) && /updateViaCache:"none"/.test(app), 'Update-Prüfung beim Zurückkehren');
+  assert.ok(/cache:"no-cache"/.test(fs.readFileSync('sw.js', 'utf8')), 'Service Worker fragt den Server immer nach dem aktuellen Stand');
+}
+console.log('PASS V2.7.1: Regressionstests zu A1–A3, B1–B8, C1–C5 bestanden.');

@@ -1,0 +1,14 @@
+Hydra-Logic V2.7.1 – Testprotokoll
+
+npm test: alle Gruppen PASS (inkl. neuer Regressionstests für Versionsmarken, Build-Kennung, Update-Prüfung und Service Worker).
+
+Update-Test (tests/e2e_update.py; lokaler Webserver, Chromium mit Service Worker), 8 von 8 Läufen bestanden:
+ - Neue Veröffentlichung, App kehrt in den Vordergrund zurück -> neue Version wird automatisch geladen, Hinweis „Aktualisiert“
+ - Veröffentlichung während einer Mission -> Mission läuft weiter, Hinweis „Update verfügbar“, Laden beim Verlassen; begonnene Mission gespeichert
+ - Offline-Start -> zuletzt geladene Version startet aus dem Offline-Speicher
+ - Ohne neue Version -> kein Neuladen; keine Laufzeitfehler
+ Hinweis: Vor den letzten Korrekturen schlug der Test in 1 von 6 Läufen fehl (alte Startseite nach Update). Ursache: version.json wurde vor index.html geschrieben bzw. eine zwischengespeicherte Startseite kam zurück. Behoben durch version.json als letzte Datei und Laden über index.html?v=<Kennung>; danach 8 von 8 Läufen bestanden.
+
+Umstiegs-Test 2.7.0 -> 2.7.1 (lokaler Webserver): Nach einmaligem Schließen und Öffnen läuft 2.7.1, Spielstand erhalten.
+
+Nicht geprüft: echtes iPhone/Safari (WebKit) als installierte App; Verhalten des tatsächlichen Webhosters (Cache-Dauer von index.html, CDN). Falls der Hoster index.html länger zwischenspeichert, kann der einmalige Umstieg von 2.7.0 erst nach Ablauf dieser Cache-Dauer greifen.

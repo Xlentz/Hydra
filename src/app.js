@@ -27,7 +27,33 @@ function tactile(kind="tap"){
  try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;audioContext=audioContext||new AudioCtx();if(audioContext.state==="suspended")audioContext.resume();const now=audioContext.currentTime;const notes=kind==="success"?[660,880,1100]:kind==="error"?[180,130]:kind==="rotate"?[420]:kind==="place"?[520,720]:[360];notes.forEach((freq,i)=>{const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type="sine";osc.frequency.setValueAtTime(freq,now+i*.075);gain.gain.setValueAtTime(.0001,now+i*.075);gain.gain.exponentialRampToValueAtTime(.055,now+i*.075+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+i*.075+.12);osc.connect(gain);gain.connect(audioContext.destination);osc.start(now+i*.075);osc.stop(now+i*.075+.13)})}catch(e){}
 }
 
-function show(viewName){if(view!==viewName)tactile("tap");view=viewName;render()}
+const BUILD=window.HydraBuild||{version:"dev",build:"dev"},UPDATE_KEY="hydra-update-attempt";
+let pendingUpdate=null,swReg=null,lastUpdateCheck=0;
+function canUpdate(){return /^https?:$/.test(location.protocol)}
+async function checkForUpdate(manual){
+ if(!canUpdate())return false;
+ const now=Date.now();if(!manual&&now-lastUpdateCheck<3000)return false;lastUpdateCheck=now;
+ try{
+  const r=await fetch(`version.json?t=${now}`,{cache:"no-store"});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const v=await r.json();
+  if(!v||!v.build||v.build===BUILD.build){if(manual)toast("Aktuell",`Du nutzt bereits die neueste Version (${BUILD.version}).`);return false}
+  pendingUpdate=v;
+  if(view==="game")toast("Update verfügbar",`Version ${v.version} wird geladen, sobald du die Mission verlässt.`);
+  else applyUpdate();
+  return true;
+ }catch(e){if(manual)toast("Keine Verbindung","Nach Updates kann nur online gesucht werden.");return false}
+}
+async function applyUpdate(){
+ if(!pendingUpdate)return;
+ try{const last=JSON.parse(sessionStorage.getItem(UPDATE_KEY)||"null");if(last&&last.build===pendingUpdate.build&&Date.now()-last.t<60000)return;sessionStorage.setItem(UPDATE_KEY,JSON.stringify({build:pendingUpdate.build,t:Date.now()}))}catch(e){}
+ try{if(swReg)await Promise.race([swReg.update(),new Promise(r=>setTimeout(r,3000))])}catch(e){}
+ // Neue Adresse statt reload(): Kein Browser-, Server- oder CDN-Cache kann eine alte Startseite liefern.
+ location.replace(`${location.pathname}?v=${encodeURIComponent(pendingUpdate.build)}`);
+}
+// Versionsmarke nach einem Update wieder aus der Adresszeile entfernen.
+try{if(/[?&]v=/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
+function show(viewName){if(view!==viewName)tactile("tap");view=viewName;render();if(pendingUpdate&&viewName!=="game")applyUpdate()}
 function render(){
  document.body.dataset.view=view;
  const root=$("#app");
@@ -55,7 +81,7 @@ function homeHTML(){
  <div class="home-progress" aria-label="Kampagnenfortschritt"><div class="home-progress-head"><span>KAMPAGNENFORTSCHRITT</span><b>${progress}%</b></div><div class="home-progress-track"><i style="width:${progress}%"></i></div></div>
  <div class="home-stats"><div><strong>${allCompleted()}<small>/${Levels.length}</small></strong><span>Level gelöst</span></div><div><strong>${saveData.xp.toLocaleString("de-DE")}</strong><span>Erfahrungspunkte</span></div><div><strong>${progress}%</strong><span>Fortschritt</span></div></div>
  <div class="menu-grid"><button class="menu-card" data-nav="levels"><span class="menu-icon">▦</span><strong>Level auswählen</strong><small>${Levels.length} Missionen verfügbar</small></button><button class="menu-card" data-nav="profile"><span class="menu-icon">◈</span><strong>Dein Fortschritt</strong><small>XP und Erfolge</small></button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.7.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.7.1</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -178,7 +204,7 @@ function profileHTML(){const r=rankInfo(saveData.xp);
  return `<section class="page-screen"><div class="page-head"><button class="back-btn" data-nav="home">←</button><div><div class="eyebrow">PERSÖNLICHER STATUS</div><h2>Dein Fortschritt</h2></div></div><div class="profile-hero"><div class="profile-level">${esc(r.name.toUpperCase())}</div><strong>${saveData.xp.toLocaleString("de-DE")} <small>XP</small></strong><div class="profile-progress"><i style="width:${r.pct}%"></i></div><small>${esc(r.label)} · ${allCompleted()} von ${Levels.length} Missionen abgeschlossen</small></div><div class="profile-stats"><div><strong>${allCompleted()}</strong><span>Level gelöst</span></div><div><strong>${Levels.reduce((n,l)=>n+levelProgress(l.id).stars,0)}</strong><span>Sterne</span></div><div><strong>${saveData.xp}</strong><span>XP</span></div></div><button class="wide-btn" data-nav="levels">Missionen ansehen →</button></section>`;
 }
 function settingsHTML(){
- return `<section class="page-screen"><div class="page-head"><button class="back-btn" data-nav="home">←</button><div><div class="eyebrow">SYSTEM</div><h2>Einstellungen</h2></div></div><div class="settings-group"><label class="setting-row"><span><b>Animationen reduzieren</b><small>Weniger Bewegung und Effekte</small></span><input id="reducedMotion" type="checkbox" ${saveData.settings.reducedMotion?"checked":""}></label><label class="setting-row"><span><b>Soundeffekte</b><small>Kurzes Feedback bei Aktionen</small></span><input id="sound" type="checkbox" ${saveData.settings.sound?"checked":""}></label><label class="setting-row"><span><b>Rohre automatisch ausrichten</b><small>Neue Rohre drehen sich passend zu benachbarten offenen Anschlüssen</small></span><input id="autoConnectSetting" type="checkbox" ${saveData.settings.autoConnect?"checked":""}></label><label class="setting-row"><span><b>Alle Missionen freischalten</b><small>Sonst wird die nächste Mission erst nach der vorherigen frei</small></span><input id="unlockAll" type="checkbox" ${saveData.settings.unlockAll?"checked":""}></label></div><div class="settings-group"><h3>Spielstand</h3><button class="wide-btn" id="exportSave">Spielstand exportieren ↓</button><label class="wide-btn file-btn">Spielstand importieren ↑<input id="importSave" type="file" accept="application/json"></label><button class="wide-btn danger" id="resetAll">Gesamten Fortschritt zurücksetzen</button></div><p class="bottom-note">Hydra-Logic V2.7.0 · Läuft lokal ohne externe Bibliotheken. Mit levelbezogenem Bauteil-Inventar, Zwei-Phasen-Weiche, Splitter und Portalen.</p></section>`;
+ return `<section class="page-screen"><div class="page-head"><button class="back-btn" data-nav="home">←</button><div><div class="eyebrow">SYSTEM</div><h2>Einstellungen</h2></div></div><div class="settings-group"><label class="setting-row"><span><b>Animationen reduzieren</b><small>Weniger Bewegung und Effekte</small></span><input id="reducedMotion" type="checkbox" ${saveData.settings.reducedMotion?"checked":""}></label><label class="setting-row"><span><b>Soundeffekte</b><small>Kurzes Feedback bei Aktionen</small></span><input id="sound" type="checkbox" ${saveData.settings.sound?"checked":""}></label><label class="setting-row"><span><b>Rohre automatisch ausrichten</b><small>Neue Rohre drehen sich passend zu benachbarten offenen Anschlüssen</small></span><input id="autoConnectSetting" type="checkbox" ${saveData.settings.autoConnect?"checked":""}></label><label class="setting-row"><span><b>Alle Missionen freischalten</b><small>Sonst wird die nächste Mission erst nach der vorherigen frei</small></span><input id="unlockAll" type="checkbox" ${saveData.settings.unlockAll?"checked":""}></label></div><div class="settings-group"><h3>Spielstand</h3><button class="wide-btn" id="exportSave">Spielstand exportieren ↓</button><label class="wide-btn file-btn">Spielstand importieren ↑<input id="importSave" type="file" accept="application/json"></label><button class="wide-btn danger" id="resetAll">Gesamten Fortschritt zurücksetzen</button></div>${canUpdate()?`<button class="wide-btn" id="checkUpdate">Nach Update suchen</button>`:""}<p class="bottom-note">Hydra-Logic V${esc(BUILD.version)} · Build ${esc(BUILD.build)}${canUpdate()?" · Updates werden automatisch geladen":" · Einzeldatei ohne automatische Updates"}. Läuft ohne externe Bibliotheken.</p></section>`;
 }
 function bindCommon(){
  document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>show(b.dataset.nav));
@@ -324,6 +350,7 @@ function showWin(stars,count){
  $("#nextLevel").onclick=()=>{closeModal();const next=Levels.find(l=>l.id>currentLevel.id);if(next)startLevel(next.id);else show("levels")}
 }
 function bindSettings(){
+ const cu=$("#checkUpdate");if(cu)cu.onclick=()=>checkForUpdate(true);
  $("#reducedMotion").onchange=e=>{saveData.settings.reducedMotion=e.target.checked;persist();document.documentElement.classList.toggle("reduce-motion",e.target.checked);}
  $("#sound").onchange=e=>{saveData.settings.sound=e.target.checked;persist();if(e.target.checked)tactile("success")};
  $("#unlockAll").onchange=e=>{saveData.settings.unlockAll=e.target.checked;persist()};
@@ -334,5 +361,14 @@ function bindSettings(){
 }
 if(saveData.settings.reducedMotion)document.documentElement.classList.add("reduce-motion");
 render();
-if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(()=>{})})}
+// --- Automatische Updates (V2.7.1): version.json gegen den laufenden Build vergleichen und bei Abweichung neu laden.
+if("serviceWorker" in navigator&&canUpdate()){navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>{swReg=r}).catch(()=>{})}
+if(canUpdate()){
+ window.addEventListener("load",()=>setTimeout(()=>checkForUpdate(false),1200));
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkForUpdate(false)});
+ window.addEventListener("pageshow",e=>{if(e.persisted)checkForUpdate(false)});
+ window.addEventListener("online",()=>checkForUpdate(false));
+ setInterval(()=>{if(document.visibilityState==="visible")checkForUpdate(false)},15*60*1000);
+}
+try{const done=JSON.parse(sessionStorage.getItem(UPDATE_KEY)||"null");if(done&&done.build===BUILD.build){sessionStorage.removeItem(UPDATE_KEY);setTimeout(()=>toast("Aktualisiert",`Hydra-Logic läuft jetzt in Version ${BUILD.version}.`),400)}}catch(e){}
 })();
