@@ -82,7 +82,7 @@ function homeHTML(){
  <div class="home-progress" aria-label="Kampagnenfortschritt"><div class="home-progress-head"><span>KAMPAGNENFORTSCHRITT</span><b>${progress}%</b></div><div class="home-progress-track"><i style="width:${progress}%"></i></div></div>
  <div class="home-stats"><div><strong>${allCompleted()}<small>/${Levels.length}</small></strong><span>Level gelöst</span></div><div><strong>${saveData.xp.toLocaleString("de-DE")}</strong><span>Erfahrungspunkte</span></div><div><strong>${progress}%</strong><span>Fortschritt</span></div></div>
  <div class="menu-grid"><button class="menu-card" data-nav="levels"><span class="menu-icon">▦</span><strong>Level auswählen</strong><small>${Levels.length} Missionen verfügbar</small></button><button class="menu-card" data-nav="profile"><span class="menu-icon">◈</span><strong>Dein Fortschritt</strong><small>XP und Erfolge</small></button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.7.5</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.8.0</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];

@@ -44,6 +44,9 @@ Leitungsfarben bisher: `#19e5ff` (cyan), `#b28aff` (violett), `#ffbd59` (orange)
 - Hat ein Level mehrere Lösungen (Levelcheck zeigt die Anzahl), dürfen Hinweise keinen bestimmten Weg voraussetzen.
 - Keine Platzhalter; jede Beschreibung erklärt die Aufgabe des Levels.
 
+## Entwurfsgenerator
+`tools/levelgen.cjs` erzeugt Kandidaten aus zufälliger Geometrie (Quellen/Senken am Rand, Hindernisse innen), wählt per Solver eine Lösung und setzt das Inventar exakt darauf. Ausgegeben werden nur Kandidaten mit 1 bis `maxSol` Lösungen und ohne kürzere Lösungen, sortiert nach einer Bewertung (Teile, Bögen, Suchaufwand, wirksame Hindernisse, Abstand der Endpunkte). Unterstützt Gerade, Bogen und Splitter; Weiche und feste Portale noch nicht. Auswahl, Texte, Hinweise und XP sind Handarbeit.
+
 ## Solver
 `tools/solver.cjs` zählt Lösungen für Level mit geraden Rohren, Bögen, festen Portalen, Splittern und Weichen (frei oder mit Weichenprüfung `switchChallenge`). Gezählt werden nur Teile, die auf einem Flussweg liegen; das Brett einer Weichenprüfung muss beide Schaltstellungen bestehen.
 Der Levelcheck prüft jede gefundene Lösung zusätzlich mit der Engine und meldet einen Fehler, wenn die Referenzlösung nicht unter den Solver-Lösungen ist.

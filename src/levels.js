@@ -2431,8 +2431,831 @@ const levels = [
         }
       ]
     }
+  },
+  {
+    "id": 21,
+    "title": "Verteilung am Rand",
+    "sector": "Verteilernetz",
+    "difficulty": "Mittel",
+    "inventory": {
+      "straight": 9,
+      "elbow": 4,
+      "splitter": 1
+    },
+    "cols": 6,
+    "rows": 6,
+    "description": "Ein cyanfarbener Strom soll zwei Senken gleichzeitig versorgen. Der Weg zum Splitter führt außen um die Sperrzone herum.",
+    "sources": [
+      {
+        "x": 0,
+        "y": 0,
+        "id": "A",
+        "color": "#19e5ff",
+        "out": 1
+      }
+    ],
+    "targets": [
+      {
+        "x": 0,
+        "y": 3,
+        "id": "A",
+        "color": "#19e5ff",
+        "entry": 1
+      },
+      {
+        "x": 5,
+        "y": 5,
+        "id": "A",
+        "color": "#19e5ff",
+        "entry": 0
+      }
+    ],
+    "walls": [
+      {
+        "x": 2,
+        "y": 1
+      },
+      {
+        "x": 4,
+        "y": 2
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 1,
+        "y": 1
+      }
+    ],
+    "par": 14,
+    "xp": 1040,
+    "hints": [
+      "Der Splitter teilt den Strom: Ein Abgang läuft geradeaus weiter, der andere zweigt – in Flussrichtung gesehen – nach links ab.",
+      "Führe die Leitung am Rand entlang und lass sie von der Seite in den Splitter laufen.",
+      "Der Strom fließt nach Westen in den Splitter: Geradeaus erreicht er die linke Senke, der Linksabzweig führt nach Süden zur unteren Senke."
+    ],
+    "solution": [
+      {
+        "x": 1,
+        "y": 0,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "type": "elbow",
+        "rotation": 2
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "type": "straight",
+        "rotation": 1
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "type": "straight",
+        "rotation": 1
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "type": "elbow",
+        "rotation": 3
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "type": "splitter",
+        "rotation": 2
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "type": "elbow",
+        "rotation": 0
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "type": "elbow",
+        "rotation": 2
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Der Umweg nach Westen",
+    "sector": "Verteilernetz",
+    "difficulty": "Mittel",
+    "inventory": {
+      "straight": 6,
+      "splitter": 1,
+      "elbow": 5
+    },
+    "cols": 7,
+    "rows": 5,
+    "description": "Der Strom kommt von oben und muss je eine Senke links und rechts erreichen. Der Splitter zweigt nur zu einer Seite ab – die andere braucht einen Umweg.",
+    "sources": [
+      {
+        "x": 4,
+        "y": 0,
+        "id": "A",
+        "color": "#19e5ff",
+        "out": 2
+      }
+    ],
+    "targets": [
+      {
+        "x": 6,
+        "y": 1,
+        "id": "A",
+        "color": "#19e5ff",
+        "entry": 3
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "id": "A",
+        "color": "#19e5ff",
+        "entry": 1
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 5,
+        "y": 3
+      },
+      {
+        "x": 2,
+        "y": 3
+      }
+    ],
+    "par": 12,
+    "xp": 1080,
+    "hints": [
+      "In Flussrichtung gesehen zweigt der Splitter immer nach links ab.",
+      "Fließt der Strom nach Süden in den Splitter, zeigt der Abzweig nach Osten – zur rechten Senke.",
+      "Der gerade Abgang läuft unter der Sperrzone hindurch und steigt auf der linken Seite wieder zur Senke auf."
+    ],
+    "solution": [
+      {
+        "x": 4,
+        "y": 1,
+        "type": "straight",
+        "rotation": 1
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "type": "splitter",
+        "rotation": 1
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "type": "straight",
+        "rotation": 1
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "type": "elbow",
+        "rotation": 3
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "type": "elbow",
+        "rotation": 0
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "type": "straight",
+        "rotation": 1
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "type": "straight",
+        "rotation": 1
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "type": "elbow",
+        "rotation": 2
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "type": "elbow",
+        "rotation": 3
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "type": "elbow",
+        "rotation": 1
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "title": "Zwei Netze, ein Splitter",
+    "sector": "Verteilernetz",
+    "difficulty": "Schwer",
+    "inventory": {
+      "straight": 10,
+      "elbow": 4,
+      "splitter": 1
+    },
+    "cols": 7,
+    "rows": 7,
+    "description": "Cyan muss zwei Senken im Osten erreichen, Violett eine Senke im Westen. Die beiden Leitungen dürfen sich kein Rohr teilen.",
+    "sources": [
+      {
+        "x": 0,
+        "y": 0,
+        "id": "A",
+        "color": "#19e5ff",
+        "out": 1
+      },
+      {
+        "x": 4,
+        "y": 6,
+        "id": "B",
+        "color": "#b28aff",
+        "out": 0
+      }
+    ],
+    "targets": [
+      {
+        "x": 6,
+        "y": 2,
+        "id": "A",
+        "color": "#19e5ff",
+        "entry": 3
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "id": "A",
+        "color": "#19e5ff",
+        "entry": 3
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "id": "B",
+        "color": "#b28aff",
+        "entry": 1
+      }
+    ],
+    "walls": [
+      {
+        "x": 1,
+        "y": 2
+      },
+      {
+        "x": 2,
+        "y": 2
+      },
+      {
+        "x": 4,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 1
+      }
+    ],
+    "par": 15,
+    "xp": 1130,
+    "hints": [
+      "Die violette Leitung kommt mit einem einzigen Bogen aus – halte ihr den Weg frei.",
+      "Cyan weicht einmal nach Süden aus und erreicht den Splitter von Westen.",
+      "Der gerade Abgang des Splitters führt direkt zur unteren cyanfarbenen Senke, der Abzweig nach Norden und über einen Bogen zur oberen."
+    ],
+    "solution": [
+      {
+        "x": 1,
+        "y": 0,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "type": "elbow",
+        "rotation": 2
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "type": "straight",
+        "rotation": 1
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "type": "elbow",
+        "rotation": 0
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "type": "splitter",
+        "rotation": 0
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "type": "straight",
+        "rotation": 1
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "type": "elbow",
+        "rotation": 1
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 4,
+        "y": 5,
+        "type": "straight",
+        "rotation": 1
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "type": "elbow",
+        "rotation": 2
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "type": "straight",
+        "rotation": 0
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "title": "Doppelte Verteilung",
+    "sector": "Verteilernetz",
+    "difficulty": "Schwer",
+    "inventory": {
+      "straight": 8,
+      "elbow": 5,
+      "splitter": 2
+    },
+    "cols": 7,
+    "rows": 6,
+    "description": "Ein Strom, drei Senken: Zwei Splitter müssen hintereinander arbeiten, damit jede Senke versorgt wird.",
+    "sources": [
+      {
+        "x": 0,
+        "y": 0,
+        "id": "A",
+        "color": "#19e5ff",
+        "out": 1
+      }
+    ],
+    "targets": [
+      {
+        "x": 6,
+        "y": 5,
+        "id": "A",
+        "color": "#19e5ff",
+        "entry": 0
+      },
+      {
+        "x": 0,
+        "y": 5,
+        "id": "A",
+        "color": "#19e5ff",
+        "entry": 0
+      },
+      {
+        "x": 6,
+        "y": 1,
+        "id": "A",
+        "color": "#19e5ff",
+        "entry": 3
+      }
+    ],
+    "walls": [
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 1
+      },
+      {
+        "x": 1,
+        "y": 2
+      },
+      {
+        "x": 1,
+        "y": 4
+      }
+    ],
+    "par": 15,
+    "xp": 1180,
+    "hints": [
+      "Jeder Splitter verteilt auf genau zwei Wege – für drei Senken braucht es eine Kette aus zwei Splittern.",
+      "Die Leitung knickt nach Süden ab und trifft dann auf den ersten Splitter. Sein Abzweig führt nach Osten zum zweiten Splitter.",
+      "Der zweite Splitter versorgt die beiden Senken im Osten. Der gerade Abgang des ersten läuft um die Sperrzone herum zur Senke unten links."
+    ],
+    "solution": [
+      {
+        "x": 1,
+        "y": 0,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "type": "elbow",
+        "rotation": 2
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "type": "straight",
+        "rotation": 1
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "type": "splitter",
+        "rotation": 1
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "type": "elbow",
+        "rotation": 3
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "type": "elbow",
+        "rotation": 1
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "type": "straight",
+        "rotation": 1
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "type": "splitter",
+        "rotation": 0
+      },
+      {
+        "x": 6,
+        "y": 2,
+        "type": "elbow",
+        "rotation": 2
+      },
+      {
+        "x": 6,
+        "y": 3,
+        "type": "straight",
+        "rotation": 1
+      },
+      {
+        "x": 6,
+        "y": 4,
+        "type": "straight",
+        "rotation": 1
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "type": "elbow",
+        "rotation": 1
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "title": "Die doppelte Schleife",
+    "sector": "Verteilernetz",
+    "difficulty": "Experte",
+    "inventory": {
+      "straight": 12,
+      "splitter": 1,
+      "elbow": 6
+    },
+    "cols": 7,
+    "rows": 7,
+    "description": "Beide cyanfarbenen Senken liegen in der obersten Reihe nahe der Quelle – und doch erreicht sie der Strom nur über Schleifen. Violett durchquert das Feld von Westen nach Süden.",
+    "sources": [
+      {
+        "x": 6,
+        "y": 1,
+        "id": "A",
+        "color": "#19e5ff",
+        "out": 3
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "id": "B",
+        "color": "#b28aff",
+        "out": 1
+      }
+    ],
+    "targets": [
+      {
+        "x": 6,
+        "y": 0,
+        "id": "A",
+        "color": "#19e5ff",
+        "entry": 3
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "id": "A",
+        "color": "#19e5ff",
+        "entry": 1
+      },
+      {
+        "x": 4,
+        "y": 6,
+        "id": "B",
+        "color": "#b28aff",
+        "entry": 0
+      }
+    ],
+    "walls": [
+      {
+        "x": 4,
+        "y": 2
+      },
+      {
+        "x": 2,
+        "y": 5
+      },
+      {
+        "x": 1,
+        "y": 5
+      }
+    ],
+    "par": 19,
+    "xp": 1250,
+    "hints": [
+      "Violett braucht nur einen Bogen. Setze diese Leitung zuerst, dann siehst du, wie viel Platz Cyan bleibt.",
+      "Cyan läuft von Osten in den Splitter. Beide Abgänge führen in einem Bogen zurück nach oben.",
+      "Der gerade Abgang biegt sofort nach Norden und läuft oben zurück nach Osten; der Abzweig nach Süden führt unten herum zur Senke oben links."
+    ],
+    "solution": [
+      {
+        "x": 5,
+        "y": 1,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "type": "splitter",
+        "rotation": 2
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "type": "elbow",
+        "rotation": 0
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "type": "elbow",
+        "rotation": 1
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "type": "elbow",
+        "rotation": 3
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "type": "elbow",
+        "rotation": 0
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "type": "straight",
+        "rotation": 1
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "type": "elbow",
+        "rotation": 2
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "type": "elbow",
+        "rotation": 2
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "type": "straight",
+        "rotation": 1
+      },
+      {
+        "x": 4,
+        "y": 5,
+        "type": "straight",
+        "rotation": 1
+      }
+    ]
   }
 ];
 root.HydraLevels = Object.freeze(levels);
-root.HydraChapters = Object.freeze([{"chapter":1,"title":"Grundlagen","from":1,"to":8},{"chapter":2,"title":"Mechaniken","from":9,"to":20}]);
+root.HydraChapters = Object.freeze([{"chapter":1,"title":"Grundlagen","from":1,"to":8},{"chapter":2,"title":"Mechaniken","from":9,"to":20},{"chapter":3,"title":"Verzweigungen","from":21,"to":25}]);
 })(typeof window !== "undefined" ? window : globalThis);

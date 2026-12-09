@@ -1,8 +1,13 @@
-# Roadmap und offene Punkte (Stand V2.7.5)
+# Roadmap und offene Punkte (Stand V2.8.0)
 
 ## Empfohlene Reihenfolge
-1. **Redesign der übrigen Bildschirme** im freigegebenen Stil „Technische Leitwarte“: Start, Missionsübersicht (Kapitel), Profil, Einstellungen, Dialoge (Sieg, Hinweis, Bestätigung). Vorlage ist der Spielbildschirm (`gs-*`-Klassen).
-2. **Kapitel 3 (Level 21–40)** als neues Paket `levels/pack-03-*.json`, mit dem Solver entworfen, 1–3 Lösungen je Level, abschließend Abnahme durch den Projektinhaber auf dem iPhone. Danach kapitelweise weiter bis höchstens 200 Level.
+1. **Kapitel 3 „Verzweigungen“ (Level 21–40)** in Blöcken zu je 5 Leveln; jeder Block wird vom Projektinhaber auf dem iPhone abgenommen, bevor der nächste entsteht. Keine vom Spieler gesetzten Portale (Entscheidung vom 09.12.2026).
+   - 21–25 Splitter vertiefen – **erstellt (V2.8.0), Abnahme ausstehend**
+   - 26–30 feste Portale in Kombination
+   - 31–35 Weiche mit zweiter Farbe
+   - 36–40 Kombinationen aus allem
+2. **Redesign der übrigen Bildschirme** im freigegebenen Stil „Technische Leitwarte“: Start, Missionsübersicht (Kapitel), Profil, Einstellungen, Dialoge (Sieg, Hinweis, Bestätigung). Vorlage ist der Spielbildschirm (`gs-*`-Klassen).
+3. Danach kapitelweise weiter bis höchstens 200 Level.
 
 ## Weitere offene Punkte
 - **Feldgröße:** 9-spaltige Level (19, 20) haben bei 390 px Breite etwa 39 px große Felder (< 44 px). Neue Level möglichst mit höchstens 8 Spalten.
@@ -26,5 +31,6 @@
 - V2.7.3: Solver zählt auch Level mit Weiche und Splitter; Level 20 auf die eindeutige 14-Teile-Lösung umgestellt
 - V2.7.4: „Fortschritt zurücksetzen“ in den Einstellungen repariert
 - V2.7.5: Direktaufruf `?level=N`, Bauteil-Beschriftung nicht mehr abgeschnitten, Spielbildschirm ohne Scrollen auch bei 7-/8-zeiligen Brettern, Veröffentlichung über GitHub Pages dokumentiert
+- V2.8.0: Kapitel 3 „Verzweigungen“, Block 1 (Level 21–25); Entwurfsgenerator `tools/levelgen.cjs`
 
 Details je Version: `docs/changelog/`.

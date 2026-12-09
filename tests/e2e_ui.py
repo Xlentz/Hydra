@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.7.5_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.8.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -14,7 +14,8 @@ with sync_playwright() as p:
     pg.goto(URL);pg.wait_for_selector('.home-screen')
     pg.evaluate("document.querySelector('[data-nav=levels]').click()");pg.wait_for_selector('.level-list')
     locked=pg.eval_on_selector_all('.level-card:disabled','e=>e.length')
-    check('Frischer Spielstand: nur Level 1 spielbar',locked==19,locked)
+    NL=pg.evaluate('HydraLevels.length')
+    check('Frischer Spielstand: nur Level 1 spielbar',locked==NL-1,locked)
     pg.evaluate("document.querySelector('[data-nav=home]').click()");pg.click('[data-nav=settings]');pg.check('#unlockAll')
     pg.evaluate("document.querySelector('[data-nav=home]').click()");pg.evaluate("document.querySelector('[data-nav=levels]').click()")
     check('Einstellung schaltet alle Missionen frei',pg.eval_on_selector_all('.level-card:disabled','e=>e.length')==0)
@@ -59,7 +60,7 @@ with sync_playwright() as p:
         fresh(n);lv=pg.evaluate(f"HydraLevels.find(l=>l.id=={n})");cols=lv['cols']
         for p in lv['solution']:
             i=p['y']*cols+p['x'];piece(p['type']);cell(i)
-            if p['type'] in('straight','elbow'):
+            if p['type'] in('straight','elbow','splitter'):
                 for _ in range(4):
                     m=re.search(r'(\d+) ?(?:Grad|°)',pg.get_attribute(f'[data-cell="{i}"]','aria-label') or '')
                     if m and int(m.group(1))==p['rotation']*90:break
@@ -82,7 +83,7 @@ with sync_playwright() as p:
         cell(sw);pg.click('#testBtn');m=modal();close();pg.click('#exitGame');return first,m
     first,m=play_switch_solution(20)
     check('Level 20: Referenz (14 Teile) per UI in beiden Weichenstellungen gelöst',bool(m) and 'MISSION' in m,(first or 'Phase Ost ohne Dialog')[:60]+' / '+(m or 'kein Sieg')[:60])
-    for n in (17,18,19):
+    for n in (17,18,19,21,22,23,24,25):
         m=play_solution(n);check(f'Level {n}: Referenzlösung per UI gelöst',bool(m) and 'MISSION' in m,(m or 'kein Sieg')[:90])
     # Level 17/19 sind nicht mehr trivial: gerade Randroute bzw. Portale ohne Bögen scheitern
     fresh(17);piece('straight')
@@ -125,12 +126,12 @@ with sync_playwright() as p:
     for w in (390,320):
         pg.set_viewport_size({'width':w,'height':844});pg.evaluate("document.querySelector('[data-nav=home]')?.click()")
         pg.evaluate("document.querySelector('[data-nav=levels]')?.click()");pg.wait_for_selector('.level-list')
-        for n in range(1,21):
-            pg.click(f'[data-level="{n}"]');pg.wait_for_selector('.board')
+        for n in range(1,NL+1):
+            pg.evaluate(f"(()=>{{const d=document.querySelector('[data-level=\"{n}\"]')?.closest('details');if(d)d.open=true}})()");pg.click(f'[data-level="{n}"]');pg.wait_for_selector('.board')
             r=pg.evaluate("()=>({c:document.querySelector('.cell').getBoundingClientRect().width,o:document.documentElement.scrollWidth>innerWidth})")
             rows.append((w,n,round(r['c'],1),r['o']));pg.click('#exitGame');pg.wait_for_selector('.level-list')
     for w in (390,320):
-        s=[r for r in rows if r[0]==w];print(f'   Zellgröße bei {w}px: min {min(x[2] for x in s)}px, <44px in {sum(1 for x in s if x[2]<44)}/20 Leveln')
+        s=[r for r in rows if r[0]==w];print(f'   Zellgröße bei {w}px: min {min(x[2] for x in s)}px, <44px in {sum(1 for x in s if x[2]<44)}/{NL} Leveln')
         check(f'Kein horizontaler Überlauf bei {w}px',not any(x[3] for x in s))
     pg.set_viewport_size({'width':390,'height':844});pg.click('[data-level="19"]');pg.wait_for_selector('.board')
     sz=pg.evaluate("()=>{const r=s=>{const b=document.querySelector(s).getBoundingClientRect();return Math.round(b.width)+'x'+Math.round(b.height)};return {rot:r('#rotateBtn'),auto:r('.auto-connect')}}");print('   Touch-Ziele',sz)

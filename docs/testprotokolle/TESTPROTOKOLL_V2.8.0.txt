@@ -1,0 +1,13 @@
+Hydra-Logic V2.8.0 – Testprotokoll
+
+npm test: alle Gruppen PASS. Levelcheck: 25 Level, 0 Fehler, 1 Warnung (Level 16, unverändert). Level 21–25: je genau 1 Lösung,
+  jede Solver-Lösung von der Engine bestätigt, Referenzlösung gefunden.
+E2E-Browsertest (Chromium, iPhone-Viewport; index.html und Standalone): alle Checks bestanden. Neu:
+  - Level 21–25 per Oberfläche mit der Referenzlösung gelöst (3 Sterne)
+  - frischer Spielstand: 24 von 25 Missionen gesperrt
+  - alle 25 Spielbildschirme bei 390 x 844 und 320 x 844 ohne Scrollen und ohne abgeschnittene Bauteil-Beschriftung
+  - Zellgröße bei 390 px: min. 39 px, < 44 px in 2/25 Leveln (19, 20); bei 320 px min. 31,3 px, < 44 px in 16/25 Leveln
+Screenshots geprüft: Level 21–25 im Spielbildschirm, Missionsübersicht mit Kapitel 3 „Verzweigungen“ (0/5).
+Update-Test: alle Checks bestanden.
+
+Nicht geprüft: echtes iPhone/Safari; Spielbarkeit und Schwierigkeitsgefühl der neuen Level (Abnahme durch den Projektinhaber steht aus).
