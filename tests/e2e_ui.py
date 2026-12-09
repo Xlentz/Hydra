@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.7.3_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.7.4_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -137,6 +137,13 @@ with sync_playwright() as p:
     # Escape schließt Modal
     pg.click('#hintBtn');pg.keyboard.press('Escape');check('Escape schließt Dialog',not pg.is_visible('#modalBackdrop.show'))
     pg.click('#exitGame')
+    # V2.7.4: Fortschritt in den Einstellungen zurücksetzen (Dialog fehlte außerhalb des Spielbildschirms)
+    if pg.is_visible('.game-screen'):pg.click('#exitGame')
+    pg.evaluate("document.querySelector('[data-nav=home]')?.click()");pg.click('[data-nav=settings]');pg.wait_for_selector('#resetAll')
+    pg.click('#resetAll');check('Einstellungen: Zurücksetzen öffnet Bestätigung',pg.is_visible('#modalBackdrop.show') and pg.is_visible('#confirmYes'))
+    pg.click('#modalBackdrop [data-modal-close]');check('Abbrechen lässt Spielstand unverändert',json.loads(pg.evaluate("localStorage.getItem('hydra-logic-v2-save')"))['xp']>0)
+    pg.click('#resetAll');pg.click('#confirmYes');sv=json.loads(pg.evaluate("localStorage.getItem('hydra-logic-v2-save')"))
+    check('Bestätigen löscht Fortschritt und XP',sv['xp']==0 and sv['levels']=={} and pg.is_visible('.home-screen'),(sv['xp'],len(sv['levels'])))
     check('Keine Konsolenfehler',not errs,errs)
     b.close()
 print('FEHLER:',fails) if fails else print('ALLE E2E-CHECKS BESTANDEN')

@@ -1,0 +1,10 @@
+Hydra-Logic V2.7.4 – Testprotokoll
+
+Fehler vor der Korrektur nachgestellt (Chromium, 390x844): Tippen auf „Gesamten Fortschritt zurücksetzen“ -> Laufzeitfehler „Cannot read properties of null (reading 'classList')“, kein Dialog, Spielstand unverändert.
+Nach der Korrektur: Dialog erscheint in den Einstellungen (Screenshot geprüft), Bestätigen setzt XP auf 0 und leert die Levelergebnisse.
+npm test: alle Gruppen PASS.
+E2E-Browsertest (index.html und Standalone): alle Checks bestanden, inkl. 3 neuer Checks zum Zurücksetzen.
+Update-Test (tests/e2e_update.py): alle Checks bestanden.
+Python-Playwright lief mit dem vorinstallierten Chromium der Testumgebung (Startpfad per Wrapper gesetzt).
+
+Nicht geprüft: echtes iPhone/Safari.

@@ -1,4 +1,4 @@
-# Roadmap und offene Punkte (Stand V2.7.3)
+# Roadmap und offene Punkte (Stand V2.7.4)
 
 ## Empfohlene Reihenfolge
 1. **Redesign der übrigen Bildschirme** im freigegebenen Stil „Technische Leitwarte“: Start, Missionsübersicht (Kapitel), Profil, Einstellungen, Dialoge (Sieg, Hinweis, Bestätigung). Vorlage ist der Spielbildschirm (`gs-*`-Klassen).
@@ -25,5 +25,6 @@
 - V2.7.1: automatische Updates der installierten App
 - V2.7.2: Weiche frei platzierbar (Level 8 und 20)
 - V2.7.3: Solver zählt auch Level mit Weiche und Splitter; Level 20 auf die eindeutige 14-Teile-Lösung umgestellt
+- V2.7.4: „Fortschritt zurücksetzen“ in den Einstellungen repariert
 
 Details je Version: `docs/changelog/`.
