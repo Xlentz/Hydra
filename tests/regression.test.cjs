@@ -116,4 +116,14 @@ assert.ok(!/completed=false/.test(app.slice(app.indexOf('boardNeedsMigration){')
   const off = map(l, [S2(1,3), S2(2,3), S2(3,3), S2(4,3), ...[1,2,3,4,5,6,7].map(x => S2(x,6)), { x:0, y:0, type:'switch', rotation:0, branch:0 }]);
   assert.equal(E.simulate(l, off, { phaseBranch: 0 }).ok, false, 'Weiche außerhalb der Leitung darf nicht genügen');
 }
-console.log('PASS V2.7.2: Regressionstests zu A1–A3, B1–B8, C1–C5 bestanden.');
+// V2.7.3: Level 20 verlangt die kurze Lösung (12 Geraden); die alte 16-Teile-Referenz passt nicht mehr ins Inventar.
+{
+  const l = lvl(20), S2 = (x, y, r = 0) => ({ x, y, type: 'straight', rotation: r });
+  assert.equal(l.boardVersion, 1, 'Level 20: boardVersion verwirft alte Bretter');
+  assert.deepEqual(l.inventory, { straight: 12, elbow: 1, switch: 1 });
+  const old = [S2(1,3), { x:2, y:3, type:'switch', rotation:0, branch:0 }, S2(3,3), S2(4,3), S2(2,2,1), { x:2, y:1, type:'elbow', rotation:1 }, S2(3,1), S2(4,1), S2(5,1), ...[1,2,3,4,5,6,7].map(x => S2(x,6))];
+  const r = E.simulate(l, map(l, old), { phaseBranch: 0 });
+  assert.equal(r.ok, false, 'alte Referenz mit 14 Geraden überschreitet das Inventar');
+  assert.ok(r.errors.some(e => /Bauteil-Limit/.test(e)), 'Meldung nennt das Bauteil-Limit');
+}
+console.log('PASS V2.7.3: Regressionstests zu A1–A3, B1–B8, C1–C5 bestanden.');

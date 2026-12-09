@@ -2236,7 +2236,7 @@ const levels = [
     "sector": "Schaltlogik",
     "difficulty": "Experte",
     "inventory": {
-      "straight": 14,
+      "straight": 12,
       "elbow": 1,
       "switch": 1
     },
@@ -2310,11 +2310,12 @@ const levels = [
         "y": 2
       }
     ],
-    "par": 16,
+    "par": 14,
     "xp": 1000,
+    "boardVersion": 1,
     "hints": [
-      "Beide Leitungen müssen in jeder Prüfphase funktionieren.",
-      "Die Weiche gehört in die cyanfarbene Leitung und wird von Westen gespeist. Ihr Ostabgang führt zur Senke Ost, ihr Nordabgang über einen Bogen zur Senke Nord.",
+      "Beide Leitungen müssen in jeder Prüfphase funktionieren. Die Geraden sind knapp bemessen – ein Umweg ist nicht drin.",
+      "Die Weiche gehört in die cyanfarbene Leitung und wird von Westen gespeist. Ihr Ostabgang führt direkt zur Senke Ost, ihr Nordabgang über einen Bogen zur Senke Nord.",
       "Prüfe zuerst den Ostabgang, stelle die Weiche danach auf Norden und starte die zweite Prüfung."
     ],
     "solution": [
@@ -2327,45 +2328,33 @@ const levels = [
       {
         "x": 2,
         "y": 3,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "type": "straight",
+        "rotation": 0
+      },
+      {
+        "x": 4,
+        "y": 3,
         "type": "switch",
         "rotation": 0,
         "branch": 0
       },
       {
-        "x": 3,
-        "y": 3,
-        "type": "straight",
-        "rotation": 0
-      },
-      {
         "x": 4,
-        "y": 3,
-        "type": "straight",
-        "rotation": 0
-      },
-      {
-        "x": 2,
         "y": 2,
         "type": "straight",
         "rotation": 1
       },
       {
-        "x": 2,
+        "x": 4,
         "y": 1,
         "type": "elbow",
         "rotation": 1
-      },
-      {
-        "x": 3,
-        "y": 1,
-        "type": "straight",
-        "rotation": 0
-      },
-      {
-        "x": 4,
-        "y": 1,
-        "type": "straight",
-        "rotation": 0
       },
       {
         "x": 5,
@@ -2418,7 +2407,7 @@ const levels = [
     ],
     "switchChallenge": {
       "cell": {
-        "x": 2,
+        "x": 4,
         "y": 3
       },
       "stages": [

@@ -14,7 +14,7 @@ for (const level of L) {
 const count = id => enumerate(L.find(l => l.id === id), { verify: true }).count;
 assert.equal(count(8), 1, 'Level 8: genau eine Lösung');
 assert.equal(count(10), 1, 'Level 10: genau eine Lösung');
-assert.equal(count(20), 2, 'Level 20: zwei Lösungen (Weiche frei platzierbar)');
+assert.equal(count(20), 1, 'Level 20: genau eine Lösung (seit V2.7.3)');
 
 // 2. Vollständige Aufzählung aller Bretter mit der Engine (nur Teile auf den Flusswegen) als Gegenprobe.
 function brute(level) {

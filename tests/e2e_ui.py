@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.7.2_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.7.3_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -65,6 +65,23 @@ with sync_playwright() as p:
                     if m and int(m.group(1))==p['rotation']*90:break
                     cell(i)
         pg.click('#testBtn');m=modal();close();pg.click('#exitGame');return m
+    def play_switch_solution(n):
+        # Weichen-Level: Referenz legen, Phase Osten testen, Weiche antippen (umstellen), Phase Norden testen
+        open_level(n);pg.click('#resetBtn')
+        if pg.is_visible('#modalBackdrop.show'):pg.click('#confirmYes')
+        lv=pg.evaluate(f"HydraLevels.find(l=>l.id=={n})");cols=lv['cols'];sw=None
+        for p in lv['solution']:
+            i=p['y']*cols+p['x'];piece(p['type']);cell(i)
+            if p['type']=='switch':sw=i
+            if p['type'] in('straight','elbow'):
+                for _ in range(4):
+                    m=re.search(r'(\d+) ?(?:Grad|°)',pg.get_attribute(f'[data-cell="{i}"]','aria-label') or '')
+                    if m and int(m.group(1))==p['rotation']*90:break
+                    cell(i)
+        pg.click('#testBtn');first=modal();close()
+        cell(sw);pg.click('#testBtn');m=modal();close();pg.click('#exitGame');return first,m
+    first,m=play_switch_solution(20)
+    check('Level 20: Referenz (14 Teile) per UI in beiden Weichenstellungen gelöst',bool(m) and 'MISSION' in m,(first or 'Phase Ost ohne Dialog')[:60]+' / '+(m or 'kein Sieg')[:60])
     for n in (17,18,19):
         m=play_solution(n);check(f'Level {n}: Referenzlösung per UI gelöst',bool(m) and 'MISSION' in m,(m or 'kein Sieg')[:90])
     # Level 17/19 sind nicht mehr trivial: gerade Randroute bzw. Portale ohne Bögen scheitern

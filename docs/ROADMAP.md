@@ -1,4 +1,4 @@
-# Roadmap und offene Punkte (Stand V2.7.2)
+# Roadmap und offene Punkte (Stand V2.7.3)
 
 ## Empfohlene Reihenfolge
 1. **Redesign der übrigen Bildschirme** im freigegebenen Stil „Technische Leitwarte“: Start, Missionsübersicht (Kapitel), Profil, Einstellungen, Dialoge (Sieg, Hinweis, Bestätigung). Vorlage ist der Spielbildschirm (`gs-*`-Klassen).
@@ -6,7 +6,6 @@
 
 ## Weitere offene Punkte
 - **Feldgröße:** 9-spaltige Level (19, 20) haben bei 390 px Breite etwa 39 px große Felder (< 44 px). Neue Level möglichst mit höchstens 8 Spalten.
-- **Level 20** hat laut Solver eine zweite Lösung mit 14 statt 16 Teilen: Die Weiche steht dabei direkt an der östlichen Senke, der Nordabgang führt über den Bogen zur oberen Senke (Levelcheck-Warnung). Entscheiden, ob das so gewollt ist oder das Level angepasst wird (dann `boardVersion` erhöhen).
 - **Level 16** hat 16 Lösungen (Levelcheck-Warnung); die Hinweise sind bewusst allgemein gehalten. Optional neu gestalten.
 - **Direktaufruf** eines Levels für Tests (z. B. `index.html?level=25`) – angeregt, noch nicht umgesetzt.
 - **Mechaniken für spätere Kapitel** sammeln, bevor Kapitel 4+ entstehen (Vorschläge erst mit dem Projektinhaber abstimmen).
@@ -25,6 +24,6 @@
 - V2.7.0: Spielbildschirm „Technische Leitwarte“
 - V2.7.1: automatische Updates der installierten App
 - V2.7.2: Weiche frei platzierbar (Level 8 und 20)
-- Nach V2.7.2: Solver zählt auch Level mit Weiche und Splitter (Level 8: 1, Level 10: 1, Level 20: 2 Lösungen); Test `tests/solver.test.cjs`
+- V2.7.3: Solver zählt auch Level mit Weiche und Splitter; Level 20 auf die eindeutige 14-Teile-Lösung umgestellt
 
 Details je Version: `docs/changelog/`.

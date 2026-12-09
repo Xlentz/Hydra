@@ -1,0 +1,14 @@
+Hydra-Logic V2.7.3 – Testprotokoll
+
+npm test: alle Gruppen PASS (inkl. neuem Solver-Test und Regressionstest „alte 16-Teile-Referenz von Level 20 überschreitet das Inventar“).
+Levelcheck: 20 Level, 0 Fehler, 1 Warnung (Level 16: 16 Lösungen, unverändert). Level 20: 1 Lösung.
+Solver-Gegenprobe: 5 feste Testlevel (Splitter, freie Weiche, Weichenprüfung, zwei Quellen) stimmen mit vollständiger Aufzählung überein;
+  zusätzlich einmalig 300 zufällige 3x3-Level ohne Abweichung (davon nur 7 lösbar, daher begrenzte Aussagekraft).
+E2E-Browsertest (Chromium, iPhone-Viewport 390x844; index.html und Standalone): alle Checks bestanden,
+  neu: Level 20 mit der 14-Teile-Referenz in beiden Weichenstellungen per Oberfläche gelöst.
+  Spielbildschirm Level 20: Seitenhöhe 844 px (kein Scrollen), Inventar „Gerade 12/12, Bogen 1/1, Weiche 1/1“.
+  Zellgröße bei 390 px: min. 39 px, < 44 px in 2 von 20 Leveln (unverändert, 9-spaltige Level 19 und 20).
+Update-Test (tests/e2e_update.py): alle Checks bestanden.
+
+Hinweis: Die Python-Playwright-Tests liefen mit dem vorinstallierten Chromium der Testumgebung (Startpfad per Wrapper gesetzt), nicht mit dem von Playwright geladenen Browser.
+Nicht geprüft: echtes iPhone/Safari, Migration eines echten gespeicherten Level-20-Bretts auf einem Gerät (nur über den allgemeinen boardVersion-Mechanismus abgedeckt).
