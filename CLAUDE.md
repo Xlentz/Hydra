@@ -37,7 +37,7 @@ Stand: **V2.7.2**, 20 Level in 2 Kapiteln. Ziel: schrittweiser Ausbau auf **bis 
 - Versionsmarken in `index.html`
 - `Hydra-Logic_V<Version>_Standalone.html` – Einzeldatei mit allem eingebettet
 
-**Werkzeuge:** `tools/build.cjs`, `tools/levelcheck.cjs`, `tools/solver.cjs`
+**Werkzeuge:** `tools/build.cjs`, `tools/levelcheck.cjs`, `tools/solver.cjs` (zählt Lösungen inkl. Weiche, Splitter, feste Portale; nicht: vom Spieler gesetzte Portale)
 **Tests:** `tests/*.test.cjs` (Node), `tests/e2e_ui.py`, `tests/e2e_update.py` (Playwright)
 **Doku:** `docs/LEVEL-AUTHORING.md` (Levelformat), `docs/ROADMAP.md` (offene Punkte), `docs/changelog/`, `docs/testprotokolle/`
 

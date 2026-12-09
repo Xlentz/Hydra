@@ -6,7 +6,7 @@ const root = path.join(__dirname, '..');
 global.window = global;
 require(path.join(root, 'src/engine.js'));
 require(path.join(root, 'src/levels.js'));
-const { enumerate } = require('./solver.cjs');
+const { enumerate, referenceSignature } = require('./solver.cjs');
 const E = global.HydraEngine, L = global.HydraLevels;
 const args = process.argv.slice(2), quiet = args.includes('--quiet');
 const onlyId = args.includes('--id') ? Number(args[args.indexOf('--id') + 1]) : null;
@@ -49,14 +49,16 @@ function check(level) {
     }
   }
   // Solver
-  const s = enumerate(level, { cap: 500, maxNodes: 3e6, keep: 5 });
+  const s = enumerate(level, { cap: 500, maxNodes: 3e6, keep: 5, verify: true, referenceSig: referenceSignature(level) });
   if (s.unsupported) info.push('Solver: ' + s.reason);
+  else if (s.rejected) err.push(`Solver und Engine uneinig: ${s.rejected} Solver-Lösung(en) von der Engine verworfen.`);
   else if (s.truncated) warn.push(`Solver abgebrochen (> ${s.count} Lösungen oder Suchlimit) – Level ist sehr offen.`);
   else {
     const ref = (level.solution || []).length;
     const shorter = Object.keys(s.sizes).map(Number).filter(n => n < ref);
     info.push(`Lösungen: ${s.count}`);
     if (s.count === 0) err.push('Solver findet keine Lösung (Engine-Referenz gültig?)');
+    else if (!s.referenceFound) err.push('Referenzlösung ist nicht unter den Solver-Lösungen (Solver unvollständig oder Referenz mit überflüssigen Teilen).');
     if (shorter.length) warn.push(`Es gibt Lösungen mit weniger Teilen (${shorter.join(', ')}) als die Referenz (${ref}).`);
     if (s.count > 10) warn.push(`${s.count} Lösungen – Hinweise dürfen keinen bestimmten Weg voraussetzen.`);
   }

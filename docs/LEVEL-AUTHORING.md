@@ -45,5 +45,8 @@ Leitungsfarben bisher: `#19e5ff` (cyan), `#b28aff` (violett), `#ffbd59` (orange)
 - Keine Platzhalter; jede Beschreibung erklärt die Aufgabe des Levels.
 
 ## Solver
-`tools/solver.cjs` zählt Lösungen für Level mit geraden Rohren, Bögen und festen Portalen. Level mit Weiche, Splitter oder vom Spieler gesetzten Portalen prüft der Levelcheck nur über die Referenzlösung.
+`tools/solver.cjs` zählt Lösungen für Level mit geraden Rohren, Bögen, festen Portalen, Splittern und Weichen (frei oder mit Weichenprüfung `switchChallenge`). Gezählt werden nur Teile, die auf einem Flussweg liegen; das Brett einer Weichenprüfung muss beide Schaltstellungen bestehen.
+Der Levelcheck prüft jede gefundene Lösung zusätzlich mit der Engine und meldet einen Fehler, wenn die Referenzlösung nicht unter den Solver-Lösungen ist.
+Nicht unterstützt (Levelcheck meldet es, prüft dann nur die Referenzlösung): vom Spieler gesetzte Portale, Splitter in Level mit Weichenprüfung, Weichenprüfung mit mehr als einer Weiche oder mehreren Phasenquellen.
+Bekannte Vereinfachung: Abzweige derselben Quelle, die wieder zusammenlaufen, zählt der Solver nicht (die Engine ließe sie zu, sie verschenken aber einen Ausgang).
 Gute Level haben wenige Lösungen (1–3); der Levelcheck warnt ab 10 und bei Lösungen mit weniger Teilen als die Referenz.
