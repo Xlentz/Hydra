@@ -1,0 +1,62 @@
+# CLAUDE.md – Projektanleitung Hydra-Logic
+
+Diese Datei richtet sich an Claude (Claude Code) und an alle, die am Projekt weiterarbeiten.
+
+## Zusammenarbeit
+- Projektsprache ist **Deutsch**: Antworten, Spieltexte, Commit-Nachrichten, Dokumentation.
+- Am Ende jeder Antwort steht eine **Empfehlung für den nächsten Schritt**.
+- Nur gesicherte Aussagen; Geprüftes und Annahmen klar trennen. Was nicht getestet wurde (z. B. echtes iPhone/Safari), ausdrücklich so benennen.
+- Zielgerät ist das **iPhone** (Hochformat, 390 × 844 px als Referenz). Die App läuft als installierte PWA und als Online-Version.
+
+## Was ist Hydra-Logic?
+Ein Rohr-Puzzle über gerichtete Energieflüsse. Quellen senden Strom in eine Richtung, der Spieler legt Bauteile aus einem begrenzten Level-Inventar, bis jede Quelle ihre gleichfarbigen Senken erreicht. Reines HTML/CSS/JavaScript, **keine externen Bibliotheken, keine Build-Abhängigkeiten** außer Node.js für Build und Tests.
+
+Stand: **V2.7.2**, 20 Level in 2 Kapiteln. Ziel: schrittweiser Ausbau auf **bis zu 200 Level** (siehe `docs/ROADMAP.md`).
+
+## Befehle
+| Befehl | Zweck |
+|---|---|
+| `npm run build` | Erzeugt alle abgeleiteten Dateien (siehe unten). Nach **jeder** Änderung an Quellen oder Leveln ausführen. |
+| `npm test` | Alle Node-Tests, Levelcheck und Build-Aktualitätsprüfung. Muss vor jedem Commit grün sein. |
+| `npm run levelcheck` | Prüft jedes Level ausführlich (Daten, Referenzlösung, Inventar, Texte, XP, Lösungsanzahl per Solver). |
+| `npm run test:e2e` | Browser-Test im iPhone-Viewport (Python + Playwright + Chromium). |
+| `npm run test:update` | Update-Ablauf der installierten App über lokalen Webserver mit Service Worker. |
+
+## Dateien
+**Quellen (von Hand bearbeiten):**
+- `index.html` – Gerüst, Meta-Tags (Versionsmarken `?v=` werden vom Build gesetzt)
+- `styles.css` – einzige CSS-Quelle
+- `src/engine.js` – Spiellogik ohne DOM (`window.HydraEngine`): `PIECES`, `DIR`, `validateLevel`, `simulate`, `suggestPlacement`, `solutionMap`, `withFixed`, `findSwitch`, `switchDirections`
+- `src/app.js` – Oberfläche (eine IIFE, Rendering über Template-Strings; Ansichten `home`, `levels`, `game`, `profile`, `settings`)
+- `levels/pack-NN-name.json` – Level-Pakete, ein Kapitel pro Datei
+- `sw.js`, `manifest.json`, `assets/hydra-icon.png`
+
+**Generiert (nie von Hand ändern, `npm run build`):**
+- `src/levels.js` – Level-Bundle aus `levels/*.json` (`window.HydraLevels`, `window.HydraChapters`)
+- `src/build-info.js`, `version.json` – Build-Kennung (Hash über alle ausgelieferten Dateien)
+- Versionsmarken in `index.html`
+- `Hydra-Logic_V<Version>_Standalone.html` – Einzeldatei mit allem eingebettet
+
+**Werkzeuge:** `tools/build.cjs`, `tools/levelcheck.cjs`, `tools/solver.cjs`
+**Tests:** `tests/*.test.cjs` (Node), `tests/e2e_ui.py`, `tests/e2e_update.py` (Playwright)
+**Doku:** `docs/LEVEL-AUTHORING.md` (Levelformat), `docs/ROADMAP.md` (offene Punkte), `docs/changelog/`, `docs/testprotokolle/`
+
+## Spielregeln und Datenmodell (Kurzfassung)
+- Koordinaten `x` von links, `y` von oben, ab 0. Richtungen: 0 = Nord, 1 = Ost, 2 = Süd, 3 = West. `rotation` in 90°-Schritten im Uhrzeigersinn.
+- Bauteile: Gerade, Bogen, Weiche (zwei Schaltstellungen, Level mit `switchChallenge` werden in jeder Stellung einzeln geprüft), Splitter (beide Ausgänge gleichzeitig), Portal (Paar; Austritt in Eintrittsrichtung). Level können **feste Portale** (`fixedPortals`) enthalten.
+- Jede Quelle muss **alle** Senken mit ihrer Kennung erreichen (Ausnahme: Weichenphase). Zwei Farben dürfen kein Rohr und kein Portal teilen.
+- Die Weiche darf auf jedem Feld stehen, der Strom muss aber durch sie laufen (`findSwitch`, seit V2.7.2).
+- Sterne: 3 ohne Hinweis und mit höchstens 3 Fehlversuchen; je ein Stern Abzug für Hinweis bzw. mehr Fehlversuche.
+- Missionen werden nacheinander freigeschaltet; Einstellung „Alle Missionen freischalten“ hebt das auf.
+- Spielstand in `localStorage` unter `hydra-logic-v2-save`: `{version:2, xp, levels:{<id>:{completed, stars, bestPieces, board, boardVersion?, switchVerifiedBranches?}}, settings:{reducedMotion, sound, autoConnect, unlockAll}}`. Export/Import in den Einstellungen.
+- Wird ein veröffentlichtes Level geändert, `boardVersion` erhöhen: Gespeicherte Bretter werden verworfen, Abschluss und Sterne bleiben.
+
+## Verbindliche Regeln
+1. **Spielstände nie brechen.** Änderungen am Speicherformat brauchen eine Migration und einen Test.
+2. **Level-IDs** laufen lückenlos ab 1; veröffentlichte Level nicht umnummerieren. XP steigen streng an.
+3. Neue Level: Format und Textregeln in `docs/LEVEL-AUTHORING.md`. Keine Koordinaten in Hinweisen, keine Platzhalter, höchstens 9 Spalten (besser 8, damit Felder ≥ 44 px bleiben). Mit dem Solver entwerfen; Ziel 1–3 Lösungen.
+4. **Offline und Einzeldatei bleiben lauffähig:** keine CDN-Bibliotheken, keine externen Schriften, keine Netzabhängigkeit zur Laufzeit.
+5. **Veröffentlichung:** `npm run build`, dann alle Dateien hochladen, **`version.json` zuletzt**. Die installierte App erkennt neue Build-Kennungen und lädt selbst neu (beim Start, bei Rückkehr in die App, bei wieder vorhandenem Netz, alle 15 Minuten; während einer Mission erst beim Verlassen).
+6. **Versionierung:** Version in `package.json` anheben, dann `npm run build`. Die Versionsnummer steht außerdem in `manifest.json`, `sw.js` (Cache-Name), `README.md` und einigen Testausgaben. Je Version ein Eintrag in `docs/changelog/` und ein Testprotokoll in `docs/testprotokolle/`.
+7. **Design „Technische Leitwarte“** (freigegeben, V2.7.0): Spielbildschirm ohne Scrollen bei 390 × 844 px, Touch-Ziele ≥ 44 px, Leitungsfarben Cyan `#19e5ff`, Violett `#b28aff`, Orange `#ffbd59`; Portalpaar-Farben unterscheiden sich davon. Neue Bildschirme im selben Stil (Klassen `gs-*` in `styles.css`).
+8. Nach Änderungen an der Oberfläche den Browser-Test ausführen und Screenshots ansehen; Messwerte (Höhe, Feldgröße) im Testprotokoll festhalten.

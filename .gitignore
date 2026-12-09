@@ -1,0 +1,13 @@
+# Abhängigkeiten und Zwischenstände
+node_modules/
+__pycache__/
+*.pyc
+
+# Pakete und Exporte
+*.zip
+
+# System und Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
