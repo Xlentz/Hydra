@@ -8,7 +8,8 @@
     "build": "node tools/build.cjs",
     "levelcheck": "node tools/levelcheck.cjs",
     "test:e2e": "python3 tests/e2e_ui.py",
-    "test:update": "python3 tests/e2e_update.py"
+    "test:update": "python3 tests/e2e_update.py",
+    "test:levels": "python3 tests/e2e_levels.py"
   },
   "engines": {
     "node": ">=18"

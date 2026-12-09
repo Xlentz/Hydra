@@ -20,7 +20,7 @@ for (const p of packs) {
 }
 allLevels.forEach((l, i) => { if (l.id !== i + 1) throw new Error(`Level-IDs müssen lückenlos ab 1 laufen (Fehler bei Position ${i + 1}, ID ${l.id}).`); });
 chapters.forEach((c, i) => { if (c.chapter !== i + 1) throw new Error(`Kapitelnummern müssen lückenlos ab 1 laufen (${packs[i].file}).`); });
-const levelsJs = '(function(root){\n"use strict";\n// GENERIERT aus levels/*.json durch tools/build.cjs – nicht von Hand bearbeiten.\nconst levels = ' + JSON.stringify(allLevels, null, 2) + ';\nroot.HydraLevels = Object.freeze(levels);\nroot.HydraChapters = Object.freeze(' + JSON.stringify(chapters) + ');\n})(typeof window !== "undefined" ? window : globalThis);\n';
+const levelsJs = '(function(root){\n"use strict";\n// GENERIERT aus levels/*.json durch tools/build.cjs – nicht von Hand bearbeiten.\nconst levels = [\n' + allLevels.map(l => JSON.stringify(l)).join(',\n') + '\n];\nroot.HydraLevels = Object.freeze(levels);\nroot.HydraChapters = Object.freeze(' + JSON.stringify(chapters) + ');\n})(typeof window !== "undefined" ? window : globalThis);\n';
 const levelsSource = levelsJs;
 // --- Build-Kennung: Hash über alle ausgelieferten Quellen. Jede Änderung ergibt eine neue Kennung,
 // an der die installierte App erkennt, dass sie neu laden muss (version.json vs. src/build-info.js).
