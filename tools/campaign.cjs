@@ -84,6 +84,7 @@ function genOne(id) {
 
 // ---------------- Texte ----------------
 const FARBE = { A: 'Cyan', B: 'Violett', C: 'Orange' };
+const ZAHL = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs'];
 const DIRN = ['Norden', 'Osten', 'Süden', 'Westen'];
 const D = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 
@@ -93,24 +94,25 @@ function trace(level, src) {
   const tg = new Map(level.targets.map(t => [t.y * level.cols + t.x, t]));
   const fp = new Map((level.fixedPortals || []).map(p => [p.y * level.cols + p.x, p]));
   function walk(x, y, dir) {
+    // Jeder Schritt zählt in der Richtung, in der er gegangen wird (auch der Schritt in Bogen, Gabel, Portal oder Senke).
     const segs = []; let run = { dir, n: 0 };
     for (let g = 0; g < 200; g++) {
-      x += D[dir][0]; y += D[dir][1];
+      x += D[dir][0]; y += D[dir][1]; run.n++;
       const i = y * level.cols + x;
-      if (tg.has(i)) { if (run.n) segs.push(run); segs.push({ end: true }); return segs; }
+      if (tg.has(i)) { segs.push(run); segs.push({ end: true }); return segs; }
       if (fp.has(i)) {
-        if (run.n) segs.push(run); segs.push({ portal: true });
+        segs.push(run); segs.push({ portal: true });
         const p = fp.get(i), m = level.fixedPortals.find(q => q.pairId === p.pairId && (q.x !== p.x || q.y !== p.y));
         x = m.x; y = m.y; run = { dir, n: 0 }; continue;
       }
       const p = at.get(i); if (!p) return segs;
       const entry = (dir + 2) % 4;
-      if (p.type === 'straight') { run.n++; continue; }
+      if (p.type === 'straight') continue;
       if (p.type === 'elbow') {
         const ports = [0, 1].map(d => (d + p.rotation) % 4), out = ports.find(d => d !== entry);
-        run.n++; segs.push(run); dir = out; run = { dir, n: 0 }; continue;
+        segs.push(run); dir = out; run = { dir, n: 0 }; continue;
       }
-      run.n++; segs.push(run);
+      segs.push(run);
       const turn = (dir + 3) % 4;
       segs.push({ fork: p.type, straight: walk(x, y, dir), turn: walk(x, y, turn), dirs: [dir, turn] });
       return segs;
@@ -158,11 +160,11 @@ function texts(level, meta) {
   const sw = level.switchChallenge;
   const parts = [];
   // Beschreibung
-  const per = colors.map(id => `${FARBE[id]} ${sw && sw.stages[0].sourceId === id ? 'schaltet zwischen zwei Senken um' : nT(id) > 1 ? `versorgt ${nT(id)} Senken gleichzeitig` : 'erreicht eine Senke'}`);
+  const per = colors.map(id => `${FARBE[id]} ${sw && sw.stages[0].sourceId === id ? 'schaltet zwischen zwei Senken um' : nT(id) > 1 ? `versorgt ${ZAHL[nT(id)]} Senken gleichzeitig` : 'erreicht eine Senke'}`);
   parts.push(per.length > 1 ? per.slice(0, -1).join(', ') + ' und ' + per[per.length - 1] + '.' : per[0] + '.');
-  if (splitters) parts.push(splitters === 1 ? 'Ein Splitter teilt den Strom.' : `${splitters} Splitter teilen den Strom.`);
+  if (splitters) parts.push(splitters === 1 ? 'Ein Splitter teilt den Strom.' : `${ZAHL[splitters][0].toUpperCase() + ZAHL[splitters].slice(1)} Splitter teilen den Strom.`);
   if (sw) parts.push(`Die Weiche wird in beiden Stellungen geprüft: ${sw.stages[0].label} und ${sw.stages[1].label}.`);
-  if (portals) parts.push(portals === 1 ? 'Ein festes Portalpaar verbindet zwei entfernte Felder.' : `${portals} feste Portalpaare verbinden entfernte Felder.`);
+  if (portals) parts.push(portals === 1 ? 'Ein festes Portalpaar verbindet zwei entfernte Felder.' : `${ZAHL[portals][0].toUpperCase() + ZAHL[portals].slice(1)} feste Portalpaare verbinden entfernte Felder.`);
   if (colors.length > 1) parts.push(portals ? 'Die Leitungen dürfen sich kein Rohr und kein Portal teilen.' : 'Die Leitungen dürfen sich kein Rohr teilen.');
   const description = parts.join(' ');
   // Hinweise
