@@ -1,4 +1,4 @@
-# Hydra-Logic V2.7.4
+# Hydra-Logic V2.7.5
 
 Rohr-Puzzle über gerichtete Energieflüsse, 20 Level in 2 Kapiteln, iPhone-optimiert, als installierbare PWA und als Einzeldatei lauffähig, ohne externe Bibliotheken.
 
@@ -13,14 +13,19 @@ Rohr-Puzzle über gerichtete Energieflüsse, 20 Level in 2 Kapiteln, iPhone-opti
 
 ## Starten
 - `index.html` im Browser öffnen oder über einen lokalen/gehosteten Webserver ausliefern (dann ist der Service Worker aktiv und die App offline spielbar).
-- `Hydra-Logic_V2.7.4_Standalone.html` ist eine einzelne Datei mit allem eingebettet.
+- `Hydra-Logic_V2.7.5_Standalone.html` ist eine einzelne Datei mit allem eingebettet.
 
 ## Veröffentlichen (Online-Version und installierte App)
+Die Online-Version wird über **GitHub Pages aus dem Branch `main`** ausgeliefert (Workflow „pages build and deployment“ in GitHub Actions).
 1. `npm run build` – erzeugt u. a. `index.html` mit Versionsmarken (`?v=<Build>`) und `version.json`.
-2. Alle Dateien hochladen, **`version.json` zuletzt**. Sie signalisiert der installierten App, dass der neue Stand vollständig bereitliegt.
-3. Die installierte App (PWA) prüft beim Start, bei jeder Rückkehr in die App, wenn wieder Netz da ist, und alle 15 Minuten, ob `version.json` eine neue Build-Kennung meldet. Dann lädt sie automatisch neu, während einer Mission erst beim Verlassen. Ohne Netz startet die zuletzt geladene Version.
-4. In den Einstellungen stehen Version und Build-Kennung; dort gibt es auch „Nach Update suchen“.
-5. Optional: `npm run test:update` prüft den kompletten Update-Ablauf über einen lokalen Webserver.
+2. `npm test` muss grün sein; dann den Stand nach `main` bringen (Push oder Merge). GitHub Pages veröffentlicht alle Dateien in einem Durchgang; den Fortschritt zeigt der Reiter „Actions“.
+3. Nur beim Hochladen von Hand auf einen anderen Webserver: alle Dateien hochladen, **`version.json` zuletzt**. Sie signalisiert der installierten App, dass der neue Stand vollständig bereitliegt.
+4. Die installierte App (PWA) prüft beim Start, bei jeder Rückkehr in die App, wenn wieder Netz da ist, und alle 15 Minuten, ob `version.json` eine neue Build-Kennung meldet. Dann lädt sie automatisch neu, während einer Mission erst beim Verlassen. Ohne Netz startet die zuletzt geladene Version. Neu auf dem Homebildschirm ablegen ist nicht nötig.
+5. In den Einstellungen stehen Version und Build-Kennung; dort gibt es auch „Nach Update suchen“. Nach einem Push kann es einige Minuten dauern, bis GitHub Pages den neuen Stand ausliefert.
+6. Optional: `npm run test:update` prüft den kompletten Update-Ablauf über einen lokalen Webserver.
+
+## Missionen direkt öffnen
+`index.html?level=N` öffnet Mission N direkt (z. B. zur Abnahme neuer Level auf dem iPhone). Gesperrte Missionen bleiben gesperrt – dafür in den Einstellungen „Alle Missionen freischalten“ aktivieren. Der Parameter wird nach dem Öffnen aus der Adresse entfernt.
 
 ## Entwicklung
 - Quellen: `index.html`, `styles.css`, `src/engine.js`, `src/app.js` und die Level-Pakete in `levels/`.

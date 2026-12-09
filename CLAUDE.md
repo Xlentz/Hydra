@@ -11,7 +11,7 @@ Diese Datei richtet sich an Claude (Claude Code) und an alle, die am Projekt wei
 ## Was ist Hydra-Logic?
 Ein Rohr-Puzzle über gerichtete Energieflüsse. Quellen senden Strom in eine Richtung, der Spieler legt Bauteile aus einem begrenzten Level-Inventar, bis jede Quelle ihre gleichfarbigen Senken erreicht. Reines HTML/CSS/JavaScript, **keine externen Bibliotheken, keine Build-Abhängigkeiten** außer Node.js für Build und Tests.
 
-Stand: **V2.7.4**, 20 Level in 2 Kapiteln. Ziel: schrittweiser Ausbau auf **bis zu 200 Level** (siehe `docs/ROADMAP.md`).
+Stand: **V2.7.5**, 20 Level in 2 Kapiteln. Ziel: schrittweiser Ausbau auf **bis zu 200 Level** (siehe `docs/ROADMAP.md`).
 
 ## Befehle
 | Befehl | Zweck |
@@ -27,7 +27,7 @@ Stand: **V2.7.4**, 20 Level in 2 Kapiteln. Ziel: schrittweiser Ausbau auf **bis 
 - `index.html` – Gerüst, Meta-Tags (Versionsmarken `?v=` werden vom Build gesetzt)
 - `styles.css` – einzige CSS-Quelle
 - `src/engine.js` – Spiellogik ohne DOM (`window.HydraEngine`): `PIECES`, `DIR`, `validateLevel`, `simulate`, `suggestPlacement`, `solutionMap`, `withFixed`, `findSwitch`, `switchDirections`
-- `src/app.js` – Oberfläche (eine IIFE, Rendering über Template-Strings; Ansichten `home`, `levels`, `game`, `profile`, `settings`)
+- `src/app.js` – Oberfläche (eine IIFE, Rendering über Template-Strings; Ansichten `home`, `levels`, `game`, `profile`, `settings`). Achtung: Die lokale Variable `history` ist der Rückgängig-Verlauf – Browser-History immer als `window.history` ansprechen. Direktaufruf `index.html?level=N`.
 - `levels/pack-NN-name.json` – Level-Pakete, ein Kapitel pro Datei
 - `sw.js`, `manifest.json`, `assets/hydra-icon.png`
 
@@ -56,7 +56,7 @@ Stand: **V2.7.4**, 20 Level in 2 Kapiteln. Ziel: schrittweiser Ausbau auf **bis 
 2. **Level-IDs** laufen lückenlos ab 1; veröffentlichte Level nicht umnummerieren. XP steigen streng an.
 3. Neue Level: Format und Textregeln in `docs/LEVEL-AUTHORING.md`. Keine Koordinaten in Hinweisen, keine Platzhalter, höchstens 9 Spalten (besser 8, damit Felder ≥ 44 px bleiben). Mit dem Solver entwerfen; Ziel 1–3 Lösungen.
 4. **Offline und Einzeldatei bleiben lauffähig:** keine CDN-Bibliotheken, keine externen Schriften, keine Netzabhängigkeit zur Laufzeit.
-5. **Veröffentlichung:** `npm run build`, dann alle Dateien hochladen, **`version.json` zuletzt**. Die installierte App erkennt neue Build-Kennungen und lädt selbst neu (beim Start, bei Rückkehr in die App, bei wieder vorhandenem Netz, alle 15 Minuten; während einer Mission erst beim Verlassen).
+5. **Veröffentlichung:** Online-Version = **GitHub Pages aus `main`**. Ablauf: `npm run build`, `npm test` grün, Stand nach `main` bringen (nur mit Zustimmung des Projektinhabers). Bei Upload von Hand auf einen anderen Server: **`version.json` zuletzt**. Die installierte App erkennt neue Build-Kennungen und lädt selbst neu (beim Start, bei Rückkehr in die App, bei wieder vorhandenem Netz, alle 15 Minuten; während einer Mission erst beim Verlassen).
 6. **Versionierung:** Version in `package.json` anheben, dann `npm run build`. Die Versionsnummer steht außerdem in `manifest.json`, `sw.js` (Cache-Name), `README.md` und einigen Testausgaben. Je Version ein Eintrag in `docs/changelog/` und ein Testprotokoll in `docs/testprotokolle/`.
 7. **Design „Technische Leitwarte“** (freigegeben, V2.7.0): Spielbildschirm ohne Scrollen bei 390 × 844 px, Touch-Ziele ≥ 44 px, Leitungsfarben Cyan `#19e5ff`, Violett `#b28aff`, Orange `#ffbd59`; Portalpaar-Farben unterscheiden sich davon. Neue Bildschirme im selben Stil (Klassen `gs-*` in `styles.css`).
 8. Nach Änderungen an der Oberfläche den Browser-Test ausführen und Screenshots ansehen; Messwerte (Höhe, Feldgröße) im Testprotokoll festhalten.

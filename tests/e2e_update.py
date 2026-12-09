@@ -77,6 +77,11 @@ with sync_playwright() as p:
     pg.wait_for_timeout(4000)
     pg.evaluate("document.dispatchEvent(new Event('visibilitychange'))"); pg.wait_for_timeout(1500)
     check('Ohne neue Version kein Neuladen', pg.evaluate('HydraBuild.build') == b2 and pg.query_selector('.home-screen') is not None)
+    # 5) V2.7.5: Direktaufruf ?level=N über den Webserver; der Parameter verschwindet aus der Adresse
+    pg.goto(URL + '?level=1'); pg.wait_for_selector('.game-screen')
+    check('?level=1 öffnet Mission und entfernt den Parameter', pg.evaluate('location.search') == '', pg.evaluate('location.href'))
+    pg.goto(URL + '?v=abc'); pg.wait_for_selector('.home-screen')
+    check('Versionsmarke ?v= wird aus der Adresse entfernt', pg.evaluate('location.search') == '', pg.evaluate('location.href'))
     check('Keine Laufzeitfehler', not errs, errs)
     b.close()
 server.shutdown(); shutil.rmtree(work, ignore_errors=True)

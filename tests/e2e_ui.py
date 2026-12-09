@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.7.4_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.7.5_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -144,6 +144,25 @@ with sync_playwright() as p:
     pg.click('#modalBackdrop [data-modal-close]');check('Abbrechen lässt Spielstand unverändert',json.loads(pg.evaluate("localStorage.getItem('hydra-logic-v2-save')"))['xp']>0)
     pg.click('#resetAll');pg.click('#confirmYes');sv=json.loads(pg.evaluate("localStorage.getItem('hydra-logic-v2-save')"))
     check('Bestätigen löscht Fortschritt und XP',sv['xp']==0 and sv['levels']=={} and pg.is_visible('.home-screen'),(sv['xp'],len(sv['levels'])))
+    # V2.7.5: Direktaufruf ?level=N (Sperren gelten weiter, Parameter wird entfernt)
+    pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{reducedMotion:true,sound:false,autoConnect:true,unlockAll:true}}))")
+    pg.goto(URL+'?level=14');pg.wait_for_selector('.game-screen')
+    check('?level=14 öffnet Mission 14',pg.evaluate("document.body.dataset.view")=='game' and '14' in pg.inner_text('.game-screen'),pg.evaluate("location.search"))
+    pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{reducedMotion:true,sound:false,autoConnect:true,unlockAll:false}}))")
+    pg.goto(URL+'?level=14');pg.wait_for_selector('.home-screen')
+    check('Gesperrte Mission bleibt gesperrt',pg.evaluate("document.body.dataset.view")=='home' and 'gesperrt' in pg.inner_text('#toast'),pg.inner_text('#toast'))
+    pg.goto(URL+'?level=999');pg.wait_for_selector('.home-screen')
+    check('Unbekannte Mission: Hinweis statt Fehler','nicht gefunden' in pg.inner_text('#toast'),pg.inner_text('#toast'))
+    # V2.7.5: Spielbildschirm ohne Scrollen und ohne abgeschnittene Bauteil-Beschriftung (alle Level, 390 und 320 px)
+    pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{reducedMotion:true,sound:false,autoConnect:true,unlockAll:true}}))")
+    for w in (390,320):
+        pg.set_viewport_size({'width':w,'height':844});bad=[]
+        for n in range(1,len(pg.evaluate("HydraLevels"))+1):
+            pg.goto(URL+f'?level={n}');pg.wait_for_selector('.game-screen')
+            h=pg.evaluate("document.documentElement.scrollHeight");clip=pg.evaluate("[...document.querySelectorAll('.gs-dock .piece-btn')].filter(e=>e.querySelector('.gs-tile-label').scrollWidth>e.clientWidth-2).length")
+            if h>844 or clip:bad.append((n,h,clip))
+        check(f'{w}px: alle Spielbildschirme ohne Scrollen und ohne abgeschnittene Beschriftung',not bad,bad)
+    pg.set_viewport_size({'width':390,'height':844})
     check('Keine Konsolenfehler',not errs,errs)
     b.close()
 print('FEHLER:',fails) if fails else print('ALLE E2E-CHECKS BESTANDEN')

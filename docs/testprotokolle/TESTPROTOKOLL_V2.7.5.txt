@@ -1,0 +1,13 @@
+Hydra-Logic V2.7.5 – Testprotokoll
+
+npm test: alle Gruppen PASS.
+E2E-Browsertest (Chromium, iPhone-Viewport; index.html und Standalone): alle Checks bestanden. Neu:
+  - ?level=14 öffnet Mission 14; gesperrte Mission bleibt gesperrt; ?level=999 ergibt Hinweis „Mission nicht gefunden“
+  - alle 20 Spielbildschirme bei 390 x 844 und 320 x 844: Seitenhöhe <= 844 px, keine abgeschnittene Bauteil-Beschriftung
+    (vorher: Level 9, 10, 14 mit 846 px; Level 20 „Gerade 12/12“ und „Weiche 1/1“ abgeschnitten)
+  - Zellgröße unverändert: bei 390 px min. 39 px, < 44 px in 2/20 Leveln; bei 320 px min. 31,3 px, < 44 px in 12/20 Leveln
+  - Bauteilleiste Level 20 bei 390 und 320 px per Screenshot geprüft
+Update-Test (lokaler Webserver mit Service Worker): alle Checks bestanden, neu: ?level=1 und ?v= werden aus der Adresse entfernt.
+Python-Playwright lief mit dem vorinstallierten Chromium der Testumgebung (Startpfad per Wrapper gesetzt).
+
+Nicht geprüft: echtes iPhone/Safari, insbesondere die sicheren Bereiche (Notch/Home-Leiste), die in der Chromium-Emulation 0 px betragen.

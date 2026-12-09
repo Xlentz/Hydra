@@ -21,6 +21,7 @@ function toast(title,msg){const el=$("#toast");if(!el)return;el.innerHTML=`<stro
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 let audioContext=null;
 function tactile(kind="tap"){
+ if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return; // V2.7.5: ohne vorherige Berührung keine Vibration/Töne (Browser blockiert sie ohnehin)
  const patterns={tap:8,place:12,rotate:10,success:[18,35,28],error:[35,30,35]};
  try{if("vibrate" in navigator)navigator.vibrate(patterns[kind]||8)}catch(e){}
  if(!saveData.settings.sound)return;
@@ -52,7 +53,7 @@ async function applyUpdate(){
  location.replace(`${location.pathname}?v=${encodeURIComponent(pendingUpdate.build)}`);
 }
 // Versionsmarke nach einem Update wieder aus der Adresszeile entfernen.
-try{if(/[?&]v=/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
+try{if(/[?&]v=/.test(location.search)){const q=new URLSearchParams(location.search);q.delete("v");const rest=q.toString();window.history.replaceState(null,"",location.pathname+(rest?"?"+rest:"")+location.hash)}}catch(e){}
 function show(viewName){if(view!==viewName)tactile("tap");view=viewName;render();if(pendingUpdate&&viewName!=="game")applyUpdate()}
 function render(){
  document.body.dataset.view=view;
@@ -81,7 +82,7 @@ function homeHTML(){
  <div class="home-progress" aria-label="Kampagnenfortschritt"><div class="home-progress-head"><span>KAMPAGNENFORTSCHRITT</span><b>${progress}%</b></div><div class="home-progress-track"><i style="width:${progress}%"></i></div></div>
  <div class="home-stats"><div><strong>${allCompleted()}<small>/${Levels.length}</small></strong><span>Level gelöst</span></div><div><strong>${saveData.xp.toLocaleString("de-DE")}</strong><span>Erfahrungspunkte</span></div><div><strong>${progress}%</strong><span>Fortschritt</span></div></div>
  <div class="menu-grid"><button class="menu-card" data-nav="levels"><span class="menu-icon">▦</span><strong>Level auswählen</strong><small>${Levels.length} Missionen verfügbar</small></button><button class="menu-card" data-nav="profile"><span class="menu-icon">◈</span><strong>Dein Fortschritt</strong><small>XP und Erfolge</small></button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.7.4</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.7.5</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -363,6 +364,9 @@ function bindSettings(){
 }
 if(saveData.settings.reducedMotion)document.documentElement.classList.add("reduce-motion");
 render();
+// V2.7.5: Direktaufruf einer Mission über index.html?level=N (z. B. zur Abnahme neuer Level). Sperren gelten weiter;
+// der Parameter wird danach aus der Adresse entfernt, damit ein späteres Neuladen (Update) nicht erneut in die Mission springt.
+{let q=null;try{q=new URLSearchParams(location.search).get("level")}catch(e){}if(q!==null){try{const rest=new URLSearchParams(location.search);rest.delete("level");const r=rest.toString();window.history.replaceState(null,"",location.pathname+(r?"?"+r:"")+location.hash)}catch(e){}const id=Number(q);if(Number.isInteger(id)&&Levels.some(l=>l.id===id))startLevel(id);else toast("Mission nicht gefunden",`Es gibt keine Mission „${q.slice(0,12)}“.`)}}
 // --- Automatische Updates (V2.7.2): version.json gegen den laufenden Build vergleichen und bei Abweichung neu laden.
 if("serviceWorker" in navigator&&canUpdate()){navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>{swReg=r}).catch(()=>{})}
 if(canUpdate()){
