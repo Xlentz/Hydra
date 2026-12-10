@@ -55,6 +55,10 @@ async function applyUpdate(){
 // Versionsmarke nach einem Update wieder aus der Adresszeile entfernen.
 try{if(/[?&]v=/.test(location.search)){const q=new URLSearchParams(location.search);q.delete("v");const rest=q.toString();window.history.replaceState(null,"",location.pathname+(rest?"?"+rest:"")+location.hash)}}catch(e){}
 function show(viewName){if(view!==viewName)tactile("tap");view=viewName;render();if(pendingUpdate&&viewName!=="game")applyUpdate()}
+// Zoomen verhindern: iOS Safari ignoriert „user-scalable=no“, daher Pinch-Gesten (gesture*) und Doppeltipp abfangen.
+["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});
+document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 // Spielbrett an die tatsächlich verfügbare Höhe anpassen (iPhone: Notch, Home-Leiste, Safari-Leisten).
 // Ist die Seite höher als das Fenster, wird das Brett so weit verkleinert, dass nichts scrollt (höchstens auf 60 %).
 function fitBoard(){const b=$("#board");if(!b||view!=="game")return;b.style.maxWidth="";b.style.marginInline="";

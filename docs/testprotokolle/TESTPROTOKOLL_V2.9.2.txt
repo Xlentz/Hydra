@@ -10,6 +10,10 @@ Höhenanpassung, alle 150 Level, Breite 390 px:
   Höhe 700:                                   kein Scrollen, kleinste Feldgröße 27,6 px
   Höhe 664 (≈ Safari mit Leisten):            115 Level scrollen um bis zu 20 px (Brett bereits auf 60 % verkleinert)
 Screenshot geprüft: Level 125 bei 390 x 763.
+Zoom (Chromium, Touch-Emulation): touch-action manipulation auf html, Brett, Buttons; drei schnelle Tipps hintereinander setzen
+  zwei Geraden (drittes Feld ist die Senke), vier schnelle Tipps in eine Feldlücke: Zoomfaktor bleibt 1.
 
-Nicht geprüft: echtes iPhone. Die sicheren Bereiche wurden durch eine kleinere Fensterhöhe nachgebildet (Annahme:
+Nicht geprüft: echtes iPhone, insbesondere ob iOS Doppeltipp- und Pinch-Zoom tatsächlich unterbindet (Chromium hält sich
+  ohnehin an user-scalable=no; der Test ist daher nur ein schwacher Nachweis).
+Nicht geprüft (weiter):  Die sicheren Bereiche wurden durch eine kleinere Fensterhöhe nachgebildet (Annahme:
   Notch oben ≈ 47 px, Home-Leiste ≈ 34 px). Felder unter 44 px sind bei 8 × 8-Brettern auf dem iPhone die Folge.

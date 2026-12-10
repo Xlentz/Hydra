@@ -8,7 +8,7 @@
 Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Schaltwerke (61–80), 6 Portalnetz (81–100), 7 Lastverteilung (101–120), 8 Leitwarte (121–140), 9 Hochspannung (141–150). Keine vom Spieler gesetzten Portale (Entscheidung vom 09.12.2026).
 
 ## Weitere offene Punkte
-- **Rückmeldung Stichproben (10.12.2026):** Die gespielten Versuche in Level 26, 45, 85, 105, 125 scheiterten an Regeln, nicht an Fehlern der Level (alle 150 Level sind per Antippen lösbar, `test:play`). Häufige Stolpersteine: Portal gibt in Eintrittsrichtung aus; Splitter/Weiche verzweigen nur geradeaus und nach links; Senken müssen von der Seite ihres Einlasses erreicht werden; Quelle und Senke sehen sich ähnlich. Verbesserungen stehen zur Entscheidung aus.
+- **Rückmeldung Stichproben (10.12.2026, Zoomen behoben in V2.9.2):** Die gespielten Versuche in Level 26, 45, 85, 105, 125 scheiterten an Regeln, nicht an Fehlern der Level (alle 150 Level sind per Antippen lösbar, `test:play`). Häufige Stolpersteine: Portal gibt in Eintrittsrichtung aus; Splitter/Weiche verzweigen nur geradeaus und nach links; Senken müssen von der Seite ihres Einlasses erreicht werden; Quelle und Senke sehen sich ähnlich. Verbesserungen stehen zur Entscheidung aus.
 - **Feldgröße auf dem iPhone:** Durch die Höhenanpassung werden 8 × 8-Felder in der installierten App etwa 35 px groß (< 44 px).
 - **Feldgröße:** 9-spaltige Level (19, 20) haben bei 390 px Breite etwa 39 px große Felder (< 44 px). Neue Level möglichst mit höchstens 8 Spalten.
 - **Level 16** hat 16 Lösungen (Levelcheck-Warnung); die Hinweise sind bewusst allgemein gehalten. Optional neu gestalten.
