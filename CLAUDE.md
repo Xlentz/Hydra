@@ -11,7 +11,7 @@ Diese Datei richtet sich an Claude (Claude Code) und an alle, die am Projekt wei
 ## Was ist Hydra-Logic?
 Ein Rohr-Puzzle über gerichtete Energieflüsse. Quellen senden Strom in eine Richtung, der Spieler legt Bauteile aus einem begrenzten Level-Inventar, bis jede Quelle ihre gleichfarbigen Senken erreicht. Reines HTML/CSS/JavaScript, **keine externen Bibliotheken, keine Build-Abhängigkeiten** außer Node.js für Build und Tests.
 
-Stand: **V2.10.0**, 150 Level in 9 Kapiteln (Level 26–150 generiert, Abnahme auf dem iPhone ausstehend). Ziel: schrittweiser Ausbau auf **bis zu 200 Level** (siehe `docs/ROADMAP.md`).
+Stand: **V2.11.0**, 150 Level in 9 Kapiteln (Level 26–150 generiert, Abnahme auf dem iPhone ausstehend). Ziel: schrittweiser Ausbau auf **bis zu 200 Level** (siehe `docs/ROADMAP.md`).
 
 ## Befehle
 | Befehl | Zweck |
@@ -39,7 +39,7 @@ Stand: **V2.10.0**, 150 Level in 9 Kapiteln (Level 26–150 generiert, Abnahme a
 - Versionsmarken in `index.html`
 - `Hydra-Logic_V<Version>_Standalone.html` – Einzeldatei mit allem eingebettet
 
-**Werkzeuge:** `tools/build.cjs`, `tools/levelcheck.cjs`, `tools/levelgen.cjs` (älterer Zufallsgenerator, nur Splitter), `tools/levelgen2.cjs` (konstruktiver Generator: baut erst die Lösung, dann Hindernisse bis zur Eindeutigkeit; Splitter, Weichenprüfung, feste Portale), `tools/campaign.cjs` (Kampagnenplan Level 26–150, erzeugt Level und Entwurfstexte), `tools/solver.cjs` (zählt Lösungen inkl. Weiche, Splitter, feste Portale; nicht: vom Spieler gesetzte Portale)
+**Werkzeuge:** `tools/build.cjs`, `tools/levelcheck.cjs`, `tools/levelgen.cjs` (älterer Zufallsgenerator, nur Splitter), `tools/levelgen2.cjs` (konstruktiver Generator: baut erst die Lösung, dann Hindernisse bis zur Eindeutigkeit; Splitter, Weichenprüfung, feste Portale), `tools/campaign.cjs` (Kampagnenplan Level 26–150, erzeugt Level und Entwurfstexte; `write` nicht mehr ausführen, siehe LEVEL-AUTHORING), `tools/intro.cjs` (Einführungslevel), `tools/difficulty.cjs` (Schwierigkeit einstufen und sortieren), `tools/solver.cjs` (zählt Lösungen inkl. Weiche, Splitter, feste Portale; nicht: vom Spieler gesetzte Portale)
 **Tests:** `tests/*.test.cjs` (Node), `tests/e2e_ui.py`, `tests/e2e_update.py` (Playwright)
 **Doku:** `docs/LEVEL-AUTHORING.md` (Levelformat), `docs/ROADMAP.md` (offene Punkte), `docs/changelog/`, `docs/testprotokolle/`
 

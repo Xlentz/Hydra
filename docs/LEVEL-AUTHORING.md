@@ -55,8 +55,12 @@ node tools/campaign.cjs gen 26 150 <cacheDir>   # Level erzeugen (Geometrie + L�
 node tools/campaign.cjs write <cacheDir>        # Titel, Texte, XP, Schwierigkeit setzen und levels/pack-03 … pack-09 schreiben
 node tools/campaign.cjs show <cacheDir>/L31.json # Level als Text-Brett anzeigen
 ```
-Achtung: `write` erzeugt die Pakete 03–09 neu; Level 21–25 bleiben unverändert, alle anderen Texte entstehen regelbasiert. Von Hand überarbeitete Texte ab Level 26 würden dabei überschrieben. Die Texte (Titel aus Wortlisten, Beschreibung, drei Hinweise mit zunehmender Genauigkeit; Hinweis 3 beschreibt den ganzen Weg der ersten Farbe) sind Entwürfe. Schwierigkeit richtet sich nach dem Suchaufwand des Solvers.
+Achtung (seit V2.11.0 nicht mehr verwenden): `write` erzeugt die Pakete 03–09 neu und würde die Einführungslevel (`tools/intro.cjs`) und die Sortierung (`tools/difficulty.cjs`) überschreiben; Level 21–25 bleiben unverändert, alle anderen Texte entstehen regelbasiert. Von Hand überarbeitete Texte ab Level 26 würden dabei überschrieben. Die Texte (Titel aus Wortlisten, Beschreibung, drei Hinweise mit zunehmender Genauigkeit; Hinweis 3 beschreibt den ganzen Weg der ersten Farbe) sind Entwürfe. Schwierigkeit richtet sich nach dem Suchaufwand des Solvers.
 Wird ein veröffentlichtes Level neu erzeugt, gilt die `boardVersion`-Regel aus `CLAUDE.md`.
+
+### Einführungslevel und Schwierigkeit (seit V2.11.0)
+- `node tools/intro.cjs gen <dir> [id …]` erzeugt je ID drei leichte Kandidaten, `node tools/intro.cjs apply <dir>` schreibt die ausgewählten (PICK) mit den Texten (T) in die Pakete (gleiche ID und XP, `boardVersion` + 1).
+- `node tools/difficulty.cjs [--write]` stuft alle Level ab 26 nach einer Kennzahl ein (siehe Changelog V2.11.0) und sortiert innerhalb der Gruppen; verschobene Level bekommen `boardVersion` + 1.
 
 ## Solver
 `tools/solver.cjs` zählt Lösungen für Level mit geraden Rohren, Bögen, festen Portalen, Splittern und Weichen (frei oder mit Weichenprüfung `switchChallenge`). Gezählt werden nur Teile, die auf einem Flussweg liegen; das Brett einer Weichenprüfung muss beide Schaltstellungen bestehen.

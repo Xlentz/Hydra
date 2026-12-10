@@ -1,0 +1,13 @@
+Hydra-Logic V2.11.0 – Testprotokoll
+
+npm test: alle Gruppen PASS (neu: difficulty.test.cjs). Levelcheck: 150 Level, 0 Fehler, 1 Warnung (Level 16);
+  alle 14 Einführungslevel mit genau 1 Lösung; XP streng steigend.
+test:play (alle 150 Level per Antippen vom leeren Brett, nach dem Umsortieren): ALLE SPIEL-CHECKS BESTANDEN (150 Level).
+E2E-Browsertest (index.html und Standalone): alle Checks bestanden, Fluss-Vorschau mit neuem Level 26
+  (Pfeil vor der Quelle nach Westen; nach Bogen und Gerade Pfeil unter dem Partnerportal nach Süden).
+Update-Test: bestanden.
+Screenshots geprüft: Level 31 („Die erste Weiche“) und Level 101 („Dreifach versorgt“), 390 x 844, kein Scrollen.
+
+Nicht geprüft: echtes iPhone; ob die Einführungslevel als Einstieg passen und der Anstieg danach angemessen ist
+  (Abnahme durch den Projektinhaber). Bekannt: Nach den Einführungen springt die Kennzahl in den Kapiteln 7–9 direkt
+  auf Experte, weil die erzeugten Level dort durchweg schwer sind.

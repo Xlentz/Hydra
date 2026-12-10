@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.10.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.11.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -165,16 +165,20 @@ with sync_playwright() as p:
             if h>844 or clip:bad.append((n,h,clip))
         check(f'{w}px: alle Spielbildschirme ohne Scrollen und ohne abgeschnittene Beschriftung',not bad,bad)
     pg.set_viewport_size({'width':390,'height':844})
-    # V2.10.0: Fluss-Vorschau. Level 26 (leeres Brett): Quelle A strömt nach Norden ins feste Portal, der Pfeil erscheint
-    # über dem Partnerportal (Austritt in Eintrittsrichtung); Quelle B zeigt nach Osten.
+    # Fluss-Vorschau (V2.11.0, Level 26 seit V2.11.0 Einführung Portale): Die Quelle zeigt nach Westen; nach Bogen und Gerade
+    # fließt der Strom von oben ins Portal, der Pfeil erscheint unter dem Partnerportal (Austritt in Eintrittsrichtung).
     pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{unlockAll:true,autoConnect:true}}))")
     pg.goto(URL+'?level=26');pg.wait_for_selector('.game-screen')
-    tips=pg.evaluate("[...document.querySelectorAll('[data-cell]')].filter(c=>c.querySelector('.flow-tip')).map(c=>c.dataset.cell+':'+c.getAttribute('aria-label'))")
-    check('Fluss-Vorschau: Pfeil hinter dem Portalaustritt (nach Norden) und vor Quelle B (nach Osten)',sorted(tips)==sorted(['18:Freies Feld, hier fließt Strom nach Norden weiter','17:Freies Feld, hier fließt Strom nach Osten weiter']),tips)
-    pg.click('[data-piece="straight"]');pg.click('[data-cell="18"]')
-    rot=pg.get_attribute('[data-cell="18"]','aria-label')
-    tips2=pg.evaluate("[...document.querySelectorAll('[data-cell]')].filter(c=>c.querySelector('.flow-tip')).map(c=>c.dataset.cell)")
-    check('Fluss-Vorschau wandert mit: nach einer Geraden über dem Portal liegt der Pfeil ein Feld weiter',('11' in tips2) and ('18' not in tips2),(rot,tips2))
+    tipsJs="[...document.querySelectorAll('[data-cell]')].filter(c=>c.querySelector('.flow-tip')).map(c=>c.dataset.cell+':'+c.getAttribute('aria-label'))"
+    tips=pg.evaluate(tipsJs)
+    check('Fluss-Vorschau: Pfeil vor der Quelle (nach Westen)',tips==['0:Freies Feld, hier fließt Strom nach Westen weiter'],tips)
+    pg.click('[data-piece="elbow"]');pg.click('[data-cell="0"]')
+    for _ in range(4):
+        if '90 Grad' in (pg.get_attribute('[data-cell="0"]','aria-label') or ''):break
+        pg.click('#rotateBtn')
+    pg.click('[data-piece="straight"]');pg.click('[data-cell="6"]')
+    tips2=pg.evaluate(tipsJs)
+    check('Fluss-Vorschau: nach Bogen und Gerade erscheint der Pfeil unter dem Partnerportal (nach Süden)',tips2==['9:Freies Feld, hier fließt Strom nach Süden weiter'],tips2)
     check('Keine Konsolenfehler',not errs,errs)
     b.close()
 print('FEHLER:',fails) if fails else print('ALLE E2E-CHECKS BESTANDEN')

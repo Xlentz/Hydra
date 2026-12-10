@@ -4,44 +4,37 @@
   "levels": [
     {
       "id": 121,
-      "title": "Der rastlose Schacht",
+      "title": "Weiche im Portalnetz",
       "sector": "Mischnetz",
-      "difficulty": "Experte",
+      "difficulty": "Mittel",
       "inventory": {
-        "straight": 24,
-        "elbow": 8,
-        "switch": 1
+        "switch": 1,
+        "straight": 7,
+        "elbow": 2
       },
-      "cols": 8,
-      "rows": 8,
-      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Norden und Westen. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "cols": 7,
+      "rows": 7,
+      "description": "Einführung Leitwarte: Cyan schaltet zwischen zwei Senken um und Violett erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Norden und Westen. Ein festes Portalpaar verbindet zwei entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
       "sources": [
         {
           "x": 4,
           "y": 2,
           "id": "A",
           "color": "#19e5ff",
-          "out": 1
-        },
-        {
-          "x": 3,
-          "y": 5,
-          "id": "B",
-          "color": "#b28aff",
           "out": 0
         },
         {
-          "x": 2,
-          "y": 5,
-          "id": "C",
-          "color": "#ffbd59",
-          "out": 3
+          "x": 1,
+          "y": 6,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 1
         }
       ],
       "targets": [
         {
-          "x": 0,
-          "y": 6,
+          "x": 3,
+          "y": 5,
           "id": "A",
           "color": "#19e5ff",
           "entry": 1
@@ -51,62 +44,40 @@
           "y": 3,
           "id": "A",
           "color": "#19e5ff",
-          "entry": 3
+          "entry": 0
         },
         {
-          "x": 0,
-          "y": 0,
+          "x": 5,
+          "y": 6,
           "id": "B",
           "color": "#b28aff",
-          "entry": 2
-        },
-        {
-          "x": 1,
-          "y": 2,
-          "id": "C",
-          "color": "#ffbd59",
           "entry": 3
         }
       ],
-      "walls": [
-        {
-          "x": 5,
-          "y": 6
-        }
-      ],
+      "walls": [],
       "fixedPortals": [
         {
+          "x": 3,
+          "y": 1,
+          "pairId": "P-1"
+        },
+        {
           "x": 5,
-          "y": 2,
+          "y": 5,
           "pairId": "P-1"
-        },
-        {
-          "x": 1,
-          "y": 3,
-          "pairId": "P-1"
-        },
-        {
-          "x": 2,
-          "y": 3,
-          "pairId": "P-2"
-        },
-        {
-          "x": 4,
-          "y": 0,
-          "pairId": "P-2"
         }
       ],
-      "par": 33,
+      "par": 10,
       "xp": 6050,
       "hints": [
-        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
-        "Cyan verlässt die Quelle mit einem Feld nach Osten. Violett beginnt mit 4 Feldern nach Norden. Orange beginnt mit 2 Feldern nach Westen.",
-        "Weg von Cyan: 1× Osten, durch das Portal, 1× Osten, durch das Portal, 3× Osten, 7× Süden, 3× Westen, 1× Norden, Weiche – geradeaus: 3× Norden, 2× Osten, zur Senke; Abzweig: 4× Westen, zur Senke."
+        "Die Weiche lenkt geradeaus oder nach links. Der linke Abzweig führt direkt in das Portal.",
+        "Die Weiche liegt direkt über der Quelle von Cyan.",
+        "Weg von Cyan: 1× Norden, Weiche – geradeaus: 1× Norden, 2× Osten, 3× Süden, zur Senke; Abzweig: 1× Westen, durch das Portal, 2× Westen, zur Senke."
       ],
       "switchChallenge": {
         "cell": {
           "x": 4,
-          "y": 6
+          "y": 1
         },
         "stages": [
           {
@@ -122,153 +93,152 @@
             "branch": 1,
             "label": "Westen",
             "target": {
-              "x": 0,
-              "y": 6
+              "x": 3,
+              "y": 5
             },
             "sourceId": "A"
           }
         ]
       },
+      "boardVersion": 1,
       "solution": [
         {
-          "x": 5,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 6,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 7,
-          "y": 0,
-          "type": "elbow",
-          "rotation": 2
-        },
-        {
-          "x": 7,
+          "x": 4,
           "y": 1,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 2,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 3,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 5,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 6,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 6,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 5,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 6,
           "type": "switch",
           "rotation": 3,
           "branch": 0
         },
         {
-          "x": 3,
-          "y": 6,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 2,
-          "y": 6,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 1,
-          "y": 6,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
           "x": 4,
           "y": 5,
           "type": "straight",
-          "rotation": 1
+          "rotation": 0
         },
         {
           "x": 4,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 3,
+          "y": 0,
           "type": "elbow",
           "rotation": 1
         },
         {
           "x": 5,
-          "y": 3,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 2,
+          "y": 6,
           "type": "straight",
           "rotation": 0
         },
         {
           "x": 3,
-          "y": 4,
+          "y": 6,
           "type": "straight",
-          "rotation": 1
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "type": "straight",
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "title": "Splitter hinter dem Sprung",
+      "sector": "Mischnetz",
+      "difficulty": "Mittel",
+      "inventory": {
+        "straight": 8,
+        "splitter": 1,
+        "elbow": 2
+      },
+      "cols": 7,
+      "rows": 7,
+      "description": "Cyan versorgt zwei Senken gleichzeitig und Violett erreicht eine Senke. Ein Splitter teilt den Strom. Ein festes Portalpaar verbindet zwei entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "sources": [
+        {
+          "x": 6,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 0
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 3
+        }
+      ],
+      "targets": [
+        {
+          "x": 6,
+          "y": 0,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 3
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 1
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 0
+        }
+      ],
+      "walls": [],
+      "fixedPortals": [
+        {
+          "x": 6,
+          "y": 1,
+          "pairId": "P-1"
         },
         {
           "x": 3,
           "y": 3,
-          "type": "straight",
-          "rotation": 1
-        },
+          "pairId": "P-1"
+        }
+      ],
+      "par": 11,
+      "xp": 6100,
+      "hints": [
+        "Cyan springt zuerst durch das Portal; der Splitter folgt erst danach.",
+        "Violett läuft mit einem Bogen am linken Rand nach unten.",
+        "Weg von Cyan: 1× Norden, durch das Portal, 2× Norden, Splitter – geradeaus: 1× Norden, 3× Osten, zur Senke; Abzweig: 3× Westen, zur Senke."
+      ],
+      "boardVersion": 1,
+      "solution": [
         {
           "x": 3,
           "y": 2,
@@ -278,8 +248,26 @@
         {
           "x": 3,
           "y": 1,
+          "type": "splitter",
+          "rotation": 3
+        },
+        {
+          "x": 3,
+          "y": 0,
           "type": "elbow",
-          "rotation": 2
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
         },
         {
           "x": 2,
@@ -295,26 +283,8 @@
         },
         {
           "x": 0,
-          "y": 1,
+          "y": 2,
           "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 1,
-          "y": 5,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 0,
-          "y": 5,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 0,
-          "y": 4,
-          "type": "straight",
           "rotation": 1
         },
         {
@@ -325,36 +295,42 @@
         },
         {
           "x": 0,
-          "y": 2,
-          "type": "elbow",
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "type": "straight",
           "rotation": 1
         }
       ]
     },
     {
-      "id": 122,
-      "title": "Der verborgene Verteiler",
+      "id": 123,
+      "title": "Die letzte Linie",
       "sector": "Mischnetz",
       "difficulty": "Experte",
       "inventory": {
-        "elbow": 15,
-        "straight": 15,
-        "switch": 1
+        "elbow": 9,
+        "switch": 1,
+        "straight": 12
       },
       "cols": 8,
       "rows": 8,
       "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Süden und Osten. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
       "sources": [
         {
-          "x": 2,
-          "y": 3,
+          "x": 1,
+          "y": 4,
           "id": "A",
           "color": "#19e5ff",
-          "out": 1
+          "out": 3
         },
         {
-          "x": 6,
-          "y": 2,
+          "x": 5,
+          "y": 7,
           "id": "B",
           "color": "#b28aff",
           "out": 1
@@ -364,93 +340,81 @@
           "y": 1,
           "id": "C",
           "color": "#ffbd59",
-          "out": 3
+          "out": 1
         }
       ],
       "targets": [
+        {
+          "x": 7,
+          "y": 3,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 3
+        },
         {
           "x": 5,
           "y": 5,
           "id": "A",
           "color": "#19e5ff",
-          "entry": 0
-        },
-        {
-          "x": 2,
-          "y": 6,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 1
-        },
-        {
-          "x": 7,
-          "y": 0,
-          "id": "B",
-          "color": "#b28aff",
           "entry": 3
-        },
-        {
-          "x": 1,
-          "y": 0,
-          "id": "C",
-          "color": "#ffbd59",
-          "entry": 1
-        }
-      ],
-      "walls": [
-        {
-          "x": 5,
-          "y": 2
-        },
-        {
-          "x": 7,
-          "y": 1
-        },
-        {
-          "x": 2,
-          "y": 1
-        },
-        {
-          "x": 2,
-          "y": 4
-        },
-        {
-          "x": 4,
-          "y": 5
-        }
-      ],
-      "fixedPortals": [
-        {
-          "x": 3,
-          "y": 3,
-          "pairId": "P-1"
         },
         {
           "x": 6,
           "y": 4,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 1
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "id": "C",
+          "color": "#ffbd59",
+          "entry": 2
+        }
+      ],
+      "walls": [
+        {
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "fixedPortals": [
+        {
+          "x": 0,
+          "y": 4,
           "pairId": "P-1"
         },
         {
-          "x": 7,
+          "x": 3,
           "y": 4,
+          "pairId": "P-1"
+        },
+        {
+          "x": 2,
+          "y": 7,
           "pairId": "P-2"
         },
         {
-          "x": 0,
-          "y": 3,
+          "x": 5,
+          "y": 2,
           "pairId": "P-2"
         }
       ],
-      "par": 31,
-      "xp": 6100,
+      "par": 22,
+      "xp": 6150,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
-        "Cyan verlässt die Quelle mit einem Feld nach Osten. Violett beginnt mit einem Feld nach Osten. Orange beginnt mit einem Feld nach Westen.",
-        "Weg von Cyan: 1× Osten, durch das Portal, 1× Osten, durch das Portal, 1× Osten, 2× Süden, Weiche – geradeaus: 2× Süden, 2× Osten, 1× Norden, 1× Westen, zur Senke; Abzweig: 2× Osten, 1× Norden, 2× Osten, 1× Süden, zur Senke."
+        "Cyan verlässt die Quelle mit einem Feld nach Westen. Violett beginnt mit 2 Feldern nach Osten. Orange beginnt mit 2 Feldern nach Osten.",
+        "Weg von Cyan: 1× Westen, durch das Portal, 1× Westen, 1× Süden, Weiche – geradeaus: 2× Süden, durch das Portal, 1× Süden, 2× Osten, zur Senke; Abzweig: 3× Osten, zur Senke."
       ],
       "switchChallenge": {
         "cell": {
-          "x": 1,
+          "x": 2,
           "y": 5
         },
         "stages": [
@@ -458,8 +422,8 @@
             "branch": 0,
             "label": "Süden",
             "target": {
-              "x": 2,
-              "y": 6
+              "x": 7,
+              "y": 3
             },
             "sourceId": "A"
           },
@@ -474,21 +438,16 @@
           }
         ]
       },
+      "boardVersion": 1,
       "solution": [
         {
-          "x": 1,
-          "y": 3,
-          "type": "elbow",
-          "rotation": 2
-        },
-        {
-          "x": 1,
+          "x": 2,
           "y": 4,
-          "type": "straight",
+          "type": "elbow",
           "rotation": 1
         },
         {
-          "x": 1,
+          "x": 2,
           "y": 5,
           "type": "switch",
           "rotation": 1,
@@ -496,6 +455,308 @@
         },
         {
           "x": 2,
+          "y": 6,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 7,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "type": "elbow",
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "title": "Das versteckte Labyrinth",
+      "sector": "Mischnetz",
+      "difficulty": "Experte",
+      "inventory": {
+        "elbow": 5,
+        "splitter": 3,
+        "straight": 15
+      },
+      "cols": 8,
+      "rows": 8,
+      "description": "Cyan versorgt zwei Senken gleichzeitig, Violett versorgt zwei Senken gleichzeitig und Orange versorgt zwei Senken gleichzeitig. Drei Splitter teilen den Strom. Die Leitungen dürfen sich kein Rohr teilen.",
+      "sources": [
+        {
+          "x": 6,
+          "y": 7,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 1
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 0
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "id": "C",
+          "color": "#ffbd59",
+          "out": 1
+        }
+      ],
+      "targets": [
+        {
+          "x": 7,
+          "y": 3,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 2
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 1
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 2
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 3
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "id": "C",
+          "color": "#ffbd59",
+          "entry": 2
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "id": "C",
+          "color": "#ffbd59",
+          "entry": 3
+        }
+      ],
+      "walls": [],
+      "par": 23,
+      "xp": 6200,
+      "hints": [
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Violett verlässt die Quelle mit einem Feld nach Norden. Cyan beginnt mit einem Feld nach Osten. Orange beginnt mit 3 Feldern nach Osten.",
+        "Weg von Violett: 1× Norden, Splitter – geradeaus: 3× Norden, 2× Osten, zur Senke; Abzweig: 3× Westen, 1× Norden, zur Senke."
+      ],
+      "boardVersion": 1,
+      "solution": [
+        {
+          "x": 7,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "type": "splitter",
+          "rotation": 3
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "type": "splitter",
+          "rotation": 3
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
           "y": 5,
           "type": "straight",
           "rotation": 0
@@ -503,38 +764,513 @@
         {
           "x": 3,
           "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "type": "splitter",
+          "rotation": 0
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 6,
+          "y": 5,
           "type": "elbow",
           "rotation": 3
         },
         {
-          "x": 3,
+          "x": 6,
           "y": 4,
-          "type": "elbow",
+          "type": "straight",
           "rotation": 1
         },
         {
           "x": 4,
           "y": 4,
           "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "type": "elbow",
+          "rotation": 1
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "title": "Die gerade Rampe",
+      "sector": "Mischnetz",
+      "difficulty": "Experte",
+      "inventory": {
+        "elbow": 4,
+        "straight": 22,
+        "splitter": 3
+      },
+      "cols": 8,
+      "rows": 8,
+      "description": "Cyan versorgt zwei Senken gleichzeitig, Violett versorgt zwei Senken gleichzeitig und Orange versorgt zwei Senken gleichzeitig. Drei Splitter teilen den Strom. Die Leitungen dürfen sich kein Rohr teilen.",
+      "sources": [
+        {
+          "x": 0,
+          "y": 6,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 2
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 3
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "id": "C",
+          "color": "#ffbd59",
+          "out": 1
+        }
+      ],
+      "targets": [
+        {
+          "x": 6,
+          "y": 7,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 3
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 2
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 0
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 3
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "id": "C",
+          "color": "#ffbd59",
+          "entry": 2
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "id": "C",
+          "color": "#ffbd59",
+          "entry": 2
+        }
+      ],
+      "walls": [
+        {
+          "x": 4,
+          "y": 1
+        }
+      ],
+      "par": 29,
+      "xp": 6250,
+      "hints": [
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Violett verlässt die Quelle mit 3 Feldern nach Westen. Cyan beginnt mit einem Feld nach Süden. Orange beginnt mit einem Feld nach Osten.",
+        "Weg von Violett: 3× Westen, Splitter – geradeaus: 3× Westen, 2× Süden, zur Senke; Abzweig: 3× Süden, 2× Osten, zur Senke."
+      ],
+      "boardVersion": 1,
+      "solution": [
+        {
+          "x": 0,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "type": "splitter",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "type": "straight",
           "rotation": 0
         },
         {
           "x": 5,
-          "y": 4,
-          "type": "elbow",
-          "rotation": 2
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
         },
         {
-          "x": 1,
+          "x": 2,
           "y": 6,
           "type": "straight",
           "rotation": 1
         },
         {
+          "x": 2,
+          "y": 5,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "type": "splitter",
+          "rotation": 2
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
           "x": 1,
-          "y": 7,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 3,
+          "y": 3,
           "type": "elbow",
           "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "type": "splitter",
+          "rotation": 0
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "type": "straight",
+          "rotation": 1
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "title": "Der verschlungene Schacht",
+      "sector": "Mischnetz",
+      "difficulty": "Experte",
+      "inventory": {
+        "switch": 1,
+        "straight": 13,
+        "elbow": 8
+      },
+      "cols": 8,
+      "rows": 8,
+      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Norden und Westen. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "sources": [
+        {
+          "x": 6,
+          "y": 1,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 0
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 3
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "id": "C",
+          "color": "#ffbd59",
+          "out": 2
+        }
+      ],
+      "targets": [
+        {
+          "x": 0,
+          "y": 0,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 1
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 0
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 2
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "id": "C",
+          "color": "#ffbd59",
+          "entry": 3
+        }
+      ],
+      "walls": [
+        {
+          "x": 2,
+          "y": 5
+        }
+      ],
+      "fixedPortals": [
+        {
+          "x": 6,
+          "y": 0,
+          "pairId": "P-1"
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "pairId": "P-1"
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "pairId": "P-2"
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "pairId": "P-2"
+        }
+      ],
+      "par": 22,
+      "xp": 6300,
+      "hints": [
+        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Cyan verlässt die Quelle mit einem Feld nach Norden. Violett beginnt mit 2 Feldern nach Westen. Orange beginnt mit 5 Feldern nach Süden.",
+        "Weg von Cyan: 1× Norden, durch das Portal, 1× Norden, Weiche – geradeaus: 1× Norden, durch das Portal, 3× Norden, 1× Westen, zur Senke; Abzweig: 1× Westen, 3× Süden, zur Senke."
+      ],
+      "switchChallenge": {
+        "cell": {
+          "x": 3,
+          "y": 1
+        },
+        "stages": [
+          {
+            "branch": 0,
+            "label": "Norden",
+            "target": {
+              "x": 0,
+              "y": 0
+            },
+            "sourceId": "A"
+          },
+          {
+            "branch": 1,
+            "label": "Westen",
+            "target": {
+              "x": 2,
+              "y": 4
+            },
+            "sourceId": "A"
+          }
+        ]
+      },
+      "boardVersion": 1,
+      "solution": [
+        {
+          "x": 3,
+          "y": 1,
+          "type": "switch",
+          "rotation": 3,
+          "branch": 0
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 3
         },
         {
           "x": 2,
@@ -543,28 +1279,1099 @@
           "rotation": 0
         },
         {
-          "x": 3,
+          "x": 1,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 0,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 6,
           "y": 7,
           "type": "elbow",
           "rotation": 3
         },
         {
-          "x": 3,
+          "x": 5,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 4,
           "y": 6,
           "type": "elbow",
+          "rotation": 1
+        }
+      ]
+    },
+    {
+      "id": 127,
+      "title": "Der offene Hof",
+      "sector": "Mischnetz",
+      "difficulty": "Experte",
+      "inventory": {
+        "splitter": 3,
+        "straight": 17,
+        "elbow": 5
+      },
+      "cols": 8,
+      "rows": 8,
+      "description": "Cyan versorgt drei Senken gleichzeitig, Violett versorgt zwei Senken gleichzeitig und Orange erreicht eine Senke. Drei Splitter teilen den Strom. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "sources": [
+        {
+          "x": 2,
+          "y": 4,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 2
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "id": "C",
+          "color": "#ffbd59",
+          "out": 1
+        }
+      ],
+      "targets": [
+        {
+          "x": 1,
+          "y": 7,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 3
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 2
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 3
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 0
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "id": "C",
+          "color": "#ffbd59",
+          "entry": 3
+        }
+      ],
+      "walls": [
+        {
+          "x": 3,
+          "y": 7
+        },
+        {
+          "x": 5,
+          "y": 6
+        }
+      ],
+      "fixedPortals": [
+        {
+          "x": 2,
+          "y": 3,
+          "pairId": "P-1"
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "pairId": "P-1"
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "pairId": "P-2"
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "pairId": "P-2"
+        }
+      ],
+      "par": 25,
+      "xp": 6350,
+      "hints": [
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Cyan verlässt die Quelle mit einem Feld nach Norden. Violett beginnt mit 2 Feldern nach Süden. Orange beginnt mit einem Feld nach Osten.",
+        "Weg von Cyan: 1× Norden, durch das Portal, 1× Norden, durch das Portal, 1× Norden, Splitter – geradeaus: 3× Norden, zur Senke; Abzweig: 2× Westen, Splitter – geradeaus: 2× Westen, 2× Süden, 1× Westen, zur Senke; Abzweig: 2× Süden, 2× Osten, zur Senke."
+      ],
+      "boardVersion": 1,
+      "solution": [
+        {
+          "x": 6,
+          "y": 5,
+          "type": "splitter",
+          "rotation": 3
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "type": "splitter",
           "rotation": 2
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "type": "splitter",
+          "rotation": 1
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 1
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "title": "Die stille Kette",
+      "sector": "Mischnetz",
+      "difficulty": "Experte",
+      "inventory": {
+        "straight": 13,
+        "elbow": 10,
+        "switch": 1
+      },
+      "cols": 8,
+      "rows": 8,
+      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Norden und Westen. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "sources": [
+        {
+          "x": 5,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 3
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 1
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "id": "C",
+          "color": "#ffbd59",
+          "out": 1
+        }
+      ],
+      "targets": [
+        {
+          "x": 7,
+          "y": 3,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 3
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 1
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 0
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "id": "C",
+          "color": "#ffbd59",
+          "entry": 2
+        }
+      ],
+      "walls": [
+        {
+          "x": 5,
+          "y": 4
+        },
+        {
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "fixedPortals": [
+        {
+          "x": 4,
+          "y": 2,
+          "pairId": "P-1"
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "pairId": "P-1"
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "pairId": "P-2"
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "pairId": "P-2"
+        }
+      ],
+      "par": 24,
+      "xp": 6400,
+      "hints": [
+        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Cyan verlässt die Quelle mit einem Feld nach Westen. Violett beginnt mit einem Feld nach Osten. Orange beginnt mit 4 Feldern nach Osten.",
+        "Weg von Cyan: 1× Westen, durch das Portal, 2× Westen, 1× Norden, durch das Portal, 1× Norden, Weiche – geradeaus: 3× Norden, 1× Osten, zur Senke; Abzweig: 2× Westen, 3× Norden, 1× Westen, zur Senke."
+      ],
+      "switchChallenge": {
+        "cell": {
+          "x": 6,
+          "y": 6
+        },
+        "stages": [
+          {
+            "branch": 0,
+            "label": "Norden",
+            "target": {
+              "x": 7,
+              "y": 3
+            },
+            "sourceId": "A"
+          },
+          {
+            "branch": 1,
+            "label": "Westen",
+            "target": {
+              "x": 3,
+              "y": 3
+            },
+            "sourceId": "A"
+          }
+        ]
+      },
+      "boardVersion": 1,
+      "solution": [
+        {
+          "x": 4,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "type": "switch",
+          "rotation": 3,
+          "branch": 0
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 7,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
         },
         {
           "x": 7,
           "y": 2,
           "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "type": "elbow",
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "title": "Die rastlose Schleuse",
+      "sector": "Mischnetz",
+      "difficulty": "Experte",
+      "inventory": {
+        "straight": 18,
+        "splitter": 3,
+        "elbow": 8
+      },
+      "cols": 8,
+      "rows": 8,
+      "description": "Cyan versorgt drei Senken gleichzeitig, Violett versorgt zwei Senken gleichzeitig und Orange erreicht eine Senke. Drei Splitter teilen den Strom. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "sources": [
+        {
+          "x": 2,
+          "y": 4,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 0
+        },
+        {
+          "x": 7,
+          "y": 0,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 3
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "id": "C",
+          "color": "#ffbd59",
+          "out": 2
+        }
+      ],
+      "targets": [
+        {
+          "x": 3,
+          "y": 1,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 2
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 2
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 2
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 3
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 1
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "id": "C",
+          "color": "#ffbd59",
+          "entry": 2
+        }
+      ],
+      "walls": [
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 5,
+          "y": 2
+        }
+      ],
+      "fixedPortals": [
+        {
+          "x": 2,
+          "y": 3,
+          "pairId": "P-1"
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "pairId": "P-1"
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "pairId": "P-2"
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "pairId": "P-2"
+        }
+      ],
+      "par": 29,
+      "xp": 6450,
+      "hints": [
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Cyan verlässt die Quelle mit einem Feld nach Norden. Violett beginnt mit 3 Feldern nach Westen. Orange beginnt mit einem Feld nach Süden.",
+        "Weg von Cyan: 1× Norden, durch das Portal, 1× Norden, durch das Portal, 2× Norden, Splitter – geradeaus: 4× Norden, zur Senke; Abzweig: 2× Westen, Splitter – geradeaus: 1× Westen, 2× Norden, 1× Osten, 1× Norden, zur Senke; Abzweig: 2× Süden, 1× Westen, 1× Norden, zur Senke."
+      ],
+      "boardVersion": 1,
+      "solution": [
+        {
+          "x": 3,
+          "y": 6,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "type": "splitter",
+          "rotation": 3
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "type": "splitter",
           "rotation": 2
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 1,
+          "y": 6,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 0,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "type": "splitter",
+          "rotation": 2
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "type": "straight",
+          "rotation": 1
+        }
+      ]
+    },
+    {
+      "id": 130,
+      "title": "Das enge Viertel",
+      "sector": "Mischnetz",
+      "difficulty": "Experte",
+      "inventory": {
+        "splitter": 3,
+        "straight": 13,
+        "elbow": 5
+      },
+      "cols": 8,
+      "rows": 8,
+      "description": "Cyan versorgt drei Senken gleichzeitig, Violett versorgt zwei Senken gleichzeitig und Orange erreicht eine Senke. Drei Splitter teilen den Strom. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "sources": [
+        {
+          "x": 0,
+          "y": 4,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 1
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 0
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "id": "C",
+          "color": "#ffbd59",
+          "out": 3
+        }
+      ],
+      "targets": [
+        {
+          "x": 4,
+          "y": 6,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 3
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 3
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 2
+        },
+        {
+          "x": 7,
+          "y": 0,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 2
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 0
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "id": "C",
+          "color": "#ffbd59",
+          "entry": 1
+        }
+      ],
+      "walls": [
+        {
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "fixedPortals": [
+        {
+          "x": 1,
+          "y": 4,
+          "pairId": "P-1"
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "pairId": "P-1"
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "pairId": "P-2"
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "pairId": "P-2"
+        }
+      ],
+      "par": 21,
+      "xp": 6500,
+      "hints": [
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Cyan verlässt die Quelle mit einem Feld nach Osten. Violett beginnt mit einem Feld nach Norden. Orange beginnt mit 4 Feldern nach Westen.",
+        "Weg von Cyan: 1× Osten, durch das Portal, 1× Osten, Splitter – geradeaus: 3× Osten, zur Senke; Abzweig: 1× Norden, durch das Portal, 1× Norden, Splitter – geradeaus: 1× Norden, 2× Osten, zur Senke; Abzweig: 2× Westen, 1× Norden, zur Senke."
+      ],
+      "boardVersion": 1,
+      "solution": [
+        {
+          "x": 1,
+          "y": 6,
+          "type": "splitter",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "type": "splitter",
+          "rotation": 3
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "elbow",
+          "rotation": 0
         },
         {
           "x": 7,
           "y": 3,
-          "type": "elbow",
+          "type": "splitter",
           "rotation": 3
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
         },
         {
           "x": 6,
@@ -582,90 +2389,1237 @@
           "x": 4,
           "y": 3,
           "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 2,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 1,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 0,
-          "type": "elbow",
           "rotation": 1
         },
         {
           "x": 5,
-          "y": 0,
+          "y": 5,
           "type": "straight",
           "rotation": 0
         },
         {
-          "x": 6,
-          "y": 0,
+          "x": 4,
+          "y": 5,
           "type": "straight",
           "rotation": 0
         },
         {
-          "x": 0,
-          "y": 1,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 0,
-          "y": 2,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 1,
-          "y": 2,
+          "x": 3,
+          "y": 5,
           "type": "straight",
           "rotation": 0
         },
         {
           "x": 2,
-          "y": 2,
-          "type": "straight",
+          "y": 5,
+          "type": "elbow",
           "rotation": 0
         },
         {
-          "x": 3,
-          "y": 2,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 3,
-          "y": 1,
+          "x": 2,
+          "y": 4,
           "type": "straight",
           "rotation": 1
         },
         {
-          "x": 3,
-          "y": 0,
+          "x": 2,
+          "y": 3,
           "type": "elbow",
           "rotation": 2
         },
         {
-          "x": 2,
-          "y": 0,
+          "x": 1,
+          "y": 3,
           "type": "straight",
           "rotation": 0
         }
       ]
     },
     {
-      "id": 123,
+      "id": 131,
+      "title": "Die nahe Achse",
+      "sector": "Mischnetz",
+      "difficulty": "Experte",
+      "inventory": {
+        "elbow": 9,
+        "straight": 15,
+        "switch": 1
+      },
+      "cols": 8,
+      "rows": 8,
+      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Westen und Süden. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "sources": [
+        {
+          "x": 4,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 0
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "id": "C",
+          "color": "#ffbd59",
+          "out": 1
+        }
+      ],
+      "targets": [
+        {
+          "x": 0,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 2
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 1
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 0
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "id": "C",
+          "color": "#ffbd59",
+          "entry": 0
+        }
+      ],
+      "walls": [],
+      "fixedPortals": [
+        {
+          "x": 4,
+          "y": 1,
+          "pairId": "P-1"
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "pairId": "P-1"
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "pairId": "P-2"
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "pairId": "P-2"
+        }
+      ],
+      "par": 25,
+      "xp": 6550,
+      "hints": [
+        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Cyan verlässt die Quelle mit einem Feld nach Norden. Violett beginnt mit einem Feld nach Osten. Orange beginnt mit einem Feld nach Osten.",
+        "Weg von Cyan: 1× Norden, durch das Portal, 1× Norden, 1× Westen, durch das Portal, 2× Westen, Weiche – geradeaus: 4× Westen, 2× Norden, zur Senke; Abzweig: 3× Süden, 3× Westen, zur Senke."
+      ],
+      "switchChallenge": {
+        "cell": {
+          "x": 4,
+          "y": 4
+        },
+        "stages": [
+          {
+            "branch": 0,
+            "label": "Westen",
+            "target": {
+              "x": 0,
+              "y": 2
+            },
+            "sourceId": "A"
+          },
+          {
+            "branch": 1,
+            "label": "Süden",
+            "target": {
+              "x": 1,
+              "y": 7
+            },
+            "sourceId": "A"
+          }
+        ]
+      },
+      "boardVersion": 1,
+      "solution": [
+        {
+          "x": 7,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "type": "switch",
+          "rotation": 2,
+          "branch": 0
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "type": "elbow",
+          "rotation": 1
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "title": "Der kurze Kanal",
+      "sector": "Mischnetz",
+      "difficulty": "Experte",
+      "inventory": {
+        "straight": 13,
+        "elbow": 11,
+        "switch": 1
+      },
+      "cols": 8,
+      "rows": 8,
+      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Westen und Süden. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "sources": [
+        {
+          "x": 2,
+          "y": 5,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 0
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 2
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "id": "C",
+          "color": "#ffbd59",
+          "out": 1
+        }
+      ],
+      "targets": [
+        {
+          "x": 0,
+          "y": 1,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 2
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 0
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 2
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "id": "C",
+          "color": "#ffbd59",
+          "entry": 2
+        }
+      ],
+      "walls": [
+        {
+          "x": 1,
+          "y": 6
+        },
+        {
+          "x": 6,
+          "y": 4
+        }
+      ],
+      "fixedPortals": [
+        {
+          "x": 2,
+          "y": 3,
+          "pairId": "P-1"
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "pairId": "P-1"
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "pairId": "P-2"
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "pairId": "P-2"
+        }
+      ],
+      "par": 25,
+      "xp": 6600,
+      "hints": [
+        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Cyan verlässt die Quelle mit 2 Feldern nach Norden. Violett beginnt mit 2 Feldern nach Süden. Orange beginnt mit einem Feld nach Osten.",
+        "Weg von Cyan: 2× Norden, durch das Portal, 1× Norden, 2× Westen, Weiche – geradeaus: 1× Westen, durch das Portal, 1× Westen, 1× Norden, zur Senke; Abzweig: 4× Süden, zur Senke."
+      ],
+      "switchChallenge": {
+        "cell": {
+          "x": 4,
+          "y": 0
+        },
+        "stages": [
+          {
+            "branch": 0,
+            "label": "Westen",
+            "target": {
+              "x": 0,
+              "y": 1
+            },
+            "sourceId": "A"
+          },
+          {
+            "branch": 1,
+            "label": "Süden",
+            "target": {
+              "x": 4,
+              "y": 4
+            },
+            "sourceId": "A"
+          }
+        ]
+      },
+      "boardVersion": 1,
+      "solution": [
+        {
+          "x": 2,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "type": "switch",
+          "rotation": 2,
+          "branch": 0
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 0,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 3
+        }
+      ]
+    },
+    {
+      "id": 133,
+      "title": "Der nahe Kanal",
+      "sector": "Mischnetz",
+      "difficulty": "Experte",
+      "inventory": {
+        "straight": 18,
+        "switch": 1,
+        "elbow": 10
+      },
+      "cols": 8,
+      "rows": 8,
+      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Süden und Osten. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "sources": [
+        {
+          "x": 2,
+          "y": 4,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 2
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 1
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "id": "C",
+          "color": "#ffbd59",
+          "out": 0
+        }
+      ],
+      "targets": [
+        {
+          "x": 0,
+          "y": 5,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 2
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 2
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 3
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "id": "C",
+          "color": "#ffbd59",
+          "entry": 1
+        }
+      ],
+      "walls": [
+        {
+          "x": 5,
+          "y": 1
+        },
+        {
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 6,
+          "y": 1
+        }
+      ],
+      "fixedPortals": [
+        {
+          "x": 3,
+          "y": 6,
+          "pairId": "P-1"
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "pairId": "P-1"
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "pairId": "P-2"
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "pairId": "P-2"
+        }
+      ],
+      "par": 29,
+      "xp": 6650,
+      "hints": [
+        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Cyan verlässt die Quelle mit 2 Feldern nach Süden. Violett beginnt mit 2 Feldern nach Osten. Orange beginnt mit einem Feld nach Norden.",
+        "Weg von Cyan: 2× Süden, Weiche – geradeaus: 1× Süden, 2× Westen, 2× Norden, zur Senke; Abzweig: 1× Osten, durch das Portal, 1× Osten, durch das Portal, 3× Osten, 1× Norden, zur Senke."
+      ],
+      "switchChallenge": {
+        "cell": {
+          "x": 2,
+          "y": 6
+        },
+        "stages": [
+          {
+            "branch": 0,
+            "label": "Süden",
+            "target": {
+              "x": 0,
+              "y": 5
+            },
+            "sourceId": "A"
+          },
+          {
+            "branch": 1,
+            "label": "Osten",
+            "target": {
+              "x": 6,
+              "y": 4
+            },
+            "sourceId": "A"
+          }
+        ]
+      },
+      "boardVersion": 1,
+      "solution": [
+        {
+          "x": 2,
+          "y": 5,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 2,
+          "y": 6,
+          "type": "switch",
+          "rotation": 1,
+          "branch": 0
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 0,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 7,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "type": "straight",
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": 134,
+      "title": "Das blinde Relais",
+      "sector": "Mischnetz",
+      "difficulty": "Experte",
+      "inventory": {
+        "switch": 1,
+        "straight": 20,
+        "elbow": 8
+      },
+      "cols": 8,
+      "rows": 8,
+      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Norden und Westen. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "sources": [
+        {
+          "x": 3,
+          "y": 1,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 0
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 3
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "id": "C",
+          "color": "#ffbd59",
+          "out": 2
+        }
+      ],
+      "targets": [
+        {
+          "x": 7,
+          "y": 0,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 3
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 3
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 1
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "id": "C",
+          "color": "#ffbd59",
+          "entry": 3
+        }
+      ],
+      "walls": [
+        {
+          "x": 3,
+          "y": 3
+        }
+      ],
+      "fixedPortals": [
+        {
+          "x": 3,
+          "y": 0,
+          "pairId": "P-1"
+        },
+        {
+          "x": 6,
+          "y": 4,
+          "pairId": "P-1"
+        },
+        {
+          "x": 6,
+          "y": 3,
+          "pairId": "P-2"
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "pairId": "P-2"
+        }
+      ],
+      "par": 29,
+      "xp": 6700,
+      "hints": [
+        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Cyan verlässt die Quelle mit einem Feld nach Norden. Violett beginnt mit einem Feld nach Westen. Orange beginnt mit 5 Feldern nach Süden.",
+        "Weg von Cyan: 1× Norden, durch das Portal, 1× Norden, durch das Portal, 1× Norden, Weiche – geradeaus: 4× Norden, 2× Osten, zur Senke; Abzweig: 3× Westen, 2× Norden, 1× Osten, zur Senke."
+      ],
+      "switchChallenge": {
+        "cell": {
+          "x": 5,
+          "y": 4
+        },
+        "stages": [
+          {
+            "branch": 0,
+            "label": "Norden",
+            "target": {
+              "x": 7,
+              "y": 0
+            },
+            "sourceId": "A"
+          },
+          {
+            "branch": 1,
+            "label": "Westen",
+            "target": {
+              "x": 3,
+              "y": 2
+            },
+            "sourceId": "A"
+          }
+        ]
+      },
+      "boardVersion": 1,
+      "solution": [
+        {
+          "x": 5,
+          "y": 4,
+          "type": "switch",
+          "rotation": 3,
+          "branch": 0
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 5,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 6,
+          "y": 1,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 6,
+          "y": 2,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 7,
+          "y": 2,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": 135,
       "title": "Die nahe Wende",
       "sector": "Mischnetz",
       "difficulty": "Experte",
@@ -775,7 +3729,7 @@
         }
       ],
       "par": 32,
-      "xp": 6150,
+      "xp": 6750,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Osten. Violett beginnt mit einem Feld nach Norden. Orange beginnt mit einem Feld nach Westen.",
@@ -807,6 +3761,7 @@
           }
         ]
       },
+      "boardVersion": 1,
       "solution": [
         {
           "x": 4,
@@ -1004,1387 +3959,7 @@
       ]
     },
     {
-      "id": 124,
-      "title": "Das blinde Relais",
-      "sector": "Mischnetz",
-      "difficulty": "Experte",
-      "inventory": {
-        "switch": 1,
-        "straight": 20,
-        "elbow": 8
-      },
-      "cols": 8,
-      "rows": 8,
-      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Norden und Westen. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
-      "sources": [
-        {
-          "x": 3,
-          "y": 1,
-          "id": "A",
-          "color": "#19e5ff",
-          "out": 0
-        },
-        {
-          "x": 7,
-          "y": 1,
-          "id": "B",
-          "color": "#b28aff",
-          "out": 3
-        },
-        {
-          "x": 0,
-          "y": 0,
-          "id": "C",
-          "color": "#ffbd59",
-          "out": 2
-        }
-      ],
-      "targets": [
-        {
-          "x": 7,
-          "y": 0,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 3
-        },
-        {
-          "x": 3,
-          "y": 2,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 3
-        },
-        {
-          "x": 4,
-          "y": 7,
-          "id": "B",
-          "color": "#b28aff",
-          "entry": 1
-        },
-        {
-          "x": 4,
-          "y": 5,
-          "id": "C",
-          "color": "#ffbd59",
-          "entry": 3
-        }
-      ],
-      "walls": [
-        {
-          "x": 3,
-          "y": 3
-        }
-      ],
-      "fixedPortals": [
-        {
-          "x": 3,
-          "y": 0,
-          "pairId": "P-1"
-        },
-        {
-          "x": 6,
-          "y": 4,
-          "pairId": "P-1"
-        },
-        {
-          "x": 6,
-          "y": 3,
-          "pairId": "P-2"
-        },
-        {
-          "x": 5,
-          "y": 5,
-          "pairId": "P-2"
-        }
-      ],
-      "par": 29,
-      "xp": 6200,
-      "hints": [
-        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
-        "Cyan verlässt die Quelle mit einem Feld nach Norden. Violett beginnt mit einem Feld nach Westen. Orange beginnt mit 5 Feldern nach Süden.",
-        "Weg von Cyan: 1× Norden, durch das Portal, 1× Norden, durch das Portal, 1× Norden, Weiche – geradeaus: 4× Norden, 2× Osten, zur Senke; Abzweig: 3× Westen, 2× Norden, 1× Osten, zur Senke."
-      ],
-      "switchChallenge": {
-        "cell": {
-          "x": 5,
-          "y": 4
-        },
-        "stages": [
-          {
-            "branch": 0,
-            "label": "Norden",
-            "target": {
-              "x": 7,
-              "y": 0
-            },
-            "sourceId": "A"
-          },
-          {
-            "branch": 1,
-            "label": "Westen",
-            "target": {
-              "x": 3,
-              "y": 2
-            },
-            "sourceId": "A"
-          }
-        ]
-      },
-      "solution": [
-        {
-          "x": 5,
-          "y": 4,
-          "type": "switch",
-          "rotation": 3,
-          "branch": 0
-        },
-        {
-          "x": 5,
-          "y": 3,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 5,
-          "y": 2,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 5,
-          "y": 1,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 5,
-          "y": 0,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 6,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 4,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 3,
-          "y": 4,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 2,
-          "y": 4,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 2,
-          "y": 3,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 2,
-          "y": 2,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 6,
-          "y": 1,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 6,
-          "y": 2,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 7,
-          "y": 2,
-          "type": "elbow",
-          "rotation": 2
-        },
-        {
-          "x": 7,
-          "y": 3,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 5,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 6,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 6,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 5,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 0,
-          "y": 1,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 0,
-          "y": 2,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 0,
-          "y": 3,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 0,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 0,
-          "y": 5,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 1,
-          "y": 5,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 2,
-          "y": 5,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 3,
-          "y": 5,
-          "type": "straight",
-          "rotation": 0
-        }
-      ]
-    },
-    {
-      "id": 125,
-      "title": "Die nahe Achse",
-      "sector": "Mischnetz",
-      "difficulty": "Experte",
-      "inventory": {
-        "elbow": 9,
-        "straight": 15,
-        "switch": 1
-      },
-      "cols": 8,
-      "rows": 8,
-      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Westen und Süden. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
-      "sources": [
-        {
-          "x": 4,
-          "y": 2,
-          "id": "A",
-          "color": "#19e5ff",
-          "out": 0
-        },
-        {
-          "x": 2,
-          "y": 6,
-          "id": "B",
-          "color": "#b28aff",
-          "out": 1
-        },
-        {
-          "x": 6,
-          "y": 6,
-          "id": "C",
-          "color": "#ffbd59",
-          "out": 1
-        }
-      ],
-      "targets": [
-        {
-          "x": 0,
-          "y": 2,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 2
-        },
-        {
-          "x": 1,
-          "y": 7,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 1
-        },
-        {
-          "x": 0,
-          "y": 6,
-          "id": "B",
-          "color": "#b28aff",
-          "entry": 0
-        },
-        {
-          "x": 5,
-          "y": 3,
-          "id": "C",
-          "color": "#ffbd59",
-          "entry": 0
-        }
-      ],
-      "walls": [],
-      "fixedPortals": [
-        {
-          "x": 4,
-          "y": 1,
-          "pairId": "P-1"
-        },
-        {
-          "x": 7,
-          "y": 1,
-          "pairId": "P-1"
-        },
-        {
-          "x": 6,
-          "y": 0,
-          "pairId": "P-2"
-        },
-        {
-          "x": 6,
-          "y": 4,
-          "pairId": "P-2"
-        }
-      ],
-      "par": 25,
-      "xp": 6250,
-      "hints": [
-        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
-        "Cyan verlässt die Quelle mit einem Feld nach Norden. Violett beginnt mit einem Feld nach Osten. Orange beginnt mit einem Feld nach Osten.",
-        "Weg von Cyan: 1× Norden, durch das Portal, 1× Norden, 1× Westen, durch das Portal, 2× Westen, Weiche – geradeaus: 4× Westen, 2× Norden, zur Senke; Abzweig: 3× Süden, 3× Westen, zur Senke."
-      ],
-      "switchChallenge": {
-        "cell": {
-          "x": 4,
-          "y": 4
-        },
-        "stages": [
-          {
-            "branch": 0,
-            "label": "Westen",
-            "target": {
-              "x": 0,
-              "y": 2
-            },
-            "sourceId": "A"
-          },
-          {
-            "branch": 1,
-            "label": "Süden",
-            "target": {
-              "x": 1,
-              "y": 7
-            },
-            "sourceId": "A"
-          }
-        ]
-      },
-      "solution": [
-        {
-          "x": 7,
-          "y": 0,
-          "type": "elbow",
-          "rotation": 2
-        },
-        {
-          "x": 5,
-          "y": 4,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 4,
-          "type": "switch",
-          "rotation": 2,
-          "branch": 0
-        },
-        {
-          "x": 3,
-          "y": 4,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 2,
-          "y": 4,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 1,
-          "y": 4,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 0,
-          "y": 4,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 0,
-          "y": 3,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 5,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 6,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 3,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 2,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 3,
-          "y": 6,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 3,
-          "y": 5,
-          "type": "elbow",
-          "rotation": 2
-        },
-        {
-          "x": 2,
-          "y": 5,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 1,
-          "y": 5,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 0,
-          "y": 5,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 6,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 7,
-          "y": 5,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 3,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 2,
-          "type": "elbow",
-          "rotation": 2
-        },
-        {
-          "x": 6,
-          "y": 2,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 5,
-          "y": 2,
-          "type": "elbow",
-          "rotation": 1
-        }
-      ]
-    },
-    {
-      "id": 126,
-      "title": "Die gerade Rampe",
-      "sector": "Mischnetz",
-      "difficulty": "Schwer",
-      "inventory": {
-        "elbow": 4,
-        "straight": 22,
-        "splitter": 3
-      },
-      "cols": 8,
-      "rows": 8,
-      "description": "Cyan versorgt zwei Senken gleichzeitig, Violett versorgt zwei Senken gleichzeitig und Orange versorgt zwei Senken gleichzeitig. Drei Splitter teilen den Strom. Die Leitungen dürfen sich kein Rohr teilen.",
-      "sources": [
-        {
-          "x": 0,
-          "y": 6,
-          "id": "A",
-          "color": "#19e5ff",
-          "out": 2
-        },
-        {
-          "x": 6,
-          "y": 0,
-          "id": "B",
-          "color": "#b28aff",
-          "out": 3
-        },
-        {
-          "x": 5,
-          "y": 5,
-          "id": "C",
-          "color": "#ffbd59",
-          "out": 1
-        }
-      ],
-      "targets": [
-        {
-          "x": 6,
-          "y": 7,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 3
-        },
-        {
-          "x": 2,
-          "y": 2,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 2
-        },
-        {
-          "x": 0,
-          "y": 2,
-          "id": "B",
-          "color": "#b28aff",
-          "entry": 0
-        },
-        {
-          "x": 5,
-          "y": 3,
-          "id": "B",
-          "color": "#b28aff",
-          "entry": 3
-        },
-        {
-          "x": 6,
-          "y": 1,
-          "id": "C",
-          "color": "#ffbd59",
-          "entry": 2
-        },
-        {
-          "x": 7,
-          "y": 1,
-          "id": "C",
-          "color": "#ffbd59",
-          "entry": 2
-        }
-      ],
-      "walls": [
-        {
-          "x": 4,
-          "y": 1
-        }
-      ],
-      "par": 29,
-      "xp": 6300,
-      "hints": [
-        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
-        "Violett verlässt die Quelle mit 3 Feldern nach Westen. Cyan beginnt mit einem Feld nach Süden. Orange beginnt mit einem Feld nach Osten.",
-        "Weg von Violett: 3× Westen, Splitter – geradeaus: 3× Westen, 2× Süden, zur Senke; Abzweig: 3× Süden, 2× Osten, zur Senke."
-      ],
-      "solution": [
-        {
-          "x": 0,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 1,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 2,
-          "y": 7,
-          "type": "splitter",
-          "rotation": 0
-        },
-        {
-          "x": 3,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 5,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 2,
-          "y": 6,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 2,
-          "y": 5,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 2,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 2,
-          "y": 3,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 5,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 3,
-          "y": 0,
-          "type": "splitter",
-          "rotation": 2
-        },
-        {
-          "x": 2,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 1,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 0,
-          "y": 0,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 0,
-          "y": 1,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 3,
-          "y": 1,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 3,
-          "y": 2,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 3,
-          "y": 3,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 3,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 6,
-          "y": 5,
-          "type": "splitter",
-          "rotation": 0
-        },
-        {
-          "x": 6,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 6,
-          "y": 3,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 6,
-          "y": 2,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 5,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 7,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 3,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 2,
-          "type": "straight",
-          "rotation": 1
-        }
-      ]
-    },
-    {
-      "id": 127,
-      "title": "Das versteckte Labyrinth",
-      "sector": "Mischnetz",
-      "difficulty": "Experte",
-      "inventory": {
-        "elbow": 5,
-        "splitter": 3,
-        "straight": 15
-      },
-      "cols": 8,
-      "rows": 8,
-      "description": "Cyan versorgt zwei Senken gleichzeitig, Violett versorgt zwei Senken gleichzeitig und Orange versorgt zwei Senken gleichzeitig. Drei Splitter teilen den Strom. Die Leitungen dürfen sich kein Rohr teilen.",
-      "sources": [
-        {
-          "x": 6,
-          "y": 7,
-          "id": "A",
-          "color": "#19e5ff",
-          "out": 1
-        },
-        {
-          "x": 3,
-          "y": 4,
-          "id": "B",
-          "color": "#b28aff",
-          "out": 0
-        },
-        {
-          "x": 1,
-          "y": 5,
-          "id": "C",
-          "color": "#ffbd59",
-          "out": 1
-        }
-      ],
-      "targets": [
-        {
-          "x": 7,
-          "y": 3,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 2
-        },
-        {
-          "x": 3,
-          "y": 6,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 1
-        },
-        {
-          "x": 0,
-          "y": 2,
-          "id": "B",
-          "color": "#b28aff",
-          "entry": 2
-        },
-        {
-          "x": 5,
-          "y": 0,
-          "id": "B",
-          "color": "#b28aff",
-          "entry": 3
-        },
-        {
-          "x": 6,
-          "y": 3,
-          "id": "C",
-          "color": "#ffbd59",
-          "entry": 2
-        },
-        {
-          "x": 5,
-          "y": 3,
-          "id": "C",
-          "color": "#ffbd59",
-          "entry": 3
-        }
-      ],
-      "walls": [],
-      "par": 23,
-      "xp": 6350,
-      "hints": [
-        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
-        "Violett verlässt die Quelle mit einem Feld nach Norden. Cyan beginnt mit einem Feld nach Osten. Orange beginnt mit 3 Feldern nach Osten.",
-        "Weg von Violett: 1× Norden, Splitter – geradeaus: 3× Norden, 2× Osten, zur Senke; Abzweig: 3× Westen, 1× Norden, zur Senke."
-      ],
-      "solution": [
-        {
-          "x": 7,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 7,
-          "y": 6,
-          "type": "splitter",
-          "rotation": 3
-        },
-        {
-          "x": 7,
-          "y": 5,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 6,
-          "y": 6,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 5,
-          "y": 6,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 6,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 3,
-          "y": 3,
-          "type": "splitter",
-          "rotation": 3
-        },
-        {
-          "x": 2,
-          "y": 3,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 1,
-          "y": 3,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 0,
-          "y": 3,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 3,
-          "y": 2,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 3,
-          "y": 1,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 3,
-          "y": 0,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 2,
-          "y": 5,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 3,
-          "y": 5,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 5,
-          "type": "splitter",
-          "rotation": 0
-        },
-        {
-          "x": 5,
-          "y": 5,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 6,
-          "y": 5,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 6,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 3,
-          "type": "elbow",
-          "rotation": 1
-        }
-      ]
-    },
-    {
-      "id": 128,
-      "title": "Das doppelte Nadelöhr",
-      "sector": "Mischnetz",
-      "difficulty": "Experte",
-      "inventory": {
-        "straight": 19,
-        "elbow": 10,
-        "splitter": 3
-      },
-      "cols": 8,
-      "rows": 8,
-      "description": "Cyan versorgt zwei Senken gleichzeitig, Violett versorgt zwei Senken gleichzeitig und Orange versorgt zwei Senken gleichzeitig. Drei Splitter teilen den Strom. Die Leitungen dürfen sich kein Rohr teilen.",
-      "sources": [
-        {
-          "x": 6,
-          "y": 2,
-          "id": "A",
-          "color": "#19e5ff",
-          "out": 3
-        },
-        {
-          "x": 3,
-          "y": 4,
-          "id": "B",
-          "color": "#b28aff",
-          "out": 2
-        },
-        {
-          "x": 4,
-          "y": 7,
-          "id": "C",
-          "color": "#ffbd59",
-          "out": 1
-        }
-      ],
-      "targets": [
-        {
-          "x": 2,
-          "y": 2,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 0
-        },
-        {
-          "x": 7,
-          "y": 0,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 3
-        },
-        {
-          "x": 4,
-          "y": 3,
-          "id": "B",
-          "color": "#b28aff",
-          "entry": 3
-        },
-        {
-          "x": 1,
-          "y": 1,
-          "id": "B",
-          "color": "#b28aff",
-          "entry": 2
-        },
-        {
-          "x": 7,
-          "y": 3,
-          "id": "C",
-          "color": "#ffbd59",
-          "entry": 2
-        },
-        {
-          "x": 4,
-          "y": 5,
-          "id": "C",
-          "color": "#ffbd59",
-          "entry": 2
-        }
-      ],
-      "walls": [
-        {
-          "x": 0,
-          "y": 3
-        },
-        {
-          "x": 2,
-          "y": 5
-        },
-        {
-          "x": 1,
-          "y": 6
-        },
-        {
-          "x": 5,
-          "y": 1
-        }
-      ],
-      "par": 32,
-      "xp": 6400,
-      "hints": [
-        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
-        "Violett verlässt die Quelle mit 3 Feldern nach Süden. Cyan beginnt mit 2 Feldern nach Westen. Orange beginnt mit 3 Feldern nach Osten.",
-        "Weg von Violett: 3× Süden, 3× Westen, 3× Norden, 1× Osten, Splitter – geradeaus: 1× Osten, 1× Norden, 2× Osten, zur Senke; Abzweig: 3× Norden, zur Senke."
-      ],
-      "solution": [
-        {
-          "x": 5,
-          "y": 2,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 2,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 1,
-          "type": "splitter",
-          "rotation": 3
-        },
-        {
-          "x": 3,
-          "y": 1,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 2,
-          "y": 1,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 0,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 5,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 6,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 3,
-          "y": 5,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 3,
-          "y": 6,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 3,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 2,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 1,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 0,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 0,
-          "y": 6,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 0,
-          "y": 5,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 0,
-          "y": 4,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 1,
-          "y": 4,
-          "type": "splitter",
-          "rotation": 0
-        },
-        {
-          "x": 2,
-          "y": 4,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 2,
-          "y": 3,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 3,
-          "y": 3,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 1,
-          "y": 3,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 1,
-          "y": 2,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 5,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 6,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 7,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 7,
-          "y": 6,
-          "type": "splitter",
-          "rotation": 3
-        },
-        {
-          "x": 7,
-          "y": 5,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 6,
-          "y": 6,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 5,
-          "y": 6,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 6,
-          "type": "elbow",
-          "rotation": 0
-        }
-      ]
-    },
-    {
-      "id": 129,
+      "id": 136,
       "title": "Die schräge Schleife",
       "sector": "Mischnetz",
       "difficulty": "Experte",
@@ -2486,12 +4061,13 @@
         }
       ],
       "par": 29,
-      "xp": 6450,
+      "xp": 6800,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit 2 Feldern nach Westen. Violett beginnt mit 2 Feldern nach Süden. Orange beginnt mit 2 Feldern nach Westen.",
         "Weg von Cyan: 2× Westen, 1× Süden, Splitter – geradeaus: 3× Süden, zur Senke; Abzweig: 2× Osten, 2× Süden, 1× Westen, zur Senke."
       ],
+      "boardVersion": 1,
       "solution": [
         {
           "x": 1,
@@ -2670,7 +4246,308 @@
       ]
     },
     {
-      "id": 130,
+      "id": 137,
+      "title": "Das doppelte Nadelöhr",
+      "sector": "Mischnetz",
+      "difficulty": "Experte",
+      "inventory": {
+        "straight": 19,
+        "elbow": 10,
+        "splitter": 3
+      },
+      "cols": 8,
+      "rows": 8,
+      "description": "Cyan versorgt zwei Senken gleichzeitig, Violett versorgt zwei Senken gleichzeitig und Orange versorgt zwei Senken gleichzeitig. Drei Splitter teilen den Strom. Die Leitungen dürfen sich kein Rohr teilen.",
+      "sources": [
+        {
+          "x": 6,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 3
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 2
+        },
+        {
+          "x": 4,
+          "y": 7,
+          "id": "C",
+          "color": "#ffbd59",
+          "out": 1
+        }
+      ],
+      "targets": [
+        {
+          "x": 2,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 0
+        },
+        {
+          "x": 7,
+          "y": 0,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 3
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 3
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 2
+        },
+        {
+          "x": 7,
+          "y": 3,
+          "id": "C",
+          "color": "#ffbd59",
+          "entry": 2
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "id": "C",
+          "color": "#ffbd59",
+          "entry": 2
+        }
+      ],
+      "walls": [
+        {
+          "x": 0,
+          "y": 3
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 1,
+          "y": 6
+        },
+        {
+          "x": 5,
+          "y": 1
+        }
+      ],
+      "par": 32,
+      "xp": 6850,
+      "hints": [
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Violett verlässt die Quelle mit 3 Feldern nach Süden. Cyan beginnt mit 2 Feldern nach Westen. Orange beginnt mit 3 Feldern nach Osten.",
+        "Weg von Violett: 3× Süden, 3× Westen, 3× Norden, 1× Osten, Splitter – geradeaus: 1× Osten, 1× Norden, 2× Osten, zur Senke; Abzweig: 3× Norden, zur Senke."
+      ],
+      "boardVersion": 1,
+      "solution": [
+        {
+          "x": 5,
+          "y": 2,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "type": "splitter",
+          "rotation": 3
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 5,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 3,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 2,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 1,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 0,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 0,
+          "y": 5,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "type": "splitter",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 5,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 6,
+          "y": 7,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 7,
+          "y": 7,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "type": "splitter",
+          "rotation": 3
+        },
+        {
+          "x": 7,
+          "y": 5,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 7,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 6,
+          "y": 6,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 5,
+          "y": 6,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "type": "elbow",
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": 138,
       "title": "Der lange Takt",
       "sector": "Mischnetz",
       "difficulty": "Experte",
@@ -2768,12 +4645,13 @@
         }
       ],
       "par": 31,
-      "xp": 6500,
+      "xp": 6900,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Violett verlässt die Quelle mit 2 Feldern nach Norden. Cyan beginnt mit 3 Feldern nach Westen. Orange beginnt mit 5 Feldern nach Süden.",
         "Weg von Violett: 2× Norden, 2× Osten, 1× Süden, Splitter – geradeaus: 2× Süden, 1× Westen, zur Senke; Abzweig: 3× Osten, 1× Norden, zur Senke."
       ],
+      "boardVersion": 1,
       "solution": [
         {
           "x": 2,
@@ -2964,819 +4842,7 @@
       ]
     },
     {
-      "id": 131,
-      "title": "Die rastlose Schleuse",
-      "sector": "Mischnetz",
-      "difficulty": "Experte",
-      "inventory": {
-        "straight": 18,
-        "splitter": 3,
-        "elbow": 8
-      },
-      "cols": 8,
-      "rows": 8,
-      "description": "Cyan versorgt drei Senken gleichzeitig, Violett versorgt zwei Senken gleichzeitig und Orange erreicht eine Senke. Drei Splitter teilen den Strom. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
-      "sources": [
-        {
-          "x": 2,
-          "y": 4,
-          "id": "A",
-          "color": "#19e5ff",
-          "out": 0
-        },
-        {
-          "x": 7,
-          "y": 0,
-          "id": "B",
-          "color": "#b28aff",
-          "out": 3
-        },
-        {
-          "x": 5,
-          "y": 6,
-          "id": "C",
-          "color": "#ffbd59",
-          "out": 2
-        }
-      ],
-      "targets": [
-        {
-          "x": 3,
-          "y": 1,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 2
-        },
-        {
-          "x": 1,
-          "y": 2,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 2
-        },
-        {
-          "x": 0,
-          "y": 6,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 2
-        },
-        {
-          "x": 6,
-          "y": 3,
-          "id": "B",
-          "color": "#b28aff",
-          "entry": 3
-        },
-        {
-          "x": 0,
-          "y": 0,
-          "id": "B",
-          "color": "#b28aff",
-          "entry": 1
-        },
-        {
-          "x": 7,
-          "y": 4,
-          "id": "C",
-          "color": "#ffbd59",
-          "entry": 2
-        }
-      ],
-      "walls": [
-        {
-          "x": 1,
-          "y": 4
-        },
-        {
-          "x": 5,
-          "y": 2
-        }
-      ],
-      "fixedPortals": [
-        {
-          "x": 2,
-          "y": 3,
-          "pairId": "P-1"
-        },
-        {
-          "x": 4,
-          "y": 5,
-          "pairId": "P-1"
-        },
-        {
-          "x": 4,
-          "y": 4,
-          "pairId": "P-2"
-        },
-        {
-          "x": 3,
-          "y": 7,
-          "pairId": "P-2"
-        }
-      ],
-      "par": 29,
-      "xp": 6550,
-      "hints": [
-        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
-        "Cyan verlässt die Quelle mit einem Feld nach Norden. Violett beginnt mit 3 Feldern nach Westen. Orange beginnt mit einem Feld nach Süden.",
-        "Weg von Cyan: 1× Norden, durch das Portal, 1× Norden, durch das Portal, 2× Norden, Splitter – geradeaus: 4× Norden, zur Senke; Abzweig: 2× Westen, Splitter – geradeaus: 1× Westen, 2× Norden, 1× Osten, 1× Norden, zur Senke; Abzweig: 2× Süden, 1× Westen, 1× Norden, zur Senke."
-      ],
-      "solution": [
-        {
-          "x": 3,
-          "y": 6,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 3,
-          "y": 5,
-          "type": "splitter",
-          "rotation": 3
-        },
-        {
-          "x": 3,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 3,
-          "y": 3,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 3,
-          "y": 2,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 2,
-          "y": 5,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 1,
-          "y": 5,
-          "type": "splitter",
-          "rotation": 2
-        },
-        {
-          "x": 0,
-          "y": 5,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 0,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 0,
-          "y": 3,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 1,
-          "y": 3,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 1,
-          "y": 6,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 1,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 0,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 6,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 5,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 0,
-          "type": "splitter",
-          "rotation": 2
-        },
-        {
-          "x": 4,
-          "y": 1,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 2,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 3,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 5,
-          "y": 3,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 3,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 2,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 1,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 5,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 6,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 7,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 7,
-          "y": 6,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 5,
-          "type": "straight",
-          "rotation": 1
-        }
-      ]
-    },
-    {
-      "id": 132,
-      "title": "Der offene Hof",
-      "sector": "Mischnetz",
-      "difficulty": "Experte",
-      "inventory": {
-        "splitter": 3,
-        "straight": 17,
-        "elbow": 5
-      },
-      "cols": 8,
-      "rows": 8,
-      "description": "Cyan versorgt drei Senken gleichzeitig, Violett versorgt zwei Senken gleichzeitig und Orange erreicht eine Senke. Drei Splitter teilen den Strom. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
-      "sources": [
-        {
-          "x": 2,
-          "y": 4,
-          "id": "A",
-          "color": "#19e5ff",
-          "out": 0
-        },
-        {
-          "x": 0,
-          "y": 0,
-          "id": "B",
-          "color": "#b28aff",
-          "out": 2
-        },
-        {
-          "x": 4,
-          "y": 4,
-          "id": "C",
-          "color": "#ffbd59",
-          "out": 1
-        }
-      ],
-      "targets": [
-        {
-          "x": 1,
-          "y": 7,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 1
-        },
-        {
-          "x": 6,
-          "y": 7,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 3
-        },
-        {
-          "x": 6,
-          "y": 2,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 2
-        },
-        {
-          "x": 4,
-          "y": 2,
-          "id": "B",
-          "color": "#b28aff",
-          "entry": 3
-        },
-        {
-          "x": 0,
-          "y": 6,
-          "id": "B",
-          "color": "#b28aff",
-          "entry": 0
-        },
-        {
-          "x": 6,
-          "y": 0,
-          "id": "C",
-          "color": "#ffbd59",
-          "entry": 3
-        }
-      ],
-      "walls": [
-        {
-          "x": 3,
-          "y": 7
-        },
-        {
-          "x": 5,
-          "y": 6
-        }
-      ],
-      "fixedPortals": [
-        {
-          "x": 2,
-          "y": 3,
-          "pairId": "P-1"
-        },
-        {
-          "x": 1,
-          "y": 5,
-          "pairId": "P-1"
-        },
-        {
-          "x": 1,
-          "y": 4,
-          "pairId": "P-2"
-        },
-        {
-          "x": 6,
-          "y": 6,
-          "pairId": "P-2"
-        }
-      ],
-      "par": 25,
-      "xp": 6600,
-      "hints": [
-        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
-        "Cyan verlässt die Quelle mit einem Feld nach Norden. Violett beginnt mit 2 Feldern nach Süden. Orange beginnt mit einem Feld nach Osten.",
-        "Weg von Cyan: 1× Norden, durch das Portal, 1× Norden, durch das Portal, 1× Norden, Splitter – geradeaus: 3× Norden, zur Senke; Abzweig: 2× Westen, Splitter – geradeaus: 2× Westen, 2× Süden, 1× Westen, zur Senke; Abzweig: 2× Süden, 2× Osten, zur Senke."
-      ],
-      "solution": [
-        {
-          "x": 6,
-          "y": 5,
-          "type": "splitter",
-          "rotation": 3
-        },
-        {
-          "x": 5,
-          "y": 5,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 5,
-          "type": "splitter",
-          "rotation": 2
-        },
-        {
-          "x": 3,
-          "y": 5,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 2,
-          "y": 5,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 2,
-          "y": 6,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 2,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 4,
-          "y": 6,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 5,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 6,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 6,
-          "y": 3,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 0,
-          "y": 1,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 0,
-          "y": 2,
-          "type": "splitter",
-          "rotation": 1
-        },
-        {
-          "x": 1,
-          "y": 2,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 2,
-          "y": 2,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 3,
-          "y": 2,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 0,
-          "y": 3,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 0,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 0,
-          "y": 5,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 5,
-          "y": 4,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 5,
-          "y": 3,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 5,
-          "y": 2,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 5,
-          "y": 1,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 5,
-          "y": 0,
-          "type": "elbow",
-          "rotation": 1
-        }
-      ]
-    },
-    {
-      "id": 133,
-      "title": "Das enge Viertel",
-      "sector": "Mischnetz",
-      "difficulty": "Experte",
-      "inventory": {
-        "splitter": 3,
-        "straight": 13,
-        "elbow": 5
-      },
-      "cols": 8,
-      "rows": 8,
-      "description": "Cyan versorgt drei Senken gleichzeitig, Violett versorgt zwei Senken gleichzeitig und Orange erreicht eine Senke. Drei Splitter teilen den Strom. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
-      "sources": [
-        {
-          "x": 0,
-          "y": 4,
-          "id": "A",
-          "color": "#19e5ff",
-          "out": 1
-        },
-        {
-          "x": 7,
-          "y": 4,
-          "id": "B",
-          "color": "#b28aff",
-          "out": 0
-        },
-        {
-          "x": 6,
-          "y": 5,
-          "id": "C",
-          "color": "#ffbd59",
-          "out": 3
-        }
-      ],
-      "targets": [
-        {
-          "x": 4,
-          "y": 6,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 3
-        },
-        {
-          "x": 6,
-          "y": 0,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 3
-        },
-        {
-          "x": 2,
-          "y": 0,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 2
-        },
-        {
-          "x": 7,
-          "y": 0,
-          "id": "B",
-          "color": "#b28aff",
-          "entry": 2
-        },
-        {
-          "x": 4,
-          "y": 4,
-          "id": "B",
-          "color": "#b28aff",
-          "entry": 0
-        },
-        {
-          "x": 0,
-          "y": 3,
-          "id": "C",
-          "color": "#ffbd59",
-          "entry": 1
-        }
-      ],
-      "walls": [
-        {
-          "x": 3,
-          "y": 4
-        }
-      ],
-      "fixedPortals": [
-        {
-          "x": 1,
-          "y": 4,
-          "pairId": "P-1"
-        },
-        {
-          "x": 0,
-          "y": 6,
-          "pairId": "P-1"
-        },
-        {
-          "x": 1,
-          "y": 5,
-          "pairId": "P-2"
-        },
-        {
-          "x": 4,
-          "y": 2,
-          "pairId": "P-2"
-        }
-      ],
-      "par": 21,
-      "xp": 6650,
-      "hints": [
-        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
-        "Cyan verlässt die Quelle mit einem Feld nach Osten. Violett beginnt mit einem Feld nach Norden. Orange beginnt mit 4 Feldern nach Westen.",
-        "Weg von Cyan: 1× Osten, durch das Portal, 1× Osten, Splitter – geradeaus: 3× Osten, zur Senke; Abzweig: 1× Norden, durch das Portal, 1× Norden, Splitter – geradeaus: 1× Norden, 2× Osten, zur Senke; Abzweig: 2× Westen, 1× Norden, zur Senke."
-      ],
-      "solution": [
-        {
-          "x": 1,
-          "y": 6,
-          "type": "splitter",
-          "rotation": 0
-        },
-        {
-          "x": 2,
-          "y": 6,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 3,
-          "y": 6,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 1,
-          "type": "splitter",
-          "rotation": 3
-        },
-        {
-          "x": 4,
-          "y": 0,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 5,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 3,
-          "y": 1,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 2,
-          "y": 1,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 7,
-          "y": 3,
-          "type": "splitter",
-          "rotation": 3
-        },
-        {
-          "x": 7,
-          "y": 2,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 1,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 6,
-          "y": 3,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 5,
-          "y": 3,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 3,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 5,
-          "y": 5,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 5,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 3,
-          "y": 5,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 2,
-          "y": 5,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 2,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 2,
-          "y": 3,
-          "type": "elbow",
-          "rotation": 2
-        },
-        {
-          "x": 1,
-          "y": 3,
-          "type": "straight",
-          "rotation": 0
-        }
-      ]
-    },
-    {
-      "id": 134,
+      "id": 139,
       "title": "Der verdrehte Korridor",
       "sector": "Mischnetz",
       "difficulty": "Experte",
@@ -3879,12 +4945,13 @@
         }
       ],
       "par": 30,
-      "xp": 6700,
+      "xp": 6950,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Osten. Violett beginnt mit einem Feld nach Osten. Orange beginnt mit 3 Feldern nach Norden.",
         "Weg von Cyan: 1× Osten, durch das Portal, 1× Osten, durch das Portal, 1× Osten, Splitter – geradeaus: 1× Osten, 2× Süden, 4× Westen, 1× Norden, Splitter – geradeaus: 3× Norden, zur Senke; Abzweig: 3× Westen, zur Senke; Abzweig: 4× Norden, zur Senke."
       ],
+      "boardVersion": 1,
       "solution": [
         {
           "x": 6,
@@ -4069,7 +5136,7 @@
       ]
     },
     {
-      "id": 135,
+      "id": 140,
       "title": "Der hohe Strang",
       "sector": "Mischnetz",
       "difficulty": "Experte",
@@ -4189,12 +5256,13 @@
         }
       ],
       "par": 29,
-      "xp": 6750,
+      "xp": 7000,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Norden. Violett beginnt mit 3 Feldern nach Westen. Orange beginnt mit 2 Feldern nach Westen.",
         "Weg von Cyan: 1× Norden, durch das Portal, 2× Norden, 1× Westen, Splitter – geradeaus: 1× Westen, 2× Norden, zur Senke; Abzweig: 1× Süden, durch das Portal, 2× Süden, 1× Westen, Splitter – geradeaus: 3× Westen, zur Senke; Abzweig: 2× Süden, 1× Osten, 1× Norden, zur Senke."
       ],
+      "boardVersion": 1,
       "solution": [
         {
           "x": 2,
@@ -4369,1413 +5437,6 @@
           "y": 4,
           "type": "straight",
           "rotation": 1
-        }
-      ]
-    },
-    {
-      "id": 136,
-      "title": "Die letzte Linie",
-      "sector": "Mischnetz",
-      "difficulty": "Schwer",
-      "inventory": {
-        "elbow": 9,
-        "switch": 1,
-        "straight": 12
-      },
-      "cols": 8,
-      "rows": 8,
-      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Süden und Osten. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
-      "sources": [
-        {
-          "x": 1,
-          "y": 4,
-          "id": "A",
-          "color": "#19e5ff",
-          "out": 3
-        },
-        {
-          "x": 5,
-          "y": 7,
-          "id": "B",
-          "color": "#b28aff",
-          "out": 1
-        },
-        {
-          "x": 1,
-          "y": 1,
-          "id": "C",
-          "color": "#ffbd59",
-          "out": 1
-        }
-      ],
-      "targets": [
-        {
-          "x": 7,
-          "y": 3,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 3
-        },
-        {
-          "x": 5,
-          "y": 5,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 3
-        },
-        {
-          "x": 6,
-          "y": 4,
-          "id": "B",
-          "color": "#b28aff",
-          "entry": 1
-        },
-        {
-          "x": 6,
-          "y": 1,
-          "id": "C",
-          "color": "#ffbd59",
-          "entry": 2
-        }
-      ],
-      "walls": [
-        {
-          "x": 4,
-          "y": 1
-        },
-        {
-          "x": 2,
-          "y": 0
-        }
-      ],
-      "fixedPortals": [
-        {
-          "x": 0,
-          "y": 4,
-          "pairId": "P-1"
-        },
-        {
-          "x": 3,
-          "y": 4,
-          "pairId": "P-1"
-        },
-        {
-          "x": 2,
-          "y": 7,
-          "pairId": "P-2"
-        },
-        {
-          "x": 5,
-          "y": 2,
-          "pairId": "P-2"
-        }
-      ],
-      "par": 22,
-      "xp": 6800,
-      "hints": [
-        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
-        "Cyan verlässt die Quelle mit einem Feld nach Westen. Violett beginnt mit 2 Feldern nach Osten. Orange beginnt mit 2 Feldern nach Osten.",
-        "Weg von Cyan: 1× Westen, durch das Portal, 1× Westen, 1× Süden, Weiche – geradeaus: 2× Süden, durch das Portal, 1× Süden, 2× Osten, zur Senke; Abzweig: 3× Osten, zur Senke."
-      ],
-      "switchChallenge": {
-        "cell": {
-          "x": 2,
-          "y": 5
-        },
-        "stages": [
-          {
-            "branch": 0,
-            "label": "Süden",
-            "target": {
-              "x": 7,
-              "y": 3
-            },
-            "sourceId": "A"
-          },
-          {
-            "branch": 1,
-            "label": "Osten",
-            "target": {
-              "x": 5,
-              "y": 5
-            },
-            "sourceId": "A"
-          }
-        ]
-      },
-      "solution": [
-        {
-          "x": 2,
-          "y": 4,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 2,
-          "y": 5,
-          "type": "switch",
-          "rotation": 1,
-          "branch": 0
-        },
-        {
-          "x": 2,
-          "y": 6,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 5,
-          "y": 3,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 6,
-          "y": 3,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 3,
-          "y": 5,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 5,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 6,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 7,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 7,
-          "y": 6,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 5,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 4,
-          "type": "elbow",
-          "rotation": 2
-        },
-        {
-          "x": 2,
-          "y": 1,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 3,
-          "y": 1,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 3,
-          "y": 0,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 5,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 6,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 7,
-          "y": 0,
-          "type": "elbow",
-          "rotation": 2
-        },
-        {
-          "x": 7,
-          "y": 1,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 2,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 6,
-          "y": 2,
-          "type": "elbow",
-          "rotation": 0
-        }
-      ]
-    },
-    {
-      "id": 137,
-      "title": "Der verschlungene Schacht",
-      "sector": "Mischnetz",
-      "difficulty": "Experte",
-      "inventory": {
-        "switch": 1,
-        "straight": 13,
-        "elbow": 8
-      },
-      "cols": 8,
-      "rows": 8,
-      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Norden und Westen. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
-      "sources": [
-        {
-          "x": 6,
-          "y": 1,
-          "id": "A",
-          "color": "#19e5ff",
-          "out": 0
-        },
-        {
-          "x": 5,
-          "y": 5,
-          "id": "B",
-          "color": "#b28aff",
-          "out": 3
-        },
-        {
-          "x": 6,
-          "y": 2,
-          "id": "C",
-          "color": "#ffbd59",
-          "out": 2
-        }
-      ],
-      "targets": [
-        {
-          "x": 0,
-          "y": 0,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 1
-        },
-        {
-          "x": 2,
-          "y": 4,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 0
-        },
-        {
-          "x": 0,
-          "y": 6,
-          "id": "B",
-          "color": "#b28aff",
-          "entry": 2
-        },
-        {
-          "x": 5,
-          "y": 6,
-          "id": "C",
-          "color": "#ffbd59",
-          "entry": 3
-        }
-      ],
-      "walls": [
-        {
-          "x": 2,
-          "y": 5
-        }
-      ],
-      "fixedPortals": [
-        {
-          "x": 6,
-          "y": 0,
-          "pairId": "P-1"
-        },
-        {
-          "x": 3,
-          "y": 2,
-          "pairId": "P-1"
-        },
-        {
-          "x": 3,
-          "y": 0,
-          "pairId": "P-2"
-        },
-        {
-          "x": 1,
-          "y": 3,
-          "pairId": "P-2"
-        }
-      ],
-      "par": 22,
-      "xp": 6850,
-      "hints": [
-        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
-        "Cyan verlässt die Quelle mit einem Feld nach Norden. Violett beginnt mit 2 Feldern nach Westen. Orange beginnt mit 5 Feldern nach Süden.",
-        "Weg von Cyan: 1× Norden, durch das Portal, 1× Norden, Weiche – geradeaus: 1× Norden, durch das Portal, 3× Norden, 1× Westen, zur Senke; Abzweig: 1× Westen, 3× Süden, zur Senke."
-      ],
-      "switchChallenge": {
-        "cell": {
-          "x": 3,
-          "y": 1
-        },
-        "stages": [
-          {
-            "branch": 0,
-            "label": "Norden",
-            "target": {
-              "x": 0,
-              "y": 0
-            },
-            "sourceId": "A"
-          },
-          {
-            "branch": 1,
-            "label": "Westen",
-            "target": {
-              "x": 2,
-              "y": 4
-            },
-            "sourceId": "A"
-          }
-        ]
-      },
-      "solution": [
-        {
-          "x": 3,
-          "y": 1,
-          "type": "switch",
-          "rotation": 3,
-          "branch": 0
-        },
-        {
-          "x": 1,
-          "y": 2,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 1,
-          "y": 1,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 1,
-          "y": 0,
-          "type": "elbow",
-          "rotation": 2
-        },
-        {
-          "x": 2,
-          "y": 1,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 2,
-          "y": 2,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 2,
-          "y": 3,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 5,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 3,
-          "y": 5,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 3,
-          "y": 6,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 3,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 2,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 1,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 0,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 6,
-          "y": 3,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 6,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 6,
-          "y": 5,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 6,
-          "y": 6,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 6,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 5,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 6,
-          "type": "elbow",
-          "rotation": 1
-        }
-      ]
-    },
-    {
-      "id": 138,
-      "title": "Die stille Kette",
-      "sector": "Mischnetz",
-      "difficulty": "Experte",
-      "inventory": {
-        "straight": 13,
-        "elbow": 10,
-        "switch": 1
-      },
-      "cols": 8,
-      "rows": 8,
-      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Norden und Westen. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
-      "sources": [
-        {
-          "x": 5,
-          "y": 2,
-          "id": "A",
-          "color": "#19e5ff",
-          "out": 3
-        },
-        {
-          "x": 2,
-          "y": 5,
-          "id": "B",
-          "color": "#b28aff",
-          "out": 1
-        },
-        {
-          "x": 3,
-          "y": 0,
-          "id": "C",
-          "color": "#ffbd59",
-          "out": 1
-        }
-      ],
-      "targets": [
-        {
-          "x": 7,
-          "y": 3,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 3
-        },
-        {
-          "x": 3,
-          "y": 3,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 1
-        },
-        {
-          "x": 1,
-          "y": 7,
-          "id": "B",
-          "color": "#b28aff",
-          "entry": 0
-        },
-        {
-          "x": 6,
-          "y": 1,
-          "id": "C",
-          "color": "#ffbd59",
-          "entry": 2
-        }
-      ],
-      "walls": [
-        {
-          "x": 5,
-          "y": 4
-        },
-        {
-          "x": 5,
-          "y": 5
-        }
-      ],
-      "fixedPortals": [
-        {
-          "x": 4,
-          "y": 2,
-          "pairId": "P-1"
-        },
-        {
-          "x": 5,
-          "y": 7,
-          "pairId": "P-1"
-        },
-        {
-          "x": 3,
-          "y": 6,
-          "pairId": "P-2"
-        },
-        {
-          "x": 6,
-          "y": 7,
-          "pairId": "P-2"
-        }
-      ],
-      "par": 24,
-      "xp": 6900,
-      "hints": [
-        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
-        "Cyan verlässt die Quelle mit einem Feld nach Westen. Violett beginnt mit einem Feld nach Osten. Orange beginnt mit 4 Feldern nach Osten.",
-        "Weg von Cyan: 1× Westen, durch das Portal, 2× Westen, 1× Norden, durch das Portal, 1× Norden, Weiche – geradeaus: 3× Norden, 1× Osten, zur Senke; Abzweig: 2× Westen, 3× Norden, 1× Westen, zur Senke."
-      ],
-      "switchChallenge": {
-        "cell": {
-          "x": 6,
-          "y": 6
-        },
-        "stages": [
-          {
-            "branch": 0,
-            "label": "Norden",
-            "target": {
-              "x": 7,
-              "y": 3
-            },
-            "sourceId": "A"
-          },
-          {
-            "branch": 1,
-            "label": "Westen",
-            "target": {
-              "x": 3,
-              "y": 3
-            },
-            "sourceId": "A"
-          }
-        ]
-      },
-      "solution": [
-        {
-          "x": 4,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 3,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 6,
-          "y": 6,
-          "type": "switch",
-          "rotation": 3,
-          "branch": 0
-        },
-        {
-          "x": 6,
-          "y": 5,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 6,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 6,
-          "y": 3,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 5,
-          "y": 6,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 6,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 5,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 3,
-          "type": "elbow",
-          "rotation": 2
-        },
-        {
-          "x": 3,
-          "y": 5,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 3,
-          "y": 4,
-          "type": "elbow",
-          "rotation": 2
-        },
-        {
-          "x": 2,
-          "y": 4,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 1,
-          "y": 4,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 1,
-          "y": 5,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 1,
-          "y": 6,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 5,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 6,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 7,
-          "y": 0,
-          "type": "elbow",
-          "rotation": 2
-        },
-        {
-          "x": 7,
-          "y": 1,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 2,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 6,
-          "y": 2,
-          "type": "elbow",
-          "rotation": 0
-        }
-      ]
-    },
-    {
-      "id": 139,
-      "title": "Der nahe Kanal",
-      "sector": "Mischnetz",
-      "difficulty": "Experte",
-      "inventory": {
-        "straight": 18,
-        "switch": 1,
-        "elbow": 10
-      },
-      "cols": 8,
-      "rows": 8,
-      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Süden und Osten. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
-      "sources": [
-        {
-          "x": 2,
-          "y": 4,
-          "id": "A",
-          "color": "#19e5ff",
-          "out": 2
-        },
-        {
-          "x": 5,
-          "y": 3,
-          "id": "B",
-          "color": "#b28aff",
-          "out": 1
-        },
-        {
-          "x": 2,
-          "y": 1,
-          "id": "C",
-          "color": "#ffbd59",
-          "out": 0
-        }
-      ],
-      "targets": [
-        {
-          "x": 0,
-          "y": 5,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 2
-        },
-        {
-          "x": 6,
-          "y": 4,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 2
-        },
-        {
-          "x": 5,
-          "y": 7,
-          "id": "B",
-          "color": "#b28aff",
-          "entry": 3
-        },
-        {
-          "x": 3,
-          "y": 2,
-          "id": "C",
-          "color": "#ffbd59",
-          "entry": 1
-        }
-      ],
-      "walls": [
-        {
-          "x": 5,
-          "y": 1
-        },
-        {
-          "x": 4,
-          "y": 1
-        },
-        {
-          "x": 6,
-          "y": 1
-        }
-      ],
-      "fixedPortals": [
-        {
-          "x": 3,
-          "y": 6,
-          "pairId": "P-1"
-        },
-        {
-          "x": 3,
-          "y": 3,
-          "pairId": "P-1"
-        },
-        {
-          "x": 4,
-          "y": 3,
-          "pairId": "P-2"
-        },
-        {
-          "x": 3,
-          "y": 5,
-          "pairId": "P-2"
-        }
-      ],
-      "par": 29,
-      "xp": 6950,
-      "hints": [
-        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
-        "Cyan verlässt die Quelle mit 2 Feldern nach Süden. Violett beginnt mit 2 Feldern nach Osten. Orange beginnt mit einem Feld nach Norden.",
-        "Weg von Cyan: 2× Süden, Weiche – geradeaus: 1× Süden, 2× Westen, 2× Norden, zur Senke; Abzweig: 1× Osten, durch das Portal, 1× Osten, durch das Portal, 3× Osten, 1× Norden, zur Senke."
-      ],
-      "switchChallenge": {
-        "cell": {
-          "x": 2,
-          "y": 6
-        },
-        "stages": [
-          {
-            "branch": 0,
-            "label": "Süden",
-            "target": {
-              "x": 0,
-              "y": 5
-            },
-            "sourceId": "A"
-          },
-          {
-            "branch": 1,
-            "label": "Osten",
-            "target": {
-              "x": 6,
-              "y": 4
-            },
-            "sourceId": "A"
-          }
-        ]
-      },
-      "solution": [
-        {
-          "x": 2,
-          "y": 5,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 2,
-          "y": 6,
-          "type": "switch",
-          "rotation": 1,
-          "branch": 0
-        },
-        {
-          "x": 2,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 1,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 0,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 0,
-          "y": 6,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 5,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 5,
-          "y": 5,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 6,
-          "y": 5,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 6,
-          "y": 3,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 7,
-          "y": 3,
-          "type": "elbow",
-          "rotation": 2
-        },
-        {
-          "x": 7,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 5,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 6,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 6,
-          "y": 6,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 5,
-          "y": 6,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 6,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 2,
-          "y": 0,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 3,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 5,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 6,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 7,
-          "y": 0,
-          "type": "elbow",
-          "rotation": 2
-        },
-        {
-          "x": 7,
-          "y": 1,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 2,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 6,
-          "y": 2,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 5,
-          "y": 2,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 2,
-          "type": "straight",
-          "rotation": 0
-        }
-      ]
-    },
-    {
-      "id": 140,
-      "title": "Der kurze Kanal",
-      "sector": "Mischnetz",
-      "difficulty": "Experte",
-      "inventory": {
-        "straight": 13,
-        "elbow": 11,
-        "switch": 1
-      },
-      "cols": 8,
-      "rows": 8,
-      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Westen und Süden. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
-      "sources": [
-        {
-          "x": 2,
-          "y": 5,
-          "id": "A",
-          "color": "#19e5ff",
-          "out": 0
-        },
-        {
-          "x": 5,
-          "y": 5,
-          "id": "B",
-          "color": "#b28aff",
-          "out": 2
-        },
-        {
-          "x": 6,
-          "y": 3,
-          "id": "C",
-          "color": "#ffbd59",
-          "out": 1
-        }
-      ],
-      "targets": [
-        {
-          "x": 0,
-          "y": 1,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 2
-        },
-        {
-          "x": 4,
-          "y": 4,
-          "id": "A",
-          "color": "#19e5ff",
-          "entry": 0
-        },
-        {
-          "x": 1,
-          "y": 4,
-          "id": "B",
-          "color": "#b28aff",
-          "entry": 2
-        },
-        {
-          "x": 7,
-          "y": 6,
-          "id": "C",
-          "color": "#ffbd59",
-          "entry": 2
-        }
-      ],
-      "walls": [
-        {
-          "x": 1,
-          "y": 6
-        },
-        {
-          "x": 6,
-          "y": 4
-        }
-      ],
-      "fixedPortals": [
-        {
-          "x": 2,
-          "y": 3,
-          "pairId": "P-1"
-        },
-        {
-          "x": 6,
-          "y": 1,
-          "pairId": "P-1"
-        },
-        {
-          "x": 3,
-          "y": 0,
-          "pairId": "P-2"
-        },
-        {
-          "x": 1,
-          "y": 2,
-          "pairId": "P-2"
-        }
-      ],
-      "par": 25,
-      "xp": 7000,
-      "hints": [
-        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
-        "Cyan verlässt die Quelle mit 2 Feldern nach Norden. Violett beginnt mit 2 Feldern nach Süden. Orange beginnt mit einem Feld nach Osten.",
-        "Weg von Cyan: 2× Norden, durch das Portal, 1× Norden, 2× Westen, Weiche – geradeaus: 1× Westen, durch das Portal, 1× Westen, 1× Norden, zur Senke; Abzweig: 4× Süden, zur Senke."
-      ],
-      "switchChallenge": {
-        "cell": {
-          "x": 4,
-          "y": 0
-        },
-        "stages": [
-          {
-            "branch": 0,
-            "label": "Westen",
-            "target": {
-              "x": 0,
-              "y": 1
-            },
-            "sourceId": "A"
-          },
-          {
-            "branch": 1,
-            "label": "Süden",
-            "target": {
-              "x": 4,
-              "y": 4
-            },
-            "sourceId": "A"
-          }
-        ]
-      },
-      "solution": [
-        {
-          "x": 2,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 6,
-          "y": 0,
-          "type": "elbow",
-          "rotation": 2
-        },
-        {
-          "x": 5,
-          "y": 0,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 0,
-          "type": "switch",
-          "rotation": 2,
-          "branch": 0
-        },
-        {
-          "x": 0,
-          "y": 2,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 4,
-          "y": 1,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 2,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 4,
-          "y": 3,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 5,
-          "y": 6,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 5,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 4,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 3,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 2,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 1,
-          "y": 7,
-          "type": "straight",
-          "rotation": 0
-        },
-        {
-          "x": 0,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 0,
-          "y": 6,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 0,
-          "y": 5,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 1,
-          "y": 5,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 7,
-          "y": 3,
-          "type": "elbow",
-          "rotation": 2
-        },
-        {
-          "x": 7,
-          "y": 4,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 7,
-          "y": 5,
-          "type": "elbow",
-          "rotation": 3
-        },
-        {
-          "x": 6,
-          "y": 5,
-          "type": "elbow",
-          "rotation": 1
-        },
-        {
-          "x": 6,
-          "y": 6,
-          "type": "straight",
-          "rotation": 1
-        },
-        {
-          "x": 6,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 0
-        },
-        {
-          "x": 7,
-          "y": 7,
-          "type": "elbow",
-          "rotation": 3
         }
       ]
     }

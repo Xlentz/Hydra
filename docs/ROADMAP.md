@@ -1,4 +1,4 @@
-# Roadmap und offene Punkte (Stand V2.10.0)
+# Roadmap und offene Punkte (Stand V2.11.0)
 
 ## Empfohlene Reihenfolge
 1. **Abnahme Level 21–150 auf dem iPhone** durch den Projektinhaber. Level 26–150 wurden in V2.9.0 automatisch erzeugt (auf Wunsch über Nacht, ohne Abnahme je Block). Zu prüfen: Schwierigkeitskurve, Spaß, Verständlichkeit der Entwurfstexte (Titel, Beschreibung, Hinweise). Rückmeldungen je Level oder Kapitel; Änderungen an Texten von Hand in den Paketen, danach nicht mehr `campaign.cjs write` ausführen.
@@ -8,7 +8,7 @@
 Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Schaltwerke (61–80), 6 Portalnetz (81–100), 7 Lastverteilung (101–120), 8 Leitwarte (121–140), 9 Hochspannung (141–150). Keine vom Spieler gesetzten Portale (Entscheidung vom 09.12.2026).
 
 ## Weitere offene Punkte
-- **Rückmeldung Stichproben (10.12.2026, Zoomen behoben in V2.9.2):** Die gespielten Versuche in Level 26, 45, 85, 105, 125 scheiterten an Regeln, nicht an Fehlern der Level (alle 150 Level sind per Antippen lösbar, `test:play`). Häufige Stolpersteine: Portal gibt in Eintrittsrichtung aus; Splitter/Weiche verzweigen nur geradeaus und nach links; Senken müssen von der Seite ihres Einlasses erreicht werden; Quelle und Senke sehen sich ähnlich. In V2.10.0 umgesetzt: Fluss-Vorschau (Pfeil vor jedem offenen Leitungsende), Pfeile an Quell- und Senkenstutzen, klarere Fehlermeldungen. Offen: Schwierigkeit der generierten Level neu kalibrieren, leichte Einführungslevel je Mechanik.
+- **Rückmeldung Stichproben (10.12.2026, Zoomen behoben in V2.9.2):** Die gespielten Versuche in Level 26, 45, 85, 105, 125 scheiterten an Regeln, nicht an Fehlern der Level (alle 150 Level sind per Antippen lösbar, `test:play`). Häufige Stolpersteine: Portal gibt in Eintrittsrichtung aus; Splitter/Weiche verzweigen nur geradeaus und nach links; Senken müssen von der Seite ihres Einlasses erreicht werden; Quelle und Senke sehen sich ähnlich. In V2.10.0 umgesetzt: Fluss-Vorschau (Pfeil vor jedem offenen Leitungsende), Pfeile an Quell- und Senkenstutzen, klarere Fehlermeldungen. V2.11.0: 14 Einführungslevel, Schwierigkeit neu eingestuft und innerhalb der Gruppen sortiert. Offen: In Kapitel 7–9 folgt auf die Einführung sofort „Experte“ – bei Bedarf weitere Brückenlevel (Mittel/Schwer) einsetzen.
 - **Feldgröße auf dem iPhone:** Durch die Höhenanpassung werden 8 × 8-Felder in der installierten App etwa 35 px groß (< 44 px).
 - **Feldgröße:** 9-spaltige Level (19, 20) haben bei 390 px Breite etwa 39 px große Felder (< 44 px). Neue Level möglichst mit höchstens 8 Spalten.
 - **Level 16** hat 16 Lösungen (Levelcheck-Warnung); die Hinweise sind bewusst allgemein gehalten. Optional neu gestalten.
@@ -35,6 +35,7 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 - V2.7.5: Direktaufruf `?level=N`, Bauteil-Beschriftung nicht mehr abgeschnitten, Spielbildschirm ohne Scrollen auch bei 7-/8-zeiligen Brettern, Veröffentlichung über GitHub Pages dokumentiert
 - V2.8.0: Kapitel 3 „Verzweigungen“, Block 1 (Level 21–25); Entwurfsgenerator `tools/levelgen.cjs`
 - V2.9.0: Level 26–150 (Kapitel 3 Rest bis 9) mit konstruktivem Generator, alle eindeutig lösbar; lange Leveltitel umbrechen nicht mehr
+- V2.11.0: 14 Einführungslevel (Kapitel- und Mechanikanfänge), Schwierigkeit neu eingestuft und sortiert
 - V2.10.0: Fluss-Vorschau, Stutzen-Pfeile an Quelle/Senke, verständlichere Fehlermeldungen
 - V2.9.2: Brett passt sich der Bildschirmhöhe an (kein Scrollen auf dem iPhone), Test `test:play` löst alle Level per Antippen
 - V2.9.1: neues App-Icon (iOS, Android, Favicon) und Logo auf dem Startbildschirm

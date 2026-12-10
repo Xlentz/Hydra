@@ -1030,6 +1030,7 @@
         "Die Hindernisse bilden einen Zickzack. Du kannst früh nach unten abbiegen oder zuerst in der obersten Reihe weiterlaufen – beide Wege münden in dasselbe Endstück.",
         "Du nutzt sechs gerade Rohre und sechs Bögen. Das Endstück besteht aus einem Zickzack aus drei Bögen, führt über die rechte Spalte nach unten, und der letzte Bogen lenkt nach links in die Senke."
       ],
+      "boardVersion": 1,
       "solution": [
         {
           "x": 2,
@@ -1103,8 +1104,7 @@
           "type": "elbow",
           "rotation": 3
         }
-      ],
-      "boardVersion": 1
+      ]
     },
     {
       "id": 18,
@@ -1169,6 +1169,19 @@
         "Der Strom verlässt das zweite Portal in derselben Richtung, in der er das erste betreten hat. Überlege zuerst, in welche Richtung er hinter der Wand weiterlaufen muss.",
         "Führe die Leitung von unten in das linke Portal. Hinter der Wand steigt sie drei Felder auf und biegt dann nach rechts in die Senke ab."
       ],
+      "boardVersion": 2,
+      "fixedPortals": [
+        {
+          "x": 2,
+          "y": 3,
+          "pairId": "P-1"
+        },
+        {
+          "x": 6,
+          "y": 5,
+          "pairId": "P-1"
+        }
+      ],
       "solution": [
         {
           "x": 1,
@@ -1211,19 +1224,6 @@
           "y": 1,
           "type": "elbow",
           "rotation": 1
-        }
-      ],
-      "boardVersion": 2,
-      "fixedPortals": [
-        {
-          "x": 2,
-          "y": 3,
-          "pairId": "P-1"
-        },
-        {
-          "x": 6,
-          "y": 5,
-          "pairId": "P-1"
         }
       ]
     },
@@ -1306,6 +1306,29 @@
         "Die cyanfarbene Leitung muss Portal 2 von unten betreten, damit sie am Gegenstück nach oben austritt.",
         "Die violette Leitung nutzt Portal 1 und führt nach dem Austritt mit zwei Bögen zwei Reihen tiefer zur Senke. Insgesamt brauchst du sechs gerade Rohre und vier Bögen."
       ],
+      "boardVersion": 2,
+      "fixedPortals": [
+        {
+          "x": 4,
+          "y": 3,
+          "pairId": "P-1"
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "pairId": "P-1"
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "pairId": "P-2"
+        },
+        {
+          "x": 7,
+          "y": 1,
+          "pairId": "P-2"
+        }
+      ],
       "solution": [
         {
           "x": 1,
@@ -1366,29 +1389,6 @@
           "y": 5,
           "type": "straight",
           "rotation": 0
-        }
-      ],
-      "boardVersion": 2,
-      "fixedPortals": [
-        {
-          "x": 4,
-          "y": 3,
-          "pairId": "P-1"
-        },
-        {
-          "x": 2,
-          "y": 5,
-          "pairId": "P-1"
-        },
-        {
-          "x": 3,
-          "y": 0,
-          "pairId": "P-2"
-        },
-        {
-          "x": 7,
-          "y": 1,
-          "pairId": "P-2"
         }
       ]
     },
@@ -1480,6 +1480,32 @@
         "Die Weiche gehört in die cyanfarbene Leitung und wird von Westen gespeist. Ihr Ostabgang führt direkt zur Senke Ost, ihr Nordabgang über einen Bogen zur Senke Nord.",
         "Prüfe zuerst den Ostabgang, stelle die Weiche danach auf Norden und starte die zweite Prüfung."
       ],
+      "switchChallenge": {
+        "cell": {
+          "x": 4,
+          "y": 3
+        },
+        "stages": [
+          {
+            "branch": 0,
+            "label": "Osten",
+            "target": {
+              "x": 5,
+              "y": 3
+            },
+            "sourceId": "A"
+          },
+          {
+            "branch": 1,
+            "label": "Norden",
+            "target": {
+              "x": 6,
+              "y": 1
+            },
+            "sourceId": "A"
+          }
+        ]
+      },
       "solution": [
         {
           "x": 1,
@@ -1566,33 +1592,7 @@
           "type": "straight",
           "rotation": 0
         }
-      ],
-      "switchChallenge": {
-        "cell": {
-          "x": 4,
-          "y": 3
-        },
-        "stages": [
-          {
-            "branch": 0,
-            "label": "Osten",
-            "target": {
-              "x": 5,
-              "y": 3
-            },
-            "sourceId": "A"
-          },
-          {
-            "branch": 1,
-            "label": "Norden",
-            "target": {
-              "x": 6,
-              "y": 1
-            },
-            "sourceId": "A"
-          }
-        ]
-      }
+      ]
     }
   ]
 }
