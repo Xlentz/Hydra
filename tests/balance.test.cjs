@@ -15,12 +15,12 @@ for (const level of L) {
   const phases = level.switchChallenge ? level.switchChallenge.stages : [null];
   for (const phase of phases) {
     const board = new Map(solution);
-    if (phase) board.set(E.indexOf(level.switchChallenge.cell.x, level.switchChallenge.cell.y, level.cols), { type: 'switch', rotation: 0, branch: phase.branch });
+    if (phase) { const si = E.indexOf(level.switchChallenge.cell.x, level.switchChallenge.cell.y, level.cols); board.set(si, { ...(solution.get(si) || { rotation: 0 }), type: 'switch', branch: phase.branch }); }
     const result = phase ? E.simulate(level, board, { phaseBranch: phase.branch }) : E.simulate(level, board);
     assert.equal(result.ok, true, `Level ${level.id}${phase ? ` ${phase.label}` : ''}: Referenzlösung bleibt lösbar`);
   }
 }
 assert.equal(Object.hasOwn(E.PIECES, 'valve'), false, 'Valve component removed globally');
 console.log(`PASS: alle ${globalThis.HydraLevels.length} Inventare entsprechen den Referenzlösungen.`);
-console.log('PASS Level 8: beide Weichenstellungen sind einzeln lösbar.');
+console.log('PASS Weichenlevel: beide Weichenstellungen sind einzeln lösbar.');
 console.log('PASS Ventil vollständig aus dem Bauteilkatalog entfernt.');

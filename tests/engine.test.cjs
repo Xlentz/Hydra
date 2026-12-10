@@ -14,7 +14,7 @@ for (const level of L) {
   const phases = level.switchChallenge ? level.switchChallenge.stages : [null];
   for (const phase of phases) {
     const board = new Map(solution);
-    if (phase) board.set(idx(level, level.switchChallenge.cell.x, level.switchChallenge.cell.y), { type: 'switch', rotation: 0, branch: phase.branch });
+    if (phase) { const si = idx(level, level.switchChallenge.cell.x, level.switchChallenge.cell.y); board.set(si, { ...solution.get(si), type: 'switch', branch: phase.branch }); }
     const result = phase ? E.simulate(level, board, { phaseBranch: phase.branch }) : E.simulate(level, board);
     assert.equal(result.ok, true, `${level.title}${phase ? ` (${phase.label})` : ''}: ${result.errors.join(' | ')}`);
     assert.equal(result.routes.length, level.sources.length);
