@@ -172,7 +172,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 .gs button:focus-visible{outline:2px solid #ffc95b;outline-offset:2px}
 .gs .board{max-width:calc(var(--cols) * 52px + (var(--cols) - 1) * 2px);margin:0 auto}
 .gs{gap:10px}
-.gs .game-feedback.gs-msg{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.gs .game-feedback.gs-msg{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;max-height:calc(4.2em + 24px)}
 .gs-row{flex-wrap:wrap;row-gap:8px}
 @media (max-width:359px){#infoBtn span{display:none}#infoBtn{padding:0 10px}}
 

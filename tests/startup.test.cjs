@@ -4,19 +4,19 @@ const html=fs.readFileSync("index.html","utf8");
 const pos=f=>html.search(new RegExp('<script src="src/'+f+'\\.js(\\?v=[0-9a-f]+)?"></script>'));
 const a=pos('engine'),b=pos('levels'),c=pos('app');
 assert(a>=0&&b>a&&c>b,"Projekt muss Engine → Levels → App laden");
-const standalone=fs.readFileSync("Hydra-Logic_V2.9.1_Standalone.html","utf8");
+const standalone=fs.readFileSync("Hydra-Logic_V2.9.2_Standalone.html","utf8");
 const e=standalone.indexOf("root.HydraEngine");
 const l=standalone.indexOf("root.HydraLevels");
 const app=standalone.indexOf("const Engine=window.HydraEngine, Levels=window.HydraLevels");
 assert(e>=0&&l>e&&app>l,"Standalone muss Engine → Levels → App inline laden");
-console.log("PASS V2.9.1: Startreihenfolge korrekt.");
+console.log("PASS V2.9.2: Startreihenfolge korrekt.");
 
 assert(!standalone.includes('<script src="src/engine.js"></script>'), "Standalone darf keine externen Engine-Skripte benötigen");
 assert(standalone.includes("switchChallenge") && standalone.includes("switchVerified"), "Standalone muss die Zwei-Phasen-Weiche enthalten");
 assert(!standalone.includes("valve:"), "Standalone darf das Ventil nicht mehr anbieten");
-console.log("PASS V2.9.1: Standalone bündelt Engine, Levels und Zwei-Phasen-Weiche ohne Ventil.");
+console.log("PASS V2.9.2: Standalone bündelt Engine, Levels und Zwei-Phasen-Weiche ohne Ventil.");
 
-// App-Icon und Logo (V2.9.1)
+// App-Icon und Logo (V2.9.2)
 const pngSize=f=>{const b=fs.readFileSync(f);assert.equal(b.toString("ascii",1,4),"PNG",f+" ist kein PNG");return [b.readUInt32BE(16),b.readUInt32BE(20)].join("x")};
 const manifest=JSON.parse(fs.readFileSync("manifest.json","utf8"));
 for(const i of manifest.icons) assert.equal(pngSize(i.src),i.sizes,`Manifest-Icon ${i.src} hat die angegebene Größe`);
@@ -27,4 +27,4 @@ const sw=fs.readFileSync("sw.js","utf8");
 for(const f of fs.readdirSync("assets")) assert(sw.includes(`"./assets/${f}"`),`Service Worker speichert assets/${f} offline`);
 assert(!/["'(]assets\//.test(standalone)&&standalone.includes('rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,'),"Standalone bettet Icons und Logo ein");
 assert(fs.readFileSync("src/app.js","utf8").includes('src="assets/hydra-logo.svg"'),"Startbildschirm zeigt das Logo");
-console.log("PASS V2.9.1: App-Icon (iOS 180, Manifest 192/512/maskierbar) und Logo eingebunden, offline und in der Einzeldatei verfügbar.");
+console.log("PASS V2.9.2: App-Icon (iOS 180, Manifest 192/512/maskierbar) und Logo eingebunden, offline und in der Einzeldatei verfügbar.");

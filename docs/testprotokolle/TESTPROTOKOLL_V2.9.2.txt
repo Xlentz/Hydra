@@ -1,0 +1,15 @@
+Hydra-Logic V2.9.2 – Testprotokoll
+
+npm test: alle Gruppen PASS. Levelcheck: 150 Level, 0 Fehler, 1 Warnung (Level 16).
+test:play (neu, Chromium 390 x 844, index.html): alle 150 Level vom leeren Brett per Antippen gelöst
+  (Weichenlevel in beiden Stellungen). Ergebnis: ALLE SPIEL-CHECKS BESTANDEN (150 Level).
+E2E-Browsertest (index.html und Standalone): alle Checks bestanden. Update-Test: bestanden.
+Höhenanpassung, alle 150 Level, Breite 390 px:
+  Höhe 844 (ohne sichere Bereiche):          kein Scrollen, kleinste Feldgröße 39,0 px
+  Höhe 763 (≈ iPhone-PWA mit Notch/Home-Leiste): kein Scrollen, kleinste Feldgröße 35,5 px
+  Höhe 700:                                   kein Scrollen, kleinste Feldgröße 27,6 px
+  Höhe 664 (≈ Safari mit Leisten):            115 Level scrollen um bis zu 20 px (Brett bereits auf 60 % verkleinert)
+Screenshot geprüft: Level 125 bei 390 x 763.
+
+Nicht geprüft: echtes iPhone. Die sicheren Bereiche wurden durch eine kleinere Fensterhöhe nachgebildet (Annahme:
+  Notch oben ≈ 47 px, Home-Leiste ≈ 34 px). Felder unter 44 px sind bei 8 × 8-Brettern auf dem iPhone die Folge.

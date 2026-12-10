@@ -11,7 +11,7 @@ Diese Datei richtet sich an Claude (Claude Code) und an alle, die am Projekt wei
 ## Was ist Hydra-Logic?
 Ein Rohr-Puzzle über gerichtete Energieflüsse. Quellen senden Strom in eine Richtung, der Spieler legt Bauteile aus einem begrenzten Level-Inventar, bis jede Quelle ihre gleichfarbigen Senken erreicht. Reines HTML/CSS/JavaScript, **keine externen Bibliotheken, keine Build-Abhängigkeiten** außer Node.js für Build und Tests.
 
-Stand: **V2.9.1**, 150 Level in 9 Kapiteln (Level 26–150 generiert, Abnahme auf dem iPhone ausstehend). Ziel: schrittweiser Ausbau auf **bis zu 200 Level** (siehe `docs/ROADMAP.md`).
+Stand: **V2.9.2**, 150 Level in 9 Kapiteln (Level 26–150 generiert, Abnahme auf dem iPhone ausstehend). Ziel: schrittweiser Ausbau auf **bis zu 200 Level** (siehe `docs/ROADMAP.md`).
 
 ## Befehle
 | Befehl | Zweck |
@@ -22,6 +22,7 @@ Stand: **V2.9.1**, 150 Level in 9 Kapiteln (Level 26–150 generiert, Abnahme au
 | `npm run test:e2e` | Browser-Test im iPhone-Viewport (Python + Playwright + Chromium). |
 | `npm run test:update` | Update-Ablauf der installierten App über lokalen Webserver mit Service Worker. |
 | `npm run test:levels` | Browser-Test: jedes Level mit seiner Referenzlösung über `?level=N` prüfen (optional `index.html 26 150` für einen Bereich). |
+| `npm run test:play` | Browser-Test: jedes Level vom leeren Brett aus per Antippen lösen (Bauteil wählen, Feld antippen, drehen; Weiche umschalten). |
 
 ## Dateien
 **Quellen (von Hand bearbeiten):**

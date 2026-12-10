@@ -55,6 +55,14 @@ async function applyUpdate(){
 // Versionsmarke nach einem Update wieder aus der Adresszeile entfernen.
 try{if(/[?&]v=/.test(location.search)){const q=new URLSearchParams(location.search);q.delete("v");const rest=q.toString();window.history.replaceState(null,"",location.pathname+(rest?"?"+rest:"")+location.hash)}}catch(e){}
 function show(viewName){if(view!==viewName)tactile("tap");view=viewName;render();if(pendingUpdate&&viewName!=="game")applyUpdate()}
+// Spielbrett an die tatsächlich verfügbare Höhe anpassen (iPhone: Notch, Home-Leiste, Safari-Leisten).
+// Ist die Seite höher als das Fenster, wird das Brett so weit verkleinert, dass nichts scrollt (höchstens auf 60 %).
+function fitBoard(){const b=$("#board");if(!b||view!=="game")return;b.style.maxWidth="";b.style.marginInline="";
+ const fb=$("#gameFeedback"),fbMax=fb?Math.ceil(parseFloat(getComputedStyle(fb).lineHeight)*3+24):0,fbNow=fb?fb.getBoundingClientRect().height:0;
+ const over=document.documentElement.scrollHeight-window.innerHeight+Math.max(0,fbMax-fbNow);if(over<=0)return;
+ const cols=Number(getComputedStyle(b).getPropertyValue("--cols"))||1,rows=Math.ceil(b.querySelectorAll("[data-cell]").length/cols)||1;
+ const w=b.getBoundingClientRect().width,nw=Math.max(w*.6,w-(over+2)*cols/rows);b.style.maxWidth=Math.floor(nw)+"px";b.style.marginInline="auto";}
+window.addEventListener("resize",()=>{clearTimeout(fitBoard.t);fitBoard.t=setTimeout(fitBoard,80)});
 function render(){
  document.body.dataset.view=view;
  const root=$("#app");
@@ -64,7 +72,7 @@ function render(){
  else if(view==="profile")root.innerHTML=profileHTML();
  else if(view==="settings")root.innerHTML=settingsHTML();
  bindCommon();
- if(view==="game")bindGame();
+ if(view==="game"){bindGame();fitBoard();}
  if(view==="settings")bindSettings();
 }
 function homeHTML(){
@@ -82,7 +90,7 @@ function homeHTML(){
  <div class="home-progress" aria-label="Kampagnenfortschritt"><div class="home-progress-head"><span>KAMPAGNENFORTSCHRITT</span><b>${progress}%</b></div><div class="home-progress-track"><i style="width:${progress}%"></i></div></div>
  <div class="home-stats"><div><strong>${allCompleted()}<small>/${Levels.length}</small></strong><span>Level gelöst</span></div><div><strong>${saveData.xp.toLocaleString("de-DE")}</strong><span>Erfahrungspunkte</span></div><div><strong>${progress}%</strong><span>Fortschritt</span></div></div>
  <div class="menu-grid"><button class="menu-card" data-nav="levels"><span class="menu-icon">▦</span><strong>Level auswählen</strong><small>${Levels.length} Missionen verfügbar</small></button><button class="menu-card" data-nav="profile"><span class="menu-icon">◈</span><strong>Dein Fortschritt</strong><small>XP und Erfolge</small></button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.9.1</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.9.2</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -244,7 +252,7 @@ function tapCell(index){
  if(prior&&prior.type==="portal"&&selectedType==="portal"){repairPortal(index);return}
  if(prior){pushHistory();tactile(selectedType==="erase"?"tap":"rotate");if(selectedType==="erase"){placements.delete(index);resetSwitchVerification();selectedCell=null;setFeedback("Rohr entfernt.","Das Feld ist wieder frei.");}else if(prior.type==="switch"){prior.branch=prior.branch===1?0:1;selectedCell=index;rotation=prior.rotation;setFeedback("Weiche umgestellt.",prior.branch===1?"Der Abgang nach Norden ist jetzt aktiv. Teste diesen Weg mit ‚Fluss testen‘.":"Der Abgang nach Osten ist jetzt aktiv. Teste diesen Weg mit ‚Fluss testen‘.");}else{prior.rotation=(prior.rotation+1)%4;resetSwitchVerification();selectedCell=index;rotation=prior.rotation;setFeedback("Rohr gedreht.",`Neue Ausrichtung: ${rotation*90}°.`);}lastResult=null;refreshGame();return}
  if(selectedType==="erase"){setFeedback("Kein Rohr vorhanden.","Wähle ein belegtes Feld zum Entfernen.");return}
- if(inventoryRemaining(selectedType)<=0){setFeedback("Bauteil-Limit erreicht.",`Du hast alle ${currentLevel.inventory[selectedType]||0} ${Engine.PIECES[selectedType].label.toLowerCase()} dieser Mission eingesetzt. Entferne zuerst eines, um es zurückzuerhalten.`);return}
+ if(inventoryRemaining(selectedType)<=0){setFeedback("Bauteil-Limit erreicht.",`Alle ${currentLevel.inventory[selectedType]||0} ${({straight:"Geraden",elbow:"Bögen",switch:"Weichen",splitter:"Splitter",portal:"Portale"})[selectedType]||Engine.PIECES[selectedType].label} dieser Mission sind verbaut. Entferne zuerst ein Teil dieser Art, um es neu zu setzen.`);return}
  let placedRotation=rotation, snap=null;
  if(saveData.settings.autoConnect){
   snap=Engine.suggestPlacement(currentLevel,Engine.withFixed(currentLevel,placements),index,selectedType,rotation);
