@@ -191,13 +191,13 @@
             if(t.id!==source.id)return {ok:false,reason:"Der Fluss erreicht die falsche Senke.",path:localPath};
             if(source.requiredTarget && (t.x!==source.requiredTarget.x || t.y!==source.requiredTarget.y)) return {ok:false,reason:"Der Fluss erreicht das falsche Ziel. Die Weiche muss anders gestellt werden.",path:localPath};
             if(t.color!==source.color)return {ok:false,reason:"Die Farbe passt nicht zur Senke.",path:localPath};
-            if(t.entry!==entry)return {ok:false,reason:"Die Flussrichtung passt nicht zum Eingang der Senke.",path:localPath};
+            if(t.entry!==entry)return {ok:false,reason:"Falsche Seite – der Strom muss durch den Stutzen in die Senke fließen.",path:localPath};
             return {ok:true,path:localPath};
           }
           const piece=placeMap.get(idx);
-          if(!piece||!PIECES[piece.type])return {ok:false,reason:"Die Leitung ist unterbrochen.",path:localPath};
+          if(!piece||!PIECES[piece.type])return {ok:false,reason:"Die Leitung ist unterbrochen – der Pfeil zeigt, wo es weitergeht.",path:localPath};
           const entry=OPP(out),ports=portsFor(piece);
-          if(!ports.includes(entry))return {ok:false,reason:"Die Anschlüsse der Bauteile treffen nicht aufeinander.",path:localPath};
+          if(!ports.includes(entry))return {ok:false,reason:"Ein Bauteil zeigt nicht zur Leitung – drehe es.",path:localPath};
           if(piece.type==="portal"){
             const mate=portalMate.get(idx);
             if(mate===undefined)return {ok:false,reason:"Das Portal hat kein gültiges Gegenstück.",path:localPath};
@@ -211,7 +211,7 @@
           }
           if(piece.type==="splitter"){
             const rotated={input:mod4(DIR.W+(piece.rotation||0)),outputs:[mod4(DIR.E+(piece.rotation||0)),mod4(DIR.N+(piece.rotation||0))]};
-            if(entry!==rotated.input)return {ok:false,reason:"Der Splitter wird entgegen seiner Eingangsrichtung durchströmt.",path:localPath};
+            if(entry!==rotated.input)return {ok:false,reason:"Splitter falsch gedreht – er teilt nur geradeaus und nach links (in Flussrichtung).",path:localPath};
             const splitSeg={x,y,index:idx,kind:"pipe",type:"splitter",rotation:mod4(piece.rotation||0),entry,exit:rotated.outputs[0],outputs:rotated.outputs,id:source.id,color:source.color};
             localPath.push(splitSeg);
             const results=rotated.outputs.map((branchOut,n)=>walk(x,y,branchOut,new Set(seen),[],n));
@@ -222,7 +222,7 @@
           let nextOut;
           if(piece.type==="switch"){
             const directions=switchDirections(piece);
-            if(entry!==directions.input)return {ok:false,reason:"Die Weiche wird entgegen ihrer markierten Eingangsrichtung durchströmt.",path:localPath};
+            if(entry!==directions.input)return {ok:false,reason:"Weiche falsch gedreht – sie lenkt nur geradeaus oder nach links (in Flussrichtung).",path:localPath};
             nextOut=directions.outputs[piece.branch===1?1:0];
           }else{
             const exits=ports.filter(p=>p!==entry);

@@ -94,7 +94,7 @@ function homeHTML(){
  <div class="home-progress" aria-label="Kampagnenfortschritt"><div class="home-progress-head"><span>KAMPAGNENFORTSCHRITT</span><b>${progress}%</b></div><div class="home-progress-track"><i style="width:${progress}%"></i></div></div>
  <div class="home-stats"><div><strong>${allCompleted()}<small>/${Levels.length}</small></strong><span>Level gelöst</span></div><div><strong>${saveData.xp.toLocaleString("de-DE")}</strong><span>Erfahrungspunkte</span></div><div><strong>${progress}%</strong><span>Fortschritt</span></div></div>
  <div class="menu-grid"><button class="menu-card" data-nav="levels"><span class="menu-icon">▦</span><strong>Level auswählen</strong><small>${Levels.length} Missionen verfügbar</small></button><button class="menu-card" data-nav="profile"><span class="menu-icon">◈</span><strong>Dein Fortschritt</strong><small>XP und Erfolge</small></button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.9.2</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.10.0</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -154,13 +154,25 @@ function pieceIcon(type){
  if(type==="portal")return `<svg viewBox="0 0 48 36"><circle cx="24" cy="18" r="14"/><path d="M24 9A9 9 0 0 1 33 18M24 27A9 9 0 0 1 15 18"/></svg>`;
  return `<svg viewBox="0 0 48 30" aria-hidden="true"><path d="M14 4V12Q14 15 17 15H43"/></svg>`;
 }
+// Fluss-Vorschau: Wo will der Strom als Nächstes hin? Pfeil auf dem ersten freien Feld vor jedem offenen Leitungsende
+// (Quelle, Rohr, Portal-Austritt in Eintrittsrichtung, beide Splitter-Ausgänge). Hilft bei Quelle/Senke, Portalen und Splittern.
+const TIP_D=[[0,-1],[1,0],[0,1],[-1,0]];
+function flowTips(){const l=currentLevel,tips=new Map();if(!l)return tips;
+ const blocked=new Set([...(l.walls||[]),...l.sources,...l.targets,...(l.fixedPortals||[])].map(p=>Engine.indexOf(p.x,p.y,l.cols)));
+ let res;try{res=Engine.simulate(l.switchChallenge?{...l,switchChallenge:undefined}:l,placements)}catch(e){return tips}
+ for(const r of res.routes)for(const seg of r.path){if(!["source","pipe","portal-exit"].includes(seg.kind))continue;
+  const outs=seg.type==="splitter"&&seg.outputs?seg.outputs:(seg.exit!=null?[seg.exit]:[]);
+  for(const o of outs){const x=seg.x+TIP_D[o][0],y=seg.y+TIP_D[o][1];if(x<0||y<0||x>=l.cols||y>=l.rows)continue;const i=Engine.indexOf(x,y,l.cols);
+   if(blocked.has(i)||placements.has(i)||tips.has(i))continue;tips.set(i,{dir:o,color:r.color});}}
+ return tips}
+function tipHTML(t){return `<svg class="flow-tip" viewBox="0 0 100 100" aria-hidden="true" style="--tip:${t.color}"><g transform="rotate(${t.dir*90} 50 50)"><path d="M50 22 L70 50 H58 V76 H42 V50 H30 Z"/></g></svg>`}
 function boardHTML(){
  const l=currentLevel,wallSet=new Set((l.walls||[]).map(w=>Engine.indexOf(w.x,w.y,l.cols))),sourceAt=new Map(l.sources.map(s=>[Engine.indexOf(s.x,s.y,l.cols),s])),targetAt=new Map(l.targets.map(t=>[Engine.indexOf(t.x,t.y,l.cols),t]));
- let html="";const fixedPortalAt=new Map((l.fixedPortals||[]).map(p=>[Engine.indexOf(p.x,p.y,l.cols),{type:"portal",rotation:0,pairId:p.pairId,fixed:true}]));
+ let html="";const tips=flowTips();const fixedPortalAt=new Map((l.fixedPortals||[]).map(p=>[Engine.indexOf(p.x,p.y,l.cols),{type:"portal",rotation:0,pairId:p.pairId,fixed:true}]));
  for(let y=0;y<l.rows;y++)for(let x=0;x<l.cols;x++){const i=Engine.indexOf(x,y,l.cols),s=sourceAt.get(i),t=targetAt.get(i),piece=placements.get(i)||fixedPortalAt.get(i),wall=wallSet.has(i),route=routeSegment(i);
    let cls="cell"+(wall?" wall":"")+(s?" source":"")+(t?" target":"")+(piece&&piece.fixed?" fixed-portal":"")+(selectedCell===i?" selected":"")+(route?" flowed":"");
-   let content=s?endpointHTML(s,true):t?endpointHTML(t,false):wall?WALL_SVG:piece?pipeHTML(piece,route,i):'<span class="cell-dot" aria-hidden="true"></span>';
-   html+=`<button class="${cls}" data-cell="${i}"${s||t?` style="--endpoint:${(s||t).color}"`:""} aria-label="${s?`Quelle ${s.id}, Richtung ${dirLabel(s.out)}`:t?`Senke ${t.label||t.id}, Eingang ${dirLabel(t.entry)}`:wall?"Hindernis":piece?`${Engine.PIECES[piece.type].label}, ${piece.rotation*90} Grad${piece.type==="switch"?(piece.branch===1?", Abzweig Norden":", Abzweig Osten"):piece.type==="portal"?`, ${piece.fixed?"festes ":""}Portal ${pairLabel(piece.pairId)}`:""}`:"Freies Feld"}">${content}</button>`;
+   let content=s?endpointHTML(s,true):t?endpointHTML(t,false):wall?WALL_SVG:piece?pipeHTML(piece,route,i):tips.has(i)?tipHTML(tips.get(i)):'<span class="cell-dot" aria-hidden="true"></span>';
+   html+=`<button class="${cls}" data-cell="${i}"${s||t?` style="--endpoint:${(s||t).color}"`:""} aria-label="${s?`Quelle ${s.id}, Richtung ${dirLabel(s.out)}`:t?`Senke ${t.label||t.id}, Eingang ${dirLabel(t.entry)}`:wall?"Hindernis":piece?`${Engine.PIECES[piece.type].label}, ${piece.rotation*90} Grad${piece.type==="switch"?(piece.branch===1?", Abzweig Norden":", Abzweig Osten"):piece.type==="portal"?`, ${piece.fixed?"festes ":""}Portal ${pairLabel(piece.pairId)}`:""}`:tips.has(i)?`Freies Feld, hier fließt Strom nach ${["Norden","Osten","Süden","Westen"][tips.get(i).dir]} weiter`:"Freies Feld"}">${content}</button>`;
  }
  return html;
 }
@@ -170,11 +182,11 @@ const WALL_SVG='<svg class="plate" viewBox="0 0 100 100" aria-hidden="true"><pat
 function endpointHTML(endpoint,isSource){
  const c=endpoint.color,id=esc(endpoint.id);
  if(isSource){const r=((endpoint.out+3)%4)*90;
-  return `<svg class="endpoint-svg ep-source" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${r} 50 50)"><rect x="62" y="38" width="38" height="24" rx="4" fill="${c}"/></g><circle cx="50" cy="50" r="33" fill="#0b1c30" stroke="${c}" stroke-width="6"/><circle cx="50" cy="50" r="22" fill="${c}"/><text x="50" y="61" text-anchor="middle" font-size="32" font-weight="800" fill="#06121f">${id}</text></svg>`}
+  return `<svg class="endpoint-svg ep-source" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${r} 50 50)"><rect x="62" y="38" width="38" height="24" rx="4" fill="${c}"/><path d="M80 42 L94 50 L80 58 Z" fill="#06121f"/></g><circle cx="50" cy="50" r="33" fill="#0b1c30" stroke="${c}" stroke-width="6"/><circle cx="50" cy="50" r="22" fill="${c}"/><text x="50" y="61" text-anchor="middle" font-size="32" font-weight="800" fill="#06121f">${id}</text></svg>`}
  const r=((endpoint.entry+1)%4)*90;
  const dup=currentLevel.targets.filter(t=>t.id===endpoint.id).length>1;
  const badge=dup&&endpoint.label?((/(\d+)$/.exec(endpoint.label)||[])[1]||endpoint.label[0].toUpperCase()):"";
- return `<svg class="endpoint-svg ep-target" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${r} 50 50)"><rect x="0" y="40" width="22" height="20" rx="3" fill="${c}"/></g><circle cx="50" cy="50" r="31" fill="#08182a" stroke="${c}" stroke-width="5"/><circle cx="50" cy="50" r="22" fill="none" stroke="${c}" stroke-width="3" opacity=".45"/><text x="50" y="61" text-anchor="middle" font-size="32" font-weight="800" fill="${c}">${id}</text>${badge?`<circle cx="80" cy="20" r="16" fill="${c}"/><text x="80" y="26.5" text-anchor="middle" font-size="18" font-weight="800" fill="#06121f">${esc(badge)}</text>`:""}</svg>`;
+ return `<svg class="endpoint-svg ep-target" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${r} 50 50)"><rect x="0" y="40" width="22" height="20" rx="3" fill="${c}"/><path d="M5 44 L16 50 L5 56 Z" fill="#06121f"/></g><circle cx="50" cy="50" r="31" fill="#08182a" stroke="${c}" stroke-width="5"/><circle cx="50" cy="50" r="22" fill="none" stroke="${c}" stroke-width="3" opacity=".45"/><text x="50" y="61" text-anchor="middle" font-size="32" font-weight="800" fill="${c}">${id}</text>${badge?`<circle cx="80" cy="20" r="16" fill="${c}"/><text x="80" y="26.5" text-anchor="middle" font-size="18" font-weight="800" fill="#06121f">${esc(badge)}</text>`:""}</svg>`;
 }
 function routeSegment(index){if(!lastResult)return null;for(const r of lastResult.routes)for(const seg of r.path)if(seg.index===index)return {...seg,color:r.color,routeOk:r.ok};return null}
 function coordsFor(dir){return [[50,0],[100,50],[50,100],[0,50]][dir]}

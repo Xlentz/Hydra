@@ -1,4 +1,4 @@
-const CACHE="hydra-logic-v2.9.2";
+const CACHE="hydra-logic-v2.10.0";
 const ASSETS=["./","./index.html","./styles.css","./src/engine.js","./src/levels.js","./src/build-info.js","./src/app.js","./manifest.json","./assets/hydra-icon.png","./assets/hydra-icon-192.png","./assets/hydra-icon-maskable.png","./assets/apple-touch-icon.png","./assets/favicon-64.png","./assets/hydra-logo.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(a=>new Request(a,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("hydra-logic-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

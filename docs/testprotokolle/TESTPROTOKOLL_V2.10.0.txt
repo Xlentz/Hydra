@@ -1,0 +1,15 @@
+Hydra-Logic V2.10.0 – Testprotokoll
+
+npm test: alle Gruppen PASS. Levelcheck: 150 Level, 0 Fehler, 1 Warnung (Level 16).
+E2E-Browsertest (Chromium, 390 x 844; index.html und Standalone): alle Checks bestanden, neu:
+  - Fluss-Vorschau Level 26: Pfeile vor Quelle B (Osten) und hinter dem Portalaustritt (Norden); nach einer Geraden
+    über dem Portal liegt der Pfeil ein Feld weiter.
+test:play (alle 150 Level per Antippen vom leeren Brett gelöst): bestanden (Lauf vor dem Kürzen der Fehlermeldungen;
+  Level 1–60 danach erneut).
+Update-Test: bestanden.
+Fehlermeldung Splitter (Level 45, falsch gedreht): passt in 3 Zeilen (scrollHeight = clientHeight = 81 px).
+Screenshots geprüft: Level 26 leer (Pfeile, Stutzen-Pfeile), Level 45 mit Splitter, Level 125 leer (Pfeile hinter Portal 1
+  und vor den Quellen B und C), Meldungsfeld Level 45.
+
+Nicht geprüft: echtes iPhone (Erkennbarkeit der Pfeile bei ca. 35–44 px Feldgröße, Pulsieren); ob die Vorschau das Spiel
+  zu leicht macht (Abnahme durch den Projektinhaber).
