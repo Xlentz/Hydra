@@ -68,10 +68,12 @@ function specFor(id) {
 // ---------------- Erzeugung ----------------
 function genOne(id) {
   const spec = specFor(id);
+  // Wiederholung mit anderen Startwerten / gelockerten Vorgaben: HYDRA_SEEDOFF, HYDRA_RELAX (Teile weniger)
+  const seedOff = Number(process.env.HYDRA_SEEDOFF || 0); spec.minParts -= Number(process.env.HYDRA_RELAX || 0);
   let pick = null, fallback = null; const t0 = Date.now(), budget = 300e3;
   for (let round = 0; round < 6 && !pick && Date.now() - t0 < budget; round++) {
     for (let t = 0; t < 12 && Date.now() - t0 < budget; t++) {
-      const r = best(spec, id * 1000 + round * 37 + t, 1);
+      const r = best(spec, id * 1000 + round * 37 + t + seedOff, 1);
       if (!r) continue;
       const inRange = r.nodes >= spec.nodeRange[0] && r.nodes <= spec.nodeRange[1];
       const score = r.turns * 1.5 + r.par * 0.4 - r.walls * 0.9;
