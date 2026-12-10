@@ -1,0 +1,11 @@
+Hydra-Logic V2.9.1 – Testprotokoll
+
+npm test: alle Gruppen PASS (neu: Icon-Prüfung in startup.test.cjs). Levelcheck unverändert: 150 Level, 0 Fehler, 1 Warnung.
+E2E-Browsertest (Chromium, iPhone-Viewport; index.html und Standalone): alle Checks bestanden.
+Update-Test (lokaler Webserver mit Service Worker): alle Checks bestanden.
+Logo-Check (index.html und Standalone, 390 x 844): Logo geladen (1024 px Quelle, 48 px angezeigt), keine Ladefehler.
+Screenshots geprüft: Startbildschirm mit Logo; iOS-Icon 180 px und maskierbares Icon 512 px.
+Einzeldatei: 493 KB (vorher 543 KB, das alte Icon war größer).
+
+Nicht geprüft: echtes iPhone (Darstellung des Homescreen-Icons, ob eine bestehende Installation das Icon ohne
+  Neuinstallation übernimmt); Android-Gerät (maskiertes Icon).

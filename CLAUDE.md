@@ -11,7 +11,7 @@ Diese Datei richtet sich an Claude (Claude Code) und an alle, die am Projekt wei
 ## Was ist Hydra-Logic?
 Ein Rohr-Puzzle über gerichtete Energieflüsse. Quellen senden Strom in eine Richtung, der Spieler legt Bauteile aus einem begrenzten Level-Inventar, bis jede Quelle ihre gleichfarbigen Senken erreicht. Reines HTML/CSS/JavaScript, **keine externen Bibliotheken, keine Build-Abhängigkeiten** außer Node.js für Build und Tests.
 
-Stand: **V2.9.0**, 150 Level in 9 Kapiteln (Level 26–150 generiert, Abnahme auf dem iPhone ausstehend). Ziel: schrittweiser Ausbau auf **bis zu 200 Level** (siehe `docs/ROADMAP.md`).
+Stand: **V2.9.1**, 150 Level in 9 Kapiteln (Level 26–150 generiert, Abnahme auf dem iPhone ausstehend). Ziel: schrittweiser Ausbau auf **bis zu 200 Level** (siehe `docs/ROADMAP.md`).
 
 ## Befehle
 | Befehl | Zweck |
@@ -30,7 +30,7 @@ Stand: **V2.9.0**, 150 Level in 9 Kapiteln (Level 26–150 generiert, Abnahme au
 - `src/engine.js` – Spiellogik ohne DOM (`window.HydraEngine`): `PIECES`, `DIR`, `validateLevel`, `simulate`, `suggestPlacement`, `solutionMap`, `withFixed`, `findSwitch`, `switchDirections`
 - `src/app.js` – Oberfläche (eine IIFE, Rendering über Template-Strings; Ansichten `home`, `levels`, `game`, `profile`, `settings`). Achtung: Die lokale Variable `history` ist der Rückgängig-Verlauf – Browser-History immer als `window.history` ansprechen. Direktaufruf `index.html?level=N`.
 - `levels/pack-NN-name.json` – Level-Pakete, ein Kapitel pro Datei
-- `sw.js`, `manifest.json`, `assets/hydra-icon.png`
+- `sw.js`, `manifest.json`, `assets/` (App-Icons, `hydra-logo.svg`; Quelldateien des Logos in `docs/icon/`)
 
 **Generiert (nie von Hand ändern, `npm run build`):**
 - `src/levels.js` – Level-Bundle aus `levels/*.json` (`window.HydraLevels`, `window.HydraChapters`)

@@ -8,7 +8,6 @@ const root = path.join(__dirname, '..');
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 const pkg = JSON.parse(read('package.json'));
 const V = pkg.version;
-const icon = 'data:image/png;base64,' + fs.readFileSync(path.join(root, 'assets/hydra-icon.png')).toString('base64');
 // --- Level-Pakete (levels/*.json) -> src/levels.js
 const packFiles = fs.readdirSync(path.join(root, 'levels')).filter(f => /^pack-\d+.*\.json$/.test(f)).sort();
 const packs = packFiles.map(f => ({ file: f, ...JSON.parse(read('levels/' + f)) }));
@@ -29,7 +28,7 @@ const hash = crypto.createHash('sha256');
 // index.html wird ohne Versionsmarken gehasht (die Marken leiten sich aus dem Hash ab).
 const indexSource = read('index.html').replace(/\?v=[0-9a-f]+/g, '');
 for (const part of [indexSource, read('styles.css'), read('src/engine.js'), levelsJs, read('src/app.js'), read('sw.js'), read('manifest.json')]) hash.update(part);
-hash.update(fs.readFileSync(path.join(root, 'assets/hydra-icon.png')));
+for (const f of fs.readdirSync(path.join(root, 'assets')).sort()) hash.update(fs.readFileSync(path.join(root, 'assets', f)));
 const BUILD = hash.digest('hex').slice(0, 10);
 const buildInfoJs = `// GENERIERT durch tools/build.cjs – nicht von Hand bearbeiten.\n(function(root){root.HydraBuild=Object.freeze(${JSON.stringify({ version: V, build: BUILD })});})(typeof window !== "undefined" ? window : globalThis);\n`;
 const versionJson = JSON.stringify({ version: V, build: BUILD }, null, 2) + '\n';
@@ -44,7 +43,9 @@ swap('<link rel="stylesheet" href="styles.css">', '<style>\n' + read('styles.css
 swap('<script src="src/build-info.js"></script>', '<script>\n' + buildInfoJs + '</script>');
 for (const f of ['engine', 'levels', 'app']) swap(`<script src="src/${f}.js"></script>`, '<script>\n' + (f === 'levels' ? levelsSource : read(`src/${f}.js`)) + '\n</script>');
 html = html.replace(/<link rel="manifest"[^>]*>\n?/, '');
-html = html.replace(/href="assets\/hydra-icon\.png"/g, `href="${icon}"`);
+// Einzeldatei: alle Verweise auf assets/* (Icons, Logo) als data:-URI einbetten.
+html = html.replace(/assets\/([a-z0-9-]+\.(png|svg))/g, (m, f, ext) => `data:image/${ext === 'svg' ? 'svg+xml' : 'png'};base64,` + fs.readFileSync(path.join(root, 'assets', f)).toString('base64'));
+if (/["'(]assets\//.test(html)) throw new Error('Build: Einzeldatei verweist noch auf assets/.');
 const out = {
   'src/levels.js': levelsJs,
   'src/build-info.js': buildInfoJs,

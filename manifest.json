@@ -1,20 +1,17 @@
 {
-  "name": "Hydra-Logic V2.9.0",
+  "name": "Hydra-Logic V2.9.1",
   "short_name": "Hydra-Logic",
-  "description": "Hydra-Logic V2.9.0 – 150 Level, begrenztes Level-Inventar, Splitter, Portale, Zwei-Phasen-Weiche und intelligente Rohrplatzierung",
+  "description": "Hydra-Logic V2.9.1 – 150 Level, begrenztes Level-Inventar, Splitter, Portale, Zwei-Phasen-Weiche und intelligente Rohrplatzierung",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#050d20",
+  "background_color": "#0b0f1a",
   "theme_color": "#050d20",
   "icons": [
-    {
-      "src": "assets/hydra-icon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
+    { "src": "assets/hydra-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/hydra-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/hydra-icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "id": "./index.html"
 }

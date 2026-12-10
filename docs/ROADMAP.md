@@ -1,4 +1,4 @@
-# Roadmap und offene Punkte (Stand V2.9.0)
+# Roadmap und offene Punkte (Stand V2.9.1)
 
 ## Empfohlene Reihenfolge
 1. **Abnahme Level 21–150 auf dem iPhone** durch den Projektinhaber. Level 26–150 wurden in V2.9.0 automatisch erzeugt (auf Wunsch über Nacht, ohne Abnahme je Block). Zu prüfen: Schwierigkeitskurve, Spaß, Verständlichkeit der Entwurfstexte (Titel, Beschreibung, Hinweise). Rückmeldungen je Level oder Kapitel; Änderungen an Texten von Hand in den Paketen, danach nicht mehr `campaign.cjs write` ausführen.
@@ -33,5 +33,6 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 - V2.7.5: Direktaufruf `?level=N`, Bauteil-Beschriftung nicht mehr abgeschnitten, Spielbildschirm ohne Scrollen auch bei 7-/8-zeiligen Brettern, Veröffentlichung über GitHub Pages dokumentiert
 - V2.8.0: Kapitel 3 „Verzweigungen“, Block 1 (Level 21–25); Entwurfsgenerator `tools/levelgen.cjs`
 - V2.9.0: Level 26–150 (Kapitel 3 Rest bis 9) mit konstruktivem Generator, alle eindeutig lösbar; lange Leveltitel umbrechen nicht mehr
+- V2.9.1: neues App-Icon (iOS, Android, Favicon) und Logo auf dem Startbildschirm
 
 Details je Version: `docs/changelog/`.
