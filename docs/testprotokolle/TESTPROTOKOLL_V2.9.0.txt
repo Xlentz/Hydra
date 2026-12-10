@@ -1,0 +1,18 @@
+Hydra-Logic V2.9.0 – Testprotokoll
+
+npm test: alle Gruppen PASS. Levelcheck: 150 Level, 0 Fehler, 1 Warnung (Level 16, unverändert).
+  Level 21–150: je genau 1 Lösung (Solver), jede Solver-Lösung von der Engine bestätigt, Referenzlösung gefunden.
+  Alle 150 Titel verschieden; XP streng steigend (100–7500).
+test:levels (Chromium, 390 x 844, index.html, Level 1–150): jedes Level mit eingesetzter Referenzlösung über ?level=N
+  geöffnet, „Fluss testen“ (Weichenlevel in beiden Stellungen) -> MISSION ERFÜLLT, ohne Scrollen. Alle 150 bestanden
+  (erster Lauf: Level 97, 122, 127, 137 scrollten 7 px wegen umbrechender Titel -> behoben, zweiter Lauf grün).
+E2E-Browsertest (Chromium, iPhone-Viewport; index.html und Standalone): alle Checks bestanden, darunter
+  - alle 150 Spielbildschirme bei 390 x 844 und 320 x 844 ohne Scrollen und ohne abgeschnittene Bauteil-Beschriftung
+  - Zellgröße bei 390 px: min. 39 px, < 44 px nur in 2/150 Leveln (19, 20); bei 320 px min. 31,3 px, < 44 px in 141/150
+  - Leveltitel bei 390 und 320 px in allen 150 Leveln vollständig sichtbar (Zusatzprüfung)
+Update-Test: alle Checks bestanden.
+Screenshots geprüft: Missionsübersicht mit 9 Kapiteln (0/150), Level 66, 97, 141 im Spielbildschirm.
+
+Nicht geprüft: echtes iPhone/Safari (u. a. sichere Bereiche, Ladezeit mit 150 Leveln); Spielbarkeit, Schwierigkeitsgefühl
+  und Textqualität der Level 26–150 (Abnahme durch den Projektinhaber steht aus). Die Referenzlösungen wurden nur
+  automatisch, nicht von Hand gespielt.

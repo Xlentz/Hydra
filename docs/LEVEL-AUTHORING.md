@@ -47,6 +47,17 @@ Leitungsfarben bisher: `#19e5ff` (cyan), `#b28aff` (violett), `#ffbd59` (orange)
 ## Entwurfsgenerator
 `tools/levelgen.cjs` erzeugt Kandidaten aus zufälliger Geometrie (Quellen/Senken am Rand, Hindernisse innen), wählt per Solver eine Lösung und setzt das Inventar exakt darauf. Ausgegeben werden nur Kandidaten mit 1 bis `maxSol` Lösungen und ohne kürzere Lösungen, sortiert nach einer Bewertung (Teile, Bögen, Suchaufwand, wirksame Hindernisse, Abstand der Endpunkte). Unterstützt Gerade, Bogen und Splitter; Weiche und feste Portale noch nicht. Auswahl, Texte, Hinweise und XP sind Handarbeit.
 
+### Konstruktiver Generator und Kampagnenplan (seit V2.9.0)
+`tools/levelgen2.cjs` baut zuerst eine Lösung (sich nicht kreuzende Leitungen je Farbe, mit Splittern, einer Weiche für die Weichenprüfung oder festen Portalen), setzt das Inventar exakt darauf und platziert dann so lange Hindernisse auf Felder, die andere Lösungen benutzen, bis genau eine Lösung übrig ist. Jede Lösung wird mit der Engine geprüft.
+`tools/campaign.cjs` enthält den Plan für Level 26–150 (Blöcke zu 5 Leveln, Kapitel 3–9) und schreibt die Pakete:
+```
+node tools/campaign.cjs gen 26 150 <cacheDir>   # Level erzeugen (Geometrie + Lösung), Ergebnis je Level als JSON im Cache
+node tools/campaign.cjs write <cacheDir>        # Titel, Texte, XP, Schwierigkeit setzen und levels/pack-03 … pack-09 schreiben
+node tools/campaign.cjs show <cacheDir>/L31.json # Level als Text-Brett anzeigen
+```
+Achtung: `write` erzeugt die Pakete 03–09 neu; Level 21–25 bleiben unverändert, alle anderen Texte entstehen regelbasiert. Von Hand überarbeitete Texte ab Level 26 würden dabei überschrieben. Die Texte (Titel aus Wortlisten, Beschreibung, drei Hinweise mit zunehmender Genauigkeit; Hinweis 3 beschreibt den ganzen Weg der ersten Farbe) sind Entwürfe. Schwierigkeit richtet sich nach dem Suchaufwand des Solvers.
+Wird ein veröffentlichtes Level neu erzeugt, gilt die `boardVersion`-Regel aus `CLAUDE.md`.
+
 ## Solver
 `tools/solver.cjs` zählt Lösungen für Level mit geraden Rohren, Bögen, festen Portalen, Splittern und Weichen (frei oder mit Weichenprüfung `switchChallenge`). Gezählt werden nur Teile, die auf einem Flussweg liegen; das Brett einer Weichenprüfung muss beide Schaltstellungen bestehen.
 Der Levelcheck prüft jede gefundene Lösung zusätzlich mit der Engine und meldet einen Fehler, wenn die Referenzlösung nicht unter den Solver-Lösungen ist.

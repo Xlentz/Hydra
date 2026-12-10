@@ -11,7 +11,7 @@ Diese Datei richtet sich an Claude (Claude Code) und an alle, die am Projekt wei
 ## Was ist Hydra-Logic?
 Ein Rohr-Puzzle über gerichtete Energieflüsse. Quellen senden Strom in eine Richtung, der Spieler legt Bauteile aus einem begrenzten Level-Inventar, bis jede Quelle ihre gleichfarbigen Senken erreicht. Reines HTML/CSS/JavaScript, **keine externen Bibliotheken, keine Build-Abhängigkeiten** außer Node.js für Build und Tests.
 
-Stand: **V2.8.0**, 25 Level in 3 Kapiteln (Kapitel 3 „Verzweigungen“ im Aufbau). Ziel: schrittweiser Ausbau auf **bis zu 200 Level** (siehe `docs/ROADMAP.md`).
+Stand: **V2.9.0**, 150 Level in 9 Kapiteln (Level 26–150 generiert, Abnahme auf dem iPhone ausstehend). Ziel: schrittweiser Ausbau auf **bis zu 200 Level** (siehe `docs/ROADMAP.md`).
 
 ## Befehle
 | Befehl | Zweck |
@@ -21,6 +21,7 @@ Stand: **V2.8.0**, 25 Level in 3 Kapiteln (Kapitel 3 „Verzweigungen“ im Aufb
 | `npm run levelcheck` | Prüft jedes Level ausführlich (Daten, Referenzlösung, Inventar, Texte, XP, Lösungsanzahl per Solver). |
 | `npm run test:e2e` | Browser-Test im iPhone-Viewport (Python + Playwright + Chromium). |
 | `npm run test:update` | Update-Ablauf der installierten App über lokalen Webserver mit Service Worker. |
+| `npm run test:levels` | Browser-Test: jedes Level mit seiner Referenzlösung über `?level=N` prüfen (optional `index.html 26 150` für einen Bereich). |
 
 ## Dateien
 **Quellen (von Hand bearbeiten):**
@@ -37,7 +38,7 @@ Stand: **V2.8.0**, 25 Level in 3 Kapiteln (Kapitel 3 „Verzweigungen“ im Aufb
 - Versionsmarken in `index.html`
 - `Hydra-Logic_V<Version>_Standalone.html` – Einzeldatei mit allem eingebettet
 
-**Werkzeuge:** `tools/build.cjs`, `tools/levelcheck.cjs`, `tools/levelgen.cjs` (Entwurfsgenerator für neue Level), `tools/solver.cjs` (zählt Lösungen inkl. Weiche, Splitter, feste Portale; nicht: vom Spieler gesetzte Portale)
+**Werkzeuge:** `tools/build.cjs`, `tools/levelcheck.cjs`, `tools/levelgen.cjs` (älterer Zufallsgenerator, nur Splitter), `tools/levelgen2.cjs` (konstruktiver Generator: baut erst die Lösung, dann Hindernisse bis zur Eindeutigkeit; Splitter, Weichenprüfung, feste Portale), `tools/campaign.cjs` (Kampagnenplan Level 26–150, erzeugt Level und Entwurfstexte), `tools/solver.cjs` (zählt Lösungen inkl. Weiche, Splitter, feste Portale; nicht: vom Spieler gesetzte Portale)
 **Tests:** `tests/*.test.cjs` (Node), `tests/e2e_ui.py`, `tests/e2e_update.py` (Playwright)
 **Doku:** `docs/LEVEL-AUTHORING.md` (Levelformat), `docs/ROADMAP.md` (offene Punkte), `docs/changelog/`, `docs/testprotokolle/`
 

@@ -1,18 +1,18 @@
-# Roadmap und offene Punkte (Stand V2.8.0)
+# Roadmap und offene Punkte (Stand V2.9.0)
 
 ## Empfohlene Reihenfolge
-1. **Kapitel 3 „Verzweigungen“ (Level 21–40)** in Blöcken zu je 5 Leveln; jeder Block wird vom Projektinhaber auf dem iPhone abgenommen, bevor der nächste entsteht. Keine vom Spieler gesetzten Portale (Entscheidung vom 09.12.2026).
-   - 21–25 Splitter vertiefen – **erstellt (V2.8.0), Abnahme ausstehend**
-   - 26–30 feste Portale in Kombination
-   - 31–35 Weiche mit zweiter Farbe
-   - 36–40 Kombinationen aus allem
+1. **Abnahme Level 21–150 auf dem iPhone** durch den Projektinhaber. Level 26–150 wurden in V2.9.0 automatisch erzeugt (auf Wunsch über Nacht, ohne Abnahme je Block). Zu prüfen: Schwierigkeitskurve, Spaß, Verständlichkeit der Entwurfstexte (Titel, Beschreibung, Hinweise). Rückmeldungen je Level oder Kapitel; Änderungen an Texten von Hand in den Paketen, danach nicht mehr `campaign.cjs write` ausführen.
 2. **Redesign der übrigen Bildschirme** im freigegebenen Stil „Technische Leitwarte“: Start, Missionsübersicht (Kapitel), Profil, Einstellungen, Dialoge (Sieg, Hinweis, Bestätigung). Vorlage ist der Spielbildschirm (`gs-*`-Klassen).
-3. Danach kapitelweise weiter bis höchstens 200 Level.
+3. Kapitel 9 „Hochspannung“ ist mit Level 141–150 halb gefüllt; Ausbau auf höchstens 200 Level erst nach der Abnahme.
+
+Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Schaltwerke (61–80), 6 Portalnetz (81–100), 7 Lastverteilung (101–120), 8 Leitwarte (121–140), 9 Hochspannung (141–150). Keine vom Spieler gesetzten Portale (Entscheidung vom 09.12.2026).
 
 ## Weitere offene Punkte
 - **Feldgröße:** 9-spaltige Level (19, 20) haben bei 390 px Breite etwa 39 px große Felder (< 44 px). Neue Level möglichst mit höchstens 8 Spalten.
 - **Level 16** hat 16 Lösungen (Levelcheck-Warnung); die Hinweise sind bewusst allgemein gehalten. Optional neu gestalten.
-- **Mechaniken für spätere Kapitel** sammeln, bevor Kapitel 4+ entstehen (Vorschläge erst mit dem Projektinhaber abstimmen).
+- **Kaum Variation der Mechaniken:** Level 26–150 nutzen nur die vorhandenen Bauteile (Gerade, Bogen, Splitter, Weichenprüfung, feste Portale). Neue Mechaniken für spätere Kapitel erst mit dem Projektinhaber abstimmen.
+- **Hinweis 3** beschreibt bei den generierten Leveln den vollständigen Weg der ersten Farbe – bewusst sehr deutlich, kostet aber einen Stern.
+- **Speicher und Ladezeit:** `src/levels.js` ist mit 150 Leveln etwa 350 KB groß, die Einzeldatei etwa 540 KB. Auf dem iPhone nicht gemessen.
 - **Continuous Integration:** `.github/workflows/test.yml` führt `npm test` aus. Die Playwright-Tests laufen dort noch nicht; sie sind lokal mit `npm run test:e2e` und `npm run test:update` ausführbar.
 
 ## Nicht geprüft (bekannte Testlücken)
@@ -32,5 +32,6 @@
 - V2.7.4: „Fortschritt zurücksetzen“ in den Einstellungen repariert
 - V2.7.5: Direktaufruf `?level=N`, Bauteil-Beschriftung nicht mehr abgeschnitten, Spielbildschirm ohne Scrollen auch bei 7-/8-zeiligen Brettern, Veröffentlichung über GitHub Pages dokumentiert
 - V2.8.0: Kapitel 3 „Verzweigungen“, Block 1 (Level 21–25); Entwurfsgenerator `tools/levelgen.cjs`
+- V2.9.0: Level 26–150 (Kapitel 3 Rest bis 9) mit konstruktivem Generator, alle eindeutig lösbar; lange Leveltitel umbrechen nicht mehr
 
 Details je Version: `docs/changelog/`.

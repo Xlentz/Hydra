@@ -1,6 +1,6 @@
-# Hydra-Logic V2.8.0
+# Hydra-Logic V2.9.0
 
-Rohr-Puzzle über gerichtete Energieflüsse, 25 Level in 3 Kapiteln, iPhone-optimiert, als installierbare PWA und als Einzeldatei lauffähig, ohne externe Bibliotheken.
+Rohr-Puzzle über gerichtete Energieflüsse, 150 Level in 9 Kapiteln, iPhone-optimiert, als installierbare PWA und als Einzeldatei lauffähig, ohne externe Bibliotheken.
 
 - **Projektanleitung für die Weiterentwicklung:** `CLAUDE.md`
 - **Offene Punkte und Reihenfolge:** `docs/ROADMAP.md`
@@ -13,7 +13,7 @@ Rohr-Puzzle über gerichtete Energieflüsse, 25 Level in 3 Kapiteln, iPhone-opti
 
 ## Starten
 - `index.html` im Browser öffnen oder über einen lokalen/gehosteten Webserver ausliefern (dann ist der Service Worker aktiv und die App offline spielbar).
-- `Hydra-Logic_V2.8.0_Standalone.html` ist eine einzelne Datei mit allem eingebettet.
+- `Hydra-Logic_V2.9.0_Standalone.html` ist eine einzelne Datei mit allem eingebettet.
 
 ## Veröffentlichen (Online-Version und installierte App)
 Die Online-Version wird über **GitHub Pages aus dem Branch `main`** ausgeliefert (Workflow „pages build and deployment“ in GitHub Actions).

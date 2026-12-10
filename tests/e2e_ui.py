@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.8.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.9.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -115,6 +115,7 @@ with sync_playwright() as p:
     d.value.save_as('/tmp/export251.json');pg.set_input_files('#importSave','/tmp/export251.json');pg.wait_for_selector('.profile-hero')
     pg.evaluate("document.querySelector('[data-nav=levels]')?.click()");pg.wait_for_selector('.level-list')
     for n in (7,8,17):
+        pg.evaluate(f"(()=>{{const d=document.querySelector('[data-level=\"{n}\"]')?.closest('details');if(d)d.open=true}})()")
         pg.click(f'[data-level="{n}"]');pg.wait_for_selector('.game-screen');pg.click('#exitGame');pg.wait_for_selector('.level-list')
     done=pg.eval_on_selector_all('.level-card.done','e=>e.map(x=>x.dataset.level)')
     sv=json.loads(pg.evaluate("localStorage.getItem('hydra-logic-v2-save')"))
@@ -133,7 +134,7 @@ with sync_playwright() as p:
     for w in (390,320):
         s=[r for r in rows if r[0]==w];print(f'   Zellgröße bei {w}px: min {min(x[2] for x in s)}px, <44px in {sum(1 for x in s if x[2]<44)}/{NL} Leveln')
         check(f'Kein horizontaler Überlauf bei {w}px',not any(x[3] for x in s))
-    pg.set_viewport_size({'width':390,'height':844});pg.click('[data-level="19"]');pg.wait_for_selector('.board')
+    pg.set_viewport_size({'width':390,'height':844});pg.evaluate("document.querySelector('[data-level=\"19\"]').closest('details').open=true");pg.click('[data-level="19"]');pg.wait_for_selector('.board')
     sz=pg.evaluate("()=>{const r=s=>{const b=document.querySelector(s).getBoundingClientRect();return Math.round(b.width)+'x'+Math.round(b.height)};return {rot:r('#rotateBtn'),auto:r('.auto-connect')}}");print('   Touch-Ziele',sz)
     # Escape schließt Modal
     pg.click('#hintBtn');pg.keyboard.press('Escape');check('Escape schließt Dialog',not pg.is_visible('#modalBackdrop.show'))
