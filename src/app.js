@@ -94,7 +94,7 @@ function homeHTML(){
  <div class="home-progress" aria-label="Kampagnenfortschritt"><div class="home-progress-head"><span>KAMPAGNENFORTSCHRITT</span><b>${progress}%</b></div><div class="home-progress-track"><i style="width:${progress}%"></i></div></div>
  <div class="home-stats"><div><strong>${allCompleted()}<small>/${Levels.length}</small></strong><span>Level gelöst</span></div><div><strong>${saveData.xp.toLocaleString("de-DE")}</strong><span>Erfahrungspunkte</span></div><div><strong>${progress}%</strong><span>Fortschritt</span></div></div>
  <div class="menu-grid"><button class="menu-card" data-nav="levels"><span class="menu-icon">▦</span><strong>Level auswählen</strong><small>${Levels.length} Missionen verfügbar</small></button><button class="menu-card" data-nav="profile"><span class="menu-icon">◈</span><strong>Dein Fortschritt</strong><small>XP und Erfolge</small></button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.11.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.11.1</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -150,7 +150,7 @@ function toggleInfo(){const d=$("#gameDesc"),b=$("#infoBtn");if(!d||!b)return;co
 
 function pieceIcon(type){
  if(type==="straight")return `<svg viewBox="0 0 48 30" aria-hidden="true"><path d="M5 15H43"/></svg>`;
- if(type==="switch"||type==="splitter")return `<svg viewBox="0 0 48 36"><path d="M3 27H22L43 7M22 27H43"/><path d="M22 27V4"/></svg>`;
+ if(type==="switch"||type==="splitter")return `<svg viewBox="0 0 48 36" aria-hidden="true"><path d="M3 28H43M23 28V6"/><path d="M37 22L44 28L37 34M17 12L23 5L29 12M5 23L10 28L5 33"/></svg>`;
  if(type==="portal")return `<svg viewBox="0 0 48 36"><circle cx="24" cy="18" r="14"/><path d="M24 9A9 9 0 0 1 33 18M24 27A9 9 0 0 1 15 18"/></svg>`;
  return `<svg viewBox="0 0 48 30" aria-hidden="true"><path d="M14 4V12Q14 15 17 15H43"/></svg>`;
 }
@@ -215,13 +215,17 @@ function portalSVG(piece,seg,index){
  }
  return `<svg class="pipe-svg portal-svg ${active?"flowing":""}" viewBox="0 0 100 100" style="--pair:${c}"><defs><radialGradient id="${gid}"><stop offset="0" stop-color="${c}" stop-opacity=".6"/><stop offset=".6" stop-color="${c}" stop-opacity=".14"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>${bolts}<circle cx="50" cy="50" r="35" fill="#06182c" stroke="#24405f" stroke-width="2"/><circle cx="50" cy="50" r="33" fill="url(#${gid})"/>${stub}<circle cx="50" cy="50" r="31" fill="none" stroke="${c}" stroke-width="5"/><g class="portal-swirl"><path d="M50 27A23 23 0 0 1 73 50" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".85"/><path d="M50 73A23 23 0 0 1 27 50" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".85"/></g><circle cx="50" cy="50" r="14" fill="#051222" stroke="${c}" stroke-width="1.5" opacity=".95"/><text x="50" y="57.5" text-anchor="middle" font-size="20" font-weight="900" fill="#ffffff">${lbl}</text></svg>`;
 }
+// Splitter/Weiche (V2.11.1): Pfeile zeigen Eingang und Ausgänge. Grundstellung: Eingang Westen, Ausgänge Osten (geradeaus)
+// und Norden (links). Bei der Weiche ist der nicht gewählte Ausgang abgeblendet.
+function forkArrows(piece){const sw=piece.type==="switch",on=b=>!sw||(piece.branch===1?1:0)===b?1:.28;
+ return `<g class="fork-arrows" transform="rotate(${piece.rotation*90} 50 50)" fill="#eafcff" stroke="#06121f" stroke-width="1.5" stroke-linejoin="round"><path d="M3 41L17 50L3 59Z"/><path d="M83 40L98 50L83 60Z" opacity="${on(0)}"/><path d="M40 17L50 2L60 17Z" opacity="${on(1)}"/></g>`}
 function pipeHTML(piece,seg,index){
  if(piece.type==="portal")return portalSVG(piece,seg,index);
  const color=seg?.color||"#819ab6";
  let active=seg&&lastResult?.ok;
  const hasFlow=seg&&lastResult;
  let flowD=hasFlow?directedPath(seg.entry===null?seg.exit:seg.entry,seg.exit===null?seg.entry:seg.exit):"";
- const stateMark=piece.type==="portal"?`<circle cx="50" cy="50" r="29" fill="#102b48" stroke="${active?"var(--flow)":pairColor(piece.pairId)}" stroke-width="6"/><circle cx="50" cy="50" r="17" fill="none" stroke="#b28aff" stroke-width="4" stroke-dasharray="5 4"/><text x="50" y="58" text-anchor="middle" font-size="22" font-weight="900" fill="#f4f8ff">${pairLabel(piece.pairId)}</text>`:piece.type==="switch"||piece.type==="splitter"?`<g transform="rotate(${piece.rotation*90} 50 50)"><text x="50" y="77" text-anchor="middle" font-size="9" font-weight="900" fill="#dffaff">${piece.branch===1?"N":"O"}</text></g>`:"";
+ const stateMark=piece.type==="portal"?`<circle cx="50" cy="50" r="29" fill="#102b48" stroke="${active?"var(--flow)":pairColor(piece.pairId)}" stroke-width="6"/><circle cx="50" cy="50" r="17" fill="none" stroke="#b28aff" stroke-width="4" stroke-dasharray="5 4"/><text x="50" y="58" text-anchor="middle" font-size="22" font-weight="900" fill="#f4f8ff">${pairLabel(piece.pairId)}</text>`:piece.type==="switch"||piece.type==="splitter"?forkArrows(piece):"";
  return `<svg class="pipe-svg ${active?"flowing":""}" viewBox="0 0 100 100" style="--flow:${color}">${pipeBasePath(piece.type,piece.rotation,index,active,piece)}${stateMark}${active&&(piece.type==="switch"||piece.type==="splitter")?`<defs><marker id="flowArrow${seg.index}" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="${color}"/></marker></defs><path class="water-path" d="${flowD}" marker-end="url(#flowArrow${seg.index})"/>`:''}</svg>`;
 }
 function modalHTML(){return `<div class="modal-backdrop" id="modalBackdrop"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-kicker" id="modalKicker">HYDRA SYSTEM</div><h3 id="modalTitle"></h3><p id="modalBody"></p><div id="modalExtra"></div><div class="modal-actions" id="modalActions"></div></div></div>`}

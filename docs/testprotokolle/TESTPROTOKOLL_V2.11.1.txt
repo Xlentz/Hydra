@@ -1,0 +1,12 @@
+Hydra-Logic V2.11.1 – Testprotokoll
+
+npm test: alle Gruppen PASS. Levelcheck: 150 Level, 0 Fehler, 1 Warnung (Level 16).
+E2E-Browsertest (index.html und Standalone), neu:
+  - Splitter (Level 10): 3 Pfeile, beide Ausgänge hell.
+  - Weiche (Level 31): gewählter Ausgang hell (Deckkraft 1), anderer 0,28; Antippen tauscht beide.
+Update-Test: siehe unten.
+Screenshots geprüft (390 x 844): Level 21 mit Splitter (Eingang Norden, Ausgänge Süden/Osten), Level 31 mit Weiche in
+  beiden Stellungen, Bauteilleiste mit neuem Symbol.
+test:play nicht erneut ausgeführt: nur Grafik geändert, Spiellogik und Level unverändert.
+
+Nicht geprüft: echtes iPhone (Erkennbarkeit der Pfeile auf kleinen Feldern, z. B. 8 x 8).
