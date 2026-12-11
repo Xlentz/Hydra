@@ -26,21 +26,21 @@ const SLOTS = {
   162: [M, 7, 7, [C('A', { forks: 1 }), C('B'), C('C')], 0, [12, 20]],
   163: [S, 8, 7, [C('A'), C('B'), C('C')], 0, [18, 28]],
   164: [S, 8, 7, [C('A'), C('B'), C('C')], 1, [17, 28]],
-  165: [S, 8, 7, [C('A', { forks: 1 }), C('B', { forks: 1 })], 0, [14, 24]],
+  165: [S, 7, 7, [C('A', { forks: 1 }), C('B', { forks: 1 })], 0, [14, 24]],
   166: [S, 8, 7, [C('A', { forks: 1 }), C('B')], 1, [13, 22]],
   167: [S, 8, 8, [C('A', { switch: true }), C('B')], 0, [14, 24]],
   168: [S, 8, 7, [C('A', { switch: true }), C('B')], 1, [13, 22]],
   169: [S, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 0, [15, 26]],
-  170: [S, 8, 8, [C('A', { forks: 2 }), C('B')], 0, [15, 26]],
+  170: [S, 7, 7, [C('A', { forks: 2 }), C('B')], 0, [15, 26]],
   171: [S, 8, 8, [C('A', { forks: 1 }), C('B')], 2, [14, 24]],
   172: [S, 8, 8, [C('A', { switch: true }), C('B'), C('C')], 0, [15, 26]],
   173: [S, 8, 8, [C('A'), C('B'), C('C')], 2, [17, 28]],
-  174: [S, 8, 8, [C('A', { forks: 1 }), C('B', { forks: 1 }), C('C')], 0, [16, 28]]
+  174: [S, 8, 7, [C('A', { forks: 1 }), C('B', { forks: 1 }), C('C')], 0, [16, 28]]
 };
-function gen(id, tries = 300, keep = 3) {
+function gen(id, tries = Number(process.env.TRIES) || 300, keep = 3) {
   const [tier, cols, rows, colors, portals, parts] = SLOTS[id], band = BAND[tier];
   const spec = { cols, rows, colors, portals, len: tier === M ? [2, 6] : [3, 7], turn: tier === M ? 0.4 : 0.5, minParts: parts[0], maxSol: 1, maxWallRatio: 0.25,
-    maxNodes: tier === M ? 2e6 : 8e6, portalChance: 0.6 };
+    maxNodes: Number(process.env.MAXNODES) || (tier === M ? 2e6 : 8e6), portalChance: 0.6 };
   const found = [];
   for (let t = 0; t < tries && found.length < keep * 3; t++) {
     const r = generate(spec, id * 7919 + t * 31 + 5);
