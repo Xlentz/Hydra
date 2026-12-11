@@ -5,5 +5,10 @@ npm test: alle Gruppen PASS. Levelcheck: 174 Level, 0 Fehler, 1 Warnung (Level 1
 test:play (Level 151–174, vom leeren Brett per Antippen gelöst): ALLE SPIEL-CHECKS BESTANDEN (24 Level).
 Screenshots geprüft (390 x 844): Level 151 (6 x 6, Feld 52 px), 165 (7 x 7, 51 px), 172 (8 x 8, 44 px), jeweils Seitenhöhe
   844 px (kein Scrollen); Missionsübersicht: neue Level am Ende von „Mittel“ (29–40).
-E2E-Browsertest und Update-Test: Ergebnis siehe unten.
+E2E-Browsertest (index.html und Standalone): ALLE E2E-CHECKS BESTANDEN; alle 174 Spielbildschirme bei 390 und 320 px ohne
+  Scrollen und ohne abgeschnittene Beschriftung. Update-Test: ALLE UPDATE-CHECKS BESTANDEN.
+Feldgröße bei 390 x 844 (Direktaufruf je Level, Playwright): 5–7 Spalten 47–52 px, 8 Spalten 44,1 px (108 Level, genau an
+  der Grenze), 9 Spalten 39 px (Level 19, 20). Die Layout-Messung im E2E-Test meldet für alle 8- und 9-spaltigen Level
+  < 44 px (min. 38,2 px), weil sie in der Testumgebung mit Bildlaufleiste etwas schmaler misst; Direktmessung und
+  Messung beim Öffnen aus der Übersicht ergeben 44,1 px. Bei 320 px Breite liegen fast alle Level unter 44 px (min. 30,5 px).
 Nicht geprüft: echtes iPhone; ob sich die neuen Level wie „Mittel“ bzw. „Schwer“ anfühlen (Abnahme durch den Projektinhaber).
