@@ -21,7 +21,7 @@
 |---|---|
 | `id` | fortlaufende Nummer |
 | `title`, `sector`, `description` | Texte; Titel eindeutig |
-| `difficulty` | `Einfach`, `Mittel`, `Schwer` oder `Experte` |
+| `difficulty` | `Einfach`, `Mittel`, `Schwer` oder `Experte` – gleich der Stufe in `levels/tiers.json` (wird von `tools/tiers.cjs sync` gesetzt) |
 | `cols`, `rows` | Brettgröße; für das iPhone höchstens 9 Spalten, besser bis 8 |
 | `sources` | `{id, x, y, color, out}` – `out` = Austrittsrichtung |
 | `targets` | `{id, x, y, color, entry, label?}` – `entry` = Seite, von der der Fluss ankommt; `label` höchstens 4 Zeichen |
@@ -30,7 +30,7 @@
 | `inventory` | z. B. `{"straight": 6, "elbow": 4}` – muss exakt der Referenzlösung entsprechen |
 | `solution` | Referenzlösung `{x, y, type, rotation, pairId?}` |
 | `par` | Anzahl Teile der Referenzlösung |
-| `xp` | streng höher als beim vorherigen Level |
+| `xp` | XP der Stufe (Einfach 100, Mittel 200, Schwer 400, Experte 800; seit V2.12.0, wird von `tools/tiers.cjs sync` gesetzt) |
 | `hints` | genau 3, vom Allgemeinen zum Konkreten |
 | `switchChallenge` | nur für Weichen-Level: `cell` = Position der Weiche in der Referenzlösung (der Spieler darf sie überall setzen, der Strom muss aber durch sie laufen), `stages` = Prüfphasen mit Zielsenke |
 | `boardVersion` | erhöhen, wenn ein bereits veröffentlichtes Level geändert wird (verwirft gespeicherte Bretter, Abschluss bleibt) |
@@ -58,9 +58,15 @@ node tools/campaign.cjs show <cacheDir>/L31.json # Level als Text-Brett anzeigen
 Achtung (seit V2.11.0 nicht mehr verwenden): `write` erzeugt die Pakete 03–09 neu und würde die Einführungslevel (`tools/intro.cjs`) und die Sortierung (`tools/difficulty.cjs`) überschreiben; Level 21–25 bleiben unverändert, alle anderen Texte entstehen regelbasiert. Von Hand überarbeitete Texte ab Level 26 würden dabei überschrieben. Die Texte (Titel aus Wortlisten, Beschreibung, drei Hinweise mit zunehmender Genauigkeit; Hinweis 3 beschreibt den ganzen Weg der ersten Farbe) sind Entwürfe. Schwierigkeit richtet sich nach dem Suchaufwand des Solvers.
 Wird ein veröffentlichtes Level neu erzeugt, gilt die `boardVersion`-Regel aus `CLAUDE.md`.
 
-### Einführungslevel und Schwierigkeit (seit V2.11.0)
+### Stufen (seit V2.12.0)
+- `levels/tiers.json` ordnet jedes Level genau einer Stufe zu (Einfach, Mittel, Schwer, Experte) und legt die Spielreihenfolge darin fest. Die Missionsübersicht zeigt die Stufen; die Level-ID bleibt Schlüssel im Spielstand.
+- **Neue Level** bekommen die nächste freie ID (neues Paket, z. B. `pack-10-…json`, Kapiteltitel z. B. „Neue Missionen Januar 2027“) und werden mit `node tools/tiers.cjs add <id> <Stufe>` **ans Ende** einer Stufe gesetzt. Nicht mitten in eine Stufe einfügen: Freigeschaltet ist in einer Stufe jede Position ≤ Zahl der gelösten Missionen, Einfügen würde die Reihenfolge für laufende Spielstände verschieben (nichts Gelöstes wird gesperrt, aber die Nummern „Mittel 7“ ändern sich).
+- Stufe wählen nach `score` aus `tools/difficulty.cjs` (Erstzuordnung: < 4 Einfach, < 6,5 Mittel, < 8 Schwer, sonst Experte) und nach Spielgefühl.
+- `node tools/tiers.cjs sync` schreibt `difficulty` und `xp` aus `tiers.json` in die Pakete; Build und Levelcheck brechen bei Abweichung ab.
+
+### Einführungslevel und Schwierigkeit (V2.11.0, historisch)
 - `node tools/intro.cjs gen <dir> [id …]` erzeugt je ID drei leichte Kandidaten, `node tools/intro.cjs apply <dir>` schreibt die ausgewählten (PICK) mit den Texten (T) in die Pakete (gleiche ID und XP, `boardVersion` + 1).
-- `node tools/difficulty.cjs [--write]` stuft alle Level ab 26 nach einer Kennzahl ein (siehe Changelog V2.11.0) und sortiert innerhalb der Gruppen; verschobene Level bekommen `boardVersion` + 1.
+- `node tools/difficulty.cjs [--write]` (seit V2.12.0 nicht mehr ausführen, nur noch Kennzahl `score` für `tools/tiers.cjs`) stufte alle Level ab 26 nach einer Kennzahl ein (siehe Changelog V2.11.0) und sortiert innerhalb der Gruppen; verschobene Level bekommen `boardVersion` + 1.
 
 ## Solver
 `tools/solver.cjs` zählt Lösungen für Level mit geraden Rohren, Bögen, festen Portalen, Splittern und Weichen (frei oder mit Weichenprüfung `switchChallenge`). Gezählt werden nur Teile, die auf einem Flussweg liegen; das Brett einer Weichenprüfung muss beide Schaltstellungen bestehen.

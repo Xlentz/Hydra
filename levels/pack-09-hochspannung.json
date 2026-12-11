@@ -6,7 +6,7 @@
       "id": 141,
       "title": "Drei Farben, ein Splitter",
       "sector": "Mischnetz",
-      "difficulty": "Mittel",
+      "difficulty": "Einfach",
       "inventory": {
         "splitter": 1,
         "straight": 9,
@@ -70,7 +70,7 @@
       ],
       "walls": [],
       "par": 12,
-      "xp": 7050,
+      "xp": 100,
       "hints": [
         "Violett läuft ohne Bogen geradeaus. Lege es zuerst, dann Orange, dann Cyan mit dem Splitter.",
         "Der Splitter liegt direkt über der Quelle von Cyan.",
@@ -156,7 +156,7 @@
       "id": 142,
       "title": "Zwei Teilungen, drei Farben",
       "sector": "Mischnetz",
-      "difficulty": "Mittel",
+      "difficulty": "Einfach",
       "inventory": {
         "elbow": 4,
         "splitter": 2,
@@ -227,7 +227,7 @@
       ],
       "walls": [],
       "par": 15,
-      "xp": 7100,
+      "xp": 100,
       "hints": [
         "Orange läuft ohne Bogen am Rand geradeaus. Cyan und Violett brauchen je einen Splitter.",
         "Violetts Splitter liegt direkt unter seiner Quelle, Cyans Splitter direkt neben dem Bogen unter seiner Quelle.",
@@ -430,7 +430,7 @@
         }
       ],
       "par": 28,
-      "xp": 7150,
+      "xp": 800,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Süden. Violett beginnt mit einem Feld nach Süden. Orange beginnt mit einem Feld nach Norden.",
@@ -707,7 +707,7 @@
         }
       ],
       "par": 24,
-      "xp": 7200,
+      "xp": 800,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Norden. Violett beginnt mit 2 Feldern nach Westen. Orange beginnt mit 2 Feldern nach Norden.",
@@ -960,7 +960,7 @@
         }
       ],
       "par": 28,
-      "xp": 7250,
+      "xp": 800,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit 2 Feldern nach Norden. Violett beginnt mit 3 Feldern nach Süden. Orange beginnt mit 3 Feldern nach Norden.",
@@ -1237,7 +1237,7 @@
         }
       ],
       "par": 25,
-      "xp": 7300,
+      "xp": 800,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Osten. Violett beginnt mit einem Feld nach Norden. Orange beginnt mit einem Feld nach Norden.",
@@ -1491,7 +1491,7 @@
         }
       ],
       "par": 27,
-      "xp": 7350,
+      "xp": 800,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit 4 Feldern nach Norden. Violett beginnt mit 4 Feldern nach Westen. Orange beginnt mit 3 Feldern nach Norden.",
@@ -1766,7 +1766,7 @@
         }
       ],
       "par": 28,
-      "xp": 7400,
+      "xp": 800,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Norden. Violett beginnt mit einem Feld nach Süden. Orange beginnt mit einem Feld nach Süden.",
@@ -2059,7 +2059,7 @@
         }
       ],
       "par": 28,
-      "xp": 7450,
+      "xp": 800,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Osten. Violett beginnt mit einem Feld nach Norden. Orange beginnt mit 2 Feldern nach Süden.",
@@ -2352,7 +2352,7 @@
         }
       ],
       "par": 32,
-      "xp": 7500,
+      "xp": 800,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit 2 Feldern nach Norden. Violett beginnt mit 2 Feldern nach Westen. Orange beginnt mit 2 Feldern nach Osten.",

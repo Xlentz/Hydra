@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.11.2_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.12.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -157,10 +157,30 @@ with sync_playwright() as p:
     # V2.7.5: Direktaufruf ?level=N (Sperren gelten weiter, Parameter wird entfernt)
     pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{reducedMotion:true,sound:false,autoConnect:true,unlockAll:true}}))")
     pg.goto(URL+'?level=14');pg.wait_for_selector('.game-screen')
-    check('?level=14 öffnet Mission 14',pg.evaluate("document.body.dataset.view")=='game' and '14' in pg.inner_text('.game-screen'),pg.evaluate("location.search"))
+    check('?level=14 öffnet Mission 14',pg.evaluate("document.body.dataset.view")=='game' and pg.inner_text('.gs-title h2')==pg.evaluate("HydraLevels[13].title"),pg.evaluate("location.search"))
     pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{reducedMotion:true,sound:false,autoConnect:true,unlockAll:false}}))")
     pg.goto(URL+'?level=14');pg.wait_for_selector('.home-screen')
     check('Gesperrte Mission bleibt gesperrt',pg.evaluate("document.body.dataset.view")=='home' and 'gesperrt' in pg.inner_text('#toast'),pg.inner_text('#toast'))
+    # V2.12.0: Stufen. Kopfzeile zeigt Stufe und Position; Mittel öffnet nach 10 gelösten Einfach-Missionen;
+    # nach dem Sieg führt „Nächste Mission“ zur nächsten Mission der Stufe.
+    T=pg.evaluate("HydraTiers");E0=T['tiers'][0]['ids'];M0=T['tiers'][1]['ids']
+    def save9(n):pg.evaluate("ids=>localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:Object.fromEntries(ids.map(i=>[i,{completed:true,stars:3,bestPieces:1,board:[]}])),settings:{reducedMotion:true,sound:false,autoConnect:true,unlockAll:false}}))",E0[:n])
+    save9(9);pg.goto(URL+f'?level={M0[0]}');pg.wait_for_selector('.home-screen')
+    check('Mittel nach 9 Einfach-Missionen gesperrt','Mittel' in pg.inner_text('#toast') and '10' in pg.inner_text('#toast'),pg.inner_text('#toast'))
+    pg.click('[data-nav="levels"]');lockTxt=pg.inner_text('details[data-tier="mittel"] summary')
+    check('Übersicht: Mittel mit Schloss, Einfach 9/33',lockTxt.count('🔒')==1 and '9/' in pg.inner_text('details[data-tier="einfach"] summary'),lockTxt)
+    save9(10);pg.goto(URL+f'?level={M0[0]}');pg.wait_for_selector('.game-screen')
+    check('Mittel nach 10 Einfach-Missionen offen; Kopfzeile „Mittel 1“',pg.inner_text('.gs-kicker').startswith('MITTEL 1 ·'),pg.inner_text('.gs-kicker'))
+    pg.goto(URL+f'?level={E0[9]}');pg.wait_for_selector('.game-screen')
+    check('Einfach 10 bleibt nach dem Lösen spielbar, Kopfzeile „Einfach 10“',pg.inner_text('.gs-kicker').startswith('EINFACH 10 ·'),pg.inner_text('.gs-kicker'))
+    pg.goto(URL+f'?level={E0[10]}');pg.wait_for_selector('.game-screen');lv=pg.evaluate(f"HydraLevels.find(l=>l.id=={E0[10]})");cols=lv['cols']
+    for pc in lv['solution']:
+        pg.click(f'[data-piece="{pc["type"]}"]');i=pc['y']*cols+pc['x'];pg.click(f'[data-cell="{i}"]')
+        for _ in range(4):
+            if f"{pc['rotation']*90} Grad" in (pg.get_attribute(f'[data-cell="{i}"]','aria-label') or ''):break
+            pg.click('#rotateBtn')
+    pg.click('#testBtn');pg.wait_for_selector('#nextLevel',timeout=5000);pg.click('#nextLevel');pg.wait_for_timeout(300)
+    check('Nach dem Sieg: „Nächste Mission“ führt zu Einfach 12',pg.inner_text('.gs-kicker').startswith('EINFACH 12 ·'),pg.inner_text('.gs-kicker'))
     pg.goto(URL+'?level=999');pg.wait_for_selector('.home-screen')
     check('Unbekannte Mission: Hinweis statt Fehler','nicht gefunden' in pg.inner_text('#toast'),pg.inner_text('#toast'))
     # V2.7.5: Spielbildschirm ohne Scrollen und ohne abgeschnittene Bauteil-Beschriftung (alle Level, 390 und 320 px)

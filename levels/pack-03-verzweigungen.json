@@ -63,7 +63,7 @@
         }
       ],
       "par": 14,
-      "xp": 1040,
+      "xp": 200,
       "hints": [
         "Der Splitter teilt den Strom: Ein Abgang läuft geradeaus weiter, der andere zweigt – in Flussrichtung gesehen – nach links ab.",
         "Führe die Leitung am Rand entlang und lass sie von der Seite in den Splitter laufen.",
@@ -160,7 +160,7 @@
       "id": 22,
       "title": "Der Umweg nach Westen",
       "sector": "Verteilernetz",
-      "difficulty": "Mittel",
+      "difficulty": "Einfach",
       "inventory": {
         "straight": 6,
         "splitter": 1,
@@ -217,7 +217,7 @@
         }
       ],
       "par": 12,
-      "xp": 1080,
+      "xp": 100,
       "hints": [
         "In Flussrichtung gesehen zweigt der Splitter immer nach links ab.",
         "Fließt der Strom nach Süden in den Splitter, zeigt der Abzweig nach Osten – zur rechten Senke.",
@@ -302,7 +302,7 @@
       "id": 23,
       "title": "Zwei Netze, ein Splitter",
       "sector": "Verteilernetz",
-      "difficulty": "Schwer",
+      "difficulty": "Mittel",
       "inventory": {
         "straight": 10,
         "elbow": 4,
@@ -369,7 +369,7 @@
         }
       ],
       "par": 15,
-      "xp": 1130,
+      "xp": 200,
       "hints": [
         "Die violette Leitung kommt mit einem einzigen Bogen aus – halte ihr den Weg frei.",
         "Cyan weicht einmal nach Süden aus und erreicht den Splitter von Westen.",
@@ -472,7 +472,7 @@
       "id": 24,
       "title": "Doppelte Verteilung",
       "sector": "Verteilernetz",
-      "difficulty": "Schwer",
+      "difficulty": "Mittel",
       "inventory": {
         "straight": 8,
         "elbow": 5,
@@ -536,7 +536,7 @@
         }
       ],
       "par": 15,
-      "xp": 1180,
+      "xp": 200,
       "hints": [
         "Jeder Splitter verteilt auf genau zwei Wege – für drei Senken braucht es eine Kette aus zwei Splittern.",
         "Die Leitung knickt nach Süden ab und trifft dann auf den ersten Splitter. Sein Abzweig führt nach Osten zum zweiten Splitter.",
@@ -639,7 +639,7 @@
       "id": 25,
       "title": "Die doppelte Schleife",
       "sector": "Verteilernetz",
-      "difficulty": "Experte",
+      "difficulty": "Schwer",
       "inventory": {
         "straight": 12,
         "splitter": 1,
@@ -702,7 +702,7 @@
         }
       ],
       "par": 19,
-      "xp": 1250,
+      "xp": 400,
       "hints": [
         "Violett braucht nur einen Bogen. Setze diese Leitung zuerst, dann siehst du, wie viel Platz Cyan bleibt.",
         "Cyan läuft von Osten in den Splitter. Beide Abgänge führen in einem Bogen zurück nach oben.",
@@ -869,7 +869,7 @@
         }
       ],
       "par": 6,
-      "xp": 1300,
+      "xp": 100,
       "hints": [
         "Folge dem Pfeil: Sobald der Strom das Portal erreicht, zeigt er hinter dem Partnerportal, wohin es weitergeht.",
         "Der Strom muss von oben in das Portal fließen. Dafür brauchst du direkt an der Quelle einen Bogen.",
@@ -919,7 +919,7 @@
       "id": 27,
       "title": "Der innere Abzweig",
       "sector": "Portalfeld",
-      "difficulty": "Schwer",
+      "difficulty": "Mittel",
       "inventory": {
         "straight": 11,
         "elbow": 5
@@ -973,7 +973,7 @@
         }
       ],
       "par": 16,
-      "xp": 1350,
+      "xp": 200,
       "hints": [
         "Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit 3 Feldern nach Süden. Violett beginnt mit einem Feld nach Osten.",
@@ -1083,7 +1083,7 @@
       "id": 28,
       "title": "Der enge Damm",
       "sector": "Portalfeld",
-      "difficulty": "Schwer",
+      "difficulty": "Mittel",
       "inventory": {
         "straight": 10,
         "elbow": 6
@@ -1142,7 +1142,7 @@
         }
       ],
       "par": 16,
-      "xp": 1400,
+      "xp": 200,
       "hints": [
         "Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Norden. Violett beginnt mit 2 Feldern nach Osten.",
@@ -1252,7 +1252,7 @@
       "id": 29,
       "title": "Die dritte Kette",
       "sector": "Portalfeld",
-      "difficulty": "Schwer",
+      "difficulty": "Mittel",
       "inventory": {
         "straight": 10,
         "elbow": 7
@@ -1311,7 +1311,7 @@
         }
       ],
       "par": 17,
-      "xp": 1450,
+      "xp": 200,
       "hints": [
         "Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit 2 Feldern nach Westen. Violett beginnt mit 4 Feldern nach Westen.",
@@ -1427,7 +1427,7 @@
       "id": 30,
       "title": "Der schräge Kreis",
       "sector": "Portalfeld",
-      "difficulty": "Schwer",
+      "difficulty": "Mittel",
       "inventory": {
         "straight": 9,
         "elbow": 6
@@ -1481,7 +1481,7 @@
         }
       ],
       "par": 15,
-      "xp": 1500,
+      "xp": 200,
       "hints": [
         "Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit 2 Feldern nach Westen. Violett beginnt mit einem Feld nach Osten.",
@@ -1619,7 +1619,7 @@
       ],
       "walls": [],
       "par": 6,
-      "xp": 1550,
+      "xp": 100,
       "hints": [
         "Die Weiche lenkt den Strom geradeaus oder – in Flussrichtung gesehen – nach links, nie nach rechts. Tippe sie nach dem ersten Test an, um umzuschalten.",
         "Die Weiche gehört direkt vor die Quelle.",
@@ -1696,7 +1696,7 @@
       "id": 32,
       "title": "Das heiße Feld",
       "sector": "Schaltlogik",
-      "difficulty": "Schwer",
+      "difficulty": "Mittel",
       "inventory": {
         "switch": 1,
         "straight": 7,
@@ -1755,7 +1755,7 @@
         }
       ],
       "par": 15,
-      "xp": 1600,
+      "xp": 200,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Süden. Violett beginnt mit 4 Feldern nach Süden.",
@@ -1885,7 +1885,7 @@
       "id": 33,
       "title": "Der kalte Sprung",
       "sector": "Schaltlogik",
-      "difficulty": "Schwer",
+      "difficulty": "Mittel",
       "inventory": {
         "straight": 9,
         "elbow": 5,
@@ -1935,7 +1935,7 @@
       ],
       "walls": [],
       "par": 15,
-      "xp": 1650,
+      "xp": 200,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit 2 Feldern nach Norden. Violett beginnt mit einem Feld nach Osten.",
@@ -2065,7 +2065,7 @@
       "id": 34,
       "title": "Das schräge Feld",
       "sector": "Schaltlogik",
-      "difficulty": "Schwer",
+      "difficulty": "Mittel",
       "inventory": {
         "elbow": 10,
         "straight": 12,
@@ -2140,7 +2140,7 @@
         }
       ],
       "par": 23,
-      "xp": 1700,
+      "xp": 200,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Osten. Violett beginnt mit 2 Feldern nach Norden.",
@@ -2377,7 +2377,7 @@
         }
       ],
       "par": 21,
-      "xp": 1750,
+      "xp": 400,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit 2 Feldern nach Süden. Violett beginnt mit einem Feld nach Süden.",
@@ -2543,7 +2543,7 @@
       "id": 36,
       "title": "Das ferne Netz",
       "sector": "Mischnetz",
-      "difficulty": "Schwer",
+      "difficulty": "Mittel",
       "inventory": {
         "elbow": 7,
         "straight": 8,
@@ -2614,7 +2614,7 @@
         }
       ],
       "par": 16,
-      "xp": 1800,
+      "xp": 200,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Süden. Violett beginnt mit einem Feld nach Osten.",
@@ -2723,7 +2723,7 @@
       "id": 37,
       "title": "Der neue Umweg",
       "sector": "Mischnetz",
-      "difficulty": "Schwer",
+      "difficulty": "Mittel",
       "inventory": {
         "elbow": 9,
         "straight": 11,
@@ -2802,7 +2802,7 @@
         }
       ],
       "par": 21,
-      "xp": 1850,
+      "xp": 200,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Süden. Violett beginnt mit 2 Feldern nach Westen.",
@@ -2941,7 +2941,7 @@
       "id": 38,
       "title": "Die offene Schleuse",
       "sector": "Mischnetz",
-      "difficulty": "Schwer",
+      "difficulty": "Mittel",
       "inventory": {
         "elbow": 6,
         "straight": 14,
@@ -3003,7 +3003,7 @@
         }
       ],
       "par": 21,
-      "xp": 1900,
+      "xp": 200,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Osten. Violett beginnt mit 4 Feldern nach Osten.",
@@ -3142,7 +3142,7 @@
       "id": 39,
       "title": "Der nahe Schacht",
       "sector": "Mischnetz",
-      "difficulty": "Schwer",
+      "difficulty": "Mittel",
       "inventory": {
         "straight": 11,
         "splitter": 1,
@@ -3213,7 +3213,7 @@
         }
       ],
       "par": 19,
-      "xp": 1950,
+      "xp": 200,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit 2 Feldern nach Osten. Violett beginnt mit 2 Feldern nach Süden.",
@@ -3341,7 +3341,7 @@
       "id": 40,
       "title": "Das neue Signal",
       "sector": "Mischnetz",
-      "difficulty": "Schwer",
+      "difficulty": "Mittel",
       "inventory": {
         "straight": 12,
         "elbow": 7,
@@ -3416,7 +3416,7 @@
         }
       ],
       "par": 20,
-      "xp": 2000,
+      "xp": 200,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Norden. Violett beginnt mit einem Feld nach Süden.",

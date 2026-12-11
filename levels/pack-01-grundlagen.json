@@ -105,7 +105,7 @@
         }
       ],
       "par": 5,
-      "xp": 130,
+      "xp": 100,
       "hints": [
         "Der Startpfeil zeigt nach rechts. Die Senke liegt zwei Reihen tiefer.",
         "Nach dem ersten geraden Rohr biegst du nach Süden ab. Nach einem senkrechten Rohr biegst du wieder nach Osten.",
@@ -148,7 +148,7 @@
       "id": 3,
       "title": "Der Umweg",
       "sector": "Grundlagen",
-      "difficulty": "Mittel",
+      "difficulty": "Einfach",
       "inventory": {
         "straight": 4,
         "elbow": 4
@@ -189,7 +189,7 @@
         }
       ],
       "par": 8,
-      "xp": 170,
+      "xp": 100,
       "hints": [
         "Die Sperre blockiert den direkten Weg in der Mitte.",
         "Führe den Fluss zunächst nach rechts, dann nach oben oder unten um die Sperre herum und anschließend wieder zur Senke.",
@@ -250,7 +250,7 @@
       "id": 4,
       "title": "Zwei Energiekanäle",
       "sector": "Doppelströme",
-      "difficulty": "Mittel",
+      "difficulty": "Einfach",
       "inventory": {
         "straight": 8
       },
@@ -300,7 +300,7 @@
         }
       ],
       "par": 8,
-      "xp": 220,
+      "xp": 100,
       "hints": [
         "Cyan gehört zu A, Violett gehört zu B. Die Kennungen stehen direkt an Quelle und Senke.",
         "Beide Kanäle verlaufen in getrennten Reihen. Kein Rohr darf von beiden Farben gemeinsam genutzt werden.",
@@ -361,7 +361,7 @@
       "id": 5,
       "title": "Die große Umleitung",
       "sector": "Doppelströme",
-      "difficulty": "Schwer",
+      "difficulty": "Einfach",
       "inventory": {
         "straight": 8,
         "elbow": 4
@@ -420,7 +420,7 @@
         }
       ],
       "par": 12,
-      "xp": 280,
+      "xp": 100,
       "hints": [
         "A startet oben links und muss bis zur vorletzten Zeile nach unten geführt werden. B verläuft unten geradeaus.",
         "Der cyanfarbene Weg: nach rechts, nach unten, wieder nach rechts, erneut nach unten und dann zum Ziel.",
@@ -505,7 +505,7 @@
       "id": 6,
       "title": "Das getrennte System",
       "sector": "Doppelströme",
-      "difficulty": "Schwer",
+      "difficulty": "Einfach",
       "inventory": {
         "straight": 8,
         "elbow": 2
@@ -568,7 +568,7 @@
         }
       ],
       "par": 10,
-      "xp": 320,
+      "xp": 100,
       "hints": [
         "A bleibt oben auf einer geraden Strecke. B muss nach rechts, nach oben und wieder nach rechts.",
         "Die violette Route läuft erst nach rechts, steigt dann zwei Reihen auf und läuft in der Reihe der Senke weiter nach rechts. Wo sie aufsteigt, ist frei wählbar.",
@@ -642,7 +642,7 @@
       "boardVersion": 2,
       "title": "Der enge Umweg",
       "sector": "Routenplanung",
-      "difficulty": "Mittel",
+      "difficulty": "Einfach",
       "inventory": {
         "straight": 4,
         "elbow": 2
@@ -687,7 +687,7 @@
         }
       ],
       "par": 6,
-      "xp": 380,
+      "xp": 100,
       "hints": [
         "Der direkte Weg nach Osten ist durch Hindernisse versperrt. Du musst zuerst nach Norden ausweichen.",
         "Der Weg führt vom Start nach Osten, dann nach Norden und oben wieder nach Osten.",
@@ -737,7 +737,7 @@
       "boardVersion": 3,
       "title": "Die doppelte Weichenprobe",
       "sector": "Schaltlogik",
-      "difficulty": "Schwer",
+      "difficulty": "Einfach",
       "inventory": {
         "straight": 4,
         "switch": 1
@@ -800,7 +800,7 @@
         ]
       },
       "par": 5,
-      "xp": 450,
+      "xp": 100,
       "hints": [
         "Die Quelle führt von links zur Weiche. Platziere die Weiche so, dass ihr Eingang nach Westen zeigt.",
         "Baue beide Abgänge vollständig: einen nach Osten zu SA2 und einen nach Norden zu SA1.",

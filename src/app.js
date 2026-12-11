@@ -16,7 +16,7 @@ function inventorySummary(){return Object.entries(Engine.PIECES).filter(([type])
 function saveBoard(){if(!currentLevel)return;const p=levelProgress(currentLevel.id);p.board=[...placements.entries()].map(([index,piece])=>({index,...piece}));if(currentLevel.boardVersion)p.boardVersion=currentLevel.boardVersion;if(currentLevel.switchChallenge)p.switchVerifiedBranches=[...switchVerified];else delete p.switchVerifiedBranches;saveData.levels[currentLevel.id]=p;persist()}
 function resetSwitchVerification(){if(currentLevel?.switchChallenge)switchVerified.clear()}
 function allCompleted(){return Levels.filter(l=>levelProgress(l.id).completed).length}
-function nextSuggested(){return Levels.find(l=>!levelProgress(l.id).completed)||Levels[0]}
+function nextSuggested(){for(const id of tierOrder())if(!levelProgress(id).completed&&isUnlocked(id))return Levels.find(l=>l.id===id);return Levels.find(l=>!levelProgress(l.id).completed&&isUnlocked(l.id))||Levels[0]}
 function toast(title,msg){const el=$("#toast");if(!el)return;el.innerHTML=`<strong>${esc(title)}</strong><span>${esc(msg)}</span>`;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),3000)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 let audioContext=null;
@@ -94,23 +94,38 @@ function homeHTML(){
  <div class="home-progress" aria-label="Kampagnenfortschritt"><div class="home-progress-head"><span>KAMPAGNENFORTSCHRITT</span><b>${progress}%</b></div><div class="home-progress-track"><i style="width:${progress}%"></i></div></div>
  <div class="home-stats"><div><strong>${allCompleted()}<small>/${Levels.length}</small></strong><span>Level gelöst</span></div><div><strong>${saveData.xp.toLocaleString("de-DE")}</strong><span>Erfahrungspunkte</span></div><div><strong>${progress}%</strong><span>Fortschritt</span></div></div>
  <div class="menu-grid"><button class="menu-card" data-nav="levels"><span class="menu-icon">▦</span><strong>Level auswählen</strong><small>${Levels.length} Missionen verfügbar</small></button><button class="menu-card" data-nav="profile"><span class="menu-icon">◈</span><strong>Dein Fortschritt</strong><small>XP und Erfolge</small></button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.11.2</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.12.0</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
-const chapterOpen={};
-function levelCardHTML(l){const p=levelProgress(l.id),lk=!isUnlocked(l.id);return `<button class="level-card ${p.completed?"done":""} ${lk?"locked":""}" data-level="${l.id}" ${lk?"disabled":""}><span class="level-number">${String(l.id).padStart(Levels.length>99?3:2,"0")}</span><span class="level-info"><strong>${esc(l.title)}</strong><small>${esc(l.sector)} · ${esc(l.difficulty)} · ${l.cols}×${l.rows}</small><span class="level-stars">${"★".repeat(p.stars)}<i>${"★".repeat(3-p.stars)}</i></span></span><span class="level-status ${p.completed?"complete":""}">${p.completed?"✓":lk?"🔒":"›"}</span></button>`}
-function chaptersHTML(){
- if(Chapters.length===1)return `<div class="level-list">${Levels.map(levelCardHTML).join("")}</div>`;
- const next=nextSuggested();
- return Chapters.map(c=>{const ls=Levels.filter(l=>l.id>=c.from&&l.id<=c.to),done=ls.filter(l=>levelProgress(l.id).completed).length;
-  const open=c.chapter in chapterOpen?chapterOpen[c.chapter]:(Levels.length<=40||(next&&next.id>=c.from&&next.id<=c.to));
-  return `<details class="level-group" data-chapter="${c.chapter}" ${open?"open":""}><summary><span><b>Kapitel ${c.chapter}</b> · ${esc(c.title)}</span><small>${done}/${ls.length}${done===ls.length?" ✓":""}</small></summary><div class="level-list">${ls.map(levelCardHTML).join("")}</div></details>`}).join("");
+// Stufen (V2.12.0): Die Missionsübersicht ordnet die Level nach levels/tiers.json in vier Stufen. Die Level-ID bleibt
+// Schlüssel im Spielstand; angezeigt wird die Position in der Stufe („Mittel 7“). In jeder Stufe wird Mission für Mission
+// freigeschaltet (Position ≤ Zahl der gelösten Missionen der Stufe), eine Stufe öffnet sich nach openAfter gelösten
+// Missionen der vorherigen (oder wenn in ihr schon etwas gelöst ist). Neue Level kommen ans Ende ihrer Stufe.
+const TierData=window.HydraTiers&&Array.isArray(window.HydraTiers.tiers)?window.HydraTiers:{openAfter:10,tiers:[{key:"alle",title:"Missionen",xp:0,ids:Levels.map(l=>l.id)}]};
+const Tiers=TierData.tiers.map(t=>({...t,ids:t.ids.filter(id=>Levels.some(l=>l.id===id))}));
+const tierPos={};Tiers.forEach((t,ti)=>t.ids.forEach((id,i)=>{tierPos[id]={ti,i}}));
+function tierOrder(){return Tiers.flatMap(t=>t.ids)}
+function tierDone(ti){return Tiers[ti].ids.filter(id=>levelProgress(id).completed).length}
+function tierNeed(ti){return ti===0?0:Math.min(TierData.openAfter||10,Tiers[ti-1].ids.length)}
+function tierOpen(ti){return ti===0||!!saveData.settings.unlockAll||tierDone(ti-1)>=tierNeed(ti)||tierDone(ti)>0}
+function levelLabel(id){const p=tierPos[id];return p?`${Tiers[p.ti].title} ${p.i+1}`:`Mission ${id}`}
+function nextAfter(id){const o=tierOrder(),k=o.indexOf(id);for(const n of o.slice(k+1))if(isUnlocked(n))return n;return null}
+function chapterOf(id){return Chapters.find(c=>id>=c.from&&id<=c.to)}
+const tierOpenUI={};
+function levelCardHTML(l,num){const p=levelProgress(l.id),lk=!isUnlocked(l.id);return `<button class="level-card ${p.completed?"done":""} ${lk?"locked":""}" data-level="${l.id}" ${lk?"disabled":""} aria-label="${esc(levelLabel(l.id))}: ${esc(l.title)}"><span class="level-number">${String(num).padStart(2,"0")}</span><span class="level-info"><strong>${esc(l.title)}</strong><small>${esc(l.sector)} · ${l.cols}×${l.rows}</small><span class="level-stars">${"★".repeat(p.stars)}<i>${"★".repeat(3-p.stars)}</i></span></span><span class="level-status ${p.completed?"complete":""}">${p.completed?"✓":lk?"🔒":"›"}</span></button>`}
+function tiersHTML(){
+ const next=nextSuggested(),nextTi=next&&tierPos[next.id]?tierPos[next.id].ti:0;
+ return Tiers.map((t,ti)=>{const done=tierDone(ti),open=tierOpen(ti),show=t.key in tierOpenUI?tierOpenUI[t.key]:ti===nextTi;
+  let list="",last=null;
+  t.ids.forEach((id,i)=>{const l=Levels.find(x=>x.id===id),c=chapterOf(id);if(c&&c!==last&&Chapters.length>1){list+=`<div class="level-sub">${esc(c.title)}</div>`;last=c}list+=levelCardHTML(l,i+1)});
+  const lock=open?"":`<p class="tier-lock">Öffnet nach ${tierNeed(ti)} gelösten Missionen in „${esc(Tiers[ti-1].title)}“ (${tierDone(ti-1)}/${tierNeed(ti)}).</p>`;
+  return `<details class="level-group" data-tier="${esc(t.key)}" ${show?"open":""}><summary><span><b>${esc(t.title)}</b>${t.xp?` · ${t.xp} XP je Mission`:""}${open?"":" · 🔒"}</span><small>${done}/${t.ids.length}${done===t.ids.length?" ✓":""}</small></summary>${lock}<div class="level-list">${list}</div></details>`}).join("");
 }
 function levelsHTML(){
  return `<section class="page-screen"><div class="page-head"><button class="back-btn" data-nav="home">←</button><div><div class="eyebrow">KAMPAGNENÜBERSICHT</div><h2>Missionen</h2></div><div class="head-spacer"></div><div class="small-progress">${allCompleted()}/${Levels.length}</div></div>
- <p class="page-intro">Jede Mission bringt eine neue Regel oder eine neue Herausforderung. Dein Fortschritt bleibt lokal gespeichert.</p><div class="campaign-progress"><div><b>${allCompleted()} / ${Levels.length}</b><span>Missionen abgeschlossen</span></div><div class="campaign-track"><i style="width:${Math.round(allCompleted()/Levels.length*100)}%"></i></div></div>
- ${chaptersHTML()}
+ <p class="page-intro">Vier Stufen von Einfach bis Experte. In jeder Stufe wird Mission für Mission frei, die nächste Stufe nach 10 gelösten Missionen. Neue Missionen kommen am Ende ihrer Stufe hinzu.</p><div class="campaign-progress"><div><b>${allCompleted()} / ${Levels.length}</b><span>Missionen abgeschlossen</span></div><div class="campaign-track"><i style="width:${Math.round(allCompleted()/Levels.length*100)}%"></i></div></div>
+ ${tiersHTML()}
  <div class="bottom-note">DEIN FORTSCHRITT WIRD AUTOMATISCH GESPEICHERT</div></section>`;
 }
 const ICON={
@@ -134,7 +149,7 @@ function gameHTML(){
  const l=currentLevel,p=levelProgress(l.id),auto=!!saveData.settings.autoConnect;
  const tools=Object.entries(Engine.PIECES).filter(([type])=>(l.inventory[type]||0)>0).map(([type,pc])=>`<button class="piece-btn ${selectedType===type?"active":""}" data-piece="${type}" ${inventoryRemaining(type)===0?"disabled":""}><span class="piece-preview">${pieceIcon(type)}</span><span class="gs-tile-label">${pc.label} <b data-count="${type}">${inventoryRemaining(type)}/${l.inventory[type]}</b></span></button>`).join("");
  return `<section class="game-screen gs">
- <header class="gs-head"><button class="gs-icon-btn" id="exitGame" aria-label="Zurück zur Missionsübersicht">${ICON.back}</button><div class="gs-title"><div class="gs-kicker">MISSION ${l.id} · ${esc(l.sector.toUpperCase())}</div><h2${l.title.length>20?' class="long"':""} title="${esc(l.title)}">${esc(l.title)}</h2></div><div class="gs-xp">${saveData.xp.toLocaleString("de-DE")} XP</div></header>
+ <header class="gs-head"><button class="gs-icon-btn" id="exitGame" aria-label="Zurück zur Missionsübersicht">${ICON.back}</button><div class="gs-title"><div class="gs-kicker">${esc(levelLabel(l.id).toUpperCase())} · ${esc(l.sector.toUpperCase())}</div><h2${l.title.length>20?' class="long"':""} title="${esc(l.title)}">${esc(l.title)}</h2></div><div class="gs-xp">${saveData.xp.toLocaleString("de-DE")} XP</div></header>
  <div class="gs-card">
   <div class="gs-row"><span class="gs-diff">${esc(l.difficulty.toUpperCase())}</span><span class="gs-stars" aria-label="${p.stars} von 3 Sternen">${starsHTML(p.stars)}</span><button id="autoConnectBtn" class="gs-pill auto-connect ${auto?"on":""}" aria-pressed="${auto}">Auto ${auto?"an":"aus"}</button><button id="infoBtn" class="gs-pill" aria-expanded="false" aria-controls="gameDesc" aria-label="Aufgabe anzeigen">${ICON.info}<span>Aufgabe</span></button></div>
   <div class="gs-desc" id="gameDesc" hidden><p>${esc(l.description)}</p>${l.switchChallenge?`<p class="module-help">Weiche: Beide Abgänge müssen vollständig angeschlossen sein. Teste ${l.switchChallenge.stages.map(stage=>esc(stage.label)).join(" und ")} nacheinander. Tippe die Weiche an, um den Abzweig umzuschalten.</p>`:""}</div>
@@ -215,7 +230,7 @@ function portalSVG(piece,seg,index){
  }
  return `<svg class="pipe-svg portal-svg ${active?"flowing":""}" viewBox="0 0 100 100" style="--pair:${c}"><defs><radialGradient id="${gid}"><stop offset="0" stop-color="${c}" stop-opacity=".6"/><stop offset=".6" stop-color="${c}" stop-opacity=".14"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>${bolts}<circle cx="50" cy="50" r="35" fill="#06182c" stroke="#24405f" stroke-width="2"/><circle cx="50" cy="50" r="33" fill="url(#${gid})"/>${stub}<circle cx="50" cy="50" r="31" fill="none" stroke="${c}" stroke-width="5"/><g class="portal-swirl"><path d="M50 27A23 23 0 0 1 73 50" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".85"/><path d="M50 73A23 23 0 0 1 27 50" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".85"/></g><circle cx="50" cy="50" r="14" fill="#051222" stroke="${c}" stroke-width="1.5" opacity=".95"/><text x="50" y="57.5" text-anchor="middle" font-size="20" font-weight="900" fill="#ffffff">${lbl}</text></svg>`;
 }
-// Splitter/Weiche (V2.11.2): Pfeile zeigen Eingang und Ausgänge. Grundstellung: Eingang Westen, Ausgänge Osten (geradeaus)
+// Splitter/Weiche (V2.12.0): Pfeile zeigen Eingang und Ausgänge. Grundstellung: Eingang Westen, Ausgänge Osten (geradeaus)
 // und Norden (links). Bei der Weiche ist der nicht gewählte Ausgang abgeblendet.
 function forkArrows(piece){const sw=piece.type==="switch",on=b=>!sw||(piece.branch===1?1:0)===b?1:.28;
  return `<g class="fork-arrows" transform="rotate(${piece.rotation*90} 50 50)" fill="#eafcff" stroke="#06121f" stroke-width="1.5" stroke-linejoin="round"><path d="M3 41L17 50L3 59Z"/><path d="M83 40L98 50L83 60Z" opacity="${on(0)}"/><path d="M40 17L50 2L60 17Z" opacity="${on(1)}"/></g>`}
@@ -233,16 +248,16 @@ function profileHTML(){const r=rankInfo(saveData.xp);
  return `<section class="page-screen"><div class="page-head"><button class="back-btn" data-nav="home">←</button><div><div class="eyebrow">PERSÖNLICHER STATUS</div><h2>Dein Fortschritt</h2></div></div><div class="profile-hero"><div class="profile-level">${esc(r.name.toUpperCase())}</div><strong>${saveData.xp.toLocaleString("de-DE")} <small>XP</small></strong><div class="profile-progress"><i style="width:${r.pct}%"></i></div><small>${esc(r.label)} · ${allCompleted()} von ${Levels.length} Missionen abgeschlossen</small></div><div class="profile-stats"><div><strong>${allCompleted()}</strong><span>Level gelöst</span></div><div><strong>${Levels.reduce((n,l)=>n+levelProgress(l.id).stars,0)}</strong><span>Sterne</span></div><div><strong>${saveData.xp}</strong><span>XP</span></div></div><button class="wide-btn" data-nav="levels">Missionen ansehen →</button></section>`;
 }
 function settingsHTML(){
- return `<section class="page-screen"><div class="page-head"><button class="back-btn" data-nav="home">←</button><div><div class="eyebrow">SYSTEM</div><h2>Einstellungen</h2></div></div><div class="settings-group"><label class="setting-row"><span><b>Animationen reduzieren</b><small>Weniger Bewegung und Effekte</small></span><input id="reducedMotion" type="checkbox" ${saveData.settings.reducedMotion?"checked":""}></label><label class="setting-row"><span><b>Soundeffekte</b><small>Kurzes Feedback bei Aktionen</small></span><input id="sound" type="checkbox" ${saveData.settings.sound?"checked":""}></label><label class="setting-row"><span><b>Rohre automatisch ausrichten</b><small>Neue Rohre drehen sich passend zu benachbarten offenen Anschlüssen</small></span><input id="autoConnectSetting" type="checkbox" ${saveData.settings.autoConnect?"checked":""}></label><label class="setting-row"><span><b>Alle Missionen freischalten</b><small>Sonst wird die nächste Mission erst nach der vorherigen frei</small></span><input id="unlockAll" type="checkbox" ${saveData.settings.unlockAll?"checked":""}></label></div><div class="settings-group"><h3>Spielstand</h3><button class="wide-btn" id="exportSave">Spielstand exportieren ↓</button><label class="wide-btn file-btn">Spielstand importieren ↑<input id="importSave" type="file" accept="application/json"></label><button class="wide-btn danger" id="resetAll">Gesamten Fortschritt zurücksetzen</button></div>${canUpdate()?`<button class="wide-btn" id="checkUpdate">Nach Update suchen</button>`:""}<p class="bottom-note">Hydra-Logic V${esc(BUILD.version)} · Build ${esc(BUILD.build)}${canUpdate()?" · Updates werden automatisch geladen":" · Einzeldatei ohne automatische Updates"}. Läuft ohne externe Bibliotheken.</p></section>`;
+ return `<section class="page-screen"><div class="page-head"><button class="back-btn" data-nav="home">←</button><div><div class="eyebrow">SYSTEM</div><h2>Einstellungen</h2></div></div><div class="settings-group"><label class="setting-row"><span><b>Animationen reduzieren</b><small>Weniger Bewegung und Effekte</small></span><input id="reducedMotion" type="checkbox" ${saveData.settings.reducedMotion?"checked":""}></label><label class="setting-row"><span><b>Soundeffekte</b><small>Kurzes Feedback bei Aktionen</small></span><input id="sound" type="checkbox" ${saveData.settings.sound?"checked":""}></label><label class="setting-row"><span><b>Rohre automatisch ausrichten</b><small>Neue Rohre drehen sich passend zu benachbarten offenen Anschlüssen</small></span><input id="autoConnectSetting" type="checkbox" ${saveData.settings.autoConnect?"checked":""}></label><label class="setting-row"><span><b>Alle Missionen freischalten</b><small>Sonst wird in jeder Stufe Mission für Mission frei, die nächste Stufe nach 10 gelösten Missionen</small></span><input id="unlockAll" type="checkbox" ${saveData.settings.unlockAll?"checked":""}></label></div><div class="settings-group"><h3>Spielstand</h3><button class="wide-btn" id="exportSave">Spielstand exportieren ↓</button><label class="wide-btn file-btn">Spielstand importieren ↑<input id="importSave" type="file" accept="application/json"></label><button class="wide-btn danger" id="resetAll">Gesamten Fortschritt zurücksetzen</button></div>${canUpdate()?`<button class="wide-btn" id="checkUpdate">Nach Update suchen</button>`:""}<p class="bottom-note">Hydra-Logic V${esc(BUILD.version)} · Build ${esc(BUILD.build)}${canUpdate()?" · Updates werden automatisch geladen":" · Einzeldatei ohne automatische Updates"}. Läuft ohne externe Bibliotheken.</p></section>`;
 }
 function bindCommon(){
  document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>show(b.dataset.nav));
  if($("#continueBtn"))$("#continueBtn").onclick=()=>startLevel(nextSuggested().id);
  document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>startLevel(Number(b.dataset.level)));
- document.querySelectorAll("details.level-group").forEach(d=>d.addEventListener("toggle",()=>{chapterOpen[d.dataset.chapter]=d.open}));
+ document.querySelectorAll("details.level-group").forEach(d=>d.addEventListener("toggle",()=>{tierOpenUI[d.dataset.tier]=d.open}));
 }
 function startLevel(id){
- if(!isUnlocked(id)){toast("Mission gesperrt","Schließe zuerst die vorherige Mission ab oder schalte alle Missionen in den Einstellungen frei.");return}
+ if(!isUnlocked(id)){const tp=tierPos[id];toast("Mission gesperrt",tp&&!tierOpen(tp.ti)?`Die Stufe „${Tiers[tp.ti].title}“ öffnet nach ${tierNeed(tp.ti)} gelösten Missionen in „${Tiers[tp.ti-1].title}“. Oder schalte alle Missionen in den Einstellungen frei.`:"Schließe zuerst die vorherige Mission dieser Stufe ab oder schalte alle Missionen in den Einstellungen frei.");return}
  currentLevel=Levels.find(l=>l.id===id);if(!currentLevel)return;
  const valid=Engine.validateLevel(currentLevel);if(!valid.valid){alert(valid.errors.join("\n"));return}
  const p=levelProgress(id),boardNeedsMigration=!!currentLevel.boardVersion&&p.boardVersion!==currentLevel.boardVersion,storedBoard=boardNeedsMigration?[]:p.board,loaded=(Array.isArray(storedBoard)?storedBoard:[]).filter(v=>Number.isInteger(v.index)&&v.index>=0&&v.index<currentLevel.cols*currentLevel.rows&&Engine.PIECES[v.type]&&Number.isInteger(v.rotation)&&v.rotation>=0&&v.rotation<=3);const accepted=[],counts={};for(const v of loaded){counts[v.type]=(counts[v.type]||0)+1;if(counts[v.type]<=(currentLevel.inventory[v.type]||0))accepted.push(v);}placements=new Map(accepted.map(v=>[v.index,{type:v.type,rotation:v.rotation,...(v.type==="switch"?{branch:v.branch===1?1:0}:{}),...(v.type==="portal"?{pairId:v.pairId}:{})}]));
@@ -288,8 +303,7 @@ function tapCell(index){
  }
  refreshGame();
 }
-function maxCompletedId(){return Levels.reduce((m,l)=>levelProgress(l.id).completed?Math.max(m,l.id):m,0)}
-function isUnlocked(id){return !!saveData.settings.unlockAll||id<=maxCompletedId()+1}
+function isUnlocked(id){if(saveData.settings.unlockAll||levelProgress(id).completed)return true;const p=tierPos[id];return !!p&&tierOpen(p.ti)&&p.i<=tierDone(p.ti)}
 function repairPortal(index){
  const ps=[...placements.entries()].filter(([,p])=>p.type==="portal");
  const ids=[...new Set(ps.map(([,p])=>p.pairId))].sort((x,y)=>Number(pairLabel(x))-Number(pairLabel(y)));
@@ -374,11 +388,11 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#modalBackdrop")
 function confirmModal(title,body,yes){openModal(title,body,'<button class="action-btn" data-modal-close>Abbrechen</button><button class="action-btn primary" id="confirmYes">Bestätigen</button>');$("#confirmYes").onclick=()=>{closeModal();yes()}}
 function starRating(){return Math.max(1,3-(hintsUsed>0?1:0)-(failedTests>3?1:0))}
 function showWin(stars,count){
- const isLast=!Levels.find(l=>l.id>currentLevel.id),campaignDone=isLast&&allCompleted()===Levels.length;
+ const nextId=nextAfter(currentLevel.id),isLast=!nextId,campaignDone=isLast&&allCompleted()===Levels.length;
  const rule=stars===3?"Ohne Hinweis und mit höchstens 3 Fehlversuchen gelöst.":"Für 3 Sterne: ohne Hinweis und mit höchstens 3 Fehlversuchen lösen.";
  openModal(campaignDone?"KAMPAGNE ABGESCHLOSSEN":"MISSION ERFÜLLT",`${campaignDone?`Du hast alle ${Levels.length} Missionen gelöst. `:"Alle Energieflüsse sind korrekt angekommen. "}Du hast ${stars} von 3 Sternen erreicht (${count} Rohre). ${rule}`,`<button class="action-btn" data-modal-close>Weiter ansehen</button><button class="action-btn primary" id="nextLevel">${isLast?"Zur Übersicht":"Nächste Mission →"}</button>`);
  const body=$("#modalBody");if(body)body.classList.add("win-message");
- $("#nextLevel").onclick=()=>{closeModal();const next=Levels.find(l=>l.id>currentLevel.id);if(next)startLevel(next.id);else show("levels")}
+ $("#nextLevel").onclick=()=>{closeModal();if(nextId)startLevel(nextId);else show("levels")}
 }
 function bindSettings(){
  const cu=$("#checkUpdate");if(cu)cu.onclick=()=>checkForUpdate(true);

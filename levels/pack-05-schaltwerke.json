@@ -42,7 +42,7 @@
       ],
       "walls": [],
       "par": 9,
-      "xp": 3050,
+      "xp": 100,
       "hints": [
         "Die Weiche lenkt den Strom geradeaus oder – in Flussrichtung gesehen – nach links. Jede Stellung muss ihre eigene Senke erreichen.",
         "Cyan fließt erst nach Norden und biegt dann nach Westen; die Weiche liegt auf diesem Weg.",
@@ -137,7 +137,7 @@
       "id": 62,
       "title": "Umschalten mit Nachbar",
       "sector": "Schaltlogik",
-      "difficulty": "Mittel",
+      "difficulty": "Einfach",
       "inventory": {
         "elbow": 2,
         "straight": 11,
@@ -187,7 +187,7 @@
       ],
       "walls": [],
       "par": 14,
-      "xp": 3100,
+      "xp": 100,
       "hints": [
         "Die Weiche lenkt den Strom geradeaus oder nach links. Violett läuft ohne Bogen geradeaus – lass ihm seine Reihe frei.",
         "Cyan läuft am linken Rand nach unten; dort sitzt die Weiche.",
@@ -312,7 +312,7 @@
       "id": 63,
       "title": "Der letzte Abzweig",
       "sector": "Schaltlogik",
-      "difficulty": "Schwer",
+      "difficulty": "Mittel",
       "inventory": {
         "straight": 18,
         "elbow": 4,
@@ -385,7 +385,7 @@
         }
       ],
       "par": 23,
-      "xp": 3150,
+      "xp": 200,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit 4 Feldern nach Westen. Violett beginnt mit 2 Feldern nach Norden. Orange beginnt mit einem Feld nach Westen.",
@@ -635,7 +635,7 @@
         }
       ],
       "par": 18,
-      "xp": 3200,
+      "xp": 400,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Westen. Violett beginnt mit 3 Feldern nach Norden.",
@@ -843,7 +843,7 @@
         }
       ],
       "par": 22,
-      "xp": 3250,
+      "xp": 400,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Süden. Violett beginnt mit 2 Feldern nach Süden.",
@@ -1079,7 +1079,7 @@
         }
       ],
       "par": 22,
-      "xp": 3300,
+      "xp": 400,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit 3 Feldern nach Norden. Violett beginnt mit 3 Feldern nach Westen.",
@@ -1325,7 +1325,7 @@
         }
       ],
       "par": 23,
-      "xp": 3350,
+      "xp": 400,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit 2 Feldern nach Westen. Violett beginnt mit 2 Feldern nach Osten. Orange beginnt mit 2 Feldern nach Westen.",
@@ -1579,7 +1579,7 @@
         }
       ],
       "par": 18,
-      "xp": 3400,
+      "xp": 400,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Süden. Violett beginnt mit einem Feld nach Süden.",
@@ -1791,7 +1791,7 @@
         }
       ],
       "par": 21,
-      "xp": 3450,
+      "xp": 400,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit 3 Feldern nach Osten. Violett beginnt mit 2 Feldern nach Osten.",
@@ -2025,7 +2025,7 @@
         }
       ],
       "par": 19,
-      "xp": 3500,
+      "xp": 400,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Osten. Violett beginnt mit einem Feld nach Westen.",
@@ -2242,7 +2242,7 @@
         }
       ],
       "par": 17,
-      "xp": 3550,
+      "xp": 400,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Norden. Violett beginnt mit einem Feld nach Süden.",
@@ -2466,7 +2466,7 @@
         }
       ],
       "par": 23,
-      "xp": 3600,
+      "xp": 400,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit 2 Feldern nach Westen. Violett beginnt mit 2 Feldern nach Westen. Orange beginnt mit einem Feld nach Osten.",
@@ -2645,7 +2645,7 @@
       "id": 73,
       "title": "Die flüchtige Leitung",
       "sector": "Schaltlogik",
-      "difficulty": "Experte",
+      "difficulty": "Schwer",
       "inventory": {
         "switch": 1,
         "straight": 17,
@@ -2726,7 +2726,7 @@
         }
       ],
       "par": 24,
-      "xp": 3650,
+      "xp": 400,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Westen. Violett beginnt mit einem Feld nach Osten. Orange beginnt mit einem Feld nach Osten.",
@@ -2911,7 +2911,7 @@
       "id": 74,
       "title": "Der kalte Hof",
       "sector": "Schaltlogik",
-      "difficulty": "Experte",
+      "difficulty": "Schwer",
       "inventory": {
         "straight": 17,
         "elbow": 6,
@@ -2988,7 +2988,7 @@
         }
       ],
       "par": 24,
-      "xp": 3700,
+      "xp": 400,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit 2 Feldern nach Norden. Violett beginnt mit einem Feld nach Süden. Orange beginnt mit 4 Feldern nach Süden.",
@@ -3172,7 +3172,7 @@
       "id": 75,
       "title": "Der neue Sprung",
       "sector": "Schaltlogik",
-      "difficulty": "Experte",
+      "difficulty": "Schwer",
       "inventory": {
         "switch": 1,
         "straight": 20,
@@ -3257,7 +3257,7 @@
         }
       ],
       "par": 27,
-      "xp": 3750,
+      "xp": 400,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Norden. Violett beginnt mit 4 Feldern nach Norden. Orange beginnt mit 2 Feldern nach Norden.",
@@ -3460,7 +3460,7 @@
       "id": 76,
       "title": "Das letzte Relais",
       "sector": "Schaltlogik",
-      "difficulty": "Experte",
+      "difficulty": "Schwer",
       "inventory": {
         "elbow": 9,
         "straight": 12,
@@ -3549,7 +3549,7 @@
         }
       ],
       "par": 22,
-      "xp": 3800,
+      "xp": 400,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Westen. Violett beginnt mit 2 Feldern nach Süden. Orange beginnt mit 5 Feldern nach Osten.",
@@ -3722,7 +3722,7 @@
       "id": 77,
       "title": "Der verborgene Damm",
       "sector": "Schaltlogik",
-      "difficulty": "Experte",
+      "difficulty": "Schwer",
       "inventory": {
         "straight": 16,
         "switch": 1,
@@ -3811,7 +3811,7 @@
         }
       ],
       "par": 26,
-      "xp": 3850,
+      "xp": 400,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Osten. Violett beginnt mit 2 Feldern nach Osten. Orange beginnt mit 2 Feldern nach Westen.",
@@ -4008,7 +4008,7 @@
       "id": 78,
       "title": "Der verborgene Strang",
       "sector": "Schaltlogik",
-      "difficulty": "Experte",
+      "difficulty": "Schwer",
       "inventory": {
         "straight": 18,
         "switch": 1,
@@ -4072,7 +4072,7 @@
       ],
       "walls": [],
       "par": 25,
-      "xp": 3900,
+      "xp": 400,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit 3 Feldern nach Süden. Violett beginnt mit 3 Feldern nach Westen. Orange beginnt mit einem Feld nach Osten.",
@@ -4263,7 +4263,7 @@
       "id": 79,
       "title": "Die leise Achse",
       "sector": "Schaltlogik",
-      "difficulty": "Experte",
+      "difficulty": "Schwer",
       "inventory": {
         "switch": 1,
         "elbow": 6,
@@ -4339,7 +4339,7 @@
         }
       ],
       "par": 26,
-      "xp": 3950,
+      "xp": 400,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Westen. Violett beginnt mit 3 Feldern nach Norden. Orange beginnt mit einem Feld nach Norden.",
@@ -4614,7 +4614,7 @@
         }
       ],
       "par": 35,
-      "xp": 4000,
+      "xp": 800,
       "hints": [
         "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit 2 Feldern nach Norden. Violett beginnt mit 3 Feldern nach Westen.",

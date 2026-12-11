@@ -1,0 +1,9 @@
+Hydra-Logic V2.12.0 – Testprotokoll
+
+npm test: alle Gruppen PASS (neu: tiers.test.cjs – Stufen vollständig, XP/Schwierigkeit = Stufe, Einführungslevel in
+  „Einfach“, Freischaltung je Stufe, alter Spielstand 1–30 bleibt offen). Levelcheck: 150 Level, 0 Fehler, 1 Warnung (Level 16).
+Browser-Prüfung Missionsübersicht (Spielstand 1–21 gelöst): Einfach 18/33 offen, Mittel 3/28 offen, Schwer und Experte mit
+  Schloss; „Mission starten“ führt zu „Einfach 19“. Screenshot geprüft, keine Konsolenfehler.
+E2E-Browsertest (index.html und Standalone) und Update-Test: Ergebnis wird nachgetragen.
+test:play nicht erneut ausgeführt: Bretter und Lösungen unverändert, nur difficulty/xp und Reihenfolge der Anzeige.
+Nicht geprüft: echtes iPhone.

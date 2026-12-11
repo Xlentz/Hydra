@@ -1,5 +1,5 @@
 // Erzeugt aus den Quelldateien alle abgeleiteten Dateien.
-// Quellen: index.html, styles.css, src/engine.js, src/app.js, levels/pack-*.json.
+// Quellen: index.html, styles.css, src/engine.js, src/app.js, levels/pack-*.json, levels/tiers.json.
 // Abgeleitet: src/levels.js (Level-Bundle), src/build-info.js und version.json (Build-Kennung) sowie die Standalone-HTML.
 //   node tools/build.cjs          -> schreibt Standalone-HTML und Level-JSONs
 //   node tools/build.cjs --check  -> bricht mit Fehler ab, wenn abgeleitete Dateien veraltet sind
@@ -19,7 +19,21 @@ for (const p of packs) {
 }
 allLevels.forEach((l, i) => { if (l.id !== i + 1) throw new Error(`Level-IDs müssen lückenlos ab 1 laufen (Fehler bei Position ${i + 1}, ID ${l.id}).`); });
 chapters.forEach((c, i) => { if (c.chapter !== i + 1) throw new Error(`Kapitelnummern müssen lückenlos ab 1 laufen (${packs[i].file}).`); });
-const levelsJs = '(function(root){\n"use strict";\n// GENERIERT aus levels/*.json durch tools/build.cjs – nicht von Hand bearbeiten.\nconst levels = [\n' + allLevels.map(l => JSON.stringify(l)).join(',\n') + '\n];\nroot.HydraLevels = Object.freeze(levels);\nroot.HydraChapters = Object.freeze(' + JSON.stringify(chapters) + ');\n})(typeof window !== "undefined" ? window : globalThis);\n';
+// --- Stufen (levels/tiers.json, V2.12.0): jedes Level genau einmal; difficulty und xp passen zur Stufe (tools/tiers.cjs sync)
+const tierData = JSON.parse(read('levels/tiers.json'));
+const tierSeen = new Map();
+for (const t of tierData.tiers) for (const id of t.ids) {
+  if (tierSeen.has(id)) throw new Error(`levels/tiers.json: Level ${id} steht in zwei Stufen.`);
+  tierSeen.set(id, t);
+}
+for (const l of allLevels) {
+  const t = tierSeen.get(l.id);
+  if (!t) throw new Error(`levels/tiers.json: Level ${l.id} steht in keiner Stufe.`);
+  if (l.difficulty !== t.title || l.xp !== t.xp) throw new Error(`Level ${l.id}: difficulty/xp passen nicht zur Stufe „${t.title}“ (node tools/tiers.cjs sync).`);
+}
+if (tierSeen.size !== allLevels.length) throw new Error('levels/tiers.json nennt unbekannte Level-IDs.');
+const tiersOut = { openAfter: tierData.openAfter, tiers: tierData.tiers.map(({ key, title, xp, ids }) => ({ key, title, xp, ids })) };
+const levelsJs = '(function(root){\n"use strict";\n// GENERIERT aus levels/*.json durch tools/build.cjs – nicht von Hand bearbeiten.\nconst levels = [\n' + allLevels.map(l => JSON.stringify(l)).join(',\n') + '\n];\nroot.HydraLevels = Object.freeze(levels);\nroot.HydraChapters = Object.freeze(' + JSON.stringify(chapters) + ');\nroot.HydraTiers = Object.freeze(' + JSON.stringify(tiersOut) + ');\n})(typeof window !== "undefined" ? window : globalThis);\n';
 const levelsSource = levelsJs;
 // --- Build-Kennung: Hash über alle ausgelieferten Quellen. Jede Änderung ergibt eine neue Kennung,
 // an der die installierte App erkennt, dass sie neu laden muss (version.json vs. src/build-info.js).

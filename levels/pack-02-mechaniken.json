@@ -61,7 +61,7 @@
       ],
       "walls": [],
       "par": 15,
-      "xp": 480,
+      "xp": 100,
       "hints": [
         "Achte auf Farbe und Kennung: Jede Quelle hat genau ein passendes Ziel.",
         "Jede Leitung verläuft waagerecht in einer eigenen Reihe.",
@@ -164,7 +164,7 @@
       "id": 10,
       "title": "Ein Strom, zwei Ziele",
       "sector": "Verzweigung",
-      "difficulty": "Mittel",
+      "difficulty": "Einfach",
       "inventory": {
         "straight": 6,
         "splitter": 1
@@ -218,7 +218,7 @@
         }
       ],
       "par": 7,
-      "xp": 520,
+      "xp": 100,
       "hints": [
         "Der Splitter braucht einen Eingang von Westen.",
         "Sein waagerechter Abgang führt nach Osten, der zweite nach Norden.",
@@ -273,7 +273,7 @@
       "id": 11,
       "title": "Der schmale Korridor",
       "sector": "Routenplanung",
-      "difficulty": "Mittel",
+      "difficulty": "Einfach",
       "inventory": {
         "straight": 5,
         "elbow": 2
@@ -318,7 +318,7 @@
         }
       ],
       "par": 7,
-      "xp": 560,
+      "xp": 100,
       "hints": [
         "Direkt hinter der Quelle liegt ein schmaler Durchgang zwischen zwei Hindernissen. Dort läuft der Fluss geradeaus.",
         "Hinter dem Durchgang versperren Hindernisse den geraden Weg zur Senke. Weiche eine Reihe nach unten aus.",
@@ -373,7 +373,7 @@
       "id": 12,
       "title": "Die versetzte Kurve",
       "sector": "Routenplanung",
-      "difficulty": "Mittel",
+      "difficulty": "Einfach",
       "inventory": {
         "straight": 5,
         "elbow": 4
@@ -414,7 +414,7 @@
         }
       ],
       "par": 9,
-      "xp": 600,
+      "xp": 100,
       "hints": [
         "Die Senke liegt vier Reihen höher und sechs Spalten weiter rechts. Der Weg ist eine Treppe nach oben rechts.",
         "Gerade Strecken werden durch Hindernisse unterbrochen. Steige deshalb stufenweise auf.",
@@ -481,7 +481,7 @@
       "id": 13,
       "title": "Das blockierte Zentrum",
       "sector": "Routenplanung",
-      "difficulty": "Mittel",
+      "difficulty": "Einfach",
       "inventory": {
         "straight": 3,
         "elbow": 4
@@ -526,7 +526,7 @@
         }
       ],
       "par": 7,
-      "xp": 640,
+      "xp": 100,
       "hints": [
         "Die Sperre blockiert die gesamte Mittelreihe. Das Inventar reicht nur für einen Umweg nach oben.",
         "Biege direkt hinter der Quelle nach oben, laufe eine Reihe höher nach rechts und komme erst hinter der Sperre wieder herunter.",
@@ -581,7 +581,7 @@
       "id": 14,
       "title": "Ungleiche Korridore",
       "sector": "Mehrfach-Routenplanung",
-      "difficulty": "Schwer",
+      "difficulty": "Mittel",
       "inventory": {
         "straight": 10,
         "elbow": 4
@@ -644,7 +644,7 @@
         }
       ],
       "par": 14,
-      "xp": 700,
+      "xp": 200,
       "hints": [
         "Die obere Route kann nicht durchgehend auf ihrer Startreihe bleiben.",
         "Weiche noch vor der ersten Sperre eine Reihe nach unten aus und kehre vor der nächsten Sperre in die Startreihe zurück.",
@@ -741,7 +741,7 @@
       "id": 15,
       "title": "Die fehlende Reserve",
       "sector": "Routenplanung",
-      "difficulty": "Schwer",
+      "difficulty": "Einfach",
       "inventory": {
         "straight": 4,
         "elbow": 4
@@ -782,7 +782,7 @@
         }
       ],
       "par": 8,
-      "xp": 740,
+      "xp": 100,
       "hints": [
         "Die Senke liegt drei Reihen tiefer. Nach drei Feldern in der Startreihe blockiert ein Hindernis den geraden Weg.",
         "Steige in zwei Abschnitten ab: einmal um zwei Reihen, später um eine Reihe. Es gibt mehrere gültige Lösungen.",
@@ -843,7 +843,7 @@
       "id": 16,
       "title": "Der versetzte Ausgang",
       "sector": "Routenplanung",
-      "difficulty": "Schwer",
+      "difficulty": "Einfach",
       "inventory": {
         "straight": 5,
         "elbow": 6
@@ -884,7 +884,7 @@
         }
       ],
       "par": 11,
-      "xp": 780,
+      "xp": 100,
       "hints": [
         "Die Senke liegt sechs Reihen höher und wird in der obersten Reihe von links erreicht.",
         "Der Weg ist eine Treppe aus Rechts- und Aufwärtsabschnitten. Hindernisse unten und in der Mitte zwingen zu Richtungswechseln.",
@@ -963,7 +963,7 @@
       "id": 17,
       "title": "Der Zickzack-Weg",
       "sector": "Routenplanung",
-      "difficulty": "Schwer",
+      "difficulty": "Mittel",
       "inventory": {
         "straight": 6,
         "elbow": 6
@@ -1024,7 +1024,7 @@
         }
       ],
       "par": 12,
-      "xp": 820,
+      "xp": 200,
       "hints": [
         "Die Senke nimmt den Fluss von rechts auf. Er muss also über die letzte Spalte in das untere rechte Eck gelangen.",
         "Die Hindernisse bilden einen Zickzack. Du kannst früh nach unten abbiegen oder zuerst in der obersten Reihe weiterlaufen – beide Wege münden in dasselbe Endstück.",
@@ -1110,7 +1110,7 @@
       "id": 18,
       "title": "Sprung über die Sperrzone",
       "sector": "Raumversetzung",
-      "difficulty": "Mittel",
+      "difficulty": "Einfach",
       "inventory": {
         "straight": 5,
         "elbow": 2
@@ -1163,7 +1163,7 @@
         }
       ],
       "par": 7,
-      "xp": 880,
+      "xp": 100,
       "hints": [
         "Die Sperrwand trennt Quelle und Senke vollständig. Nur das fest eingebaute Portalpaar verbindet beide Seiten.",
         "Der Strom verlässt das zweite Portal in derselben Richtung, in der er das erste betreten hat. Überlege zuerst, in welche Richtung er hinter der Wand weiterlaufen muss.",
@@ -1231,7 +1231,7 @@
       "id": 19,
       "title": "Zwei Portale, zwei Ströme",
       "sector": "Portalnetzwerk",
-      "difficulty": "Schwer",
+      "difficulty": "Einfach",
       "inventory": {
         "straight": 6,
         "elbow": 4
@@ -1300,7 +1300,7 @@
         }
       ],
       "par": 10,
-      "xp": 930,
+      "xp": 100,
       "hints": [
         "Die Portale sind fest eingebaut. Tritt der Fluss in ein Portal ein, kommt er am Portal mit derselben Nummer heraus und läuft in derselben Richtung weiter.",
         "Die cyanfarbene Leitung muss Portal 2 von unten betreten, damit sie am Gegenstück nach oben austritt.",
@@ -1396,7 +1396,7 @@
       "id": 20,
       "title": "Die doppelte Schaltmission",
       "sector": "Schaltlogik",
-      "difficulty": "Experte",
+      "difficulty": "Einfach",
       "inventory": {
         "straight": 12,
         "elbow": 1,
@@ -1473,7 +1473,7 @@
         }
       ],
       "par": 14,
-      "xp": 1000,
+      "xp": 100,
       "boardVersion": 1,
       "hints": [
         "Beide Leitungen müssen in jeder Prüfphase funktionieren. Die Geraden sind knapp bemessen – ein Umweg ist nicht drin.",

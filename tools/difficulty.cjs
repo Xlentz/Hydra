@@ -1,4 +1,5 @@
-// Schwierigkeit einstufen und Level innerhalb ihrer Gruppe nach Schwierigkeit sortieren (V2.11.0).
+// Schwierigkeits-Kennzahl (score) für tools/tiers.cjs. Historisch (V2.11.0): Level innerhalb ihrer Kapitelgruppe sortieren.
+// Seit V2.12.0 bestimmt levels/tiers.json Stufe und Reihenfolge; das Sortieren unten nicht mehr ausführen.
 // Hilfswerkzeug, nicht Teil des Builds.   node tools/difficulty.cjs [--write]
 // Kennzahl: log10(Suchaufwand des Solvers) + 0,05 × Teile + 0,35 × (Farben − 1) + 0,15 × Mechaniken
 //   (Splitter je 1, Weichenprüfung 2, festes Portalpaar je 1).
@@ -17,6 +18,8 @@ function score(l) {
   const mech = (l.inventory.splitter || 0) + (l.inventory.switch ? 2 : 0) + (l.fixedPortals || []).length / 2;
   return Math.log10(Math.max(1, r.nodes)) + 0.05 * l.par + 0.35 * (l.sources.length - 1) + 0.15 * mech;
 }
+module.exports = { score };
+if (require.main === module) {
 const files = fs.readdirSync(dir).filter(f => /^pack-\d+/.test(f)).sort();
 const packs = files.map(f => ({ f, p: JSON.parse(fs.readFileSync(path.join(dir, f))) }));
 const byId = new Map(); for (const { p } of packs) for (const l of p.levels) byId.set(l.id, l);
@@ -39,3 +42,4 @@ for (const { p } of packs) p.levels = p.levels.map(l => { const { solution, ...r
 console.log(`${moved.length} Level verschoben: ${moved.join(', ')}`);
 if (process.argv.includes('--write')) for (const { f, p } of packs) fs.writeFileSync(path.join(dir, f), JSON.stringify(p, null, 2) + '\n');
 else console.log('(Probelauf – mit --write schreiben)');
+}

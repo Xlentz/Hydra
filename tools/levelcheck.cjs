@@ -1,5 +1,5 @@
 // Qualitätsprüfung aller Level.  node tools/levelcheck.cjs [--id 17] [--quiet]
-// Fehler (Exit-Code 1): ungültige Daten, Referenzlösung scheitert, Inventar != Referenz, Hinweis-Regeln, XP-Kurve.
+// Fehler (Exit-Code 1): ungültige Daten, Referenzlösung scheitert, Inventar != Referenz, Hinweis-Regeln, Stufen (levels/tiers.json).
 // Warnungen: kürzere Lösungen als die Referenz, viele alternative Lösungen, nicht prüfbare Mechaniken.
 const path = require('path');
 const root = path.join(__dirname, '..');
@@ -73,7 +73,17 @@ for (const level of list) {
 }
 // Kampagnen-weite Regeln
 if (!onlyId) {
-  for (let i = 1; i < L.length; i++) if (!(L[i].xp > L[i - 1].xp)) { errors++; rows.push({ level: L[i], err: [`XP (${L[i].xp}) nicht höher als bei Level ${L[i - 1].id} (${L[i - 1].xp}).`], warn: [], info: [] }); }
+  // Stufen (V2.12.0): jedes Level in genau einer Stufe, XP und Schwierigkeit wie die Stufe (levels/tiers.json)
+  const T = globalThis.HydraTiers, inTier = new Map();
+  if (!T || !Array.isArray(T.tiers)) { errors++; console.log('FEHLER: HydraTiers fehlt (levels/tiers.json).'); }
+  else {
+    for (const t of T.tiers) for (const id of t.ids) inTier.set(id, (inTier.get(id) || []).concat(t));
+    for (const l of L) {
+      const ts = inTier.get(l.id) || [];
+      if (ts.length !== 1) { errors++; rows.push({ level: l, err: [`steht in ${ts.length} Stufen (erwartet: genau 1).`], warn: [], info: [] }); }
+      else if (l.xp !== ts[0].xp || l.difficulty !== ts[0].title) { errors++; rows.push({ level: l, err: [`XP/Schwierigkeit passen nicht zur Stufe „${ts[0].title}“.`], warn: [], info: [] }); }
+    }
+  }
   const titles = new Map(); for (const l of L) { if (titles.has(l.title)) { warnings++; rows.push({ level: l, err: [], warn: [`Titel doppelt mit Level ${titles.get(l.title)}.`], info: [] }); } titles.set(l.title, l.id); }
 }
 for (const r of rows) {

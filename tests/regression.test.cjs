@@ -58,8 +58,7 @@ for (const l of L) {
   }
 }
 assert.ok(!/Jede Route benötigt vor und nach dem Portal eine Gerade/.test(lvl(19).hints.join(' ')));
-// C5: XP streng ansteigend
-for (let i = 1; i < L.length; i++) assert.ok(L[i].xp > L[i - 1].xp, `XP-Kurve bricht bei Level ${L[i].id}`);
+// C5 (seit V2.12.0): XP je Stufe statt streng steigender Kurve; geprüft in tests/tiers.test.cjs und im Levelcheck.
 // Struktur: CSS-Quelle, Service Worker, Versionen
 const html = fs.readFileSync('index.html', 'utf8'), app = fs.readFileSync('src/app.js', 'utf8'), pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
 assert.ok(/<link rel="stylesheet" href="styles\.css(\?v=[0-9a-f]+)?">/.test(html) && !/<style>[^<]*\.pipe/.test(html), 'styles.css ist die einzige CSS-Quelle');

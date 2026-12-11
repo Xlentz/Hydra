@@ -11,7 +11,7 @@ Diese Datei richtet sich an Claude (Claude Code) und an alle, die am Projekt wei
 ## Was ist Hydra-Logic?
 Ein Rohr-Puzzle über gerichtete Energieflüsse. Quellen senden Strom in eine Richtung, der Spieler legt Bauteile aus einem begrenzten Level-Inventar, bis jede Quelle ihre gleichfarbigen Senken erreicht. Reines HTML/CSS/JavaScript, **keine externen Bibliotheken, keine Build-Abhängigkeiten** außer Node.js für Build und Tests.
 
-Stand: **V2.11.2**, 150 Level in 9 Kapiteln (Level 26–150 generiert, Abnahme auf dem iPhone ausstehend). Ziel: schrittweiser Ausbau auf **bis zu 200 Level** (siehe `docs/ROADMAP.md`).
+Stand: **V2.12.0**, 150 Level in 9 Kapiteln (Level 26–150 generiert, Abnahme auf dem iPhone ausstehend). Ziel: schrittweiser Ausbau auf **bis zu 200 Level** (siehe `docs/ROADMAP.md`).
 
 ## Befehle
 | Befehl | Zweck |
@@ -30,7 +30,8 @@ Stand: **V2.11.2**, 150 Level in 9 Kapiteln (Level 26–150 generiert, Abnahme a
 - `styles.css` – einzige CSS-Quelle
 - `src/engine.js` – Spiellogik ohne DOM (`window.HydraEngine`): `PIECES`, `DIR`, `validateLevel`, `simulate`, `suggestPlacement`, `solutionMap`, `withFixed`, `findSwitch`, `switchDirections`
 - `src/app.js` – Oberfläche (eine IIFE, Rendering über Template-Strings; Ansichten `home`, `levels`, `game`, `profile`, `settings`). Achtung: Die lokale Variable `history` ist der Rückgängig-Verlauf – Browser-History immer als `window.history` ansprechen. Direktaufruf `index.html?level=N`.
-- `levels/pack-NN-name.json` – Level-Pakete, ein Kapitel pro Datei
+- `levels/pack-NN-name.json` – Level-Pakete, ein Kapitel (Thema) pro Datei
+- `levels/tiers.json` – Stufen und Reihenfolge in der Missionsübersicht
 - `sw.js`, `manifest.json`, `assets/` (App-Icons, `hydra-logo.svg`; Quelldateien des Logos in `docs/icon/`)
 
 **Generiert (nie von Hand ändern, `npm run build`):**
@@ -39,7 +40,7 @@ Stand: **V2.11.2**, 150 Level in 9 Kapiteln (Level 26–150 generiert, Abnahme a
 - Versionsmarken in `index.html`
 - `Hydra-Logic_V<Version>_Standalone.html` – Einzeldatei mit allem eingebettet
 
-**Werkzeuge:** `tools/build.cjs`, `tools/levelcheck.cjs`, `tools/levelgen.cjs` (älterer Zufallsgenerator, nur Splitter), `tools/levelgen2.cjs` (konstruktiver Generator: baut erst die Lösung, dann Hindernisse bis zur Eindeutigkeit; Splitter, Weichenprüfung, feste Portale), `tools/campaign.cjs` (Kampagnenplan Level 26–150, erzeugt Level und Entwurfstexte; `write` nicht mehr ausführen, siehe LEVEL-AUTHORING), `tools/intro.cjs` (Einführungslevel), `tools/difficulty.cjs` (Schwierigkeit einstufen und sortieren), `tools/solver.cjs` (zählt Lösungen inkl. Weiche, Splitter, feste Portale; nicht: vom Spieler gesetzte Portale)
+**Werkzeuge:** `tools/build.cjs`, `tools/levelcheck.cjs`, `tools/levelgen.cjs` (älterer Zufallsgenerator, nur Splitter), `tools/levelgen2.cjs` (konstruktiver Generator: baut erst die Lösung, dann Hindernisse bis zur Eindeutigkeit; Splitter, Weichenprüfung, feste Portale), `tools/campaign.cjs` (Kampagnenplan Level 26–150, erzeugt Level und Entwurfstexte; `write` nicht mehr ausführen, siehe LEVEL-AUTHORING), `tools/intro.cjs` (Einführungslevel), `tools/difficulty.cjs` (Schwierigkeits-Kennzahl), `tools/tiers.cjs` (Stufen zuordnen, neue Level anhängen, difficulty/xp synchronisieren), `tools/solver.cjs` (zählt Lösungen inkl. Weiche, Splitter, feste Portale; nicht: vom Spieler gesetzte Portale)
 **Tests:** `tests/*.test.cjs` (Node), `tests/e2e_ui.py`, `tests/e2e_update.py` (Playwright)
 **Doku:** `docs/LEVEL-AUTHORING.md` (Levelformat), `docs/ROADMAP.md` (offene Punkte), `docs/changelog/`, `docs/testprotokolle/`
 
@@ -49,13 +50,13 @@ Stand: **V2.11.2**, 150 Level in 9 Kapiteln (Level 26–150 generiert, Abnahme a
 - Jede Quelle muss **alle** Senken mit ihrer Kennung erreichen (Ausnahme: Weichenphase). Zwei Farben dürfen kein Rohr und kein Portal teilen.
 - Die Weiche darf auf jedem Feld stehen, der Strom muss aber durch sie laufen (`findSwitch`, seit V2.7.2).
 - Sterne: 3 ohne Hinweis und mit höchstens 3 Fehlversuchen; je ein Stern Abzug für Hinweis bzw. mehr Fehlversuche.
-- Missionen werden nacheinander freigeschaltet; Einstellung „Alle Missionen freischalten“ hebt das auf.
+- **Stufen** (seit V2.12.0, `levels/tiers.json`): Einfach, Mittel, Schwer, Experte. In jeder Stufe wird Mission für Mission freigeschaltet, die nächste Stufe nach 10 gelösten Missionen der vorherigen. Angezeigt wird „Stufe Position“ (z. B. „Mittel 7“), gespeichert wird weiter nach Level-ID. Einstellung „Alle Missionen freischalten“ hebt die Sperren auf.
 - Spielstand in `localStorage` unter `hydra-logic-v2-save`: `{version:2, xp, levels:{<id>:{completed, stars, bestPieces, board, boardVersion?, switchVerifiedBranches?}}, settings:{reducedMotion, sound, autoConnect, unlockAll}}`. Export/Import in den Einstellungen.
 - Wird ein veröffentlichtes Level geändert, `boardVersion` erhöhen: Gespeicherte Bretter werden verworfen, Abschluss und Sterne bleiben.
 
 ## Verbindliche Regeln
 1. **Spielstände nie brechen.** Änderungen am Speicherformat brauchen eine Migration und einen Test.
-2. **Level-IDs** laufen lückenlos ab 1; veröffentlichte Level nicht umnummerieren. XP steigen streng an.
+2. **Level-IDs** laufen lückenlos ab 1; veröffentlichte Level nicht umnummerieren. XP und Schwierigkeit folgen der Stufe (`tools/tiers.cjs sync`). Neue Level nur **ans Ende** einer Stufe (`tools/tiers.cjs add`).
 3. Neue Level: Format und Textregeln in `docs/LEVEL-AUTHORING.md`. Keine Koordinaten in Hinweisen, keine Platzhalter, höchstens 9 Spalten (besser 8, damit Felder ≥ 44 px bleiben). Mit dem Solver entwerfen; Ziel 1–3 Lösungen.
 4. **Offline und Einzeldatei bleiben lauffähig:** keine CDN-Bibliotheken, keine externen Schriften, keine Netzabhängigkeit zur Laufzeit.
 5. **Veröffentlichung:** Online-Version = **GitHub Pages aus `main`**. Ablauf: `npm run build`, `npm test` grün, Stand nach `main` bringen (nur mit Zustimmung des Projektinhabers). Bei Upload von Hand auf einen anderen Server: **`version.json` zuletzt**. Die installierte App erkennt neue Build-Kennungen und lädt selbst neu (beim Start, bei Rückkehr in die App, bei wieder vorhandenem Netz, alle 15 Minuten; während einer Mission erst beim Verlassen).
