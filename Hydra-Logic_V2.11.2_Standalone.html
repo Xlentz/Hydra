@@ -699,7 +699,7 @@ root.HydraChapters = Object.freeze([{"chapter":1,"title":"Grundlagen","from":1,"
 </script>
 <script>
 // GENERIERT durch tools/build.cjs – nicht von Hand bearbeiten.
-(function(root){root.HydraBuild=Object.freeze({"version":"2.11.1","build":"b1cc63d0f6"});})(typeof window !== "undefined" ? window : globalThis);
+(function(root){root.HydraBuild=Object.freeze({"version":"2.11.2","build":"ce5ad26e71"});})(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
 (function(){
@@ -798,7 +798,7 @@ function homeHTML(){
  <div class="home-progress" aria-label="Kampagnenfortschritt"><div class="home-progress-head"><span>KAMPAGNENFORTSCHRITT</span><b>${progress}%</b></div><div class="home-progress-track"><i style="width:${progress}%"></i></div></div>
  <div class="home-stats"><div><strong>${allCompleted()}<small>/${Levels.length}</small></strong><span>Level gelöst</span></div><div><strong>${saveData.xp.toLocaleString("de-DE")}</strong><span>Erfahrungspunkte</span></div><div><strong>${progress}%</strong><span>Fortschritt</span></div></div>
  <div class="menu-grid"><button class="menu-card" data-nav="levels"><span class="menu-icon">▦</span><strong>Level auswählen</strong><small>${Levels.length} Missionen verfügbar</small></button><button class="menu-card" data-nav="profile"><span class="menu-icon">◈</span><strong>Dein Fortschritt</strong><small>XP und Erfolge</small></button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.11.1</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.11.2</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -896,7 +896,7 @@ function routeSegment(index){if(!lastResult)return null;for(const r of lastResul
 function coordsFor(dir){return [[50,0],[100,50],[50,100],[0,50]][dir]}
 function pipeBasePath(type,rotation,id,active,piece={}){
  const d=type==="straight"?"M0 50H100":type==="switch"||type==="splitter"?"M0 50H50 M50 50V0 M50 50H100":"M50 0V29Q50 50 71 50H100";
- const switchMarks=(type==="switch"||type==="splitter")?`<g transform="rotate(${rotation*90} 50 50)"><circle cx="50" cy="50" r="8" fill="#0a1a30" stroke="#d7e8f7" stroke-width="3"/><path d="M50 50L${piece.branch===1?"50 8":"92 50"}" stroke="#19e5ff" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="8" r="4" fill="${piece.branch===1?"#19e5ff":"#536d86"}"/><circle cx="92" cy="50" r="4" fill="${piece.branch===0?"#19e5ff":"#536d86"}"/></g>`:"";
+ const switchMarks=(type==="switch"||type==="splitter")?`<g transform="rotate(${rotation*90} 50 50)"><circle cx="50" cy="50" r="8" fill="#0a1a30" stroke="#d7e8f7" stroke-width="3"/>${type==="switch"?`<path d="M50 50L${piece.branch===1?"50 8":"92 50"}" stroke="#19e5ff" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="8" r="4" fill="${piece.branch===1?"#19e5ff":"#536d86"}"/><circle cx="92" cy="50" r="4" fill="${piece.branch===0?"#19e5ff":"#536d86"}"/>`:""}</g>`:"";
  // Ein Renderer für alle Rohrformen: Schatten, Mantel, Körper, Glanz, Kanal. Bei Gerade und Bogen leuchtet der Kanal im Fluss.
  const channel=active&&(type==="straight"||type==="elbow")?"var(--flow)":"#091421";
  return `<g class="pipe-body" transform="rotate(${rotation*90} 50 50)"><path class="pipe-metal-shadow" d="${d}"/><path class="pipe-rim" d="${d}"/><path class="pipe-metal" d="${d}"/><path class="pipe-sheen" d="${d}"/><path class="pipe-inner" d="${d}" style="stroke:${channel}"/></g>${switchMarks}`;
@@ -919,7 +919,7 @@ function portalSVG(piece,seg,index){
  }
  return `<svg class="pipe-svg portal-svg ${active?"flowing":""}" viewBox="0 0 100 100" style="--pair:${c}"><defs><radialGradient id="${gid}"><stop offset="0" stop-color="${c}" stop-opacity=".6"/><stop offset=".6" stop-color="${c}" stop-opacity=".14"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>${bolts}<circle cx="50" cy="50" r="35" fill="#06182c" stroke="#24405f" stroke-width="2"/><circle cx="50" cy="50" r="33" fill="url(#${gid})"/>${stub}<circle cx="50" cy="50" r="31" fill="none" stroke="${c}" stroke-width="5"/><g class="portal-swirl"><path d="M50 27A23 23 0 0 1 73 50" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".85"/><path d="M50 73A23 23 0 0 1 27 50" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".85"/></g><circle cx="50" cy="50" r="14" fill="#051222" stroke="${c}" stroke-width="1.5" opacity=".95"/><text x="50" y="57.5" text-anchor="middle" font-size="20" font-weight="900" fill="#ffffff">${lbl}</text></svg>`;
 }
-// Splitter/Weiche (V2.11.1): Pfeile zeigen Eingang und Ausgänge. Grundstellung: Eingang Westen, Ausgänge Osten (geradeaus)
+// Splitter/Weiche (V2.11.2): Pfeile zeigen Eingang und Ausgänge. Grundstellung: Eingang Westen, Ausgänge Osten (geradeaus)
 // und Norden (links). Bei der Weiche ist der nicht gewählte Ausgang abgeblendet.
 function forkArrows(piece){const sw=piece.type==="switch",on=b=>!sw||(piece.branch===1?1:0)===b?1:.28;
  return `<g class="fork-arrows" transform="rotate(${piece.rotation*90} 50 50)" fill="#eafcff" stroke="#06121f" stroke-width="1.5" stroke-linejoin="round"><path d="M3 41L17 50L3 59Z"/><path d="M83 40L98 50L83 60Z" opacity="${on(0)}"/><path d="M40 17L50 2L60 17Z" opacity="${on(1)}"/></g>`}

@@ -1,7 +1,7 @@
 {
-  "name": "Hydra-Logic V2.11.1",
+  "name": "Hydra-Logic V2.11.2",
   "short_name": "Hydra-Logic",
-  "description": "Hydra-Logic V2.11.1 – 150 Level, begrenztes Level-Inventar, Splitter, Portale, Zwei-Phasen-Weiche und intelligente Rohrplatzierung",
+  "description": "Hydra-Logic V2.11.2 – 150 Level, begrenztes Level-Inventar, Splitter, Portale, Zwei-Phasen-Weiche und intelligente Rohrplatzierung",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

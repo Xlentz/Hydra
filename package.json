@@ -1,6 +1,6 @@
 {
   "name": "hydra-logic",
-  "version": "2.11.1",
+  "version": "2.11.2",
   "private": true,
   "description": "Hydra-Logic – Rohr-Puzzle über gerichtete Energieflüsse (PWA, iPhone-optimiert)",
   "scripts": {

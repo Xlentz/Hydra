@@ -1,4 +1,4 @@
-# Roadmap und offene Punkte (Stand V2.11.1)
+# Roadmap und offene Punkte (Stand V2.11.2)
 
 ## Empfohlene Reihenfolge
 1. **Abnahme Level 21–150 auf dem iPhone** durch den Projektinhaber. Level 26–150 wurden in V2.9.0 automatisch erzeugt (auf Wunsch über Nacht, ohne Abnahme je Block). Zu prüfen: Schwierigkeitskurve, Spaß, Verständlichkeit der Entwurfstexte (Titel, Beschreibung, Hinweise). Rückmeldungen je Level oder Kapitel; Änderungen an Texten von Hand in den Paketen, danach nicht mehr `campaign.cjs write` ausführen.
@@ -37,6 +37,7 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 - V2.9.0: Level 26–150 (Kapitel 3 Rest bis 9) mit konstruktivem Generator, alle eindeutig lösbar; lange Leveltitel umbrechen nicht mehr
 - V2.11.0: 14 Einführungslevel (Kapitel- und Mechanikanfänge), Schwierigkeit neu eingestuft und sortiert
 - V2.11.1: Splitter und Weiche zeigen Eingang und Ausgänge mit Pfeilen (Weiche: gewählter Ausgang hell), neues Bauteilsymbol
+- V2.11.2: Splitter ohne Schaltstrich (nur Weiche zeigt die Stellung)
 - V2.10.0: Fluss-Vorschau, Stutzen-Pfeile an Quelle/Senke, verständlichere Fehlermeldungen
 - V2.9.2: Brett passt sich der Bildschirmhöhe an (kein Scrollen auf dem iPhone), Test `test:play` löst alle Level per Antippen
 - V2.9.1: neues App-Icon (iOS, Android, Favicon) und Logo auf dem Startbildschirm

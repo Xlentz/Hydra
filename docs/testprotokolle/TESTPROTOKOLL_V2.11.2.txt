@@ -1,0 +1,6 @@
+Hydra-Logic V2.11.2 – Testprotokoll
+
+npm test: alle Gruppen PASS.
+DOM-Prüfung Level 21: Splitter enthält Mittelring und drei Pfeile, keinen cyanfarbenen Schaltstrich. Screenshot geprüft.
+E2E-Browsertest index.html: ALLE E2E-CHECKS BESTANDEN. Standalone nicht erneut (gleicher Code, Build-Test grün).
+Nicht geprüft: echtes iPhone.
