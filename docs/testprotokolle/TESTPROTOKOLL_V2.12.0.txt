@@ -4,6 +4,8 @@ npm test: alle Gruppen PASS (neu: tiers.test.cjs – Stufen vollständig, XP/Sch
   „Einfach“, Freischaltung je Stufe, alter Spielstand 1–30 bleibt offen). Levelcheck: 150 Level, 0 Fehler, 1 Warnung (Level 16).
 Browser-Prüfung Missionsübersicht (Spielstand 1–21 gelöst): Einfach 18/33 offen, Mittel 3/28 offen, Schwer und Experte mit
   Schloss; „Mission starten“ führt zu „Einfach 19“. Screenshot geprüft, keine Konsolenfehler.
-E2E-Browsertest (index.html und Standalone) und Update-Test: Ergebnis wird nachgetragen.
+E2E-Browsertest (index.html und Standalone): ALLE E2E-CHECKS BESTANDEN, neu: Mittel nach 9 Einfach-Missionen gesperrt
+  (Hinweis nennt die Bedingung), nach 10 offen, Kopfzeile „Mittel 1“ / „Einfach 10“, „Nächste Mission“ führt zu „Einfach 12“.
+Update-Test: ALLE UPDATE-CHECKS BESTANDEN.
 test:play nicht erneut ausgeführt: Bretter und Lösungen unverändert, nur difficulty/xp und Reihenfolge der Anzeige.
 Nicht geprüft: echtes iPhone.
