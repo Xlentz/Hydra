@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.12.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.13.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'

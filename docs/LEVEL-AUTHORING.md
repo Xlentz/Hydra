@@ -62,6 +62,7 @@ Wird ein veröffentlichtes Level neu erzeugt, gilt die `boardVersion`-Regel aus 
 - `levels/tiers.json` ordnet jedes Level genau einer Stufe zu (Einfach, Mittel, Schwer, Experte) und legt die Spielreihenfolge darin fest. Die Missionsübersicht zeigt die Stufen; die Level-ID bleibt Schlüssel im Spielstand.
 - **Neue Level** bekommen die nächste freie ID (neues Paket, z. B. `pack-10-…json`, Kapiteltitel z. B. „Neue Missionen Januar 2027“) und werden mit `node tools/tiers.cjs add <id> <Stufe>` **ans Ende** einer Stufe gesetzt. Nicht mitten in eine Stufe einfügen: Freigeschaltet ist in einer Stufe jede Position ≤ Zahl der gelösten Missionen, Einfügen würde die Reihenfolge für laufende Spielstände verschieben (nichts Gelöstes wird gesperrt, aber die Nummern „Mittel 7“ ändern sich).
 - Stufe wählen nach `score` aus `tools/difficulty.cjs` (Erstzuordnung: < 4 Einfach, < 6,5 Mittel, < 8 Schwer, sonst Experte) und nach Spielgefühl.
+- Vorlage für eine Erweiterung: `tools/expansion.cjs` (V2.13.0) – je ID Stufe, Brett, Farben/Mechaniken festlegen (`SLOTS`), `gen` erzeugt Kandidaten mit genau einer Lösung im Kennzahl-Band der Stufe, `show` zeigt sie, `apply` schreibt das Paket und hängt die IDs an die Stufen. Level mit zwei Splittern sind teuer: kleinere Bretter oder `TRIES`/`MAXNODES` (Umgebungsvariablen) senken.
 - `node tools/tiers.cjs sync` schreibt `difficulty` und `xp` aus `tiers.json` in die Pakete; Build und Levelcheck brechen bei Abweichung ab.
 
 ### Einführungslevel und Schwierigkeit (V2.11.0, historisch)

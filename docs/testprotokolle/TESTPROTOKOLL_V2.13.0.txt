@@ -1,0 +1,9 @@
+Hydra-Logic V2.13.0 – Testprotokoll
+
+npm test: alle Gruppen PASS. Levelcheck: 174 Level, 0 Fehler, 1 Warnung (Level 16, unverändert);
+  alle 24 neuen Level mit genau 1 Lösung (Solver), Referenzlösung gültig, Inventar = Referenz.
+test:play (Level 151–174, vom leeren Brett per Antippen gelöst): ALLE SPIEL-CHECKS BESTANDEN (24 Level).
+Screenshots geprüft (390 x 844): Level 151 (6 x 6, Feld 52 px), 165 (7 x 7, 51 px), 172 (8 x 8, 44 px), jeweils Seitenhöhe
+  844 px (kein Scrollen); Missionsübersicht: neue Level am Ende von „Mittel“ (29–40).
+E2E-Browsertest und Update-Test: Ergebnis siehe unten.
+Nicht geprüft: echtes iPhone; ob sich die neuen Level wie „Mittel“ bzw. „Schwer“ anfühlen (Abnahme durch den Projektinhaber).

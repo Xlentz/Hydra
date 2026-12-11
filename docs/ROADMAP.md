@@ -1,4 +1,4 @@
-# Roadmap und offene Punkte (Stand V2.12.0)
+# Roadmap und offene Punkte (Stand V2.13.0)
 
 ## Empfohlene Reihenfolge
 1. **Abnahme Level 21–150 auf dem iPhone** durch den Projektinhaber. Level 26–150 wurden in V2.9.0 automatisch erzeugt (auf Wunsch über Nacht, ohne Abnahme je Block). Zu prüfen: Schwierigkeitskurve, Spaß, Verständlichkeit der Entwurfstexte (Titel, Beschreibung, Hinweise). Rückmeldungen je Level oder Kapitel; Änderungen an Texten von Hand in den Paketen, danach nicht mehr `campaign.cjs write` ausführen.
@@ -8,7 +8,7 @@
 Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Schaltwerke (61–80), 6 Portalnetz (81–100), 7 Lastverteilung (101–120), 8 Leitwarte (121–140), 9 Hochspannung (141–150). Keine vom Spieler gesetzten Portale (Entscheidung vom 09.12.2026).
 
 ## Weitere offene Punkte
-- **Rückmeldung Stichproben (10.12.2026, Zoomen behoben in V2.9.2):** Die gespielten Versuche in Level 26, 45, 85, 105, 125 scheiterten an Regeln, nicht an Fehlern der Level (alle 150 Level sind per Antippen lösbar, `test:play`). Häufige Stolpersteine: Portal gibt in Eintrittsrichtung aus; Splitter/Weiche verzweigen nur geradeaus und nach links; Senken müssen von der Seite ihres Einlasses erreicht werden; Quelle und Senke sehen sich ähnlich. In V2.10.0 umgesetzt: Fluss-Vorschau (Pfeil vor jedem offenen Leitungsende), Pfeile an Quell- und Senkenstutzen, klarere Fehlermeldungen. V2.11.0: 14 Einführungslevel, Schwierigkeit neu eingestuft und innerhalb der Gruppen sortiert. V2.11.1: Splitter und Weiche zeigen Eingang und beide Ausgänge mit Pfeilen (Rückmeldung Level 21). Entschieden (11.12.2026): Splitter/Weiche werden **nicht** spiegelbar. Aufbau auf Stufen umgestellt (V2.12.0). **Offen – Schritt 2:** 20–30 neue Level der Stufen Mittel und Schwer, vor allem mit den Mechaniken der Kapitel 7–9 (drei Farben, Kombinationen), ans Ende der Stufen. Hintergrund: In Kapitel 7–9 folgte auf die Einführung sofort „Experte“ – bei Bedarf weitere Brückenlevel (Mittel/Schwer) einsetzen.
+- **Rückmeldung Stichproben (10.12.2026, Zoomen behoben in V2.9.2):** Die gespielten Versuche in Level 26, 45, 85, 105, 125 scheiterten an Regeln, nicht an Fehlern der Level (alle 150 Level sind per Antippen lösbar, `test:play`). Häufige Stolpersteine: Portal gibt in Eintrittsrichtung aus; Splitter/Weiche verzweigen nur geradeaus und nach links; Senken müssen von der Seite ihres Einlasses erreicht werden; Quelle und Senke sehen sich ähnlich. In V2.10.0 umgesetzt: Fluss-Vorschau (Pfeil vor jedem offenen Leitungsende), Pfeile an Quell- und Senkenstutzen, klarere Fehlermeldungen. V2.11.0: 14 Einführungslevel, Schwierigkeit neu eingestuft und innerhalb der Gruppen sortiert. V2.11.1: Splitter und Weiche zeigen Eingang und beide Ausgänge mit Pfeilen (Rückmeldung Level 21). Entschieden (11.12.2026): Splitter/Weiche werden **nicht** spiegelbar. Aufbau auf Stufen umgestellt (V2.12.0). Schritt 2 erledigt in V2.13.0: 24 neue Level (151–174, Mittel 29–40 und Schwer 54–65). Abnahme auf dem iPhone ausstehend. Hintergrund: In Kapitel 7–9 folgte auf die Einführung sofort „Experte“ – bei Bedarf weitere Brückenlevel (Mittel/Schwer) einsetzen.
 - **Feldgröße auf dem iPhone:** Durch die Höhenanpassung werden 8 × 8-Felder in der installierten App etwa 35 px groß (< 44 px).
 - **Feldgröße:** 9-spaltige Level (19, 20) haben bei 390 px Breite etwa 39 px große Felder (< 44 px). Neue Level möglichst mit höchstens 8 Spalten.
 - **Level 16** hat 16 Lösungen (Levelcheck-Warnung); die Hinweise sind bewusst allgemein gehalten. Optional neu gestalten.
@@ -39,6 +39,7 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 - V2.11.1: Splitter und Weiche zeigen Eingang und Ausgänge mit Pfeilen (Weiche: gewählter Ausgang hell), neues Bauteilsymbol
 - V2.11.2: Splitter ohne Schaltstrich (nur Weiche zeigt die Stellung)
 - V2.12.0: Vier Stufen statt Kapitelkette (`levels/tiers.json`), XP je Stufe, neue Level ans Ende jeder Stufe
+- V2.13.0: Erweiterung 1 · Netzverbund, 24 neue Level für Mittel und Schwer (`tools/expansion.cjs`)
 - V2.10.0: Fluss-Vorschau, Stutzen-Pfeile an Quelle/Senke, verständlichere Fehlermeldungen
 - V2.9.2: Brett passt sich der Bildschirmhöhe an (kein Scrollen auf dem iPhone), Test `test:play` löst alle Level per Antippen
 - V2.9.1: neues App-Icon (iOS, Android, Favicon) und Logo auf dem Startbildschirm
