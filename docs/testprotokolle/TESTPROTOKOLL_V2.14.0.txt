@@ -1,0 +1,12 @@
+Hydra-Logic V2.14.0 – Testprotokoll
+
+npm test: alle Gruppen PASS.
+Browser-Prüfung (Playwright, 390 x 844):
+  - Teilen-Menü simuliert (navigator.share): erhält Titel „Hydra-Logic“, Text und Link; über http://127.0.0.1 wird die
+    eigene Adresse ohne index.html und Parameter geteilt, über file:// APP_URL.
+  - Abbruch im Teilen-Menü (AbortError): kein weiterer Dialog.
+  - Ohne Teilen-Menü über file://: Dialog mit markiertem Link.
+  - Screenshots Startbildschirm (Teilen- und Einstellungs-Schaltfläche 44 x 44 px), Dialog, Einstellungen geprüft.
+E2E-Browsertest und Update-Test: Ergebnis siehe unten.
+Nicht geprüft: echtes iPhone (Teilen-Menü von iOS/Safari, auch in der installierten App); ob APP_URL die tatsächliche
+  Adresse der Online-Version ist (GitHub-Pages-Einstellungen von hier nicht abrufbar).

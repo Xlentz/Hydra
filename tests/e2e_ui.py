@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.13.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.14.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -207,6 +207,13 @@ with sync_playwright() as p:
     pg.click('[data-piece="straight"]');pg.click('[data-cell="6"]')
     tips2=pg.evaluate(tipsJs)
     check('Fluss-Vorschau: nach Bogen und Gerade erscheint der Pfeil unter dem Partnerportal (nach Süden)',tips2==['9:Freies Feld, hier fließt Strom nach Süden weiter'],tips2)
+    # V2.14.0: App teilen – Teilen-Menü des Systems (simuliert); ohne Teilen-Menü Dialog mit dem Link
+    pg.goto(URL);pg.wait_for_selector('.home-screen')
+    pg.evaluate("window.__shared=null;navigator.share=async d=>{window.__shared=d}");pg.click('.topbrand [data-share]');pg.wait_for_timeout(200)
+    sh=pg.evaluate("window.__shared")
+    check('App teilen: Teilen-Menü bekommt Titel und Link',bool(sh) and sh['title']=='Hydra-Logic' and sh['url'].startswith('http'),sh)
+    pg.evaluate("navigator.share=undefined");pg.click('.topbrand [data-share]');pg.wait_for_selector('#modalExtra .share-field')
+    check('App teilen ohne Teilen-Menü: Dialog zeigt den Link',pg.input_value('#modalExtra .share-field').startswith('http'),pg.input_value('#modalExtra .share-field'));close()
     check('Keine Konsolenfehler',not errs,errs)
     b.close()
 print('FEHLER:',fails) if fails else print('ALLE E2E-CHECKS BESTANDEN')
