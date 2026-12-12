@@ -11,7 +11,7 @@ Diese Datei richtet sich an Claude (Claude Code) und an alle, die am Projekt wei
 ## Was ist Hydra-Logic?
 Ein Rohr-Puzzle über gerichtete Energieflüsse. Quellen senden Strom in eine Richtung, der Spieler legt Bauteile aus einem begrenzten Level-Inventar, bis jede Quelle ihre gleichfarbigen Senken erreicht. Reines HTML/CSS/JavaScript, **keine externen Bibliotheken, keine Build-Abhängigkeiten** außer Node.js für Build und Tests.
 
-Stand: **V2.14.0**, 174 Level in 10 Kapiteln und 4 Stufen (Level 26–174 generiert). Ziel: schrittweiser Ausbau auf **bis zu 200 Level** (siehe `docs/ROADMAP.md`).
+Stand: **V2.14.1**, 174 Level in 10 Kapiteln und 4 Stufen (Level 26–174 generiert). Ziel: schrittweiser Ausbau auf **bis zu 200 Level** (siehe `docs/ROADMAP.md`).
 
 ## Befehle
 | Befehl | Zweck |

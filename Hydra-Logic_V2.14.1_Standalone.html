@@ -735,7 +735,7 @@ root.HydraTiers = Object.freeze({"openAfter":10,"tiers":[{"key":"einfach","title
 </script>
 <script>
 // GENERIERT durch tools/build.cjs – nicht von Hand bearbeiten.
-(function(root){root.HydraBuild=Object.freeze({"version":"2.14.0","build":"48a817c9f5"});})(typeof window !== "undefined" ? window : globalThis);
+(function(root){root.HydraBuild=Object.freeze({"version":"2.14.1","build":"115055f2ad"});})(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
 (function(){
@@ -834,11 +834,11 @@ function homeHTML(){
  <div class="home-progress" aria-label="Kampagnenfortschritt"><div class="home-progress-head"><span>KAMPAGNENFORTSCHRITT</span><b>${progress}%</b></div><div class="home-progress-track"><i style="width:${progress}%"></i></div></div>
  <div class="home-stats"><div><strong>${allCompleted()}<small>/${Levels.length}</small></strong><span>Level gelöst</span></div><div><strong>${saveData.xp.toLocaleString("de-DE")}</strong><span>Erfahrungspunkte</span></div><div><strong>${progress}%</strong><span>Fortschritt</span></div></div>
  <div class="menu-grid"><button class="menu-card" data-nav="levels"><span class="menu-icon">▦</span><strong>Level auswählen</strong><small>${Levels.length} Missionen verfügbar</small></button><button class="menu-card" data-nav="profile"><span class="menu-icon">◈</span><strong>Dein Fortschritt</strong><small>XP und Erfolge</small></button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.14.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.14.1</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
-// Stufen (V2.14.0): Die Missionsübersicht ordnet die Level nach levels/tiers.json in vier Stufen. Die Level-ID bleibt
+// Stufen (V2.14.1): Die Missionsübersicht ordnet die Level nach levels/tiers.json in vier Stufen. Die Level-ID bleibt
 // Schlüssel im Spielstand; angezeigt wird die Position in der Stufe („Mittel 7“). In jeder Stufe wird Mission für Mission
 // freigeschaltet (Position ≤ Zahl der gelösten Missionen der Stufe), eine Stufe öffnet sich nach openAfter gelösten
 // Missionen der vorherigen (oder wenn in ihr schon etwas gelöst ist). Neue Level kommen ans Ende ihrer Stufe.
@@ -970,7 +970,7 @@ function portalSVG(piece,seg,index){
  }
  return `<svg class="pipe-svg portal-svg ${active?"flowing":""}" viewBox="0 0 100 100" style="--pair:${c}"><defs><radialGradient id="${gid}"><stop offset="0" stop-color="${c}" stop-opacity=".6"/><stop offset=".6" stop-color="${c}" stop-opacity=".14"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>${bolts}<circle cx="50" cy="50" r="35" fill="#06182c" stroke="#24405f" stroke-width="2"/><circle cx="50" cy="50" r="33" fill="url(#${gid})"/>${stub}<circle cx="50" cy="50" r="31" fill="none" stroke="${c}" stroke-width="5"/><g class="portal-swirl"><path d="M50 27A23 23 0 0 1 73 50" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".85"/><path d="M50 73A23 23 0 0 1 27 50" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".85"/></g><circle cx="50" cy="50" r="14" fill="#051222" stroke="${c}" stroke-width="1.5" opacity=".95"/><text x="50" y="57.5" text-anchor="middle" font-size="20" font-weight="900" fill="#ffffff">${lbl}</text></svg>`;
 }
-// Splitter/Weiche (V2.14.0): Pfeile zeigen Eingang und Ausgänge. Grundstellung: Eingang Westen, Ausgänge Osten (geradeaus)
+// Splitter/Weiche (V2.14.1): Pfeile zeigen Eingang und Ausgänge. Grundstellung: Eingang Westen, Ausgänge Osten (geradeaus)
 // und Norden (links). Bei der Weiche ist der nicht gewählte Ausgang abgeblendet.
 function forkArrows(piece){const sw=piece.type==="switch",on=b=>!sw||(piece.branch===1?1:0)===b?1:.28;
  return `<g class="fork-arrows" transform="rotate(${piece.rotation*90} 50 50)" fill="#eafcff" stroke="#06121f" stroke-width="1.5" stroke-linejoin="round"><path d="M3 41L17 50L3 59Z"/><path d="M83 40L98 50L83 60Z" opacity="${on(0)}"/><path d="M40 17L50 2L60 17Z" opacity="${on(1)}"/></g>`}
@@ -990,10 +990,10 @@ function profileHTML(){const r=rankInfo(saveData.xp);
 function settingsHTML(){
  return `<section class="page-screen"><div class="page-head"><button class="back-btn" data-nav="home">←</button><div><div class="eyebrow">SYSTEM</div><h2>Einstellungen</h2></div></div><div class="settings-group"><label class="setting-row"><span><b>Animationen reduzieren</b><small>Weniger Bewegung und Effekte</small></span><input id="reducedMotion" type="checkbox" ${saveData.settings.reducedMotion?"checked":""}></label><label class="setting-row"><span><b>Soundeffekte</b><small>Kurzes Feedback bei Aktionen</small></span><input id="sound" type="checkbox" ${saveData.settings.sound?"checked":""}></label><label class="setting-row"><span><b>Rohre automatisch ausrichten</b><small>Neue Rohre drehen sich passend zu benachbarten offenen Anschlüssen</small></span><input id="autoConnectSetting" type="checkbox" ${saveData.settings.autoConnect?"checked":""}></label><label class="setting-row"><span><b>Alle Missionen freischalten</b><small>Sonst wird in jeder Stufe Mission für Mission frei, die nächste Stufe nach 10 gelösten Missionen</small></span><input id="unlockAll" type="checkbox" ${saveData.settings.unlockAll?"checked":""}></label></div><div class="settings-group"><h3>App teilen</h3><button class="wide-btn" data-share>Link zur App teilen ↗</button><small class="share-url">${esc(shareUrl())}</small></div><div class="settings-group"><h3>Spielstand</h3><button class="wide-btn" id="exportSave">Spielstand exportieren ↓</button><label class="wide-btn file-btn">Spielstand importieren ↑<input id="importSave" type="file" accept="application/json"></label><button class="wide-btn danger" id="resetAll">Gesamten Fortschritt zurücksetzen</button></div>${canUpdate()?`<button class="wide-btn" id="checkUpdate">Nach Update suchen</button>`:""}<p class="bottom-note">Hydra-Logic V${esc(BUILD.version)} · Build ${esc(BUILD.build)}${canUpdate()?" · Updates werden automatisch geladen":" · Einzeldatei ohne automatische Updates"}. Läuft ohne externe Bibliotheken.</p></section>`;
 }
-// App teilen (V2.14.0): Online und als installierte App wird die eigene Adresse geteilt (Ordner der index.html, ohne
+// App teilen (V2.14.1): Online und als installierte App wird die eigene Adresse geteilt (Ordner der index.html, ohne
 // Parameter); die Einzeldatei (file://) hat keine Webadresse und teilt APP_URL. Teilen-Menü des Systems (Web Share API),
 // sonst Zwischenablage, sonst Dialog mit dem Link zum Markieren.
-const APP_URL="https://xlentz.github.io/hydra/";
+const APP_URL="https://xlentz.github.io/Hydra/"; // Adresse laut GitHub-Pages-Deployment (Groß-/Kleinschreibung beachten)
 function shareUrl(){return /^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/[^/]*$/,""):APP_URL}
 async function shareApp(){const url=shareUrl();
  if(navigator.share){try{await navigator.share({title:"Hydra-Logic",text:"Hydra-Logic – ein Rohr-Puzzle über gerichtete Energieflüsse. Im Browser spielbar und als App auf dem Home-Bildschirm installierbar.",url});return}catch(e){if(e&&e.name==="AbortError")return}}

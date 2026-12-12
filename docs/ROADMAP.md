@@ -1,4 +1,4 @@
-# Roadmap und offene Punkte (Stand V2.14.0)
+# Roadmap und offene Punkte (Stand V2.14.1)
 
 ## Empfohlene Reihenfolge
 1. **Abnahme Level 21–150 auf dem iPhone** durch den Projektinhaber. Level 26–150 wurden in V2.9.0 automatisch erzeugt (auf Wunsch über Nacht, ohne Abnahme je Block). Zu prüfen: Schwierigkeitskurve, Spaß, Verständlichkeit der Entwurfstexte (Titel, Beschreibung, Hinweise). Rückmeldungen je Level oder Kapitel; Änderungen an Texten von Hand in den Paketen, danach nicht mehr `campaign.cjs write` ausführen.
@@ -41,6 +41,7 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 - V2.12.0: Vier Stufen statt Kapitelkette (`levels/tiers.json`), XP je Stufe, neue Level ans Ende jeder Stufe
 - V2.13.0: Erweiterung 1 · Netzverbund, 24 neue Level für Mittel und Schwer (`tools/expansion.cjs`)
 - V2.14.0: App teilen (Startbildschirm und Einstellungen)
+- V2.14.1: Link der Einzeldatei korrigiert (…/Hydra/)
 - V2.10.0: Fluss-Vorschau, Stutzen-Pfeile an Quelle/Senke, verständlichere Fehlermeldungen
 - V2.9.2: Brett passt sich der Bildschirmhöhe an (kein Scrollen auf dem iPhone), Test `test:play` löst alle Level per Antippen
 - V2.9.1: neues App-Icon (iOS, Android, Favicon) und Logo auf dem Startbildschirm
