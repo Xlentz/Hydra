@@ -2,5 +2,5 @@ Hydra-Logic V2.14.1 – Testprotokoll
 
 Adresse geprüft: GitHub-API, Deployment-Status der Umgebung „github-pages“ meldet environment_url
   https://xlentz.github.io/Hydra/. Die Seite selbst ist aus der Testumgebung nicht abrufbar.
-npm test: alle Gruppen PASS. E2E-Browsertest Standalone: siehe unten.
+npm test: alle Gruppen PASS. E2E-Browsertest Standalone: ALLE E2E-CHECKS BESTANDEN (Teilen-Dialog zeigt …/Hydra/).
 Nicht geprüft: echtes iPhone.
