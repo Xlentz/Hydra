@@ -7,6 +7,7 @@ Browser-Prüfung (Playwright, 390 x 844):
   - Abbruch im Teilen-Menü (AbortError): kein weiterer Dialog.
   - Ohne Teilen-Menü über file://: Dialog mit markiertem Link.
   - Screenshots Startbildschirm (Teilen- und Einstellungs-Schaltfläche 44 x 44 px), Dialog, Einstellungen geprüft.
-E2E-Browsertest und Update-Test: Ergebnis siehe unten.
+E2E-Browsertest (index.html und Standalone): ALLE E2E-CHECKS BESTANDEN, neu: Teilen-Menü, Zwischenablage, Dialog.
+Update-Test: ALLE UPDATE-CHECKS BESTANDEN.
 Nicht geprüft: echtes iPhone (Teilen-Menü von iOS/Safari, auch in der installierten App); ob APP_URL die tatsächliche
   Adresse der Online-Version ist (GitHub-Pages-Einstellungen von hier nicht abrufbar).
