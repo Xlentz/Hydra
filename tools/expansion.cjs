@@ -70,7 +70,7 @@ const SLOTS = {
   197: [X, 8, 8, [C('A', { switch: true }), C('B'), C('C')], 0, [20, 32]],
   198: [X, 8, 8, [C('A', { forks: 1 }), C('B', { forks: 1 })], 2, [18, 30]],
   199: [X, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 0, [20, 32]],
-  200: [X, 8, 8, [C('A', { forks: 2 }), C('B', { forks: 1 })], 0, [20, 32]]
+  200: [X, 8, 8, [C('A', { forks: 1 }), C('B', { forks: 1 }), C('C')], 0, [20, 32]]
 };
 function gen(id, tries = Number(process.env.TRIES) || 300, keep = 3) {
   const [tier, cols, rows, colors, portals, parts] = SLOTS[id], band = BAND[tier];
