@@ -1,0 +1,13 @@
+Hydra-Logic V2.16.0 – Testprotokoll
+
+npm test: alle Gruppen PASS. Levelcheck: 200 Level, 0 Fehler, 1 Warnung (Level 16, unverändert).
+E2E-Browsertest (index.html und Standalone): ALLE E2E-CHECKS BESTANDEN. Neu:
+  - Geteilter Text enthält den Kurzweg zur Installation („Zum Home-Bildschirm“).
+  - Einstellungen → „Auf den Home-Bildschirm – Anleitung“: Dialog nennt Safari, „Zum Home-Bildschirm“, „Hinzufügen“,
+    Chrome, „App installieren“ und den Export des Spielstands.
+  - Dialog bei 390 x 844 vollständig sichtbar (oben 167 px, unten 699 px); bei 320 x 568 im Bild (18–552 px), Inhalt scrollbar.
+  - „Link teilen“ im Dialog startet das Teilen (ohne Teilen-Menü und Zwischenablage: Dialog mit Link).
+Update-Test: ALLE UPDATE-CHECKS BESTANDEN.
+Screenshots angesehen: Einstellungen (390 x 844, Bereich „App teilen und installieren“), Anleitung bei 390 x 844 und 320 x 568.
+Nicht geprüft: Abläufe auf echten Geräten (iOS/Android-Menübezeichnungen je nach Version); Hinweis „installiert“
+  (display-mode standalone) nur im Code, in Chromium nicht nachgestellt.
