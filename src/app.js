@@ -62,7 +62,7 @@ document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.pre
 // Spielbrett an die tatsächlich verfügbare Höhe anpassen (iPhone: Notch, Home-Leiste, Safari-Leisten).
 // Ist die Seite höher als das Fenster, wird das Brett so weit verkleinert, dass nichts scrollt (höchstens auf 60 %).
 function fitBoard(){const b=$("#board");if(!b||view!=="game")return;b.style.maxWidth="";b.style.marginInline="";
- const fb=$("#gameFeedback"),fbMax=fb?Math.ceil(parseFloat(getComputedStyle(fb).lineHeight)*3+24):0,fbNow=fb?fb.getBoundingClientRect().height:0;
+ const fb=$("#gameFeedback"),fbMax=fb?Math.ceil(parseFloat(getComputedStyle(fb).lineHeight)*2+20):0 /* Meldung höchstens 2 Zeilen (V2.18.0) */,fbNow=fb?fb.getBoundingClientRect().height:0;
  // Unterkante des Inhalts statt scrollHeight (V2.15.0): Ohne Überlauf ist scrollHeight = Fensterhöhe, der freie Raum darunter
  // wurde dann nicht angerechnet und kleine Bretter schrumpften unnötig.
  const app=$("#app"),bottom=app?app.getBoundingClientRect().bottom+window.scrollY:document.documentElement.scrollHeight;
@@ -154,20 +154,18 @@ const ICON={
 };
 function starsHTML(n){return [0,1,2].map(i=>`<span class="gs-star ${i<n?"on":""}">${ICON.star}</span>`).join("")}
 function objectiveChipsHTML(l){
- if(l.switchChallenge)return l.switchChallenge.stages.map((stage,i)=>`<div class="gs-chip" style="--pair:var(--cyan)"><b>${i+1}</b><span>${esc(stage.label)} → ${esc((l.targets.find(t=>t.x===stage.target.x&&t.y===stage.target.y)||{}).label||"Senke")}</span><i data-switch-stage="${stage.branch}">${switchVerified.has(stage.branch)?"✓":"○"}</i></div>`).join("");
- const short=l.sources.length>2;
- return l.sources.map(s=>`<div class="gs-chip" style="--pair:${s.color}"><span class="dot"></span><span>${short?`${esc(s.id)} → ${esc(s.id)}`:`Quelle ${esc(s.id)} → Senke ${esc(s.id)}`}</span></div>`).join("");
+ if(l.switchChallenge)return l.switchChallenge.stages.map((stage,i)=>`<div class="gs-chip" style="--pair:var(--cyan)"><b>${i+1}</b><span title="Stellung ${esc(stage.label)} → ${esc((l.targets.find(t=>t.x===stage.target.x&&t.y===stage.target.y)||{}).label||"Senke")}">${esc(stage.label)}</span><i data-switch-stage="${stage.branch}">${switchVerified.has(stage.branch)?"✓":"○"}</i></div>`).join("");
+ return l.sources.map(s=>`<div class="gs-chip" style="--pair:${s.color}" title="Quelle ${esc(s.id)} → alle Senken ${esc(s.id)}"><span class="dot"></span><span>${esc(s.id)} → ${esc(s.id)}</span></div>`).join("");
 }
 function hintCountLabel(){const n=(currentLevel.hints||[]).length;return `${hintsUsed?Math.min(hintIndex+1,n):0}/${n}`}
 function gameHTML(){
  const l=currentLevel,p=levelProgress(l.id),auto=!!saveData.settings.autoConnect;
  const tools=Object.entries(Engine.PIECES).filter(([type])=>(l.inventory[type]||0)>0).map(([type,pc])=>`<button class="piece-btn ${selectedType===type?"active":""}" data-piece="${type}" ${inventoryRemaining(type)===0?"disabled":""}><span class="piece-preview">${pieceIcon(type)}</span><span class="gs-tile-label">${pc.label} <b data-count="${type}">${inventoryRemaining(type)}/${l.inventory[type]}</b></span></button>`).join("");
  return `<section class="game-screen gs">
- <header class="gs-head"><button class="gs-icon-btn" id="exitGame" aria-label="Zurück zur Missionsübersicht">${ICON.back}</button><div class="gs-title"><div class="gs-kicker">${esc(levelLabel(l.id).toUpperCase())} · ${esc(l.sector.toUpperCase())}</div><h2${l.title.length>20?' class="long"':""} title="${esc(l.title)}">${esc(l.title)}</h2></div><div class="gs-xp">${saveData.xp.toLocaleString("de-DE")} XP</div></header>
- <div class="gs-card">
-  <div class="gs-row"><span class="gs-diff">${esc(l.difficulty.toUpperCase())}</span><span class="gs-stars" aria-label="${p.stars} von 3 Sternen">${starsHTML(p.stars)}</span><button id="autoConnectBtn" class="gs-pill auto-connect ${auto?"on":""}" aria-pressed="${auto}">Auto ${auto?"an":"aus"}</button><button id="infoBtn" class="gs-pill" aria-expanded="false" aria-controls="gameDesc" aria-label="Aufgabe anzeigen">${ICON.info}<span>Aufgabe</span></button></div>
+ <header class="gs-head"><button class="gs-icon-btn" id="exitGame" aria-label="Zurück zur Missionsübersicht">${ICON.back}</button><div class="gs-title"><div class="gs-kicker">${esc(levelLabel(l.id).toUpperCase())} · ${esc(l.sector.toUpperCase())}</div><h2${l.title.length>20?' class="long"':""} title="${esc(l.title)}">${esc(l.title)}</h2></div><div class="gs-side"><div class="gs-xp">${saveData.xp.toLocaleString("de-DE")} XP</div><span class="gs-stars" aria-label="${p.stars} von 3 Sternen">${starsHTML(p.stars)}</span></div></header>
+ <div class="gs-card gs-bar">
+  <div class="gs-row"><div class="gs-chips">${objectiveChipsHTML(l)}</div><button id="autoConnectBtn" class="gs-pill auto-connect ${auto?"on":""}" aria-pressed="${auto}">Auto ${auto?"an":"aus"}</button><button id="infoBtn" class="gs-pill gs-info" aria-expanded="false" aria-controls="gameDesc" aria-label="Aufgabe anzeigen">${ICON.info}</button></div>
   <div class="gs-desc" id="gameDesc" hidden><p>${esc(l.description)}</p>${l.switchChallenge?`<p class="module-help">Weiche: Beide Abgänge müssen vollständig angeschlossen sein. Teste ${l.switchChallenge.stages.map(stage=>esc(stage.label)).join(" und ")} nacheinander. Tippe die Weiche an, um den Abzweig umzuschalten.</p>`:""}</div>
-  <div class="gs-chips">${objectiveChipsHTML(l)}</div>
  </div>
  <div class="board-panel gs-board"><div class="board-header"><span>LEITUNGSRASTER ${l.cols} × ${l.rows}</span><span class="flow-state" id="flowState">● BEREIT</span></div><div class="board" id="board" style="--cols:${l.cols};--rows:${l.rows}" role="group" aria-label="Spielfeld">${boardHTML()}</div></div>
  <div class="game-feedback gs-msg" id="gameFeedback" role="status" aria-live="polite"><b>Aufgabe.</b> ${esc(l.description)}</div>
