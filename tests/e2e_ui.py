@@ -251,7 +251,7 @@ with sync_playwright() as p:
     pg.wait_for_selector('details.level-group[open] .level-list')
     opened=pg.eval_on_selector_all('details.level-group[open]','e=>e.map(x=>x.dataset.tier)')
     check('Start: Stufe antippen öffnet genau diese Stufe',len(opened)==1 and opened[0]==pg.evaluate("HydraTiers.tiers[1].key"),opened)
-    check('Unterseiten: Kopfzeile mit Zurück-Knopf (44 px)',pg.evaluate("(()=>{const b=document.querySelector('.ps-head .back-btn').getBoundingClientRect();return b.width>=44&&b.height>=44})()"))
+    check('Unterseiten: Kopfzeile mit Zurück-Knopf (44 px)',pg.evaluate("(()=>{const c=getComputedStyle(document.querySelector('.ps-head .back-btn'));return parseFloat(c.width)>=44&&parseFloat(c.height)>=44})()"))
     pg.click('.ps-head .back-btn');pg.wait_for_selector('.home-screen')
     pg.click('.hs-rank');pg.wait_for_selector('.profile-hero')
     check('Start: Rang öffnet „Dein Fortschritt“ mit Stufentabelle',pg.eval_on_selector_all('.ps-trow','e=>e.length')==4)
