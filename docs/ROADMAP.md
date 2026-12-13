@@ -18,7 +18,7 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 - **Continuous Integration:** `.github/workflows/test.yml` führt `npm test` aus. Die Playwright-Tests laufen dort noch nicht; sie sind lokal mit `npm run test:e2e` und `npm run test:update` ausführbar.
 
 ## Nicht geprüft (bekannte Testlücken)
-- Installationsanleitung (V2.16.0): Menübezeichnungen von iOS und Android ändern sich je nach Version; nur in Chromium angezeigt, Abläufe nicht auf Geräten nachvollzogen
+- Installationsanleitung (V2.16.0): auf dem iPhone bestätigt (13.12.2026); Android-Ablauf nicht auf einem Gerät nachvollzogen
 - Echtes iPhone mit Safari/WebKit als installierte PWA (alle Browser-Tests liefen in Chromium mit iPhone-Emulation)
 - Cache-Verhalten des tatsächlichen Webhosters
 - Haptik und Sound
