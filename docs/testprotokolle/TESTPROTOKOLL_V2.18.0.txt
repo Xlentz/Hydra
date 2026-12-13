@@ -1,0 +1,16 @@
+Hydra-Logic V2.18.0 – Testprotokoll
+
+npm test: alle Gruppen PASS. Levelcheck: 200 Level, 0 Fehler, 1 Warnung (Level 16, unverändert).
+E2E-Browsertest (index.html und Standalone): ALLE E2E-CHECKS BESTANDEN (je 67 PASS). Neu:
+  - Installierte App nachgestellt (390 x 844 minus Home-Leiste 34 px und oben 47 px bzw. 59 px, dazu 16 px Abstand):
+    alle 200 Level ohne Scrollen, Meldung höchstens zwei Zeilen, Ziele vollständig sichtbar,
+    Felder bei bis zu 8 Spalten >= 44 px (8 x 8: 44,5 px; vorher etwa 33,6 px).
+  - 390 x 844 und 320 px: alle Spielbildschirme ohne Scrollen und ohne abgeschnittene Beschriftung.
+    Zellgröße bei 390 px < 44 px nur Level 19, 20 (9 Spalten, 39 px). Touch-Ziele: Drehen 62 x 62, Auto 80 x 40, Aufgabe 44 x 40.
+  - Ziele bei 320 px Breite in eigener Zeile; in allen 200 Leveln vollständig sichtbar (Zusatzprüfung).
+Update-Test: ALLE UPDATE-CHECKS BESTANDEN.
+test:play (per Antippen vom leeren Brett): Level 1–20, 31–35 (Weichenprüfung), 105 (8 x 8) bestanden.
+  Erster Aufruf mit falschen Argumenten (Datei fehlte) abgebrochen, danach korrekt wiederholt.
+Screenshots angesehen (390 x 763, nachgestellte installierte App): Schwer 46 vorher/nachher, Einfach 24 (Weiche);
+  Meldungsfeld endet sauber mit „…“, keine hervorschauende dritte Zeile mehr.
+Nicht geprüft: echtes iPhone (Abstände für Notch/Dynamic Island und Home-Leiste nur nachgestellt).
