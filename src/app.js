@@ -82,21 +82,30 @@ function render(){
  if(view==="game"){bindGame();fitBoard();}
  if(view==="settings")bindSettings();
 }
+// Startbildschirm im Stil „Technische Leitwarte“ (V2.17.0): nächste Mission, Systemstatus je Stufe, Rang.
 function homeHTML(){
- const p=nextSuggested(),progress=Math.round(allCompleted()/Levels.length*100);
- return `<section class="home-screen">
- <div class="topbrand"><div class="brandmark"><img src="assets/hydra-logo.svg" alt="" width="48" height="48"></div><div><div class="eyebrow">FLOW PUZZLE SYSTEM</div><div class="brandname">HYDRA<span>LOGIC</span></div></div><button class="ghost-icon share-icon" data-share aria-label="App teilen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 11H6v9h12v-9h-2"/></svg></button><button class="ghost-icon" data-nav="settings" aria-label="Einstellungen">⚙</button></div>
- <div class="hero">
-   <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
-   <div class="hero-kicker">DAS PUZZLE BEGINNT MIT EINEM IMPULS</div>
-   <h1>Lenke den<br><em>Fluss.</em></h1>
-   <p>Verbinde Energiequellen mit den passenden Senken. Plane den Weg, setze die Rohre und bringe den Fluss ans Ziel.</p>
-   <div class="hero-flow"><span class="flowdot cyan"></span><i></i><span class="flowdot cyan"></span><span class="flowdot violet"></span><i></i><span class="flowdot violet"></span></div>
-   <button class="primary-btn large" id="continueBtn">${allCompleted()===Levels.length?"Erneut spielen":"Mission starten"} <span>→</span></button>
+ const p=nextSuggested(),all=allCompleted(),done=all===Levels.length,pct=Math.round(all/Levels.length*100),rk=rankInfo(saveData.xp),pp=levelProgress(p.id);
+ const stars=[0,1,2].map(k=>`<span class="${k<pp.stars?"on":""}">★</span>`).join("");
+ const tiers=Tiers.map((t,ti)=>{const d=tierDone(ti),n=t.ids.length,o=tierOpen(ti),w=n?Math.round(d/n*100):0;return `<button class="hs-tier ${o?"":"locked"}" data-tier-jump="${esc(t.key)}" aria-label="${esc(t.title)}: ${d} von ${n} gelöst${o?"":", gesperrt"}"><span class="hs-tier-name">${esc(t.title)}</span><span class="hs-bar"><i style="width:${w}%"></i></span><span class="hs-tier-count">${o?`${d}/${n}`:`🔒 ${d}/${n}`}</span></button>`}).join("");
+ const icon=(d)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+ return `<section class="home-screen hs">
+ <div class="topbrand"><div class="brandmark"><img src="assets/hydra-logo.svg" alt="" width="44" height="44"></div><div class="hs-brand"><div class="gs-kicker">LEITWARTE · ONLINE</div><div class="brandname">HYDRA<span>LOGIC</span></div></div><button class="gs-icon-btn share-icon" data-share aria-label="App teilen">${icon('<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 11H6v9h12v-9h-2"/>')}</button><button class="gs-icon-btn" data-nav="settings" aria-label="Einstellungen">${icon('<path d="M18.5 9.3L21.4 10.1L21.4 13.9L18.5 14.7L20 17.3L17.3 20L14.7 18.5L13.9 21.4L10.1 21.4L9.3 18.5L6.7 20L4 17.3L5.5 14.7L2.6 13.9L2.6 10.1L5.5 9.3L4 6.7L6.7 4L9.3 5.5L10.1 2.6L13.9 2.6L14.7 5.5L17.3 4L20 6.7Z"/><circle cx="12" cy="12" r="3"/>')}</button></div>
+ <div class="gs-card hs-mission">
+  <div class="hs-row"><span class="gs-kicker">${done?"KAMPAGNE ABGESCHLOSSEN":all?"NÄCHSTE MISSION":"ERSTE MISSION"}</span><span class="flow-state">● BEREIT</span></div>
+  ${all?"":`<p class="hs-intro">Verbinde Energiequellen mit den passenden Senken. Plane den Weg, setze die Rohre und bringe den Fluss ans Ziel.</p>`}
+  <div class="hs-next"><span class="hs-label">${esc(levelLabel(p.id).toUpperCase())} · ${esc(p.sector.toUpperCase())}</span><strong>${esc(p.title)}</strong><span class="hs-meta">${p.cols} × ${p.rows} · ${esc(p.difficulty)} <span class="hs-stars" aria-label="${pp.stars} von 3 Sternen">${stars}</span></span></div>
+  <button class="gs-test" id="continueBtn">${icon('<path d="M8 5v14l11-7z"/>')} ${done?"Erneut spielen":"Mission starten"}</button>
  </div>
- <div class="home-progress" aria-label="Kampagnenfortschritt"><div class="home-progress-head"><span>KAMPAGNENFORTSCHRITT</span><b>${progress}%</b></div><div class="home-progress-track"><i style="width:${progress}%"></i></div></div>
- <div class="home-stats"><div><strong>${allCompleted()}<small>/${Levels.length}</small></strong><span>Level gelöst</span></div><div><strong>${saveData.xp.toLocaleString("de-DE")}</strong><span>Erfahrungspunkte</span></div><div><strong>${progress}%</strong><span>Fortschritt</span></div></div>
- <div class="menu-grid"><button class="menu-card" data-nav="levels"><span class="menu-icon">▦</span><strong>Level auswählen</strong><small>${Levels.length} Missionen verfügbar</small></button><button class="menu-card" data-nav="profile"><span class="menu-icon">◈</span><strong>Dein Fortschritt</strong><small>XP und Erfolge</small></button></div>
+ <div class="gs-card hs-status">
+  <div class="hs-row"><span class="gs-kicker">SYSTEMSTATUS</span><span class="hs-total">${all}/${Levels.length} · ${pct} %</span></div>
+  ${tiers}
+ </div>
+ <button class="gs-card hs-rank" data-nav="profile" aria-label="Dein Fortschritt: Rang ${esc(rk.name)}, ${saveData.xp.toLocaleString("de-DE")} XP">
+  <div class="hs-row"><span class="gs-kicker">RANG</span><span class="gs-xp">${saveData.xp.toLocaleString("de-DE")} XP</span></div>
+  <div class="hs-rank-name">${esc(rk.name)} <span>›</span></div>
+  <span class="hs-bar rank"><i style="width:${rk.pct}%"></i></span><small>${esc(rk.label)}</small>
+ </button>
+ <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
  <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.16.0</div>
  </section>`;
 }
@@ -273,6 +282,7 @@ function bindCommon(){
  document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>show(b.dataset.nav));
  document.querySelectorAll("[data-share]").forEach(b=>b.onclick=shareApp);
  document.querySelectorAll("[data-install]").forEach(b=>b.onclick=showInstallGuide);
+ document.querySelectorAll("[data-tier-jump]").forEach(b=>b.onclick=()=>{for(const t of Tiers)tierOpenUI[t.key]=t.key===b.dataset.tierJump;show("levels")});
  if($("#continueBtn"))$("#continueBtn").onclick=()=>startLevel(nextSuggested().id);
  document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>startLevel(Number(b.dataset.level)));
  document.querySelectorAll("details.level-group").forEach(d=>d.addEventListener("toggle",()=>{tierOpenUI[d.dataset.tier]=d.open}));
