@@ -77,7 +77,11 @@ assert.ok(app.includes('function repairPortal(')&&app.includes('function isUnloc
   assert.equal(E.simulate(l19,map(l19,olds)).ok,false,'Level 19 verlangt jetzt Bögen nach dem Portal');
   assert.ok(l19.inventory.elbow>=4&&l17.inventory.elbow>=6);
 }
-assert.ok(!/completed=false/.test(app.slice(app.indexOf('boardNeedsMigration){'),app.indexOf('boardNeedsMigration){')+200)),'Migration behält Abschluss');
+// V2.15.1: Bretter werden nicht mehr gespeichert; Laden, Import und Missionsstart entfernen alte Bretter, Abschluss bleibt.
+assert.ok(!app.includes('function saveBoard') && !/\.board=\[/.test(app), 'Bretter werden nicht gespeichert');
+assert.ok(/delete it\.board;delete it\.switchVerifiedBranches/.test(app), 'Laden entfernt gespeicherte Bretter');
+assert.ok(/placements=new Map\(\);switchVerified=new Set\(\);/.test(app), 'Mission beginnt mit leerem Brett');
+assert.ok(!/item\.board[^V]/.test(app) && !app.includes('item.switchVerifiedBranches'), 'Import übernimmt keine Bretter');
 // Feste Portale und Solver
 {
   const { enumerate } = require('../tools/solver.cjs');

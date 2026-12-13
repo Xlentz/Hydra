@@ -11,7 +11,7 @@ Diese Datei richtet sich an Claude (Claude Code) und an alle, die am Projekt wei
 ## Was ist Hydra-Logic?
 Ein Rohr-Puzzle über gerichtete Energieflüsse. Quellen senden Strom in eine Richtung, der Spieler legt Bauteile aus einem begrenzten Level-Inventar, bis jede Quelle ihre gleichfarbigen Senken erreicht. Reines HTML/CSS/JavaScript, **keine externen Bibliotheken, keine Build-Abhängigkeiten** außer Node.js für Build und Tests.
 
-Stand: **V2.15.0**, 200 Level in 11 Kapiteln und 4 Stufen (Level 26–200 generiert). Weitere Level kommen als Erweiterungen ans Ende einer Stufe (siehe `docs/ROADMAP.md`).
+Stand: **V2.15.1**, 200 Level in 11 Kapiteln und 4 Stufen (Level 26–200 generiert). Weitere Level kommen als Erweiterungen ans Ende einer Stufe (siehe `docs/ROADMAP.md`).
 
 ## Befehle
 | Befehl | Zweck |
@@ -21,7 +21,6 @@ Stand: **V2.15.0**, 200 Level in 11 Kapiteln und 4 Stufen (Level 26–200 generi
 | `npm run levelcheck` | Prüft jedes Level ausführlich (Daten, Referenzlösung, Inventar, Texte, XP, Lösungsanzahl per Solver). |
 | `npm run test:e2e` | Browser-Test im iPhone-Viewport (Python + Playwright + Chromium). |
 | `npm run test:update` | Update-Ablauf der installierten App über lokalen Webserver mit Service Worker. |
-| `npm run test:levels` | Browser-Test: jedes Level mit seiner Referenzlösung über `?level=N` prüfen (optional `index.html 26 150` für einen Bereich). |
 | `npm run test:play` | Browser-Test: jedes Level vom leeren Brett aus per Antippen lösen (Bauteil wählen, Feld antippen, drehen; Weiche umschalten). |
 
 ## Dateien
@@ -51,8 +50,8 @@ Stand: **V2.15.0**, 200 Level in 11 Kapiteln und 4 Stufen (Level 26–200 generi
 - Die Weiche darf auf jedem Feld stehen, der Strom muss aber durch sie laufen (`findSwitch`, seit V2.7.2).
 - Sterne: 3 ohne Hinweis und mit höchstens 3 Fehlversuchen; je ein Stern Abzug für Hinweis bzw. mehr Fehlversuche.
 - **Stufen** (seit V2.12.0, `levels/tiers.json`): Einfach, Mittel, Schwer, Experte. In jeder Stufe wird Mission für Mission freigeschaltet, die nächste Stufe nach 10 gelösten Missionen der vorherigen. Angezeigt wird „Stufe Position“ (z. B. „Mittel 7“), gespeichert wird weiter nach Level-ID. Einstellung „Alle Missionen freischalten“ hebt die Sperren auf.
-- Spielstand in `localStorage` unter `hydra-logic-v2-save`: `{version:2, xp, levels:{<id>:{completed, stars, bestPieces, board, boardVersion?, switchVerifiedBranches?}}, settings:{reducedMotion, sound, autoConnect, unlockAll}}`. Export/Import in den Einstellungen.
-- Wird ein veröffentlichtes Level geändert, `boardVersion` erhöhen: Gespeicherte Bretter werden verworfen, Abschluss und Sterne bleiben.
+- Spielstand in `localStorage` unter `hydra-logic-v2-save`: `{version:2, xp, levels:{<id>:{completed, stars, bestPieces, boardVersion?}}, settings:{reducedMotion, sound, autoConnect, unlockAll}}`. Export/Import in den Einstellungen.
+- **Bretter werden nicht gespeichert** (seit V2.15.1): Jede Mission beginnt leer, auch nach dem Verlassen oder einem Sieg (sonst ließen sich mit Hinweisen gelöste Level sofort für 3 Sterne wiederholen). Alte Bretter (`board`, `switchVerifiedBranches`) entfernen Laden und Import. `boardVersion` hat damit keine Wirkung mehr; bei geänderten Leveln trotzdem erhöhen (schadet nicht, dokumentiert die Änderung).
 
 ## Verbindliche Regeln
 1. **Spielstände nie brechen.** Änderungen am Speicherformat brauchen eine Migration und einen Test.

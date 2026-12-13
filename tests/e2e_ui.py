@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.15.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.15.1_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -128,6 +128,18 @@ with sync_playwright() as p:
     done=pg.eval_on_selector_all('.level-card.done','e=>e.map(x=>x.dataset.level)')
     sv=json.loads(pg.evaluate("localStorage.getItem('hydra-logic-v2-save')"))
     check('Import/Migration behält gelöste Level 1,7,8,17',sorted(done)==['1','17','7','8'],done);check('XP unverändert',sv['xp']==1180,sv['xp'])
+    # V2.15.1: Bretter werden nicht gespeichert – jede Mission beginnt leer, auch nach Verlassen
+    check('Gespeicherte Bretter beim Laden/Import entfernt',all('board' not in v and 'switchVerifiedBranches' not in v for v in sv['levels'].values()),sv['levels'])
+    placed="document.querySelectorAll('[data-cell]').length?[...document.querySelectorAll('[data-cell]')].filter(c=>/ Grad/.test(c.getAttribute('aria-label')||'')&&!/festes/.test(c.getAttribute('aria-label')||'')).length:-1"
+    pg.evaluate("(()=>{const d=document.querySelector('[data-level=\"17\"]')?.closest('details');if(d)d.open=true})()");pg.click('[data-level="17"]');pg.wait_for_selector('.game-screen')
+    check('Mission 17 startet mit leerem Brett',pg.evaluate(placed)==0,pg.evaluate(placed))
+    free=pg.evaluate("[...document.querySelectorAll('[data-cell]')].find(c=>(c.getAttribute('aria-label')||'').startsWith('Freies Feld')).dataset.cell")
+    pg.click(f'[data-cell="{free}"]');n1=pg.evaluate(placed)
+    pg.click('#exitGame');pg.wait_for_selector('.level-list')
+    pg.evaluate("(()=>{const d=document.querySelector('[data-level=\"17\"]')?.closest('details');if(d)d.open=true})()");pg.click('[data-level="17"]');pg.wait_for_selector('.game-screen')
+    n2=pg.evaluate(placed);sv2=json.loads(pg.evaluate("localStorage.getItem('hydra-logic-v2-save')"))
+    check('Verlassen verwirft das Brett (gesetzt 1, danach 0, nichts gespeichert)',n1==1 and n2==0 and 'board' not in sv2['levels'].get('17',{}),(n1,n2,sv2['levels'].get('17')))
+    pg.click('#exitGame');pg.wait_for_selector('.level-list')
     # Profil/Rang
     pg.evaluate("document.querySelector('[data-nav=home]')?.click()");pg.click('[data-nav=profile]') if pg.query_selector('[data-nav=profile]') else None
     # Layout

@@ -8,7 +8,7 @@ console.log('PASS: Entfernen-Modus bleibt unabhängig vom Inventar aktiv.');
 console.log('PASS: Entfernen löscht das Bauteil und gibt Inventar über placements zurück.');
 console.log('PASS: Rohrformen nutzen denselben Metall-, Schatten- und Highlight-Renderer.');
 
-assert.match(app, /switchVerified\.add\(phaseBranch\)/, 'erfolgreiche Weichenphasen müssen gespeichert werden');
+assert.match(app, /switchVerified\.add\(phaseBranch\)/, 'erfolgreiche Weichenphasen müssen (für die laufende Mission) vermerkt werden');
 assert.match(app, /switchVerified\.size<challenge\.stages\.length/, 'eine Phase darf das Level nicht allein abschließen');
 assert.match(app, /resetSwitchVerification\(\)/, 'Änderungen an der Rohrtopologie müssen Weichenprüfungen zurücksetzen');
 assert.doesNotMatch(app, /valve|Ventil/, 'Ventil darf nicht mehr in der aktiven App vorkommen');

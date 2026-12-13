@@ -33,7 +33,7 @@
 | `xp` | XP der Stufe (Einfach 100, Mittel 200, Schwer 400, Experte 800; seit V2.12.0, wird von `tools/tiers.cjs sync` gesetzt) |
 | `hints` | genau 3, vom Allgemeinen zum Konkreten |
 | `switchChallenge` | nur für Weichen-Level: `cell` = Position der Weiche in der Referenzlösung (der Spieler darf sie überall setzen, der Strom muss aber durch sie laufen), `stages` = Prüfphasen mit Zielsenke |
-| `boardVersion` | erhöhen, wenn ein bereits veröffentlichtes Level geändert wird (verwirft gespeicherte Bretter, Abschluss bleibt) |
+| `boardVersion` | erhöhen, wenn ein bereits veröffentlichtes Level geändert wird (bis V2.15.0: verwarf gespeicherte Bretter; seit V2.15.1 werden Bretter nicht mehr gespeichert, das Feld dokumentiert nur noch die Änderung) |
 
 Koordinaten: `x` von links, `y` von oben, beginnend bei 0. Richtungen: 0 = Nord, 1 = Ost, 2 = Süd, 3 = West.
 Drehung `rotation` in 90°-Schritten im Uhrzeigersinn. Grundstellung (Rotation 0): Gerade Ost–West, Bogen Nord–Ost, Weiche/Splitter Eingang West, Ausgänge Ost und Nord.

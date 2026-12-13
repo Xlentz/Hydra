@@ -1,4 +1,4 @@
-# Roadmap und offene Punkte (Stand V2.15.0)
+# Roadmap und offene Punkte (Stand V2.15.1)
 
 ## Empfohlene Reihenfolge
 1. **Abnahme Level 21–150 auf dem iPhone** durch den Projektinhaber. Level 26–150 wurden in V2.9.0 automatisch erzeugt (auf Wunsch über Nacht, ohne Abnahme je Block). Zu prüfen: Schwierigkeitskurve, Spaß, Verständlichkeit der Entwurfstexte (Titel, Beschreibung, Hinweise). Rückmeldungen je Level oder Kapitel; Änderungen an Texten von Hand in den Paketen, danach nicht mehr `campaign.cjs write` ausführen.
@@ -18,6 +18,7 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 - **Continuous Integration:** `.github/workflows/test.yml` führt `npm test` aus. Die Playwright-Tests laufen dort noch nicht; sie sind lokal mit `npm run test:e2e` und `npm run test:update` ausführbar.
 
 ## Nicht geprüft (bekannte Testlücken)
+- Ausgeblendeter Bereich unter der iOS-Statusleiste: Zusatzabstand 16 px in der installierten App (V2.15.1) ist geschätzt; in Chromium nicht nachstellbar.
 - Echtes iPhone mit Safari/WebKit als installierte PWA (alle Browser-Tests liefen in Chromium mit iPhone-Emulation)
 - Cache-Verhalten des tatsächlichen Webhosters
 - Haptik und Sound
@@ -43,6 +44,7 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 - V2.14.0: App teilen (Startbildschirm und Einstellungen)
 - V2.14.1: Link der Einzeldatei korrigiert (…/Hydra/)
 - V2.15.0: Erweiterung 2 · Leitstand, 26 neue Level für Einfach und Experte – 200 Level
+- V2.15.1: Mission beginnt immer mit leerem Brett (kein Sterne-Trick mehr), Kopfzeile der installierten App tiefer
 - V2.10.0: Fluss-Vorschau, Stutzen-Pfeile an Quelle/Senke, verständlichere Fehlermeldungen
 - V2.9.2: Brett passt sich der Bildschirmhöhe an (kein Scrollen auf dem iPhone), Test `test:play` löst alle Level per Antippen
 - V2.9.1: neues App-Icon (iOS, Android, Favicon) und Logo auf dem Startbildschirm

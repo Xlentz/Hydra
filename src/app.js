@@ -7,13 +7,13 @@ const SAVE_KEY="hydra-logic-v2-save";
 const cloneData=value=>JSON.parse(JSON.stringify(value));
 const defaultSave={version:2,xp:0,levels:{},settings:{reducedMotion:false,sound:false,autoConnect:true,unlockAll:false}};
 let saveData=loadSave(),view="home",currentLevel=null,placements=new Map(),history=[],selectedCell=null,selectedType="straight",rotation=0,lastResult=null,flowing=false,hintIndex=0,switchVerified=new Set(),hintsUsed=0,failedTests=0,lastFocus=null;
-function loadSave(){try{const v=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(v&&v.version===2)return {...defaultSave,...v,settings:{...defaultSave.settings,...v.settings}};}catch(e){}return cloneData(defaultSave)}
+function loadSave(){try{const v=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(v&&v.version===2){for(const k in v.levels||{}){const it=v.levels[k];if(it&&typeof it==="object"){delete it.board;delete it.switchVerifiedBranches}}return {...defaultSave,...v,settings:{...defaultSave.settings,...v.settings}};}}catch(e){}return cloneData(defaultSave)}
 function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(saveData));}catch(e){toast("Speichern nicht möglich","Der Browser blockiert möglicherweise lokalen Speicher.")}}
-function levelProgress(id){return saveData.levels[id]||{completed:false,stars:0,bestPieces:null,board:[]}}
+function levelProgress(id){return saveData.levels[id]||{completed:false,stars:0,bestPieces:null}}
 function inventoryUsed(type,map=placements){let n=0;for(const piece of map.values())if(piece.type===type)n++;return n}
 function inventoryRemaining(type,map=placements){return Math.max(0,(currentLevel?.inventory?.[type]||0)-inventoryUsed(type,map))}
 function inventorySummary(){return Object.entries(Engine.PIECES).filter(([type])=>(currentLevel.inventory[type]||0)>0).map(([type,p])=>`${p.label} ${inventoryRemaining(type)}/${currentLevel.inventory[type]}`).join(" · ")}
-function saveBoard(){if(!currentLevel)return;const p=levelProgress(currentLevel.id);p.board=[...placements.entries()].map(([index,piece])=>({index,...piece}));if(currentLevel.boardVersion)p.boardVersion=currentLevel.boardVersion;if(currentLevel.switchChallenge)p.switchVerifiedBranches=[...switchVerified];else delete p.switchVerifiedBranches;saveData.levels[currentLevel.id]=p;persist()}
+// Bretter werden seit V2.15.1 nicht gespeichert: Wer eine Mission verlässt, beginnt beim nächsten Mal mit leerem Brett.
 function resetSwitchVerification(){if(currentLevel?.switchChallenge)switchVerified.clear()}
 function allCompleted(){return Levels.filter(l=>levelProgress(l.id).completed).length}
 function nextSuggested(){for(const id of tierOrder())if(!levelProgress(id).completed&&isUnlocked(id))return Levels.find(l=>l.id===id);return Levels.find(l=>!levelProgress(l.id).completed&&isUnlocked(l.id))||Levels[0]}
@@ -97,7 +97,7 @@ function homeHTML(){
  <div class="home-progress" aria-label="Kampagnenfortschritt"><div class="home-progress-head"><span>KAMPAGNENFORTSCHRITT</span><b>${progress}%</b></div><div class="home-progress-track"><i style="width:${progress}%"></i></div></div>
  <div class="home-stats"><div><strong>${allCompleted()}<small>/${Levels.length}</small></strong><span>Level gelöst</span></div><div><strong>${saveData.xp.toLocaleString("de-DE")}</strong><span>Erfahrungspunkte</span></div><div><strong>${progress}%</strong><span>Fortschritt</span></div></div>
  <div class="menu-grid"><button class="menu-card" data-nav="levels"><span class="menu-icon">▦</span><strong>Level auswählen</strong><small>${Levels.length} Missionen verfügbar</small></button><button class="menu-card" data-nav="profile"><span class="menu-icon">◈</span><strong>Dein Fortschritt</strong><small>XP und Erfolge</small></button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.15.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.15.1</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -273,25 +273,25 @@ function startLevel(id){
  if(!isUnlocked(id)){const tp=tierPos[id];toast("Mission gesperrt",tp&&!tierOpen(tp.ti)?`Die Stufe „${Tiers[tp.ti].title}“ öffnet nach ${tierNeed(tp.ti)} gelösten Missionen in „${Tiers[tp.ti-1].title}“. Oder schalte alle Missionen in den Einstellungen frei.`:"Schließe zuerst die vorherige Mission dieser Stufe ab oder schalte alle Missionen in den Einstellungen frei.");return}
  currentLevel=Levels.find(l=>l.id===id);if(!currentLevel)return;
  const valid=Engine.validateLevel(currentLevel);if(!valid.valid){alert(valid.errors.join("\n"));return}
- const p=levelProgress(id),boardNeedsMigration=!!currentLevel.boardVersion&&p.boardVersion!==currentLevel.boardVersion,storedBoard=boardNeedsMigration?[]:p.board,loaded=(Array.isArray(storedBoard)?storedBoard:[]).filter(v=>Number.isInteger(v.index)&&v.index>=0&&v.index<currentLevel.cols*currentLevel.rows&&Engine.PIECES[v.type]&&Number.isInteger(v.rotation)&&v.rotation>=0&&v.rotation<=3);const accepted=[],counts={};for(const v of loaded){counts[v.type]=(counts[v.type]||0)+1;if(counts[v.type]<=(currentLevel.inventory[v.type]||0))accepted.push(v);}placements=new Map(accepted.map(v=>[v.index,{type:v.type,rotation:v.rotation,...(v.type==="switch"?{branch:v.branch===1?1:0}:{}),...(v.type==="portal"?{pairId:v.pairId}:{})}]));
- normalizePairIds();switchVerified=new Set(!boardNeedsMigration&&currentLevel.switchChallenge&&Array.isArray(p.switchVerifiedBranches)?p.switchVerifiedBranches.filter(v=>[0,1].includes(v)):[]);
- if(boardNeedsMigration){p.boardVersion=currentLevel.boardVersion;p.board=[];p.switchVerifiedBranches=[];saveData.levels[id]=p;persist()}
+ // Jede Mission beginnt mit leerem Brett (V2.15.1); früher gespeicherte Bretter werden dabei entfernt.
+ placements=new Map();switchVerified=new Set();
+ const p=saveData.levels[id];if(p&&("board" in p||"switchVerifiedBranches" in p)){delete p.board;delete p.switchVerifiedBranches;persist()}
  history=[];selectedCell=null;selectedType="straight";rotation=0;lastResult=null;flowing=false;hintIndex=0;hintsUsed=0;failedTests=0;show("game");
 }
 function bindGame(){
- $("#exitGame").onclick=()=>{saveBoard();show("levels")};
+ $("#exitGame").onclick=()=>show("levels");
  $("#board").querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));
  document.querySelectorAll("[data-piece]").forEach(b=>b.onclick=()=>{selectedType=b.dataset.piece;selectedCell=null;rotation=0;refreshGame();});
  $("#rotateBtn").onclick=rotateSelection;
  $("#autoConnectBtn").onclick=toggleAutoConnect;
  $("#undoBtn").onclick=undo;
- $("#resetBtn").onclick=()=>confirmModal("Mission neu starten","Alle aktuell platzierten Rohre dieses Levels entfernen?",()=>{placements.clear();history=[];selectedCell=null;lastResult=null;resetSwitchVerification();saveBoard();refreshGame();setFeedback("Raster zurückgesetzt.","Setze die Leitungen neu.")});
+ $("#resetBtn").onclick=()=>confirmModal("Mission neu starten","Alle aktuell platzierten Rohre dieses Levels entfernen?",()=>{placements.clear();history=[];selectedCell=null;lastResult=null;resetSwitchVerification();refreshGame();setFeedback("Raster zurückgesetzt.","Setze die Leitungen neu.")});
  $("#testBtn").onclick=runFlow;
  $("#hintBtn").onclick=showHint;
  $("#infoBtn").onclick=toggleInfo;
  $("#modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")closeModal()};
 }
-function refreshGame(){const old=$("#board");if(!old)return;old.innerHTML=boardHTML();old.querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));document.querySelectorAll("[data-piece]").forEach(b=>{b.classList.toggle("active",b.dataset.piece===selectedType);const isErase=b.dataset.piece==="erase";const left=isErase?null:inventoryRemaining(b.dataset.piece);b.disabled=isErase?false:left===0;const count=b.querySelector("[data-count]");if(count)count.textContent=`${left}/${currentLevel.inventory[b.dataset.piece]||0}`;});const inv=$("#inventorySummary");if(inv)inv.textContent=inventorySummary();document.querySelectorAll("[data-switch-stage]").forEach(el=>{el.textContent=switchVerified.has(Number(el.dataset.switchStage))?"✓":"○"});const sel=$("#selectedLabel");if(sel)sel.textContent=selectedType==="erase"?"Entfernen":Engine.PIECES[selectedType].label;$("#rotationLabel").textContent=(rotation*90)+"°";const autoBtn=$("#autoConnectBtn");if(autoBtn){autoBtn.textContent=`Auto ${saveData.settings.autoConnect?"an":"aus"}`;autoBtn.classList.toggle("on",!!saveData.settings.autoConnect);autoBtn.setAttribute("aria-pressed",String(!!saveData.settings.autoConnect));}refreshFlowState();saveBoard()}
+function refreshGame(){const old=$("#board");if(!old)return;old.innerHTML=boardHTML();old.querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));document.querySelectorAll("[data-piece]").forEach(b=>{b.classList.toggle("active",b.dataset.piece===selectedType);const isErase=b.dataset.piece==="erase";const left=isErase?null:inventoryRemaining(b.dataset.piece);b.disabled=isErase?false:left===0;const count=b.querySelector("[data-count]");if(count)count.textContent=`${left}/${currentLevel.inventory[b.dataset.piece]||0}`;});const inv=$("#inventorySummary");if(inv)inv.textContent=inventorySummary();document.querySelectorAll("[data-switch-stage]").forEach(el=>{el.textContent=switchVerified.has(Number(el.dataset.switchStage))?"✓":"○"});const sel=$("#selectedLabel");if(sel)sel.textContent=selectedType==="erase"?"Entfernen":Engine.PIECES[selectedType].label;$("#rotationLabel").textContent=(rotation*90)+"°";const autoBtn=$("#autoConnectBtn");if(autoBtn){autoBtn.textContent=`Auto ${saveData.settings.autoConnect?"an":"aus"}`;autoBtn.classList.toggle("on",!!saveData.settings.autoConnect);autoBtn.setAttribute("aria-pressed",String(!!saveData.settings.autoConnect));}refreshFlowState()}
 function tapCell(index){
  const x=index%currentLevel.cols,y=Math.floor(index/currentLevel.cols);
  const isFixed=currentLevel.sources.some(s=>s.x===x&&s.y===y)||currentLevel.targets.some(t=>t.x===x&&t.y===y)||(currentLevel.walls||[]).some(w=>w.x===x&&w.y===y)||(currentLevel.fixedPortals||[]).some(p=>p.x===x&&p.y===y);
@@ -355,7 +355,7 @@ function runFlow(){
  }else lastResult=Engine.simulate(currentLevel,placements);
  tactile(lastResult.ok?"success":"error");
  if(lastResult.ok&&challenge){
-  switchVerified.add(phaseBranch);saveBoard();
+  switchVerified.add(phaseBranch);
   if(switchVerified.size<challenge.stages.length){
    const next=challenge.stages.find(stage=>!switchVerified.has(stage.branch));
    flowing=false;refreshGame();
@@ -367,7 +367,7 @@ function runFlow(){
  refreshGame();
  if(lastResult.ok){
   const count=placements.size,stars=starRating(),pr=levelProgress(currentLevel.id),first=!pr.completed,previousStars=pr.stars;
-  pr.completed=true;pr.stars=Math.max(previousStars,stars);pr.bestPieces=pr.bestPieces===null?count:Math.min(pr.bestPieces,count);pr.board=[...placements.entries()].map(([index,p])=>({index,...p}));
+  pr.completed=true;pr.stars=Math.max(previousStars,stars);pr.bestPieces=pr.bestPieces===null?count:Math.min(pr.bestPieces,count);delete pr.board;delete pr.switchVerifiedBranches;
   if(first)saveData.xp+=currentLevel.xp;else if(stars>previousStars)saveData.xp+=Math.round(currentLevel.xp*.2);
   saveData.levels[currentLevel.id]=pr;persist();
   setFeedback(challenge?"Beide Weichenwege erfolgreich.":"Energiefluss stabil.",challenge?"Ost- und Nordstellung haben ihre jeweiligen Senken erreicht.":`Alle ${lastResult.routes.length} Routen erreichen die passende Senke.`);
@@ -414,7 +414,7 @@ function bindSettings(){
  $("#unlockAll").onchange=e=>{saveData.settings.unlockAll=e.target.checked;persist()};
  $("#autoConnectSetting").onchange=e=>{saveData.settings.autoConnect=e.target.checked;persist()};
  $("#exportSave").onclick=()=>{const blob=new Blob([JSON.stringify(saveData,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="hydra-logic-spielstand.json";a.click();URL.revokeObjectURL(url)};
- $("#importSave").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const v=JSON.parse(await file.text());if(v.version!==2||!v.levels||typeof v.levels!=="object"||!Number.isFinite(v.xp)||v.xp<0)throw new Error("Format");const clean=cloneData(defaultSave);clean.xp=Math.floor(v.xp);clean.settings={...clean.settings,...(v.settings||{})};for(const level of Levels){const item=v.levels[level.id];if(!item||typeof item!=="object")continue;clean.levels[level.id]={completed:!!item.completed,stars:Math.max(0,Math.min(3,Number(item.stars)||0)),bestPieces:Number.isInteger(item.bestPieces)&&item.bestPieces>=0?item.bestPieces:null,board:Array.isArray(item.board)?item.board.filter(b=>Number.isInteger(b.index)&&b.index>=0&&b.index<level.cols*level.rows&&Engine.PIECES[b.type]&&Number.isInteger(b.rotation)&&b.rotation>=0&&b.rotation<=3).map(b=>({index:b.index,type:b.type,rotation:b.rotation,...(b.type==="switch"?{branch:b.branch===1?1:0}:{}),...(b.type==="portal"&&typeof b.pairId==="string"?{pairId:b.pairId}:{})})):[],...(Number.isInteger(item.boardVersion)?{boardVersion:item.boardVersion}:{}),...(Array.isArray(item.switchVerifiedBranches)?{switchVerifiedBranches:item.switchVerifiedBranches.filter(n=>n===0||n===1)}:{})};}saveData=clean;persist();toast("Import erfolgreich","Spielstand wurde geprüft und übernommen.");show("profile")}catch(err){toast("Import fehlgeschlagen","Die Datei ist kein gültiger Hydra-Logic-V2-Spielstand.")}};
+ $("#importSave").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const v=JSON.parse(await file.text());if(v.version!==2||!v.levels||typeof v.levels!=="object"||!Number.isFinite(v.xp)||v.xp<0)throw new Error("Format");const clean=cloneData(defaultSave);clean.xp=Math.floor(v.xp);clean.settings={...clean.settings,...(v.settings||{})};for(const level of Levels){const item=v.levels[level.id];if(!item||typeof item!=="object")continue;clean.levels[level.id]={completed:!!item.completed,stars:Math.max(0,Math.min(3,Number(item.stars)||0)),bestPieces:Number.isInteger(item.bestPieces)&&item.bestPieces>=0?item.bestPieces:null,...(Number.isInteger(item.boardVersion)?{boardVersion:item.boardVersion}:{})};}saveData=clean;persist();toast("Import erfolgreich","Spielstand wurde geprüft und übernommen.");show("profile")}catch(err){toast("Import fehlgeschlagen","Die Datei ist kein gültiger Hydra-Logic-V2-Spielstand.")}};
  $("#resetAll").onclick=()=>confirmModal("Fortschritt löschen?","Alle lokalen Levelergebnisse und XP werden entfernt.",()=>{saveData=cloneData(defaultSave);persist();show("home")});
 }
 if(saveData.settings.reducedMotion)document.documentElement.classList.add("reduce-motion");

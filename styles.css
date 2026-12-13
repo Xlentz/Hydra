@@ -198,3 +198,5 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 .share-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .share-url{display:block;margin:8px 4px 0;font-size:12px;color:#7fa3c4;word-break:break-all}
 .share-field{width:100%;box-sizing:border-box;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--edge);background:#0a1a30;color:#eafcff;font:inherit;font-size:14px;user-select:text;-webkit-user-select:text}
+/* Installierte App (V2.15.1): iOS blendet den Bereich direkt unter der Statusleiste aus – Inhalt etwas tiefer beginnen. */
+@media (display-mode:standalone){#app{padding-top:calc(env(safe-area-inset-top) + 16px)}}
