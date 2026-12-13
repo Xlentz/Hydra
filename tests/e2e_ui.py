@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.17.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.18.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -128,7 +128,7 @@ with sync_playwright() as p:
     done=pg.eval_on_selector_all('.level-card.done','e=>e.map(x=>x.dataset.level)')
     sv=json.loads(pg.evaluate("localStorage.getItem('hydra-logic-v2-save')"))
     check('Import/Migration behält gelöste Level 1,7,8,17',sorted(done)==['1','17','7','8'],done);check('XP unverändert',sv['xp']==1180,sv['xp'])
-    # V2.17.0: Bretter werden nicht gespeichert – jede Mission beginnt leer, auch nach Verlassen
+    # V2.15.1: Bretter werden nicht gespeichert – jede Mission beginnt leer, auch nach Verlassen
     check('Gespeicherte Bretter beim Laden/Import entfernt',all('board' not in v and 'switchVerifiedBranches' not in v for v in sv['levels'].values()),sv['levels'])
     placed="document.querySelectorAll('[data-cell]').length?[...document.querySelectorAll('[data-cell]')].filter(c=>/ Grad/.test(c.getAttribute('aria-label')||'')&&!/festes/.test(c.getAttribute('aria-label')||'')).length:-1"
     pg.evaluate("(()=>{const d=document.querySelector('[data-level=\"17\"]')?.closest('details');if(d)d.open=true})()");pg.click('[data-level="17"]');pg.wait_for_selector('.game-screen')
@@ -205,6 +205,22 @@ with sync_playwright() as p:
             if h>844 or clip:bad.append((n,h,clip))
         check(f'{w}px: alle Spielbildschirme ohne Scrollen und ohne abgeschnittene Beschriftung',not bad,bad)
     pg.set_viewport_size({'width':390,'height':844})
+    # V2.18.0: kompakter Spielbildschirm. Installierte App auf dem iPhone nachgestellt: 844 px minus Home-Leiste (34) und
+    # Notch (47) bzw. Dynamic Island (59), dazu 16 px Abstand oben. Alle Level: kein Scrollen, Ziele vollständig sichtbar,
+    # Meldung höchstens zwei Zeilen; 8-spaltige Bretter behalten Felder >= 44 px.
+    for top in (47,59):
+        pg.set_viewport_size({'width':390,'height':844-34-top});bad=[];small=[];clipped=[]
+        for n in range(1,len(pg.evaluate("HydraLevels"))+1):
+            pg.goto(URL+f'?level={n}');pg.wait_for_selector('.game-screen')
+            pg.add_style_tag(content='#app{padding-top:16px!important}');pg.evaluate("dispatchEvent(new Event('resize'))");pg.wait_for_timeout(120)
+            r=pg.evaluate("(()=>{const c=document.querySelector('.gs-bar .gs-chips'),l=[...c.children].pop(),b=document.getElementById('board');return {h:document.documentElement.scrollHeight,cell:document.querySelector('.cell').getBoundingClientRect().width,cols:+getComputedStyle(b).getPropertyValue('--cols'),clip:l?l.getBoundingClientRect().right>c.getBoundingClientRect().right+0.5:false,msg:document.getElementById('gameFeedback').getBoundingClientRect().height}})()")
+            if r['h']>844-34-top or r['msg']>64:bad.append((n,r['h'],round(r['msg'])))
+            if r['cols']<=8 and r['cell']<44:small.append((n,round(r['cell'],1)))
+            if r['clip']:clipped.append(n)
+        check(f'Installierte App (oben {top}px): kein Scrollen, Meldung max. 2 Zeilen',not bad,bad)
+        check(f'Installierte App (oben {top}px): Felder >= 44 px bei bis zu 8 Spalten',not small,small[:10])
+        check(f'Installierte App (oben {top}px): Ziele vollständig sichtbar',not clipped,clipped[:10])
+    pg.set_viewport_size({'width':390,'height':844})
     # Fluss-Vorschau (V2.11.0, Level 26 seit V2.11.0 Einführung Portale): Die Quelle zeigt nach Westen; nach Bogen und Gerade
     # fließt der Strom von oben ins Portal, der Pfeil erscheint unter dem Partnerportal (Austritt in Eintrittsrichtung).
     pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{unlockAll:true,autoConnect:true}}))")
@@ -231,7 +247,7 @@ with sync_playwright() as p:
     pg.click('.topbrand [data-share]');pg.wait_for_selector('#modalExtra .share-field')
     check('App teilen ohne Teilen-Menü: Dialog zeigt den Link',pg.input_value('#modalExtra .share-field').startswith('http'),pg.input_value('#modalExtra .share-field'));close()
     check('Geteilter Text nennt die Installation',bool(sh) and 'Zum Home-Bildschirm' in sh.get('text',''),sh)
-    # Installationsanleitung (V2.17.0)
+    # Installationsanleitung (V2.16.0)
     pg.click('[data-nav=settings]');pg.wait_for_selector('[data-install]');pg.click('[data-install]');pg.wait_for_selector('#modalExtra .install-guide')
     txt=pg.inner_text('#modalBackdrop')
     check('Anleitung: Schritte für iPhone (Safari) und Android (Chrome)',all(k in txt for k in ('Safari','Zum Home-Bildschirm','Hinzufügen','Chrome','App installieren','exportieren')),txt[:300])

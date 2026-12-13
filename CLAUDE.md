@@ -11,7 +11,7 @@ Diese Datei richtet sich an Claude (Claude Code) und an alle, die am Projekt wei
 ## Was ist Hydra-Logic?
 Ein Rohr-Puzzle über gerichtete Energieflüsse. Quellen senden Strom in eine Richtung, der Spieler legt Bauteile aus einem begrenzten Level-Inventar, bis jede Quelle ihre gleichfarbigen Senken erreicht. Reines HTML/CSS/JavaScript, **keine externen Bibliotheken, keine Build-Abhängigkeiten** außer Node.js für Build und Tests.
 
-Stand: **V2.17.0**, 200 Level in 11 Kapiteln und 4 Stufen (Level 26–200 generiert). Weitere Level kommen als Erweiterungen ans Ende einer Stufe (siehe `docs/ROADMAP.md`).
+Stand: **V2.18.0**, 200 Level in 11 Kapiteln und 4 Stufen (Level 26–200 generiert). Weitere Level kommen als Erweiterungen ans Ende einer Stufe (siehe `docs/ROADMAP.md`).
 
 ## Befehle
 | Befehl | Zweck |
@@ -60,5 +60,5 @@ Stand: **V2.17.0**, 200 Level in 11 Kapiteln und 4 Stufen (Level 26–200 generi
 4. **Offline und Einzeldatei bleiben lauffähig:** keine CDN-Bibliotheken, keine externen Schriften, keine Netzabhängigkeit zur Laufzeit.
 5. **Veröffentlichung:** Online-Version = **GitHub Pages aus `main`**. Ablauf: `npm run build`, `npm test` grün, Stand nach `main` bringen (nur mit Zustimmung des Projektinhabers). Bei Upload von Hand auf einen anderen Server: **`version.json` zuletzt**. Die installierte App erkennt neue Build-Kennungen und lädt selbst neu (beim Start, bei Rückkehr in die App, bei wieder vorhandenem Netz, alle 15 Minuten; während einer Mission erst beim Verlassen).
 6. **Versionierung:** Version in `package.json` anheben, dann `npm run build`. Die Versionsnummer steht außerdem in `manifest.json`, `sw.js` (Cache-Name), `README.md` und einigen Testausgaben. Je Version ein Eintrag in `docs/changelog/` und ein Testprotokoll in `docs/testprotokolle/`.
-7. **Design „Technische Leitwarte“** (freigegeben, V2.7.0): Spielbildschirm ohne Scrollen bei 390 × 844 px, Touch-Ziele ≥ 44 px, Leitungsfarben Cyan `#19e5ff`, Violett `#b28aff`, Orange `#ffbd59`; Portalpaar-Farben unterscheiden sich davon. Seit V2.17.0 alle Bildschirme in diesem Stil: Spielbildschirm `gs-*`, Start `hs-*`, Unterseiten `ps-*` (gemeinsame Kopfzeile `pageHead()` in `src/app.js`), Dialoge über `.modal-card`. Neue Bildschirme im selben Stil.
+7. **Design „Technische Leitwarte“** (freigegeben, V2.7.0): Spielbildschirm ohne Scrollen bei 390 × 844 px und in der installierten App (seit V2.18.0 kompakt: Ziele, Auto und Aufgabe in einer Zeile, Meldung höchstens zwei Zeilen; 8 × 8-Felder ≥ 44 px), Touch-Ziele ≥ 44 px, Leitungsfarben Cyan `#19e5ff`, Violett `#b28aff`, Orange `#ffbd59`; Portalpaar-Farben unterscheiden sich davon. Seit V2.17.0 alle Bildschirme in diesem Stil: Spielbildschirm `gs-*`, Start `hs-*`, Unterseiten `ps-*` (gemeinsame Kopfzeile `pageHead()` in `src/app.js`), Dialoge über `.modal-card`. Neue Bildschirme im selben Stil.
 8. Nach Änderungen an der Oberfläche den Browser-Test ausführen und Screenshots ansehen; Messwerte (Höhe, Feldgröße) im Testprotokoll festhalten.
