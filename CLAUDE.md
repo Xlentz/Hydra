@@ -40,7 +40,7 @@ Stand: **V2.18.0**, 200 Level in 11 Kapiteln und 4 Stufen (Level 26–200 generi
 - `Hydra-Logic_V<Version>_Standalone.html` – Einzeldatei mit allem eingebettet
 
 **Werkzeuge:** `tools/build.cjs`, `tools/levelcheck.cjs`, `tools/levelgen.cjs` (älterer Zufallsgenerator, nur Splitter), `tools/levelgen2.cjs` (konstruktiver Generator: baut erst die Lösung, dann Hindernisse bis zur Eindeutigkeit; Splitter, Weichenprüfung, feste Portale), `tools/campaign.cjs` (Kampagnenplan Level 26–150, erzeugt Level und Entwurfstexte; `write` nicht mehr ausführen, siehe LEVEL-AUTHORING), `tools/intro.cjs` (Einführungslevel), `tools/difficulty.cjs` (Schwierigkeits-Kennzahl), `tools/tiers.cjs` (Stufen zuordnen, neue Level anhängen, difficulty/xp synchronisieren), `tools/expansion.cjs` (Erweiterungen: neue Level für bestimmte Stufen erzeugen und anhängen), `tools/solver.cjs` (zählt Lösungen inkl. Weiche, Splitter, feste Portale; nicht: vom Spieler gesetzte Portale)
-**Tests:** `tests/*.test.cjs` (Node), `tests/e2e_ui.py`, `tests/e2e_update.py` (Playwright)
+**Tests:** `tests/*.test.cjs` (Node), `tests/e2e_ui.py`, `tests/e2e_update.py`, `tests/e2e_play.py` (Playwright). GitHub Actions (`.github/workflows/test.yml`) führt bei jedem Push `npm test` und die Browser-Tests aus (etwa 28 Minuten; alle Level per Antippen nur bei manuellem Start).
 **Doku:** `docs/LEVEL-AUTHORING.md` (Levelformat), `docs/ROADMAP.md` (offene Punkte), `docs/changelog/`, `docs/testprotokolle/`
 
 ## Spielregeln und Datenmodell (Kurzfassung)

@@ -15,7 +15,7 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 - **Kaum Variation der Mechaniken:** Level 26–150 nutzen nur die vorhandenen Bauteile (Gerade, Bogen, Splitter, Weichenprüfung, feste Portale). Neue Mechaniken für spätere Kapitel erst mit dem Projektinhaber abstimmen.
 - **Hinweis 3** beschreibt bei den generierten Leveln den vollständigen Weg der ersten Farbe – bewusst sehr deutlich, kostet aber einen Stern.
 - **Speicher und Ladezeit:** `src/levels.js` und die Einzeldatei wachsen mit jedem Level (Größen mit 200 Leveln im Testprotokoll V2.15.0). Auf dem iPhone nicht gemessen.
-- **Continuous Integration:** `.github/workflows/test.yml` führt `npm test` aus. Die Playwright-Tests laufen dort noch nicht; sie sind lokal mit `npm run test:e2e` und `npm run test:update` ausführbar.
+- ~~**Continuous Integration:**~~ erledigt (13.12.2026): `.github/workflows/test.yml` führt bei jedem Push `npm test` und im Job „Browser-Tests“ `e2e_ui.py` (index.html und Einzeldatei), `e2e_update.py` und `e2e_play.py` (Level 1–20) aus; alle Level per manuellem Start („Run workflow“, Haken „Alle Level …“). Erster Lauf grün, Dauer etwa 28 Minuten (je Oberflächentest etwa 13 Minuten). Testausgaben als Anhang „browser-test-logs“. Die Veröffentlichung über GitHub Pages wartet nicht auf diese Tests.
 
 ## Nicht geprüft (bekannte Testlücken)
 - Installationsanleitung (V2.16.0): auf dem iPhone bestätigt (13.12.2026); Android-Ablauf nicht auf einem Gerät nachvollzogen
