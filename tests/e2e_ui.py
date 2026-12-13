@@ -248,7 +248,7 @@ with sync_playwright() as p:
     check('Start: Karte „Nächste Mission“ mit Stufe und Titel',pg.inner_text('.hs-next .hs-label').split(' ')[0] in ('EINFACH','MITTEL','SCHWER','EXPERTE') and len(pg.inner_text('.hs-next strong'))>2,pg.inner_text('.hs-next'))
     check('Start: Systemstatus mit vier Stufen',pg.eval_on_selector_all('.hs-tier','e=>e.length')==4)
     pg.click('[data-tier-jump="mittel"]') if pg.query_selector('[data-tier-jump="mittel"]') else pg.click('.hs-tier:nth-child(3)')
-    pg.wait_for_selector('.level-list')
+    pg.wait_for_selector('details.level-group[open] .level-list')
     opened=pg.eval_on_selector_all('details.level-group[open]','e=>e.map(x=>x.dataset.tier)')
     check('Start: Stufe antippen öffnet genau diese Stufe',len(opened)==1 and opened[0]==pg.evaluate("HydraTiers.tiers[1].key"),opened)
     check('Unterseiten: Kopfzeile mit Zurück-Knopf (44 px)',pg.evaluate("(()=>{const b=document.querySelector('.ps-head .back-btn').getBoundingClientRect();return b.width>=44&&b.height>=44})()"))
