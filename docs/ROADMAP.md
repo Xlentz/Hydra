@@ -1,8 +1,8 @@
-# Roadmap und offene Punkte (Stand V2.16.0)
+# Roadmap und offene Punkte (Stand V2.17.0)
 
 ## Empfohlene Reihenfolge
 1. **Abnahme Level 21–150 auf dem iPhone** durch den Projektinhaber. Level 26–150 wurden in V2.9.0 automatisch erzeugt (auf Wunsch über Nacht, ohne Abnahme je Block). Zu prüfen: Schwierigkeitskurve, Spaß, Verständlichkeit der Entwurfstexte (Titel, Beschreibung, Hinweise). Rückmeldungen je Level oder Kapitel; Änderungen an Texten von Hand in den Paketen, danach nicht mehr `campaign.cjs write` ausführen.
-2. **Redesign der übrigen Bildschirme** im freigegebenen Stil „Technische Leitwarte“: Start, Missionsübersicht (Kapitel), Profil, Einstellungen, Dialoge (Sieg, Hinweis, Bestätigung). Vorlage ist der Spielbildschirm (`gs-*`-Klassen).
+2. ~~Redesign der übrigen Bildschirme~~ erledigt in V2.17.0 (Start, Missionen, Fortschritt, Einstellungen, Dialoge). Rückmeldung auf dem iPhone ausstehend.
 3. **Ziel 200 Level erreicht** (V2.15.0). Weitere Level nur noch als Erweiterungen ans Ende einer Stufe (`tools/expansion.cjs`), nach Rückmeldung zu den Stufen.
 
 Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Schaltwerke (61–80), 6 Portalnetz (81–100), 7 Lastverteilung (101–120), 8 Leitwarte (121–140), 9 Hochspannung (141–150). Keine vom Spieler gesetzten Portale (Entscheidung vom 09.12.2026).
@@ -46,6 +46,7 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 - V2.15.0: Erweiterung 2 · Leitstand, 26 neue Level für Einfach und Experte – 200 Level
 - V2.15.1: Mission beginnt immer mit leerem Brett (kein Sterne-Trick mehr), Kopfzeile der installierten App tiefer
 - V2.16.0: Anleitung zur Installation auf dem Home-Bildschirm (Einstellungen), Installationshinweis im geteilten Text
+- V2.17.0: Redesign Start, Missionsübersicht, Fortschritt, Einstellungen und Dialoge im Stil „Technische Leitwarte“
 - V2.10.0: Fluss-Vorschau, Stutzen-Pfeile an Quelle/Senke, verständlichere Fehlermeldungen
 - V2.9.2: Brett passt sich der Bildschirmhöhe an (kein Scrollen auf dem iPhone), Test `test:play` löst alle Level per Antippen
 - V2.9.1: neues App-Icon (iOS, Android, Favicon) und Logo auf dem Startbildschirm

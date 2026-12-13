@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.16.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.17.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -128,7 +128,7 @@ with sync_playwright() as p:
     done=pg.eval_on_selector_all('.level-card.done','e=>e.map(x=>x.dataset.level)')
     sv=json.loads(pg.evaluate("localStorage.getItem('hydra-logic-v2-save')"))
     check('Import/Migration behält gelöste Level 1,7,8,17',sorted(done)==['1','17','7','8'],done);check('XP unverändert',sv['xp']==1180,sv['xp'])
-    # V2.16.0: Bretter werden nicht gespeichert – jede Mission beginnt leer, auch nach Verlassen
+    # V2.17.0: Bretter werden nicht gespeichert – jede Mission beginnt leer, auch nach Verlassen
     check('Gespeicherte Bretter beim Laden/Import entfernt',all('board' not in v and 'switchVerifiedBranches' not in v for v in sv['levels'].values()),sv['levels'])
     placed="document.querySelectorAll('[data-cell]').length?[...document.querySelectorAll('[data-cell]')].filter(c=>/ Grad/.test(c.getAttribute('aria-label')||'')&&!/festes/.test(c.getAttribute('aria-label')||'')).length:-1"
     pg.evaluate("(()=>{const d=document.querySelector('[data-level=\"17\"]')?.closest('details');if(d)d.open=true})()");pg.click('[data-level="17"]');pg.wait_for_selector('.game-screen')
@@ -231,7 +231,7 @@ with sync_playwright() as p:
     pg.click('.topbrand [data-share]');pg.wait_for_selector('#modalExtra .share-field')
     check('App teilen ohne Teilen-Menü: Dialog zeigt den Link',pg.input_value('#modalExtra .share-field').startswith('http'),pg.input_value('#modalExtra .share-field'));close()
     check('Geteilter Text nennt die Installation',bool(sh) and 'Zum Home-Bildschirm' in sh.get('text',''),sh)
-    # Installationsanleitung (V2.16.0)
+    # Installationsanleitung (V2.17.0)
     pg.click('[data-nav=settings]');pg.wait_for_selector('[data-install]');pg.click('[data-install]');pg.wait_for_selector('#modalExtra .install-guide')
     txt=pg.inner_text('#modalBackdrop')
     check('Anleitung: Schritte für iPhone (Safari) und Android (Chrome)',all(k in txt for k in ('Safari','Zum Home-Bildschirm','Hinzufügen','Chrome','App installieren','exportieren')),txt[:300])
@@ -243,6 +243,19 @@ with sync_playwright() as p:
     pg.set_viewport_size({'width':390,'height':844})
     pg.click('#installShare');pg.wait_for_selector('#modalExtra .share-field')
     check('Anleitung: „Link teilen“ startet das Teilen',pg.input_value('#modalExtra .share-field').startswith('http'));close()
+    # Leitwarte-Startbildschirm (V2.17.0): nächste Mission, Systemstatus je Stufe, Rang
+    pg.evaluate("document.querySelector('[data-nav=home]')?.click()");pg.wait_for_selector('.home-screen .hs-mission')
+    check('Start: Karte „Nächste Mission“ mit Stufe und Titel',pg.inner_text('.hs-next .hs-label').split(' ')[0] in ('EINFACH','MITTEL','SCHWER','EXPERTE') and len(pg.inner_text('.hs-next strong'))>2,pg.inner_text('.hs-next'))
+    check('Start: Systemstatus mit vier Stufen',pg.eval_on_selector_all('.hs-tier','e=>e.length')==4)
+    pg.click('[data-tier-jump="mittel"]') if pg.query_selector('[data-tier-jump="mittel"]') else pg.click('.hs-tier:nth-child(3)')
+    pg.wait_for_selector('.level-list')
+    opened=pg.eval_on_selector_all('details.level-group[open]','e=>e.map(x=>x.dataset.tier)')
+    check('Start: Stufe antippen öffnet genau diese Stufe',len(opened)==1 and opened[0]==pg.evaluate("HydraTiers.tiers[1].key"),opened)
+    check('Unterseiten: Kopfzeile mit Zurück-Knopf (44 px)',pg.evaluate("(()=>{const b=document.querySelector('.ps-head .back-btn').getBoundingClientRect();return b.width>=44&&b.height>=44})()"))
+    pg.click('.ps-head .back-btn');pg.wait_for_selector('.home-screen')
+    pg.click('.hs-rank');pg.wait_for_selector('.profile-hero')
+    check('Start: Rang öffnet „Dein Fortschritt“ mit Stufentabelle',pg.eval_on_selector_all('.ps-trow','e=>e.length')==4)
+    pg.click('.ps-head .back-btn');pg.wait_for_selector('.home-screen')
     check('Keine Konsolenfehler',not errs,errs)
     b.close()
 print('FEHLER:',fails) if fails else print('ALLE E2E-CHECKS BESTANDEN')
