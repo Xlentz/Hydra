@@ -1,0 +1,15 @@
+Hydra-Logic V2.15.1 – Testprotokoll
+
+npm test: alle Gruppen PASS (neu in regression.test: keine Brett-Speicherung, Laden/Import entfernen Bretter,
+  Mission beginnt leer). Levelcheck: 200 Level, 0 Fehler, 1 Warnung (Level 16, unverändert).
+E2E-Browsertest (index.html und Standalone): ALLE E2E-CHECKS BESTANDEN. Neu: Import eines Spielstands mit Brettern –
+  Bretter entfernt, Abschluss/Sterne/XP bleiben; Mission 17 startet leer; ein Teil setzen, Mission verlassen, erneut
+  öffnen – Brett leer, nichts gespeichert. Zellgröße bei 390 px: < 44 px nur in 2/200 Leveln (19, 20; 39 px).
+Update-Test: ALLE UPDATE-CHECKS BESTANDEN. Geändert: Nach dem Update beim Verlassen einer Mission ist deren Brett
+  verworfen (vorher: gespeichert), gelöste Level bleiben. Hinweis: Alte Bretter verschwinden beim Laden aus dem
+  Arbeitsspeicher; aus localStorage beim nächsten Speichern (werden vorher nicht mehr gelesen).
+test:play (Level 1–40 vom leeren Brett per Antippen, inkl. Weichenlevel 8, 20, 31): ALLE SPIEL-CHECKS BESTANDEN.
+Level 192 (Experte 41): Weg des Projektinhabers (Splitter direkt hinter dem Portalaustritt) per Engine durchgespielt –
+  Fluss korrekt, aber „Bauteil-Limit überschritten: Bogen (10/9)“; vorgesehene Lösung mit 9 Bögen eindeutig (Solver).
+Nicht prüfbar in Chromium: Zusatzabstand oben in der installierten App (display-mode: standalone, 16 px) und ob er den
+  von iOS ausgeblendeten Bereich unter der Statusleiste ausgleicht. Nicht geprüft: echtes iPhone.

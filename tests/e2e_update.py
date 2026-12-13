@@ -62,8 +62,9 @@ with sync_playwright() as p:
         pg.click('#exitGame')
     pg.wait_for_selector('.home-screen')
     check('Beim Verlassen der Mission wird die neue Version geladen', pg.evaluate('HydraBuild.build') == b2, f"{pg.evaluate('HydraBuild.build')} / erwartet {b2}")
-    board = json.loads(pg.evaluate("localStorage.getItem('hydra-logic-v2-save')"))['levels'].get('2', {}).get('board', [])
-    check('Begonnene Mission ist gespeichert', len(board) == 1, board)
+    sv = json.loads(pg.evaluate("localStorage.getItem('hydra-logic-v2-save')"))
+    # V2.15.1: Bretter werden nicht gespeichert – die begonnene Mission ist verworfen, gelöste Level bleiben
+    check('Begonnene Mission wird beim Verlassen verworfen, Abschluss bleibt', 'board' not in sv['levels'].get('2', {}) and sv['levels'].get('1', {}).get('completed') is True, sv['levels'])
 
     # 3) Offline: die zuletzt geladene Version startet aus dem Offline-Speicher
     pg.wait_for_timeout(800)
