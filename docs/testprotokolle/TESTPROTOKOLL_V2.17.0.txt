@@ -1,0 +1,14 @@
+Hydra-Logic V2.17.0 – Testprotokoll
+
+npm test: alle Gruppen PASS. Levelcheck: 200 Level, 0 Fehler, 1 Warnung (Level 16, unverändert).
+E2E-Browsertest (index.html und Standalone): ALLE E2E-CHECKS BESTANDEN. Neu:
+  - Start: Karte „Nächste Mission“ mit Stufe und Titel; Systemstatus mit vier Stufen; Antippen einer Stufe öffnet in der
+    Missionsübersicht genau diese Stufe; Rang öffnet „Dein Fortschritt“ mit Tabelle je Stufe.
+  - Unterseiten: Zurück-Knopf 44 x 44 px. Der Test fand zunächst 42 px (ältere Regel .back-btn überschrieb die Größe);
+    behoben und nachgemessen (44 x 44 px).
+  - Spielbildschirme unverändert: alle 200 bei 390 und 320 px ohne Scrollen; Zellgröße < 44 px bei 390 px nur Level 19, 20.
+Update-Test: ALLE UPDATE-CHECKS BESTANDEN. test:play (Level 1–20 per Antippen): ALLE SPIEL-CHECKS BESTANDEN.
+Screenshots angesehen (390 x 844): Start (neuer Spieler, 21 gelöst), Missionen, Fortschritt, Einstellungen,
+  Bestätigungsdialog, Anleitung; Start bei 320 x 568 (scrollt ca. 26 px, Beschriftung vollständig).
+  Start bei 390 x 844: Seitenhöhe 844 px (kein Scrollen), auch mit Einführungstext für neue Spieler.
+Nicht geprüft: echtes iPhone.
