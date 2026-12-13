@@ -1,0 +1,17 @@
+Hydra-Logic V2.15.0 – Testprotokoll
+
+npm test: alle Gruppen PASS. Levelcheck: 200 Level, 0 Fehler, 1 Warnung (Level 16, unverändert);
+  alle 26 neuen Level mit genau 1 Lösung (Solver), Referenzlösung gültig, Inventar = Referenz.
+  Level 188, 189, 193, 198 brauchen 3,1–3,5 Mio. Suchschritte (je etwa 1,3 s); Suchlimit im Levelcheck daher 10 Mio.
+test:play (Level 175–200, vom leeren Brett per Antippen gelöst): ALLE SPIEL-CHECKS BESTANDEN (26 Level).
+E2E-Browsertest (index.html und Standalone): ALLE E2E-CHECKS BESTANDEN; alle 200 Spielbildschirme bei 390 und 320 px ohne
+  Scrollen und ohne abgeschnittene Beschriftung. Update-Test: ALLE UPDATE-CHECKS BESTANDEN.
+Korrektur Höhenanpassung: Feldgröße bei 390 x 844 (Direktaufruf, Playwright) jetzt 5–7 Spalten bis 52 px (vorher z. B.
+  Level 1: 47,6 px, Level 175: 43,8 px), 8 Spalten 44,5 px, 9 Spalten 39 px (Level 19, 20). E2E-Layoutmessung: < 44 px
+  nur noch in 2/200 Leveln (19, 20); bei 320 px in 171/200 (min. 31,3 px).
+Zusatzprüfung mit künstlicher dreizeiliger Meldung in allen 200 Leveln: 390 x 844 kein Überlauf; 390 x 664 (Safari mit
+  Leisten) bis 20 px (unverändert bekannt, Level 9); 320 x 568 bis 114 px. Bei 390 x 763 (installierte App abzüglich
+  Notch/Home-Leiste, angenommen) kleinste Felder 35,6 px (wie bisher, siehe ROADMAP).
+Screenshots angesehen: Level 175 (5 x 5), 192 und 200 (8 x 8), Seitenhöhe jeweils 844 px.
+Dateigrößen: src/levels.js 443 KB, Einzeldatei 596 KB.
+Nicht geprüft: echtes iPhone; ob sich die neuen Level wie „Einfach“ bzw. „Experte“ anfühlen (Abnahme durch den Projektinhaber).
