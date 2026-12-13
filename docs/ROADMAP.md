@@ -2,7 +2,7 @@
 
 ## Empfohlene Reihenfolge
 1. **Abnahme Level 21–150 auf dem iPhone** durch den Projektinhaber. Level 26–150 wurden in V2.9.0 automatisch erzeugt (auf Wunsch über Nacht, ohne Abnahme je Block). Zu prüfen: Schwierigkeitskurve, Spaß, Verständlichkeit der Entwurfstexte (Titel, Beschreibung, Hinweise). Rückmeldungen je Level oder Kapitel; Änderungen an Texten von Hand in den Paketen, danach nicht mehr `campaign.cjs write` ausführen.
-2. ~~Redesign der übrigen Bildschirme~~ erledigt in V2.17.0 (Start, Missionen, Fortschritt, Einstellungen, Dialoge). Rückmeldung auf dem iPhone ausstehend.
+2. ~~Redesign der übrigen Bildschirme~~ erledigt in V2.17.0 (Start, Missionen, Fortschritt, Einstellungen, Dialoge). Auf dem iPhone abgenommen (13.12.2026).
 3. **Ziel 200 Level erreicht** (V2.15.0). Weitere Level nur noch als Erweiterungen ans Ende einer Stufe (`tools/expansion.cjs`), nach Rückmeldung zu den Stufen.
 
 Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Schaltwerke (61–80), 6 Portalnetz (81–100), 7 Lastverteilung (101–120), 8 Leitwarte (121–140), 9 Hochspannung (141–150). Keine vom Spieler gesetzten Portale (Entscheidung vom 09.12.2026).
