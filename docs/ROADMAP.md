@@ -1,9 +1,9 @@
-# Roadmap und offene Punkte (Stand V2.14.1)
+# Roadmap und offene Punkte (Stand V2.15.0)
 
 ## Empfohlene Reihenfolge
 1. **Abnahme Level 21–150 auf dem iPhone** durch den Projektinhaber. Level 26–150 wurden in V2.9.0 automatisch erzeugt (auf Wunsch über Nacht, ohne Abnahme je Block). Zu prüfen: Schwierigkeitskurve, Spaß, Verständlichkeit der Entwurfstexte (Titel, Beschreibung, Hinweise). Rückmeldungen je Level oder Kapitel; Änderungen an Texten von Hand in den Paketen, danach nicht mehr `campaign.cjs write` ausführen.
 2. **Redesign der übrigen Bildschirme** im freigegebenen Stil „Technische Leitwarte“: Start, Missionsübersicht (Kapitel), Profil, Einstellungen, Dialoge (Sieg, Hinweis, Bestätigung). Vorlage ist der Spielbildschirm (`gs-*`-Klassen).
-3. Kapitel 9 „Hochspannung“ ist mit Level 141–150 halb gefüllt; Ausbau auf höchstens 200 Level erst nach der Abnahme.
+3. **Ziel 200 Level erreicht** (V2.15.0). Weitere Level nur noch als Erweiterungen ans Ende einer Stufe (`tools/expansion.cjs`), nach Rückmeldung zu den Stufen.
 
 Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Schaltwerke (61–80), 6 Portalnetz (81–100), 7 Lastverteilung (101–120), 8 Leitwarte (121–140), 9 Hochspannung (141–150). Keine vom Spieler gesetzten Portale (Entscheidung vom 09.12.2026).
 
@@ -14,7 +14,7 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 - **Level 16** hat 16 Lösungen (Levelcheck-Warnung); die Hinweise sind bewusst allgemein gehalten. Optional neu gestalten.
 - **Kaum Variation der Mechaniken:** Level 26–150 nutzen nur die vorhandenen Bauteile (Gerade, Bogen, Splitter, Weichenprüfung, feste Portale). Neue Mechaniken für spätere Kapitel erst mit dem Projektinhaber abstimmen.
 - **Hinweis 3** beschreibt bei den generierten Leveln den vollständigen Weg der ersten Farbe – bewusst sehr deutlich, kostet aber einen Stern.
-- **Speicher und Ladezeit:** `src/levels.js` ist mit 150 Leveln etwa 350 KB groß, die Einzeldatei etwa 540 KB. Auf dem iPhone nicht gemessen.
+- **Speicher und Ladezeit:** `src/levels.js` und die Einzeldatei wachsen mit jedem Level (Größen mit 200 Leveln im Testprotokoll V2.15.0). Auf dem iPhone nicht gemessen.
 - **Continuous Integration:** `.github/workflows/test.yml` führt `npm test` aus. Die Playwright-Tests laufen dort noch nicht; sie sind lokal mit `npm run test:e2e` und `npm run test:update` ausführbar.
 
 ## Nicht geprüft (bekannte Testlücken)
@@ -42,6 +42,7 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 - V2.13.0: Erweiterung 1 · Netzverbund, 24 neue Level für Mittel und Schwer (`tools/expansion.cjs`)
 - V2.14.0: App teilen (Startbildschirm und Einstellungen)
 - V2.14.1: Link der Einzeldatei korrigiert (…/Hydra/)
+- V2.15.0: Erweiterung 2 · Leitstand, 26 neue Level für Einfach und Experte – 200 Level
 - V2.10.0: Fluss-Vorschau, Stutzen-Pfeile an Quelle/Senke, verständlichere Fehlermeldungen
 - V2.9.2: Brett passt sich der Bildschirmhöhe an (kein Scrollen auf dem iPhone), Test `test:play` löst alle Level per Antippen
 - V2.9.1: neues App-Icon (iOS, Android, Favicon) und Logo auf dem Startbildschirm

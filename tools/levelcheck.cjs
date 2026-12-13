@@ -49,7 +49,7 @@ function check(level) {
     }
   }
   // Solver
-  const s = enumerate(level, { cap: 500, maxNodes: 3e6, keep: 5, verify: true, referenceSig: referenceSignature(level) });
+  const s = enumerate(level, { cap: 500, maxNodes: 1e7, keep: 5, verify: true, referenceSig: referenceSignature(level) });
   if (s.unsupported) info.push('Solver: ' + s.reason);
   else if (s.rejected) err.push(`Solver und Engine uneinig: ${s.rejected} Solver-Lösung(en) von der Engine verworfen.`);
   else if (s.truncated) warn.push(`Solver abgebrochen (> ${s.count} Lösungen oder Suchlimit) – Level ist sehr offen.`);

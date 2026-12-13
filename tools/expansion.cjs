@@ -92,7 +92,8 @@ function gen(id, tries = Number(process.env.TRIES) || 300, keep = 3) {
 }
 // Auswahl (Index des Kandidaten) und Texte: [Titel, Hinweis 2]. Beschreibung, Hinweis 1 und Hinweis 3 (Weg der Hauptfarbe)
 // kommen aus campaign.texts und beschreiben die Mechanik bzw. die Lösung sachlich.
-const PICK = {151: 0, 152: 0, 153: 0, 154: 0, 155: 0, 156: 0, 157: 0, 158: 0, 159: 0, 160: 0, 161: 0, 162: 0, 163: 0, 164: 0, 165: 0, 166: 0, 167: 0, 168: 0, 169: 0, 170: 0, 171: 0, 172: 0, 173: 0, 174: 0};
+const PICK = {151: 0, 152: 0, 153: 0, 154: 0, 155: 0, 156: 0, 157: 0, 158: 0, 159: 0, 160: 0, 161: 0, 162: 0, 163: 0, 164: 0, 165: 0, 166: 0, 167: 0, 168: 0, 169: 0, 170: 0, 171: 0, 172: 0, 173: 0, 174: 0,
+  175: 0, 176: 0, 177: 0, 178: 0, 179: 0, 180: 0, 181: 0, 182: 0, 183: 0, 184: 0, 185: 0, 186: 0, 187: 0, 188: 0, 189: 0, 190: 0, 191: 0, 192: 0, 193: 0, 194: 0, 195: 0, 196: 0, 197: 0, 198: 0, 199: 0, 200: 0};
 const T = {
   151: ["Die Schleife unten", "Orange erreicht seine Senke nicht direkt, sondern läuft eine Schleife eine Reihe höher. Cyan nimmt den rechten Rand, Violett den linken."],
   152: ["Gegenläufig", "Violett läuft am linken Rand ganz nach unten, Orange nimmt die unterste Reihe in Gegenrichtung. Cyan bleibt oben in der Mitte."],
@@ -117,7 +118,33 @@ const T = {
   171: ["Doppelsprung mit Teilung", "Cyan springt zweimal, bevor es den Splitter erreicht. Danach führt der Abzweig in einem großen Bogen über die Sperre nach Westen."],
   172: ["Drei Netze, eine Weiche", "Cyan läuft hinauf an den oberen Rand und von Osten in die Weiche; ihr Abzweig führt lange nach unten. Violett schiebt sich unter diesem Abzweig hindurch nach Westen."],
   173: ["Zwei Sprünge, drei Farben", "Cyan springt zweimal und landet ganz unten. Violett und Orange teilen sich die linke obere Ecke; Orange windet sich um seine eigene Senke herum."],
-  174: ["Fünf Senken", "Violett läuft am linken Rand nach unten und teilt dort, Cyan teilt oben rechts. Orange braucht nur einen kurzen Haken nach links."]
+  174: ["Fünf Senken", "Violett läuft am linken Rand nach unten und teilt dort, Cyan teilt oben rechts. Orange braucht nur einen kurzen Haken nach links."],
+  175: ["Kurzer Haken", "Die Senke liegt hinter der Quelle. Der Weg führt erst ganz nach links an den Rand und dann am Rand hinauf."],
+  176: ["Ober- und Unterlauf", "Violett läuft ohne Bogen am unteren Rand entlang. Cyan braucht nur zwei Bögen."],
+  177: ["Die kleine Teilung", "Der Splitter liegt in der Reihe der Quelle. Sein Abzweig zeigt nach Norden, geradeaus geht es weiter nach Osten."],
+  178: ["Weiche oben", "Die Weiche liegt in der obersten Reihe. Der Strom kommt von Osten hinein; geradeaus geht es nach Westen, der Abzweig führt nach Süden."],
+  179: ["Der weite Sprung", "Der Strom springt an den linken Rand und läuft von dort die ganze Reihe nach Osten, bevor er um die Sperre biegt."],
+  180: ["Zwei Ränder", "Cyan läuft am rechten Rand gerade nach oben. Violett biegt zuerst nach unten und kommt am linken Rand zurück."],
+  181: ["Teilung im Aufstieg", "Cyan läuft unten nach Osten und dann nach oben in den Splitter. Geradeaus geht es weiter nach Norden, der Abzweig nach Westen."],
+  182: ["Parallele Wege", "Die Weiche sitzt direkt über der Quelle. Beide Stellungen führen nach Westen – eine Reihe höher oder in derselben Reihe."],
+  183: ["Sprung in die Tiefe", "Cyan springt direkt hinter der Quelle in die untere Reihe und läuft dort geradeaus. Violett braucht nur zwei Bögen."],
+  184: ["Zwei Senken, ein Rand", "Cyan läuft an den linken Rand und biegt nach unten in den Splitter. Beide Ausgänge führen nach Osten, in zwei Reihen übereinander."],
+  185: ["Fall durch das Portal", "Nach dem Sprung läuft der Strom von oben gerade hinunter und biegt erst kurz vor der Senke ab."],
+  186: ["Drei Wege, drei Ränder", "Cyan läuft gerade nach unten, Violett mit einem Bogen nach oben links. Orange nimmt den langen Weg am linken und unteren Rand."],
+  187: ["Weiche mit Nachbar", "Die Weiche liegt zwei Felder unter der Quelle. Violett läuft am linken Rand und kommt Cyan nicht in die Quere."],
+  188: ["Sprung zum Verteiler", "Cyan springt durch das Portal in den unteren linken Bereich und läuft von dort in einem Haken in den Splitter. Violett schlägt einen kleinen Bogen unter seiner Quelle hindurch, Orange läuft unten rechts in einem Haken zur Senke."],
+  189: ["Verteiler links und mittig", "Cyan springt an den linken Rand und teilt sich direkt hinter dem Austritt. Violett läuft von unten rechts nach oben in seinen Splitter in der Mitte; ein Ausgang führt zum linken, einer zum rechten Rand."],
+  190: ["Sprung ins Schaltfeld", "Cyan springt nach links in die obere Mitte und läuft dann nach Süden in die Weiche. Geradeaus führt der Weg ganz nach unten, der Abzweig in einem kleinen Bogen zurück unter die Quelle. Orange steigt in einer langen Geraden zum oberen Rand."],
+  191: ["Kaskade nach dem Sprung", "Hinter dem Portal liegen zwei Splitter direkt übereinander. Der untere schickt einen Strom in einer großen Schleife unten herum, der obere verteilt auf die beiden Senken in der Mitte. Violett läuft am oberen Rand nach Westen."],
+  192: ["Verteiler über Kreuz", "Cyan springt nach unten und läuft nach Osten in den Splitter; sein gerader Ausgang nimmt das zweite Portal an den linken Rand. Violett teilt sich in der unteren Reihe, beide Ausgänge laufen zum rechten Rand. Orange braucht nur einen Haken nach Westen."],
+  193: ["Doppelsprung", "Cyan nimmt beide Portalpaare nacheinander und landet unten links vor dem Splitter. Sein Abzweig nimmt den langen Weg nach oben zur Senke am linken Rand. Violett läuft am rechten Rand hinunter, Orange am linken."],
+  194: ["Zwei Sprünge zur Weiche", "Cyan springt zweimal nach Süden und kommt von Osten in die Weiche. Geradeaus geht es links herum nach oben, der Abzweig führt in einem kleinen Haken zurück unter die Quelle. Violett umrundet oben rechts einen Block."],
+  195: ["Verteiler unter Druck", "Cyan springt am linken Rand nach unten in die Mitte und läuft nach Norden in den Splitter. Violett teilt sich gleich neben seiner Quelle am oberen Rand; beide Ausgänge führen in kleinen Schleifen zu seinen Senken. Orange läuft nach unten links."],
+  196: ["Kette am Rand", "Cyan teilt sich direkt über der Quelle. Der gerade Ausgang läuft am rechten Rand hoch, der Abzweig quer nach Westen in den zweiten Splitter, der nach oben und links um die Sperren herum verteilt. Orange läuft in einer Geraden am unteren Rand."],
+  197: ["Weiche im Kessel", "Cyan steigt kurz nach oben und fällt von Norden in die Weiche. Geradeaus führt ein enger Haken unter der Sperre zur unteren Senke, der Abzweig läuft am rechten Rand hinauf und zurück. Violett nimmt den linken Rand, Orange quert das Brett oberhalb."],
+  198: ["Gekreuzte Verteiler", "Cyan springt in die obere linke Ecke und teilt sich sofort: geradeaus geht es ganz nach unten, der Abzweig nimmt das zweite Portal in die Mitte. Violetts Splitter liegt in der Mitte; sein Abzweig führt oben links herum."],
+  199: ["Verteiler im Winkel", "Cyan läuft am unteren Rand nach Westen und dann nach oben in den Splitter. Geradeaus geht es hinauf und nach rechts, der Abzweig umrundet die Sperre unten links. Violett braucht nur einen kurzen Haken, Orange einen großen Bogen über den oberen Rand."],
+  200: ["Leitstand", "Cyan steigt am rechten Rand auf und teilt sich in der obersten Reihe: geradeaus geht es nach Westen und am linken Bereich hinunter, der Abzweig führt nach Süden und um die Sperre nach rechts. Violett teilt sich direkt neben seiner Quelle am unteren Rand. Orange läuft im Haken durch die Mitte."]
 };
 function apply(dir, chapter) {
   const P = PACKS[chapter]; if (!P) throw new Error('Aufruf: apply <cacheDir> <kapitel> (' + Object.keys(PACKS).join(', ') + ')');
