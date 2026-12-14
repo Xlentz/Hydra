@@ -2,7 +2,8 @@ const assert = require('node:assert/strict');
 require('../src/engine.js'); require('../src/levels.js');
 const E = globalThis.HydraEngine, L = globalThis.HydraLevels;
 const idx = (level, x, y) => E.indexOf(x, y, level.cols);
-const level7 = L.find(level => level.id === 7), level8 = L.find(level => level.id === 8);
+const WL = require('./fixtures/weiche-levels.json').levels; // Weichenlevel bis V2.18.0 (Weichenlogik bleibt geprüft)
+const level7 = L.find(level => level.id === 7), level8 = WL.find(level => level.id === 8);
 assert.equal(Object.hasOwn(E.PIECES, 'valve'), false);
 assert.equal(Object.hasOwn(level7.inventory, 'valve'), false);
 assert.equal(E.simulate(level7, E.solutionMap(level7)).ok, true, 'Level 7 route works without a special valve');

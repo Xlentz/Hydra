@@ -58,10 +58,8 @@ with sync_playwright() as p:
     fresh(10);piece('splitter');cell(23)
     ops=pg.eval_on_selector(f'[data-cell="23"] .fork-arrows','g=>[...g.children].map(p=>p.getAttribute("opacity"))')
     check('Splitter: 3 Pfeile, beide Ausgänge hell',len(ops)==3 and ops[1]=='1' and ops[2]=='1',ops);pg.click('#exitGame')
-    fresh(31);piece('switch');cell(10)
-    sa=pg.eval_on_selector('[data-cell="10"] .fork-arrows','g=>[...g.children].map(p=>p.getAttribute("opacity"))');cell(10)
-    sb=pg.eval_on_selector('[data-cell="10"] .fork-arrows','g=>[...g.children].map(p=>p.getAttribute("opacity"))')
-    check('Weiche: gewählter Ausgang hell, Umschalten tauscht',sa[1]!=sa[2] and sa[1]==sb[2] and sa[2]==sb[1],(sa,sb));pg.click('#exitGame')
+    # V2.19.0: Weiche durch Splitter ersetzt – kein Level bietet sie mehr an (früheres Weichenlevel 31 geprüft)
+    fresh(31);check('Weiche nicht mehr in der Bauteilleiste (Level 31: Splitter)',not pg.is_visible('[data-piece="switch"]') and pg.is_visible('[data-piece="splitter"]'));pg.click('#exitGame')
     # Referenzlösungen über die Oberfläche nachbauen (Level 17 und 19 neu gestaltet)
     import re
     def play_solution(n):
@@ -74,34 +72,19 @@ with sync_playwright() as p:
                     if m and int(m.group(1))==p['rotation']*90:break
                     cell(i)
         pg.click('#testBtn');m=modal();close();pg.click('#exitGame');return m
-    def play_switch_solution(n):
-        # Weichen-Level: Referenz legen, Phase Osten testen, Weiche antippen (umstellen), Phase Norden testen
-        open_level(n);pg.click('#resetBtn')
-        if pg.is_visible('#modalBackdrop.show'):pg.click('#confirmYes')
-        lv=pg.evaluate(f"HydraLevels.find(l=>l.id=={n})");cols=lv['cols'];sw=None
-        for p in lv['solution']:
-            i=p['y']*cols+p['x'];piece(p['type']);cell(i)
-            if p['type']=='switch':sw=i
-            if p['type'] in('straight','elbow'):
-                for _ in range(4):
-                    m=re.search(r'(\d+) ?(?:Grad|°)',pg.get_attribute(f'[data-cell="{i}"]','aria-label') or '')
-                    if m and int(m.group(1))==p['rotation']*90:break
-                    cell(i)
-        pg.click('#testBtn');first=modal();close()
-        cell(sw);pg.click('#testBtn');m=modal();close();pg.click('#exitGame');return first,m
-    first,m=play_switch_solution(20)
-    check('Level 20: Referenz (14 Teile) per UI in beiden Weichenstellungen gelöst',bool(m) and 'MISSION' in m,(first or 'Phase Ost ohne Dialog')[:60]+' / '+(m or 'kein Sieg')[:60])
+    m=play_solution(20)
+    check('Level 20: Referenz mit Splitter (V2.19.0) per UI gelöst',bool(m) and 'MISSION' in m,(m or 'kein Sieg')[:90])
     for n in (17,18,19,21,22,23,24,25):
         m=play_solution(n);check(f'Level {n}: Referenzlösung per UI gelöst',bool(m) and 'MISSION' in m,(m or 'kein Sieg')[:90])
     # Level 17/19 sind nicht mehr trivial: gerade Randroute bzw. Portale ohne Bögen scheitern
     fresh(17);piece('straight')
     for i in range(2,8):cell(i)
     pg.click('#testBtn');check('Level 17: alte Randroute scheitert',modal() is None);close();pg.click('#exitGame')
-    # B2: L8 ohne Weiche
-    fresh(8);piece('straight');cell(13);pg.click('#testBtn');fb=pg.inner_text('#gameFeedback');check('L8 ohne Weiche: passende Meldung','Setze die Weiche' in fb,fb);pg.click('#exitGame')
-    # B1: Weiche mit vorgedrehter Auswahl
-    fresh(8);piece('straight');cell(13);piece('switch');pg.click('#rotateBtn');pg.click('#rotateBtn');cell(14)
-    check('Weiche richtet Eingang nach Westen aus (0°)',pg.inner_text('#rotationLabel').startswith('0'),pg.inner_text('#rotationLabel'));pg.click('#exitGame')
+    # B2: L8 ohne Splitter (seit V2.19.0 statt Weiche) scheitert mit Meldung
+    fresh(8);piece('straight');cell(13);pg.click('#testBtn');fb=pg.inner_text('#gameFeedback');check('L8 ohne Splitter: kein Sieg, Meldung erscheint',modal() is None and len(fb)>10,fb);close();pg.click('#exitGame')
+    # B1: Splitter mit vorgedrehter Auswahl richtet den Eingang zum Nachbarn aus
+    fresh(8);piece('straight');cell(13);piece('splitter');pg.click('#rotateBtn');pg.click('#rotateBtn');cell(14)
+    check('Splitter richtet Eingang nach Westen aus (0°)',pg.inner_text('#rotationLabel').startswith('0'),pg.inner_text('#rotationLabel'));pg.click('#exitGame')
     # B3: Portale
     pg.evaluate("HydraLevels.find(l=>l.id===18).inventory.portal=4")  # Testaufbau: mehr Portale als im Level
     fresh(18);piece('portal');cell(1);cell(5);piece('portal');cell(9);

@@ -3,7 +3,10 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 require('../src/engine.js'); require('../src/levels.js');
 const E = globalThis.HydraEngine, L = globalThis.HydraLevels;
-const lvl = id => L.find(l => l.id === id);
+const WL = require('./fixtures/weiche-levels.json').levels; // Weichenlevel bis V2.18.0 (Weichenlogik bleibt geprüft)
+const lvl = id => L.find(l => l.id === id), wlvl = id => WL.find(l => l.id === id);
+// V2.19.0: kein Level nutzt mehr die Weiche
+assert.ok(L.every(l => !l.switchChallenge && !(l.inventory.switch > 0)), 'Weiche in keinem Level mehr');
 const map = (level, arr) => new Map(arr.map(p => [E.indexOf(p.x, p.y, level.cols), p]));
 const S = (x, y) => ({ x, y, type: 'straight', rotation: 0 });
 
@@ -24,7 +27,7 @@ for (const l of L.filter(x => x.switchChallenge)) for (const st of l.switchChall
 }
 // B2: fehlende Weiche meldet das korrekt
 for (const id of [8, 20]) {
-  const l = lvl(id), m = new Map(E.solutionMap(l)); m.delete(E.indexOf(l.switchChallenge.cell.x, l.switchChallenge.cell.y, l.cols));
+  const l = wlvl(id), m = new Map(E.solutionMap(l)); m.delete(E.indexOf(l.switchChallenge.cell.x, l.switchChallenge.cell.y, l.cols));
   const r = E.simulate(l, m, { phaseBranch: null });
   assert.equal(r.ok, false); assert.match(r.errors.join(' '), /Setze die Weiche/);
 }
@@ -40,7 +43,7 @@ for (const id of [8, 20]) {
 assert.doesNotThrow(() => { const r = E.simulate({ cols: 3, rows: 3, inventory: { straight: 1 }, targets: [], walls: [] }, new Map()); assert.equal(r.ok, false); });
 // B1: Auto-Ausrichtung von Weiche/Splitter richtet den Eingang zum Nachbarn aus
 for (const [id, type, at, feeder] of [[8, 'switch', [2, 2], [1, 2]], [10, 'splitter', [2, 3], [1, 3]]]) {
-  const l = lvl(id), m = map(l, [S(...feeder)]);
+  const l = type === 'switch' ? wlvl(id) : lvl(id), m = map(l, [S(...feeder)]);
   for (let pref = 0; pref < 4; pref++) {
     const s = E.suggestPlacement(l, m, E.indexOf(at[0], at[1], l.cols), type, pref);
     assert.equal(E.switchDirections({ rotation: s.rotation }).input, 3, `${type} Vorgabe ${pref}: Eingang muss nach Westen zeigen`);
@@ -108,7 +111,7 @@ assert.ok(!/item\.board[^V]/.test(app) && !app.includes('item.switchVerifiedBran
 }
 // Level 20: Die Weiche darf auch auf einem anderen Feld stehen (Lösung des Spielers, 12 statt 14 Geraden)
 {
-  const l = lvl(20), S2 = (x, y, r = 0) => ({ x, y, type: 'straight', rotation: r });
+  const l = wlvl(20), S2 = (x, y, r = 0) => ({ x, y, type: 'straight', rotation: r });
   const base = [S2(1,3), S2(2,3), S2(3,3), S2(4,2,1), { x:4, y:1, type:'elbow', rotation:1 }, S2(5,1), ...[1,2,3,4,5,6,7].map(x => S2(x,6))];
   for (const branch of [0, 1]) {
     const m = map(l, [...base, { x:4, y:3, type:'switch', rotation:0, branch }]);
@@ -121,7 +124,7 @@ assert.ok(!/item\.board[^V]/.test(app) && !app.includes('item.switchVerifiedBran
 }
 // V2.7.3: Level 20 verlangt die kurze Lösung (12 Geraden); die alte 16-Teile-Referenz passt nicht mehr ins Inventar.
 {
-  const l = lvl(20), S2 = (x, y, r = 0) => ({ x, y, type: 'straight', rotation: r });
+  const l = wlvl(20), S2 = (x, y, r = 0) => ({ x, y, type: 'straight', rotation: r });
   assert.equal(l.boardVersion, 1, 'Level 20: boardVersion verwirft alte Bretter');
   assert.deepEqual(l.inventory, { straight: 12, elbow: 1, switch: 1 });
   const old = [S2(1,3), { x:2, y:3, type:'switch', rotation:0, branch:0 }, S2(3,3), S2(4,3), S2(2,2,1), { x:2, y:1, type:'elbow', rotation:1 }, S2(3,1), S2(4,1), S2(5,1), ...[1,2,3,4,5,6,7].map(x => S2(x,6))];

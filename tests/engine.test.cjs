@@ -49,7 +49,8 @@ const elbowSnapLevel = { cols: 3, rows: 3, inventory: { straight: 2, elbow: 2, s
 const elbowSnap = E.suggestPlacement(elbowSnapLevel, new Map(), idx(elbowSnapLevel, 1, 1), 'elbow', 2);
 assert.equal(elbowSnap.snapped, true);
 assert.equal(elbowSnap.rotation, 0);
-const switchLevel = L.find(level => level.id === 8);
+const WL = require('./fixtures/weiche-levels.json').levels; // Weichenlevel bis V2.18.0 (Weichenlogik bleibt geprüft)
+const switchLevel = WL.find(level => level.id === 8);
 const switchSnap = E.suggestPlacement(switchLevel, new Map([[idx(switchLevel, 1, 2), { type: 'straight', rotation: 0 }]]), idx(switchLevel, 2, 2), 'switch', 0);
 assert.equal(switchSnap.snapped, true);
 assert.equal(switchSnap.rotation, 0);

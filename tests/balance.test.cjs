@@ -5,7 +5,7 @@ const E = globalThis.HydraEngine, L = globalThis.HydraLevels;
 const expected = {
   1: { straight: 3 }, 2: { straight: 3, elbow: 2 }, 3: { straight: 4, elbow: 4 },
   4: { straight: 8 }, 5: { straight: 8, elbow: 4 }, 6: { straight: 8, elbow: 2 },
-  7: { straight: 4, elbow: 2 }, 8: { straight: 4, switch: 1 }
+  7: { straight: 4, elbow: 2 }, 8: { straight: 4, splitter: 1 } // V2.19.0: Splitter statt Weiche
 };
 for (const level of L) {
   if (expected[level.id]) assert.deepEqual(level.inventory, expected[level.id], `Level ${level.id}: ursprüngliches Inventar bleibt unverändert`);

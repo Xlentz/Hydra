@@ -33,5 +33,5 @@ assert.equal(new Set(l19.fixedPortals.map(p=>p.pairId)).size,2,'Level 19 muss zw
 const l18=L.find(x=>x.id===18);
 assert.equal((l18.fixedPortals||[]).length,2,'Level 18 führt feste Portale mit einem Paar ein');
 assert.equal(l18.solution.filter(p=>p.type==='portal').length,0,'Level 18 ohne vom Spieler gesetzte Portale');
-const l20=L.find(x=>x.id===20);assert.equal(l20.switchChallenge.stages.length,2,'Level 20 muss zwei Schaltphasen enthalten');
+const l20=L.find(x=>x.id===20);assert.equal(l20.switchChallenge,undefined,'V2.19.0: Level 20 nutzt einen Splitter statt der Weiche');assert.equal(l20.inventory.splitter,1);
 console.log(`PASS Kampagne: ${L.length} Level gültig, alle Referenzlösungen erfolgreich, Weichenphasen einzeln geprüft, Inventare eingehalten, Level 18 mit einem festen Portalpaar, Level 19 mit zwei festen Portalpaaren.`);

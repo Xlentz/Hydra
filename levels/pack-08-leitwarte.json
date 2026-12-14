@@ -4,17 +4,17 @@
   "levels": [
     {
       "id": 121,
-      "title": "Weiche im Portalnetz",
+      "title": "Splitter im Portalnetz",
       "sector": "Mischnetz",
       "difficulty": "Einfach",
       "inventory": {
-        "switch": 1,
         "straight": 7,
-        "elbow": 2
+        "elbow": 2,
+        "splitter": 1
       },
       "cols": 7,
       "rows": 7,
-      "description": "Einführung Leitwarte: Cyan schaltet zwischen zwei Senken um und Violett erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Norden und Westen. Ein festes Portalpaar verbindet zwei entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "description": "Einführung Leitwarte: Cyan versorgt zwei Senken gleichzeitig und Violett erreicht eine Senke. Ein Splitter teilt den Strom. Ein festes Portalpaar verbindet zwei entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
       "sources": [
         {
           "x": 4,
@@ -70,44 +70,17 @@
       "par": 10,
       "xp": 100,
       "hints": [
-        "Die Weiche lenkt geradeaus oder nach links. Der linke Abzweig führt direkt in das Portal.",
-        "Die Weiche liegt direkt über der Quelle von Cyan.",
-        "Weg von Cyan: 1× Norden, Weiche – geradeaus: 1× Norden, 2× Osten, 3× Süden, zur Senke; Abzweig: 1× Westen, durch das Portal, 2× Westen, zur Senke."
+        "Der Splitter teilt geradeaus und nach links. Der linke Abzweig führt direkt in das Portal.",
+        "Der Splitter liegt direkt über der Quelle von Cyan.",
+        "Weg von Cyan: 1× Norden, Splitter – geradeaus: 1× Norden, 2× Osten, 3× Süden, zur Senke; Abzweig: 1× Westen, durch das Portal, 2× Westen, zur Senke."
       ],
-      "switchChallenge": {
-        "cell": {
-          "x": 4,
-          "y": 1
-        },
-        "stages": [
-          {
-            "branch": 0,
-            "label": "Norden",
-            "target": {
-              "x": 6,
-              "y": 3
-            },
-            "sourceId": "A"
-          },
-          {
-            "branch": 1,
-            "label": "Westen",
-            "target": {
-              "x": 3,
-              "y": 5
-            },
-            "sourceId": "A"
-          }
-        ]
-      },
-      "boardVersion": 1,
+      "boardVersion": 2,
       "solution": [
         {
           "x": 4,
           "y": 1,
-          "type": "switch",
-          "rotation": 3,
-          "branch": 0
+          "type": "splitter",
+          "rotation": 3
         },
         {
           "x": 4,
@@ -313,13 +286,13 @@
       "sector": "Mischnetz",
       "difficulty": "Schwer",
       "inventory": {
+        "straight": 12,
         "elbow": 9,
-        "switch": 1,
-        "straight": 12
+        "splitter": 1
       },
       "cols": 8,
       "rows": 8,
-      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Süden und Osten. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "description": "Cyan versorgt zwei Senken gleichzeitig, Violett erreicht eine Senke und Orange erreicht eine Senke. Ein Splitter teilt den Strom. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
       "sources": [
         {
           "x": 1,
@@ -408,37 +381,11 @@
       "par": 22,
       "xp": 400,
       "hints": [
-        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Westen. Violett beginnt mit 2 Feldern nach Osten. Orange beginnt mit 2 Feldern nach Osten.",
-        "Weg von Cyan: 1× Westen, durch das Portal, 1× Westen, 1× Süden, Weiche – geradeaus: 2× Süden, durch das Portal, 1× Süden, 2× Osten, zur Senke; Abzweig: 3× Osten, zur Senke."
+        "Weg von Cyan: 1× Westen, durch das Portal, 1× Westen, 1× Süden, Splitter – geradeaus: 2× Süden, durch das Portal, 1× Süden, 2× Osten, zur Senke; Abzweig: 3× Osten, zur Senke."
       ],
-      "switchChallenge": {
-        "cell": {
-          "x": 2,
-          "y": 5
-        },
-        "stages": [
-          {
-            "branch": 0,
-            "label": "Süden",
-            "target": {
-              "x": 7,
-              "y": 3
-            },
-            "sourceId": "A"
-          },
-          {
-            "branch": 1,
-            "label": "Osten",
-            "target": {
-              "x": 5,
-              "y": 5
-            },
-            "sourceId": "A"
-          }
-        ]
-      },
-      "boardVersion": 1,
+      "boardVersion": 2,
       "solution": [
         {
           "x": 2,
@@ -449,9 +396,8 @@
         {
           "x": 2,
           "y": 5,
-          "type": "switch",
-          "rotation": 1,
-          "branch": 0
+          "type": "splitter",
+          "rotation": 1
         },
         {
           "x": 2,
@@ -1082,13 +1028,13 @@
       "sector": "Mischnetz",
       "difficulty": "Experte",
       "inventory": {
-        "switch": 1,
         "straight": 13,
-        "elbow": 8
+        "elbow": 8,
+        "splitter": 1
       },
       "cols": 8,
       "rows": 8,
-      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Norden und Westen. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "description": "Cyan versorgt zwei Senken gleichzeitig, Violett erreicht eine Senke und Orange erreicht eine Senke. Ein Splitter teilt den Strom. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
       "sources": [
         {
           "x": 6,
@@ -1173,44 +1119,17 @@
       "par": 22,
       "xp": 800,
       "hints": [
-        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Norden. Violett beginnt mit 2 Feldern nach Westen. Orange beginnt mit 5 Feldern nach Süden.",
-        "Weg von Cyan: 1× Norden, durch das Portal, 1× Norden, Weiche – geradeaus: 1× Norden, durch das Portal, 3× Norden, 1× Westen, zur Senke; Abzweig: 1× Westen, 3× Süden, zur Senke."
+        "Weg von Cyan: 1× Norden, durch das Portal, 1× Norden, Splitter – geradeaus: 1× Norden, durch das Portal, 3× Norden, 1× Westen, zur Senke; Abzweig: 1× Westen, 3× Süden, zur Senke."
       ],
-      "switchChallenge": {
-        "cell": {
-          "x": 3,
-          "y": 1
-        },
-        "stages": [
-          {
-            "branch": 0,
-            "label": "Norden",
-            "target": {
-              "x": 0,
-              "y": 0
-            },
-            "sourceId": "A"
-          },
-          {
-            "branch": 1,
-            "label": "Westen",
-            "target": {
-              "x": 2,
-              "y": 4
-            },
-            "sourceId": "A"
-          }
-        ]
-      },
-      "boardVersion": 1,
+      "boardVersion": 2,
       "solution": [
         {
           "x": 3,
           "y": 1,
-          "type": "switch",
-          "rotation": 3,
-          "branch": 0
+          "type": "splitter",
+          "rotation": 3
         },
         {
           "x": 1,
@@ -1621,11 +1540,11 @@
       "inventory": {
         "straight": 13,
         "elbow": 10,
-        "switch": 1
+        "splitter": 1
       },
       "cols": 8,
       "rows": 8,
-      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Norden und Westen. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "description": "Cyan versorgt zwei Senken gleichzeitig, Violett erreicht eine Senke und Orange erreicht eine Senke. Ein Splitter teilt den Strom. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
       "sources": [
         {
           "x": 5,
@@ -1714,37 +1633,11 @@
       "par": 24,
       "xp": 800,
       "hints": [
-        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Westen. Violett beginnt mit einem Feld nach Osten. Orange beginnt mit 4 Feldern nach Osten.",
-        "Weg von Cyan: 1× Westen, durch das Portal, 2× Westen, 1× Norden, durch das Portal, 1× Norden, Weiche – geradeaus: 3× Norden, 1× Osten, zur Senke; Abzweig: 2× Westen, 3× Norden, 1× Westen, zur Senke."
+        "Weg von Cyan: 1× Westen, durch das Portal, 2× Westen, 1× Norden, durch das Portal, 1× Norden, Splitter – geradeaus: 3× Norden, 1× Osten, zur Senke; Abzweig: 2× Westen, 3× Norden, 1× Westen, zur Senke."
       ],
-      "switchChallenge": {
-        "cell": {
-          "x": 6,
-          "y": 6
-        },
-        "stages": [
-          {
-            "branch": 0,
-            "label": "Norden",
-            "target": {
-              "x": 7,
-              "y": 3
-            },
-            "sourceId": "A"
-          },
-          {
-            "branch": 1,
-            "label": "Westen",
-            "target": {
-              "x": 3,
-              "y": 3
-            },
-            "sourceId": "A"
-          }
-        ]
-      },
-      "boardVersion": 1,
+      "boardVersion": 2,
       "solution": [
         {
           "x": 4,
@@ -1761,9 +1654,8 @@
         {
           "x": 6,
           "y": 6,
-          "type": "switch",
-          "rotation": 3,
-          "branch": 0
+          "type": "splitter",
+          "rotation": 3
         },
         {
           "x": 6,
@@ -2441,13 +2333,13 @@
       "sector": "Mischnetz",
       "difficulty": "Experte",
       "inventory": {
-        "elbow": 9,
         "straight": 15,
-        "switch": 1
+        "elbow": 9,
+        "splitter": 1
       },
       "cols": 8,
       "rows": 8,
-      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Westen und Süden. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "description": "Cyan versorgt zwei Senken gleichzeitig, Violett erreicht eine Senke und Orange erreicht eine Senke. Ein Splitter teilt den Strom. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
       "sources": [
         {
           "x": 4,
@@ -2527,37 +2419,11 @@
       "par": 25,
       "xp": 800,
       "hints": [
-        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Norden. Violett beginnt mit einem Feld nach Osten. Orange beginnt mit einem Feld nach Osten.",
-        "Weg von Cyan: 1× Norden, durch das Portal, 1× Norden, 1× Westen, durch das Portal, 2× Westen, Weiche – geradeaus: 4× Westen, 2× Norden, zur Senke; Abzweig: 3× Süden, 3× Westen, zur Senke."
+        "Weg von Cyan: 1× Norden, durch das Portal, 1× Norden, 1× Westen, durch das Portal, 2× Westen, Splitter – geradeaus: 4× Westen, 2× Norden, zur Senke; Abzweig: 3× Süden, 3× Westen, zur Senke."
       ],
-      "switchChallenge": {
-        "cell": {
-          "x": 4,
-          "y": 4
-        },
-        "stages": [
-          {
-            "branch": 0,
-            "label": "Westen",
-            "target": {
-              "x": 0,
-              "y": 2
-            },
-            "sourceId": "A"
-          },
-          {
-            "branch": 1,
-            "label": "Süden",
-            "target": {
-              "x": 1,
-              "y": 7
-            },
-            "sourceId": "A"
-          }
-        ]
-      },
-      "boardVersion": 1,
+      "boardVersion": 2,
       "solution": [
         {
           "x": 7,
@@ -2574,9 +2440,8 @@
         {
           "x": 4,
           "y": 4,
-          "type": "switch",
-          "rotation": 2,
-          "branch": 0
+          "type": "splitter",
+          "rotation": 2
         },
         {
           "x": 3,
@@ -2720,11 +2585,11 @@
       "inventory": {
         "straight": 13,
         "elbow": 11,
-        "switch": 1
+        "splitter": 1
       },
       "cols": 8,
       "rows": 8,
-      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Westen und Süden. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "description": "Cyan versorgt zwei Senken gleichzeitig, Violett erreicht eine Senke und Orange erreicht eine Senke. Ein Splitter teilt den Strom. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
       "sources": [
         {
           "x": 2,
@@ -2813,37 +2678,11 @@
       "par": 25,
       "xp": 800,
       "hints": [
-        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit 2 Feldern nach Norden. Violett beginnt mit 2 Feldern nach Süden. Orange beginnt mit einem Feld nach Osten.",
-        "Weg von Cyan: 2× Norden, durch das Portal, 1× Norden, 2× Westen, Weiche – geradeaus: 1× Westen, durch das Portal, 1× Westen, 1× Norden, zur Senke; Abzweig: 4× Süden, zur Senke."
+        "Weg von Cyan: 2× Norden, durch das Portal, 1× Norden, 2× Westen, Splitter – geradeaus: 1× Westen, durch das Portal, 1× Westen, 1× Norden, zur Senke; Abzweig: 4× Süden, zur Senke."
       ],
-      "switchChallenge": {
-        "cell": {
-          "x": 4,
-          "y": 0
-        },
-        "stages": [
-          {
-            "branch": 0,
-            "label": "Westen",
-            "target": {
-              "x": 0,
-              "y": 1
-            },
-            "sourceId": "A"
-          },
-          {
-            "branch": 1,
-            "label": "Süden",
-            "target": {
-              "x": 4,
-              "y": 4
-            },
-            "sourceId": "A"
-          }
-        ]
-      },
-      "boardVersion": 1,
+      "boardVersion": 2,
       "solution": [
         {
           "x": 2,
@@ -2866,9 +2705,8 @@
         {
           "x": 4,
           "y": 0,
-          "type": "switch",
-          "rotation": 2,
-          "branch": 0
+          "type": "splitter",
+          "rotation": 2
         },
         {
           "x": 0,
@@ -3005,12 +2843,12 @@
       "difficulty": "Experte",
       "inventory": {
         "straight": 18,
-        "switch": 1,
-        "elbow": 10
+        "elbow": 10,
+        "splitter": 1
       },
       "cols": 8,
       "rows": 8,
-      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Süden und Osten. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "description": "Cyan versorgt zwei Senken gleichzeitig, Violett erreicht eine Senke und Orange erreicht eine Senke. Ein Splitter teilt den Strom. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
       "sources": [
         {
           "x": 2,
@@ -3103,37 +2941,11 @@
       "par": 29,
       "xp": 800,
       "hints": [
-        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit 2 Feldern nach Süden. Violett beginnt mit 2 Feldern nach Osten. Orange beginnt mit einem Feld nach Norden.",
-        "Weg von Cyan: 2× Süden, Weiche – geradeaus: 1× Süden, 2× Westen, 2× Norden, zur Senke; Abzweig: 1× Osten, durch das Portal, 1× Osten, durch das Portal, 3× Osten, 1× Norden, zur Senke."
+        "Weg von Cyan: 2× Süden, Splitter – geradeaus: 1× Süden, 2× Westen, 2× Norden, zur Senke; Abzweig: 1× Osten, durch das Portal, 1× Osten, durch das Portal, 3× Osten, 1× Norden, zur Senke."
       ],
-      "switchChallenge": {
-        "cell": {
-          "x": 2,
-          "y": 6
-        },
-        "stages": [
-          {
-            "branch": 0,
-            "label": "Süden",
-            "target": {
-              "x": 0,
-              "y": 5
-            },
-            "sourceId": "A"
-          },
-          {
-            "branch": 1,
-            "label": "Osten",
-            "target": {
-              "x": 6,
-              "y": 4
-            },
-            "sourceId": "A"
-          }
-        ]
-      },
-      "boardVersion": 1,
+      "boardVersion": 2,
       "solution": [
         {
           "x": 2,
@@ -3144,9 +2956,8 @@
         {
           "x": 2,
           "y": 6,
-          "type": "switch",
-          "rotation": 1,
-          "branch": 0
+          "type": "splitter",
+          "rotation": 1
         },
         {
           "x": 2,
@@ -3318,13 +3129,13 @@
       "sector": "Mischnetz",
       "difficulty": "Experte",
       "inventory": {
-        "switch": 1,
         "straight": 20,
-        "elbow": 8
+        "elbow": 8,
+        "splitter": 1
       },
       "cols": 8,
       "rows": 8,
-      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Norden und Westen. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "description": "Cyan versorgt zwei Senken gleichzeitig, Violett erreicht eine Senke und Orange erreicht eine Senke. Ein Splitter teilt den Strom. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
       "sources": [
         {
           "x": 3,
@@ -3409,44 +3220,17 @@
       "par": 29,
       "xp": 800,
       "hints": [
-        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Norden. Violett beginnt mit einem Feld nach Westen. Orange beginnt mit 5 Feldern nach Süden.",
-        "Weg von Cyan: 1× Norden, durch das Portal, 1× Norden, durch das Portal, 1× Norden, Weiche – geradeaus: 4× Norden, 2× Osten, zur Senke; Abzweig: 3× Westen, 2× Norden, 1× Osten, zur Senke."
+        "Weg von Cyan: 1× Norden, durch das Portal, 1× Norden, durch das Portal, 1× Norden, Splitter – geradeaus: 4× Norden, 2× Osten, zur Senke; Abzweig: 3× Westen, 2× Norden, 1× Osten, zur Senke."
       ],
-      "switchChallenge": {
-        "cell": {
-          "x": 5,
-          "y": 4
-        },
-        "stages": [
-          {
-            "branch": 0,
-            "label": "Norden",
-            "target": {
-              "x": 7,
-              "y": 0
-            },
-            "sourceId": "A"
-          },
-          {
-            "branch": 1,
-            "label": "Westen",
-            "target": {
-              "x": 3,
-              "y": 2
-            },
-            "sourceId": "A"
-          }
-        ]
-      },
-      "boardVersion": 1,
+      "boardVersion": 2,
       "solution": [
         {
           "x": 5,
           "y": 4,
-          "type": "switch",
-          "rotation": 3,
-          "branch": 0
+          "type": "splitter",
+          "rotation": 3
         },
         {
           "x": 5,
@@ -3625,12 +3409,12 @@
       "difficulty": "Experte",
       "inventory": {
         "straight": 19,
-        "switch": 1,
-        "elbow": 12
+        "elbow": 12,
+        "splitter": 1
       },
       "cols": 8,
       "rows": 8,
-      "description": "Cyan schaltet zwischen zwei Senken um, Violett erreicht eine Senke und Orange erreicht eine Senke. Die Weiche wird in beiden Stellungen geprüft: Osten und Norden. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "description": "Cyan versorgt zwei Senken gleichzeitig, Violett erreicht eine Senke und Orange erreicht eine Senke. Ein Splitter teilt den Strom. Zwei feste Portalpaare verbinden entfernte Felder. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
       "sources": [
         {
           "x": 3,
@@ -3731,37 +3515,11 @@
       "par": 32,
       "xp": 800,
       "hints": [
-        "Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan verlässt die Quelle mit einem Feld nach Osten. Violett beginnt mit einem Feld nach Norden. Orange beginnt mit einem Feld nach Westen.",
-        "Weg von Cyan: 1× Osten, durch das Portal, 2× Osten, durch das Portal, 4× Osten, Weiche – geradeaus: 2× Osten, 3× Norden, zur Senke; Abzweig: 2× Norden, 2× Westen, zur Senke."
+        "Weg von Cyan: 1× Osten, durch das Portal, 2× Osten, durch das Portal, 4× Osten, Splitter – geradeaus: 2× Osten, 3× Norden, zur Senke; Abzweig: 2× Norden, 2× Westen, zur Senke."
       ],
-      "switchChallenge": {
-        "cell": {
-          "x": 5,
-          "y": 7
-        },
-        "stages": [
-          {
-            "branch": 0,
-            "label": "Osten",
-            "target": {
-              "x": 7,
-              "y": 4
-            },
-            "sourceId": "A"
-          },
-          {
-            "branch": 1,
-            "label": "Norden",
-            "target": {
-              "x": 3,
-              "y": 5
-            },
-            "sourceId": "A"
-          }
-        ]
-      },
-      "boardVersion": 1,
+      "boardVersion": 2,
       "solution": [
         {
           "x": 4,
@@ -3790,9 +3548,8 @@
         {
           "x": 5,
           "y": 7,
-          "type": "switch",
-          "rotation": 0,
-          "branch": 0
+          "type": "splitter",
+          "rotation": 0
         },
         {
           "x": 6,
