@@ -67,6 +67,14 @@
       if (!t.id || !t.color) errors.push("Senke benötigt Kennung und Farbe.");
     });
     (level.walls || []).forEach(w => add("Hindernis", w));
+    // V2.19.0: Messpunkte – freie Felder, durch die die Leitung der angegebenen Farbe laufen muss.
+    if (level.checkpoints !== undefined) {
+      if (!Array.isArray(level.checkpoints)) errors.push("checkpoints muss eine Liste sein.");
+      else level.checkpoints.forEach(c => {
+        add("Messpunkt", c);
+        if (!(level.sources || []).some(s => s.id === c.id)) errors.push("Ein Messpunkt verweist auf eine unbekannte Quelle.");
+      });
+    }
     if (level.fixedPortals !== undefined) {
       if (!Array.isArray(level.fixedPortals)) errors.push("fixedPortals muss eine Liste sein.");
       else {
@@ -253,6 +261,12 @@
         const reached=new Set(route.path.filter(seg=>seg.kind==="target").map(seg=>seg.index));
         const missing=level.targets.filter(t=>t.id===source.id&&!reached.has(indexOf(t.x,t.y,cols)));
         if(missing.length){route.ok=false;route.reason=`Nicht alle Senken von Quelle ${source.id} werden versorgt: ${missing.map(t=>t.label||`Senke ${t.id}`).join(", ")}.`}
+      }
+      // V2.19.0: Jeder Messpunkt dieser Farbe muss auf dem Weg liegen.
+      if(route.ok&&Array.isArray(level.checkpoints)){
+        const onPath=new Set(route.path.map(seg=>seg.index));
+        const miss=level.checkpoints.filter(c=>c.id===source.id&&!onPath.has(indexOf(c.x,c.y,cols)));
+        if(miss.length){route.ok=false;route.reason=miss.length===1?`Die Leitung ${source.id} muss durch ihren Messpunkt laufen.`:`Die Leitung ${source.id} muss durch alle ${miss.length} offenen Messpunkte laufen.`}
       }
       routes.push(route);
       if(!route.ok)errors.push(`Route ${source.id}: ${route.reason}`);

@@ -61,6 +61,7 @@ const cases = [
   { name: 'Zwei Quellen mit Splitter', level: { cols: 4, rows: 3, sources: [A(3, 0, { out: 3 }), B(3, 2, { out: 3 })], targets: [A(0, 0, { entry: 1 }), A(0, 1, { entry: 1 }), B(0, 2, { entry: 1 })], walls: [], inventory: { straight: 4, elbow: 1, splitter: 1 } } },
   { name: 'Kreuzung mit zwei Farben', level: { cols: 3, rows: 3, sources: [A(0, 1, { out: 1 }), B(1, 0, { out: 2 })], targets: [A(2, 1, { entry: 3 }), B(1, 2, { entry: 0 })], walls: [], inventory: { straight: 1, elbow: 2, cross: 1 } } },
   { name: 'Kreuzung mit Umweg', level: { cols: 4, rows: 3, sources: [A(0, 1, { out: 1 }), B(2, 0, { out: 2 })], targets: [A(3, 1, { entry: 3 }), B(1, 2, { entry: 1 })], walls: [], inventory: { straight: 2, elbow: 2, cross: 1 } } },
+  { name: 'Messpunkt erzwingt Umweg', level: { cols: 3, rows: 3, sources: [A(0, 0, { out: 2 })], targets: [A(2, 0, { entry: 2 })], walls: [], checkpoints: [{ x: 1, y: 2, id: 'A' }], inventory: { straight: 2, elbow: 4 } } },
   { name: 'Weichenprüfung', level: { cols: 3, rows: 3, sources: [A(0, 1, { out: 1 })], targets: [A(2, 1, { entry: 3 }), A(1, 0, { entry: 2 })], walls: [], inventory: { straight: 2, elbow: 2, switch: 1 },
     switchChallenge: { cell: { x: 1, y: 1 }, stages: [{ branch: 0, label: 'Osten', target: { x: 2, y: 1 }, sourceId: 'A' }, { branch: 1, label: 'Norden', target: { x: 1, y: 0 }, sourceId: 'A' }] } } }
 ];
@@ -77,4 +78,4 @@ for (const { name, level } of cases) {
 // 3. Nicht unterstützte Mechanik wird gemeldet statt falsch gezählt.
 assert.equal(enumerate({ ...L[0], inventory: { ...L[0].inventory, portal: 2 } }).unsupported, true);
 
-console.log('PASS Solver: Weiche, Splitter, Kreuzung und Weichenprüfung, Referenzlösungen gefunden, Gegenprobe mit vollständiger Aufzählung.');
+console.log('PASS Solver: Weiche, Splitter, Kreuzung, Messpunkt und Weichenprüfung, Referenzlösungen gefunden, Gegenprobe mit vollständiger Aufzählung.');

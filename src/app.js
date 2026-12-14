@@ -194,13 +194,19 @@ function flowTips(){const l=currentLevel,tips=new Map();if(!l)return tips;
    if(blocked.has(i)||placements.has(i)||tips.has(i))continue;tips.set(i,{dir:o,color:r.color});}}
  return tips}
 function tipHTML(t){return `<svg class="flow-tip" viewBox="0 0 100 100" aria-hidden="true" style="--tip:${t.color}"><g transform="rotate(${t.dir*90} 50 50)"><path d="M50 22 L70 50 H58 V76 H42 V50 H30 Z"/></g></svg>`}
+// Messpunkt (V2.19.0): Rautenrahmen in der Farbe der Leitung, die durch das Feld laufen muss; leuchtet, sobald sie es tut.
+function checkpointHTML(cp,route){const hit=!!(lastResult&&lastResult.routes.some(r=>r.id===cp.id&&r.path.some(g=>g.index===Engine.indexOf(cp.x,cp.y,currentLevel.cols))));
+ return `<svg class="cp-mark${hit?" hit":""}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6L94 50L50 94L6 50Z"/><text x="50" y="${route?84:60}" text-anchor="middle">${esc(cp.id)}</text></svg>`}
 function boardHTML(){
  const l=currentLevel,wallSet=new Set((l.walls||[]).map(w=>Engine.indexOf(w.x,w.y,l.cols))),sourceAt=new Map(l.sources.map(s=>[Engine.indexOf(s.x,s.y,l.cols),s])),targetAt=new Map(l.targets.map(t=>[Engine.indexOf(t.x,t.y,l.cols),t]));
  let html="";const tips=flowTips();const fixedPortalAt=new Map((l.fixedPortals||[]).map(p=>[Engine.indexOf(p.x,p.y,l.cols),{type:"portal",rotation:0,pairId:p.pairId,fixed:true}]));
+ const cpAt=new Map((l.checkpoints||[]).map(c=>[Engine.indexOf(c.x,c.y,l.cols),{...c,color:(l.sources.find(s=>s.id===c.id)||{}).color||"#ffffff"}]));
  for(let y=0;y<l.rows;y++)for(let x=0;x<l.cols;x++){const i=Engine.indexOf(x,y,l.cols),s=sourceAt.get(i),t=targetAt.get(i),piece=placements.get(i)||fixedPortalAt.get(i),wall=wallSet.has(i),route=routeSegment(i);
-   let cls="cell"+(wall?" wall":"")+(s?" source":"")+(t?" target":"")+(piece&&piece.fixed?" fixed-portal":"")+(selectedCell===i?" selected":"")+(route?" flowed":"");
+   const cp=cpAt.get(i);
+   let cls="cell"+(cp?" checkpoint":"")+(wall?" wall":"")+(s?" source":"")+(t?" target":"")+(piece&&piece.fixed?" fixed-portal":"")+(selectedCell===i?" selected":"")+(route?" flowed":"");
    let content=s?endpointHTML(s,true):t?endpointHTML(t,false):wall?WALL_SVG:piece?pipeHTML(piece,route,i):tips.has(i)?tipHTML(tips.get(i)):'<span class="cell-dot" aria-hidden="true"></span>';
-   html+=`<button class="${cls}" data-cell="${i}"${s||t?` style="--endpoint:${(s||t).color}"`:""} aria-label="${s?`Quelle ${s.id}, Richtung ${dirLabel(s.out)}`:t?`Senke ${t.label||t.id}, Eingang ${dirLabel(t.entry)}`:wall?"Hindernis":piece?`${Engine.PIECES[piece.type].label}, ${piece.rotation*90} Grad${piece.type==="switch"?(piece.branch===1?", Abzweig Norden":", Abzweig Osten"):piece.type==="portal"?`, ${piece.fixed?"festes ":""}Portal ${pairLabel(piece.pairId)}`:""}`:tips.has(i)?`Freies Feld, hier fließt Strom nach ${["Norden","Osten","Süden","Westen"][tips.get(i).dir]} weiter`:"Freies Feld"}">${content}</button>`;
+   if(cp)content=checkpointHTML(cp,route)+content;
+   html+=`<button class="${cls}" data-cell="${i}"${s||t?` style="--endpoint:${(s||t).color}"`:cp?` style="--cp:${cp.color}"`:""} aria-label="${cp?`Messpunkt ${cp.id}, `:""}${s?`Quelle ${s.id}, Richtung ${dirLabel(s.out)}`:t?`Senke ${t.label||t.id}, Eingang ${dirLabel(t.entry)}`:wall?"Hindernis":piece?`${Engine.PIECES[piece.type].label}, ${piece.rotation*90} Grad${piece.type==="switch"?(piece.branch===1?", Abzweig Norden":", Abzweig Osten"):piece.type==="portal"?`, ${piece.fixed?"festes ":""}Portal ${pairLabel(piece.pairId)}`:""}`:tips.has(i)?`Freies Feld, hier fließt Strom nach ${["Norden","Osten","Süden","Westen"][tips.get(i).dir]} weiter`:"Freies Feld"}">${content}</button>`;
  }
  return html;
 }
@@ -399,7 +405,7 @@ function runFlow(){
   pr.completed=true;pr.stars=Math.max(previousStars,stars);pr.bestPieces=pr.bestPieces===null?count:Math.min(pr.bestPieces,count);delete pr.board;delete pr.switchVerifiedBranches;
   if(first)saveData.xp+=currentLevel.xp;else if(stars>previousStars)saveData.xp+=Math.round(currentLevel.xp*.2);
   saveData.levels[currentLevel.id]=pr;persist();
-  setFeedback(challenge?"Beide Weichenwege erfolgreich.":"Energiefluss stabil.",challenge?"Ost- und Nordstellung haben ihre jeweiligen Senken erreicht.":`Alle ${lastResult.routes.length} Routen erreichen die passende Senke.`);
+  setFeedback(challenge?"Beide Weichenwege erfolgreich.":"Energiefluss stabil.",challenge?"Ost- und Nordstellung haben ihre jeweiligen Senken erreicht.":(lastResult.routes.length===1?"Die Route erreicht die passende Senke.":`Alle ${lastResult.routes.length} Routen erreichen die passende Senke.`));
   setTimeout(()=>showWin(stars,count),550);
  }else{
   failedTests++;const phaseLabel=lastResult.phase?.label;

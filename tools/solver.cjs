@@ -14,6 +14,7 @@
 //   die Engine erlaubt sie bei derselben Quelle zwar, sie verschenken aber einen Ausgang).
 // - Kreuzung: zwei getrennte Durchgänge (Nord–Süd, West–Ost); jeder Durchgang wird höchstens einmal benutzt, auch von
 //   verschiedenen Farben. Eine Kreuzung mit nur einem benutzten Durchgang ist eine eigene Lösung (wie eine Gerade).
+// - Messpunkte (V2.19.0): Die Leitung der Farbe des Messpunkts muss durch dessen Feld laufen (Prüfung je fertigem Brett).
 // - Gezählt werden nur Teile auf den Flusswegen; übrige Inventarteile bleiben ungenutzt.
 const path = require('path');
 const root = path.join(__dirname, '..');
@@ -61,6 +62,9 @@ function enumerate(level, opts = {}) {
   for (const [i, id] of fixed) for (const [j, id2] of fixed) if (i !== j && id === id2) mate.set(i, j);
   const left = { straight: inv.straight || 0, elbow: inv.elbow || 0, switch: inv.switch || 0, splitter: inv.splitter || 0, cross: inv.cross || 0 };
   const crossUsed = new Set(); // Feld*2+Achse
+  const owner = new Map(); // Feld -> Kennungen der Leitungen, die es durchlaufen (für Messpunkte)
+  const checkpoints = (level.checkpoints || []).map(c => ({ i: c.y * cols + c.x, id: c.id }));
+  const via = (i, id, d) => { const o = owner.get(i) || new Map(); o.set(id, (o.get(id) || 0) + d); if (!o.get(id)) o.delete(id); owner.set(i, o); };
   const place = new Map(), portalOwner = new Set();
   const sols = [], kinds = new Map();
   let reached = new Set();
@@ -72,6 +76,7 @@ function enumerate(level, opts = {}) {
       .map(([i, p]) => `${i}:${p.type}${p.rotation}${p.branch !== undefined ? 'b' + p.branch : ''}`).join('|');
   }
   function record() {
+    if (checkpoints.some(c => !(owner.get(c.i) && owner.get(c.i).has(c.id)))) return;
     const pieces = [...place.entries()].map(([i, p]) => ({ x: i % cols, y: Math.floor(i / cols), ...p }));
     if (opts.verify && !verify(level, pieces)) { rejected++; return; }
     count++;
@@ -95,8 +100,8 @@ function enumerate(level, opts = {}) {
     if (!isPhase && level.targets.some(t => t.id === s.id && !reached.has(t.y * cols + t.x))) return;
     nextSource(si + 1);
   }
-  function put(i, piece, type) { left[type]--; place.set(i, piece); }
-  function take(i, type) { place.delete(i); left[type]++; }
+  function put(sid, i, piece, type) { left[type]--; place.set(i, piece); via(i, sid, 1); }
+  function take(sid, i, type) { place.delete(i); left[type]++; via(i, sid, -1); }
   function walk(x, y, out, s, si, head, pending) {
     if (count > cap || nodes > maxNodes) { truncated = true; return; }
     nodes++;
@@ -122,36 +127,36 @@ function enumerate(level, opts = {}) {
     if (place.has(i)) {
       // Kreuzung: zweiter Durchgang auf der anderen Achse
       if (place.get(i).type !== 'cross' || crossUsed.has(i * 2 + out % 2)) return;
-      crossUsed.add(i * 2 + out % 2); walk(x, y, out, s, si, head, pending); crossUsed.delete(i * 2 + out % 2);
+      crossUsed.add(i * 2 + out % 2); via(i, s.id, 1); walk(x, y, out, s, si, head, pending); via(i, s.id, -1); crossUsed.delete(i * 2 + out % 2);
       return;
     }
     const entry = (out + 2) % 4, turn = (out + 3) % 4;
     if (left.cross > 0) {
-      put(i, { type: 'cross', rotation: 0 }, 'cross'); crossUsed.add(i * 2 + out % 2);
+      put(s.id, i, { type: 'cross', rotation: 0 }, 'cross'); crossUsed.add(i * 2 + out % 2);
       walk(x, y, out, s, si, head, pending);
-      crossUsed.delete(i * 2 + out % 2); take(i, 'cross');
+      crossUsed.delete(i * 2 + out % 2); take(s.id, i, 'cross');
     }
-    if (left.straight > 0) { put(i, { type: 'straight', rotation: (out + 1) % 2 }, 'straight'); walk(x, y, out, s, si, head, pending); take(i, 'straight'); }
+    if (left.straight > 0) { put(s.id, i, { type: 'straight', rotation: (out + 1) % 2 }, 'straight'); walk(x, y, out, s, si, head, pending); take(s.id, i, 'straight'); }
     if (left.elbow > 0) for (const n of [(out + 1) % 4, (out + 3) % 4]) {
-      put(i, { type: 'elbow', rotation: elbowRotation(entry, n) }, 'elbow'); walk(x, y, n, s, si, head, pending); take(i, 'elbow');
+      put(s.id, i, { type: 'elbow', rotation: elbowRotation(entry, n) }, 'elbow'); walk(x, y, n, s, si, head, pending); take(s.id, i, 'elbow');
     }
     if (left.switch > 0) {
       const rotation = forkRotation(entry);
       if (phase) {
         if (head.needSwitch) {
-          put(i, { type: 'switch', rotation }, 'switch');
+          put(s.id, i, { type: 'switch', rotation }, 'switch');
           walk(x, y, out, s, si, { needSwitch: false, goal: phase.goal[0] },
             [{ x, y, out: turn, head: { needSwitch: false, goal: phase.goal[1] } }, ...pending]);
-          take(i, 'switch');
+          take(s.id, i, 'switch');
         }
       } else for (const branch of [0, 1]) {
-        put(i, { type: 'switch', rotation, branch }, 'switch'); walk(x, y, branch ? turn : out, s, si, head, pending); take(i, 'switch');
+        put(s.id, i, { type: 'switch', rotation, branch }, 'switch'); walk(x, y, branch ? turn : out, s, si, head, pending); take(s.id, i, 'switch');
       }
     }
     if (left.splitter > 0) {
-      put(i, { type: 'splitter', rotation: forkRotation(entry) }, 'splitter');
+      put(s.id, i, { type: 'splitter', rotation: forkRotation(entry) }, 'splitter');
       walk(x, y, out, s, si, head, [{ x, y, out: turn, head }, ...pending]);
-      take(i, 'splitter');
+      take(s.id, i, 'splitter');
     }
   }
   nextSource(0);

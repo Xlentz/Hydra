@@ -337,6 +337,13 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 .gs-bar .gs-chip i{margin-left:2px}
 @media (max-width:360px){.gs-bar .gs-row{flex-wrap:wrap}.gs-bar .gs-chips{flex:1 0 100%;order:3}.gs-bar .gs-row>.gs-pill:first-of-type{margin-left:auto}}
 .gs .gs-dock .piece-btn,.gs .gs-dock .gs-rotate{height:62px;gap:3px}
+/* Messpunkt (V2.19.0) */
+.gs .board .cell.checkpoint{border-color:color-mix(in srgb,var(--cp),transparent 45%);background:color-mix(in srgb,var(--cp),#0b1828 88%)}
+.cp-mark{position:absolute;inset:4%;width:92%;height:92%;pointer-events:none;z-index:0}
+.cp-mark path{fill:none;stroke:var(--cp);stroke-width:4;stroke-dasharray:9 6;opacity:.85}
+.cp-mark text{fill:var(--cp);font-family:var(--font-mono);font-size:22px;font-weight:700;opacity:.9}
+.cp-mark.hit path{stroke-dasharray:none;stroke-width:5;filter:drop-shadow(0 0 4px var(--cp))}
+.cell.checkpoint .pipe-svg{position:relative;z-index:1}
 
 </style>
 </head>
@@ -413,6 +420,14 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
       if (!t.id || !t.color) errors.push("Senke benötigt Kennung und Farbe.");
     });
     (level.walls || []).forEach(w => add("Hindernis", w));
+    // V2.19.0: Messpunkte – freie Felder, durch die die Leitung der angegebenen Farbe laufen muss.
+    if (level.checkpoints !== undefined) {
+      if (!Array.isArray(level.checkpoints)) errors.push("checkpoints muss eine Liste sein.");
+      else level.checkpoints.forEach(c => {
+        add("Messpunkt", c);
+        if (!(level.sources || []).some(s => s.id === c.id)) errors.push("Ein Messpunkt verweist auf eine unbekannte Quelle.");
+      });
+    }
     if (level.fixedPortals !== undefined) {
       if (!Array.isArray(level.fixedPortals)) errors.push("fixedPortals muss eine Liste sein.");
       else {
@@ -599,6 +614,12 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
         const reached=new Set(route.path.filter(seg=>seg.kind==="target").map(seg=>seg.index));
         const missing=level.targets.filter(t=>t.id===source.id&&!reached.has(indexOf(t.x,t.y,cols)));
         if(missing.length){route.ok=false;route.reason=`Nicht alle Senken von Quelle ${source.id} werden versorgt: ${missing.map(t=>t.label||`Senke ${t.id}`).join(", ")}.`}
+      }
+      // V2.19.0: Jeder Messpunkt dieser Farbe muss auf dem Weg liegen.
+      if(route.ok&&Array.isArray(level.checkpoints)){
+        const onPath=new Set(route.path.map(seg=>seg.index));
+        const miss=level.checkpoints.filter(c=>c.id===source.id&&!onPath.has(indexOf(c.x,c.y,cols)));
+        if(miss.length){route.ok=false;route.reason=miss.length===1?`Die Leitung ${source.id} muss durch ihren Messpunkt laufen.`:`Die Leitung ${source.id} muss durch alle ${miss.length} offenen Messpunkte laufen.`}
       }
       routes.push(route);
       if(!route.ok)errors.push(`Route ${source.id}: ${route.reason}`);
@@ -893,7 +914,7 @@ root.HydraTiers = Object.freeze({"openAfter":10,"tiers":[{"key":"einfach","title
 </script>
 <script>
 // GENERIERT durch tools/build.cjs – nicht von Hand bearbeiten.
-(function(root){root.HydraBuild=Object.freeze({"version":"2.18.0","build":"8eb11c50d5"});})(typeof window !== "undefined" ? window : globalThis);
+(function(root){root.HydraBuild=Object.freeze({"version":"2.18.0","build":"f2c91a4662"});})(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
 (function(){
@@ -1092,13 +1113,19 @@ function flowTips(){const l=currentLevel,tips=new Map();if(!l)return tips;
    if(blocked.has(i)||placements.has(i)||tips.has(i))continue;tips.set(i,{dir:o,color:r.color});}}
  return tips}
 function tipHTML(t){return `<svg class="flow-tip" viewBox="0 0 100 100" aria-hidden="true" style="--tip:${t.color}"><g transform="rotate(${t.dir*90} 50 50)"><path d="M50 22 L70 50 H58 V76 H42 V50 H30 Z"/></g></svg>`}
+// Messpunkt (V2.19.0): Rautenrahmen in der Farbe der Leitung, die durch das Feld laufen muss; leuchtet, sobald sie es tut.
+function checkpointHTML(cp,route){const hit=!!(lastResult&&lastResult.routes.some(r=>r.id===cp.id&&r.path.some(g=>g.index===Engine.indexOf(cp.x,cp.y,currentLevel.cols))));
+ return `<svg class="cp-mark${hit?" hit":""}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6L94 50L50 94L6 50Z"/><text x="50" y="${route?84:60}" text-anchor="middle">${esc(cp.id)}</text></svg>`}
 function boardHTML(){
  const l=currentLevel,wallSet=new Set((l.walls||[]).map(w=>Engine.indexOf(w.x,w.y,l.cols))),sourceAt=new Map(l.sources.map(s=>[Engine.indexOf(s.x,s.y,l.cols),s])),targetAt=new Map(l.targets.map(t=>[Engine.indexOf(t.x,t.y,l.cols),t]));
  let html="";const tips=flowTips();const fixedPortalAt=new Map((l.fixedPortals||[]).map(p=>[Engine.indexOf(p.x,p.y,l.cols),{type:"portal",rotation:0,pairId:p.pairId,fixed:true}]));
+ const cpAt=new Map((l.checkpoints||[]).map(c=>[Engine.indexOf(c.x,c.y,l.cols),{...c,color:(l.sources.find(s=>s.id===c.id)||{}).color||"#ffffff"}]));
  for(let y=0;y<l.rows;y++)for(let x=0;x<l.cols;x++){const i=Engine.indexOf(x,y,l.cols),s=sourceAt.get(i),t=targetAt.get(i),piece=placements.get(i)||fixedPortalAt.get(i),wall=wallSet.has(i),route=routeSegment(i);
-   let cls="cell"+(wall?" wall":"")+(s?" source":"")+(t?" target":"")+(piece&&piece.fixed?" fixed-portal":"")+(selectedCell===i?" selected":"")+(route?" flowed":"");
+   const cp=cpAt.get(i);
+   let cls="cell"+(cp?" checkpoint":"")+(wall?" wall":"")+(s?" source":"")+(t?" target":"")+(piece&&piece.fixed?" fixed-portal":"")+(selectedCell===i?" selected":"")+(route?" flowed":"");
    let content=s?endpointHTML(s,true):t?endpointHTML(t,false):wall?WALL_SVG:piece?pipeHTML(piece,route,i):tips.has(i)?tipHTML(tips.get(i)):'<span class="cell-dot" aria-hidden="true"></span>';
-   html+=`<button class="${cls}" data-cell="${i}"${s||t?` style="--endpoint:${(s||t).color}"`:""} aria-label="${s?`Quelle ${s.id}, Richtung ${dirLabel(s.out)}`:t?`Senke ${t.label||t.id}, Eingang ${dirLabel(t.entry)}`:wall?"Hindernis":piece?`${Engine.PIECES[piece.type].label}, ${piece.rotation*90} Grad${piece.type==="switch"?(piece.branch===1?", Abzweig Norden":", Abzweig Osten"):piece.type==="portal"?`, ${piece.fixed?"festes ":""}Portal ${pairLabel(piece.pairId)}`:""}`:tips.has(i)?`Freies Feld, hier fließt Strom nach ${["Norden","Osten","Süden","Westen"][tips.get(i).dir]} weiter`:"Freies Feld"}">${content}</button>`;
+   if(cp)content=checkpointHTML(cp,route)+content;
+   html+=`<button class="${cls}" data-cell="${i}"${s||t?` style="--endpoint:${(s||t).color}"`:cp?` style="--cp:${cp.color}"`:""} aria-label="${cp?`Messpunkt ${cp.id}, `:""}${s?`Quelle ${s.id}, Richtung ${dirLabel(s.out)}`:t?`Senke ${t.label||t.id}, Eingang ${dirLabel(t.entry)}`:wall?"Hindernis":piece?`${Engine.PIECES[piece.type].label}, ${piece.rotation*90} Grad${piece.type==="switch"?(piece.branch===1?", Abzweig Norden":", Abzweig Osten"):piece.type==="portal"?`, ${piece.fixed?"festes ":""}Portal ${pairLabel(piece.pairId)}`:""}`:tips.has(i)?`Freies Feld, hier fließt Strom nach ${["Norden","Osten","Süden","Westen"][tips.get(i).dir]} weiter`:"Freies Feld"}">${content}</button>`;
  }
  return html;
 }
@@ -1297,7 +1324,7 @@ function runFlow(){
   pr.completed=true;pr.stars=Math.max(previousStars,stars);pr.bestPieces=pr.bestPieces===null?count:Math.min(pr.bestPieces,count);delete pr.board;delete pr.switchVerifiedBranches;
   if(first)saveData.xp+=currentLevel.xp;else if(stars>previousStars)saveData.xp+=Math.round(currentLevel.xp*.2);
   saveData.levels[currentLevel.id]=pr;persist();
-  setFeedback(challenge?"Beide Weichenwege erfolgreich.":"Energiefluss stabil.",challenge?"Ost- und Nordstellung haben ihre jeweiligen Senken erreicht.":`Alle ${lastResult.routes.length} Routen erreichen die passende Senke.`);
+  setFeedback(challenge?"Beide Weichenwege erfolgreich.":"Energiefluss stabil.",challenge?"Ost- und Nordstellung haben ihre jeweiligen Senken erreicht.":(lastResult.routes.length===1?"Die Route erreicht die passende Senke.":`Alle ${lastResult.routes.length} Routen erreichen die passende Senke.`));
   setTimeout(()=>showWin(stars,count),550);
  }else{
   failedTests++;const phaseLabel=lastResult.phase?.label;
