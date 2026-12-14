@@ -138,7 +138,7 @@ function gen(id, tries = Number(process.env.TRIES) || 300, keep = 3) {
 const PICK = {151: 0, 152: 0, 153: 0, 154: 0, 155: 0, 156: 0, 157: 0, 158: 0, 159: 0, 160: 0, 161: 0, 162: 0, 163: 0, 164: 0, 165: 0, 166: 0, 167: 0, 168: 0, 169: 0, 170: 0, 171: 0, 172: 0, 173: 0, 174: 0,
   175: 0, 176: 0, 177: 0, 178: 0, 179: 0, 180: 0, 181: 0, 182: 0, 183: 0, 184: 0, 185: 0, 186: 0, 187: 0, 188: 0, 189: 0, 190: 0, 191: 0, 192: 0, 193: 0, 194: 0, 195: 0, 196: 0, 197: 0, 198: 0, 199: 0, 200: 0,
   201: 0, 202: 2, 203: 0, 204: 2, 205: 2, 206: 0,
-  207: 0, 208: 0, 209: 2, 210: 1, 211: 0, 212: 1, 213: 0, 214: 1, 215: 0, 216: 0, 217: 0, 222: 0, 227: 0, 228: 0, 229: 0, 232: 1, 218: 0, 219: 0, 220: 0, 221: 0, 223: 0, 224: 0, 225: 0, 226: 0, 235: 0};
+  207: 0, 208: 0, 209: 2, 210: 1, 211: 0, 212: 1, 213: 0, 214: 1, 215: 0, 216: 0, 217: 0, 222: 0, 227: 0, 228: 0, 229: 0, 232: 1, 218: 0, 219: 0, 220: 0, 221: 0, 223: 0, 224: 0, 225: 0, 226: 0, 235: 0, 230: 0, 231: 0, 233: 1, 234: 0, 236: 0};
 const T = {
   151: ["Die Schleife unten", "Orange erreicht seine Senke nicht direkt, sondern läuft eine Schleife eine Reihe höher. Cyan nimmt den rechten Rand, Violett den linken."],
   152: ["Gegenläufig", "Violett läuft am linken Rand ganz nach unten, Orange nimmt die unterste Reihe in Gegenrichtung. Cyan bleibt oben in der Mitte."],
@@ -213,7 +213,7 @@ const T = {
   222: ["Zwei Prüfstellen, ein Knoten", "Violett läuft nach Westen und über beide Messpunkte in einem Haken nach unten, bevor es auf der Kreuzung nach Osten zur Senke quert. Cyan nimmt den Weg unten herum und kommt von unten durch die Kreuzung."],
   227: ["Verteiler im Knoten", "Cyans Splitter sitzt zwei Felder unter der Quelle; der Abzweig führt nach Osten und in einem Haken zurück zur oberen Senke. Orange kreuzt Cyans geraden Weg zweimal auf dem Weg nach Westen. Violett läuft am rechten Rand hinauf."],
   228: ["Brückenbogen", "Violett holt seinen Messpunkt direkt über der Quelle und schlägt dann einen Bogen über Cyans Leitung, die es zweimal kreuzt. Cyan läuft gerade nach Osten und am rechten Rand hinauf. Orange umrundet die Sperre unten links."],
-  229: ["Sprung in den Verteiler", "Cyan springt durch das Portal nach links, läuft am linken Rand hinauf und von Westen in den Splitter; der Abzweig zeigt nach Norden. Orange steigt von unten durch die Kreuzung auf, Violett quert sie nach Osten."],
+  229: ["Verteiler hinter dem Portal", "Cyan springt durch das Portal nach links, läuft am linken Rand hinauf und von Westen in den Splitter; der Abzweig zeigt nach Norden. Orange steigt von unten durch die Kreuzung auf, Violett quert sie nach Osten."],
   232: ["Messpunkt hinter dem Sprung", "Cyan springt durch das Portal nach links und trifft gleich auf den Splitter. Geradeaus geht es über die Kreuzung nach Osten, der Abzweig führt nach oben und über den Messpunkt in die linke obere Ecke. Violett steigt durch die Kreuzung auf, Orange läuft nach unten und links herum."],
   218: ["Messpunkt vor dem Verteiler", "Cyan quert gleich hinter der Quelle Violetts Weg und läuft dann über den Messpunkt nach Osten in den Splitter; sein Abzweig steigt nach Norden zur oberen Senke. Violett schlägt einen kleinen Bogen über die Kreuzung zurück nach Osten."],
   219: ["Doppelschleife", "Orange kreuzt Violetts senkrechte Leitung zweimal: erst nach Westen, dann eine Reihe höher zurück nach Osten. Cyan läuft für sich am rechten Rand hinunter."],
@@ -224,6 +224,11 @@ const T = {
   225: ["Prüfstelle am Fuß", "Cyan läuft nach Norden und dann über die Kreuzung die ganze Reihe nach Westen. Violett biegt vor der Kreuzung nach Süden ab und kehrt eine Reihe tiefer zurück. Orange holt seinen Messpunkt direkt über der Quelle und läuft links herum zur Senke."],
   226: ["Zwei Messpunkte, ein Verteiler", "Cyan läuft am oberen Rand nach Osten über den ersten Messpunkt und dann nach unten in den Splitter. Geradeaus geht es zurück nach Westen, der Abzweig führt nach Osten über den zweiten Messpunkt. Violett macht unten links nur einen kurzen Haken."],
   235: ["Doppelsprung im Knoten", "Cyan springt zweimal hintereinander: Das erste Portal setzt es direkt vor das zweite, erst danach geht es unten rechts weiter zur Senke. Oben verschlingen sich Violett und Orange – beide Kreuzungen werden von beiden Farben genutzt."],
+  230: ["Zwei Verteiler, ein Knoten", "Beide Farben teilen sich je einmal. Violetts Splitter sitzt kurz hinter der Quelle am oberen Rand; sein Abzweig läuft nach unten und dann die ganze Reihe nach Westen. Cyans Abzweig steigt senkrecht auf und kreuzt dabei diesen Weg."],
+  231: ["Zickzack über zwei Prüfstellen", "Orange steigt im Zickzack über beide Messpunkte auf und quert dabei ganz unten Violetts Weg. Violett läuft hinunter und nach Westen zur Senke am linken Rand. Cyan nimmt einen weiten Bogen von rechts."],
+  233: ["Kaskade über der Brücke", "Cyan steigt durch die Kreuzung auf und teilt sich zweimal hintereinander. Der zweite Splitter liegt im Abzweig des ersten; sein eigener Abzweig führt nach unten und zurück nach Osten über die Kreuzung. Violett braucht nur einen kurzen Haken unten links."],
+  234: ["Messpunkte in zwei Farben", "Cyans Splitter sitzt direkt neben der Quelle. Geradeaus geht es über den Messpunkt am linken Rand nach unten, der Abzweig läuft weit nach Süden und unten herum. Orange holt seinen Messpunkt gleich neben Cyans Quelle, Violett läuft die oberste Reihe entlang."],
+  236: ["Knotenpunkt mit Prüfstelle", "Cyan läuft senkrecht nach unten, quert dabei Violett und teilt sich dann. Der Abzweig holt rechts den Messpunkt und kehrt über die zweite Kreuzung nach Westen zurück. Violett läuft am rechten Rand hinunter, Orange links herum."],
 };
 function apply(dir, chapter) {
   const P = PACKS[chapter]; if (!P) throw new Error('Aufruf: apply <cacheDir> <kapitel> (' + Object.keys(PACKS).join(', ') + ')');
