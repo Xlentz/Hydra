@@ -107,13 +107,13 @@ const SLOTS = {
   227: [X, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 0, [18, 32], { crosses: 2 }],
   228: [X, 8, 8, [C('A'), C('B'), C('C')], 0, [18, 32], { crosses: 2, checkpoints: 1 }],
   229: [X, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 1, [18, 32], { crosses: 1 }],
-  230: [X, 8, 8, [C('A', { forks: 1 }), C('B', { forks: 1 })], 0, [18, 32], { crosses: 2 }],
+  230: [X, 8, 8, [C('A', { forks: 1 }), C('B', { forks: 1 })], 0, [18, 32], { crosses: 1 }],
   231: [X, 8, 8, [C('A'), C('B'), C('C')], 0, [18, 32], { crosses: 1, checkpoints: 2 }],
   232: [X, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 1, [18, 32], { crosses: 1, checkpoints: 1 }],
-  233: [X, 8, 8, [C('A', { forks: 2 }), C('B')], 0, [18, 32], { crosses: 2 }],
+  233: [X, 8, 8, [C('A', { forks: 2 }), C('B')], 0, [18, 32], { crosses: 1 }],
   234: [X, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 0, [18, 32], { checkpoints: 2 }],
   235: [X, 8, 8, [C('A'), C('B'), C('C')], 2, [14, 32], { crosses: 2 }],
-  236: [X, 8, 8, [C('A', { forks: 1 }), C('B', { forks: 1 }), C('C')], 0, [20, 32], { crosses: 2, checkpoints: 1 }]
+  236: [X, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 0, [18, 32], { crosses: 2, checkpoints: 1 }]
 };
 function gen(id, tries = Number(process.env.TRIES) || 300, keep = 3) {
   const [tier, cols, rows, colors, portals, parts, extra = {}] = SLOTS[id], band = BAND[tier];
@@ -121,7 +121,7 @@ function gen(id, tries = Number(process.env.TRIES) || 300, keep = 3) {
   const spec = { cols, rows, colors, portals, len: tier === E ? [2, 5] : small ? [2, 6] : [3, 7], turn: small ? 0.4 : 0.5, minParts: parts[0], maxSol: 1, maxWallRatio: tier === E ? 0.2 : 0.25,
     maxNodes: Number(process.env.MAXNODES) || (small ? 2e6 : 8e6), portalChance: 0.6, ...extra };
   const found = [];
-  for (let t = 0; t < tries && found.length < keep * 3; t++) {
+  for (let t = 0; t < tries && found.length < (Number(process.env.FOUND) || keep * 3); t++) {
     const r = generate(spec, id * 7919 + t * 31 + 5);
     if (!r || r.count !== 1 || r.par > parts[1]) continue;
     r.level.par = r.level.solution.length; const s = score(r.level);
