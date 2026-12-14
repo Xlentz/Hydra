@@ -17,7 +17,7 @@ const BAND = { Einfach: [1, 4], Mittel: [4, 6.5], Schwer: [6.5, 8], Experte: [8,
 const PACKS = {
   10: { file: 'pack-10-erweiterung-1.json', title: 'Erweiterung 1 · Netzverbund', sector: 'Netzverbund', from: 151, to: 174 },
   11: { file: 'pack-11-erweiterung-2.json', title: 'Erweiterung 2 · Leitstand', sector: 'Leitstand', from: 175, to: 200 },
-  12: { file: 'pack-12-erweiterung-3.json', title: 'Erweiterung 3 · Knotenpunkte', sector: 'Knotenpunkt', from: 201, to: 206 }
+  12: { file: 'pack-12-erweiterung-3.json', title: 'Erweiterung 3 · Knotenpunkte', sector: 'Knotenpunkt', from: 201, to: 236 }
 };
 // Stufe, Brett, Farben (forks = Splitter, switch = Weichenprüfung), Portalpaare, Teilezahl (min–max),
 // optional weitere Vorgaben für den Generator (crosses = Kreuzungen, checkpoints = Messpunkte, len)
@@ -80,7 +80,40 @@ const SLOTS = {
   197: [X, 8, 8, [C('A', { switch: true }), C('B'), C('C')], 0, [20, 32]],
   198: [X, 8, 8, [C('A', { forks: 1 }), C('B', { forks: 1 })], 2, [18, 30]],
   199: [X, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 0, [20, 32]],
-  200: [X, 8, 8, [C('A', { forks: 1 }), C('B', { forks: 1 }), C('C')], 0, [20, 32]]
+  200: [X, 8, 8, [C('A', { forks: 1 }), C('B', { forks: 1 }), C('C')], 0, [20, 32]],
+  // Erweiterung 3: Mittel (Kreuzung, Messpunkt, einzeln oder mit Splitter/Portal)
+  207: [M, 6, 6, [C('A'), C('B')], 0, [10, 20], { crosses: 1 }],
+  208: [M, 6, 6, [C('A'), C('B')], 0, [10, 20], { checkpoints: 1, len: [3, 7] }],
+  209: [M, 7, 7, [C('A'), C('B')], 0, [10, 20], { crosses: 2 }],
+  210: [M, 7, 7, [C('A'), C('B')], 0, [10, 20], { checkpoints: 2, len: [3, 7] }],
+  211: [M, 7, 7, [C('A', { forks: 1 }), C('B')], 0, [10, 20], { crosses: 1 }],
+  212: [M, 7, 7, [C('A'), C('B')], 0, [10, 20], { crosses: 1, checkpoints: 1, len: [3, 7] }],
+  213: [M, 6, 6, [C('A'), C('B'), C('C')], 0, [10, 20], { crosses: 1 }],
+  214: [M, 7, 7, [C('A', { forks: 1 }), C('B')], 0, [10, 20], { checkpoints: 1, len: [3, 7] }],
+  215: [M, 7, 7, [C('A'), C('B')], 1, [10, 20], { crosses: 1 }],
+  216: [M, 7, 7, [C('A'), C('B'), C('C')], 0, [10, 20], { checkpoints: 1, len: [3, 7] }],
+  // Erweiterung 3: Schwer (Kreuzung und Messpunkt kombiniert, dazu Splitter oder Portal)
+  217: [S, 7, 7, [C('A'), C('B')], 0, [14, 26], { crosses: 2, checkpoints: 1 }],
+  218: [S, 8, 8, [C('A', { forks: 1 }), C('B')], 0, [14, 26], { crosses: 1, checkpoints: 1 }],
+  219: [S, 8, 8, [C('A'), C('B'), C('C')], 0, [14, 26], { crosses: 2 }],
+  220: [S, 8, 8, [C('A'), C('B')], 1, [14, 26], { crosses: 1, checkpoints: 1 }],
+  221: [S, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 0, [14, 26], { crosses: 1 }],
+  222: [S, 7, 7, [C('A'), C('B')], 0, [14, 26], { crosses: 1, checkpoints: 2 }],
+  223: [S, 8, 8, [C('A'), C('B'), C('C')], 0, [14, 26], { checkpoints: 2 }],
+  224: [S, 8, 8, [C('A', { forks: 1 }), C('B')], 1, [14, 26], { crosses: 2 }],
+  225: [S, 8, 8, [C('A'), C('B'), C('C')], 0, [14, 26], { crosses: 1, checkpoints: 1 }],
+  226: [S, 8, 8, [C('A', { forks: 1 }), C('B')], 0, [14, 26], { checkpoints: 2 }],
+  // Erweiterung 3: Experte (drei Farben, mehrere Kreuzungen/Messpunkte, Splitter und Portale)
+  227: [X, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 0, [18, 32], { crosses: 2 }],
+  228: [X, 8, 8, [C('A'), C('B'), C('C')], 0, [18, 32], { crosses: 2, checkpoints: 1 }],
+  229: [X, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 1, [18, 32], { crosses: 1 }],
+  230: [X, 8, 8, [C('A', { forks: 1 }), C('B', { forks: 1 })], 0, [18, 32], { crosses: 2 }],
+  231: [X, 8, 8, [C('A'), C('B'), C('C')], 0, [18, 32], { crosses: 1, checkpoints: 2 }],
+  232: [X, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 1, [18, 32], { crosses: 1, checkpoints: 1 }],
+  233: [X, 8, 8, [C('A', { forks: 2 }), C('B')], 0, [18, 32], { crosses: 2 }],
+  234: [X, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 0, [18, 32], { checkpoints: 2 }],
+  235: [X, 8, 8, [C('A'), C('B'), C('C')], 2, [18, 32], { crosses: 2 }],
+  236: [X, 8, 8, [C('A', { forks: 1 }), C('B', { forks: 1 }), C('C')], 0, [20, 32], { crosses: 2, checkpoints: 1 }]
 };
 function gen(id, tries = Number(process.env.TRIES) || 300, keep = 3) {
   const [tier, cols, rows, colors, portals, parts, extra = {}] = SLOTS[id], band = BAND[tier];

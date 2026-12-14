@@ -15,7 +15,8 @@ const INTRO = new Set([26, 31, 41, 42, 61, 62, 81, 82, 101, 102, 121, 122, 141, 
 const label = s => s < 3 ? 'Einfach' : s < 5 ? 'Mittel' : s < 7.5 ? 'Schwer' : 'Experte';
 function score(l) {
   const r = enumerate(l, { maxSolutions: 5, maxNodes: 3e6 });
-  const mech = (l.inventory.splitter || 0) + (l.inventory.switch ? 2 : 0) + (l.fixedPortals || []).length / 2;
+  const mech = (l.inventory.splitter || 0) + (l.inventory.switch ? 2 : 0) + (l.fixedPortals || []).length / 2
+    + (l.inventory.cross || 0) + (l.checkpoints || []).length; // Kreuzung und Messpunkt seit V2.20.0
   return Math.log10(Math.max(1, r.nodes)) + 0.05 * l.par + 0.35 * (l.sources.length - 1) + 0.15 * mech;
 }
 module.exports = { score };
