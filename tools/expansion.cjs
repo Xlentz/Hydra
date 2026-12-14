@@ -96,7 +96,7 @@ const SLOTS = {
   217: [S, 7, 7, [C('A'), C('B')], 0, [14, 26], { crosses: 2, checkpoints: 1 }],
   218: [S, 7, 7, [C('A', { forks: 1 }), C('B')], 0, [14, 26], { crosses: 1, checkpoints: 1 }],
   219: [S, 7, 7, [C('A'), C('B'), C('C')], 0, [14, 26], { crosses: 2 }],
-  220: [S, 7, 7, [C('A'), C('B')], 1, [14, 26], { crosses: 1, checkpoints: 1 }],
+  220: [S, 8, 8, [C('A'), C('B')], 1, [10, 26], { crosses: 1, checkpoints: 1 }],
   221: [S, 7, 7, [C('A', { forks: 1 }), C('B'), C('C')], 0, [14, 26], { crosses: 1 }],
   222: [S, 7, 7, [C('A'), C('B')], 0, [14, 26], { crosses: 1, checkpoints: 2 }],
   223: [S, 7, 7, [C('A'), C('B'), C('C')], 0, [14, 26], { checkpoints: 2 }],
@@ -112,7 +112,7 @@ const SLOTS = {
   232: [X, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 1, [18, 32], { crosses: 1, checkpoints: 1 }],
   233: [X, 8, 8, [C('A', { forks: 2 }), C('B')], 0, [18, 32], { crosses: 2 }],
   234: [X, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 0, [18, 32], { checkpoints: 2 }],
-  235: [X, 8, 8, [C('A'), C('B'), C('C')], 2, [18, 32], { crosses: 2 }],
+  235: [X, 8, 8, [C('A'), C('B'), C('C')], 2, [14, 32], { crosses: 2 }],
   236: [X, 8, 8, [C('A', { forks: 1 }), C('B', { forks: 1 }), C('C')], 0, [20, 32], { crosses: 2, checkpoints: 1 }]
 };
 function gen(id, tries = Number(process.env.TRIES) || 300, keep = 3) {
@@ -138,7 +138,7 @@ function gen(id, tries = Number(process.env.TRIES) || 300, keep = 3) {
 const PICK = {151: 0, 152: 0, 153: 0, 154: 0, 155: 0, 156: 0, 157: 0, 158: 0, 159: 0, 160: 0, 161: 0, 162: 0, 163: 0, 164: 0, 165: 0, 166: 0, 167: 0, 168: 0, 169: 0, 170: 0, 171: 0, 172: 0, 173: 0, 174: 0,
   175: 0, 176: 0, 177: 0, 178: 0, 179: 0, 180: 0, 181: 0, 182: 0, 183: 0, 184: 0, 185: 0, 186: 0, 187: 0, 188: 0, 189: 0, 190: 0, 191: 0, 192: 0, 193: 0, 194: 0, 195: 0, 196: 0, 197: 0, 198: 0, 199: 0, 200: 0,
   201: 0, 202: 2, 203: 0, 204: 2, 205: 2, 206: 0,
-  207: 0, 208: 0, 209: 2, 210: 1, 211: 0, 212: 1, 213: 0, 214: 1, 215: 0, 216: 0, 217: 0, 222: 0, 227: 0, 228: 0, 229: 0, 232: 1};
+  207: 0, 208: 0, 209: 2, 210: 1, 211: 0, 212: 1, 213: 0, 214: 1, 215: 0, 216: 0, 217: 0, 222: 0, 227: 0, 228: 0, 229: 0, 232: 1, 218: 0, 219: 0, 220: 0, 221: 0, 223: 0, 224: 0, 225: 0, 226: 0};
 const T = {
   151: ["Die Schleife unten", "Orange erreicht seine Senke nicht direkt, sondern läuft eine Schleife eine Reihe höher. Cyan nimmt den rechten Rand, Violett den linken."],
   152: ["Gegenläufig", "Violett läuft am linken Rand ganz nach unten, Orange nimmt die unterste Reihe in Gegenrichtung. Cyan bleibt oben in der Mitte."],
@@ -215,6 +215,14 @@ const T = {
   228: ["Brückenbogen", "Violett holt seinen Messpunkt direkt über der Quelle und schlägt dann einen Bogen über Cyans Leitung, die es zweimal kreuzt. Cyan läuft gerade nach Osten und am rechten Rand hinauf. Orange umrundet die Sperre unten links."],
   229: ["Sprung in den Verteiler", "Cyan springt durch das Portal nach links, läuft am linken Rand hinauf und von Westen in den Splitter; der Abzweig zeigt nach Norden. Orange steigt von unten durch die Kreuzung auf, Violett quert sie nach Osten."],
   232: ["Messpunkt hinter dem Sprung", "Cyan springt durch das Portal nach links und trifft gleich auf den Splitter. Geradeaus geht es über die Kreuzung nach Osten, der Abzweig führt nach oben und über den Messpunkt in die linke obere Ecke. Violett steigt durch die Kreuzung auf, Orange läuft nach unten und links herum."],
+  218: ["Messpunkt vor dem Verteiler", "Cyan quert gleich hinter der Quelle Violetts Weg und läuft dann über den Messpunkt nach Osten in den Splitter; sein Abzweig steigt nach Norden zur oberen Senke. Violett schlägt einen kleinen Bogen über die Kreuzung zurück nach Osten."],
+  219: ["Doppelschleife", "Orange kreuzt Violetts senkrechte Leitung zweimal: erst nach Westen, dann eine Reihe höher zurück nach Osten. Cyan läuft für sich am rechten Rand hinunter."],
+  220: ["Sprung über die Brücke", "Cyan springt durch das Portal und läuft auf der anderen Seite in einem Bogen nach Osten über die Kreuzung. Violett holt zuerst seinen Messpunkt am rechten Rand und steigt dann senkrecht durch die Kreuzung auf."],
+  221: ["Verteiler über der Brücke", "Cyan läuft hinauf an den oberen Rand und von Osten in den Splitter. Geradeaus geht es nach Westen und am linken Rand hinunter, der Abzweig läuft senkrecht nach unten und kreuzt Violett. Orange macht rechts einen kleinen Bogen."],
+  223: ["Zwei Prüfstellen in Folge", "Cyan läuft nach Westen und nimmt auf dem Weg nach unten beide Messpunkte mit. Violett windet sich oben links um seine eigene Senke herum, Orange läuft weit nach rechts und am Ende nach unten."],
+  224: ["Sprung in die Teilung", "Cyan springt durch das Portal an den oberen Rand und trifft dort sofort auf den Splitter. Geradeaus geht es nach Westen und am linken Rand hinunter, der Abzweig läuft nach unten und kreuzt Violett zweimal."],
+  225: ["Prüfstelle am Fuß", "Cyan läuft nach Norden und dann über die Kreuzung die ganze Reihe nach Westen. Violett biegt vor der Kreuzung nach Süden ab und kehrt eine Reihe tiefer zurück. Orange holt seinen Messpunkt direkt über der Quelle und läuft links herum zur Senke."],
+  226: ["Zwei Messpunkte, ein Verteiler", "Cyan läuft am oberen Rand nach Osten über den ersten Messpunkt und dann nach unten in den Splitter. Geradeaus geht es zurück nach Westen, der Abzweig führt nach Osten über den zweiten Messpunkt. Violett macht unten links nur einen kurzen Haken."],
 };
 function apply(dir, chapter) {
   const P = PACKS[chapter]; if (!P) throw new Error('Aufruf: apply <cacheDir> <kapitel> (' + Object.keys(PACKS).join(', ') + ')');
