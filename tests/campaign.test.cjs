@@ -11,15 +11,7 @@ const C=context.HydraChapters||[];assert.ok(C.length>=1&&C[0].from===1&&C[C.leng
 for(const level of L){
  const v=E.validateLevel(level);assert.equal(v.valid,true,`Level ${level.id}: ${v.errors.join('; ')}`);
  const map=E.solutionMap(level);
- if(level.switchChallenge){
-  for(const stage of level.switchChallenge.stages){
-   const adjusted=Object.fromEntries([...map.entries()].map(([k,p])=>[k,{...p}]));
-   const idx=E.indexOf(level.switchChallenge.cell.x,level.switchChallenge.cell.y,level.cols);
-   adjusted[idx].branch=stage.branch;
-   const r=E.simulate(level,adjusted,{phaseBranch:stage.branch});
-   assert.equal(r.ok,true,`Level ${level.id}, Phase ${stage.branch}: ${r.errors.join('; ')}`);
-  }
- }else{
+ {
   const r=E.simulate(level,Object.fromEntries([...map.entries()]));
   assert.equal(r.ok,true,`Level ${level.id}: ${r.errors.join('; ')}`);
  }
@@ -34,4 +26,4 @@ const l18=L.find(x=>x.id===18);
 assert.equal((l18.fixedPortals||[]).length,2,'Level 18 führt feste Portale mit einem Paar ein');
 assert.equal(l18.solution.filter(p=>p.type==='portal').length,0,'Level 18 ohne vom Spieler gesetzte Portale');
 const l20=L.find(x=>x.id===20);assert.equal(l20.switchChallenge,undefined,'V2.19.0: Level 20 nutzt einen Splitter statt der Weiche');assert.equal(l20.inventory.splitter,1);
-console.log(`PASS Kampagne: ${L.length} Level gültig, alle Referenzlösungen erfolgreich, Weichenphasen einzeln geprüft, Inventare eingehalten, Level 18 mit einem festen Portalpaar, Level 19 mit zwei festen Portalpaaren.`);
+console.log(`PASS Kampagne: ${L.length} Level gültig, alle Referenzlösungen erfolgreich, Inventare eingehalten, Level 18 mit einem festen Portalpaar, Level 19 mit zwei festen Portalpaaren.`);

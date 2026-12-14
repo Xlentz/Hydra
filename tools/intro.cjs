@@ -1,7 +1,7 @@
 // Einführungslevel (V2.11.0): kleine, leichte Level am Anfang jedes Kapitels bzw. jeder neuen Mechanik.
 // Hilfswerkzeug, nicht Teil des Builds.
 //   node tools/intro.cjs gen <cacheDir> [id …]   erzeugt Kandidaten (Geometrie + Lösung, genau 1 Lösung) je ID
-//   node tools/intro.cjs apply <cacheDir>         schreibt die ausgewählten Kandidaten (PICK) mit den Texten (T) in die Pakete
+//   node tools/intro.cjs apply <cacheDir>         stillgelegt seit V2.21.0 (schrieb die ausgewählten Kandidaten in die Pakete)
 require('../src/engine.js');
 const fs = require('fs'), path = require('path');
 const { generate, render } = require('./levelgen2.cjs');
@@ -72,6 +72,9 @@ const T = {
 // Schreibt die ausgewählten Einführungslevel in die Pakete: gleiche ID, XP und Sektor, boardVersion +1
 // (angefangene Bretter werden verworfen, Abschluss und Sterne bleiben).
 function apply(dir) {
+  // Seit V2.19.0/V2.21.0 nicht mehr ausführen: Die Einführungslevel 31, 61, 62 und 121 nutzen inzwischen Splitter statt Weiche;
+  // ein erneutes Schreiben würde die alten Fassungen und Texte zurückbringen.
+  throw new Error('intro.cjs apply ist stillgelegt (Level veröffentlicht, Weiche entfernt).');
   const { texts } = require('./campaign.cjs');
   const root = path.join(__dirname, '..'), packs = fs.readdirSync(path.join(root, 'levels')).filter(f => /^pack-\d+/.test(f));
   for (const f of packs) {
@@ -83,8 +86,7 @@ function apply(dir) {
         sources: l.sources, targets: l.targets, walls: l.walls };
       if (l.fixedPortals) out.fixedPortals = l.fixedPortals;
       Object.assign(out, { par: l.solution.length, xp: old.xp, hints: [t[3], t[4], gen.hints[2]] });
-      if (l.switchChallenge) out.switchChallenge = l.switchChallenge;
-      out.boardVersion = (old.boardVersion || 0) + 1;
+        out.boardVersion = (old.boardVersion || 0) + 1;
       out.solution = l.solution; changed++; return out;
     });
     if (changed) { fs.writeFileSync(file, JSON.stringify(pack, null, 2) + '\n'); console.log(f, changed, 'Level ersetzt'); }

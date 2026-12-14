@@ -6,7 +6,7 @@ const DIRNAME=["Norden","Osten","Süden","Westen"];
 const SAVE_KEY="hydra-logic-v2-save";
 const cloneData=value=>JSON.parse(JSON.stringify(value));
 const defaultSave={version:2,xp:0,levels:{},settings:{reducedMotion:false,sound:false,autoConnect:true,unlockAll:false}};
-let saveData=loadSave(),view="home",currentLevel=null,placements=new Map(),history=[],selectedCell=null,selectedType="straight",rotation=0,lastResult=null,flowing=false,hintIndex=0,switchVerified=new Set(),hintsUsed=0,failedTests=0,lastFocus=null;
+let saveData=loadSave(),view="home",currentLevel=null,placements=new Map(),history=[],selectedCell=null,selectedType="straight",rotation=0,lastResult=null,flowing=false,hintIndex=0,hintsUsed=0,failedTests=0,lastFocus=null;
 function loadSave(){try{const v=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(v&&v.version===2){for(const k in v.levels||{}){const it=v.levels[k];if(it&&typeof it==="object"){delete it.board;delete it.switchVerifiedBranches}}return {...defaultSave,...v,settings:{...defaultSave.settings,...v.settings}};}}catch(e){}return cloneData(defaultSave)}
 function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(saveData));}catch(e){toast("Speichern nicht möglich","Der Browser blockiert möglicherweise lokalen Speicher.")}}
 function levelProgress(id){return saveData.levels[id]||{completed:false,stars:0,bestPieces:null}}
@@ -14,7 +14,6 @@ function inventoryUsed(type,map=placements){let n=0;for(const piece of map.value
 function inventoryRemaining(type,map=placements){return Math.max(0,(currentLevel?.inventory?.[type]||0)-inventoryUsed(type,map))}
 function inventorySummary(){return Object.entries(Engine.PIECES).filter(([type])=>(currentLevel.inventory[type]||0)>0).map(([type,p])=>`${p.label} ${inventoryRemaining(type)}/${currentLevel.inventory[type]}`).join(" · ")}
 // Bretter werden seit V2.15.1 nicht gespeichert: Wer eine Mission verlässt, beginnt beim nächsten Mal mit leerem Brett.
-function resetSwitchVerification(){if(currentLevel?.switchChallenge)switchVerified.clear()}
 function allCompleted(){return Levels.filter(l=>levelProgress(l.id).completed).length}
 function nextSuggested(){for(const id of tierOrder())if(!levelProgress(id).completed&&isUnlocked(id))return Levels.find(l=>l.id===id);return Levels.find(l=>!levelProgress(l.id).completed&&isUnlocked(l.id))||Levels[0]}
 function toast(title,msg){const el=$("#toast");if(!el)return;el.innerHTML=`<strong>${esc(title)}</strong><span>${esc(msg)}</span>`;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),3000)}
@@ -106,7 +105,7 @@ function homeHTML(){
   <span class="hs-bar rank"><i style="width:${rk.pct}%"></i></span><small>${esc(rk.label)}</small>
  </button>
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.20.1</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.21.0</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -154,7 +153,6 @@ const ICON={
 };
 function starsHTML(n){return [0,1,2].map(i=>`<span class="gs-star ${i<n?"on":""}">${ICON.star}</span>`).join("")}
 function objectiveChipsHTML(l){
- if(l.switchChallenge)return l.switchChallenge.stages.map((stage,i)=>`<div class="gs-chip" style="--pair:var(--cyan)"><b>${i+1}</b><span title="Stellung ${esc(stage.label)} → ${esc((l.targets.find(t=>t.x===stage.target.x&&t.y===stage.target.y)||{}).label||"Senke")}">${esc(stage.label)}</span><i data-switch-stage="${stage.branch}">${switchVerified.has(stage.branch)?"✓":"○"}</i></div>`).join("");
  return l.sources.map(s=>`<div class="gs-chip" style="--pair:${s.color}" title="Quelle ${esc(s.id)} → alle Senken ${esc(s.id)}"><span class="dot"></span><span>${esc(s.id)} → ${esc(s.id)}</span></div>`).join("");
 }
 function hintCountLabel(){const n=(currentLevel.hints||[]).length;return `${hintsUsed?Math.min(hintIndex+1,n):0}/${n}`}
@@ -166,7 +164,7 @@ function gameHTML(){
  <header class="gs-head"><button class="gs-icon-btn" id="exitGame" aria-label="Zurück zur Missionsübersicht">${ICON.back}</button><div class="gs-title"><div class="gs-kicker">${esc(levelLabel(l.id).toUpperCase())} · ${esc(l.sector.toUpperCase())}</div><h2${l.title.length>20?' class="long"':""} title="${esc(l.title)}">${esc(l.title)}</h2></div><div class="gs-side"><div class="gs-xp">${saveData.xp.toLocaleString("de-DE")} XP</div><span class="gs-stars" aria-label="${p.stars} von 3 Sternen">${starsHTML(p.stars)}</span></div></header>
  <div class="gs-card gs-bar">
   <div class="gs-row"><div class="gs-chips">${objectiveChipsHTML(l)}</div><button id="autoConnectBtn" class="gs-pill auto-connect ${auto?"on":""}" aria-pressed="${auto}">Auto ${auto?"an":"aus"}</button><button id="infoBtn" class="gs-pill gs-info" aria-expanded="false" aria-controls="gameDesc" aria-label="Aufgabe anzeigen">${ICON.info}</button></div>
-  <div class="gs-desc" id="gameDesc" hidden><p>${esc(l.description)}</p>${l.switchChallenge?`<p class="module-help">Weiche: Beide Abgänge müssen vollständig angeschlossen sein. Teste ${l.switchChallenge.stages.map(stage=>esc(stage.label)).join(" und ")} nacheinander. Tippe die Weiche an, um den Abzweig umzuschalten.</p>`:""}</div>
+  <div class="gs-desc" id="gameDesc" hidden><p>${esc(l.description)}</p></div>
  </div>
  <div class="board-panel gs-board"><div class="board-header"><span>LEITUNGSRASTER ${l.cols} × ${l.rows}</span><span class="flow-state" id="flowState">● BEREIT</span></div><div class="board" id="board" style="--cols:${l.cols};--rows:${l.rows}" role="group" aria-label="Spielfeld">${boardHTML()}</div></div>
  <div class="game-feedback gs-msg" id="gameFeedback" role="status" aria-live="polite"><b>Aufgabe.</b> ${esc(l.description)}</div>
@@ -179,7 +177,7 @@ function toggleInfo(){const d=$("#gameDesc"),b=$("#infoBtn");if(!d||!b)return;co
 function pieceIcon(type){
  if(type==="cross")return `<svg viewBox="0 0 48 36" aria-hidden="true"><path d="M4 18H17M31 18H44"/><path d="M24 3V33"/><path d="M17 12V24M31 12V24" stroke-width="2"/></svg>`;
  if(type==="straight")return `<svg viewBox="0 0 48 30" aria-hidden="true"><path d="M5 15H43"/></svg>`;
- if(type==="switch"||type==="splitter")return `<svg viewBox="0 0 48 36" aria-hidden="true"><path d="M3 28H43M23 28V6"/><path d="M37 22L44 28L37 34M17 12L23 5L29 12M5 23L10 28L5 33"/></svg>`;
+ if(type==="splitter")return `<svg viewBox="0 0 48 36" aria-hidden="true"><path d="M3 28H43M23 28V6"/><path d="M37 22L44 28L37 34M17 12L23 5L29 12M5 23L10 28L5 33"/></svg>`;
  if(type==="portal")return `<svg viewBox="0 0 48 36"><circle cx="24" cy="18" r="14"/><path d="M24 9A9 9 0 0 1 33 18M24 27A9 9 0 0 1 15 18"/></svg>`;
  return `<svg viewBox="0 0 48 30" aria-hidden="true"><path d="M14 4V12Q14 15 17 15H43"/></svg>`;
 }
@@ -188,7 +186,7 @@ function pieceIcon(type){
 const TIP_D=[[0,-1],[1,0],[0,1],[-1,0]];
 function flowTips(){const l=currentLevel,tips=new Map();if(!l)return tips;
  const blocked=new Set([...(l.walls||[]),...l.sources,...l.targets,...(l.fixedPortals||[])].map(p=>Engine.indexOf(p.x,p.y,l.cols)));
- let res;try{res=Engine.simulate(l.switchChallenge?{...l,switchChallenge:undefined}:l,placements)}catch(e){return tips}
+ let res;try{res=Engine.simulate(l,placements)}catch(e){return tips}
  for(const r of res.routes)for(const seg of r.path){if(!["source","pipe","portal-exit"].includes(seg.kind))continue;
   const outs=seg.type==="splitter"&&seg.outputs?seg.outputs:(seg.exit!=null?[seg.exit]:[]);
   for(const o of outs){const x=seg.x+TIP_D[o][0],y=seg.y+TIP_D[o][1];if(x<0||y<0||x>=l.cols||y>=l.rows)continue;const i=Engine.indexOf(x,y,l.cols);
@@ -207,7 +205,7 @@ function boardHTML(){
    let cls="cell"+(cp?" checkpoint":"")+(wall?" wall":"")+(s?" source":"")+(t?" target":"")+(piece&&piece.fixed?" fixed-portal":"")+(selectedCell===i?" selected":"")+(route?" flowed":"");
    let content=s?endpointHTML(s,true):t?endpointHTML(t,false):wall?WALL_SVG:piece?pipeHTML(piece,route,i):tips.has(i)?tipHTML(tips.get(i)):'<span class="cell-dot" aria-hidden="true"></span>';
    if(cp)content=checkpointHTML(cp,route)+content;
-   html+=`<button class="${cls}" data-cell="${i}"${s||t?` style="--endpoint:${(s||t).color}"`:cp?` style="--cp:${cp.color}"`:""} aria-label="${cp?`Messpunkt ${cp.id}, `:""}${s?`Quelle ${s.id}, Richtung ${dirLabel(s.out)}`:t?`Senke ${t.label||t.id}, Eingang ${dirLabel(t.entry)}`:wall?"Hindernis":piece?`${Engine.PIECES[piece.type].label}, ${piece.rotation*90} Grad${piece.type==="switch"?(piece.branch===1?", Abzweig Norden":", Abzweig Osten"):piece.type==="portal"?`, ${piece.fixed?"festes ":""}Portal ${pairLabel(piece.pairId)}`:""}`:tips.has(i)?`Freies Feld, hier fließt Strom nach ${["Norden","Osten","Süden","Westen"][tips.get(i).dir]} weiter`:"Freies Feld"}">${content}</button>`;
+   html+=`<button class="${cls}" data-cell="${i}"${s||t?` style="--endpoint:${(s||t).color}"`:cp?` style="--cp:${cp.color}"`:""} aria-label="${cp?`Messpunkt ${cp.id}, `:""}${s?`Quelle ${s.id}, Richtung ${dirLabel(s.out)}`:t?`Senke ${t.label||t.id}, Eingang ${dirLabel(t.entry)}`:wall?"Hindernis":piece?`${Engine.PIECES[piece.type].label}, ${piece.rotation*90} Grad${piece.type==="portal"?`, ${piece.fixed?"festes ":""}Portal ${pairLabel(piece.pairId)}`:""}`:tips.has(i)?`Freies Feld, hier fließt Strom nach ${["Norden","Osten","Süden","Westen"][tips.get(i).dir]} weiter`:"Freies Feld"}">${content}</button>`;
  }
  return html;
 }
@@ -226,11 +224,11 @@ function endpointHTML(endpoint,isSource){
 function routeSegment(index){if(!lastResult)return null;for(const r of lastResult.routes)for(const seg of r.path)if(seg.index===index)return {...seg,color:r.color,routeOk:r.ok};return null}
 function coordsFor(dir){return [[50,0],[100,50],[50,100],[0,50]][dir]}
 function pipeBasePath(type,rotation,id,active,piece={}){
- const d=type==="straight"?"M0 50H100":type==="switch"||type==="splitter"?"M0 50H50 M50 50V0 M50 50H100":"M50 0V29Q50 50 71 50H100";
- const switchMarks=(type==="switch"||type==="splitter")?`<g transform="rotate(${rotation*90} 50 50)"><circle cx="50" cy="50" r="8" fill="#0a1a30" stroke="#d7e8f7" stroke-width="3"/>${type==="switch"?`<path d="M50 50L${piece.branch===1?"50 8":"92 50"}" stroke="#19e5ff" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="8" r="4" fill="${piece.branch===1?"#19e5ff":"#536d86"}"/><circle cx="92" cy="50" r="4" fill="${piece.branch===0?"#19e5ff":"#536d86"}"/>`:""}</g>`:"";
+ const d=type==="straight"?"M0 50H100":type==="splitter"?"M0 50H50 M50 50V0 M50 50H100":"M50 0V29Q50 50 71 50H100";
+ const splitterMark=type==="splitter"?`<g transform="rotate(${rotation*90} 50 50)"><circle cx="50" cy="50" r="8" fill="#0a1a30" stroke="#d7e8f7" stroke-width="3"/></g>`:"";
  // Ein Renderer für alle Rohrformen: Schatten, Mantel, Körper, Glanz, Kanal. Bei Gerade und Bogen leuchtet der Kanal im Fluss.
  const channel=active&&(type==="straight"||type==="elbow")?"var(--flow)":"#091421";
- return `<g class="pipe-body" transform="rotate(${rotation*90} 50 50)"><path class="pipe-metal-shadow" d="${d}"/><path class="pipe-rim" d="${d}"/><path class="pipe-metal" d="${d}"/><path class="pipe-sheen" d="${d}"/><path class="pipe-inner" d="${d}" style="stroke:${channel}"/></g>${switchMarks}`;
+ return `<g class="pipe-body" transform="rotate(${rotation*90} 50 50)"><path class="pipe-metal-shadow" d="${d}"/><path class="pipe-rim" d="${d}"/><path class="pipe-metal" d="${d}"/><path class="pipe-sheen" d="${d}"/><path class="pipe-inner" d="${d}" style="stroke:${channel}"/></g>${splitterMark}`;
 }
 function directedPath(entry,exit){
  const p=coordsFor(entry),q=coordsFor(exit);
@@ -250,10 +248,10 @@ function portalSVG(piece,seg,index){
  }
  return `<svg class="pipe-svg portal-svg ${active?"flowing":""}" viewBox="0 0 100 100" style="--pair:${c}"><defs><radialGradient id="${gid}"><stop offset="0" stop-color="${c}" stop-opacity=".6"/><stop offset=".6" stop-color="${c}" stop-opacity=".14"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>${bolts}<circle cx="50" cy="50" r="35" fill="#06182c" stroke="#24405f" stroke-width="2"/><circle cx="50" cy="50" r="33" fill="url(#${gid})"/>${stub}<circle cx="50" cy="50" r="31" fill="none" stroke="${c}" stroke-width="5"/><g class="portal-swirl"><path d="M50 27A23 23 0 0 1 73 50" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".85"/><path d="M50 73A23 23 0 0 1 27 50" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".85"/></g><circle cx="50" cy="50" r="14" fill="#051222" stroke="${c}" stroke-width="1.5" opacity=".95"/><text x="50" y="57.5" text-anchor="middle" font-size="20" font-weight="900" fill="#ffffff">${lbl}</text></svg>`;
 }
-// Splitter/Weiche (V2.11.1): Pfeile zeigen Eingang und Ausgänge. Grundstellung: Eingang Westen, Ausgänge Osten (geradeaus)
-// und Norden (links). Bei der Weiche ist der nicht gewählte Ausgang abgeblendet.
-function forkArrows(piece){const sw=piece.type==="switch",on=b=>!sw||(piece.branch===1?1:0)===b?1:.28;
- return `<g class="fork-arrows" transform="rotate(${piece.rotation*90} 50 50)" fill="#eafcff" stroke="#06121f" stroke-width="1.5" stroke-linejoin="round"><path d="M3 41L17 50L3 59Z"/><path d="M83 40L98 50L83 60Z" opacity="${on(0)}"/><path d="M40 17L50 2L60 17Z" opacity="${on(1)}"/></g>`}
+// Splitter (V2.11.1): Pfeile zeigen Eingang und Ausgänge. Grundstellung: Eingang Westen, Ausgänge Osten (geradeaus)
+// und Norden (links).
+function forkArrows(piece){
+ return `<g class="fork-arrows" transform="rotate(${piece.rotation*90} 50 50)" fill="#eafcff" stroke="#06121f" stroke-width="1.5" stroke-linejoin="round"><path d="M3 41L17 50L3 59Z"/><path d="M83 40L98 50L83 60Z"/><path d="M40 17L50 2L60 17Z"/></g>`}
 // Kreuzung (V2.19.0): waagerechter Durchgang unten, senkrechter als Brücke darüber. Jeder Durchgang leuchtet in der Farbe
 // der Leitung, die ihn nutzt (zwei Farben möglich).
 function crossSVG(index){
@@ -269,8 +267,8 @@ function pipeHTML(piece,seg,index){
  let active=seg&&lastResult?.ok;
  const hasFlow=seg&&lastResult;
  let flowD=hasFlow?directedPath(seg.entry===null?seg.exit:seg.entry,seg.exit===null?seg.entry:seg.exit):"";
- const stateMark=piece.type==="portal"?`<circle cx="50" cy="50" r="29" fill="#102b48" stroke="${active?"var(--flow)":pairColor(piece.pairId)}" stroke-width="6"/><circle cx="50" cy="50" r="17" fill="none" stroke="#b28aff" stroke-width="4" stroke-dasharray="5 4"/><text x="50" y="58" text-anchor="middle" font-size="22" font-weight="900" fill="#f4f8ff">${pairLabel(piece.pairId)}</text>`:piece.type==="switch"||piece.type==="splitter"?forkArrows(piece):"";
- return `<svg class="pipe-svg ${active?"flowing":""}" viewBox="0 0 100 100" style="--flow:${color}">${pipeBasePath(piece.type,piece.rotation,index,active,piece)}${stateMark}${active&&(piece.type==="switch"||piece.type==="splitter")?`<defs><marker id="flowArrow${seg.index}" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="${color}"/></marker></defs><path class="water-path" d="${flowD}" marker-end="url(#flowArrow${seg.index})"/>`:''}</svg>`;
+ const stateMark=piece.type==="portal"?`<circle cx="50" cy="50" r="29" fill="#102b48" stroke="${active?"var(--flow)":pairColor(piece.pairId)}" stroke-width="6"/><circle cx="50" cy="50" r="17" fill="none" stroke="#b28aff" stroke-width="4" stroke-dasharray="5 4"/><text x="50" y="58" text-anchor="middle" font-size="22" font-weight="900" fill="#f4f8ff">${pairLabel(piece.pairId)}</text>`:piece.type==="splitter"?forkArrows(piece):"";
+ return `<svg class="pipe-svg ${active?"flowing":""}" viewBox="0 0 100 100" style="--flow:${color}">${pipeBasePath(piece.type,piece.rotation,index,active,piece)}${stateMark}${active&&piece.type==="splitter"?`<defs><marker id="flowArrow${seg.index}" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="${color}"/></marker></defs><path class="water-path" d="${flowD}" marker-end="url(#flowArrow${seg.index})"/>`:''}</svg>`;
 }
 function modalHTML(){return `<div class="modal-backdrop" id="modalBackdrop"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-kicker" id="modalKicker">HYDRA SYSTEM</div><h3 id="modalTitle"></h3><p id="modalBody"></p><div id="modalExtra"></div><div class="modal-actions" id="modalActions"></div></div></div>`}
 function profileHTML(){const r=rankInfo(saveData.xp),stars=Levels.reduce((n,l)=>n+levelProgress(l.id).stars,0);
@@ -310,7 +308,7 @@ function startLevel(id){
  currentLevel=Levels.find(l=>l.id===id);if(!currentLevel)return;
  const valid=Engine.validateLevel(currentLevel);if(!valid.valid){alert(valid.errors.join("\n"));return}
  // Jede Mission beginnt mit leerem Brett (V2.15.1); früher gespeicherte Bretter werden dabei entfernt.
- placements=new Map();switchVerified=new Set();
+ placements=new Map();
  const p=saveData.levels[id];if(p&&("board" in p||"switchVerifiedBranches" in p)){delete p.board;delete p.switchVerifiedBranches;persist()}
  history=[];selectedCell=null;selectedType="straight";rotation=0;lastResult=null;flowing=false;hintIndex=0;hintsUsed=0;failedTests=0;show("game");
 }
@@ -321,28 +319,28 @@ function bindGame(){
  $("#rotateBtn").onclick=rotateSelection;
  $("#autoConnectBtn").onclick=toggleAutoConnect;
  $("#undoBtn").onclick=undo;
- $("#resetBtn").onclick=()=>confirmModal("Mission neu starten","Alle aktuell platzierten Rohre dieses Levels entfernen?",()=>{placements.clear();history=[];selectedCell=null;lastResult=null;resetSwitchVerification();refreshGame();setFeedback("Raster zurückgesetzt.","Setze die Leitungen neu.")});
+ $("#resetBtn").onclick=()=>confirmModal("Mission neu starten","Alle aktuell platzierten Rohre dieses Levels entfernen?",()=>{placements.clear();history=[];selectedCell=null;lastResult=null;refreshGame();setFeedback("Raster zurückgesetzt.","Setze die Leitungen neu.")});
  $("#testBtn").onclick=runFlow;
  $("#hintBtn").onclick=showHint;
  $("#infoBtn").onclick=toggleInfo;
  $("#modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")closeModal()};
 }
-function refreshGame(){const old=$("#board");if(!old)return;old.innerHTML=boardHTML();old.querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));document.querySelectorAll("[data-piece]").forEach(b=>{b.classList.toggle("active",b.dataset.piece===selectedType);const isErase=b.dataset.piece==="erase";const left=isErase?null:inventoryRemaining(b.dataset.piece);b.disabled=isErase?false:left===0;const count=b.querySelector("[data-count]");if(count)count.textContent=`${left}/${currentLevel.inventory[b.dataset.piece]||0}`;});const inv=$("#inventorySummary");if(inv)inv.textContent=inventorySummary();document.querySelectorAll("[data-switch-stage]").forEach(el=>{el.textContent=switchVerified.has(Number(el.dataset.switchStage))?"✓":"○"});const sel=$("#selectedLabel");if(sel)sel.textContent=selectedType==="erase"?"Entfernen":Engine.PIECES[selectedType].label;$("#rotationLabel").textContent=(rotation*90)+"°";const autoBtn=$("#autoConnectBtn");if(autoBtn){autoBtn.textContent=`Auto ${saveData.settings.autoConnect?"an":"aus"}`;autoBtn.classList.toggle("on",!!saveData.settings.autoConnect);autoBtn.setAttribute("aria-pressed",String(!!saveData.settings.autoConnect));}refreshFlowState()}
+function refreshGame(){const old=$("#board");if(!old)return;old.innerHTML=boardHTML();old.querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));document.querySelectorAll("[data-piece]").forEach(b=>{b.classList.toggle("active",b.dataset.piece===selectedType);const isErase=b.dataset.piece==="erase";const left=isErase?null:inventoryRemaining(b.dataset.piece);b.disabled=isErase?false:left===0;const count=b.querySelector("[data-count]");if(count)count.textContent=`${left}/${currentLevel.inventory[b.dataset.piece]||0}`;});const inv=$("#inventorySummary");if(inv)inv.textContent=inventorySummary();const sel=$("#selectedLabel");if(sel)sel.textContent=selectedType==="erase"?"Entfernen":Engine.PIECES[selectedType].label;$("#rotationLabel").textContent=(rotation*90)+"°";const autoBtn=$("#autoConnectBtn");if(autoBtn){autoBtn.textContent=`Auto ${saveData.settings.autoConnect?"an":"aus"}`;autoBtn.classList.toggle("on",!!saveData.settings.autoConnect);autoBtn.setAttribute("aria-pressed",String(!!saveData.settings.autoConnect));}refreshFlowState()}
 function tapCell(index){
  const x=index%currentLevel.cols,y=Math.floor(index/currentLevel.cols);
  const isFixed=currentLevel.sources.some(s=>s.x===x&&s.y===y)||currentLevel.targets.some(t=>t.x===x&&t.y===y)||(currentLevel.walls||[]).some(w=>w.x===x&&w.y===y)||(currentLevel.fixedPortals||[]).some(p=>p.x===x&&p.y===y);
  if(isFixed){setFeedback("Feld belegt.","Quelle, Senke, Hindernisse und feste Portale lassen sich nicht ändern.");return}
  const prior=placements.get(index);
  if(prior&&prior.type==="portal"&&selectedType==="portal"){repairPortal(index);return}
- if(prior){pushHistory();tactile(selectedType==="erase"?"tap":"rotate");if(selectedType==="erase"){placements.delete(index);resetSwitchVerification();selectedCell=null;setFeedback("Rohr entfernt.","Das Feld ist wieder frei.");}else if(prior.type==="switch"){prior.branch=prior.branch===1?0:1;selectedCell=index;rotation=prior.rotation;setFeedback("Weiche umgestellt.",prior.branch===1?"Der Abgang nach Norden ist jetzt aktiv. Teste diesen Weg mit ‚Fluss testen‘.":"Der Abgang nach Osten ist jetzt aktiv. Teste diesen Weg mit ‚Fluss testen‘.");}else{prior.rotation=(prior.rotation+1)%4;resetSwitchVerification();selectedCell=index;rotation=prior.rotation;setFeedback("Rohr gedreht.",`Neue Ausrichtung: ${rotation*90}°.`);}lastResult=null;refreshGame();return}
+ if(prior){pushHistory();tactile(selectedType==="erase"?"tap":"rotate");if(selectedType==="erase"){placements.delete(index);selectedCell=null;setFeedback("Rohr entfernt.","Das Feld ist wieder frei.");}else{prior.rotation=(prior.rotation+1)%4;selectedCell=index;rotation=prior.rotation;setFeedback("Rohr gedreht.",`Neue Ausrichtung: ${rotation*90}°.`);}lastResult=null;refreshGame();return}
  if(selectedType==="erase"){setFeedback("Kein Rohr vorhanden.","Wähle ein belegtes Feld zum Entfernen.");return}
- if(inventoryRemaining(selectedType)<=0){setFeedback("Bauteil-Limit erreicht.",`Alle ${currentLevel.inventory[selectedType]||0} ${({straight:"Geraden",elbow:"Bögen",switch:"Weichen",splitter:"Splitter",cross:"Kreuzungen",portal:"Portale"})[selectedType]||Engine.PIECES[selectedType].label} dieser Mission sind verbaut. Entferne zuerst ein Teil dieser Art, um es neu zu setzen.`);return}
+ if(inventoryRemaining(selectedType)<=0){setFeedback("Bauteil-Limit erreicht.",`Alle ${currentLevel.inventory[selectedType]||0} ${({straight:"Geraden",elbow:"Bögen",splitter:"Splitter",cross:"Kreuzungen",portal:"Portale"})[selectedType]||Engine.PIECES[selectedType].label} dieser Mission sind verbaut. Entferne zuerst ein Teil dieser Art, um es neu zu setzen.`);return}
  let placedRotation=rotation, snap=null;
  if(saveData.settings.autoConnect){
   snap=Engine.suggestPlacement(currentLevel,Engine.withFixed(currentLevel,placements),index,selectedType,rotation);
   if(snap.valid&&snap.snapped)placedRotation=snap.rotation;
  }
- pushHistory();tactile("place");resetSwitchVerification();placements.set(index,{type:selectedType,rotation:placedRotation,...(selectedType==="switch"?{branch:0}:{}),...(selectedType==="portal"?{pairId:nextPairId()}:{})});selectedCell=index;rotation=placedRotation;lastResult=null;
+ pushHistory();tactile("place");placements.set(index,{type:selectedType,rotation:placedRotation,...(selectedType==="portal"?{pairId:nextPairId()}:{})});selectedCell=index;rotation=placedRotation;lastResult=null;
  if(snap?.snapped&&selectedType!=="portal"){
   const directions=snap.matched.map(d=>DIRNAME[d]).join(" + ");
   const extra=snap.unmatched?.length?` ${snap.unmatched.length} weiterer Anschluss in der Umgebung bleibt offen.`:"";
@@ -358,7 +356,7 @@ function repairPortal(index){
  const ids=[...new Set(ps.map(([,p])=>p.pairId))].sort((x,y)=>Number(pairLabel(x))-Number(pairLabel(y)));
  if(ids.length<2){setFeedback("Kein weiteres Paar vorhanden.","Setze mindestens drei Portale, um Portale einem anderen Paar zuzuordnen.");return}
  const piece=placements.get(index),old=piece.pairId,target=ids[(ids.indexOf(old)+1)%ids.length];
- pushHistory();tactile("rotate");resetSwitchVerification();
+ pushHistory();tactile("rotate");
  const mates=ps.filter(([i,p])=>i!==index&&p.pairId===target);
  if(mates.length>=2)mates[0][1].pairId=old;
  piece.pairId=target;selectedCell=index;lastResult=null;
@@ -379,26 +377,11 @@ function toggleAutoConnect(){
  if(btn){btn.textContent=`AUTO ${saveData.settings.autoConnect?"AN":"AUS"}`;btn.classList.toggle("on",saveData.settings.autoConnect);btn.setAttribute("aria-pressed",String(saveData.settings.autoConnect));}
  setFeedback(saveData.settings.autoConnect?"Auto-Ausrichtung aktiviert.":"Auto-Ausrichtung deaktiviert.",saveData.settings.autoConnect?"Neue Rohre richten ihre Anschlüsse an benachbarten Rohrenden aus.":"Neue Rohre behalten die manuell gewählte Drehung.");
 }
-function rotateSelection(){tactile("rotate");if(selectedCell!==null&&placements.has(selectedCell)){pushHistory();const p=placements.get(selectedCell);p.rotation=(p.rotation+1)%4;resetSwitchVerification();rotation=p.rotation;lastResult=null;setFeedback("Rohr gedreht.",`Ausrichtung ${rotation*90}°.`);refreshGame();}else{rotation=(rotation+1)%4;$("#rotationLabel").textContent=rotation*90+"°";setFeedback("Ausrichtung geändert.","Gilt für das nächste eingesetzte Rohr.")}}
-function undo(){const s=history.pop();if(!s){setFeedback("Nichts rückgängig.","Es gibt keine vorherige Aktion.");return}placements=new Map(s.placements);resetSwitchVerification();selectedCell=s.selectedCell;rotation=s.rotation;selectedType=s.selectedType;lastResult=null;refreshGame();setFeedback("Aktion zurückgenommen.","Vorheriger Zustand wiederhergestellt.")}
+function rotateSelection(){tactile("rotate");if(selectedCell!==null&&placements.has(selectedCell)){pushHistory();const p=placements.get(selectedCell);p.rotation=(p.rotation+1)%4;rotation=p.rotation;lastResult=null;setFeedback("Rohr gedreht.",`Ausrichtung ${rotation*90}°.`);refreshGame();}else{rotation=(rotation+1)%4;$("#rotationLabel").textContent=rotation*90+"°";setFeedback("Ausrichtung geändert.","Gilt für das nächste eingesetzte Rohr.")}}
+function undo(){const s=history.pop();if(!s){setFeedback("Nichts rückgängig.","Es gibt keine vorherige Aktion.");return}placements=new Map(s.placements);selectedCell=s.selectedCell;rotation=s.rotation;selectedType=s.selectedType;lastResult=null;refreshGame();setFeedback("Aktion zurückgenommen.","Vorheriger Zustand wiederhergestellt.")}
 function runFlow(){
- const challenge=currentLevel.switchChallenge;
- let phaseBranch;
- if(challenge){
-  const found=Engine.findSwitch(currentLevel,placements);
-  phaseBranch=found?(found.piece.branch===1?1:0):null;
-  lastResult=Engine.simulate(currentLevel,placements,{phaseBranch});
- }else lastResult=Engine.simulate(currentLevel,placements);
+ lastResult=Engine.simulate(currentLevel,placements);
  tactile(lastResult.ok?"success":"error");
- if(lastResult.ok&&challenge){
-  switchVerified.add(phaseBranch);
-  if(switchVerified.size<challenge.stages.length){
-   const next=challenge.stages.find(stage=>!switchVerified.has(stage.branch));
-   flowing=false;refreshGame();
-   setFeedback(`Abgang ${lastResult.phase.label} erfolgreich geprüft.`,`Jetzt die Weiche auf ${next.label} umstellen und erneut „Fluss testen“ drücken. Der zweite Abgang muss ebenfalls funktionieren.`);
-   return;
-  }
- }
  flowing=lastResult.ok;
  refreshGame();
  if(lastResult.ok){
@@ -406,24 +389,16 @@ function runFlow(){
   pr.completed=true;pr.stars=Math.max(previousStars,stars);pr.bestPieces=pr.bestPieces===null?count:Math.min(pr.bestPieces,count);delete pr.board;delete pr.switchVerifiedBranches;
   if(first)saveData.xp+=currentLevel.xp;else if(stars>previousStars)saveData.xp+=Math.round(currentLevel.xp*.2);
   saveData.levels[currentLevel.id]=pr;persist();
-  setFeedback(challenge?"Beide Weichenwege erfolgreich.":"Energiefluss stabil.",challenge?"Ost- und Nordstellung haben ihre jeweiligen Senken erreicht.":(lastResult.routes.length===1?"Die Route erreicht die passende Senke.":`Alle ${lastResult.routes.length} Routen erreichen die passende Senke.`));
+  setFeedback("Energiefluss stabil.",lastResult.routes.length===1?"Die Route erreicht die passende Senke.":`Alle ${lastResult.routes.length} Routen erreichen die passende Senke.`);
   setTimeout(()=>showWin(stars,count),550);
  }else{
-  failedTests++;const phaseLabel=lastResult.phase?.label;
-  setFeedback("Kein gültiger Durchfluss.",lastResult.errors[0]||(phaseLabel?`Prüfe den ${phaseLabel}-Abgang.`:"Prüfe die Anschlüsse und die Ausrichtung deiner Rohre."));
+  failedTests++;
+  setFeedback("Kein gültiger Durchfluss.",lastResult.errors[0]||"Prüfe die Anschlüsse und die Ausrichtung deiner Rohre.");
  }
  refreshFlowState();
 }
 function refreshFlowState(){
  if(!$("#flowState"))return;
- if(currentLevel?.switchChallenge){
-  const total=currentLevel.switchChallenge.stages.length,done=switchVerified.size;
-  if(done===total){$("#flowState").textContent="● BEIDE WEGE GEPRÜFT";}
-  else if(done>0){$("#flowState").textContent=`● WEICHENWEG ${done}/${total} GEPRÜFT`;}
-  else if(lastResult){$("#flowState").textContent="● FLUSS UNTERBROCHEN";}
-  else{$("#flowState").textContent="● BEREIT";}
-  $("#flowState").classList.toggle("success",done===total);return;
- }
  if(lastResult?.ok){$("#flowState").textContent="● ALLE ROUTEN ERREICHT";$("#flowState").classList.add("success");}
  else{$("#flowState").textContent=lastResult?"● FLUSS UNTERBROCHEN":"● BEREIT";$("#flowState").classList.remove("success");}
 }

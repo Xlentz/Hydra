@@ -9,7 +9,6 @@
   const PIECES = Object.freeze({
     straight: { label: "Gerade", ports: [DIR.E, DIR.W], cost: 1 },
     elbow:    { label: "Bogen",  ports: [DIR.N, DIR.E], cost: 1 },
-    switch:   { label: "Weiche", ports: [DIR.W, DIR.E, DIR.N], cost: 2, interactive: true },
     splitter: { label: "Splitter", ports: [DIR.W, DIR.E, DIR.N], cost: 3 },
     // V2.19.0: Kreuzung – zwei Durchgänge (Nord–Süd und West–Ost), die sich nicht berühren. Zwei Leitungen, auch
     // verschiedener Farben, dürfen sie gleichzeitig nutzen, aber nicht denselben Durchgang. Drehung ohne Wirkung.
@@ -22,7 +21,8 @@
     return PIECES[piece.type].ports.map(d => mod4(d + (piece.rotation || 0)));
   }
 
-  function switchDirections(piece) {
+  // Splitter: Eingang (W) und die beiden Ausgänge geradeaus (E) und links (N), gedreht.
+  function splitterDirections(piece) {
     const r = mod4(piece.rotation || 0);
     return { input: mod4(DIR.W + r), outputs: [mod4(DIR.E + r), mod4(DIR.N + r)] };
   }
@@ -87,26 +87,8 @@
         for (const [id, n] of pairCount) if (n !== 2) errors.push(`Festes Portalpaar ${id} muss aus genau zwei Portalen bestehen.`);
       }
     }
-    (level.sources || []).forEach(source => {
-      if (source.requiredTarget && (!Number.isInteger(source.requiredTarget.x) || !Number.isInteger(source.requiredTarget.y) || source.requiredTarget.x < 0 || source.requiredTarget.y < 0 || source.requiredTarget.x >= level.cols || source.requiredTarget.y >= level.rows)) errors.push("Vorgegebene Z Senke liegt außerhalb des Rasters.");
-    });
-    if (level.switchChallenge) {
-      const challenge = level.switchChallenge;
-      if (!challenge.cell || !Number.isInteger(challenge.cell.x) || !Number.isInteger(challenge.cell.y) || challenge.cell.x < 0 || challenge.cell.y < 0 || challenge.cell.x >= level.cols || challenge.cell.y >= level.rows) {
-        errors.push("Die Weichenprüfung benötigt ein gültiges Weichenfeld.");
-      }
-      if (!Array.isArray(challenge.stages) || challenge.stages.length < 2) {
-        errors.push("Die Weichenprüfung benötigt mindestens zwei Schaltstellungen.");
-      } else {
-        const branches = challenge.stages.map(stage => stage.branch);
-        if (branches.some(branch => branch !== 0 && branch !== 1) || new Set(branches).size !== challenge.stages.length) errors.push("Die Weichenprüfung enthält ungültige oder doppelte Schaltstellungen.");
-        for (const stage of challenge.stages) {
-          const target = (level.targets || []).find(t => t.x === stage.target?.x && t.y === stage.target?.y);
-          if (!target) errors.push("Ein Ziel der Weichenprüfung ist nicht als Senke definiert.");
-          if (stage.sourceId && !(level.sources || []).some(source => source.id === stage.sourceId)) errors.push("Eine Weichenprüfung verweist auf eine unbekannte Quelle.");
-        }
-      }
-    }
+    // V2.21.0: Die Weiche (Weichenprüfung) gibt es nicht mehr.
+    if (level.switchChallenge || (level.inventory && level.inventory.switch)) errors.push("Die Weiche wird nicht mehr unterstützt.");
     const sourceIds = (level.sources || []).map(s => s.id);
     const targetIds = (level.targets || []).map(t => t.id);
     if (new Set(sourceIds).size !== sourceIds.length) errors.push("Quellenkennungen sind nicht eindeutig.");
@@ -125,31 +107,11 @@
     return merged;
   }
 
-  // Findet die gesetzte Weiche: bevorzugt auf dem Referenzfeld, sonst die einzige gesetzte Weiche.
-  function findSwitch(level, placements) {
-    const map = placements instanceof Map ? placements : new Map(Object.entries(placements || {}).map(([k,v]) => [Number(k),v]));
-    const c = level.switchChallenge && level.switchChallenge.cell;
-    if (c) { const i = indexOf(c.x, c.y, level.cols), p = map.get(i); if (p && p.type === "switch") return { index:i, piece:p }; }
-    const all = [...map.entries()].filter(([,p]) => p && p.type === "switch");
-    return all.length ? { index:all[0][0], piece:all[0][1] } : null;
-  }
-
   function simulate(level, placements, options = {}) {
     const validation = validateLevel(level);
     if (!validation.valid) return { ok:false, errors:validation.errors, routes:[] };
     let placeMap = placements instanceof Map ? placements : new Map(Object.entries(placements || {}).map(([k,v]) => [Number(k),v]));
     const cols=level.cols, rows=level.rows, errors=[], routes=[];
-    let phase = null, switchIndexFound = null;
-    if (level.switchChallenge) {
-      // V2.7.2: Die Weiche darf auf jedem Feld stehen; switchChallenge.cell ist nur die Position in der Referenzlösung.
-      const found = findSwitch(level, placeMap);
-      if (!found) return { ok:false, errors:["Setze die Weiche in die Leitung, bevor du den Fluss testest."], routes:[], phase:null };
-      switchIndexFound = found.index;
-      const switchPiece = found.piece;
-      phase = level.switchChallenge.stages.find(stage => stage.branch === options.phaseBranch);
-      if (!phase) return { ok:false, errors:["Wähle eine Weichenstellung und teste jeden Abgang einzeln."], routes:[], phase:null };
-      if ((switchPiece.branch === 1 ? 1 : 0) !== phase.branch) return { ok:false, errors:[`Stelle die Weiche auf ${phase.label || (phase.branch === 1 ? "Norden" : "Osten")} und teste erneut.`], routes:[], phase };
-    }
     const fixedAt=new Map();
     for(const s of level.sources) fixedAt.set(indexOf(s.x,s.y,cols),{kind:"source",data:s});
     for(const t of level.targets) fixedAt.set(indexOf(t.x,t.y,cols),{kind:"target",data:t});
@@ -181,10 +143,7 @@
       portalMate.set(arr[0],arr[1]);portalMate.set(arr[1],arr[0]);
     }
     const occupied=new Map();
-    const activeSources = level.sources.map(source => phase && (!phase.sourceId || phase.sourceId === source.id)
-      ? { ...source, requiredTarget: phase.target }
-      : source);
-    for(const source of activeSources){
+    for(const source of level.sources){
       const route={id:source.id,color:source.color,ok:false,reason:"",path:[],branches:[]};
       const walk=(x,y,out,seen,path,branchNo)=>{
         const localPath=path.slice();
@@ -202,7 +161,6 @@
           if(fixed?.kind==="target"){
             const t=fixed.data,entry=OPP(out);localPath.push({x,y,index:idx,kind:"target",entry,exit:null,id:t.id,color:source.color});
             if(t.id!==source.id)return {ok:false,reason:"Der Fluss erreicht die falsche Senke.",path:localPath};
-            if(source.requiredTarget && (t.x!==source.requiredTarget.x || t.y!==source.requiredTarget.y)) return {ok:false,reason:"Der Fluss erreicht das falsche Ziel. Die Weiche muss anders gestellt werden.",path:localPath};
             if(t.color!==source.color)return {ok:false,reason:"Die Farbe passt nicht zur Senke.",path:localPath};
             if(t.entry!==entry)return {ok:false,reason:"Falsche Seite – der Strom muss durch den Stutzen in die Senke fließen.",path:localPath};
             return {ok:true,path:localPath};
@@ -223,7 +181,7 @@
             continue;
           }
           if(piece.type==="splitter"){
-            const rotated={input:mod4(DIR.W+(piece.rotation||0)),outputs:[mod4(DIR.E+(piece.rotation||0)),mod4(DIR.N+(piece.rotation||0))]};
+            const rotated=splitterDirections(piece);
             if(entry!==rotated.input)return {ok:false,reason:"Splitter falsch gedreht – er teilt nur geradeaus und nach links (in Flussrichtung).",path:localPath};
             const splitSeg={x,y,index:idx,kind:"pipe",type:"splitter",rotation:mod4(piece.rotation||0),entry,exit:rotated.outputs[0],outputs:rotated.outputs,id:source.id,color:source.color};
             localPath.push(splitSeg);
@@ -232,21 +190,14 @@
             if(failed)return {ok:false,reason:`Splitter-Abzweig nicht vollständig: ${failed.reason}`,path:localPath.concat(...results.map(r=>r.path)),branches:results};
             return {ok:true,path:localPath.concat(...results.map(r=>r.path)),branches:results};
           }
-          let nextOut;
           if(piece.type==="cross"){
             localPath.push({x,y,index:idx,kind:"pipe",type:"cross",rotation:0,axis:out%2,entry,exit:out,id:source.id,color:source.color});
             continue;
           }
-          if(piece.type==="switch"){
-            const directions=switchDirections(piece);
-            if(entry!==directions.input)return {ok:false,reason:"Weiche falsch gedreht – sie lenkt nur geradeaus oder nach links (in Flussrichtung).",path:localPath};
-            nextOut=directions.outputs[piece.branch===1?1:0];
-          }else{
-            const exits=ports.filter(p=>p!==entry);
-            if(exits.length!==1)return {ok:false,reason:"Dieses Bauteil hat keinen eindeutigen Ausgang.",path:localPath};
-            nextOut=exits[0];
-          }
-          localPath.push({x,y,index:idx,kind:"pipe",type:piece.type,rotation:mod4(piece.rotation||0),entry,exit:nextOut,branch:piece.branch===1?1:0,open:piece.open!==false,id:source.id,color:source.color});
+          const exits=ports.filter(p=>p!==entry);
+          if(exits.length!==1)return {ok:false,reason:"Dieses Bauteil hat keinen eindeutigen Ausgang.",path:localPath};
+          const nextOut=exits[0];
+          localPath.push({x,y,index:idx,kind:"pipe",type:piece.type,rotation:mod4(piece.rotation||0),entry,exit:nextOut,id:source.id,color:source.color});
           out=nextOut;
         }
         return {ok:false,reason:"Maximale Flusslänge überschritten.",path:localPath};
@@ -254,10 +205,8 @@
       const startPath=[{x:source.x,y:source.y,index:indexOf(source.x,source.y,cols),kind:"source",entry:null,exit:source.out,id:source.id,color:source.color}];
       const result=walk(source.x,source.y,source.out,new Set([indexOf(source.x,source.y,cols)]),startPath,0);
       route.ok=result.ok;route.reason=result.reason||"";route.path=result.path;route.branches=result.branches||[];
-      // V2.5.1: Alle Senken mit der Kennung der Quelle müssen versorgt werden (Ausnahme: Weichenphase, dort zählt das Phasenziel).
-      const phaseSource=!!phase&&(!phase.sourceId||phase.sourceId===source.id);
-      if(route.ok&&phaseSource&&switchIndexFound!==null&&!route.path.some(seg=>seg.index===switchIndexFound)){route.ok=false;route.reason="Der Strom muss über die Weiche laufen."}
-      if(route.ok&&!phaseSource){
+      // V2.5.1: Alle Senken mit der Kennung der Quelle müssen versorgt werden.
+      if(route.ok){
         const reached=new Set(route.path.filter(seg=>seg.kind==="target").map(seg=>seg.index));
         const missing=level.targets.filter(t=>t.id===source.id&&!reached.has(indexOf(t.x,t.y,cols)));
         if(missing.length){route.ok=false;route.reason=`Nicht alle Senken von Quelle ${source.id} werden versorgt: ${missing.map(t=>t.label||`Senke ${t.id}`).join(", ")}.`}
@@ -272,7 +221,7 @@
       if(!route.ok)errors.push(`Route ${source.id}: ${route.reason}`);
       for(const seg of route.path){if(seg.kind!=="pipe"&&seg.kind!=="portal"&&seg.kind!=="portal-exit")continue;const key=seg.type==="cross"?`${seg.index}/${seg.axis}`:seg.index;const prior=occupied.get(key);if(prior&&prior!==source.id){errors.push(seg.type==="cross"?`Die Routen ${prior} und ${source.id} nutzen denselben Durchgang einer Kreuzung.`:`Die Routen ${prior} und ${source.id} teilen sich ein Rohr.`);route.ok=false;}else occupied.set(key,source.id);}
     }
-    return {ok:errors.length===0&&routes.every(r=>r.ok),errors,routes,usedPipes:occupied.size,inventoryUsed,inventory:level.inventory,phase:phase||null};
+    return {ok:errors.length===0&&routes.every(r=>r.ok),errors,routes,usedPipes:occupied.size,inventoryUsed,inventory:level.inventory};
   }
 
   // Find the best orientation for a newly placed pipe by matching ports
@@ -319,9 +268,9 @@
     const best=Math.max(0,...candidates.map(c=>c.matches));
     const winners=candidates.filter(c=>c.matches===best);
     const preferred=mod4(preferredRotation);
-    // V2.5.1: Bei Weiche und Splitter zählt die Rolle der Anschlüsse. Der Eingang (W) muss zu einem Nachbarn zeigen.
+    // V2.5.1: Beim Splitter zählt die Rolle der Anschlüsse. Der Eingang (W) muss zu einem Nachbarn zeigen.
     let pool=winners;
-    if((type==="switch"||type==="splitter")&&required.length){
+    if(type==="splitter"&&required.length){
       const withInput=winners.filter(c=>required.includes(mod4(DIR.W+c.rotation)));
       if(withInput.length) pool=withInput;
     }
@@ -343,5 +292,5 @@
     ]));
   }
 
-  root.HydraEngine = Object.freeze({ DIR, OPP, PIECES, portsFor, switchDirections, indexOf, validateLevel, simulate, suggestPlacement, solutionMap, withFixed, findSwitch });
+  root.HydraEngine = Object.freeze({ DIR, OPP, PIECES, portsFor, splitterDirections, indexOf, validateLevel, simulate, suggestPlacement, solutionMap, withFixed });
 })(typeof window !== "undefined" ? window : globalThis);

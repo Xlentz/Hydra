@@ -1,15 +1,11 @@
 // Solver: zählt alle Lösungen eines Levels per Tiefensuche (Mehrfarben möglich).
-// Unterstützt: Gerade, Bogen, feste Portale, Splitter, Kreuzung (V2.19.0), Weiche (frei oder als Weichenprüfung mit switchChallenge).
-// Nicht unterstützt (liefert unsupported): vom Spieler gesetzte Portale, Splitter in Level mit Weichenprüfung,
-// Weichenprüfung mit mehr als einer Weiche oder mehreren Phasenquellen.
+// Unterstützt: Gerade, Bogen, feste Portale, Splitter, Kreuzung (V2.19.0), Messpunkte.
+// Nicht unterstützt (liefert unsupported): vom Spieler gesetzte Portale. Die Weiche gibt es seit V2.21.0 nicht mehr.
 //
 // Modell (entspricht src/engine.js):
-// - Weiche und Splitter haben den Eingang auf W+rotation, die Ausgänge auf E+rotation (geradeaus) und
+// - Der Splitter hat den Eingang auf W+rotation, die Ausgänge auf E+rotation (geradeaus) und
 //   N+rotation (Linksabzweig, von der Flussrichtung aus gesehen). Je Eintrittsrichtung gibt es genau eine Drehung.
 // - Splitter: beide Ausgänge gleichzeitig; jeder Abzweig muss eine passende Senke erreichen.
-// - Weiche ohne Weichenprüfung: ein Ausgang je nach Schaltstellung (branch 0/1), beide Stellungen sind eigene Bretter.
-// - Weichenprüfung: Die Phasenquelle muss vor jeder Senke über die Weiche laufen; geradeaus führt zum Ziel der
-//   Phase mit branch 0, der Abzweig zum Ziel der Phase mit branch 1. Das Brett muss beide Phasen bestehen.
 // - Ein Feld trägt höchstens ein Bauteil und wird nur einmal durchlaufen (keine Zusammenführung von Abzweigen;
 //   die Engine erlaubt sie bei derselben Quelle zwar, sie verschenken aber einen Ausgang).
 // - Kreuzung: zwei getrennte Durchgänge (Nord–Süd, West–Ost); jeder Durchgang wird höchstens einmal benutzt, auch von
@@ -29,29 +25,20 @@ function elbowRotation(entry, out) {
   return 0;
 }
 
-// Drehung von Weiche/Splitter, deren Eingang zur Eintrittsseite zeigt.
+// Drehung des Splitters, dessen Eingang zur Eintrittsseite zeigt.
 const forkRotation = entry => (entry + 1) % 4;
 
 function setup(level) {
   const inv = level.inventory || {};
   if ((inv.portal || 0) > 0) return { reason: 'Vom Spieler gesetzte Portale werden vom Solver nicht unterstützt.' };
-  const ch = level.switchChallenge;
-  if (!ch) return { phase: null };
-  if ((inv.splitter || 0) > 0) return { reason: 'Splitter in Level mit Weichenprüfung werden vom Solver nicht unterstützt.' };
-  if ((inv.switch || 0) !== 1) return { reason: 'Weichenprüfung mit mehr oder weniger als einer Weiche wird vom Solver nicht unterstützt.' };
-  const ids = new Set(ch.stages.map(st => st.sourceId || (level.sources.length === 1 ? level.sources[0].id : null)));
-  if (ids.size !== 1 || ids.has(null)) return { reason: 'Weichenprüfung mit mehreren Phasenquellen wird vom Solver nicht unterstützt.' };
-  const goal = {};
-  for (const st of ch.stages) goal[st.branch] = st.target.y * level.cols + st.target.x;
-  if (goal[0] === undefined || goal[1] === undefined) return { reason: 'Weichenprüfung braucht die Schaltstellungen 0 und 1.' };
-  return { phase: { sourceId: [...ids][0], goal } };
+  if (level.switchChallenge || (inv.switch || 0) > 0) return { reason: 'Die Weiche wird nicht mehr unterstützt.' };
+  return {};
 }
 
 function enumerate(level, opts = {}) {
   const cap = opts.cap || 2000, maxNodes = opts.maxNodes || 4e6;
   const cfg = setup(level);
   if (cfg.reason) return { unsupported: true, reason: cfg.reason };
-  const phase = cfg.phase;
   const inv = level.inventory || {};
   const { cols, rows } = level;
   const wall = new Set((level.walls || []).map(w => w.y * cols + w.x));
@@ -60,7 +47,7 @@ function enumerate(level, opts = {}) {
   const fixed = new Map((level.fixedPortals || []).map(p => [p.y * cols + p.x, p.pairId]));
   const mate = new Map();
   for (const [i, id] of fixed) for (const [j, id2] of fixed) if (i !== j && id === id2) mate.set(i, j);
-  const left = { straight: inv.straight || 0, elbow: inv.elbow || 0, switch: inv.switch || 0, splitter: inv.splitter || 0, cross: inv.cross || 0 };
+  const left = { straight: inv.straight || 0, elbow: inv.elbow || 0, splitter: inv.splitter || 0, cross: inv.cross || 0 };
   const crossUsed = new Set(); // Feld*2+Achse
   const owner = new Map(); // Feld -> Kennungen der Leitungen, die es durchlaufen (für Messpunkte)
   const checkpoints = (level.checkpoints || []).map(c => ({ i: c.y * cols + c.x, id: c.id }));
@@ -73,7 +60,7 @@ function enumerate(level, opts = {}) {
 
   function signature() {
     return [...place.entries()].sort((a, b) => a[0] - b[0])
-      .map(([i, p]) => `${i}:${p.type}${p.rotation}${p.branch !== undefined ? 'b' + p.branch : ''}`).join('|');
+      .map(([i, p]) => `${i}:${p.type}${p.rotation}`).join('|');
   }
   function record() {
     if (checkpoints.some(c => !(owner.get(c.i) && owner.get(c.i).has(c.id)))) return;
@@ -88,21 +75,19 @@ function enumerate(level, opts = {}) {
   function nextSource(si) {
     if (si === level.sources.length) { record(); return; }
     const s = level.sources[si];
-    const isPhase = !!phase && phase.sourceId === s.id;
     const saved = reached; reached = new Set();
-    walk(s.x, s.y, s.out, s, si, { needSwitch: isPhase, goal: null }, []);
+    walk(s.x, s.y, s.out, s, si, []);
     reached = saved;
   }
   // Ein Abzweig ist fertig: nächsten offenen Abzweig derselben Quelle, sonst Quelle abschließen.
   function cont(s, si, pending) {
-    if (pending.length) { const [h, ...rest] = pending; walk(h.x, h.y, h.out, s, si, h.head, rest); return; }
-    const isPhase = !!phase && phase.sourceId === s.id;
-    if (!isPhase && level.targets.some(t => t.id === s.id && !reached.has(t.y * cols + t.x))) return;
+    if (pending.length) { const [h, ...rest] = pending; walk(h.x, h.y, h.out, s, si, rest); return; }
+    if (level.targets.some(t => t.id === s.id && !reached.has(t.y * cols + t.x))) return;
     nextSource(si + 1);
   }
   function put(sid, i, piece, type) { left[type]--; place.set(i, piece); via(i, sid, 1); }
   function take(sid, i, type) { place.delete(i); left[type]++; via(i, sid, -1); }
-  function walk(x, y, out, s, si, head, pending) {
+  function walk(x, y, out, s, si, pending) {
     if (count > cap || nodes > maxNodes) { truncated = true; return; }
     nodes++;
     x += D[out][0]; y += D[out][1];
@@ -111,8 +96,7 @@ function enumerate(level, opts = {}) {
     if (wall.has(i) || srcAt.has(i)) return;
     if (tgtAt.has(i)) {
       const t = tgtAt.get(i);
-      if (t.id !== s.id || t.entry !== (out + 2) % 4 || head.needSwitch || reached.has(i)) return;
-      if (head.goal !== null && head.goal !== i) return;
+      if (t.id !== s.id || t.entry !== (out + 2) % 4 || reached.has(i)) return;
       reached.add(i); cont(s, si, pending); reached.delete(i);
       return;
     }
@@ -120,42 +104,29 @@ function enumerate(level, opts = {}) {
       const j = mate.get(i);
       if (portalOwner.has(i) || portalOwner.has(j)) return;          // jedes Portal nur einmal benutzbar
       portalOwner.add(i); portalOwner.add(j);
-      walk(j % cols, Math.floor(j / cols), out, s, si, head, pending);
+      walk(j % cols, Math.floor(j / cols), out, s, si, pending);
       portalOwner.delete(i); portalOwner.delete(j);
       return;
     }
     if (place.has(i)) {
       // Kreuzung: zweiter Durchgang auf der anderen Achse
       if (place.get(i).type !== 'cross' || crossUsed.has(i * 2 + out % 2)) return;
-      crossUsed.add(i * 2 + out % 2); via(i, s.id, 1); walk(x, y, out, s, si, head, pending); via(i, s.id, -1); crossUsed.delete(i * 2 + out % 2);
+      crossUsed.add(i * 2 + out % 2); via(i, s.id, 1); walk(x, y, out, s, si, pending); via(i, s.id, -1); crossUsed.delete(i * 2 + out % 2);
       return;
     }
     const entry = (out + 2) % 4, turn = (out + 3) % 4;
     if (left.cross > 0) {
       put(s.id, i, { type: 'cross', rotation: 0 }, 'cross'); crossUsed.add(i * 2 + out % 2);
-      walk(x, y, out, s, si, head, pending);
+      walk(x, y, out, s, si, pending);
       crossUsed.delete(i * 2 + out % 2); take(s.id, i, 'cross');
     }
-    if (left.straight > 0) { put(s.id, i, { type: 'straight', rotation: (out + 1) % 2 }, 'straight'); walk(x, y, out, s, si, head, pending); take(s.id, i, 'straight'); }
+    if (left.straight > 0) { put(s.id, i, { type: 'straight', rotation: (out + 1) % 2 }, 'straight'); walk(x, y, out, s, si, pending); take(s.id, i, 'straight'); }
     if (left.elbow > 0) for (const n of [(out + 1) % 4, (out + 3) % 4]) {
-      put(s.id, i, { type: 'elbow', rotation: elbowRotation(entry, n) }, 'elbow'); walk(x, y, n, s, si, head, pending); take(s.id, i, 'elbow');
-    }
-    if (left.switch > 0) {
-      const rotation = forkRotation(entry);
-      if (phase) {
-        if (head.needSwitch) {
-          put(s.id, i, { type: 'switch', rotation }, 'switch');
-          walk(x, y, out, s, si, { needSwitch: false, goal: phase.goal[0] },
-            [{ x, y, out: turn, head: { needSwitch: false, goal: phase.goal[1] } }, ...pending]);
-          take(s.id, i, 'switch');
-        }
-      } else for (const branch of [0, 1]) {
-        put(s.id, i, { type: 'switch', rotation, branch }, 'switch'); walk(x, y, branch ? turn : out, s, si, head, pending); take(s.id, i, 'switch');
-      }
+      put(s.id, i, { type: 'elbow', rotation: elbowRotation(entry, n) }, 'elbow'); walk(x, y, n, s, si, pending); take(s.id, i, 'elbow');
     }
     if (left.splitter > 0) {
       put(s.id, i, { type: 'splitter', rotation: forkRotation(entry) }, 'splitter');
-      walk(x, y, out, s, si, head, [{ x, y, out: turn, head }, ...pending]);
+      walk(x, y, out, s, si, [{ x, y, out: turn }, ...pending]);
       take(s.id, i, 'splitter');
     }
   }
@@ -163,26 +134,17 @@ function enumerate(level, opts = {}) {
   return { count, solutions: sols, nodes, truncated, rejected, referenceFound, sizes: Object.fromEntries(kinds) };
 }
 
-// Signatur der Referenzlösung im Format des Solvers (bei Weichenprüfung ohne Schaltstellung).
+// Signatur der Referenzlösung im Format des Solvers.
 function referenceSignature(level) {
-  const ch = !!level.switchChallenge;
   return (level.solution || []).map(p => {
     const i = p.y * level.cols + p.x, r4 = (((p.rotation || 0) % 4) + 4) % 4, rot = p.type === 'straight' ? r4 % 2 : p.type === 'cross' ? 0 : r4;
-    const b = p.type === 'switch' && !ch ? 'b' + (p.branch === 1 ? 1 : 0) : '';
-    return [i, `${i}:${p.type}${rot}${b}`];
+    return [i, `${i}:${p.type}${rot}`];
   }).sort((a, b) => a[0] - b[0]).map(e => e[1]).join('|');
 }
 
-// Prüft eine vom Solver gefundene Lösung mit der Engine (bei Weichenprüfung jede Phase einzeln).
+// Prüft eine vom Solver gefundene Lösung mit der Engine.
 function verify(level, pieces) {
-  const m = new Map(pieces.map(p => [p.y * level.cols + p.x, { type: p.type, rotation: p.rotation, ...(p.branch !== undefined ? { branch: p.branch } : {}) }]));
-  if (!level.switchChallenge) return E.simulate(level, m).ok;
-  const sw = E.findSwitch(level, m);
-  if (!sw) return false;
-  return level.switchChallenge.stages.every(st => {
-    const state = new Map(m);
-    state.set(sw.index, { ...sw.piece, branch: st.branch });
-    return E.simulate(level, state, { phaseBranch: st.branch }).ok;
-  });
+  const m = new Map(pieces.map(p => [p.y * level.cols + p.x, { type: p.type, rotation: p.rotation }]));
+  return E.simulate(level, m).ok;
 }
 module.exports = { enumerate, verify, elbowRotation, referenceSignature };

@@ -3,9 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 require('../src/engine.js'); require('../src/levels.js');
 const E = globalThis.HydraEngine, L = globalThis.HydraLevels;
-const WL = require('./fixtures/weiche-levels.json').levels; // Weichenlevel bis V2.18.0 (Weichenlogik bleibt geprüft)
-const lvl = id => L.find(l => l.id === id), wlvl = id => WL.find(l => l.id === id);
-// V2.19.0: kein Level nutzt mehr die Weiche
+const lvl = id => L.find(l => l.id === id);
+// V2.19.0: kein Level nutzt mehr die Weiche; V2.21.0: Weichenlogik entfernt
 assert.ok(L.every(l => !l.switchChallenge && !(l.inventory.switch > 0)), 'Weiche in keinem Level mehr');
 const map = (level, arr) => new Map(arr.map(p => [E.indexOf(p.x, p.y, level.cols), p]));
 const S = (x, y) => ({ x, y, type: 'straight', rotation: 0 });
@@ -18,19 +17,8 @@ const S = (x, y) => ({ x, y, type: 'straight', rotation: 0 });
   assert.match(bypass.errors.join(' '), /Nicht alle Senken/);
   assert.equal(E.simulate(l, E.solutionMap(l)).ok, true, 'Referenzlösung Level 10 bleibt gültig');
 }
-// Alle Referenzlösungen (außer Weichenlevel, dort phasenweise) bleiben gültig
-for (const l of L) if (!l.switchChallenge) assert.equal(E.simulate(l, E.solutionMap(l)).ok, true, `Level ${l.id}`);
-for (const l of L.filter(x => x.switchChallenge)) for (const st of l.switchChallenge.stages) {
-  const m = new Map(E.solutionMap(l)); const i = E.indexOf(l.switchChallenge.cell.x, l.switchChallenge.cell.y, l.cols);
-  m.set(i, { ...m.get(i), branch: st.branch });
-  assert.equal(E.simulate(l, m, { phaseBranch: st.branch }).ok, true, `Level ${l.id} ${st.label}`);
-}
-// B2: fehlende Weiche meldet das korrekt
-for (const id of [8, 20]) {
-  const l = wlvl(id), m = new Map(E.solutionMap(l)); m.delete(E.indexOf(l.switchChallenge.cell.x, l.switchChallenge.cell.y, l.cols));
-  const r = E.simulate(l, m, { phaseBranch: null });
-  assert.equal(r.ok, false); assert.match(r.errors.join(' '), /Setze die Weiche/);
-}
+// Alle Referenzlösungen bleiben gültig
+for (const l of L) assert.equal(E.simulate(l, E.solutionMap(l)).ok, true, `Level ${l.id}`);
 // B4: Portalpaar darf nicht von zwei Farben gemeinsam benutzt werden
 {
   const mini = { cols: 7, rows: 5, inventory: { portal: 2 }, walls: [],
@@ -41,12 +29,12 @@ for (const id of [8, 20]) {
 }
 // B5: Level ohne Quellen darf nicht abstürzen
 assert.doesNotThrow(() => { const r = E.simulate({ cols: 3, rows: 3, inventory: { straight: 1 }, targets: [], walls: [] }, new Map()); assert.equal(r.ok, false); });
-// B1: Auto-Ausrichtung von Weiche/Splitter richtet den Eingang zum Nachbarn aus
-for (const [id, type, at, feeder] of [[8, 'switch', [2, 2], [1, 2]], [10, 'splitter', [2, 3], [1, 3]]]) {
-  const l = type === 'switch' ? wlvl(id) : lvl(id), m = map(l, [S(...feeder)]);
+// B1: Auto-Ausrichtung des Splitters richtet den Eingang zum Nachbarn aus
+for (const [id, type, at, feeder] of [[8, 'splitter', [2, 2], [1, 2]], [10, 'splitter', [2, 3], [1, 3]]]) {
+  const l = lvl(id), m = map(l, [S(...feeder)]);
   for (let pref = 0; pref < 4; pref++) {
     const s = E.suggestPlacement(l, m, E.indexOf(at[0], at[1], l.cols), type, pref);
-    assert.equal(E.switchDirections({ rotation: s.rotation }).input, 3, `${type} Vorgabe ${pref}: Eingang muss nach Westen zeigen`);
+    assert.equal(E.splitterDirections({ rotation: s.rotation }).input, 3, `${type} Vorgabe ${pref}: Eingang muss nach Westen zeigen`);
   }
 }
 // C1-C4: Hinweise
@@ -83,7 +71,7 @@ assert.ok(app.includes('function repairPortal(')&&app.includes('function isUnloc
 // V2.15.1: Bretter werden nicht mehr gespeichert; Laden, Import und Missionsstart entfernen alte Bretter, Abschluss bleibt.
 assert.ok(!app.includes('function saveBoard') && !/\.board=\[/.test(app), 'Bretter werden nicht gespeichert');
 assert.ok(/delete it\.board;delete it\.switchVerifiedBranches/.test(app), 'Laden entfernt gespeicherte Bretter');
-assert.ok(/placements=new Map\(\);switchVerified=new Set\(\);/.test(app), 'Mission beginnt mit leerem Brett');
+assert.ok(/\n placements=new Map\(\);\n/.test(app), 'Mission beginnt mit leerem Brett');
 assert.ok(!/item\.board[^V]/.test(app) && !app.includes('item.switchVerifiedBranches'), 'Import übernimmt keine Bretter');
 // Feste Portale und Solver
 {
@@ -108,28 +96,5 @@ assert.ok(!/item\.board[^V]/.test(app) && !app.includes('item.switchVerifiedBran
   for (const f of ['styles.css', 'src/engine.js', 'src/levels.js', 'src/build-info.js', 'src/app.js']) assert.ok(html.includes(`${f}?v=${ver.build}`), 'Versionsmarke fehlt: ' + f);
   assert.ok(/checkForUpdate/.test(app) && /visibilitychange/.test(app) && /updateViaCache:"none"/.test(app), 'Update-Prüfung beim Zurückkehren');
   assert.ok(/cache:"no-cache"/.test(fs.readFileSync('sw.js', 'utf8')), 'Service Worker fragt den Server immer nach dem aktuellen Stand');
-}
-// Level 20: Die Weiche darf auch auf einem anderen Feld stehen (Lösung des Spielers, 12 statt 14 Geraden)
-{
-  const l = wlvl(20), S2 = (x, y, r = 0) => ({ x, y, type: 'straight', rotation: r });
-  const base = [S2(1,3), S2(2,3), S2(3,3), S2(4,2,1), { x:4, y:1, type:'elbow', rotation:1 }, S2(5,1), ...[1,2,3,4,5,6,7].map(x => S2(x,6))];
-  for (const branch of [0, 1]) {
-    const m = map(l, [...base, { x:4, y:3, type:'switch', rotation:0, branch }]);
-    const r = E.simulate(l, m, { phaseBranch: branch });
-    assert.equal(r.ok, true, `Level 20 mit Weiche neben der Ostsenke, Phase ${branch}: ${r.errors.join(' ')}`);
-  }
-  // Weiche abseits der Leitung zählt nicht
-  const off = map(l, [S2(1,3), S2(2,3), S2(3,3), S2(4,3), ...[1,2,3,4,5,6,7].map(x => S2(x,6)), { x:0, y:0, type:'switch', rotation:0, branch:0 }]);
-  assert.equal(E.simulate(l, off, { phaseBranch: 0 }).ok, false, 'Weiche außerhalb der Leitung darf nicht genügen');
-}
-// V2.7.3: Level 20 verlangt die kurze Lösung (12 Geraden); die alte 16-Teile-Referenz passt nicht mehr ins Inventar.
-{
-  const l = wlvl(20), S2 = (x, y, r = 0) => ({ x, y, type: 'straight', rotation: r });
-  assert.equal(l.boardVersion, 1, 'Level 20: boardVersion verwirft alte Bretter');
-  assert.deepEqual(l.inventory, { straight: 12, elbow: 1, switch: 1 });
-  const old = [S2(1,3), { x:2, y:3, type:'switch', rotation:0, branch:0 }, S2(3,3), S2(4,3), S2(2,2,1), { x:2, y:1, type:'elbow', rotation:1 }, S2(3,1), S2(4,1), S2(5,1), ...[1,2,3,4,5,6,7].map(x => S2(x,6))];
-  const r = E.simulate(l, map(l, old), { phaseBranch: 0 });
-  assert.equal(r.ok, false, 'alte Referenz mit 14 Geraden überschreitet das Inventar');
-  assert.ok(r.errors.some(e => /Bauteil-Limit/.test(e)), 'Meldung nennt das Bauteil-Limit');
 }
 console.log('PASS V2.7.3: Regressionstests zu A1–A3, B1–B8, C1–C5 bestanden.');

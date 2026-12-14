@@ -11,12 +11,10 @@ for (const level of L) {
   const validation = E.validateLevel(level);
   assert.equal(validation.valid, true, `${level.title}: ${validation.errors.join(' | ')}`);
   const solution = E.solutionMap(level);
-  const phases = level.switchChallenge ? level.switchChallenge.stages : [null];
-  for (const phase of phases) {
+  {
     const board = new Map(solution);
-    if (phase) { const si = idx(level, level.switchChallenge.cell.x, level.switchChallenge.cell.y); board.set(si, { ...solution.get(si), type: 'switch', branch: phase.branch }); }
-    const result = phase ? E.simulate(level, board, { phaseBranch: phase.branch }) : E.simulate(level, board);
-    assert.equal(result.ok, true, `${level.title}${phase ? ` (${phase.label})` : ''}: ${result.errors.join(' | ')}`);
+    const result = E.simulate(level, board);
+    assert.equal(result.ok, true, `${level.title}: ${result.errors.join(' | ')}`);
     assert.equal(result.routes.length, level.sources.length);
     for (const route of result.routes) {
       assert.equal(route.ok, true, `${level.title} route ${route.id}`);
@@ -40,21 +38,21 @@ const unknownPiece = new Map(E.solutionMap(L[0]));
 unknownPiece.set(idx(L[0], 0, 0), { type: 'valve', rotation: 0 });
 assert.equal(E.simulate(L[0], unknownPiece).ok, false, 'removed module must be rejected even if present in an old save');
 
-// Smart placement: straight, elbow and switch keep their automatic alignment.
-const snapLevel = { cols: 4, rows: 3, inventory: { straight: 3, elbow: 2, switch: 1, splitter: 1, portal: 2 }, sources: [{ x: 0, y: 1, id: 'A', color: '#19e5ff', out: 1 }], targets: [{ x: 3, y: 1, id: 'A', color: '#19e5ff', entry: 3 }], walls: [] };
+// Smart placement: straight, elbow and splitter keep their automatic alignment.
+const snapLevel = { cols: 4, rows: 3, inventory: { straight: 3, elbow: 2, splitter: 1, portal: 2 }, sources: [{ x: 0, y: 1, id: 'A', color: '#19e5ff', out: 1 }], targets: [{ x: 3, y: 1, id: 'A', color: '#19e5ff', entry: 3 }], walls: [] };
 const straightSnap = E.suggestPlacement(snapLevel, new Map(), idx(snapLevel, 1, 1), 'straight', 1);
 assert.equal(straightSnap.snapped, true);
 assert.equal(straightSnap.rotation, 0);
-const elbowSnapLevel = { cols: 3, rows: 3, inventory: { straight: 2, elbow: 2, switch: 1, splitter: 1, portal: 2 }, sources: [{ x: 1, y: 0, id: 'A', color: '#19e5ff', out: 2 }], targets: [{ x: 2, y: 1, id: 'A', color: '#19e5ff', entry: 3 }], walls: [] };
+const elbowSnapLevel = { cols: 3, rows: 3, inventory: { straight: 2, elbow: 2, splitter: 1, portal: 2 }, sources: [{ x: 1, y: 0, id: 'A', color: '#19e5ff', out: 2 }], targets: [{ x: 2, y: 1, id: 'A', color: '#19e5ff', entry: 3 }], walls: [] };
 const elbowSnap = E.suggestPlacement(elbowSnapLevel, new Map(), idx(elbowSnapLevel, 1, 1), 'elbow', 2);
 assert.equal(elbowSnap.snapped, true);
 assert.equal(elbowSnap.rotation, 0);
-const WL = require('./fixtures/weiche-levels.json').levels; // Weichenlevel bis V2.18.0 (Weichenlogik bleibt geprüft)
-const switchLevel = WL.find(level => level.id === 8);
-const switchSnap = E.suggestPlacement(switchLevel, new Map([[idx(switchLevel, 1, 2), { type: 'straight', rotation: 0 }]]), idx(switchLevel, 2, 2), 'switch', 0);
-assert.equal(switchSnap.snapped, true);
-assert.equal(switchSnap.rotation, 0);
-console.log('PASS Auto-Ausrichtung: Gerade, Bogen und Weiche.');
+// Splitter: Eingang (W der Grunddrehung) zeigt zur Leitung, die von Westen kommt.
+const splitSnapLevel = { cols: 4, rows: 3, inventory: { straight: 1, splitter: 1 }, sources: [{ x: 0, y: 1, id: 'A', color: '#19e5ff', out: 1 }], targets: [{ x: 3, y: 1, id: 'A', color: '#19e5ff', entry: 3 }], walls: [] };
+const splitSnap = E.suggestPlacement(splitSnapLevel, new Map([[idx(splitSnapLevel, 1, 1), { type: 'straight', rotation: 0 }]]), idx(splitSnapLevel, 2, 1), 'splitter', 1);
+assert.equal(splitSnap.snapped, true);
+assert.equal(splitSnap.rotation, 0);
+console.log('PASS Auto-Ausrichtung: Gerade, Bogen und Splitter.');
 
 // Level 7 is now a conventional routing puzzle; no valve or forced module remains.
 const level7 = L.find(level => level.id === 7);
@@ -62,42 +60,27 @@ assert.deepEqual(level7.inventory, { straight: 4, elbow: 2 });
 assert.equal(level7.requiredPieces, undefined);
 assert.equal(E.simulate(level7, E.solutionMap(level7)).ok, true);
 
-// Level 8 requires two distinct successful switch configurations on the same board.
-const level8 = switchLevel;
-const baseBoard = E.solutionMap(level8);
-assert.equal(E.simulate(level8, baseBoard).ok, false, 'challenge cannot be completed without explicitly testing a switch phase');
-const eastBoard = new Map(baseBoard);
-eastBoard.set(idx(level8, 2, 2), { type: 'switch', rotation: 0, branch: 0 });
-const east = E.simulate(level8, eastBoard, { phaseBranch: 0 });
-assert.equal(east.ok, true, `east phase must reach SA2: ${east.errors.join(' | ')}`);
-assert.equal(east.routes[0].path.at(-1).x, 5);
-const northBoard = new Map(baseBoard);
-northBoard.set(idx(level8, 2, 2), { type: 'switch', rotation: 0, branch: 1 });
-const north = E.simulate(level8, northBoard, { phaseBranch: 1 });
-assert.equal(north.ok, true, `north phase must reach SA1: ${north.errors.join(' | ')}`);
-assert.equal(north.routes[0].path.at(-1).y, 0);
-assert.equal(E.simulate(level8, eastBoard, { phaseBranch: 1 }).ok, false, 'a mismatched active branch cannot count as a successful phase');
-const noSwitch = new Map(eastBoard);
-noSwitch.set(idx(level8, 2, 2), { type: 'elbow', rotation: 0 });
-assert.equal(E.simulate(level8, noSwitch, { phaseBranch: 0 }).ok, false, 'an elbow cannot substitute for the two-way switch');
-const missingNorth = new Map(eastBoard);
-missingNorth.delete(idx(level8, 2, 1));
-assert.equal(E.simulate(level8, missingNorth, { phaseBranch: 1 }).ok, false, 'both switch branches must be physically connected');
-const missingEast = new Map(northBoard);
-missingEast.delete(idx(level8, 4, 2));
-assert.equal(E.simulate(level8, missingEast, { phaseBranch: 0 }).ok, false, 'both switch branches must be physically connected');
+// V2.21.0: Die Weiche ist vollständig entfernt.
+assert.equal(Object.hasOwn(E.PIECES, 'switch'), false, 'Weiche ist aus dem Bauteilkatalog entfernt');
+assert.equal(E.findSwitch, undefined);
+const oldSwitchLevel = { ...splitSnapLevel, inventory: { straight: 1, switch: 1 } };
+assert.equal(E.validateLevel(oldSwitchLevel).valid, false, 'Level mit Weiche werden abgelehnt');
+assert.equal(E.validateLevel({ ...splitSnapLevel, switchChallenge: { cell: { x: 2, y: 1 }, stages: [] } }).valid, false, 'Weichenprüfung wird abgelehnt');
+const switchBoard = new Map([[idx(splitSnapLevel, 1, 1), { type: 'straight', rotation: 0 }], [idx(splitSnapLevel, 2, 1), { type: 'switch', rotation: 0, branch: 0 }]]);
+assert.equal(E.simulate(splitSnapLevel, switchBoard).ok, false, 'eine gesetzte Weiche ist ein unbekanntes Bauteil');
+for (const level of L) assert.equal(level.switchChallenge, undefined, `${level.title}: keine Weichenprüfung`);
 console.log('PASS Level 7: sinnvolle Umleitung ohne Ventil.');
-console.log('PASS Level 8: Ost- und Nordabgang müssen als getrennte Schaltphasen beide funktionieren.');
+console.log('PASS Weiche entfernt: Katalog, Levelprüfung und Simulation lehnen sie ab.');
 
 // Portal pair and teleport direction preservation.
-const portalLevel = { cols: 6, rows: 3, inventory: { straight: 0, elbow: 0, switch: 0, splitter: 0, portal: 2 }, sources: [{ x: 0, y: 1, id: 'A', color: '#19e5ff', out: 1 }], targets: [{ x: 5, y: 1, id: 'A', color: '#19e5ff', entry: 3 }], walls: [] };
+const portalLevel = { cols: 6, rows: 3, inventory: { straight: 0, elbow: 0, splitter: 0, portal: 2 }, sources: [{ x: 0, y: 1, id: 'A', color: '#19e5ff', out: 1 }], targets: [{ x: 5, y: 1, id: 'A', color: '#19e5ff', entry: 3 }], walls: [] };
 const portalBoard = new Map([[idx(portalLevel, 1, 1), { type: 'portal', rotation: 0, pairId: 'P1' }], [idx(portalLevel, 4, 1), { type: 'portal', rotation: 0, pairId: 'P1' }]]);
 assert.equal(E.simulate(portalLevel, portalBoard).ok, true);
 assert.ok(E.simulate(portalLevel, portalBoard).routes[0].path.some(p => p.kind === 'portal-exit' && p.teleport));
 assert.equal(E.simulate(portalLevel, new Map([[idx(portalLevel, 1, 1), { type: 'portal', rotation: 0, pairId: 'P1' }]])).ok, false);
 
 // Splitter sends energy through both branches; both must reach a sink.
-const splitLevel = { cols: 5, rows: 5, inventory: { straight: 3, elbow: 0, switch: 0, splitter: 1, portal: 0 }, sources: [{ x: 0, y: 2, id: 'A', color: '#19e5ff', out: 1 }], targets: [{ x: 4, y: 2, id: 'A', color: '#19e5ff', entry: 3 }, { x: 2, y: 0, id: 'A', color: '#19e5ff', entry: 2 }], walls: [] };
+const splitLevel = { cols: 5, rows: 5, inventory: { straight: 3, elbow: 0, splitter: 1, portal: 0 }, sources: [{ x: 0, y: 2, id: 'A', color: '#19e5ff', out: 1 }], targets: [{ x: 4, y: 2, id: 'A', color: '#19e5ff', entry: 3 }, { x: 2, y: 0, id: 'A', color: '#19e5ff', entry: 2 }], walls: [] };
 const splitBoard = new Map([[idx(splitLevel, 1, 2), { type: 'straight', rotation: 0 }], [idx(splitLevel, 2, 2), { type: 'splitter', rotation: 0 }], [idx(splitLevel, 3, 2), { type: 'straight', rotation: 0 }], [idx(splitLevel, 2, 1), { type: 'straight', rotation: 1 }]]);
 const splitResult = E.simulate(splitLevel, splitBoard);
 assert.equal(splitResult.ok, true);
@@ -118,8 +101,7 @@ for (const level of L) {
     if (freeCell !== undefined) {
       const existing = [...solution.values()].find(piece => piece.type === firstType);
       const overflow = new Map(solution); overflow.set(freeCell, { ...existing });
-      const options = level.switchChallenge ? { phaseBranch: 0 } : undefined;
-      assert.equal(E.simulate(level, overflow, options).ok, false, `${level.title}: inventory overflow rejected`);
+      assert.equal(E.simulate(level, overflow).ok, false, `${level.title}: inventory overflow rejected`);
     }
   }
 }

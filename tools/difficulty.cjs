@@ -2,7 +2,7 @@
 // Seit V2.12.0 bestimmt levels/tiers.json Stufe und Reihenfolge; das Sortieren unten nicht mehr ausführen.
 // Hilfswerkzeug, nicht Teil des Builds.   node tools/difficulty.cjs [--write]
 // Kennzahl: log10(Suchaufwand des Solvers) + 0,05 × Teile + 0,35 × (Farben − 1) + 0,15 × Mechaniken
-//   (Splitter je 1, Weichenprüfung 2, festes Portalpaar je 1).
+//   (Splitter, Kreuzung, Messpunkt und festes Portalpaar je 1).
 // Stufen: < 3 Einfach, < 5 Mittel, < 7,5 Schwer, sonst Experte.
 // Sortiert wird nur innerhalb der Gruppen unten (Einführungslevel bleiben vorn). IDs und XP bleiben an ihrem Platz;
 // wandert ein Level auf eine andere ID, steigt dort boardVersion (angefangene Bretter werden verworfen, Abschluss bleibt).
@@ -15,7 +15,7 @@ const INTRO = new Set([26, 31, 41, 42, 61, 62, 81, 82, 101, 102, 121, 122, 141, 
 const label = s => s < 3 ? 'Einfach' : s < 5 ? 'Mittel' : s < 7.5 ? 'Schwer' : 'Experte';
 function score(l) {
   const r = enumerate(l, { maxSolutions: 5, maxNodes: 3e6 });
-  const mech = (l.inventory.splitter || 0) + (l.inventory.switch ? 2 : 0) + (l.fixedPortals || []).length / 2
+  const mech = (l.inventory.splitter || 0) + (l.fixedPortals || []).length / 2
     + (l.inventory.cross || 0) + (l.checkpoints || []).length; // Kreuzung und Messpunkt seit V2.20.0
   return Math.log10(Math.max(1, r.nodes)) + 0.05 * l.par + 0.35 * (l.sources.length - 1) + 0.15 * mech;
 }

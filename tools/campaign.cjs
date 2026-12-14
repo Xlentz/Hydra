@@ -8,6 +8,7 @@ const E = global.HydraEngine;
 
 // ---------------- Plan ----------------
 // Blöcke zu je 5 Leveln: Brett, Farben (forks = Splitter, switch = Weichenprüfung), feste Portalpaare.
+// Historischer Plan: Blöcke mit switch lassen sich seit V2.21.0 nicht mehr erzeugen (Weiche entfernt).
 const C = (id, o = {}) => ({ id, ...o });
 const BLOCKS = [
   // Kapitel 3 „Verzweigungen“ (Rest)
@@ -131,8 +132,7 @@ function fmtSegs(segs) {
     else if (s.portal) out.push('durch das Portal');
     else if (s.cross) out.push('über die Kreuzung');
     else if (s.fork) {
-      const name = s.fork === 'splitter' ? 'Splitter' : 'Weiche';
-      out.push(`${name} – geradeaus: ${fmtSegs(s.straight)}; Abzweig: ${fmtSegs(s.turn)}`);
+      out.push(`Splitter – geradeaus: ${fmtSegs(s.straight)}; Abzweig: ${fmtSegs(s.turn)}`);
     } else if (s.n) out.push(`${s.n}× ${DIRN[s.dir]}`);
   }
   return out.join(', ');
@@ -161,14 +161,12 @@ function texts(level, meta) {
   const nT = id => level.targets.filter(t => t.id === id).length;
   const splitters = level.solution.filter(p => p.type === 'splitter').length;
   const portals = (level.fixedPortals || []).length / 2;
-  const sw = level.switchChallenge;
   const crosses = level.solution.filter(p => p.type === 'cross').length, cps = (level.checkpoints || []).length;
   const parts = [];
   // Beschreibung
-  const per = colors.map(id => `${FARBE[id]} ${sw && sw.stages[0].sourceId === id ? 'schaltet zwischen zwei Senken um' : nT(id) > 1 ? `versorgt ${ZAHL[nT(id)]} Senken gleichzeitig` : 'erreicht eine Senke'}`);
+  const per = colors.map(id => `${FARBE[id]} ${nT(id) > 1 ? `versorgt ${ZAHL[nT(id)]} Senken gleichzeitig` : 'erreicht eine Senke'}`);
   parts.push(per.length > 1 ? per.slice(0, -1).join(', ') + ' und ' + per[per.length - 1] + '.' : per[0] + '.');
   if (splitters) parts.push(splitters === 1 ? 'Ein Splitter teilt den Strom.' : `${ZAHL[splitters][0].toUpperCase() + ZAHL[splitters].slice(1)} Splitter teilen den Strom.`);
-  if (sw) parts.push(`Die Weiche wird in beiden Stellungen geprüft: ${sw.stages[0].label} und ${sw.stages[1].label}.`);
   if (portals) parts.push(portals === 1 ? 'Ein festes Portalpaar verbindet zwei entfernte Felder.' : `${ZAHL[portals][0].toUpperCase() + ZAHL[portals].slice(1)} feste Portalpaare verbinden entfernte Felder.`);
   if (crosses) parts.push(crosses === 1 ? 'An einer Kreuzung queren sich zwei Leitungen.' : `An ${ZAHL[crosses]} Kreuzungen queren sich Leitungen.`);
   if (cps) parts.push(cps === 1 ? 'Ein Messpunkt muss durchlaufen werden.' : `${ZAHL[cps][0].toUpperCase() + ZAHL[cps].slice(1)} Messpunkte müssen durchlaufen werden.`);
@@ -176,8 +174,7 @@ function texts(level, meta) {
   const description = parts.join(' ');
   // Hinweise
   const general = [];
-  if (sw) general.push('Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen.');
-  else if (splitters) general.push('Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke.');
+  if (splitters) general.push('Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke.');
   if (portals) general.push('Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist.');
   if (crosses) general.push('Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung.');
   if (cps) general.push('Ein Messpunkt (Raute) muss von der Leitung seiner Farbe durchlaufen werden.');
@@ -206,6 +203,7 @@ if (!cmd) { /* als Modul geladen */ } else if (cmd === 'gen') {
     console.log(`L${id} ok Knoten ${r.nodes} Teile ${r.par} Wände ${r.walls} ${((Date.now() - t0) / 1000).toFixed(0)}s`);
   }
 } else if (cmd === 'write') {
+  throw new Error('campaign.cjs write ist stillgelegt (Level veröffentlicht, Weiche entfernt; siehe docs/LEVEL-AUTHORING.md).');
   const dir = a1, root = path.join(__dirname, '..');
   const existing = []; for (const f of fs.readdirSync(path.join(root, 'levels')).filter(f => /^pack-0[12]/.test(f) || f === 'pack-03-verzweigungen.json')) existing.push(...JSON.parse(fs.readFileSync(path.join(root, 'levels', f))).levels);
   const keep = existing.filter(l => l.id <= 25);
@@ -228,7 +226,6 @@ if (!cmd) { /* als Modul geladen */ } else if (cmd === 'gen') {
       description: t.description, sources: l.sources, targets: l.targets, walls: l.walls };
     if (l.fixedPortals) out.fixedPortals = l.fixedPortals;
     Object.assign(out, { par: l.solution.length, xp, hints: t.hints });
-    if (l.switchChallenge) out.switchChallenge = l.switchChallenge;
     out.solution = l.solution;
     return out;
   });

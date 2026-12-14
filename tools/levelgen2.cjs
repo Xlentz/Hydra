@@ -1,6 +1,6 @@
 // Konstruktiver Levelgenerator (Hilfswerkzeug, nicht Teil des Builds).
-// 1. Eine Lösung wird zuerst gebaut: zufällige, sich nicht kreuzende Leitungen je Farbe, mit Splittern, einer Weiche
-//    (Weichenprüfung) oder festen Portalen. Am Ende jedes Weges steht eine Senke.
+// 1. Eine Lösung wird zuerst gebaut: zufällige, sich nicht kreuzende Leitungen je Farbe, mit Splittern, Kreuzungen,
+//    Messpunkten oder festen Portalen. Am Ende jedes Weges steht eine Senke.
 // 2. Das Inventar entspricht exakt dieser Lösung.
 // 3. Der Solver zählt alle Lösungen. Solange es zu viele gibt (oder kürzere), wird ein Hindernis auf ein Feld gesetzt,
 //    das von möglichst vielen anderen Lösungen benutzt wird, aber nicht von der Referenz ("Wände schnitzen").
@@ -21,8 +21,8 @@ function elbowRotation(entry, out) {
   return 0;
 }
 
-// spec: { cols, rows, colors: [{id, forks, switch?}], portals, len:[min,max], turn, maxSol, minParts, maxWallRatio }
-// forks = Anzahl Splitter dieser Farbe; switch=true -> diese Farbe ist Phasenquelle mit Weiche (dann keine Splitter im Level).
+// spec: { cols, rows, colors: [{id, forks}], portals, len:[min,max], turn, maxSol, minParts, maxWallRatio }
+// forks = Anzahl Splitter dieser Farbe. Die Weiche (switch) gibt es seit V2.21.0 nicht mehr.
 function build(spec, rnd) {
   const { cols, rows } = spec;
   const used = new Map(); // idx -> {kind}
@@ -33,7 +33,6 @@ function build(spec, rnd) {
   const level = { cols, rows, sources: [], targets: [], walls: [], fixedPortals: [], solution: [] };
   let portalsLeft = spec.portals || 0, pairNo = 0;
   const lenR = spec.len || [2, 6];
-  let switchInfo = null;
   let crossesLeft = spec.crosses || 0;
   const pieceAt = (x, y) => level.solution.find(p => p.x === x && p.y === y);
   // Kann ein Weg in Richtung d das Feld (x,y) als Kreuzung queren? (senkrechte Gerade dort, dahinter frei)
@@ -44,7 +43,7 @@ function build(spec, rnd) {
   };
 
   // Läuft ab Feld (x,y) in Richtung dir. Legt Teile, endet mit Senke. Gibt false zurück, wenn es klemmt.
-  function branch(color, x, y, dir, forksLeft, sw, stageGoal, lenO) {
+  function branch(color, x, y, dir, forksLeft, lenO) {
     const LR = lenO || lenR;
     let steps = LR[0] + ri(LR[1] - LR[0] + 1);
     let sinceTurn = 0;
@@ -56,11 +55,10 @@ function build(spec, rnd) {
         x = nx; y = ny; steps--; sinceTurn++; continue;
       }
       const entry = (dir + 2) % 4;
-      if (steps <= 0 && !(forksLeft > 0 || (sw && !switchInfo))) { // Senke
+      if (steps <= 0 && !(forksLeft > 0)) { // Senke
         used.set(idx(nx, ny), 'target');
         const t = { x: nx, y: ny, id: color, color: COLORS[color], entry };
         level.targets.push(t);
-        if (stageGoal !== undefined) t._stage = stageGoal;
         return true;
       }
       // Portal?
@@ -81,24 +79,22 @@ function build(spec, rnd) {
           portalsLeft--; x = px; y = py; steps--; continue;
         }
       }
-      // Gabel (Splitter) oder Weiche?
-      const wantFork = forksLeft > 0 || (sw && !switchInfo);
+      // Gabel (Splitter)?
+      const wantFork = forksLeft > 0;
       const forkNow = wantFork && (steps <= 1 || (steps <= Math.max(1, Math.floor(lenR[1] / 2)) && rnd() < 0.5));
       if (forkNow) {
         const turn = (dir + 3) % 4;
         const tx = nx + D[turn][0], ty = ny + D[turn][1];
         if (free(tx, ty)) {
-          const isSwitch = sw && !switchInfo;
           used.set(idx(nx, ny), 'piece');
-          const piece = { x: nx, y: ny, type: isSwitch ? 'switch' : 'splitter', rotation: (entry + 1) % 4 };
-          if (isSwitch) { piece.branch = 0; switchInfo = { x: nx, y: ny, straight: dir, turn }; }
+          const piece = { x: nx, y: ny, type: 'splitter', rotation: (entry + 1) % 4 };
           level.solution.push(piece);
           const order = rnd() < 0.5 ? [0, 1] : [1, 0];
-          const rest = isSwitch ? 0 : forksLeft - 1;
+          const rest = forksLeft - 1;
           const split = [ri(rest + 1)]; split.push(rest - split[0]); // Splitter auf beide Äste verteilen
           for (const o of order) {
             const d2 = o === 0 ? dir : turn;
-            const ok = branch(color, nx, ny, d2, isSwitch ? 0 : split[o], false, isSwitch ? o : undefined);
+            const ok = branch(color, nx, ny, d2, split[o]);
             if (!ok) return false;
           }
           return true;
@@ -131,24 +127,15 @@ function build(spec, rnd) {
       used.set(idx(x, y), 'source');
       level.sources.push({ x, y, id: c.id, color: COLORS[c.id], out });
       placed = true;
-      if (!branch(c.id, x, y, out, c.forks || 0, !!c.switch, undefined, c.len)) return null;
+      if (!branch(c.id, x, y, out, c.forks || 0, c.len)) return null;
     }
     if (!placed) return null;
   }
   if (portalsLeft > 0 && !spec.portalsOptional) return null;
-  if (spec.colors.some(c => c.switch) && !switchInfo) return null;
+  if (spec.colors.some(c => c.switch)) throw new Error('Die Weiche (switch) wird nicht mehr unterstützt.');
   if ((spec.crosses || 0) !== level.solution.filter(p => p.type === 'cross').length) return null;
   const forksWanted = spec.colors.reduce((a, c) => a + (c.forks || 0), 0);
   if (level.solution.filter(p => p.type === 'splitter').length !== forksWanted) return null;
-  if (switchInfo) {
-    const sc = spec.colors.find(c => c.switch).id;
-    const t0 = level.targets.find(t => t._stage === 0), t1 = level.targets.find(t => t._stage === 1);
-    const DN = ['Norden', 'Osten', 'Süden', 'Westen'];
-    level.switchChallenge = { cell: { x: switchInfo.x, y: switchInfo.y }, stages: [
-      { branch: 0, label: DN[switchInfo.straight], target: { x: t0.x, y: t0.y }, sourceId: sc },
-      { branch: 1, label: DN[switchInfo.turn], target: { x: t1.x, y: t1.y }, sourceId: sc }] };
-  }
-  for (const t of level.targets) delete t._stage;
   if (!level.fixedPortals.length) delete level.fixedPortals;
   level.inventory = {};
   for (const p of level.solution) level.inventory[p.type] = (level.inventory[p.type] || 0) + 1;
@@ -158,8 +145,7 @@ function build(spec, rnd) {
 function refSig(level) {
   return level.solution.map(p => {
     const i = p.y * level.cols + p.x;
-    const b = p.type === 'switch' && !level.switchChallenge ? 'b' + (p.branch || 0) : '';
-    return [i, `${i}:${p.type}${p.type === 'straight' ? p.rotation % 2 : p.type === 'cross' ? 0 : p.rotation}${b}`];
+    return [i, `${i}:${p.type}${p.type === 'straight' ? p.rotation % 2 : p.type === 'cross' ? 0 : p.rotation}`];
   }).sort((a, b) => a[0] - b[0]).map(e => e[1]).join('|');
 }
 

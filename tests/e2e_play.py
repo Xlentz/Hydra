@@ -1,5 +1,5 @@
 # Browser-Test aller Level wie beim echten Spielen: leeres Brett, jedes Teil der Referenzlösung per Antippen
-# (Bauteil wählen, Feld antippen, mit „Drehen“ ausrichten), „Fluss testen“; Weichenlevel: Weiche antippen
+# (Bauteil wählen, Feld antippen, mit „Drehen“ ausrichten), „Fluss testen“
 # (umstellen) und erneut testen. Erwartet wird der Sieg-Dialog.
 # Aufruf: python3 tests/e2e_play.py [index.html|Standalone.html] [von] [bis]
 import json, os, re, sys
@@ -16,7 +16,7 @@ with sync_playwright() as p:
     pg = ctx.new_page()
     pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     pg.goto(URL); pg.wait_for_selector('.home-screen')
-    levels = pg.evaluate('HydraLevels.map(l=>({id:l.id,cols:l.cols,sw:!!l.switchChallenge,solution:l.solution}))')
+    levels = pg.evaluate('HydraLevels.map(l=>({id:l.id,cols:l.cols,solution:l.solution}))')
     lo = int(sys.argv[2]) if len(sys.argv) > 2 else 1
     hi = int(sys.argv[3]) if len(sys.argv) > 3 else levels[-1]['id']
     n = 0
@@ -29,20 +29,14 @@ with sync_playwright() as p:
         save = {'version': 2, 'xp': 0, 'levels': {}, 'settings': {'reducedMotion': True, 'sound': False, 'autoConnect': True, 'unlockAll': True}}
         pg.evaluate(f"localStorage.setItem('hydra-logic-v2-save', JSON.stringify({json.dumps(save)}))")
         pg.goto(URL + f"?level={lv['id']}"); pg.wait_for_selector('.game-screen')
-        sw = None
         for s in lv['solution']:
             i = s['y'] * lv['cols'] + s['x']
             pg.click(f"[data-piece=\"{s['type']}\"]"); pg.click(f'[data-cell="{i}"]')
-            if s['type'] == 'switch': sw = i
             for _ in range(4):
                 if rot(i) == s['rotation']: break
                 pg.click('#rotateBtn')
             check(f"Level {lv['id']}: Teil {s['type']} an Feld {i} ausgerichtet", rot(i) == s['rotation'], rot(i))
         pg.click('#testBtn')
-        if lv['sw']:
-            try: pg.wait_for_selector('#modalBackdrop.show', timeout=1500); pg.click('#modalBackdrop [data-modal-close]')
-            except Exception: pass
-            pg.click(f'[data-cell="{sw}"]'); pg.click('#testBtn')
         try:
             pg.wait_for_selector('#modalBackdrop.show', timeout=3000); title = pg.inner_text('#modalTitle')
         except Exception:

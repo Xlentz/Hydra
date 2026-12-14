@@ -32,12 +32,11 @@
 | `par` | Anzahl Teile der Referenzlösung |
 | `xp` | XP der Stufe (Einfach 100, Mittel 200, Schwer 400, Experte 800; seit V2.12.0, wird von `tools/tiers.cjs sync` gesetzt) |
 | `hints` | genau 3, vom Allgemeinen zum Konkreten |
-| `switchChallenge` | nur für Weichen-Level: `cell` = Position der Weiche in der Referenzlösung (der Spieler darf sie überall setzen, der Strom muss aber durch sie laufen), `stages` = Prüfphasen mit Zielsenke |
 | `checkpoints` | optional (seit V2.19.0): Messpunkte `[{x, y, id}]` – freies Feld, `id` = Kennung einer Quelle; deren Leitung muss über das Feld laufen |
 | `boardVersion` | erhöhen, wenn ein bereits veröffentlichtes Level geändert wird (bis V2.15.0: verwarf gespeicherte Bretter; seit V2.15.1 werden Bretter nicht mehr gespeichert, das Feld dokumentiert nur noch die Änderung) |
 
 Koordinaten: `x` von links, `y` von oben, beginnend bei 0. Richtungen: 0 = Nord, 1 = Ost, 2 = Süd, 3 = West.
-Drehung `rotation` in 90°-Schritten im Uhrzeigersinn. Grundstellung (Rotation 0): Gerade Ost–West, Bogen Nord–Ost, Weiche/Splitter Eingang West, Ausgänge Ost und Nord. Die Kreuzung hat keine Drehung (immer `rotation: 0`).
+Drehung `rotation` in 90°-Schritten im Uhrzeigersinn. Grundstellung (Rotation 0): Gerade Ost–West, Bogen Nord–Ost, Splitter Eingang West, Ausgänge Ost und Nord. Die Kreuzung hat keine Drehung (immer `rotation: 0`).
 Leitungsfarben bisher: `#19e5ff` (cyan), `#b28aff` (violett), `#ffbd59` (orange).
 
 ## Regeln für Texte
@@ -49,7 +48,7 @@ Leitungsfarben bisher: `#19e5ff` (cyan), `#b28aff` (violett), `#ffbd59` (orange)
 `tools/levelgen.cjs` erzeugt Kandidaten aus zufälliger Geometrie (Quellen/Senken am Rand, Hindernisse innen), wählt per Solver eine Lösung und setzt das Inventar exakt darauf. Ausgegeben werden nur Kandidaten mit 1 bis `maxSol` Lösungen und ohne kürzere Lösungen, sortiert nach einer Bewertung (Teile, Bögen, Suchaufwand, wirksame Hindernisse, Abstand der Endpunkte). Unterstützt Gerade, Bogen und Splitter; Weiche und feste Portale noch nicht. Auswahl, Texte, Hinweise und XP sind Handarbeit.
 
 ### Konstruktiver Generator und Kampagnenplan (seit V2.9.0)
-`tools/levelgen2.cjs` baut zuerst eine Lösung (sich nicht kreuzende Leitungen je Farbe, mit Splittern, einer Weiche für die Weichenprüfung, festen Portalen; seit V2.19.0 Kreuzungen `crosses: n` und Messpunkte `checkpoints: n`), setzt das Inventar exakt darauf und platziert dann so lange Hindernisse auf Felder, die andere Lösungen benutzen, bis genau eine Lösung übrig ist. Jede Lösung wird mit der Engine geprüft.
+`tools/levelgen2.cjs` baut zuerst eine Lösung (sich nicht kreuzende Leitungen je Farbe, mit Splittern und festen Portalen; seit V2.19.0 Kreuzungen `crosses: n` und Messpunkte `checkpoints: n`), setzt das Inventar exakt darauf und platziert dann so lange Hindernisse auf Felder, die andere Lösungen benutzen, bis genau eine Lösung übrig ist. Jede Lösung wird mit der Engine geprüft.
 `tools/campaign.cjs` enthält den Plan für Level 26–150 (Blöcke zu 5 Leveln, Kapitel 3–9) und schreibt die Pakete:
 ```
 node tools/campaign.cjs gen 26 150 <cacheDir>   # Level erzeugen (Geometrie + Lösung), Ergebnis je Level als JSON im Cache
@@ -63,7 +62,7 @@ Wird ein veröffentlichtes Level neu erzeugt, gilt die `boardVersion`-Regel aus 
 - `levels/tiers.json` ordnet jedes Level genau einer Stufe zu (Einfach, Mittel, Schwer, Experte) und legt die Spielreihenfolge darin fest. Die Missionsübersicht zeigt die Stufen; die Level-ID bleibt Schlüssel im Spielstand.
 - **Neue Level** bekommen die nächste freie ID (neues Paket, z. B. `pack-10-…json`, Kapiteltitel z. B. „Neue Missionen Januar 2027“) und werden mit `node tools/tiers.cjs add <id> <Stufe>` **ans Ende** einer Stufe gesetzt. Nicht mitten in eine Stufe einfügen: Freigeschaltet ist in einer Stufe jede Position ≤ Zahl der gelösten Missionen, Einfügen würde die Reihenfolge für laufende Spielstände verschieben (nichts Gelöstes wird gesperrt, aber die Nummern „Mittel 7“ ändern sich).
 - Stufe wählen nach `score` aus `tools/difficulty.cjs` (Erstzuordnung: < 4 Einfach, < 6,5 Mittel, < 8 Schwer, sonst Experte) und nach Spielgefühl.
-- Vorlage für eine Erweiterung: `tools/expansion.cjs` (V2.13.0, V2.15.0) – Paket in `PACKS` eintragen, je ID Stufe, Brett, Farben/Mechaniken festlegen (`SLOTS`), `gen` erzeugt Kandidaten mit genau einer Lösung im Kennzahl-Band der Stufe, `show` zeigt sie, `apply <cacheDir> <kapitel>` schreibt das Paket und hängt die IDs an die Stufen. Drei Farben mit Portalen ohne Splitter/Weiche reichen nicht für „Experte“. Level mit zwei Splittern sind teuer: kleinere Bretter oder `TRIES`/`MAXNODES` (Umgebungsvariablen) senken.
+- Vorlage für eine Erweiterung: `tools/expansion.cjs` (V2.13.0, V2.15.0) – Paket in `PACKS` eintragen, je ID Stufe, Brett, Farben/Mechaniken festlegen (`SLOTS`), `gen` erzeugt Kandidaten mit genau einer Lösung im Kennzahl-Band der Stufe, `show` zeigt sie, `apply <cacheDir> <kapitel>` schreibt das Paket und hängt die IDs an die Stufen. Drei Farben mit Portalen ohne Splitter reichen nicht für „Experte“. Level mit zwei Splittern sind teuer: kleinere Bretter oder `TRIES`/`MAXNODES` (Umgebungsvariablen) senken.
 - `node tools/tiers.cjs sync` schreibt `difficulty` und `xp` aus `tiers.json` in die Pakete; Build und Levelcheck brechen bei Abweichung ab.
 
 ### Einführungslevel und Schwierigkeit (V2.11.0, historisch)
@@ -71,8 +70,8 @@ Wird ein veröffentlichtes Level neu erzeugt, gilt die `boardVersion`-Regel aus 
 - `node tools/difficulty.cjs [--write]` (seit V2.12.0 nicht mehr ausführen, nur noch Kennzahl `score` für `tools/tiers.cjs`) stufte alle Level ab 26 nach einer Kennzahl ein (siehe Changelog V2.11.0) und sortiert innerhalb der Gruppen; verschobene Level bekommen `boardVersion` + 1.
 
 ## Solver
-`tools/solver.cjs` zählt Lösungen für Level mit geraden Rohren, Bögen, festen Portalen, Splittern, Kreuzungen, Messpunkten und Weichen (frei oder mit Weichenprüfung `switchChallenge`). Gezählt werden nur Teile, die auf einem Flussweg liegen; das Brett einer Weichenprüfung muss beide Schaltstellungen bestehen.
+`tools/solver.cjs` zählt Lösungen für Level mit geraden Rohren, Bögen, festen Portalen, Splittern, Kreuzungen und Messpunkten. Die Weiche gibt es seit V2.21.0 nicht mehr. Gezählt werden nur Teile, die auf einem Flussweg liegen; das Brett einer Weichenprüfung muss beide Schaltstellungen bestehen.
 Der Levelcheck prüft jede gefundene Lösung zusätzlich mit der Engine und meldet einen Fehler, wenn die Referenzlösung nicht unter den Solver-Lösungen ist.
-Nicht unterstützt (Levelcheck meldet es, prüft dann nur die Referenzlösung): vom Spieler gesetzte Portale, Splitter in Level mit Weichenprüfung, Weichenprüfung mit mehr als einer Weiche oder mehreren Phasenquellen.
+Nicht unterstützt (Levelcheck meldet es, prüft dann nur die Referenzlösung): vom Spieler gesetzte Portale.
 Bekannte Vereinfachung: Abzweige derselben Quelle, die wieder zusammenlaufen, zählt der Solver nicht (die Engine ließe sie zu, sie verschenken aber einen Ausgang).
 Gute Level haben wenige Lösungen (1–3); der Levelcheck warnt ab 10 und bei Lösungen mit weniger Teilen als die Referenz.

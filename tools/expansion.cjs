@@ -19,7 +19,7 @@ const PACKS = {
   11: { file: 'pack-11-erweiterung-2.json', title: 'Erweiterung 2 · Leitstand', sector: 'Leitstand', from: 175, to: 200 },
   12: { file: 'pack-12-erweiterung-3.json', title: 'Erweiterung 3 · Knotenpunkte', sector: 'Knotenpunkt', from: 201, to: 236 }
 };
-// Stufe, Brett, Farben (forks = Splitter, switch = Weichenprüfung), Portalpaare, Teilezahl (min–max),
+// Stufe, Brett, Farben (forks = Splitter; switch = Weichenprüfung, nur in den historischen Einträgen bis 197), Portalpaare, Teilezahl (min–max),
 // optional weitere Vorgaben für den Generator (crosses = Kreuzungen, checkpoints = Messpunkte, len)
 const SLOTS = {
   // Erweiterung 3: Einführung Kreuzung (201–203) und Messpunkt (204–206), ans Ende von Einfach
@@ -231,6 +231,9 @@ const T = {
   236: ["Knotenpunkt mit Prüfstelle", "Cyan läuft senkrecht nach unten, quert dabei Violett und teilt sich dann. Der Abzweig holt rechts den Messpunkt und kehrt über die zweite Kreuzung nach Westen zurück. Violett läuft am rechten Rand hinunter, Orange links herum."],
 };
 function apply(dir, chapter) {
+  // Veröffentlichte Erweiterungen 1 und 2 nicht neu schreiben: Ihre Level wurden in V2.19.0 von der Weiche auf Splitter
+  // umgestellt, die Einträge hier beschreiben noch die alten Fassungen.
+  if (Number(chapter) < 12) throw new Error('Kapitel ' + chapter + ' ist veröffentlicht und wird nicht neu geschrieben.');
   const P = PACKS[chapter]; if (!P) throw new Error('Aufruf: apply <cacheDir> <kapitel> (' + Object.keys(PACKS).join(', ') + ')');
   const { texts } = require('./campaign.cjs');
   const root = path.join(__dirname, '..'), levels = [];
@@ -242,7 +245,6 @@ function apply(dir, chapter) {
     if (l.fixedPortals) out.fixedPortals = l.fixedPortals;
     if (l.checkpoints && l.checkpoints.length) out.checkpoints = l.checkpoints;
     Object.assign(out, { par: l.solution.length, xp: 0, hints: [T[id][3] || gen.hints[0], T[id][1], T[id][4] || gen.hints[2]] });
-    if (l.switchChallenge) out.switchChallenge = l.switchChallenge;
     out.solution = l.solution; levels.push(out);
   }
   fs.writeFileSync(path.join(root, 'levels', P.file), JSON.stringify({ chapter: Number(chapter), title: P.title, levels }, null, 2) + '\n');

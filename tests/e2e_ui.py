@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.20.1_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.21.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -54,10 +54,10 @@ with sync_playwright() as p:
     piece('straight')
     for i in (24,25,26,16,9):cell(i)  # Ost: (4,3),(5,3),(6,3)? Senke liegt bei (6,3)
     pg.click('#testBtn');m=modal();fb=pg.inner_text('#gameFeedback');print('   (L10 Selbstbau)',m or fb);close();pg.click('#exitGame')
-    # V2.11.1: Splitter zeigt Eingang und beide Ausgänge als Pfeile; Weiche blendet den nicht gewählten Ausgang ab
+    # V2.11.1: Splitter zeigt Eingang und beide Ausgänge als Pfeile (V2.21.0: ohne Abblendung, die Weiche ist entfernt)
     fresh(10);piece('splitter');cell(23)
     ops=pg.eval_on_selector(f'[data-cell="23"] .fork-arrows','g=>[...g.children].map(p=>p.getAttribute("opacity"))')
-    check('Splitter: 3 Pfeile, beide Ausgänge hell',len(ops)==3 and ops[1]=='1' and ops[2]=='1',ops);pg.click('#exitGame')
+    check('Splitter: 3 Pfeile, beide Ausgänge hell',len(ops)==3 and all(o in (None,'1') for o in ops),ops);pg.click('#exitGame')
     # V2.19.0: Weiche durch Splitter ersetzt – kein Level bietet sie mehr an (früheres Weichenlevel 31 geprüft)
     fresh(31);check('Weiche nicht mehr in der Bauteilleiste (Level 31: Splitter)',not pg.is_visible('[data-piece="switch"]') and pg.is_visible('[data-piece="splitter"]'));pg.click('#exitGame')
     # Referenzlösungen über die Oberfläche nachbauen (Level 17 und 19 neu gestaltet)

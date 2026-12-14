@@ -49,7 +49,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 @media(prefers-reduced-motion:reduce){#app>section,.hero:before,.cell.selected,.modal-backdrop.show .modal-card,.win-message:before{animation:none!important}}
 
 /* V2.2 interactive module states */
-.piece-btn[data-piece="switch"] .piece-preview path{stroke:var(--violet)}
 .cell:has(.pipe-svg) .pipe-svg{overflow:visible}
 .cell:has(.pipe-svg) .pipe-svg text{paint-order:stroke;stroke:#061426;stroke-width:2px;stroke-linejoin:round}
 

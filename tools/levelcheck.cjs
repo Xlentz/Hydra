@@ -19,15 +19,7 @@ function check(level) {
   const v = E.validateLevel(level);
   if (!v.valid) err.push(...v.errors);
   // Referenzlösung
-  if (level.switchChallenge) {
-    for (const st of level.switchChallenge.stages) {
-      const m = new Map(E.solutionMap(level)), i = E.indexOf(level.switchChallenge.cell.x, level.switchChallenge.cell.y, level.cols);
-      if (!m.has(i)) { err.push('Referenzlösung ohne Weiche auf dem Weichenfeld.'); break; }
-      m.set(i, { ...m.get(i), branch: st.branch });
-      const r = E.simulate(level, m, { phaseBranch: st.branch });
-      if (!r.ok) err.push(`Referenzlösung scheitert in Phase „${st.label}“: ${r.errors.join(' ')}`);
-    }
-  } else {
+  {
     const r = E.simulate(level, E.solutionMap(level));
     if (!r.ok) err.push('Referenzlösung scheitert: ' + r.errors.join(' '));
   }
