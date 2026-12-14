@@ -94,15 +94,15 @@ const SLOTS = {
   216: [M, 7, 7, [C('A'), C('B'), C('C')], 0, [10, 20], { checkpoints: 1, len: [3, 7] }],
   // Erweiterung 3: Schwer (Kreuzung und Messpunkt kombiniert, dazu Splitter oder Portal)
   217: [S, 7, 7, [C('A'), C('B')], 0, [14, 26], { crosses: 2, checkpoints: 1 }],
-  218: [S, 8, 8, [C('A', { forks: 1 }), C('B')], 0, [14, 26], { crosses: 1, checkpoints: 1 }],
-  219: [S, 8, 8, [C('A'), C('B'), C('C')], 0, [14, 26], { crosses: 2 }],
-  220: [S, 8, 8, [C('A'), C('B')], 1, [14, 26], { crosses: 1, checkpoints: 1 }],
-  221: [S, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 0, [14, 26], { crosses: 1 }],
+  218: [S, 7, 7, [C('A', { forks: 1 }), C('B')], 0, [14, 26], { crosses: 1, checkpoints: 1 }],
+  219: [S, 7, 7, [C('A'), C('B'), C('C')], 0, [14, 26], { crosses: 2 }],
+  220: [S, 7, 7, [C('A'), C('B')], 1, [14, 26], { crosses: 1, checkpoints: 1 }],
+  221: [S, 7, 7, [C('A', { forks: 1 }), C('B'), C('C')], 0, [14, 26], { crosses: 1 }],
   222: [S, 7, 7, [C('A'), C('B')], 0, [14, 26], { crosses: 1, checkpoints: 2 }],
-  223: [S, 8, 8, [C('A'), C('B'), C('C')], 0, [14, 26], { checkpoints: 2 }],
-  224: [S, 8, 8, [C('A', { forks: 1 }), C('B')], 1, [14, 26], { crosses: 2 }],
-  225: [S, 8, 8, [C('A'), C('B'), C('C')], 0, [14, 26], { crosses: 1, checkpoints: 1 }],
-  226: [S, 8, 8, [C('A', { forks: 1 }), C('B')], 0, [14, 26], { checkpoints: 2 }],
+  223: [S, 7, 7, [C('A'), C('B'), C('C')], 0, [14, 26], { checkpoints: 2 }],
+  224: [S, 7, 7, [C('A', { forks: 1 }), C('B')], 1, [14, 26], { crosses: 2 }],
+  225: [S, 7, 7, [C('A'), C('B'), C('C')], 0, [14, 26], { crosses: 1, checkpoints: 1 }],
+  226: [S, 7, 7, [C('A', { forks: 1 }), C('B')], 0, [14, 26], { checkpoints: 2 }],
   // Erweiterung 3: Experte (drei Farben, mehrere Kreuzungen/Messpunkte, Splitter und Portale)
   227: [X, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 0, [18, 32], { crosses: 2 }],
   228: [X, 8, 8, [C('A'), C('B'), C('C')], 0, [18, 32], { crosses: 2, checkpoints: 1 }],
@@ -137,7 +137,8 @@ function gen(id, tries = Number(process.env.TRIES) || 300, keep = 3) {
 // kommen aus campaign.texts und beschreiben die Mechanik bzw. die Lösung sachlich.
 const PICK = {151: 0, 152: 0, 153: 0, 154: 0, 155: 0, 156: 0, 157: 0, 158: 0, 159: 0, 160: 0, 161: 0, 162: 0, 163: 0, 164: 0, 165: 0, 166: 0, 167: 0, 168: 0, 169: 0, 170: 0, 171: 0, 172: 0, 173: 0, 174: 0,
   175: 0, 176: 0, 177: 0, 178: 0, 179: 0, 180: 0, 181: 0, 182: 0, 183: 0, 184: 0, 185: 0, 186: 0, 187: 0, 188: 0, 189: 0, 190: 0, 191: 0, 192: 0, 193: 0, 194: 0, 195: 0, 196: 0, 197: 0, 198: 0, 199: 0, 200: 0,
-  201: 0, 202: 2, 203: 0, 204: 2, 205: 2, 206: 0};
+  201: 0, 202: 2, 203: 0, 204: 2, 205: 2, 206: 0,
+  207: 0, 208: 0, 209: 2, 210: 1, 211: 0, 212: 1, 213: 0, 214: 1, 215: 0, 216: 0, 217: 0, 222: 0, 227: 0, 228: 0, 229: 0, 232: 1};
 const T = {
   151: ["Die Schleife unten", "Orange erreicht seine Senke nicht direkt, sondern läuft eine Schleife eine Reihe höher. Cyan nimmt den rechten Rand, Violett den linken."],
   152: ["Gegenläufig", "Violett läuft am linken Rand ganz nach unten, Orange nimmt die unterste Reihe in Gegenrichtung. Cyan bleibt oben in der Mitte."],
@@ -197,7 +198,23 @@ const T = {
   204: ["Der Prüfpunkt", "Der direkte Weg zur Senke ist zu kurz. Cyan muss zuerst nach Westen und dann weit nach unten, um den Messpunkt mitzunehmen.",
     "Neues Feld: der Messpunkt (Raute). Die Leitung seiner Farbe muss über dieses Feld laufen – auch wenn ein kürzerer Weg frei wäre. Bringe Cyan über den Messpunkt zur Senke."],
   205: ["Zwei Messstellen", "Cyan holt seinen Messpunkt über einen Bogen am oberen Rand ab. Violett läuft nach unten, nimmt seinen Messpunkt in der untersten Reihe mit und steigt am rechten Rand zur Senke auf."],
-  206: ["Kreuzung mit Messpunkt", "Cyan biegt am Messpunkt nach Norden ab, quert Violett auf der Kreuzung und erreicht die Senke über die oberste Reihe. Violett läuft gerade nach Westen."]
+  206: ["Kreuzung mit Messpunkt", "Cyan biegt am Messpunkt nach Norden ab, quert Violett auf der Kreuzung und erreicht die Senke über die oberste Reihe. Violett läuft gerade nach Westen."],
+  207: ["Querung am Rand", "Cyan läuft nach Westen und dann am linken Rand hinunter. Violett kreuzt diesen Weg direkt über seiner Quelle und schlägt danach einen Haken unter der Sperre hindurch."],
+  208: ["Umweg zum Prüfpunkt", "Cyan läuft zuerst gerade nach unten bis zum Messpunkt und erreicht die Senke erst danach rechts herum. Violett weicht der Sperre oben aus."],
+  209: ["Zwei Brücken", "Violett läuft fast gerade nach unten und wird dabei zweimal von Cyan gekreuzt. Cyan zieht eine Schleife nach rechts und kommt von Osten zu seiner Senke."],
+  210: ["Je ein Messpunkt", "Jede Farbe hat ihren eigenen Messpunkt. Violett läuft nach Osten bis an den rechten Rand und dort hinauf; Cyan biegt nach Westen ab und läuft über seinen Messpunkt nach unten."],
+  211: ["Teilung und Querung", "Der Splitter sitzt direkt hinter der Quelle; sein Abzweig führt nach Norden und kreuzt dabei den Weg von Violett. Violett läuft eine Reihe unter dem oberen Rand nach Osten."],
+  212: ["Die eigene Spur", "Cyan kreuzt seinen eigenen Weg: Es läuft nach Westen zum Messpunkt in der Ecke, kehrt eine Reihe tiefer zurück und quert dann die Kreuzung nach Norden. Violett macht oben rechts einen Bogen um die Sperre."],
+  213: ["Drei Farben, eine Brücke", "Orange läuft nach Westen über die Kreuzung und am linken Rand hinauf. Cyan quert diesen Weg nach Norden. Violett braucht nur einen kurzen Haken nach unten."],
+  214: ["Abzweig über den Prüfpunkt", "Der Splitter sitzt direkt über der Quelle; geradeaus geht es nach oben, der Abzweig läuft nach Westen über den Messpunkt und dann hinauf. Violett nimmt den linken und den oberen Rand."],
+  215: ["Sprung zur Kreuzung", "Cyan springt durch das Portal an den linken Rand und läuft von oben in die Kreuzung. Violett kommt von Westen und biegt hinter der Kreuzung nach unten ab."],
+  216: ["Messpunkt am Rand", "Violett muss am linken Rand bis zum Messpunkt hinunter und kehrt dann nach Osten und oben zu seiner Senke zurück. Orange läuft darunter am linken Rand nach unten, Cyan direkt nach oben."],
+  217: ["Doppelt verknotet", "Cyan läuft nach Osten über beide Kreuzungen, holt unten rechts den Messpunkt und kreuzt auf dem Rückweg nach Norden seinen eigenen Weg. Violett umrundet die linke untere Ecke und kreuzt Cyan von unten."],
+  222: ["Zwei Prüfstellen, ein Knoten", "Violett läuft nach Westen und über beide Messpunkte in einem Haken nach unten, bevor es auf der Kreuzung nach Osten zur Senke quert. Cyan nimmt den Weg unten herum und kommt von unten durch die Kreuzung."],
+  227: ["Verteiler im Knoten", "Cyans Splitter sitzt zwei Felder unter der Quelle; der Abzweig führt nach Osten und in einem Haken zurück zur oberen Senke. Orange kreuzt Cyans geraden Weg zweimal auf dem Weg nach Westen. Violett läuft am rechten Rand hinauf."],
+  228: ["Brückenbogen", "Violett holt seinen Messpunkt direkt über der Quelle und schlägt dann einen Bogen über Cyans Leitung, die es zweimal kreuzt. Cyan läuft gerade nach Osten und am rechten Rand hinauf. Orange umrundet die Sperre unten links."],
+  229: ["Sprung in den Verteiler", "Cyan springt durch das Portal nach links, läuft am linken Rand hinauf und von Westen in den Splitter; der Abzweig zeigt nach Norden. Orange steigt von unten durch die Kreuzung auf, Violett quert sie nach Osten."],
+  232: ["Messpunkt hinter dem Sprung", "Cyan springt durch das Portal nach links und trifft gleich auf den Splitter. Geradeaus geht es über die Kreuzung nach Osten, der Abzweig führt nach oben und über den Messpunkt in die linke obere Ecke. Violett steigt durch die Kreuzung auf, Orange läuft nach unten und links herum."],
 };
 function apply(dir, chapter) {
   const P = PACKS[chapter]; if (!P) throw new Error('Aufruf: apply <cacheDir> <kapitel> (' + Object.keys(PACKS).join(', ') + ')');
