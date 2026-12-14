@@ -1,0 +1,670 @@
+{
+  "chapter": 12,
+  "title": "Erweiterung 3 · Knotenpunkte",
+  "levels": [
+    {
+      "id": 201,
+      "title": "Die erste Kreuzung",
+      "sector": "Knotenpunkt",
+      "difficulty": "Einfach",
+      "inventory": {
+        "cross": 1,
+        "elbow": 3,
+        "straight": 2
+      },
+      "cols": 5,
+      "rows": 5,
+      "description": "Neues Bauteil: die Kreuzung. Auf ihr queren sich zwei Leitungen – eine waagerecht, eine senkrecht. Bringe Cyan und Violett zu ihren Senken.",
+      "sources": [
+        {
+          "x": 2,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 1
+        }
+      ],
+      "targets": [
+        {
+          "x": 4,
+          "y": 1,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 0
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 0
+        }
+      ],
+      "walls": [],
+      "par": 6,
+      "xp": 100,
+      "hints": [
+        "Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Die Kreuzung gehört direkt über die Cyan-Quelle. Cyan läuft senkrecht hindurch nach Norden, Violett waagerecht nach Osten.",
+        "Weg von Cyan: 1× Norden, über die Kreuzung, 1× Norden, 2× Osten, 1× Süden, zur Senke."
+      ],
+      "solution": [
+        {
+          "x": 2,
+          "y": 1,
+          "type": "cross",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "type": "elbow",
+          "rotation": 2
+        }
+      ]
+    },
+    {
+      "id": 202,
+      "title": "Unter der Brücke",
+      "sector": "Knotenpunkt",
+      "difficulty": "Einfach",
+      "inventory": {
+        "straight": 5,
+        "cross": 1,
+        "elbow": 2
+      },
+      "cols": 6,
+      "rows": 6,
+      "description": "Cyan erreicht eine Senke und Violett erreicht eine Senke. An einer Kreuzung queren sich zwei Leitungen. Außer an Kreuzungen dürfen sich die Leitungen kein Rohr teilen.",
+      "sources": [
+        {
+          "x": 2,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 2
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 2
+        }
+      ],
+      "targets": [
+        {
+          "x": 0,
+          "y": 5,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 1
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 1
+        }
+      ],
+      "walls": [],
+      "par": 8,
+      "xp": 100,
+      "hints": [
+        "Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Cyan läuft von seiner Quelle gerade nach Süden über die Kreuzung. Violett biegt weiter unten nach Westen ab und quert Cyan dort.",
+        "Weg von Cyan: 2× Süden, über die Kreuzung, 1× Süden, 2× Westen, zur Senke."
+      ],
+      "solution": [
+        {
+          "x": 2,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "type": "cross",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "type": "straight",
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "id": 203,
+      "title": "Die doppelte Querung",
+      "sector": "Knotenpunkt",
+      "difficulty": "Einfach",
+      "inventory": {
+        "cross": 2,
+        "elbow": 3,
+        "straight": 4
+      },
+      "cols": 6,
+      "rows": 6,
+      "description": "Cyan erreicht eine Senke und Violett erreicht eine Senke. An zwei Kreuzungen queren sich Leitungen. Außer an Kreuzungen dürfen sich die Leitungen kein Rohr teilen.",
+      "sources": [
+        {
+          "x": 3,
+          "y": 4,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 1
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 1
+        }
+      ],
+      "targets": [
+        {
+          "x": 3,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 1
+        },
+        {
+          "x": 4,
+          "y": 1,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 2
+        }
+      ],
+      "walls": [],
+      "par": 9,
+      "xp": 100,
+      "hints": [
+        "Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Violett steigt in einer Spalte senkrecht durch beide Kreuzungen auf. Cyan schlägt einen Bogen nach rechts und quert Violett dabei zweimal.",
+        "Weg von Cyan: 1× Osten, über die Kreuzung, 1× Osten, 2× Norden, 1× Westen, über die Kreuzung, 1× Westen, zur Senke."
+      ],
+      "solution": [
+        {
+          "x": 4,
+          "y": 4,
+          "type": "cross",
+          "rotation": 0
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "type": "cross",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        }
+      ]
+    },
+    {
+      "id": 204,
+      "title": "Der Prüfpunkt",
+      "sector": "Knotenpunkt",
+      "difficulty": "Einfach",
+      "inventory": {
+        "elbow": 3,
+        "straight": 7
+      },
+      "cols": 5,
+      "rows": 5,
+      "description": "Neues Feld: der Messpunkt (Raute). Die Leitung seiner Farbe muss über dieses Feld laufen – auch wenn ein kürzerer Weg frei wäre. Bringe Cyan über den Messpunkt zur Senke.",
+      "sources": [
+        {
+          "x": 1,
+          "y": 1,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 3
+        }
+      ],
+      "targets": [
+        {
+          "x": 4,
+          "y": 1,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 2
+        }
+      ],
+      "walls": [],
+      "checkpoints": [
+        {
+          "x": 1,
+          "y": 4,
+          "id": "A"
+        }
+      ],
+      "par": 10,
+      "xp": 100,
+      "hints": [
+        "Ein Messpunkt (Raute) muss von der Leitung seiner Farbe durchlaufen werden.",
+        "Der direkte Weg zur Senke ist zu kurz. Cyan muss zuerst nach Westen und dann weit nach unten, um den Messpunkt mitzunehmen.",
+        "Weg von Cyan: 1× Westen, 3× Süden, 4× Osten, 3× Norden, zur Senke."
+      ],
+      "solution": [
+        {
+          "x": 0,
+          "y": 1,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 4,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "type": "straight",
+          "rotation": 1
+        }
+      ]
+    },
+    {
+      "id": 205,
+      "title": "Zwei Messstellen",
+      "sector": "Knotenpunkt",
+      "difficulty": "Einfach",
+      "inventory": {
+        "straight": 7,
+        "elbow": 4
+      },
+      "cols": 6,
+      "rows": 6,
+      "description": "Cyan erreicht eine Senke und Violett erreicht eine Senke. Zwei Messpunkte müssen durchlaufen werden. Die Leitungen dürfen sich kein Rohr teilen.",
+      "sources": [
+        {
+          "x": 0,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 0
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 2
+        }
+      ],
+      "targets": [
+        {
+          "x": 3,
+          "y": 2,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 0
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 2
+        }
+      ],
+      "walls": [],
+      "checkpoints": [
+        {
+          "x": 4,
+          "y": 5,
+          "id": "B"
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "id": "A"
+        }
+      ],
+      "par": 11,
+      "xp": 100,
+      "hints": [
+        "Ein Messpunkt (Raute) muss von der Leitung seiner Farbe durchlaufen werden. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Cyan holt seinen Messpunkt über einen Bogen am oberen Rand ab. Violett läuft nach unten, nimmt seinen Messpunkt in der untersten Reihe mit und steigt am rechten Rand zur Senke auf.",
+        "Weg von Cyan: 2× Norden, 3× Osten, 2× Süden, zur Senke."
+      ],
+      "solution": [
+        {
+          "x": 0,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 1
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "type": "elbow",
+          "rotation": 0
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 5,
+          "y": 4,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 5,
+          "y": 3,
+          "type": "straight",
+          "rotation": 1
+        }
+      ]
+    },
+    {
+      "id": 206,
+      "title": "Kreuzung mit Messpunkt",
+      "sector": "Knotenpunkt",
+      "difficulty": "Einfach",
+      "inventory": {
+        "straight": 6,
+        "elbow": 2,
+        "cross": 1
+      },
+      "cols": 6,
+      "rows": 6,
+      "description": "Cyan erreicht eine Senke und Violett erreicht eine Senke. An einer Kreuzung queren sich zwei Leitungen. Ein Messpunkt muss durchlaufen werden. Außer an Kreuzungen dürfen sich die Leitungen kein Rohr teilen.",
+      "sources": [
+        {
+          "x": 0,
+          "y": 3,
+          "id": "A",
+          "color": "#19e5ff",
+          "out": 1
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "id": "B",
+          "color": "#b28aff",
+          "out": 3
+        }
+      ],
+      "targets": [
+        {
+          "x": 0,
+          "y": 0,
+          "id": "A",
+          "color": "#19e5ff",
+          "entry": 1
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "id": "B",
+          "color": "#b28aff",
+          "entry": 1
+        }
+      ],
+      "walls": [],
+      "checkpoints": [
+        {
+          "x": 2,
+          "y": 3,
+          "id": "A"
+        }
+      ],
+      "par": 9,
+      "xp": 100,
+      "hints": [
+        "Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung. Ein Messpunkt (Raute) muss von der Leitung seiner Farbe durchlaufen werden. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Cyan biegt am Messpunkt nach Norden ab, quert Violett auf der Kreuzung und erreicht die Senke über die oberste Reihe. Violett läuft gerade nach Westen.",
+        "Weg von Cyan: 2× Osten, 1× Norden, über die Kreuzung, 2× Norden, 2× Westen, zur Senke."
+      ],
+      "solution": [
+        {
+          "x": 1,
+          "y": 3,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "type": "elbow",
+          "rotation": 3
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "type": "cross",
+          "rotation": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "type": "straight",
+          "rotation": 1
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "type": "elbow",
+          "rotation": 2
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "type": "straight",
+          "rotation": 0
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "type": "straight",
+          "rotation": 0
+        }
+      ]
+    }
+  ]
+}

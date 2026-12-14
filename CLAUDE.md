@@ -11,7 +11,7 @@ Diese Datei richtet sich an Claude (Claude Code) und an alle, die am Projekt wei
 ## Was ist Hydra-Logic?
 Ein Rohr-Puzzle über gerichtete Energieflüsse. Quellen senden Strom in eine Richtung, der Spieler legt Bauteile aus einem begrenzten Level-Inventar, bis jede Quelle ihre gleichfarbigen Senken erreicht. Reines HTML/CSS/JavaScript, **keine externen Bibliotheken, keine Build-Abhängigkeiten** außer Node.js für Build und Tests.
 
-Stand: **V2.18.0**, 200 Level in 11 Kapiteln und 4 Stufen (Level 26–200 generiert). Weitere Level kommen als Erweiterungen ans Ende einer Stufe (siehe `docs/ROADMAP.md`).
+Stand: **V2.19.0**, 206 Level in 12 Kapiteln und 4 Stufen (Level 26–206 generiert). Weitere Level kommen als Erweiterungen ans Ende einer Stufe (siehe `docs/ROADMAP.md`).
 
 ## Befehle
 | Befehl | Zweck |
@@ -21,7 +21,7 @@ Stand: **V2.18.0**, 200 Level in 11 Kapiteln und 4 Stufen (Level 26–200 generi
 | `npm run levelcheck` | Prüft jedes Level ausführlich (Daten, Referenzlösung, Inventar, Texte, XP, Lösungsanzahl per Solver). |
 | `npm run test:e2e` | Browser-Test im iPhone-Viewport (Python + Playwright + Chromium). |
 | `npm run test:update` | Update-Ablauf der installierten App über lokalen Webserver mit Service Worker. |
-| `npm run test:play` | Browser-Test: jedes Level vom leeren Brett aus per Antippen lösen (Bauteil wählen, Feld antippen, drehen; Weiche umschalten). |
+| `npm run test:play` | Browser-Test: jedes Level vom leeren Brett aus per Antippen lösen (Bauteil wählen, Feld antippen, drehen). |
 
 ## Dateien
 **Quellen (von Hand bearbeiten):**
@@ -39,14 +39,15 @@ Stand: **V2.18.0**, 200 Level in 11 Kapiteln und 4 Stufen (Level 26–200 generi
 - Versionsmarken in `index.html`
 - `Hydra-Logic_V<Version>_Standalone.html` – Einzeldatei mit allem eingebettet
 
-**Werkzeuge:** `tools/build.cjs`, `tools/levelcheck.cjs`, `tools/levelgen.cjs` (älterer Zufallsgenerator, nur Splitter), `tools/levelgen2.cjs` (konstruktiver Generator: baut erst die Lösung, dann Hindernisse bis zur Eindeutigkeit; Splitter, Weichenprüfung, feste Portale), `tools/campaign.cjs` (Kampagnenplan Level 26–150, erzeugt Level und Entwurfstexte; `write` nicht mehr ausführen, siehe LEVEL-AUTHORING), `tools/intro.cjs` (Einführungslevel), `tools/difficulty.cjs` (Schwierigkeits-Kennzahl), `tools/tiers.cjs` (Stufen zuordnen, neue Level anhängen, difficulty/xp synchronisieren), `tools/expansion.cjs` (Erweiterungen: neue Level für bestimmte Stufen erzeugen und anhängen), `tools/solver.cjs` (zählt Lösungen inkl. Weiche, Splitter, feste Portale; nicht: vom Spieler gesetzte Portale)
+**Werkzeuge:** `tools/build.cjs`, `tools/levelcheck.cjs`, `tools/levelgen.cjs` (älterer Zufallsgenerator, nur Splitter), `tools/levelgen2.cjs` (konstruktiver Generator: baut erst die Lösung, dann Hindernisse bis zur Eindeutigkeit; Splitter, Weichenprüfung, feste Portale, Kreuzungen, Messpunkte), `tools/campaign.cjs` (Kampagnenplan Level 26–150, erzeugt Level und Entwurfstexte; `write` nicht mehr ausführen, siehe LEVEL-AUTHORING), `tools/intro.cjs` (Einführungslevel), `tools/difficulty.cjs` (Schwierigkeits-Kennzahl), `tools/tiers.cjs` (Stufen zuordnen, neue Level anhängen, difficulty/xp synchronisieren), `tools/expansion.cjs` (Erweiterungen: neue Level für bestimmte Stufen erzeugen und anhängen), `tools/weiche-zu-splitter.cjs` (einmalige Umstellung V2.19.0, nicht erneut ausführen), `tools/solver.cjs` (zählt Lösungen inkl. Weiche, Splitter, feste Portale, Kreuzung, Messpunkt; nicht: vom Spieler gesetzte Portale)
 **Tests:** `tests/*.test.cjs` (Node), `tests/e2e_ui.py`, `tests/e2e_update.py`, `tests/e2e_play.py` (Playwright). GitHub Actions (`.github/workflows/test.yml`) führt bei jedem Push `npm test` und die Browser-Tests aus (etwa 28 Minuten; alle Level per Antippen nur bei manuellem Start).
 **Doku:** `docs/LEVEL-AUTHORING.md` (Levelformat), `docs/ROADMAP.md` (offene Punkte), `docs/changelog/`, `docs/testprotokolle/`
 
 ## Spielregeln und Datenmodell (Kurzfassung)
 - Koordinaten `x` von links, `y` von oben, ab 0. Richtungen: 0 = Nord, 1 = Ost, 2 = Süd, 3 = West. `rotation` in 90°-Schritten im Uhrzeigersinn.
-- Bauteile: Gerade, Bogen, Weiche (zwei Schaltstellungen, Level mit `switchChallenge` werden in jeder Stellung einzeln geprüft), Splitter (beide Ausgänge gleichzeitig), Portal (Paar; Austritt in Eintrittsrichtung). Level können **feste Portale** (`fixedPortals`) enthalten.
-- Jede Quelle muss **alle** Senken mit ihrer Kennung erreichen (Ausnahme: Weichenphase). Zwei Farben dürfen kein Rohr und kein Portal teilen.
+- Bauteile: Gerade, Bogen, Splitter (beide Ausgänge gleichzeitig), Kreuzung (seit V2.19.0: zwei getrennte Durchgänge Nord–Süd und West–Ost, je eine Leitung), Portal (Paar; Austritt in Eintrittsrichtung). Level können **feste Portale** (`fixedPortals`) und **Messpunkte** (`checkpoints`, seit V2.19.0: freies Feld, das die Leitung seiner Kennung durchlaufen muss) enthalten.
+- Weiche (zwei Schaltstellungen, `switchChallenge` prüft jede Stellung einzeln): seit V2.19.0 in keinem Level mehr (alle 48 Weichenlevel auf Splitter umgestellt). Die Logik ist noch im Code und wird über `tests/fixtures/weiche-levels.json` geprüft.
+- Jede Quelle muss **alle** Senken mit ihrer Kennung erreichen (Ausnahme: Weichenphase). Zwei Farben dürfen kein Rohr und kein Portal teilen – Ausnahme: die beiden Durchgänge einer Kreuzung.
 - Die Weiche darf auf jedem Feld stehen, der Strom muss aber durch sie laufen (`findSwitch`, seit V2.7.2).
 - Sterne: 3 ohne Hinweis und mit höchstens 3 Fehlversuchen; je ein Stern Abzug für Hinweis bzw. mehr Fehlversuche.
 - **Stufen** (seit V2.12.0, `levels/tiers.json`): Einfach, Mittel, Schwer, Experte. In jeder Stufe wird Mission für Mission freigeschaltet, die nächste Stufe nach 10 gelösten Missionen der vorherigen. Angezeigt wird „Stufe Position“ (z. B. „Mittel 7“), gespeichert wird weiter nach Level-ID. Einstellung „Alle Missionen freischalten“ hebt die Sperren auf.

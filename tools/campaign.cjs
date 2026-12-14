@@ -110,6 +110,7 @@ function trace(level, src) {
       const p = at.get(i); if (!p) return segs;
       const entry = (dir + 2) % 4;
       if (p.type === 'straight') continue;
+      if (p.type === 'cross') { segs.push(run); segs.push({ cross: true }); run = { dir, n: 0 }; continue; }
       if (p.type === 'elbow') {
         const ports = [0, 1].map(d => (d + p.rotation) % 4), out = ports.find(d => d !== entry);
         segs.push(run); dir = out; run = { dir, n: 0 }; continue;
@@ -128,6 +129,7 @@ function fmtSegs(segs) {
   for (const s of segs) {
     if (s.end) out.push('zur Senke');
     else if (s.portal) out.push('durch das Portal');
+    else if (s.cross) out.push('über die Kreuzung');
     else if (s.fork) {
       const name = s.fork === 'splitter' ? 'Splitter' : 'Weiche';
       out.push(`${name} – geradeaus: ${fmtSegs(s.straight)}; Abzweig: ${fmtSegs(s.turn)}`);
@@ -160,6 +162,7 @@ function texts(level, meta) {
   const splitters = level.solution.filter(p => p.type === 'splitter').length;
   const portals = (level.fixedPortals || []).length / 2;
   const sw = level.switchChallenge;
+  const crosses = level.solution.filter(p => p.type === 'cross').length, cps = (level.checkpoints || []).length;
   const parts = [];
   // Beschreibung
   const per = colors.map(id => `${FARBE[id]} ${sw && sw.stages[0].sourceId === id ? 'schaltet zwischen zwei Senken um' : nT(id) > 1 ? `versorgt ${ZAHL[nT(id)]} Senken gleichzeitig` : 'erreicht eine Senke'}`);
@@ -167,13 +170,17 @@ function texts(level, meta) {
   if (splitters) parts.push(splitters === 1 ? 'Ein Splitter teilt den Strom.' : `${ZAHL[splitters][0].toUpperCase() + ZAHL[splitters].slice(1)} Splitter teilen den Strom.`);
   if (sw) parts.push(`Die Weiche wird in beiden Stellungen geprüft: ${sw.stages[0].label} und ${sw.stages[1].label}.`);
   if (portals) parts.push(portals === 1 ? 'Ein festes Portalpaar verbindet zwei entfernte Felder.' : `${ZAHL[portals][0].toUpperCase() + ZAHL[portals].slice(1)} feste Portalpaare verbinden entfernte Felder.`);
-  if (colors.length > 1) parts.push(portals ? 'Die Leitungen dürfen sich kein Rohr und kein Portal teilen.' : 'Die Leitungen dürfen sich kein Rohr teilen.');
+  if (crosses) parts.push(crosses === 1 ? 'An einer Kreuzung queren sich zwei Leitungen.' : `An ${ZAHL[crosses]} Kreuzungen queren sich Leitungen.`);
+  if (cps) parts.push(cps === 1 ? 'Ein Messpunkt muss durchlaufen werden.' : `${ZAHL[cps][0].toUpperCase() + ZAHL[cps].slice(1)} Messpunkte müssen durchlaufen werden.`);
+  if (colors.length > 1) parts.push(portals ? 'Die Leitungen dürfen sich kein Rohr und kein Portal teilen.' : crosses ? 'Außer an Kreuzungen dürfen sich die Leitungen kein Rohr teilen.' : 'Die Leitungen dürfen sich kein Rohr teilen.');
   const description = parts.join(' ');
   // Hinweise
   const general = [];
   if (sw) general.push('Die Weiche hat einen Eingang und zwei Ausgänge: geradeaus und – in Flussrichtung gesehen – links. Jede Stellung muss ihre eigene Senke erreichen.');
   else if (splitters) general.push('Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke.');
   if (portals) general.push('Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist.');
+  if (crosses) general.push('Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung.');
+  if (cps) general.push('Ein Messpunkt (Raute) muss von der Leitung seiner Farbe durchlaufen werden.');
   if (!general.length) general.push('Zähle die Bögen im Inventar: Jeder Bogen ist eine Richtungsänderung, und alle werden gebraucht.');
   if (colors.length > 1) general.push('Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.');
   const tr = level.sources.map(s => ({ id: s.id, segs: trace(level, s) }));

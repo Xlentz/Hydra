@@ -1,4 +1,4 @@
-# Roadmap und offene Punkte (Stand V2.18.0)
+# Roadmap und offene Punkte (Stand V2.19.0)
 
 ## Empfohlene Reihenfolge
 1. ~~**Abnahme Level 21–150**~~ Stand 14.12.2026: Projektinhaber hat 140 Missionen gelöst (Einfach 46/46, Mittel 40/40, Schwer 51/65, Experte 3/49), keine besonderen Auffälligkeiten. Rückmeldungen zu einzelnen Leveln weiterhin willkommen.
@@ -12,7 +12,8 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 - ~~**Feldgröße auf dem iPhone**~~ erledigt in V2.18.0 (kompakter Spielbildschirm): 8 × 8-Felder in der installierten App nachgestellt 44,5 px (vorher etwa 34 px). Auf dem iPhone abgenommen (13.12.2026).
 - **Feldgröße:** 9-spaltige Level (19, 20) haben bei 390 px Breite etwa 39 px große Felder (< 44 px). Neue Level möglichst mit höchstens 8 Spalten.
 - **Level 16** hat 16 Lösungen (Levelcheck-Warnung). Entscheidung Projektinhaber (14.12.2026): bleibt so.
-- **Neue Mechaniken (nächster Schwerpunkt, 14.12.2026):** Der Projektinhaber wünscht neue Mechaniken als Grundlage für weitere Level und stellt die Weiche in Frage (bietet kaum mehr als der Splitter, außer dem Umschalten für den zweiten Lauf). Vorschläge und Entscheidung: siehe Unterhaltung/Changelog der umsetzenden Version.
+- **Neue Mechaniken (14.12.2026):** V2.19.0: Weiche in allen 48 Leveln durch Splitter ersetzt; neu Kreuzung und Messpunkt mit 6 Einführungsleveln (201–206, Einfach 47–52) als Entwurf. **Offen:** Abnahme der Einführungslevel durch den Projektinhaber; danach Erweiterung 3 (etwa 30 Level Mittel/Schwer/Experte mit Kreuzung und Messpunkt). Später ggf. Ventil, Zusammenführung.
+- **Weichenlogik entfernen:** wird von keinem Level mehr benutzt (seit V2.19.0), steckt aber noch in Engine, Oberfläche, Solver, Generator und Tests (Fixture `tests/fixtures/weiche-levels.json`).
 - **Hinweis 3** beschreibt bei den generierten Leveln den vollständigen Weg der ersten Farbe – bewusst sehr deutlich, kostet aber einen Stern.
 - **Speicher und Ladezeit:** `src/levels.js` und die Einzeldatei wachsen mit jedem Level (Größen mit 200 Leveln im Testprotokoll V2.15.0). Auf dem iPhone nicht gemessen.
 - ~~**Continuous Integration:**~~ erledigt (13.12.2026): `.github/workflows/test.yml` führt bei jedem Push `npm test` und im Job „Browser-Tests“ `e2e_ui.py` (index.html und Einzeldatei), `e2e_update.py` und `e2e_play.py` (Level 1–20) aus; alle Level per manuellem Start („Run workflow“, Haken „Alle Level …“). Erster Lauf grün, Dauer etwa 28 Minuten (je Oberflächentest etwa 13 Minuten). Testausgaben als Anhang „browser-test-logs“. Die Veröffentlichung über GitHub Pages wartet nicht auf diese Tests.
@@ -47,6 +48,7 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 - V2.15.1: Mission beginnt immer mit leerem Brett (kein Sterne-Trick mehr), Kopfzeile der installierten App tiefer
 - V2.16.0: Anleitung zur Installation auf dem Home-Bildschirm (Einstellungen), Installationshinweis im geteilten Text
 - V2.17.0: Redesign Start, Missionsübersicht, Fortschritt, Einstellungen und Dialoge im Stil „Technische Leitwarte“
+- V2.19.0: Weiche durch Splitter ersetzt, Kreuzung, Messpunkt, Einführungslevel 201–206
 - V2.18.0: Kompakter Spielbildschirm (Ziele, Auto und Aufgabe in einer Zeile, Meldung zwei Zeilen); Felder in der installierten App ≥ 44 px
 - V2.10.0: Fluss-Vorschau, Stutzen-Pfeile an Quelle/Senke, verständlichere Fehlermeldungen
 - V2.9.2: Brett passt sich der Bildschirmhöhe an (kein Scrollen auf dem iPhone), Test `test:play` löst alle Level per Antippen

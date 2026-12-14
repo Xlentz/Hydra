@@ -1,0 +1,13 @@
+Hydra-Logic V2.19.0 – Testprotokoll
+
+npm test: alle Gruppen PASS (neu: tests/mechanics.test.cjs; Solver-Gegenprobe mit vollständiger Aufzählung inkl.
+  Kreuzung und Messpunkt). Levelcheck: 206 Level, 0 Fehler, 1 Warnung (Level 16, unverändert). 201–206 je 1 Lösung.
+Weiche -> Splitter (48 Level): Solver findet jeweils die Referenzlösung, Engine verwirft keine Lösung; 47 eindeutig,
+  Level 194 mit 4 Lösungen -> zusätzliche Sperre -> 1 Lösung.
+E2E-Browsertest index.html (nach der Umstellung): ALLE E2E-CHECKS BESTANDEN.
+test:play (per Antippen vom leeren Brett): alle 200 bisherigen Level nach der Umstellung bestanden; Level 201–206 bestanden.
+Kreuzung und Messpunkt zusätzlich mit eingeschleusten 5 x 5-Testleveln im Browser gelöst (3 Sterne, keine Konsolenfehler).
+Screenshots angesehen (390 x 844): Level 201–206 leer und gelöst; Kreuzung zeigt beide Farben, Messpunkt leuchtet
+  nach dem Durchlauf, keine Konsolenfehler.
+Weitere Läufe (E2E index/Einzeldatei mit V2.19.0, Update-Test): siehe Nachtrag unten.
+Nicht geprüft: echtes iPhone; ob Kreuzung und Messpunkt verständlich und reizvoll sind (Abnahme durch den Projektinhaber).

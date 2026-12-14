@@ -5,6 +5,8 @@
 // 3. Der Solver zählt alle Lösungen. Solange es zu viele gibt (oder kürzere), wird ein Hindernis auf ein Feld gesetzt,
 //    das von möglichst vielen anderen Lösungen benutzt wird, aber nicht von der Referenz ("Wände schnitzen").
 // 4. Ergebnis wird mit der Engine geprüft (verify) und bewertet.
+// V2.19.0: spec.crosses = Anzahl Kreuzungen (ein Weg quert eine vorhandene Gerade senkrecht; die Gerade wird zur Kreuzung),
+//          spec.checkpoints = Anzahl Messpunkte (Felder der Referenz, die die meisten Alternativen ausschließen).
 // Modul: generate(spec, seed) -> Level-Objekt (ohne Texte) oder null.
 const { enumerate, verify } = require('./solver.cjs');
 const E = global.HydraEngine;
@@ -32,6 +34,14 @@ function build(spec, rnd) {
   let portalsLeft = spec.portals || 0, pairNo = 0;
   const lenR = spec.len || [2, 6];
   let switchInfo = null;
+  let crossesLeft = spec.crosses || 0;
+  const pieceAt = (x, y) => level.solution.find(p => p.x === x && p.y === y);
+  // Kann ein Weg in Richtung d das Feld (x,y) als Kreuzung queren? (senkrechte Gerade dort, dahinter frei)
+  const crossable = (x, y, d) => {
+    if (crossesLeft <= 0 || !inb(x, y) || used.get(idx(x, y)) !== 'piece') return false;
+    const p = pieceAt(x, y);
+    return !!p && p.type === 'straight' && p.rotation % 2 !== (d + 1) % 2 && free(x + D[d][0], y + D[d][1]);
+  };
 
   // Läuft ab Feld (x,y) in Richtung dir. Legt Teile, endet mit Senke. Gibt false zurück, wenn es klemmt.
   function branch(color, x, y, dir, forksLeft, sw, stageGoal, lenO) {
@@ -40,7 +50,11 @@ function build(spec, rnd) {
     let sinceTurn = 0;
     for (let guard = 0; guard < 60; guard++) {
       const nx = x + D[dir][0], ny = y + D[dir][1];
-      if (!free(nx, ny)) return false;
+      if (!free(nx, ny)) {
+        if (!crossable(nx, ny, dir)) return false;
+        const p = pieceAt(nx, ny); p.type = 'cross'; p.rotation = 0; used.set(idx(nx, ny), 'cross'); crossesLeft--;
+        x = nx; y = ny; steps--; sinceTurn++; continue;
+      }
       const entry = (dir + 2) % 4;
       if (steps <= 0 && !(forksLeft > 0 || (sw && !switchInfo))) { // Senke
         used.set(idx(nx, ny), 'target');
@@ -94,7 +108,12 @@ function build(spec, rnd) {
       let out = dir;
       if (sinceTurn >= 1 && rnd() < (spec.turn || 0.35)) out = rnd() < 0.5 ? (dir + 1) % 4 : (dir + 3) % 4;
       // Ausweichen, wenn geradeaus blockiert
-      const ahead = (d) => { const ax = nx + D[d][0], ay = ny + D[d][1]; return free(ax, ay); };
+      const ahead = (d) => { const ax = nx + D[d][0], ay = ny + D[d][1]; return free(ax, ay) || crossable(ax, ay, d); };
+      // Kreuzungen gezielt suchen: quert ein möglicher Weg eine senkrechte Gerade, meist dorthin abbiegen.
+      if (crossesLeft > 0 && steps > 1) {
+        const cx = [dir, (dir + 1) % 4, (dir + 3) % 4].filter(d => crossable(nx + D[d][0], ny + D[d][1], d));
+        if (cx.length && rnd() < 0.75) out = cx[ri(cx.length)];
+      }
       if (!ahead(out)) { const alts = [(dir + 1) % 4, (dir + 3) % 4, dir].filter(ahead); if (!alts.length) return false; out = alts[ri(alts.length)]; }
       used.set(idx(nx, ny), 'piece');
       if (out === dir) level.solution.push({ x: nx, y: ny, type: 'straight', rotation: (dir + 1) % 2 });
@@ -118,6 +137,7 @@ function build(spec, rnd) {
   }
   if (portalsLeft > 0 && !spec.portalsOptional) return null;
   if (spec.colors.some(c => c.switch) && !switchInfo) return null;
+  if ((spec.crosses || 0) !== level.solution.filter(p => p.type === 'cross').length) return null;
   const forksWanted = spec.colors.reduce((a, c) => a + (c.forks || 0), 0);
   if (level.solution.filter(p => p.type === 'splitter').length !== forksWanted) return null;
   if (switchInfo) {
@@ -139,7 +159,7 @@ function refSig(level) {
   return level.solution.map(p => {
     const i = p.y * level.cols + p.x;
     const b = p.type === 'switch' && !level.switchChallenge ? 'b' + (p.branch || 0) : '';
-    return [i, `${i}:${p.type}${p.type === 'straight' ? p.rotation % 2 : p.rotation}${b}`];
+    return [i, `${i}:${p.type}${p.type === 'straight' ? p.rotation % 2 : p.type === 'cross' ? 0 : p.rotation}${b}`];
   }).sort((a, b) => a[0] - b[0]).map(e => e[1]).join('|');
 }
 
@@ -159,6 +179,24 @@ function generate(spec, seed) {
   const par = level.solution.length;
   const freeCells = cols => { const a = []; for (let i = 0; i < level.cols * level.rows; i++) if (!used.has(i)) a.push(i); return a; };
   const maxWalls = Math.floor((spec.maxWallRatio || 0.3) * level.cols * level.rows);
+  // Messpunkte: je Runde das Referenzfeld wählen, das die Lösungsanzahl am stärksten senkt (muss sie senken).
+  if (spec.checkpoints) {
+    const run = E.simulate(level, E.solutionMap(level)), ownerOf = new Map();
+    for (const r of run.routes) for (const g of r.path) if (g.kind === 'pipe' && g.type !== 'cross') ownerOf.set(g.index, r.id);
+    level.checkpoints = [];
+    for (let k = 0; k < spec.checkpoints; k++) {
+      const base = enumerate(level, { cap: 400, maxNodes: spec.maxNodes || 1.5e6 }).count;
+      let bestC = null;
+      for (const [i, id] of ownerOf) {
+        if (level.checkpoints.some(c => c.y * level.cols + c.x === i)) continue;
+        const trial = { ...level, checkpoints: [...level.checkpoints, { x: i % level.cols, y: Math.floor(i / level.cols), id }] };
+        const n = enumerate(trial, { cap: 400, maxNodes: spec.maxNodes || 1.5e6 }).count;
+        if (n < base && (!bestC || n < bestC.n || (n === bestC.n && rnd() < 0.5))) bestC = { n, c: trial.checkpoints.at(-1) };
+      }
+      if (!bestC) return null;
+      level.checkpoints.push(bestC.c);
+    }
+  }
   let last = null;
   for (let iter = 0; iter < 80; iter++) {
     const s = enumerate(level, { cap: 120, maxNodes: spec.maxNodes || 1.5e6, keep: 120 });
@@ -200,7 +238,8 @@ function render(l) {
   const g = []; for (let y = 0; y < l.rows; y++) g.push(Array(l.cols).fill('.'));
   for (const w of l.walls) g[w.y][w.x] = '#'; for (const s of l.sources) g[s.y][s.x] = s.id; for (const t of l.targets) g[t.y][t.x] = t.id.toLowerCase();
   for (const p of l.fixedPortals || []) g[p.y][p.x] = p.pairId.slice(2);
-  for (const p of l.solution) g[p.y][p.x] = p.type === 'straight' ? (p.rotation % 2 ? '|' : '-') : p.type === 'elbow' ? ['└', '┌', '┐', '┘'][p.rotation] : p.type === 'splitter' ? 'S' : 'W';
+  for (const p of l.solution) g[p.y][p.x] = p.type === 'straight' ? (p.rotation % 2 ? '|' : '-') : p.type === 'elbow' ? ['└', '┌', '┐', '┘'][p.rotation] : p.type === 'splitter' ? 'S' : p.type === 'cross' ? '+' : 'W';
+  for (const c of l.checkpoints || []) g[c.y][c.x] = '◇';
   return g.map(r => r.join(' ')).join('\n');
 }
 

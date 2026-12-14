@@ -1,6 +1,7 @@
 // Erweiterungen: neue Level für bestimmte Stufen, angehängt ans Ende der Stufen.
 //   Erweiterung 1 (V2.13.0): IDs 151–174, Mittel und Schwer, Paket pack-10.
 //   Erweiterung 2 (V2.15.0): IDs 175–200, Einfach und Experte, Paket pack-11.
+//   Erweiterung 3 (V2.19.0): ab ID 201, neue Mechaniken Kreuzung und Messpunkt, Paket pack-12 (zuerst 201–206 Einführung).
 // Hilfswerkzeug, nicht Teil des Builds.
 //   node tools/expansion.cjs gen <cacheDir> [id …]        erzeugt je ID Kandidaten mit genau 1 Lösung im Kennzahl-Band der Stufe
 //   node tools/expansion.cjs show <cacheDir> <id>         zeigt die Kandidaten als Text
@@ -15,10 +16,19 @@ const E = 'Einfach', M = 'Mittel', S = 'Schwer', X = 'Experte';
 const BAND = { Einfach: [1, 4], Mittel: [4, 6.5], Schwer: [6.5, 8], Experte: [8, 9.6] };
 const PACKS = {
   10: { file: 'pack-10-erweiterung-1.json', title: 'Erweiterung 1 · Netzverbund', sector: 'Netzverbund', from: 151, to: 174 },
-  11: { file: 'pack-11-erweiterung-2.json', title: 'Erweiterung 2 · Leitstand', sector: 'Leitstand', from: 175, to: 200 }
+  11: { file: 'pack-11-erweiterung-2.json', title: 'Erweiterung 2 · Leitstand', sector: 'Leitstand', from: 175, to: 200 },
+  12: { file: 'pack-12-erweiterung-3.json', title: 'Erweiterung 3 · Knotenpunkte', sector: 'Knotenpunkt', from: 201, to: 206 }
 };
-// Stufe, Brett, Farben (forks = Splitter, switch = Weichenprüfung), Portalpaare, Teilezahl (min–max)
+// Stufe, Brett, Farben (forks = Splitter, switch = Weichenprüfung), Portalpaare, Teilezahl (min–max),
+// optional weitere Vorgaben für den Generator (crosses = Kreuzungen, checkpoints = Messpunkte, len)
 const SLOTS = {
+  // Erweiterung 3: Einführung Kreuzung (201–203) und Messpunkt (204–206), ans Ende von Einfach
+  201: [E, 5, 5, [C('A'), C('B')], 0, [5, 10], { crosses: 1 }],
+  202: [E, 6, 6, [C('A'), C('B')], 0, [8, 14], { crosses: 1 }],
+  203: [E, 6, 6, [C('A'), C('B')], 0, [9, 16], { crosses: 2 }],
+  204: [E, 5, 5, [C('A')], 0, [7, 12], { checkpoints: 1, len: [6, 10] }],
+  205: [E, 6, 6, [C('A'), C('B')], 0, [9, 16], { checkpoints: 2, len: [4, 8] }],
+  206: [E, 6, 6, [C('A'), C('B')], 0, [9, 16], { crosses: 1, checkpoints: 1, len: [4, 8] }],
   151: [M, 6, 6, [C('A'), C('B'), C('C')], 0, [9, 16]],
   152: [M, 7, 6, [C('A'), C('B'), C('C')], 0, [10, 18]],
   153: [M, 7, 6, [C('A', { forks: 1 }), C('B')], 0, [10, 18]],
@@ -73,10 +83,10 @@ const SLOTS = {
   200: [X, 8, 8, [C('A', { forks: 1 }), C('B', { forks: 1 }), C('C')], 0, [20, 32]]
 };
 function gen(id, tries = Number(process.env.TRIES) || 300, keep = 3) {
-  const [tier, cols, rows, colors, portals, parts] = SLOTS[id], band = BAND[tier];
+  const [tier, cols, rows, colors, portals, parts, extra = {}] = SLOTS[id], band = BAND[tier];
   const small = tier === E || tier === M;
   const spec = { cols, rows, colors, portals, len: tier === E ? [2, 5] : small ? [2, 6] : [3, 7], turn: small ? 0.4 : 0.5, minParts: parts[0], maxSol: 1, maxWallRatio: tier === E ? 0.2 : 0.25,
-    maxNodes: Number(process.env.MAXNODES) || (small ? 2e6 : 8e6), portalChance: 0.6 };
+    maxNodes: Number(process.env.MAXNODES) || (small ? 2e6 : 8e6), portalChance: 0.6, ...extra };
   const found = [];
   for (let t = 0; t < tries && found.length < keep * 3; t++) {
     const r = generate(spec, id * 7919 + t * 31 + 5);
@@ -93,7 +103,8 @@ function gen(id, tries = Number(process.env.TRIES) || 300, keep = 3) {
 // Auswahl (Index des Kandidaten) und Texte: [Titel, Hinweis 2]. Beschreibung, Hinweis 1 und Hinweis 3 (Weg der Hauptfarbe)
 // kommen aus campaign.texts und beschreiben die Mechanik bzw. die Lösung sachlich.
 const PICK = {151: 0, 152: 0, 153: 0, 154: 0, 155: 0, 156: 0, 157: 0, 158: 0, 159: 0, 160: 0, 161: 0, 162: 0, 163: 0, 164: 0, 165: 0, 166: 0, 167: 0, 168: 0, 169: 0, 170: 0, 171: 0, 172: 0, 173: 0, 174: 0,
-  175: 0, 176: 0, 177: 0, 178: 0, 179: 0, 180: 0, 181: 0, 182: 0, 183: 0, 184: 0, 185: 0, 186: 0, 187: 0, 188: 0, 189: 0, 190: 0, 191: 0, 192: 0, 193: 0, 194: 0, 195: 0, 196: 0, 197: 0, 198: 0, 199: 0, 200: 0};
+  175: 0, 176: 0, 177: 0, 178: 0, 179: 0, 180: 0, 181: 0, 182: 0, 183: 0, 184: 0, 185: 0, 186: 0, 187: 0, 188: 0, 189: 0, 190: 0, 191: 0, 192: 0, 193: 0, 194: 0, 195: 0, 196: 0, 197: 0, 198: 0, 199: 0, 200: 0,
+  201: 0, 202: 2, 203: 0, 204: 2, 205: 2, 206: 0};
 const T = {
   151: ["Die Schleife unten", "Orange erreicht seine Senke nicht direkt, sondern läuft eine Schleife eine Reihe höher. Cyan nimmt den rechten Rand, Violett den linken."],
   152: ["Gegenläufig", "Violett läuft am linken Rand ganz nach unten, Orange nimmt die unterste Reihe in Gegenrichtung. Cyan bleibt oben in der Mitte."],
@@ -144,7 +155,16 @@ const T = {
   197: ["Weiche im Kessel", "Cyan steigt kurz nach oben und fällt von Norden in die Weiche. Geradeaus führt ein enger Haken unter der Sperre zur unteren Senke, der Abzweig läuft am rechten Rand hinauf und zurück. Violett nimmt den linken Rand, Orange quert das Brett oberhalb."],
   198: ["Gekreuzte Verteiler", "Cyan springt in die obere linke Ecke und teilt sich sofort: geradeaus geht es ganz nach unten, der Abzweig nimmt das zweite Portal in die Mitte. Violetts Splitter liegt in der Mitte; sein Abzweig führt oben links herum."],
   199: ["Verteiler im Winkel", "Cyan läuft am unteren Rand nach Westen und dann nach oben in den Splitter. Geradeaus geht es hinauf und nach rechts, der Abzweig umrundet die Sperre unten links. Violett braucht nur einen kurzen Haken, Orange einen großen Bogen über den oberen Rand."],
-  200: ["Leitstand", "Cyan steigt am rechten Rand auf und teilt sich in der obersten Reihe: geradeaus geht es nach Westen und am linken Bereich hinunter, der Abzweig führt nach Süden und um die Sperre nach rechts. Violett teilt sich direkt neben seiner Quelle am unteren Rand. Orange läuft im Haken durch die Mitte."]
+  200: ["Leitstand", "Cyan steigt am rechten Rand auf und teilt sich in der obersten Reihe: geradeaus geht es nach Westen und am linken Bereich hinunter, der Abzweig führt nach Süden und um die Sperre nach rechts. Violett teilt sich direkt neben seiner Quelle am unteren Rand. Orange läuft im Haken durch die Mitte."],
+  // Erweiterung 3, Einführung: [Titel, Hinweis 2, Beschreibung, Hinweis 1]
+  201: ["Die erste Kreuzung", "Die Kreuzung gehört direkt über die Cyan-Quelle. Cyan läuft senkrecht hindurch nach Norden, Violett waagerecht nach Osten.",
+    "Neues Bauteil: die Kreuzung. Auf ihr queren sich zwei Leitungen – eine waagerecht, eine senkrecht. Bringe Cyan und Violett zu ihren Senken."],
+  202: ["Unter der Brücke", "Cyan läuft von seiner Quelle gerade nach Süden über die Kreuzung. Violett biegt weiter unten nach Westen ab und quert Cyan dort."],
+  203: ["Die doppelte Querung", "Violett steigt in einer Spalte senkrecht durch beide Kreuzungen auf. Cyan schlägt einen Bogen nach rechts und quert Violett dabei zweimal."],
+  204: ["Der Prüfpunkt", "Der direkte Weg zur Senke ist zu kurz. Cyan muss zuerst nach Westen und dann weit nach unten, um den Messpunkt mitzunehmen.",
+    "Neues Feld: der Messpunkt (Raute). Die Leitung seiner Farbe muss über dieses Feld laufen – auch wenn ein kürzerer Weg frei wäre. Bringe Cyan über den Messpunkt zur Senke."],
+  205: ["Zwei Messstellen", "Cyan holt seinen Messpunkt über einen Bogen am oberen Rand ab. Violett läuft nach unten, nimmt seinen Messpunkt in der untersten Reihe mit und steigt am rechten Rand zur Senke auf."],
+  206: ["Kreuzung mit Messpunkt", "Cyan biegt am Messpunkt nach Norden ab, quert Violett auf der Kreuzung und erreicht die Senke über die oberste Reihe. Violett läuft gerade nach Westen."]
 };
 function apply(dir, chapter) {
   const P = PACKS[chapter]; if (!P) throw new Error('Aufruf: apply <cacheDir> <kapitel> (' + Object.keys(PACKS).join(', ') + ')');
@@ -154,9 +174,10 @@ function apply(dir, chapter) {
     if (!(id in PICK) || !T[id]) throw new Error(`Level ${id}: Auswahl oder Text fehlt.`);
     const l = JSON.parse(fs.readFileSync(path.join(dir, `X${id}.json`)))[PICK[id]].level, gen = texts(l, {});
     const out = { id, title: T[id][0], sector: P.sector, difficulty: SLOTS[id][0], inventory: l.inventory, cols: l.cols, rows: l.rows,
-      description: gen.description, sources: l.sources, targets: l.targets, walls: l.walls };
+      description: T[id][2] || gen.description, sources: l.sources, targets: l.targets, walls: l.walls };
     if (l.fixedPortals) out.fixedPortals = l.fixedPortals;
-    Object.assign(out, { par: l.solution.length, xp: 0, hints: [gen.hints[0], T[id][1], gen.hints[2]] });
+    if (l.checkpoints && l.checkpoints.length) out.checkpoints = l.checkpoints;
+    Object.assign(out, { par: l.solution.length, xp: 0, hints: [T[id][3] || gen.hints[0], T[id][1], T[id][4] || gen.hints[2]] });
     if (l.switchChallenge) out.switchChallenge = l.switchChallenge;
     out.solution = l.solution; levels.push(out);
   }
