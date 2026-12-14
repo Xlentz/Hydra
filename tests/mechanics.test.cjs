@@ -36,3 +36,27 @@ assert.equal(around.ok, true, around.errors.join(' | '));
 assert.equal(E.validateLevel({ ...cp, checkpoints: [{ x: 2, y: 2, id: 'Z' }] }).valid, false, 'Messpunkt mit unbekannter Farbe');
 assert.equal(E.validateLevel({ ...cp, checkpoints: [{ x: 0, y: 0, id: 'A' }] }).valid, false, 'Messpunkt auf belegtem Feld');
 console.log('PASS Messpunkt: Pflichtfeld geprüft, Umweg gelöst, ungültige Messpunkte abgelehnt.');
+
+// V2.22.0 Ventil: festes Feld, nur die Leitung seiner Kennung, nur in Pfeilrichtung
+const vl = { cols: 5, rows: 3, inventory: { straight: 2 }, walls: [],
+  sources: [{ x: 0, y: 0, out: 1, id: 'A', color: C }], targets: [{ x: 4, y: 0, entry: 3, id: 'A', color: C }],
+  valves: [{ x: 2, y: 0, id: 'A', dir: 1 }] };
+assert.equal(E.validateLevel(vl).valid, true);
+const through = E.simulate(vl, at(vl, [[1, 0, 'straight'], [3, 0, 'straight']]));
+assert.equal(through.ok, true, through.errors.join(' | '));
+assert.ok(through.routes[0].path.some(g => g.type === 'valve'), 'Ventil liegt im Weg');
+const reverse = E.simulate({ ...vl, valves: [{ x: 2, y: 0, id: 'A', dir: 3 }] }, at(vl, [[1, 0, 'straight'], [3, 0, 'straight']]));
+assert.equal(reverse.ok, false); assert.match(reverse.errors.join(' '), /Pfeilrichtung/);
+const two = { ...vl, sources: [...vl.sources, { x: 0, y: 2, out: 1, id: 'B', color: V }], targets: [...vl.targets, { x: 4, y: 2, entry: 3, id: 'B', color: V }],
+  inventory: { straight: 6, elbow: 2 }, valves: [{ x: 2, y: 0, id: 'B', dir: 1 }] };
+const blockedRun = E.simulate(two, at(two, [[1, 0, 'straight'], [3, 0, 'straight'], [1, 2, 'straight'], [2, 2, 'straight'], [3, 2, 'straight']]));
+assert.equal(blockedRun.ok, false); assert.match(blockedRun.errors.join(' '), /sperrt die Leitung A/);
+assert.equal(E.validateLevel({ ...vl, valves: [{ x: 2, y: 0, id: 'Z', dir: 1 }] }).valid, false, 'Ventil mit unbekannter Farbe');
+assert.equal(E.validateLevel({ ...vl, valves: [{ x: 0, y: 0, id: 'A', dir: 1 }] }).valid, false, 'Ventil auf belegtem Feld');
+assert.equal(E.validateLevel({ ...vl, valves: [{ x: 2, y: 0, id: 'A', dir: 5 }] }).valid, false, 'Ventil ohne gültige Richtung');
+assert.equal(E.simulate(vl, at(vl, [[1, 0, 'straight'], [2, 0, 'straight'], [3, 0, 'straight']])).ok, false, 'Ventilfeld nicht bebaubar');
+assert.equal(E.suggestPlacement(vl, new Map(), E.indexOf(3, 0, 5), 'straight', 1).rotation, 0, 'Auto-Ausrichtung am Ventil');
+const { enumerate } = require('../tools/solver.cjs');
+assert.equal(enumerate(vl, { verify: true }).count, 1, 'Solver: Ventil in Pfeilrichtung');
+assert.equal(enumerate({ ...vl, valves: [{ x: 2, y: 0, id: 'A', dir: 3 }], inventory: { straight: 2 } }, { verify: true }).count, 0, 'Solver: Ventil gegen die Richtung');
+console.log('PASS Ventil: Durchfluss, Gegenrichtung, fremde Farbe gesperrt, ungültige Ventile abgelehnt, Solver.');

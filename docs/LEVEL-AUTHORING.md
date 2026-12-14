@@ -33,6 +33,7 @@
 | `xp` | XP der Stufe (Einfach 100, Mittel 200, Schwer 400, Experte 800; seit V2.12.0, wird von `tools/tiers.cjs sync` gesetzt) |
 | `hints` | genau 3, vom Allgemeinen zum Konkreten |
 | `checkpoints` | optional (seit V2.19.0): Messpunkte `[{x, y, id}]` – freies Feld, `id` = Kennung einer Quelle; deren Leitung muss über das Feld laufen |
+| `valves` | optional (seit V2.22.0): Ventile `[{x, y, id, dir}]` – festes Feld (nicht bebaubar), `id` = Kennung einer Quelle, `dir` = einzige erlaubte Durchflussrichtung (0–3). Nur diese Leitung darf hindurch, nur in Pfeilrichtung; für andere Farben wirkt es wie ein Hindernis. Die Nutzung ist keine Pflicht, der Solver muss aber Eindeutigkeit bestätigen. |
 | `boardVersion` | erhöhen, wenn ein bereits veröffentlichtes Level geändert wird (bis V2.15.0: verwarf gespeicherte Bretter; seit V2.15.1 werden Bretter nicht mehr gespeichert, das Feld dokumentiert nur noch die Änderung) |
 
 Koordinaten: `x` von links, `y` von oben, beginnend bei 0. Richtungen: 0 = Nord, 1 = Ost, 2 = Süd, 3 = West.
@@ -48,7 +49,7 @@ Leitungsfarben bisher: `#19e5ff` (cyan), `#b28aff` (violett), `#ffbd59` (orange)
 `tools/levelgen.cjs` erzeugt Kandidaten aus zufälliger Geometrie (Quellen/Senken am Rand, Hindernisse innen), wählt per Solver eine Lösung und setzt das Inventar exakt darauf. Ausgegeben werden nur Kandidaten mit 1 bis `maxSol` Lösungen und ohne kürzere Lösungen, sortiert nach einer Bewertung (Teile, Bögen, Suchaufwand, wirksame Hindernisse, Abstand der Endpunkte). Unterstützt Gerade, Bogen und Splitter; Weiche und feste Portale noch nicht. Auswahl, Texte, Hinweise und XP sind Handarbeit.
 
 ### Konstruktiver Generator und Kampagnenplan (seit V2.9.0)
-`tools/levelgen2.cjs` baut zuerst eine Lösung (sich nicht kreuzende Leitungen je Farbe, mit Splittern und festen Portalen; seit V2.19.0 Kreuzungen `crosses: n` und Messpunkte `checkpoints: n`), setzt das Inventar exakt darauf und platziert dann so lange Hindernisse auf Felder, die andere Lösungen benutzen, bis genau eine Lösung übrig ist. Jede Lösung wird mit der Engine geprüft.
+`tools/levelgen2.cjs` baut zuerst eine Lösung (sich nicht kreuzende Leitungen je Farbe, mit Splittern und festen Portalen; seit V2.19.0 Kreuzungen `crosses: n` und Messpunkte `checkpoints: n`; seit V2.22.0 Ventile `valves: n` – eine Gerade der Referenz wird zum Ventil ihrer Farbe in Flussrichtung), setzt das Inventar exakt darauf und platziert dann so lange Hindernisse auf Felder, die andere Lösungen benutzen, bis genau eine Lösung übrig ist. Jede Lösung wird mit der Engine geprüft.
 `tools/campaign.cjs` enthält den Plan für Level 26–150 (Blöcke zu 5 Leveln, Kapitel 3–9) und schreibt die Pakete:
 ```
 node tools/campaign.cjs gen 26 150 <cacheDir>   # Level erzeugen (Geometrie + Lösung), Ergebnis je Level als JSON im Cache
@@ -70,7 +71,7 @@ Wird ein veröffentlichtes Level neu erzeugt, gilt die `boardVersion`-Regel aus 
 - `node tools/difficulty.cjs [--write]` (seit V2.12.0 nicht mehr ausführen, nur noch Kennzahl `score` für `tools/tiers.cjs`) stufte alle Level ab 26 nach einer Kennzahl ein (siehe Changelog V2.11.0) und sortiert innerhalb der Gruppen; verschobene Level bekommen `boardVersion` + 1.
 
 ## Solver
-`tools/solver.cjs` zählt Lösungen für Level mit geraden Rohren, Bögen, festen Portalen, Splittern, Kreuzungen und Messpunkten. Die Weiche gibt es seit V2.21.0 nicht mehr. Gezählt werden nur Teile, die auf einem Flussweg liegen; das Brett einer Weichenprüfung muss beide Schaltstellungen bestehen.
+`tools/solver.cjs` zählt Lösungen für Level mit geraden Rohren, Bögen, festen Portalen, Splittern, Kreuzungen, Messpunkten und Ventilen. Die Weiche gibt es seit V2.21.0 nicht mehr. Gezählt werden nur Teile, die auf einem Flussweg liegen; das Brett einer Weichenprüfung muss beide Schaltstellungen bestehen.
 Der Levelcheck prüft jede gefundene Lösung zusätzlich mit der Engine und meldet einen Fehler, wenn die Referenzlösung nicht unter den Solver-Lösungen ist.
 Nicht unterstützt (Levelcheck meldet es, prüft dann nur die Referenzlösung): vom Spieler gesetzte Portale.
 Bekannte Vereinfachung: Abzweige derselben Quelle, die wieder zusammenlaufen, zählt der Solver nicht (die Engine ließe sie zu, sie verschenken aber einen Ausgang).

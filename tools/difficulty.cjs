@@ -16,7 +16,7 @@ const label = s => s < 3 ? 'Einfach' : s < 5 ? 'Mittel' : s < 7.5 ? 'Schwer' : '
 function score(l) {
   const r = enumerate(l, { maxSolutions: 5, maxNodes: 3e6 });
   const mech = (l.inventory.splitter || 0) + (l.fixedPortals || []).length / 2
-    + (l.inventory.cross || 0) + (l.checkpoints || []).length; // Kreuzung und Messpunkt seit V2.20.0
+    + (l.inventory.cross || 0) + (l.checkpoints || []).length + (l.valves || []).length; // Kreuzung und Messpunkt seit V2.20.0, Ventil seit V2.22.0
   return Math.log10(Math.max(1, r.nodes)) + 0.05 * l.par + 0.35 * (l.sources.length - 1) + 0.15 * mech;
 }
 module.exports = { score };

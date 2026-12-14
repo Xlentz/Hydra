@@ -105,7 +105,7 @@ function homeHTML(){
   <span class="hs-bar rank"><i style="width:${rk.pct}%"></i></span><small>${esc(rk.label)}</small>
  </button>
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.21.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.22.0</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -185,7 +185,7 @@ function pieceIcon(type){
 // (Quelle, Rohr, Portal-Austritt in Eintrittsrichtung, beide Splitter-Ausgänge). Hilft bei Quelle/Senke, Portalen und Splittern.
 const TIP_D=[[0,-1],[1,0],[0,1],[-1,0]];
 function flowTips(){const l=currentLevel,tips=new Map();if(!l)return tips;
- const blocked=new Set([...(l.walls||[]),...l.sources,...l.targets,...(l.fixedPortals||[])].map(p=>Engine.indexOf(p.x,p.y,l.cols)));
+ const blocked=new Set([...(l.walls||[]),...l.sources,...l.targets,...(l.fixedPortals||[]),...(l.valves||[])].map(p=>Engine.indexOf(p.x,p.y,l.cols)));
  let res;try{res=Engine.simulate(l,placements)}catch(e){return tips}
  for(const r of res.routes)for(const seg of r.path){if(!["source","pipe","portal-exit"].includes(seg.kind))continue;
   const outs=seg.type==="splitter"&&seg.outputs?seg.outputs:(seg.exit!=null?[seg.exit]:[]);
@@ -196,16 +196,21 @@ function tipHTML(t){return `<svg class="flow-tip" viewBox="0 0 100 100" aria-hid
 // Messpunkt (V2.19.0): Rautenrahmen in der Farbe der Leitung, die durch das Feld laufen muss; leuchtet, sobald sie es tut.
 function checkpointHTML(cp,route){const hit=!!(lastResult&&lastResult.routes.some(r=>r.id===cp.id&&r.path.some(g=>g.index===Engine.indexOf(cp.x,cp.y,currentLevel.cols))));
  return `<svg class="cp-mark${hit?" hit":""}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6L94 50L50 94L6 50Z"/><text x="50" y="${route?84:60}" text-anchor="middle">${esc(cp.id)}</text></svg>`}
+// Ventil (V2.22.0): festes Rohrstück in der Farbe seiner Leitung, Pfeil zeigt die einzige erlaubte Durchflussrichtung.
+const DIR_WORD=["Norden","Osten","Süden","Westen"];
+function valveHTML(v,route){const active=!!(route&&lastResult&&lastResult.ok),c=v.color;
+ return `<svg class="pipe-svg valve-svg${active?" flowing":""}" viewBox="0 0 100 100" aria-hidden="true" style="--flow:${c}">${pipeBasePath("straight",(v.dir+1)%2,0,active)}<g transform="rotate(${v.dir*90} 50 50)"><path d="M50 3L67 23H33Z" fill="${c}" stroke="#06121f" stroke-width="3" stroke-linejoin="round"/></g><rect x="30" y="30" width="40" height="40" rx="10" fill="#0b1c30" stroke="${c}" stroke-width="5"/><path d="M38 38L62 62M62 38L38 62" stroke="${c}" stroke-width="3" opacity=".35"/><text x="50" y="58" text-anchor="middle" font-size="22" font-weight="900" fill="${c}">${esc(v.id)}</text></svg>`}
 function boardHTML(){
  const l=currentLevel,wallSet=new Set((l.walls||[]).map(w=>Engine.indexOf(w.x,w.y,l.cols))),sourceAt=new Map(l.sources.map(s=>[Engine.indexOf(s.x,s.y,l.cols),s])),targetAt=new Map(l.targets.map(t=>[Engine.indexOf(t.x,t.y,l.cols),t]));
  let html="";const tips=flowTips();const fixedPortalAt=new Map((l.fixedPortals||[]).map(p=>[Engine.indexOf(p.x,p.y,l.cols),{type:"portal",rotation:0,pairId:p.pairId,fixed:true}]));
  const cpAt=new Map((l.checkpoints||[]).map(c=>[Engine.indexOf(c.x,c.y,l.cols),{...c,color:(l.sources.find(s=>s.id===c.id)||{}).color||"#ffffff"}]));
+ const valveAt=new Map((l.valves||[]).map(v=>[Engine.indexOf(v.x,v.y,l.cols),{...v,color:(l.sources.find(s=>s.id===v.id)||{}).color||"#ffffff"}]));
  for(let y=0;y<l.rows;y++)for(let x=0;x<l.cols;x++){const i=Engine.indexOf(x,y,l.cols),s=sourceAt.get(i),t=targetAt.get(i),piece=placements.get(i)||fixedPortalAt.get(i),wall=wallSet.has(i),route=routeSegment(i);
-   const cp=cpAt.get(i);
-   let cls="cell"+(cp?" checkpoint":"")+(wall?" wall":"")+(s?" source":"")+(t?" target":"")+(piece&&piece.fixed?" fixed-portal":"")+(selectedCell===i?" selected":"")+(route?" flowed":"");
-   let content=s?endpointHTML(s,true):t?endpointHTML(t,false):wall?WALL_SVG:piece?pipeHTML(piece,route,i):tips.has(i)?tipHTML(tips.get(i)):'<span class="cell-dot" aria-hidden="true"></span>';
+   const cp=cpAt.get(i),valve=valveAt.get(i);
+   let cls="cell"+(cp?" checkpoint":"")+(valve?" valve":"")+(wall?" wall":"")+(s?" source":"")+(t?" target":"")+(piece&&piece.fixed?" fixed-portal":"")+(selectedCell===i?" selected":"")+(route?" flowed":"");
+   let content=s?endpointHTML(s,true):t?endpointHTML(t,false):wall?WALL_SVG:valve?valveHTML(valve,route):piece?pipeHTML(piece,route,i):tips.has(i)?tipHTML(tips.get(i)):'<span class="cell-dot" aria-hidden="true"></span>';
    if(cp)content=checkpointHTML(cp,route)+content;
-   html+=`<button class="${cls}" data-cell="${i}"${s||t?` style="--endpoint:${(s||t).color}"`:cp?` style="--cp:${cp.color}"`:""} aria-label="${cp?`Messpunkt ${cp.id}, `:""}${s?`Quelle ${s.id}, Richtung ${dirLabel(s.out)}`:t?`Senke ${t.label||t.id}, Eingang ${dirLabel(t.entry)}`:wall?"Hindernis":piece?`${Engine.PIECES[piece.type].label}, ${piece.rotation*90} Grad${piece.type==="portal"?`, ${piece.fixed?"festes ":""}Portal ${pairLabel(piece.pairId)}`:""}`:tips.has(i)?`Freies Feld, hier fließt Strom nach ${["Norden","Osten","Süden","Westen"][tips.get(i).dir]} weiter`:"Freies Feld"}">${content}</button>`;
+   html+=`<button class="${cls}" data-cell="${i}"${s||t?` style="--endpoint:${(s||t).color}"`:cp?` style="--cp:${cp.color}"`:valve?` style="--valve:${valve.color}"`:""} aria-label="${cp?`Messpunkt ${cp.id}, `:""}${valve?`Ventil ${valve.id}, Durchfluss nur nach ${DIR_WORD[valve.dir]}`:s?`Quelle ${s.id}, Richtung ${dirLabel(s.out)}`:t?`Senke ${t.label||t.id}, Eingang ${dirLabel(t.entry)}`:wall?"Hindernis":piece?`${Engine.PIECES[piece.type].label}, ${piece.rotation*90} Grad${piece.type==="portal"?`, ${piece.fixed?"festes ":""}Portal ${pairLabel(piece.pairId)}`:""}`:tips.has(i)?`Freies Feld, hier fließt Strom nach ${["Norden","Osten","Süden","Westen"][tips.get(i).dir]} weiter`:"Freies Feld"}">${content}</button>`;
  }
  return html;
 }
@@ -328,8 +333,8 @@ function bindGame(){
 function refreshGame(){const old=$("#board");if(!old)return;old.innerHTML=boardHTML();old.querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));document.querySelectorAll("[data-piece]").forEach(b=>{b.classList.toggle("active",b.dataset.piece===selectedType);const isErase=b.dataset.piece==="erase";const left=isErase?null:inventoryRemaining(b.dataset.piece);b.disabled=isErase?false:left===0;const count=b.querySelector("[data-count]");if(count)count.textContent=`${left}/${currentLevel.inventory[b.dataset.piece]||0}`;});const inv=$("#inventorySummary");if(inv)inv.textContent=inventorySummary();const sel=$("#selectedLabel");if(sel)sel.textContent=selectedType==="erase"?"Entfernen":Engine.PIECES[selectedType].label;$("#rotationLabel").textContent=(rotation*90)+"°";const autoBtn=$("#autoConnectBtn");if(autoBtn){autoBtn.textContent=`Auto ${saveData.settings.autoConnect?"an":"aus"}`;autoBtn.classList.toggle("on",!!saveData.settings.autoConnect);autoBtn.setAttribute("aria-pressed",String(!!saveData.settings.autoConnect));}refreshFlowState()}
 function tapCell(index){
  const x=index%currentLevel.cols,y=Math.floor(index/currentLevel.cols);
- const isFixed=currentLevel.sources.some(s=>s.x===x&&s.y===y)||currentLevel.targets.some(t=>t.x===x&&t.y===y)||(currentLevel.walls||[]).some(w=>w.x===x&&w.y===y)||(currentLevel.fixedPortals||[]).some(p=>p.x===x&&p.y===y);
- if(isFixed){setFeedback("Feld belegt.","Quelle, Senke, Hindernisse und feste Portale lassen sich nicht ändern.");return}
+ const isFixed=currentLevel.sources.some(s=>s.x===x&&s.y===y)||currentLevel.targets.some(t=>t.x===x&&t.y===y)||(currentLevel.walls||[]).some(w=>w.x===x&&w.y===y)||(currentLevel.fixedPortals||[]).some(p=>p.x===x&&p.y===y)||(currentLevel.valves||[]).some(v=>v.x===x&&v.y===y);
+ if(isFixed){setFeedback("Feld belegt.","Quelle, Senke, Hindernisse, feste Portale und Ventile lassen sich nicht ändern.");return}
  const prior=placements.get(index);
  if(prior&&prior.type==="portal"&&selectedType==="portal"){repairPortal(index);return}
  if(prior){pushHistory();tactile(selectedType==="erase"?"tap":"rotate");if(selectedType==="erase"){placements.delete(index);selectedCell=null;setFeedback("Rohr entfernt.","Das Feld ist wieder frei.");}else{prior.rotation=(prior.rotation+1)%4;selectedCell=index;rotation=prior.rotation;setFeedback("Rohr gedreht.",`Neue Ausrichtung: ${rotation*90}°.`);}lastResult=null;refreshGame();return}

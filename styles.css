@@ -335,3 +335,5 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 @media(max-width:360px){.gs-dock .gs-rotate{flex:0 0 50px!important;width:50px!important}.gs .gs-dock .piece-btn{padding:0 1px}.gs-dock .gs-tile-label{font-size:9px}}
 @media(max-width:360px){.gs-dock.crowded{gap:3px}}
 @media(max-width:360px){.gs-dock.crowded{gap:2px}.gs-dock.crowded .gs-rotate{flex:0 0 44px!important;width:44px!important}.gs-dock.crowded .gs-tile-label{font-size:8.5px;letter-spacing:0}}
+/* Ventil (V2.22.0): festes Feld, getönt in der Farbe seiner Leitung */
+.gs .board .cell.valve{border-color:color-mix(in srgb,var(--valve),transparent 50%);background:color-mix(in srgb,var(--valve),#0b1828 90%)}

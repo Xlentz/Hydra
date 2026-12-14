@@ -1,5 +1,5 @@
 // Solver: zählt alle Lösungen eines Levels per Tiefensuche (Mehrfarben möglich).
-// Unterstützt: Gerade, Bogen, feste Portale, Splitter, Kreuzung (V2.19.0), Messpunkte.
+// Unterstützt: Gerade, Bogen, feste Portale, Splitter, Kreuzung (V2.19.0), Messpunkte, Ventile (V2.22.0).
 // Nicht unterstützt (liefert unsupported): vom Spieler gesetzte Portale. Die Weiche gibt es seit V2.21.0 nicht mehr.
 //
 // Modell (entspricht src/engine.js):
@@ -11,6 +11,8 @@
 // - Kreuzung: zwei getrennte Durchgänge (Nord–Süd, West–Ost); jeder Durchgang wird höchstens einmal benutzt, auch von
 //   verschiedenen Farben. Eine Kreuzung mit nur einem benutzten Durchgang ist eine eigene Lösung (wie eine Gerade).
 // - Messpunkte (V2.19.0): Die Leitung der Farbe des Messpunkts muss durch dessen Feld laufen (Prüfung je fertigem Brett).
+// - Ventile (V2.22.0): festes Feld; nur die Leitung seiner Kennung darf hindurch, nur in Pfeilrichtung, höchstens einmal.
+//   Die Nutzung ist keine Pflicht.
 // - Gezählt werden nur Teile auf den Flusswegen; übrige Inventarteile bleiben ungenutzt.
 const path = require('path');
 const root = path.join(__dirname, '..');
@@ -45,6 +47,8 @@ function enumerate(level, opts = {}) {
   const srcAt = new Map(level.sources.map(s => [s.y * cols + s.x, s]));
   const tgtAt = new Map(level.targets.map(t => [t.y * cols + t.x, t]));
   const fixed = new Map((level.fixedPortals || []).map(p => [p.y * cols + p.x, p.pairId]));
+  const valveAt = new Map((level.valves || []).map(v => [v.y * cols + v.x, v]));
+  const valveUsed = new Set();
   const mate = new Map();
   for (const [i, id] of fixed) for (const [j, id2] of fixed) if (i !== j && id === id2) mate.set(i, j);
   const left = { straight: inv.straight || 0, elbow: inv.elbow || 0, splitter: inv.splitter || 0, cross: inv.cross || 0 };
@@ -98,6 +102,12 @@ function enumerate(level, opts = {}) {
       const t = tgtAt.get(i);
       if (t.id !== s.id || t.entry !== (out + 2) % 4 || reached.has(i)) return;
       reached.add(i); cont(s, si, pending); reached.delete(i);
+      return;
+    }
+    if (valveAt.has(i)) {
+      const v = valveAt.get(i);
+      if (v.id !== s.id || v.dir !== out || valveUsed.has(i)) return;
+      valveUsed.add(i); via(i, s.id, 1); walk(x, y, out, s, si, pending); via(i, s.id, -1); valveUsed.delete(i);
       return;
     }
     if (fixed.has(i)) {

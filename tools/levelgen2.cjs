@@ -7,6 +7,8 @@
 // 4. Ergebnis wird mit der Engine geprüft (verify) und bewertet.
 // V2.19.0: spec.crosses = Anzahl Kreuzungen (ein Weg quert eine vorhandene Gerade senkrecht; die Gerade wird zur Kreuzung),
 //          spec.checkpoints = Anzahl Messpunkte (Felder der Referenz, die die meisten Alternativen ausschließen).
+// V2.22.0: spec.valves = Anzahl Ventile (eine Gerade der Referenz wird zum festen Ventil ihrer Farbe in Flussrichtung;
+//          gewählt wird die Gerade, die die Lösungsanzahl am stärksten senkt).
 // Modul: generate(spec, seed) -> Level-Objekt (ohne Texte) oder null.
 const { enumerate, verify } = require('./solver.cjs');
 const E = global.HydraEngine;
@@ -142,6 +144,14 @@ function build(spec, rnd) {
   return { level, used };
 }
 
+// Ersetzt die Gerade auf dem Feld des Ventils durch das Ventil (Lösung und Inventar werden angepasst).
+function withValve(level, v) {
+  const solution = level.solution.filter(p => !(p.x === v.x && p.y === v.y));
+  const inventory = { ...level.inventory, straight: (level.inventory.straight || 0) - 1 };
+  if (!inventory.straight) delete inventory.straight;
+  return { ...level, solution, inventory, valves: [...(level.valves || []), v] };
+}
+
 function refSig(level) {
   return level.solution.map(p => {
     const i = p.y * level.cols + p.x;
@@ -161,6 +171,25 @@ function generate(spec, seed) {
   }
   if (!b) return null;
   const { level, used } = b;
+  if (spec.valves) {
+    level.valves = [];
+    for (let k = 0; k < spec.valves; k++) {
+      const run = E.simulate(level, E.solutionMap(level));
+      const cands = [];
+      for (const r of run.routes) for (const g of r.path) if (g.kind === 'pipe' && g.type === 'straight') cands.push({ i: g.index, id: r.id, dir: g.exit });
+      let bestV = null;
+      for (const c of cands) {
+        const x = c.i % level.cols, y = Math.floor(c.i / level.cols);
+        const trial = withValve(level, { x, y, id: c.id, dir: c.dir });
+        const n = enumerate(trial, { cap: 400, maxNodes: spec.maxNodes || 1.5e6 }).count;
+        if (!bestV || n < bestV.n || (n === bestV.n && rnd() < 0.5)) bestV = { n, v: { x, y, id: c.id, dir: c.dir } };
+      }
+      if (!bestV) return null;
+      Object.assign(level, withValve(level, bestV.v));
+      used.set(bestV.v.y * level.cols + bestV.v.x, 'valve');
+    }
+    if (!verify(level, level.solution)) return null;
+  }
   const sig = refSig(level);
   const par = level.solution.length;
   const freeCells = cols => { const a = []; for (let i = 0; i < level.cols * level.rows; i++) if (!used.has(i)) a.push(i); return a; };
@@ -226,6 +255,7 @@ function render(l) {
   for (const p of l.fixedPortals || []) g[p.y][p.x] = p.pairId.slice(2);
   for (const p of l.solution) g[p.y][p.x] = p.type === 'straight' ? (p.rotation % 2 ? '|' : '-') : p.type === 'elbow' ? ['└', '┌', '┐', '┘'][p.rotation] : p.type === 'splitter' ? 'S' : p.type === 'cross' ? '+' : 'W';
   for (const c of l.checkpoints || []) g[c.y][c.x] = '◇';
+  for (const v of l.valves || []) g[v.y][v.x] = '↑→↓←'[v.dir];
   return g.map(r => r.join(' ')).join('\n');
 }
 

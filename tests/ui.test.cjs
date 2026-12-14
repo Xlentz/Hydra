@@ -9,5 +9,7 @@ console.log('PASS: Entfernen löscht das Bauteil und gibt Inventar über placeme
 console.log('PASS: Rohrformen nutzen denselben Metall-, Schatten- und Highlight-Renderer.');
 
 assert.doesNotMatch(app, /switchVerified(?!Branches)|resetSwitchVerification|findSwitch|phaseBranch|switchChallenge/, 'Weichenlogik ist aus der App entfernt (V2.21.0)');
-assert.doesNotMatch(app, /valve|Ventil/, 'Ventil darf nicht mehr in der aktiven App vorkommen');
-console.log('PASS: Weiche und Ventil sind aus der App entfernt.');
+// Das frühere setzbare Ventil-Bauteil bleibt entfernt. Seit V2.22.0 gibt es das Ventil als festes Feld (level.valves).
+assert.doesNotMatch(app, /valve:\{|data-piece="valve"|PIECES\.valve/, 'Ventil darf kein setzbares Bauteil sein');
+assert.match(app, /function valveHTML\(/, 'festes Ventil (V2.22.0) wird gezeichnet');
+console.log('PASS: Weiche entfernt; Ventil nur als festes Feld, nicht als Bauteil.');

@@ -1,4 +1,4 @@
-# Roadmap und offene Punkte (Stand V2.19.0)
+# Roadmap und offene Punkte (Stand V2.22.0)
 
 ## Empfohlene Reihenfolge
 1. ~~**Abnahme Level 21–150**~~ Stand 14.12.2026: Projektinhaber hat 140 Missionen gelöst (Einfach 46/46, Mittel 40/40, Schwer 51/65, Experte 3/49), keine besonderen Auffälligkeiten. Rückmeldungen zu einzelnen Leveln weiterhin willkommen.
@@ -14,6 +14,8 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 - **Level 16** hat 16 Lösungen (Levelcheck-Warnung). Entscheidung Projektinhaber (14.12.2026): bleibt so.
 - **Neue Mechaniken (14.12.2026):** V2.19.0: Weiche in allen 48 Leveln durch Splitter ersetzt; neu Kreuzung und Messpunkt mit 6 Einführungsleveln (201–206, Einfach 47–52) als Entwurf. Einführungslevel auf dem iPhone abgenommen (14.12.2026): Kreuzung und Messpunkt verständlich, Schwierigkeit von Einfach 52 passt. **Offen:** Erweiterung 3 (etwa 30 Level Mittel/Schwer/Experte mit Kreuzung und Messpunkt). Später ggf. Ventil, Zusammenführung.
 - **Erweiterung 3 · Knotenpunkte (V2.20.0):** 30 Level 207–236 mit Kreuzung und Messpunkt (Mittel 41–50, Schwer 66–75, Experte 50–59). Stichproben auf dem iPhone (Mittel 46/49, Schwer 69/73, Experte 55/58) vom Projektinhaber freigegeben (14.12.2026).
+- **Ventil und Erweiterung 4 (V2.22.0, Nachtauftrag 14./15.12.2026):** neue Mechanik Ventil (festes Feld, nur die eigene Farbe, nur in Pfeilrichtung) und 20 Level 237–256 (je 5 in Einfach 53–57, Mittel 51–55, Schwer 76–80, Experte 60–64). **Offen:** Abnahme auf dem iPhone (Verständlichkeit des Ventils, Schwierigkeit).
+- **Konzepte für Spielmodi (15.12.2026):** `docs/KONZEPTE-ERWEITERUNG.md` – Tagesschicht, Störfall, Konstrukteur. **Offen:** Entscheidung des Projektinhabers.
 - **Weichenlogik entfernen:** erledigt in V2.21.0 (Engine, Oberfläche, Solver, Generator, Tests; Fixture und `tools/weiche-zu-splitter.cjs` gelöscht).
 - **Hinweis 3** beschreibt bei den generierten Leveln den vollständigen Weg der ersten Farbe – bewusst sehr deutlich, kostet aber einen Stern.
 - **Speicher und Ladezeit:** `src/levels.js` und die Einzeldatei wachsen mit jedem Level (Größen mit 200 Leveln im Testprotokoll V2.15.0). Auf dem iPhone nicht gemessen.

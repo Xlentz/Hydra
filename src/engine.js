@@ -75,6 +75,15 @@
         if (!(level.sources || []).some(s => s.id === c.id)) errors.push("Ein Messpunkt verweist auf eine unbekannte Quelle.");
       });
     }
+    // V2.22.0: Ventile – feste Felder, die nur die Leitung ihrer Kennung durchlassen, und nur in Pfeilrichtung (dir).
+    if (level.valves !== undefined) {
+      if (!Array.isArray(level.valves)) errors.push("valves muss eine Liste sein.");
+      else level.valves.forEach(v => {
+        add("Ventil", v);
+        if (![0,1,2,3].includes(v.dir)) errors.push("Ein Ventil hat keine gültige Durchflussrichtung.");
+        if (!(level.sources || []).some(s => s.id === v.id)) errors.push("Ein Ventil verweist auf eine unbekannte Quelle.");
+      });
+    }
     if (level.fixedPortals !== undefined) {
       if (!Array.isArray(level.fixedPortals)) errors.push("fixedPortals muss eine Liste sein.");
       else {
@@ -116,6 +125,7 @@
     for(const s of level.sources) fixedAt.set(indexOf(s.x,s.y,cols),{kind:"source",data:s});
     for(const t of level.targets) fixedAt.set(indexOf(t.x,t.y,cols),{kind:"target",data:t});
     for(const w of level.walls||[]) fixedAt.set(indexOf(w.x,w.y,cols),{kind:"wall",data:w});
+    for(const v of level.valves||[]) fixedAt.set(indexOf(v.x,v.y,cols),{kind:"valve",data:v});
     const inventoryUsed=Object.fromEntries(Object.keys(PIECES).map(type=>[type,0]));
     for (const [idx, piece] of placeMap) {
       if (!piece || !PIECES[piece.type]) errors.push(`Unbekanntes Bauteil auf Feld ${idx}.`);
@@ -125,7 +135,7 @@
       const limit = level.inventory[type] || 0;
       if (inventoryUsed[type] > limit) errors.push(`Bauteil-Limit überschritten: ${PIECES[type].label} (${inventoryUsed[type]}/${limit}).`);
     }
-    for (const [idx] of placeMap) if (fixedAt.has(idx)) errors.push(`Feld ${idx} ist durch Quelle, Senke oder Hindernis belegt.`);
+    for (const [idx] of placeMap) if (fixedAt.has(idx)) errors.push(`Feld ${idx} ist durch Quelle, Senke, Hindernis oder Ventil belegt.`);
     if (Array.isArray(level.fixedPortals) && level.fixedPortals.length) {
       const fixedIdx = new Set(level.fixedPortals.map(p => indexOf(p.x, p.y, cols)));
       for (const [idx] of placeMap) if (fixedIdx.has(idx)) errors.push(`Feld ${idx} ist durch ein festes Portal belegt.`);
@@ -158,6 +168,13 @@
           const fixed=fixedAt.get(idx);
           if(fixed?.kind==="wall")return {ok:false,reason:"Der Fluss trifft auf ein Hindernis.",path:localPath};
           if(fixed?.kind==="source")return {ok:false,reason:"Der Fluss trifft auf eine andere Quelle.",path:localPath};
+          if(fixed?.kind==="valve"){
+            const v=fixed.data,entry=OPP(out);
+            if(v.id!==source.id)return {ok:false,reason:`Das Ventil ${v.id} sperrt die Leitung ${source.id} – es lässt nur Leitung ${v.id} durch.`,path:localPath};
+            if(v.dir!==out)return {ok:false,reason:`Das Ventil ${v.id} lässt Strom nur in Pfeilrichtung durch.`,path:localPath};
+            localPath.push({x,y,index:idx,kind:"pipe",type:"valve",rotation:(v.dir+1)%2,entry,exit:out,id:source.id,color:source.color});
+            continue;
+          }
           if(fixed?.kind==="target"){
             const t=fixed.data,entry=OPP(out);localPath.push({x,y,index:idx,kind:"target",entry,exit:null,id:t.id,color:source.color});
             if(t.id!==source.id)return {ok:false,reason:"Der Fluss erreicht die falsche Senke.",path:localPath};
@@ -239,6 +256,7 @@
     for (const source of level.sources || []) fixed.set(indexOf(source.x,source.y,level.cols), {kind:"source", ports:[source.out]});
     for (const target of level.targets || []) fixed.set(indexOf(target.x,target.y,level.cols), {kind:"target", ports:[target.entry]});
     for (const wall of level.walls || []) fixed.set(indexOf(wall.x,wall.y,level.cols), {kind:"wall", ports:[]});
+    for (const v of level.valves || []) fixed.set(indexOf(v.x,v.y,level.cols), {kind:"valve", ports:[v.dir, OPP(v.dir)]});
 
     const required = [];
     for (let direction=0; direction<4; direction++) {

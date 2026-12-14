@@ -96,6 +96,7 @@ function trace(level, src) {
   const at = new Map(level.solution.map(p => [p.y * level.cols + p.x, p]));
   const tg = new Map(level.targets.map(t => [t.y * level.cols + t.x, t]));
   const fp = new Map((level.fixedPortals || []).map(p => [p.y * level.cols + p.x, p]));
+  const vv = new Set((level.valves || []).map(v => v.y * level.cols + v.x));
   function walk(x, y, dir) {
     // Jeder Schritt zählt in der Richtung, in der er gegangen wird (auch der Schritt in Bogen, Gabel, Portal oder Senke).
     const segs = []; let run = { dir, n: 0 };
@@ -108,6 +109,7 @@ function trace(level, src) {
         const p = fp.get(i), m = level.fixedPortals.find(q => q.pairId === p.pairId && (q.x !== p.x || q.y !== p.y));
         x = m.x; y = m.y; run = { dir, n: 0 }; continue;
       }
+      if (vv.has(i)) { segs.push(run); segs.push({ valve: true }); run = { dir, n: 0 }; continue; }
       const p = at.get(i); if (!p) return segs;
       const entry = (dir + 2) % 4;
       if (p.type === 'straight') continue;
@@ -131,6 +133,7 @@ function fmtSegs(segs) {
     if (s.end) out.push('zur Senke');
     else if (s.portal) out.push('durch das Portal');
     else if (s.cross) out.push('über die Kreuzung');
+    else if (s.valve) out.push('durch das Ventil');
     else if (s.fork) {
       out.push(`Splitter – geradeaus: ${fmtSegs(s.straight)}; Abzweig: ${fmtSegs(s.turn)}`);
     } else if (s.n) out.push(`${s.n}× ${DIRN[s.dir]}`);
@@ -162,6 +165,7 @@ function texts(level, meta) {
   const splitters = level.solution.filter(p => p.type === 'splitter').length;
   const portals = (level.fixedPortals || []).length / 2;
   const crosses = level.solution.filter(p => p.type === 'cross').length, cps = (level.checkpoints || []).length;
+  const valves = (level.valves || []).length;
   const parts = [];
   // Beschreibung
   const per = colors.map(id => `${FARBE[id]} ${nT(id) > 1 ? `versorgt ${ZAHL[nT(id)]} Senken gleichzeitig` : 'erreicht eine Senke'}`);
@@ -170,6 +174,7 @@ function texts(level, meta) {
   if (portals) parts.push(portals === 1 ? 'Ein festes Portalpaar verbindet zwei entfernte Felder.' : `${ZAHL[portals][0].toUpperCase() + ZAHL[portals].slice(1)} feste Portalpaare verbinden entfernte Felder.`);
   if (crosses) parts.push(crosses === 1 ? 'An einer Kreuzung queren sich zwei Leitungen.' : `An ${ZAHL[crosses]} Kreuzungen queren sich Leitungen.`);
   if (cps) parts.push(cps === 1 ? 'Ein Messpunkt muss durchlaufen werden.' : `${ZAHL[cps][0].toUpperCase() + ZAHL[cps].slice(1)} Messpunkte müssen durchlaufen werden.`);
+  if (valves) parts.push(valves === 1 ? 'Ein Ventil lässt nur seine Farbe durch, und nur in Pfeilrichtung.' : `${ZAHL[valves][0].toUpperCase() + ZAHL[valves].slice(1)} Ventile lassen nur ihre Farbe durch, und nur in Pfeilrichtung.`);
   if (colors.length > 1) parts.push(portals ? 'Die Leitungen dürfen sich kein Rohr und kein Portal teilen.' : crosses ? 'Außer an Kreuzungen dürfen sich die Leitungen kein Rohr teilen.' : 'Die Leitungen dürfen sich kein Rohr teilen.');
   const description = parts.join(' ');
   // Hinweise
@@ -178,6 +183,7 @@ function texts(level, meta) {
   if (portals) general.push('Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist.');
   if (crosses) general.push('Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung.');
   if (cps) general.push('Ein Messpunkt (Raute) muss von der Leitung seiner Farbe durchlaufen werden.');
+  if (valves) general.push('Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt.');
   if (!general.length) general.push('Zähle die Bögen im Inventar: Jeder Bogen ist eine Richtungsänderung, und alle werden gebraucht.');
   if (colors.length > 1) general.push('Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.');
   const tr = level.sources.map(s => ({ id: s.id, segs: trace(level, s) }));

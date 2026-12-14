@@ -2,6 +2,7 @@
 //   Erweiterung 1 (V2.13.0): IDs 151–174, Mittel und Schwer, Paket pack-10.
 //   Erweiterung 2 (V2.15.0): IDs 175–200, Einfach und Experte, Paket pack-11.
 //   Erweiterung 3 (V2.19.0): ab ID 201, neue Mechaniken Kreuzung und Messpunkt, Paket pack-12 (zuerst 201–206 Einführung).
+//   Erweiterung 4 (V2.22.0): IDs 237–256, neue Mechanik Ventil, je 5 Level pro Stufe, Paket pack-13.
 // Hilfswerkzeug, nicht Teil des Builds.
 //   node tools/expansion.cjs gen <cacheDir> [id …]        erzeugt je ID Kandidaten mit genau 1 Lösung im Kennzahl-Band der Stufe
 //   node tools/expansion.cjs show <cacheDir> <id>         zeigt die Kandidaten als Text
@@ -17,7 +18,8 @@ const BAND = { Einfach: [1, 4], Mittel: [4, 6.5], Schwer: [6.5, 8], Experte: [8,
 const PACKS = {
   10: { file: 'pack-10-erweiterung-1.json', title: 'Erweiterung 1 · Netzverbund', sector: 'Netzverbund', from: 151, to: 174 },
   11: { file: 'pack-11-erweiterung-2.json', title: 'Erweiterung 2 · Leitstand', sector: 'Leitstand', from: 175, to: 200 },
-  12: { file: 'pack-12-erweiterung-3.json', title: 'Erweiterung 3 · Knotenpunkte', sector: 'Knotenpunkt', from: 201, to: 236 }
+  12: { file: 'pack-12-erweiterung-3.json', title: 'Erweiterung 3 · Knotenpunkte', sector: 'Knotenpunkt', from: 201, to: 236 },
+  13: { file: 'pack-13-erweiterung-4.json', title: 'Erweiterung 4 · Ventile', sector: 'Ventilstation', from: 237, to: 256 }
 };
 // Stufe, Brett, Farben (forks = Splitter; switch = Weichenprüfung, nur in den historischen Einträgen bis 197), Portalpaare, Teilezahl (min–max),
 // optional weitere Vorgaben für den Generator (crosses = Kreuzungen, checkpoints = Messpunkte, len)
@@ -113,7 +115,28 @@ const SLOTS = {
   233: [X, 8, 8, [C('A', { forks: 2 }), C('B')], 0, [18, 32], { crosses: 1 }],
   234: [X, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 0, [18, 32], { checkpoints: 2 }],
   235: [X, 8, 8, [C('A'), C('B'), C('C')], 2, [14, 32], { crosses: 2 }],
-  236: [X, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 0, [18, 32], { crosses: 2, checkpoints: 1 }]
+  236: [X, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 0, [18, 32], { crosses: 2, checkpoints: 1 }],
+  // Erweiterung 4 (Ventil): Einfach 237–241 (Einführung), Mittel 242–246, Schwer 247–251, Experte 252–256
+  237: [E, 5, 5, [C('A')], 0, [6, 12], { valves: 1, len: [5, 9] }],
+  238: [E, 6, 6, [C('A'), C('B')], 0, [8, 14], { valves: 1 }],
+  239: [E, 6, 6, [C('A'), C('B')], 0, [8, 14], { valves: 2 }],
+  240: [E, 6, 6, [C('A', { forks: 1 })], 0, [7, 14], { valves: 1 }],
+  241: [E, 6, 6, [C('A'), C('B')], 0, [8, 14], { valves: 1, crosses: 1 }],
+  242: [M, 7, 7, [C('A'), C('B'), C('C')], 0, [10, 20], { valves: 1 }],
+  243: [M, 7, 7, [C('A', { forks: 1 }), C('B')], 0, [10, 20], { valves: 1 }],
+  244: [M, 7, 7, [C('A'), C('B')], 1, [10, 20], { valves: 1 }],
+  245: [M, 7, 7, [C('A'), C('B')], 0, [10, 20], { valves: 2, checkpoints: 1, len: [3, 7] }],
+  246: [M, 7, 7, [C('A'), C('B')], 0, [10, 20], { valves: 2, crosses: 1 }],
+  247: [S, 7, 7, [C('A'), C('B'), C('C')], 0, [14, 26], { valves: 2 }],
+  248: [S, 7, 7, [C('A', { forks: 1 }), C('B')], 0, [14, 26], { valves: 2, crosses: 1 }],
+  249: [S, 7, 7, [C('A'), C('B'), C('C')], 0, [14, 26], { valves: 1, crosses: 1 }],
+  250: [S, 7, 7, [C('A', { forks: 1 }), C('B')], 1, [14, 26], { valves: 1 }],
+  251: [S, 7, 7, [C('A'), C('B'), C('C')], 0, [14, 26], { valves: 2, crosses: 1, checkpoints: 1 }],
+  252: [X, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 0, [18, 32], { valves: 2 }],
+  253: [X, 8, 8, [C('A'), C('B'), C('C')], 0, [18, 32], { valves: 2, crosses: 2 }],
+  254: [X, 8, 8, [C('A', { forks: 1 }), C('B', { forks: 1 })], 0, [18, 32], { valves: 2 }],
+  255: [X, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 1, [18, 32], { valves: 2 }],
+  256: [X, 8, 8, [C('A', { forks: 1 }), C('B'), C('C')], 0, [18, 32], { valves: 3, crosses: 1 }]
 };
 function gen(id, tries = Number(process.env.TRIES) || 300, keep = 3) {
   const [tier, cols, rows, colors, portals, parts, extra = {}] = SLOTS[id], band = BAND[tier];
@@ -138,7 +161,8 @@ function gen(id, tries = Number(process.env.TRIES) || 300, keep = 3) {
 const PICK = {151: 0, 152: 0, 153: 0, 154: 0, 155: 0, 156: 0, 157: 0, 158: 0, 159: 0, 160: 0, 161: 0, 162: 0, 163: 0, 164: 0, 165: 0, 166: 0, 167: 0, 168: 0, 169: 0, 170: 0, 171: 0, 172: 0, 173: 0, 174: 0,
   175: 0, 176: 0, 177: 0, 178: 0, 179: 0, 180: 0, 181: 0, 182: 0, 183: 0, 184: 0, 185: 0, 186: 0, 187: 0, 188: 0, 189: 0, 190: 0, 191: 0, 192: 0, 193: 0, 194: 0, 195: 0, 196: 0, 197: 0, 198: 0, 199: 0, 200: 0,
   201: 0, 202: 2, 203: 0, 204: 2, 205: 2, 206: 0,
-  207: 0, 208: 0, 209: 2, 210: 1, 211: 0, 212: 1, 213: 0, 214: 1, 215: 0, 216: 0, 217: 0, 222: 0, 227: 0, 228: 0, 229: 0, 232: 1, 218: 0, 219: 0, 220: 0, 221: 0, 223: 0, 224: 0, 225: 0, 226: 0, 235: 0, 230: 0, 231: 0, 233: 1, 234: 0, 236: 0};
+  207: 0, 208: 0, 209: 2, 210: 1, 211: 0, 212: 1, 213: 0, 214: 1, 215: 0, 216: 0, 217: 0, 222: 0, 227: 0, 228: 0, 229: 0, 232: 1, 218: 0, 219: 0, 220: 0, 221: 0, 223: 0, 224: 0, 225: 0, 226: 0, 235: 0, 230: 0, 231: 0, 233: 1, 234: 0, 236: 0,
+  237: 1, 238: 0, 239: 0, 240: 0, 241: 0, 242: 0, 243: 0, 244: 0, 245: 0, 246: 0, 247: 0, 248: 2, 249: 0, 250: 0, 251: 1, 252: 0, 253: 0, 254: 0, 255: 1, 256: 0};
 const T = {
   151: ["Die Schleife unten", "Orange erreicht seine Senke nicht direkt, sondern läuft eine Schleife eine Reihe höher. Cyan nimmt den rechten Rand, Violett den linken."],
   152: ["Gegenläufig", "Violett läuft am linken Rand ganz nach unten, Orange nimmt die unterste Reihe in Gegenrichtung. Cyan bleibt oben in der Mitte."],
@@ -229,6 +253,29 @@ const T = {
   233: ["Kaskade über der Brücke", "Cyan steigt durch die Kreuzung auf und teilt sich zweimal hintereinander. Der zweite Splitter liegt im Abzweig des ersten; sein eigener Abzweig führt nach unten und zurück nach Osten über die Kreuzung. Violett braucht nur einen kurzen Haken unten links."],
   234: ["Messpunkte in zwei Farben", "Cyans Splitter sitzt direkt neben der Quelle. Geradeaus geht es über den Messpunkt am linken Rand nach unten, der Abzweig läuft weit nach Süden und unten herum. Orange holt seinen Messpunkt gleich neben Cyans Quelle, Violett läuft die oberste Reihe entlang."],
   236: ["Knotenpunkt mit Prüfstelle", "Cyan läuft senkrecht nach unten, quert dabei Violett und teilt sich dann. Der Abzweig holt rechts den Messpunkt und kehrt über die zweite Kreuzung nach Westen zurück. Violett läuft am rechten Rand hinunter, Orange links herum."],
+  // Erweiterung 4 (Ventil). 237: [Titel, Hinweis 2, Beschreibung, Hinweis 1]
+  237: ["Das erste Ventil", "Cyan läuft zuerst nach Norden an den oberen Rand und dann nach Osten, bis es von oben in das Ventil fließen kann.",
+    "Neues Feld: das Ventil. Es ist ein festes Rohrstück in der Farbe seiner Leitung; der Pfeil zeigt die einzige erlaubte Durchflussrichtung. Bringe Cyan durch das Ventil zur Senke.",
+    "Ein Ventil lässt nur die Leitung seiner Farbe durch, und nur in Pfeilrichtung. Es lässt sich weder drehen noch überbauen."],
+  238: ["Gesperrt für Cyan", "Das Ventil in der obersten Reihe gehört Violett. Violett läuft am linken Rand hinauf und von Westen hindurch; Cyan biegt darunter nach Süden ab."],
+  239: ["Je ein Ventil", "Violett läuft nach Westen durch sein Ventil bis an den linken Rand und biegt dann nach oben zurück zur Senke. Cyan fließt am linken Rand nach Süden durch sein Ventil."],
+  240: ["Teilung vor dem Ventil", "Der Splitter sitzt in der obersten Reihe. Sein gerader Ausgang führt an den linken Rand und dort durch das Ventil nach unten; der Abzweig fällt direkt nach Süden."],
+  241: ["Ventil vor der Brücke", "Violett läuft nach Westen durch sein Ventil und in kleinen Stufen nach unten durch die Kreuzung. Cyan nimmt den linken Rand und quert Violett dort waagerecht."],
+  242: ["Drei Farben, ein Ventil", "Cyan fließt zuerst nach unten und dann nach Westen durch sein Ventil, um seine Senke von links zu erreichen. Orange steigt daneben in einer Spalte auf, Violett biegt am rechten Rand nach oben."],
+  243: ["Umweg zum Ventil", "Cyans Splitter sitzt unter der Quelle. Geradeaus geht es nach Süden und in einem Haken von unten durch das Ventil, der Abzweig führt nach Osten. Violett braucht nur zwei Bögen."],
+  244: ["Sprung und Sperre", "Violett fließt nach Osten durch sein Ventil und umrundet seine eigene Senke. Cyan springt durch das Portal und fällt von oben in einer langen Geraden nach unten."],
+  245: ["Prüfstelle vor dem Ventil", "Cyan läuft gerade nach unten bis zum Messpunkt in der untersten Reihe und steigt am rechten Rand durch sein Ventil zur Senke auf. Violett macht einen Haken um die Sperre und kommt von Osten durch sein Ventil."],
+  246: ["Ventile über Kreuz", "Violett fließt am linken Rand nach Süden durch sein Ventil und quert unten nach Osten die Kreuzung. Cyan steigt senkrecht durch dieselbe Kreuzung und biegt dann nach Osten durch sein Ventil."],
+  247: ["Drei Kreise", "Cyan steigt durch sein Ventil auf und kehrt in einem Bogen von rechts zu seiner Senke zurück. Violett läuft nach oben und dann nach Westen durch sein Ventil. Orange umrundet seine eigene Quelle."],
+  248: ["Verteiler im Ventilnetz", "Cyan fließt nach Westen durch sein Ventil, steigt am linken Rand auf und läuft von Westen in den Splitter. Geradeaus geht es über die Kreuzung nach Osten, der Abzweig steigt in die obere linke Ecke. Violett steigt senkrecht durch die Kreuzung und sein Ventil auf."],
+  249: ["Kreisverkehr", "Cyan steigt durch die Kreuzung auf und läuft am rechten Rand hinunter. Violett kommt von unten und quert die Kreuzung nach Westen. Orange umrundet seine eigene Quelle und fließt am linken Rand nach Süden durch sein Ventil."],
+  250: ["Ventil hinter dem Sprung", "Cyan springt durch das Portal an den linken Rand, läuft unten nach Osten und in den Splitter. Geradeaus geht es am rechten Rand durch das Ventil nach oben, der Abzweig macht einen kleinen Haken nach oben. Violett schlängelt sich am linken Rand nach oben."],
+  251: ["Prüfstelle im Kreisel", "Orange läuft nach unten, quert die Kreuzung nach Osten, holt den Messpunkt am rechten Rand und kommt unten herum senkrecht durch dieselbe Kreuzung zu seiner Senke. Cyan und Violett steigen nach oben und fließen durch ihre Ventile am oberen Rand nach außen."],
+  252: ["Ventil vor dem Verteiler", "Cyan steigt auf und fließt von unten durch sein Ventil direkt in den Splitter. Geradeaus geht es über den oberen Rand nach rechts und hinunter, der Abzweig kehrt in die linke obere Ecke zurück. Orange macht einen Haken nach oben und fällt durch sein Ventil zur Senke; Violett läuft den unteren Rand entlang."],
+  253: ["Zwei Brücken, zwei Ventile", "Orange läuft nach Westen und senkrecht durch die erste Kreuzung, dann unten durch sein Ventil nach Osten über die zweite Kreuzung. Violett quert die erste Kreuzung nach Westen; Cyan quert die zweite nach Süden und kommt am rechten Rand durch sein Ventil zurück."],
+  254: ["Ventile im Verteilerstrang", "Cyan fließt von seiner Quelle nach Süden durch zwei Ventile; zwischen ihnen sitzt der Splitter. Geradeaus geht es hinunter und am unteren Rand nach Westen, der Abzweig führt nach Osten und hinab. Violett läuft am oberen und rechten Rand und teilt sich auf dem Rückweg nach Westen."],
+  255: ["Hin und zurück", "Cyan fließt nach Osten durch sein erstes Ventil und biegt nach unten in den Splitter. Geradeaus geht es nach unten und am linken Rand durch das zweite Ventil zurück nach oben; der Abzweig springt durch das Portal nach rechts unten. Violett nimmt den oberen Rand, Orange fällt senkrecht nach unten."],
+  256: ["Ventilstation", "Cyan läuft nach Süden über die Kreuzung in den Splitter. Geradeaus geht es nach Osten zur rechten Senke, der Abzweig kehrt nach Norden und Westen über dieselbe Kreuzung zurück. Violett und Orange umrunden ihre Quellen oben links und fallen durch ihre Ventile nach unten."],
 };
 function apply(dir, chapter) {
   // Veröffentlichte Erweiterungen 1 und 2 nicht neu schreiben: Ihre Level wurden in V2.19.0 von der Weiche auf Splitter
@@ -244,6 +291,7 @@ function apply(dir, chapter) {
       description: T[id][2] || gen.description, sources: l.sources, targets: l.targets, walls: l.walls };
     if (l.fixedPortals) out.fixedPortals = l.fixedPortals;
     if (l.checkpoints && l.checkpoints.length) out.checkpoints = l.checkpoints;
+    if (l.valves && l.valves.length) out.valves = l.valves;
     Object.assign(out, { par: l.solution.length, xp: 0, hints: [T[id][3] || gen.hints[0], T[id][1], T[id][4] || gen.hints[2]] });
     out.solution = l.solution; levels.push(out);
   }

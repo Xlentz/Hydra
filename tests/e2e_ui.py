@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.21.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.22.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -98,6 +98,13 @@ with sync_playwright() as p:
     check('Antippen mit Portal-Werkzeug koppelt um',lab()==['2','2','3','3'],lab())
     fixed=[pg.eval_on_selector(f'[data-cell="{i}"] text','e=>e.textContent') for i in (26,46)]
     check('Festes Paar bleibt beim Umkoppeln unverändert',fixed==['1','1'],fixed);pg.click('#exitGame')
+    # V2.22.0: Ventil (Level 237, Einfach 53): festes Feld mit Pfeil, nicht bebaubar, Referenz per UI gelöst
+    fresh(237);lv=pg.evaluate("HydraLevels.find(l=>l.id==237)");v=lv['valves'][0];vi=v['y']*lv['cols']+v['x']
+    lab=pg.get_attribute(f'[data-cell="{vi}"]','aria-label') or ''
+    check('Ventil: Feld zeigt Farbe und Richtung',lab.startswith('Ventil A, Durchfluss nur nach') and pg.is_visible(f'[data-cell="{vi}"] .valve-svg'),lab)
+    piece('straight');cell(vi);check('Ventil: Feld lässt sich nicht bebauen','Feld belegt' in pg.inner_text('#gameFeedback') and pg.evaluate("document.querySelectorAll('.board .pipe-svg:not(.valve-svg)').length")==0,pg.inner_text('#gameFeedback'))
+    pg.click('#exitGame');m=play_solution(237)
+    check('Level 237: Referenz durch das Ventil per UI gelöst',bool(m) and 'MISSION' in m,(m or 'kein Sieg')[:90])
     # A2: Import-Roundtrip
     save={'version':2,'xp':1180,'levels':{'1':{'completed':True,'stars':3,'bestPieces':3,'board':[]},'7':{'completed':True,'stars':3,'bestPieces':6,'board':[],'boardVersion':2},'8':{'completed':True,'stars':3,'bestPieces':5,'board':[],'boardVersion':3,'switchVerifiedBranches':[0,1]},'17':{'completed':True,'stars':3,'bestPieces':12,'board':[{'index':2,'type':'straight','rotation':0}]}},'settings':{'reducedMotion':False,'sound':False,'autoConnect':True,'unlockAll':True}}
     pg.evaluate("s=>localStorage.setItem('hydra-logic-v2-save',s)",json.dumps(save));pg.reload();pg.wait_for_selector('.home-screen')
