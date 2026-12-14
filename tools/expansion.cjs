@@ -138,7 +138,7 @@ function gen(id, tries = Number(process.env.TRIES) || 300, keep = 3) {
 const PICK = {151: 0, 152: 0, 153: 0, 154: 0, 155: 0, 156: 0, 157: 0, 158: 0, 159: 0, 160: 0, 161: 0, 162: 0, 163: 0, 164: 0, 165: 0, 166: 0, 167: 0, 168: 0, 169: 0, 170: 0, 171: 0, 172: 0, 173: 0, 174: 0,
   175: 0, 176: 0, 177: 0, 178: 0, 179: 0, 180: 0, 181: 0, 182: 0, 183: 0, 184: 0, 185: 0, 186: 0, 187: 0, 188: 0, 189: 0, 190: 0, 191: 0, 192: 0, 193: 0, 194: 0, 195: 0, 196: 0, 197: 0, 198: 0, 199: 0, 200: 0,
   201: 0, 202: 2, 203: 0, 204: 2, 205: 2, 206: 0,
-  207: 0, 208: 0, 209: 2, 210: 1, 211: 0, 212: 1, 213: 0, 214: 1, 215: 0, 216: 0, 217: 0, 222: 0, 227: 0, 228: 0, 229: 0, 232: 1, 218: 0, 219: 0, 220: 0, 221: 0, 223: 0, 224: 0, 225: 0, 226: 0};
+  207: 0, 208: 0, 209: 2, 210: 1, 211: 0, 212: 1, 213: 0, 214: 1, 215: 0, 216: 0, 217: 0, 222: 0, 227: 0, 228: 0, 229: 0, 232: 1, 218: 0, 219: 0, 220: 0, 221: 0, 223: 0, 224: 0, 225: 0, 226: 0, 235: 0};
 const T = {
   151: ["Die Schleife unten", "Orange erreicht seine Senke nicht direkt, sondern läuft eine Schleife eine Reihe höher. Cyan nimmt den rechten Rand, Violett den linken."],
   152: ["Gegenläufig", "Violett läuft am linken Rand ganz nach unten, Orange nimmt die unterste Reihe in Gegenrichtung. Cyan bleibt oben in der Mitte."],
@@ -223,6 +223,7 @@ const T = {
   224: ["Sprung in die Teilung", "Cyan springt durch das Portal an den oberen Rand und trifft dort sofort auf den Splitter. Geradeaus geht es nach Westen und am linken Rand hinunter, der Abzweig läuft nach unten und kreuzt Violett zweimal."],
   225: ["Prüfstelle am Fuß", "Cyan läuft nach Norden und dann über die Kreuzung die ganze Reihe nach Westen. Violett biegt vor der Kreuzung nach Süden ab und kehrt eine Reihe tiefer zurück. Orange holt seinen Messpunkt direkt über der Quelle und läuft links herum zur Senke."],
   226: ["Zwei Messpunkte, ein Verteiler", "Cyan läuft am oberen Rand nach Osten über den ersten Messpunkt und dann nach unten in den Splitter. Geradeaus geht es zurück nach Westen, der Abzweig führt nach Osten über den zweiten Messpunkt. Violett macht unten links nur einen kurzen Haken."],
+  235: ["Doppelsprung im Knoten", "Cyan springt zweimal hintereinander: Das erste Portal setzt es direkt vor das zweite, erst danach geht es unten rechts weiter zur Senke. Oben verschlingen sich Violett und Orange – beide Kreuzungen werden von beiden Farben genutzt."],
 };
 function apply(dir, chapter) {
   const P = PACKS[chapter]; if (!P) throw new Error('Aufruf: apply <cacheDir> <kapitel> (' + Object.keys(PACKS).join(', ') + ')');
