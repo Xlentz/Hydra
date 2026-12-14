@@ -328,3 +328,10 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 .cp-mark text{fill:var(--cp);font-family:var(--font-mono);font-size:22px;font-weight:700;opacity:.9}
 .cp-mark.hit path{stroke-dasharray:none;stroke-width:5;filter:drop-shadow(0 0 4px var(--cp))}
 .cell.checkpoint .pipe-svg{position:relative;z-index:1}
+/* Bauteilleiste mit 4 Bauteilarten (V2.20.0): sechs Knöpfe, Beschriftung darf nicht abgeschnitten werden */
+.gs-dock.crowded{gap:5px}
+.gs .gs-dock.crowded .piece-btn{padding:0 1px}
+.gs-dock.crowded .gs-tile-label{font-size:10.5px;letter-spacing:-.1px}
+@media(max-width:360px){.gs-dock.crowded .gs-tile-label{font-size:9px}}
+@media(max-width:360px){.gs-dock .gs-rotate{flex:0 0 50px!important;width:50px!important}.gs .gs-dock .piece-btn{padding:0 1px}.gs-dock .gs-tile-label{font-size:9px}}
+@media(max-width:360px){.gs-dock.crowded{gap:3px}}

@@ -13,6 +13,7 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 - **Feldgröße:** 9-spaltige Level (19, 20) haben bei 390 px Breite etwa 39 px große Felder (< 44 px). Neue Level möglichst mit höchstens 8 Spalten.
 - **Level 16** hat 16 Lösungen (Levelcheck-Warnung). Entscheidung Projektinhaber (14.12.2026): bleibt so.
 - **Neue Mechaniken (14.12.2026):** V2.19.0: Weiche in allen 48 Leveln durch Splitter ersetzt; neu Kreuzung und Messpunkt mit 6 Einführungsleveln (201–206, Einfach 47–52) als Entwurf. Einführungslevel auf dem iPhone abgenommen (14.12.2026): Kreuzung und Messpunkt verständlich, Schwierigkeit von Einfach 52 passt. **Offen:** Erweiterung 3 (etwa 30 Level Mittel/Schwer/Experte mit Kreuzung und Messpunkt). Später ggf. Ventil, Zusammenführung.
+- **Erweiterung 3 · Knotenpunkte (V2.20.0):** 30 Level 207–236 mit Kreuzung und Messpunkt (Mittel 41–50, Schwer 66–75, Experte 50–59). Abnahme beim Spielen ausstehend.
 - **Weichenlogik entfernen:** wird von keinem Level mehr benutzt (seit V2.19.0), steckt aber noch in Engine, Oberfläche, Solver, Generator und Tests (Fixture `tests/fixtures/weiche-levels.json`).
 - **Hinweis 3** beschreibt bei den generierten Leveln den vollständigen Weg der ersten Farbe – bewusst sehr deutlich, kostet aber einen Stern.
 - **Speicher und Ladezeit:** `src/levels.js` und die Einzeldatei wachsen mit jedem Level (Größen mit 200 Leveln im Testprotokoll V2.15.0). Auf dem iPhone nicht gemessen.

@@ -160,6 +160,7 @@ function objectiveChipsHTML(l){
 function hintCountLabel(){const n=(currentLevel.hints||[]).length;return `${hintsUsed?Math.min(hintIndex+1,n):0}/${n}`}
 function gameHTML(){
  const l=currentLevel,p=levelProgress(l.id),auto=!!saveData.settings.autoConnect;
+ const toolCount=Object.keys(Engine.PIECES).filter(type=>(l.inventory[type]||0)>0).length; // ab 4 Bauteilarten wird die Leiste enger (V2.20.0)
  const tools=Object.entries(Engine.PIECES).filter(([type])=>(l.inventory[type]||0)>0).map(([type,pc])=>`<button class="piece-btn ${selectedType===type?"active":""}" data-piece="${type}" ${inventoryRemaining(type)===0?"disabled":""}><span class="piece-preview">${pieceIcon(type)}</span><span class="gs-tile-label">${pc.label} <b data-count="${type}">${inventoryRemaining(type)}/${l.inventory[type]}</b></span></button>`).join("");
  return `<section class="game-screen gs">
  <header class="gs-head"><button class="gs-icon-btn" id="exitGame" aria-label="Zurück zur Missionsübersicht">${ICON.back}</button><div class="gs-title"><div class="gs-kicker">${esc(levelLabel(l.id).toUpperCase())} · ${esc(l.sector.toUpperCase())}</div><h2${l.title.length>20?' class="long"':""} title="${esc(l.title)}">${esc(l.title)}</h2></div><div class="gs-side"><div class="gs-xp">${saveData.xp.toLocaleString("de-DE")} XP</div><span class="gs-stars" aria-label="${p.stars} von 3 Sternen">${starsHTML(p.stars)}</span></div></header>
@@ -169,7 +170,7 @@ function gameHTML(){
  </div>
  <div class="board-panel gs-board"><div class="board-header"><span>LEITUNGSRASTER ${l.cols} × ${l.rows}</span><span class="flow-state" id="flowState">● BEREIT</span></div><div class="board" id="board" style="--cols:${l.cols};--rows:${l.rows}" role="group" aria-label="Spielfeld">${boardHTML()}</div></div>
  <div class="game-feedback gs-msg" id="gameFeedback" role="status" aria-live="polite"><b>Aufgabe.</b> ${esc(l.description)}</div>
- <div class="gs-dock">${tools}<button class="piece-btn erase ${selectedType==="erase"?"active":""}" data-piece="erase"><span class="piece-preview"><svg viewBox="0 0 48 30" aria-hidden="true"><path d="M16 7L32 23M32 7L16 23"/></svg></span><span class="gs-tile-label">Entfernen</span></button><button id="rotateBtn" class="gs-rotate" aria-label="Ausgewähltes Bauteil drehen">${ICON.rotate}<span id="rotationLabel">${rotation*90}°</span></button></div>
+ <div class="gs-dock${toolCount>=4?" crowded":""}">${tools}<button class="piece-btn erase ${selectedType==="erase"?"active":""}" data-piece="erase"><span class="piece-preview"><svg viewBox="0 0 48 30" aria-hidden="true"><path d="M16 7L32 23M32 7L16 23"/></svg></span><span class="gs-tile-label">Entfernen</span></button><button id="rotateBtn" class="gs-rotate" aria-label="Ausgewähltes Bauteil drehen">${ICON.rotate}<span id="rotationLabel">${rotation*90}°</span></button></div>
  <div class="gs-actions"><button class="gs-icon-btn lg" id="undoBtn" aria-label="Rückgängig">${ICON.undo}</button><button class="gs-icon-btn lg" id="resetBtn" aria-label="Neu starten">${ICON.reset}</button><button class="gs-test" id="testBtn">${ICON.play}<span>Fluss testen</span></button><button class="gs-hint" id="hintBtn" aria-label="Hinweis anzeigen">${ICON.hint}<span id="hintCount">${hintCountLabel()}</span></button></div>
  </section>${modalHTML()}`;
 }

@@ -179,14 +179,15 @@ with sync_playwright() as p:
     pg.goto(URL+'?level=999');pg.wait_for_selector('.home-screen')
     check('Unbekannte Mission: Hinweis statt Fehler','nicht gefunden' in pg.inner_text('#toast'),pg.inner_text('#toast'))
     # V2.7.5: Spielbildschirm ohne Scrollen und ohne abgeschnittene Bauteil-Beschriftung (alle Level, 390 und 320 px)
+    # V2.20.0: zusätzlich Bauteilknöpfe mindestens 44 px breit (Level mit vier Bauteilarten)
     pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{reducedMotion:true,sound:false,autoConnect:true,unlockAll:true}}))")
     for w in (390,320):
         pg.set_viewport_size({'width':w,'height':844});bad=[]
         for n in range(1,len(pg.evaluate("HydraLevels"))+1):
             pg.goto(URL+f'?level={n}');pg.wait_for_selector('.game-screen')
-            h=pg.evaluate("document.documentElement.scrollHeight");clip=pg.evaluate("[...document.querySelectorAll('.gs-dock .piece-btn')].filter(e=>e.querySelector('.gs-tile-label').scrollWidth>e.clientWidth-2).length")
+            h=pg.evaluate("document.documentElement.scrollHeight");clip=pg.evaluate("[...document.querySelectorAll('.gs-dock .piece-btn')].filter(e=>e.querySelector('.gs-tile-label').scrollWidth>e.clientWidth-2||e.querySelector('.gs-tile-label').getBoundingClientRect().right>e.getBoundingClientRect().right+0.5||e.getBoundingClientRect().width<44).length")
             if h>844 or clip:bad.append((n,h,clip))
-        check(f'{w}px: alle Spielbildschirme ohne Scrollen und ohne abgeschnittene Beschriftung',not bad,bad)
+        check(f'{w}px: alle Spielbildschirme ohne Scrollen, ohne abgeschnittene Beschriftung, Bauteilknöpfe ≥ 44 px',not bad,bad)
     pg.set_viewport_size({'width':390,'height':844})
     # V2.18.0: kompakter Spielbildschirm. Installierte App auf dem iPhone nachgestellt: 844 px minus Home-Leiste (34) und
     # Notch (47) bzw. Dynamic Island (59), dazu 16 px Abstand oben. Alle Level: kein Scrollen, Ziele vollständig sichtbar,
