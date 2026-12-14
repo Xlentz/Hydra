@@ -1,0 +1,14 @@
+Hydra-Logic V2.22.0 – Testprotokoll (Build 5705553811)
+
+Änderung: neue Mechanik Ventil (festes Feld), Erweiterung 4 mit 20 Leveln (237–256), Konzeptpapier (nur Doku).
+
+npm test: alle Gruppen PASS (neu: Ventil in mechanics.test). Levelcheck: 256 Level, 0 Fehler, 1 Warnung (Level 16, unverändert).
+Solver: jedes neue Level genau 1 Lösung (Generator-Endkontrolle mit Engine-Prüfung, Levelcheck).
+E2E-Browsertest index.html und Standalone (lokal): ALLE E2E-CHECKS BESTANDEN (je 70 PASS; neu: Ventilfeld, nicht bebaubar, Level 237 per UI gelöst).
+Update-Test (lokal): ALLE UPDATE-CHECKS BESTANDEN.
+Alle Level per Antippen vom leeren Brett (lokal): ALLE SPIEL-CHECKS BESTANDEN (256 Level).
+Sichtprüfung (Screenshots 390 x 844): Level 237 (Einfach 53) und 246 (Mittel 55) vor dem Lösen, 256 (Experte 64) nach dem Lösen;
+  Ventil mit Pfeilspitze am Ausgang und Winkel am Eingang gut erkennbar; keine Konsolenfehler.
+Kennzahl der neuen Level: Einfach 2,64–3,24; Mittel 4,39–5,33; Schwer 6,71–7,24; Experte 8,31–8,93.
+Größe: src/levels.js 548 KB, Einzeldatei 715 KB.
+Nicht geprüft: echtes iPhone; Spielgefühl/Schwierigkeit der neuen Level; GitHub-Lauf siehe Antwort.
