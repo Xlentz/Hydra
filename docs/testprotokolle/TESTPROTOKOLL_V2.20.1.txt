@@ -1,0 +1,10 @@
+Hydra-Logic V2.20.1 – Testprotokoll (Build cbcb131863)
+
+npm test: alle Gruppen PASS. Levelcheck: 236 Level, 0 Fehler, 1 Warnung (Level 16, unverändert).
+E2E-Browsertest index.html und Standalone (lokal): ALLE E2E-CHECKS BESTANDEN (je 67 PASS).
+Update-Test (lokal): ALLE UPDATE-CHECKS BESTANDEN.
+Bauteilleiste Level 236 (vier Bauteilarten), Beschriftungsbreite / Knopf-Innenbreite in px:
+  320 px: Inter 40/46, DejaVu Sans 42/46, Liberation Sans 37/46 (längste Beschriftung „Entfernen“); Drehknopf 44 px.
+  390 px: Inter 46/53, DejaVu Sans 48/53, Liberation Sans 42/53.
+  Vorher (V2.20.0) bei 320 px mit DejaVu Sans 42/43 -> auf GitHub FAIL (Prüfung verlangt 2 px Abstand).
+Nicht geprüft: echtes iPhone. GitHub-Lauf siehe Changelog/Antwort.
