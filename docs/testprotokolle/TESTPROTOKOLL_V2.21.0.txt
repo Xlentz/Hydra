@@ -1,0 +1,9 @@
+Hydra-Logic V2.21.0 – Testprotokoll (Build 1f3a9f6f12)
+
+Änderung: Weichenlogik vollständig entfernt (Engine, Oberfläche, Solver, Generator, Tests). Keine sichtbare Änderung, Speicherformat unverändert.
+
+npm test: alle Gruppen PASS. Levelcheck: 236 Level, 0 Fehler, 1 Warnung (Level 16, unverändert).
+E2E-Browsertest index.html und Standalone (lokal): ALLE E2E-CHECKS BESTANDEN (je 67 PASS).
+Update-Test (lokal): ALLE UPDATE-CHECKS BESTANDEN.
+Alle Level per Antippen vom leeren Brett (lokal): ALLE SPIEL-CHECKS BESTANDEN (236 Level).
+Nicht geprüft: echtes iPhone.
