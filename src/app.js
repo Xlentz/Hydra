@@ -176,6 +176,7 @@ function gameHTML(){
 function toggleInfo(){const d=$("#gameDesc"),b=$("#infoBtn");if(!d||!b)return;const open=d.hidden;d.hidden=!open;b.setAttribute("aria-expanded",String(open));b.querySelector("span").textContent=open?"Ausblenden":"Aufgabe";b.setAttribute("aria-label",open?"Aufgabe ausblenden":"Aufgabe anzeigen")}
 
 function pieceIcon(type){
+ if(type==="cross")return `<svg viewBox="0 0 48 36" aria-hidden="true"><path d="M4 18H17M31 18H44"/><path d="M24 3V33"/><path d="M17 12V24M31 12V24" stroke-width="2"/></svg>`;
  if(type==="straight")return `<svg viewBox="0 0 48 30" aria-hidden="true"><path d="M5 15H43"/></svg>`;
  if(type==="switch"||type==="splitter")return `<svg viewBox="0 0 48 36" aria-hidden="true"><path d="M3 28H43M23 28V6"/><path d="M37 22L44 28L37 34M17 12L23 5L29 12M5 23L10 28L5 33"/></svg>`;
  if(type==="portal")return `<svg viewBox="0 0 48 36"><circle cx="24" cy="18" r="14"/><path d="M24 9A9 9 0 0 1 33 18M24 27A9 9 0 0 1 15 18"/></svg>`;
@@ -246,8 +247,17 @@ function portalSVG(piece,seg,index){
 // und Norden (links). Bei der Weiche ist der nicht gewählte Ausgang abgeblendet.
 function forkArrows(piece){const sw=piece.type==="switch",on=b=>!sw||(piece.branch===1?1:0)===b?1:.28;
  return `<g class="fork-arrows" transform="rotate(${piece.rotation*90} 50 50)" fill="#eafcff" stroke="#06121f" stroke-width="1.5" stroke-linejoin="round"><path d="M3 41L17 50L3 59Z"/><path d="M83 40L98 50L83 60Z" opacity="${on(0)}"/><path d="M40 17L50 2L60 17Z" opacity="${on(1)}"/></g>`}
+// Kreuzung (V2.19.0): waagerechter Durchgang unten, senkrechter als Brücke darüber. Jeder Durchgang leuchtet in der Farbe
+// der Leitung, die ihn nutzt (zwei Farben möglich).
+function crossSVG(index){
+ const segs=lastResult?lastResult.routes.flatMap(r=>r.path.filter(g=>g.index===index&&g.type==="cross").map(g=>({...g,color:r.color}))):[],ok=!!lastResult?.ok;
+ const layer=(axis,d)=>{const g=segs.find(x=>x.axis===axis),c=g?g.color:"#819ab6",ch=g&&ok?c:"#091421";
+  return `<g style="--flow:${c}"><path class="pipe-metal-shadow" d="${d}"/><path class="pipe-rim" d="${d}"/><path class="pipe-metal" d="${d}"${g?` style="stroke:${c}"`:""}/><path class="pipe-sheen" d="${d}"/><path class="pipe-inner" d="${d}" style="stroke:${ch}"/></g>`};
+ return `<svg class="pipe-svg cross-svg ${segs.length&&ok?"flowing":""}" viewBox="0 0 100 100">${layer(1,"M0 50H100")}<rect x="33" y="27" width="34" height="46" rx="8" fill="#06101d" opacity=".9"/>${layer(0,"M50 0V100")}</svg>`;
+}
 function pipeHTML(piece,seg,index){
  if(piece.type==="portal")return portalSVG(piece,seg,index);
+ if(piece.type==="cross")return crossSVG(index);
  const color=seg?.color||"#819ab6";
  let active=seg&&lastResult?.ok;
  const hasFlow=seg&&lastResult;
@@ -319,7 +329,7 @@ function tapCell(index){
  if(prior&&prior.type==="portal"&&selectedType==="portal"){repairPortal(index);return}
  if(prior){pushHistory();tactile(selectedType==="erase"?"tap":"rotate");if(selectedType==="erase"){placements.delete(index);resetSwitchVerification();selectedCell=null;setFeedback("Rohr entfernt.","Das Feld ist wieder frei.");}else if(prior.type==="switch"){prior.branch=prior.branch===1?0:1;selectedCell=index;rotation=prior.rotation;setFeedback("Weiche umgestellt.",prior.branch===1?"Der Abgang nach Norden ist jetzt aktiv. Teste diesen Weg mit ‚Fluss testen‘.":"Der Abgang nach Osten ist jetzt aktiv. Teste diesen Weg mit ‚Fluss testen‘.");}else{prior.rotation=(prior.rotation+1)%4;resetSwitchVerification();selectedCell=index;rotation=prior.rotation;setFeedback("Rohr gedreht.",`Neue Ausrichtung: ${rotation*90}°.`);}lastResult=null;refreshGame();return}
  if(selectedType==="erase"){setFeedback("Kein Rohr vorhanden.","Wähle ein belegtes Feld zum Entfernen.");return}
- if(inventoryRemaining(selectedType)<=0){setFeedback("Bauteil-Limit erreicht.",`Alle ${currentLevel.inventory[selectedType]||0} ${({straight:"Geraden",elbow:"Bögen",switch:"Weichen",splitter:"Splitter",portal:"Portale"})[selectedType]||Engine.PIECES[selectedType].label} dieser Mission sind verbaut. Entferne zuerst ein Teil dieser Art, um es neu zu setzen.`);return}
+ if(inventoryRemaining(selectedType)<=0){setFeedback("Bauteil-Limit erreicht.",`Alle ${currentLevel.inventory[selectedType]||0} ${({straight:"Geraden",elbow:"Bögen",switch:"Weichen",splitter:"Splitter",cross:"Kreuzungen",portal:"Portale"})[selectedType]||Engine.PIECES[selectedType].label} dieser Mission sind verbaut. Entferne zuerst ein Teil dieser Art, um es neu zu setzen.`);return}
  let placedRotation=rotation, snap=null;
  if(saveData.settings.autoConnect){
   snap=Engine.suggestPlacement(currentLevel,Engine.withFixed(currentLevel,placements),index,selectedType,rotation);

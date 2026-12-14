@@ -1,5 +1,5 @@
 // Solver: zählt alle Lösungen eines Levels per Tiefensuche (Mehrfarben möglich).
-// Unterstützt: Gerade, Bogen, feste Portale, Splitter, Weiche (frei oder als Weichenprüfung mit switchChallenge).
+// Unterstützt: Gerade, Bogen, feste Portale, Splitter, Kreuzung (V2.19.0), Weiche (frei oder als Weichenprüfung mit switchChallenge).
 // Nicht unterstützt (liefert unsupported): vom Spieler gesetzte Portale, Splitter in Level mit Weichenprüfung,
 // Weichenprüfung mit mehr als einer Weiche oder mehreren Phasenquellen.
 //
@@ -12,6 +12,8 @@
 //   Phase mit branch 0, der Abzweig zum Ziel der Phase mit branch 1. Das Brett muss beide Phasen bestehen.
 // - Ein Feld trägt höchstens ein Bauteil und wird nur einmal durchlaufen (keine Zusammenführung von Abzweigen;
 //   die Engine erlaubt sie bei derselben Quelle zwar, sie verschenken aber einen Ausgang).
+// - Kreuzung: zwei getrennte Durchgänge (Nord–Süd, West–Ost); jeder Durchgang wird höchstens einmal benutzt, auch von
+//   verschiedenen Farben. Eine Kreuzung mit nur einem benutzten Durchgang ist eine eigene Lösung (wie eine Gerade).
 // - Gezählt werden nur Teile auf den Flusswegen; übrige Inventarteile bleiben ungenutzt.
 const path = require('path');
 const root = path.join(__dirname, '..');
@@ -57,7 +59,8 @@ function enumerate(level, opts = {}) {
   const fixed = new Map((level.fixedPortals || []).map(p => [p.y * cols + p.x, p.pairId]));
   const mate = new Map();
   for (const [i, id] of fixed) for (const [j, id2] of fixed) if (i !== j && id === id2) mate.set(i, j);
-  const left = { straight: inv.straight || 0, elbow: inv.elbow || 0, switch: inv.switch || 0, splitter: inv.splitter || 0 };
+  const left = { straight: inv.straight || 0, elbow: inv.elbow || 0, switch: inv.switch || 0, splitter: inv.splitter || 0, cross: inv.cross || 0 };
+  const crossUsed = new Set(); // Feld*2+Achse
   const place = new Map(), portalOwner = new Set();
   const sols = [], kinds = new Map();
   let reached = new Set();
@@ -116,8 +119,18 @@ function enumerate(level, opts = {}) {
       portalOwner.delete(i); portalOwner.delete(j);
       return;
     }
-    if (place.has(i)) return;
+    if (place.has(i)) {
+      // Kreuzung: zweiter Durchgang auf der anderen Achse
+      if (place.get(i).type !== 'cross' || crossUsed.has(i * 2 + out % 2)) return;
+      crossUsed.add(i * 2 + out % 2); walk(x, y, out, s, si, head, pending); crossUsed.delete(i * 2 + out % 2);
+      return;
+    }
     const entry = (out + 2) % 4, turn = (out + 3) % 4;
+    if (left.cross > 0) {
+      put(i, { type: 'cross', rotation: 0 }, 'cross'); crossUsed.add(i * 2 + out % 2);
+      walk(x, y, out, s, si, head, pending);
+      crossUsed.delete(i * 2 + out % 2); take(i, 'cross');
+    }
     if (left.straight > 0) { put(i, { type: 'straight', rotation: (out + 1) % 2 }, 'straight'); walk(x, y, out, s, si, head, pending); take(i, 'straight'); }
     if (left.elbow > 0) for (const n of [(out + 1) % 4, (out + 3) % 4]) {
       put(i, { type: 'elbow', rotation: elbowRotation(entry, n) }, 'elbow'); walk(x, y, n, s, si, head, pending); take(i, 'elbow');
@@ -149,7 +162,7 @@ function enumerate(level, opts = {}) {
 function referenceSignature(level) {
   const ch = !!level.switchChallenge;
   return (level.solution || []).map(p => {
-    const i = p.y * level.cols + p.x, r4 = (((p.rotation || 0) % 4) + 4) % 4, rot = p.type === 'straight' ? r4 % 2 : r4;
+    const i = p.y * level.cols + p.x, r4 = (((p.rotation || 0) % 4) + 4) % 4, rot = p.type === 'straight' ? r4 % 2 : p.type === 'cross' ? 0 : r4;
     const b = p.type === 'switch' && !ch ? 'b' + (p.branch === 1 ? 1 : 0) : '';
     return [i, `${i}:${p.type}${rot}${b}`];
   }).sort((a, b) => a[0] - b[0]).map(e => e[1]).join('|');

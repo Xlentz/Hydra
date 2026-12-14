@@ -11,6 +11,9 @@
     elbow:    { label: "Bogen",  ports: [DIR.N, DIR.E], cost: 1 },
     switch:   { label: "Weiche", ports: [DIR.W, DIR.E, DIR.N], cost: 2, interactive: true },
     splitter: { label: "Splitter", ports: [DIR.W, DIR.E, DIR.N], cost: 3 },
+    // V2.19.0: Kreuzung – zwei Durchgänge (Nord–Süd und West–Ost), die sich nicht berühren. Zwei Leitungen, auch
+    // verschiedener Farben, dürfen sie gleichzeitig nutzen, aber nicht denselben Durchgang. Drehung ohne Wirkung.
+    cross:    { label: "Kreuzung", ports: [DIR.N, DIR.E, DIR.S, DIR.W], cost: 2 },
     portal:   { label: "Portal", ports: [DIR.N, DIR.E, DIR.S, DIR.W], cost: 3 }
   });
 
@@ -181,8 +184,10 @@
           const d=DELTA[out];x+=d.x;y+=d.y;
           if(x<0||y<0||x>=cols||y>=rows)return {ok:false,reason:"Der Fluss verlässt das Spielfeld.",path:localPath};
           let idx=indexOf(x,y,cols);
-          if(seen.has(idx))return {ok:false,reason:"Kreislauf erkannt.",path:localPath};
-          seen.add(idx);
+          // Kreuzung: jeder Durchgang zählt als eigenes Feld (Schlüssel jenseits der Feldnummern).
+          const crossHere=placeMap.get(idx)?.type==="cross",seenKey=crossHere?cols*rows*(1+out%2)+idx:idx;
+          if(seen.has(seenKey))return {ok:false,reason:"Kreislauf erkannt.",path:localPath};
+          seen.add(seenKey);
           const fixed=fixedAt.get(idx);
           if(fixed?.kind==="wall")return {ok:false,reason:"Der Fluss trifft auf ein Hindernis.",path:localPath};
           if(fixed?.kind==="source")return {ok:false,reason:"Der Fluss trifft auf eine andere Quelle.",path:localPath};
@@ -220,6 +225,10 @@
             return {ok:true,path:localPath.concat(...results.map(r=>r.path)),branches:results};
           }
           let nextOut;
+          if(piece.type==="cross"){
+            localPath.push({x,y,index:idx,kind:"pipe",type:"cross",rotation:0,axis:out%2,entry,exit:out,id:source.id,color:source.color});
+            continue;
+          }
           if(piece.type==="switch"){
             const directions=switchDirections(piece);
             if(entry!==directions.input)return {ok:false,reason:"Weiche falsch gedreht – sie lenkt nur geradeaus oder nach links (in Flussrichtung).",path:localPath};
@@ -247,7 +256,7 @@
       }
       routes.push(route);
       if(!route.ok)errors.push(`Route ${source.id}: ${route.reason}`);
-      for(const seg of route.path){if(seg.kind!=="pipe"&&seg.kind!=="portal"&&seg.kind!=="portal-exit")continue;const prior=occupied.get(seg.index);if(prior&&prior!==source.id){errors.push(`Die Routen ${prior} und ${source.id} teilen sich ein Rohr.`);route.ok=false;}else occupied.set(seg.index,source.id);}
+      for(const seg of route.path){if(seg.kind!=="pipe"&&seg.kind!=="portal"&&seg.kind!=="portal-exit")continue;const key=seg.type==="cross"?`${seg.index}/${seg.axis}`:seg.index;const prior=occupied.get(key);if(prior&&prior!==source.id){errors.push(seg.type==="cross"?`Die Routen ${prior} und ${source.id} nutzen denselben Durchgang einer Kreuzung.`:`Die Routen ${prior} und ${source.id} teilen sich ein Rohr.`);route.ok=false;}else occupied.set(key,source.id);}
     }
     return {ok:errors.length===0&&routes.every(r=>r.ok),errors,routes,usedPipes:occupied.size,inventoryUsed,inventory:level.inventory,phase:phase||null};
   }
