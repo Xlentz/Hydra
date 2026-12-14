@@ -1,0 +1,14 @@
+Hydra-Logic V2.20.0 – Testprotokoll (Build 9ef03df8f1)
+
+npm test: alle Gruppen PASS. Levelcheck: 236 Level, 0 Fehler, 1 Warnung (Level 16, unverändert).
+  Neue Level 207–236 je genau 1 Lösung (Solver). Stufen: Einfach 52, Mittel 50, Schwer 75, Experte 59.
+Level 201–206 nach dem erneuten Schreiben von pack-12 byte-gleich zum veröffentlichten Stand.
+test:play (per Antippen vom leeren Brett): Level 207–236 bestanden (30 Level), nach der Änderung der Bauteilleiste wiederholt.
+E2E-Browsertest index.html und Standalone: ALLE E2E-CHECKS BESTANDEN (je 67 PASS), darunter neu:
+  Bauteilknöpfe >= 44 px breit und Beschriftung nicht über den Rand, alle 236 Level bei 390 und 320 px.
+Update-Test: ALLE UPDATE-CHECKS BESTANDEN.
+Messwerte Bauteilleiste (Knopfbreite in px, Bauteile / Drehknopf):
+  390 px: vier Bauteilarten 55 / 62 (vorher „Entfernen“ angeschnitten), drei Bauteilarten 67 / 62.
+  320 px: vier Bauteilarten 45 / 50 (vorher 41 / 62), drei Bauteilarten 53 / 50 (vorher 50 / 62).
+Screenshots angesehen (390 x 844): Level 207, 220, 236 leer; Bauteilleiste von Level 236.
+Nicht geprüft: echtes iPhone; ob sich die neuen Level wie Mittel/Schwer/Experte anfühlen (Abnahme durch den Projektinhaber).
