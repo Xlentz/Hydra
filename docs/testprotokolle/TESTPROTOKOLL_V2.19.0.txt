@@ -9,5 +9,6 @@ test:play (per Antippen vom leeren Brett): alle 200 bisherigen Level nach der Um
 Kreuzung und Messpunkt zusätzlich mit eingeschleusten 5 x 5-Testleveln im Browser gelöst (3 Sterne, keine Konsolenfehler).
 Screenshots angesehen (390 x 844): Level 201–206 leer und gelöst; Kreuzung zeigt beide Farben, Messpunkt leuchtet
   nach dem Durchlauf, keine Konsolenfehler.
-Weitere Läufe (E2E index/Einzeldatei mit V2.19.0, Update-Test): siehe Nachtrag unten.
+E2E-Browsertest V2.19.0 (index.html und Standalone): ALLE E2E-CHECKS BESTANDEN (je 67 PASS).
+Update-Test: ALLE UPDATE-CHECKS BESTANDEN.
 Nicht geprüft: echtes iPhone; ob Kreuzung und Messpunkt verständlich und reizvoll sind (Abnahme durch den Projektinhaber).
