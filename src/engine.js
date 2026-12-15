@@ -332,7 +332,8 @@
     for (const s of level.sources) fixed.set(at(s.x, s.y, s.z), { kind: "source", data: s });
     for (const t of level.targets) fixed.set(at(t.x, t.y, t.z), { kind: "target", data: t });
     for (const w of level.walls || []) fixed.set(at(w.x, w.y, w.z), { kind: "wall" });
-    const used = { straight: 0, elbow: 0, shaft: 0 };
+    const LABEL = { straight: "Gerade", elbow: "Bogen", shaft: "Schacht", splitter: "Splitter" };
+    const used = { straight: 0, elbow: 0, shaft: 0, splitter: 0 };
     for (const [i, p] of map) {
       if (fixed.has(i)) errors.push(`Feld ${i} ist durch Quelle, Senke oder Hindernis belegt.`);
       if (p.type === "shaft") {
@@ -340,57 +341,74 @@
         if (!m || m.type !== "shaft" || m.link !== i || p.link % N !== i % N || Math.abs(Math.floor(p.link / N) - Math.floor(i / N)) !== 1)
           errors.push("Ein Schacht hat kein gültiges Gegenstück.");
         used.shaft += 0.5;
-      } else if (p.type === "straight" || p.type === "elbow") used[p.type]++;
+      } else if (p.type in used) used[p.type]++;
       else errors.push(`Unbekanntes Bauteil auf Feld ${i}.`);
     }
-    const LABEL = { straight: "Gerade", elbow: "Bogen", shaft: "Schacht" };
     for (const type of Object.keys(used)) if (used[type] > ((level.inventory || {})[type] || 0))
       errors.push(`Bauteil-Limit überschritten: ${LABEL[type]} (${used[type]}/${(level.inventory || {})[type] || 0}).`);
-    const owner = new Map(), reached = new Set();
+    const owner = new Map();
     for (const source of level.sources) {
-      const route = { id: source.id, color: source.color, ok: false, reason: "", path: [] };
-      let x = source.x, y = source.y, z = source.z, out = source.out;
-      route.path.push({ index: at(x, y, z), x, y, z, kind: "source", entry: null, exit: out });
-      const seen = new Set(), claim = i => { if (owner.has(i) && owner.get(i) !== source.id) return false; owner.set(i, source.id); return true; };
-      for (let step = 0; step < N * layers * 2 && !route.reason; step++) {
-        x += DELTA[out].x; y += DELTA[out].y;
-        if (x < 0 || y < 0 || x >= cols || y >= rows) { route.reason = "Der Fluss verlässt das Spielfeld."; break; }
-        const i = at(x, y, z), entry = OPP(out), f = fixed.get(i);
-        if (f && f.kind === "wall") { route.reason = "Der Fluss trifft auf ein Hindernis."; break; }
-        if (f && f.kind === "source") { route.reason = "Der Fluss trifft auf eine andere Quelle."; break; }
-        if (f && f.kind === "target") {
-          const t = f.data; route.path.push({ index: i, x, y, z, kind: "target", entry, exit: null });
-          if (t.id !== source.id) route.reason = "Der Fluss erreicht die falsche Senke.";
-          else if (t.entry !== entry) route.reason = "Falsche Seite – der Strom muss durch den Stutzen in die Senke fließen.";
-          else { route.ok = true; reached.add(i); }
-          break;
+      const route = { id: source.id, color: source.color, ok: false, reason: "", path: [], open: [], errAt: null };
+      const reached = new Set();
+      const claim = i => { if (owner.has(i) && owner.get(i) !== source.id) return false; owner.set(i, source.id); return true; };
+      // Ein Ast der Leitung (Splitter starten zwei Äste). Rückgabe: Fehlertext oder "" bei Erfolg.
+      const walk = (x, y, z, out, seen) => {
+        for (let step = 0; step < N * layers * 2; step++) {
+          const px = x, py = y, pz = z;
+          x += DELTA[out].x; y += DELTA[out].y;
+          if (x < 0 || y < 0 || x >= cols || y >= rows) return "Der Fluss verlässt das Spielfeld.";
+          const i = at(x, y, z), entry = OPP(out), f = fixed.get(i);
+          const fail = t => { if (route.errAt === null) route.errAt = i; return t; };
+          if (f && f.kind === "wall") return fail("Der Fluss trifft auf ein Hindernis.");
+          if (f && f.kind === "source") return fail("Der Fluss trifft auf eine andere Quelle.");
+          if (f && f.kind === "target") {
+            const t = f.data; route.path.push({ index: i, x, y, z, kind: "target", entry, exit: null });
+            if (t.id !== source.id) return fail("Der Fluss erreicht die falsche Senke.");
+            if (t.entry !== entry) return fail("Falsche Seite – der Strom muss durch den Stutzen in die Senke fließen.");
+            reached.add(i); return "";
+          }
+          const p = map.get(i);
+          if (!p) { route.open.push({ x, y, z, dir: out, from: at(px, py, pz) }); if (route.errAt === null) route.errAt = i; return "Die Leitung ist unterbrochen – der Pfeil zeigt, wo es weitergeht."; }
+          if (seen.has(i)) return fail("Kreislauf erkannt.");
+          seen.add(i);
+          if (!claim(i)) return fail("Zwei Farben dürfen sich kein Rohr teilen.");
+          if (p.type === "shaft") {
+            if (shaftPort(p) !== entry) return fail("Der Schacht zeigt nicht zur Leitung – drehe ihn.");
+            const m = map.get(p.link);
+            if (!m) return fail("Der Schacht hat kein Gegenstück.");
+            route.path.push({ index: i, x, y, z, kind: "shaft", type: "shaft", entry, exit: null, link: p.link });
+            const mi = p.link; z = Math.floor(mi / N); out = shaftPort(m);
+            if (seen.has(mi)) return fail("Kreislauf erkannt.");
+            seen.add(mi);
+            if (!claim(mi)) return fail("Zwei Farben dürfen sich kein Rohr teilen.");
+            route.path.push({ index: mi, x, y, z, kind: "shaft-exit", type: "shaft", entry: null, exit: out, link: i });
+            continue;
+          }
+          if (p.type === "splitter") {
+            const sd = splitterDirections(p);
+            if (sd.input !== entry) return fail("Splitter falsch gedreht – er teilt nur geradeaus und nach links (in Flussrichtung).");
+            route.path.push({ index: i, x, y, z, kind: "pipe", type: "splitter", rotation: p.rotation, entry, exit: sd.outputs[0], outputs: sd.outputs });
+            const r1 = walk(x, y, z, sd.outputs[0], seen), r2 = walk(x, y, z, sd.outputs[1], seen);
+            return r1 || r2 ? "Splitter-Abzweig nicht vollständig: " + (r1 || r2) : "";
+          }
+          const ports = portsFor(p);
+          if (!ports.includes(entry)) return fail("Ein Bauteil zeigt nicht zur Leitung – drehe es.");
+          out = ports.find(d => d !== entry);
+          route.path.push({ index: i, x, y, z, kind: "pipe", type: p.type, rotation: p.rotation, entry, exit: out });
         }
-        const p = map.get(i);
-        if (!p) { route.reason = "Die Leitung ist unterbrochen – der Pfeil zeigt, wo es weitergeht."; break; }
-        if (seen.has(i)) { route.reason = "Kreislauf erkannt."; break; }
-        seen.add(i);
-        if (!claim(i)) { route.reason = "Zwei Farben dürfen sich kein Rohr teilen."; break; }
-        if (p.type === "shaft") {
-          if (shaftPort(p) !== entry) { route.reason = "Der Schacht zeigt nicht zur Leitung – drehe ihn."; break; }
-          const m = map.get(p.link);
-          if (!m) { route.reason = "Der Schacht hat kein Gegenstück."; break; }
-          route.path.push({ index: i, x, y, z, kind: "shaft", type: "shaft", entry, exit: null, link: p.link });
-          const mi = p.link; z = Math.floor(mi / N); out = shaftPort(m);
-          if (seen.has(mi)) { route.reason = "Kreislauf erkannt."; break; }
-          seen.add(mi);
-          if (!claim(mi)) { route.reason = "Zwei Farben dürfen sich kein Rohr teilen."; break; }
-          route.path.push({ index: mi, x, y, z, kind: "shaft-exit", type: "shaft", entry: null, exit: out, link: i });
-          continue;
-        }
-        const ports = portsFor(p);
-        if (!ports.includes(entry)) { route.reason = "Ein Bauteil zeigt nicht zur Leitung – drehe es."; break; }
-        out = ports.find(d => d !== entry);
-        route.path.push({ index: i, x, y, z, kind: "pipe", type: p.type, rotation: p.rotation, entry, exit: out });
+        return "Kreislauf erkannt.";
+      };
+      route.path.push({ index: at(source.x, source.y, source.z), x: source.x, y: source.y, z: source.z, kind: "source", entry: null, exit: source.out });
+      const reason = walk(source.x, source.y, source.z, source.out, new Set([at(source.x, source.y, source.z)]));
+      route.reason = reason;
+      if (!reason) {
+        const missing = level.targets.filter(t => t.id === source.id && !reached.has(at(t.x, t.y, t.z)));
+        if (missing.length) route.reason = `Nicht alle Senken von Quelle ${source.id} werden versorgt.`;
       }
-      if (!route.ok && !route.reason) route.reason = "Kreislauf erkannt.";
+      route.ok = !route.reason;
       routes.push(route);
     }
-    const ok = !errors.length && routes.every(r => r.ok) && level.targets.every(t => reached.has(at(t.x, t.y, t.z)));
+    const ok = !errors.length && routes.every(r => r.ok);
     return { ok, errors, routes };
   }
 

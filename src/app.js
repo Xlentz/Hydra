@@ -389,7 +389,7 @@ let layerZ=0,isoView=false,lyErr=null,lyPre=null;
 // in der Bauteilleiste „portal“ (Inventar = 2 Enden je Schacht), für die Engine wird er zu „shaft“.
 function protoLevel(n){const p=PROTO_LAYERS[n-1];
  return {id:"E"+n,proto:n,layered:{cols:p.cols,rows:p.rows,layers:p.layers},title:p.title,description:p.description,hints:p.hints,sector:"Ebenen",xp:0,cols:p.cols,rows:p.rows,layers:p.layers,
-  sources:p.sources,targets:p.targets,walls:p.walls,inventory:{straight:p.inventory.straight||0,elbow:p.inventory.elbow||0,portal:2*(p.inventory.shaft||0)}}}
+  sources:p.sources,targets:p.targets,walls:p.walls,inventory:{straight:p.inventory.straight||0,elbow:p.inventory.elbow||0,splitter:p.inventory.splitter||0,portal:2*(p.inventory.shaft||0)}}}
 const LY=()=>currentLevel&&currentLevel.layered;
 const lyN=()=>currentLevel.cols*currentLevel.rows;
 const lyZ=i=>Math.floor(i/lyN());
@@ -399,18 +399,18 @@ const lyName=z=>{const L=LY().layers;return z===L-1?"OBEN":z===0?"UNTEN":L===3?"
 function lyFixed(i){const l=currentLevel,[x,y,z]=lyPos(i),m=o=>o.x===x&&o.y===y&&o.z===z;return l.sources.find(m)?"source":l.targets.find(m)?"target":l.walls.find(m)?"wall":null}
 const lyPort=p=>(1+(p.rotation||0))%4; // Anschluss eines Schachtendes: Osten + Drehung
 function lySim(){const l=currentLevel,m=new Map();for(const [i,p] of placements)m.set(i,p.type==="portal"?{type:"shaft",rotation:p.rotation,link:p.link}:p);
- return Engine.simulateLayers({...l,inventory:{straight:l.inventory.straight,elbow:l.inventory.elbow,shaft:l.inventory.portal/2+(l.fixed||[]).length/2}},m)}
+ const fx=t=>(l.fixed||[]).filter(f=>f.type===t).length;
+ return Engine.simulateLayers({...l,inventory:{straight:l.inventory.straight,elbow:l.inventory.elbow,splitter:(l.inventory.splitter||0)+fx("splitter"),shaft:l.inventory.portal/2+fx("shaft")/2}},m)}
 function lySeg(i,res){if(!res)return null;for(const r of res.routes)for(const s of r.path)if(s.index===i)return {...s,color:r.color,routeOk:r.ok};return null}
 // Vorschau: offene Leitungsenden → Pfeil auf dem nächsten freien Feld derselben Ebene.
-function lyTips(res){const l=currentLevel,tips=new Map();if(!res)return tips;
- for(const r of res.routes){if(r.ok)continue;const s=r.path[r.path.length-1];if(!s||s.exit==null)continue;const x=s.x+TIP_D[s.exit][0],y=s.y+TIP_D[s.exit][1];
-  if(x<0||y<0||x>=l.cols||y>=l.rows)continue;const i=lyIdx(x,y,s.z);if(lyFixed(i)||placements.has(i)||tips.has(i))continue;tips.set(i,{dir:s.exit,color:r.color})}
+function lyTips(res){const tips=new Map();if(!res)return tips;
+ for(const r of res.routes)for(const o of r.open||[]){const i=lyIdx(o.x,o.y,o.z);if(lyFixed(i)||placements.has(i)||tips.has(i))continue;tips.set(i,{dir:o.dir,color:r.color})}
  return tips}
 function toolLabel(type){return LY()&&type==="portal"?"Schacht":Engine.PIECES[type].label}
 function countText(type){const inv=currentLevel.inventory[type]||0,left=inventoryRemaining(type);return LY()&&type==="portal"?`${left/2}/${inv/2}`:`${left}/${inv}`}
 const LY_INTRO="Dieses Brett hat mehrere Ebenen. Über dem Brett wählst du, welche du bearbeitest. Ein Schacht verbindet zwei Ebenen an derselben Stelle. Jedes Schachtende hat einen eigenen Anschluss, den du durch Antippen drehst: Der Strom fließt durch den Anschluss des einen Endes hinein und durch den Anschluss des anderen Endes hinaus – in jede Richtung. „3D“ zeigt alle Ebenen übereinander; beim Fluss-Test läuft der Strom dort sichtbar durch das ganze Netz.";
 // Fest eingebaute Teile (Werkstatt-Reparatur): gesperrt gegen Entfernen, drehbar; zählen nicht zum Inventar.
-function lyInitPlacements(){const m=new Map();for(const f of currentLevel.fixed||[])m.set(lyIdx(f.x,f.y,f.z),{type:"portal",rotation:f.rotation||0,link:lyIdx(f.link.x,f.link.y,f.link.z),locked:true});return m}
+function lyInitPlacements(){const m=new Map();for(const f of currentLevel.fixed||[])m.set(lyIdx(f.x,f.y,f.z),f.type==="shaft"?{type:"portal",rotation:f.rotation||0,link:lyIdx(f.link.x,f.link.y,f.link.z),locked:true}:{type:f.type,rotation:f.rotation||0,locked:true});return m}
 function startLayered(level){currentLevel=level;
  placements=lyInitPlacements();history=[];selectedCell=null;selectedType=level.inventory.straight?"straight":level.inventory.elbow?"elbow":"portal";rotation=0;lastResult=null;flowing=false;hintIndex=0;hintsUsed=0;failedTests=0;layerZ=0;isoView=false;lyErr=null;show("game")}
 function startProto(n){startLayered(protoLevel(n));
@@ -430,8 +430,8 @@ function layerMiniSVG(z){const l=currentLevel,c=9,g=1.5,res=lastResult||lyPre;le
  return s+"</svg>"}
 const LY_EDGE=[[50,0],[100,50],[50,100],[0,50]];
 // Rohr im Ebenen-Brett: dunkle Hülle + farbiger Kern. state: "flow" (Fluss-Test bestanden), "pre" (verbunden, Vorschau) oder leer.
-function lyPipeSVG(p,color,state){const d=p.type==="straight"?"M0 50H100":"M50 0V29Q50 50 71 50H100";
- return `<svg class="pipe-svg ly-pipe2${state?" "+state:""}" viewBox="0 0 100 100" aria-hidden="true" style="--c:${color||"#7f9bbd"}"><g transform="rotate(${(p.rotation||0)*90} 50 50)"><path d="${d}" class="ly-hull"/><path d="${d}" class="ly-core"/></g></svg>`}
+function lyPipeSVG(p,color,state){const d=p.type==="straight"?"M0 50H100":p.type==="splitter"?"M0 50H100M50 50V0":"M50 0V29Q50 50 71 50H100";
+ return `<svg class="pipe-svg ly-pipe2${state?" "+state:""}" viewBox="0 0 100 100" aria-hidden="true" style="--c:${color||"#7f9bbd"}"><g transform="rotate(${(p.rotation||0)*90} 50 50)"><path d="${d}" class="ly-hull"/><path d="${d}" class="ly-core"/></g>${p.type==="splitter"?forkArrows(p):""}</svg>`}
 function lyShaftSVG(i,p,color,state){const z=lyZ(i),zm=lyZ(p.link),up=zm>z,d=lyPort(p),col=color||"#a9bdd7";
  return `<svg class="pipe-svg ly-shaft${state?" "+state:""}" viewBox="0 0 100 100" aria-hidden="true" style="--c:${col}"><path d="M50 50L${LY_EDGE[d][0]} ${LY_EDGE[d][1]}" class="ly-hull"/><path d="M50 50L${LY_EDGE[d][0]} ${LY_EDGE[d][1]}" class="ly-core"/><circle cx="50" cy="50" r="27" class="ly-tube"/><circle cx="50" cy="50" r="17" class="ly-tube-in"/><path d="${up?"M50 37l11 15H39z":"M50 63l11-15H39z"}" fill="${col}"/><text x="50" y="${up?71:44}" text-anchor="middle" class="ly-tube-lbl" fill="${col}">E${zm+1}</text></svg>`}
 function lyBoardHTML(){const l=currentLevel,res=lastResult||lyPre,tips=lyTips(lyPre);let html="";
@@ -467,9 +467,12 @@ function isoHTML(){const l=currentLevel,L=l.layers,res=lastResult||lyPre,n=l.col
   for(let y=0;y<l.rows;y++)for(let x=0;x<l.cols;x++){if(lyFixed(lyIdx(x,y,z))!=="wall")continue;const k=w*.18,a=P(x+.15,y+.15,z),b=P(x+.85,y+.15,z),c=P(x+.85,y+.85,z),d=P(x+.15,y+.85,z),u=p=>[p[0],+(p[1]-k).toFixed(1)];
    s+=`<polygon class="ly-blk s" points="${[d,c,u(c),u(d)].join(" ")}"/><polygon class="ly-blk r" points="${[c,b,u(b),u(c)].join(" ")}"/><polygon class="ly-blk t" points="${[a,b,c,d].map(u).join(" ")}"/>`}
  }
- if(lastResult)for(const r of lastResult.routes){const pts=r.path.map(sg=>C(sg.x,sg.y,sg.z));if(pts.length<2)continue;const d="M"+pts.map(p=>p.join(" ")).join("L");
+ if(lastResult)for(const r of lastResult.routes){const P2=r.path,pts=P2.map(sg=>C(sg.x,sg.y,sg.z));if(pts.length<2)continue;
+  // Verzweigte Leitung (Splitter): neuer Teilpfad, wenn ein Feld nicht an das vorige anschließt – Start am Splitter daneben.
+  const adj=(a,b)=>a&&b&&a.kind!=="target"&&((a.z===b.z&&Math.abs(a.x-b.x)+Math.abs(a.y-b.y)===1)||(a.x===b.x&&a.y===b.y&&Math.abs(a.z-b.z)===1));
+  let d="M"+pts[0].join(" ");for(let k=1;k<P2.length;k++){if(adj(P2[k-1],P2[k]))d+="L"+pts[k].join(" ");else{const sp=P2.slice(0,k).reverse().find(q=>q.type==="splitter"&&adj(q,P2[k]));d+=sp?"M"+C(sp.x,sp.y,sp.z).join(" ")+"L"+pts[k].join(" "):"M"+pts[k].join(" ")}}
   s+=`<path d="${d}" pathLength="1" class="ly-flow" style="stroke:${r.color};color:${r.color}${saveData.settings.reducedMotion?";animation:none;stroke-dashoffset:0":""}"/>`;
-  if(!r.ok){const e=pts[pts.length-1];s+=`<circle cx="${e[0]}" cy="${e[1]}" r="9" class="ly-errdot"/>`}}
+  if(!r.ok){const e=r.errAt!=null?C(...lyPos(r.errAt)):pts[pts.length-1];s+=`<circle cx="${e[0]}" cy="${e[1]}" r="9" class="ly-errdot"/>`}}
  return s+"</svg>"}
 function bindLayers(){document.querySelectorAll("#board .ly-plane,#layerTabs [data-layer]").forEach(b=>b.onclick=()=>{layerZ=Number(b.dataset.layer);isoView=false;refreshGame()});
  const t=$("#ly3d");if(t)t.onclick=()=>{isoView=!isoView;refreshGame()}}
@@ -478,7 +481,7 @@ function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get
  if(f){setFeedback("Feld belegt.","Quelle, Senke und Hindernisse lassen sich nicht ändern.");return}
  const done=(t,x)=>{lastResult=null;lyErr=null;setFeedback(t,x);refreshGame()};
  if(prior){pushHistory();
-  if(prior.locked&&selectedType==="erase"){history.pop();setFeedback("Fest eingebaut.","Das reparierte Teil bleibt an seinem Platz. Antippen dreht das Schachtende.");return}
+  if(prior.locked&&selectedType==="erase"){history.pop();setFeedback("Fest eingebaut.",`Das reparierte Teil bleibt an seinem Platz. Antippen dreht ${prior.type==="portal"?"das Schachtende":"es"}.`);return}
   if(selectedType==="erase"){tactile("tap");placements.delete(index);if(prior.type==="portal")placements.delete(prior.link);selectedCell=null;return done(prior.type==="portal"?"Schacht entfernt.":"Rohr entfernt.",prior.type==="portal"?"Beide Enden sind entfernt, die Felder auf beiden Ebenen wieder frei.":"Das Feld ist wieder frei.")}
   tactile("rotate");prior.rotation=(prior.rotation+1)%4;selectedCell=index;rotation=prior.rotation;
   return done(prior.type==="portal"?"Schachtende gedreht.":"Rohr gedreht.",prior.type==="portal"?`Der Anschluss zeigt jetzt nach ${DIR_WORD[lyPort(prior)]}.`:`Neue Ausrichtung: ${rotation*90}°.`)}
@@ -490,15 +493,15 @@ function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get
   pushHistory();tactile("place");const din=tip?(tip.dir+2)%4:3,dout=tip?tip.dir:1;
   placements.set(index,{type:"portal",rotation:(din+3)%4,link:cand});placements.set(cand,{type:"portal",rotation:(dout+3)%4,link:index});selectedCell=index;
   return done("Schacht gesetzt.",`Er führt zu Ebene ${lyZ(cand)+1}. Tippe ein Schachtende an, um seinen Anschluss zu drehen.`)}
- if(inventoryRemaining(selectedType)<=0){setFeedback("Bauteil-Limit erreicht.",`Alle ${currentLevel.inventory[selectedType]} ${selectedType==="straight"?"Geraden":"Bögen"} dieser Mission sind verbaut.`);return}
- let r=rotation;if(saveData.settings.autoConnect&&tip){const need=(tip.dir+2)%4;for(let k=0;k<4;k++){const q=(rotation+k)%4;if(Engine.portsFor({type:selectedType,rotation:q}).includes(need)){r=q;break}}}
+ if(inventoryRemaining(selectedType)<=0){setFeedback("Bauteil-Limit erreicht.",`Alle ${currentLevel.inventory[selectedType]} ${({straight:"Geraden",elbow:"Bögen",splitter:"Splitter"})[selectedType]} dieser Mission sind verbaut.`);return}
+ let r=rotation;if(saveData.settings.autoConnect&&tip){const need=(tip.dir+2)%4;for(let k=0;k<4;k++){const q=(rotation+k)%4;if(selectedType==="splitter"?Engine.splitterDirections({rotation:q}).input===need:Engine.portsFor({type:selectedType,rotation:q}).includes(need)){r=q;break}}}
  pushHistory();tactile("place");placements.set(index,{type:selectedType,rotation:r});selectedCell=index;rotation=r;
  done("Rohr eingesetzt.",r!==rotation||tip&&saveData.settings.autoConnect?"Am Leitungsende ausgerichtet. Antippen dreht das Rohr.":"Antippen dreht das Rohr.")}
 function runFlowLayers(){const l=currentLevel;lastResult=lySim();tactile(lastResult.ok?"success":"error");flowing=lastResult.ok;lyErr=null;
  isoView=true;refreshGame();clearTimeout(runFlowLayers.t);const ms=saveData.settings.reducedMotion?0:1300;
  if(lastResult.ok){setFeedback("Energiefluss stabil.","Alle Leitungen erreichen ihre Senke – über alle Ebenen.");runFlowLayers.t=setTimeout(currentLevel.story?storyWin:showProtoWin,ms+300)}
  else{failedTests++;const bad=lastResult.routes.find(r=>!r.ok);let reason=bad?bad.reason:(lastResult.errors[0]||"Prüfe die Anschlüsse."),z=layerZ;
-  if(bad){const s=bad.path[bad.path.length-1];z=s.z;if(s.exit!=null){const x=s.x+TIP_D[s.exit][0],y=s.y+TIP_D[s.exit][1];if(x>=0&&y>=0&&x<l.cols&&y<l.rows)lyErr=lyIdx(x,y,s.z)}else lyErr=s.index}
+  if(bad){if(bad.errAt!=null){lyErr=bad.errAt;z=lyZ(bad.errAt)}else{const s=bad.path[bad.path.length-1];z=s.z}}
   setFeedback("Kein gültiger Durchfluss.",`Ebene ${z+1}: ${reason}`);runFlowLayers.t=setTimeout(()=>{if(!isoView||view!=="game"||!LY())return;layerZ=z;isoView=false;lastResult=null;refreshGame()},ms+700)}
  refreshFlowState()}
 function showProtoWin(){if(view!=="game"||!LY())return;const n=currentLevel.proto,last=n>=PROTO_LAYERS.length;
@@ -534,7 +537,7 @@ function bindStory(){document.querySelectorAll("[data-story]").forEach(b=>b.oncl
  const r=$("#storyReset");if(r)r.onclick=()=>confirmModal("Story zurücksetzen","Den Fortschritt des Story-Prototyps auf diesem Gerät löschen? Der Spielstand der Missionen bleibt unberührt.",()=>{storySave({done:{}});render()})}
 function storyLevel(ci,mi){const m=Story[ci].missions[mi],d=m.level||m,num=Story[ci].missions.slice(0,mi+1).filter(x=>x.kind!=="repair").length;
  return {id:"S-"+m.id,story:{ci,mi,id:m.id},storyLabel:`KAPITEL ${Story[ci].chapter} · ${m.kind==="repair"?"WERKSTATT":"MISSION "+num}`,layered:{cols:d.cols,rows:d.rows,layers:d.layers},title:m.title,description:m.description,hints:m.hints,sector:"Story",xp:0,
-  cols:d.cols,rows:d.rows,layers:d.layers,sources:d.sources,targets:d.targets,walls:d.walls,fixed:d.fixed||[],inventory:{straight:d.inventory.straight||0,elbow:d.inventory.elbow||0,portal:2*(d.inventory.shaft||0)}}}
+  cols:d.cols,rows:d.rows,layers:d.layers,sources:d.sources,targets:d.targets,walls:d.walls,fixed:d.fixed||[],inventory:{straight:d.inventory.straight||0,elbow:d.inventory.elbow||0,splitter:d.inventory.splitter||0,portal:2*(d.inventory.shaft||0)}}}
 function startStory(ci,mi){if(!Story[ci]||!Story[ci].missions[mi]||!storyOpen(ci,mi))return;const m=Story[ci].missions[mi];
  startLayered(storyLevel(ci,mi));
  openModal(m.title,m.before.text,`<button class="action-btn primary" data-modal-close>${m.kind==="repair"?"Reparatur beginnen":"Los geht’s"}</button>`);

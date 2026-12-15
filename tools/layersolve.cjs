@@ -8,24 +8,28 @@ function solve(L, cap = 50) {
   const { cols, rows } = L, K = (x,y,z) => (z*rows + y)*cols + x;
   const block = new Set([...L.walls, ...L.sources, ...L.targets].map(o => K(o.x,o.y,o.z)));
   const tgt = new Map(L.targets.map(t => [K(t.x,t.y,t.z), t]));
-  const used = new Map(); const inv = { ...L.inventory }; const sols = []; let nodes = 0;
+  const used = new Map(); const inv = { splitter: 0, ...L.inventory }; const reached = new Set(); const sols = []; let nodes = 0;
   const srcs = L.sources;
   function color(i, pending) {
     if (i === srcs.length) { sols.push([...used].map(([k,v]) => k+':'+v).sort().join(' ')); return sols.length >= cap; }
     const s = srcs[i];
-    const targets = L.targets.filter(t => t.id === s.id);
-    return walk(s.x, s.y, s.z, s.out, () => color(i+1));
+    const targets = L.targets.filter(t => t.id === s.id).map(t => K(t.x,t.y,t.z));
+    return walk(s.x, s.y, s.z, s.out, () => targets.every(k => reached.has(k)) && color(i+1));
     function walk(x,y,z,out,done) {
       nodes++;
       const nx = x + D[out][0], ny = y + D[out][1];
       if (nx<0||ny<0||nx>=cols||ny>=rows) return false;
       const k = K(nx,ny,z);
       const t = tgt.get(k);
-      if (t) { if (t.id === s.id && t.entry === (out+2)%4) return done(); return false; }
+      if (t) { if (t.id === s.id && t.entry === (out+2)%4 && !reached.has(k)) { reached.add(k); const r = done(); reached.delete(k); return r; } return false; }
       if (block.has(k) || used.has(k)) return false;
       // Gerade
       if (inv.straight > 0) { inv.straight--; used.set(k, 'S'+(out%2)+s.id); if (walk(nx,ny,z,out,done)) return true; used.delete(k); inv.straight++; }
       if (inv.elbow > 0) for (const turn of [1,3]) { const no=(out+turn)%4; inv.elbow--; used.set(k,'E'+out+no+s.id); if (walk(nx,ny,z,no,done)) return true; used.delete(k); inv.elbow++; }
+      // Splitter (seit V2.26.0): Eingang = Westen + Drehung; Ausgänge geradeaus und – in Flussrichtung – links. Beide Äste müssen fertig werden.
+      if (inv.splitter > 0) { const a = out, b = (out+3)%4; inv.splitter--; used.set(k,'P'+((out+3)%4)+s.id);
+        // Drehung r: Eingang (3+r)%4 = Richtung, aus der der Strom kommt = (out+2)%4 → r = (out+3)%4
+        if (walk(nx,ny,z,a,() => walk(nx,ny,z,b,done))) return true; used.delete(k); inv.splitter++; }
       if (inv.shaft > 0) for (const dz of [1,-1]) { const z2 = z+dz; if (z2<0||z2>=L.layers) continue; const k2=K(nx,ny,z2); if (block.has(k2)||used.has(k2)||tgt.has(k2)) continue;
         for (let no = 0; no < 4; no++) { inv.shaft--; used.set(k,'H'+((out+2)%4)+s.id); used.set(k2,'H'+no+s.id); if (walk(nx,ny,z2,no,done)) return true; used.delete(k); used.delete(k2); inv.shaft++; } }
       return false;
@@ -39,7 +43,8 @@ function toPlacements(L, sol, portsFor) {
   const N = L.cols * L.rows, m = new Map();
   const parts = sol.split(' ').map(e => { const [k, c] = e.split(':'); return [Number(k), c]; });
   for (const [k, c] of parts) {
-    if (c[0] === 'S') m.set(k, { type: 'straight', rotation: c[1] === '1' ? 0 : 1 });
+    if (c[0] === 'P') m.set(k, { type: 'splitter', rotation: +c[1] });
+    else if (c[0] === 'S') m.set(k, { type: 'straight', rotation: c[1] === '1' ? 0 : 1 });
     else if (c[0] === 'E') { const out = +c[1], no = +c[2], want = [(out + 2) % 4, no].sort().join();
       const rotation = [0, 1, 2, 3].find(r => portsFor({ type: 'elbow', rotation: r }).slice().sort().join() === want);
       m.set(k, { type: 'elbow', rotation }); }
