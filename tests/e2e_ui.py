@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.24.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.25.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -266,7 +266,7 @@ with sync_playwright() as p:
     # V2.23.0: Handbuch und Kurzerklärung bei neuen Bauteilen
     pg.click('.topbrand [data-nav="handbook"]');pg.wait_for_selector('.hb-list')
     hb=pg.eval_on_selector_all('.hb-list .hb-item b','e=>e.map(x=>x.textContent)')
-    check('Handbuch über die Kopfzeile: alle Bauteile und Regeln',all(k in hb for k in ['Gerade','Bogen','Splitter','Kreuzung','Portal','Messpunkt','Ventil']) and pg.eval_on_selector_all('.hb-item svg','e=>e.length')==len(hb),hb)
+    check('Handbuch über die Kopfzeile: alle Bauteile und Regeln',all(k in hb for k in ['Gerade','Bogen','Splitter','Kreuzung','Portal','Messpunkt','Ventil','Ebenen (Prototyp)','Schacht (Prototyp)']) and pg.eval_on_selector_all('.hb-item svg','e=>e.length')==len(hb),hb)
     pg.click('.ps-head .back-btn');pg.wait_for_selector('.home-screen')
     pg.click('[data-nav="settings"]');pg.wait_for_selector('.ps-head')
     check('Handbuch in den Einstellungen verlinkt',pg.is_visible('.settings-group [data-nav="handbook"]'))
@@ -287,25 +287,32 @@ with sync_playwright() as p:
     pg2.click('#modalActions [data-hb-all]');pg2.wait_for_timeout(200)
     check('„Alle Regeln“ zeigt das ganze Handbuch',pg2.eval_on_selector_all('#modalExtra .hb-item','e=>e.length')>=10)
     ctx2.close()
-    # V2.24.0: Prototyp Ebenen (versteckt, ?ebenen) – Level 1 per Antippen lösen, Spielstand bleibt unverändert
+    # V2.24.0/V2.25.0: Prototyp Ebenen (versteckt, ?ebenen) – Level 1 per Antippen lösen (Schachtregel A), Spielstand bleibt unverändert
     save_before=pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")
     pg.goto(URL+'?ebenen=1');pg.wait_for_selector('#layerTabs');pg.click('#modalBackdrop [data-modal-close]')
     check('Ebenen: zwei Ebenen-Tasten und 3D-Knopf',pg.eval_on_selector_all('#layerTabs [data-layer]','e=>e.length')==2 and pg.is_visible('#ly3d'))
-    def lay_place(z,cell,typ,deg=None):
-        pg.click(f'#layerTabs [data-layer="{z}"]');pg.click(f'[data-piece="{typ}"]');pg.click(f'[data-cell="{cell}"]')
-        if deg is None:return
-        for _ in range(4):
+    def turn_to(cell,want):
+        for _ in range(5):
             lab=pg.get_attribute(f'[data-cell="{cell}"]','aria-label') or ''
-            if f'{deg} Grad' in lab or f'{deg+180} Grad' in lab:break
+            if any(w in lab for w in want):return
             pg.click(f'[data-cell="{cell}"]')
-    for c in (7,12,17):lay_place(0,c,'straight',90)
-    lay_place(0,11,'portal');lay_place(0,13,'portal');lay_place(1,42,'straight',0)
-    check('Ebenen: Schacht belegt beide Ebenen',pg.eval_on_selector_all('.ly-shaft','e=>e.length')==2,pg.eval_on_selector_all('.ly-shaft','e=>e.length'))
+    def lay_place(z,cell,typ,want=None):
+        pg.click(f'#layerTabs [data-layer="{z}"]');pg.click(f'[data-piece="{typ}"]');pg.click(f'[data-cell="{cell}"]')
+        if want:turn_to(cell,want)
+    for c in (7,12,17):lay_place(0,c,'straight',['90 Grad','270 Grad'])
+    lay_place(0,11,'portal',['Anschluss nach Westen']);lay_place(0,13,'portal',['Anschluss nach Osten'])
+    check('Ebenen: Schachtende zeigt Ziel-Ebene, Schacht belegt beide Ebenen',pg.eval_on_selector_all('#board .ly-shaft','e=>e.length')==2 and 'führt zu Ebene 2' in (pg.get_attribute('[data-cell="11"]','aria-label') or ''))
+    pg.click('#layerTabs [data-layer="1"]');turn_to(36,['Anschluss nach Osten']);turn_to(38,['Anschluss nach Westen'])
+    lay_place(1,37,'straight',['0 Grad','180 Grad'])
+    check('Ebenen: Vorschau färbt verbundene Rohre schon beim Bauen',pg.eval_on_selector_all('#board .ly-pipe2.pre','e=>e.length')>=1)
     pg.click('#ly3d');check('Ebenen: 3D-Ansicht zeigt beide Ebenen',pg.eval_on_selector_all('#board .ly-plane','e=>e.length')==2);pg.click('#ly3d')
     pg.click('#testBtn');pg.wait_for_selector('#nextLevel',timeout=6000)
     check('Ebenen: Level 1 per Antippen gelöst, 3D-Ansicht mit Fluss',pg.eval_on_selector_all('#board .ly-flow','e=>e.length')==2)
     check('Ebenen: Spielstand unverändert (keine XP, kein Eintrag)',pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")==save_before)
-    pg.click('#nextLevel');pg.wait_for_selector('#layerTabs');check('Ebenen: weiter zu Level 2',pg.inner_text('.gs-kicker').strip().endswith('2/3'),pg.inner_text('.gs-kicker'))
+    pg.click('#nextLevel');pg.wait_for_selector('#layerTabs');check('Ebenen: weiter zu Level 2',pg.inner_text('.gs-kicker').strip().endswith('2/4'),pg.inner_text('.gs-kicker'))
+    pg.goto(URL+'?ebenen=4');pg.wait_for_selector('#layerTabs');pg.click('#modalBackdrop [data-modal-close]')
+    pg.click('#ly3d');check('Ebenen: Level 4 mit drei Ebenen (Tasten und 3D)',pg.eval_on_selector_all('#layerTabs [data-layer]','e=>e.length')==3 and pg.eval_on_selector_all('#board .ly-plane','e=>e.length')==3)
+    check('Ebenen: kein Scrollen bei drei Ebenen in 3D',pg.evaluate('document.documentElement.scrollHeight<=innerHeight'))
     pg.goto(URL);pg.wait_for_selector('.home-screen')
     check('Keine Konsolenfehler',not errs,errs)
     b.close()

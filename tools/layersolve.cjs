@@ -1,6 +1,6 @@
-// Lösungszähler für Ebenen-Level (Prototyp V2.24.0): Gerade, Bogen, Schacht. Hilfswerkzeug, nicht Teil des Builds.
-// Ein Schacht belegt dasselbe Feld auf zwei Ebenen; der Strom tritt auf der anderen Ebene aus und fließt in dieselbe
-// Richtung weiter (wie ein Portal). Jede Quelle hat genau eine Senke. Gezählt werden alle Bretter, nicht nur solche mit
+// Lösungszähler für Ebenen-Level (Prototyp, seit V2.25.0 Schachtregel A): Gerade, Bogen, Schacht. Hilfswerkzeug, nicht Teil des Builds.
+// Ein Schacht belegt dasselbe Feld auf zwei benachbarten Ebenen. Jedes Ende hat einen eigenen, drehbaren Anschluss:
+// Der Strom tritt durch den Anschluss des einen Endes ein und verlässt das andere Ende in jede der vier Richtungen. Jede Quelle hat genau eine Senke. Gezählt werden alle Bretter, nicht nur solche mit
 // vollem Inventar. Aufruf: node tools/layersolve.cjs  → Lösungsanzahl je Prototyp-Level (aus src/app.js, PROTO_LAYERS).
 const fs = require('fs'), path = require('path');
 const D = [[0,-1],[1,0],[0,1],[-1,0]];
@@ -26,14 +26,28 @@ function solve(L, cap = 50) {
       if (inv.straight > 0) { inv.straight--; used.set(k, 'S'+(out%2)+s.id); if (walk(nx,ny,z,out,done)) return true; used.delete(k); inv.straight++; }
       if (inv.elbow > 0) for (const turn of [1,3]) { const no=(out+turn)%4; inv.elbow--; used.set(k,'E'+out+no+s.id); if (walk(nx,ny,z,no,done)) return true; used.delete(k); inv.elbow++; }
       if (inv.shaft > 0) for (const dz of [1,-1]) { const z2 = z+dz; if (z2<0||z2>=L.layers) continue; const k2=K(nx,ny,z2); if (block.has(k2)||used.has(k2)||tgt.has(k2)) continue;
-        inv.shaft--; used.set(k,'H'+s.id); used.set(k2,'H'+s.id); if (walk(nx,ny,z2,out,done)) return true; used.delete(k); used.delete(k2); inv.shaft++; }
+        for (let no = 0; no < 4; no++) { inv.shaft--; used.set(k,'H'+((out+2)%4)+s.id); used.set(k2,'H'+no+s.id); if (walk(nx,ny,z2,no,done)) return true; used.delete(k); used.delete(k2); inv.shaft++; } }
       return false;
     }
   }
   color(0);
   return { count: sols.length, sols };
 }
-module.exports = { solve };
+// Lösung (Text aus solve) in Bauteile für Engine.simulateLayers umwandeln. Schacht: Code = Richtung seines Anschlusses.
+function toPlacements(L, sol, portsFor) {
+  const N = L.cols * L.rows, m = new Map();
+  const parts = sol.split(' ').map(e => { const [k, c] = e.split(':'); return [Number(k), c]; });
+  for (const [k, c] of parts) {
+    if (c[0] === 'S') m.set(k, { type: 'straight', rotation: c[1] === '1' ? 0 : 1 });
+    else if (c[0] === 'E') { const out = +c[1], no = +c[2], want = [(out + 2) % 4, no].sort().join();
+      const rotation = [0, 1, 2, 3].find(r => portsFor({ type: 'elbow', rotation: r }).slice().sort().join() === want);
+      m.set(k, { type: 'elbow', rotation }); }
+    else if (c[0] === 'H') { const link = parts.find(([k2, c2]) => c2[0] === 'H' && k2 % N === k % N && Math.abs(Math.floor(k2 / N) - Math.floor(k / N)) === 1)[0];
+      m.set(k, { type: 'shaft', rotation: (+c[1] + 3) % 4, link }); }
+  }
+  return m;
+}
+module.exports = { solve, toPlacements };
 // PROTO_LAYERS aus src/app.js lesen (zwischen „const PROTO_C=“ und „let layerZ“).
 function protoLevels() {
   const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'app.js'), 'utf8');

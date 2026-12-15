@@ -360,11 +360,25 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 .ly-txt b{display:block;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.12em}.ly-txt small{font-size:11px;color:#6f88a5}
 .board.iso{display:block}
 .ly-iso{display:block;width:100%;height:auto;overflow:visible}
-.ly-plane{cursor:pointer;opacity:.62;transition:opacity .2s}.ly-plane.on{opacity:1}
-.ly-cell{fill:#0b1828;stroke:#24476a;stroke-width:1}.ly-cell.wall{fill:#1a2a40}
-.ly-wallx{stroke:#3a5270;stroke-width:2}
-.ly-pipe{stroke-width:7;stroke-linecap:round}
-.ly-riser{stroke-width:5;stroke-dasharray:2 6;stroke-linecap:round}
+.ly-plane{cursor:pointer;opacity:.55;transition:opacity .2s}.ly-plane.on{opacity:1}
+.ly-top{fill:#0d1e33;stroke:#3b6d96;stroke-width:1.5}.ly-plane.on .ly-top{stroke:#19e5ff}
+.ly-side{fill:#081322;stroke:#244a6c;stroke-width:1}.ly-side.r{fill:#0a182b}
+.ly-cell{fill:none;stroke:#1f3d5e;stroke-width:.8}.ly-cell.wall{fill:#142339}
+.ly-blk.t{fill:#3a5272}.ly-blk.s{fill:#1d2d44}.ly-blk.r{fill:#27395a}
+.ly-ihull{stroke:#04101e;stroke-linecap:round}
+.ly-icore{stroke-linecap:round;opacity:.9}.ly-icore.pre{opacity:.75}.ly-icore.flow{opacity:1}
+.ly-iend{fill:#06101f;stroke-width:2.5}
+.ly-riser-hull{stroke:#04101e;stroke-linecap:round;opacity:.9}
+.ly-riser{stroke-linecap:round}
+/* Rohre und Schachtenden in der flachen Ebenen-Ansicht (V2.25.0): dicke Hülle, farbiger Kern */
+.ly-pipe2 .ly-hull,.ly-shaft .ly-hull{fill:none;stroke:#04101e;stroke-width:30}
+.ly-pipe2 .ly-core,.ly-shaft .ly-core{fill:none;stroke:var(--c);stroke-width:18;opacity:.55}
+.ly-pipe2.pre .ly-core,.ly-shaft.pre .ly-core{opacity:.85}
+.ly-pipe2.flow .ly-core,.ly-shaft.flow .ly-core{opacity:1;filter:drop-shadow(0 0 5px var(--c))}
+.ly-tube{fill:#06101f;stroke:var(--c);stroke-width:7}
+.ly-tube-in{fill:none;stroke:var(--c);stroke-width:2;opacity:.45}
+.ly-tube-lbl{font-size:15px;font-weight:900;font-family:var(--font-mono)}
+.ly-tabs.many .ly-txt small{display:none}.ly-tabs.many .ly-tab{gap:6px;padding:5px 6px}.ly-tabs.many .ly-mini svg{width:36px;height:36px}
 .ly-lbl{font-size:11px;font-weight:900}
 .ly-name{font-size:10px;font-family:var(--font-mono);letter-spacing:.15em;fill:#79f3ff}
 .ly-flow{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:lyflow 1.3s ease-in-out forwards;filter:drop-shadow(0 0 5px currentColor)}

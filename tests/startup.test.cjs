@@ -4,17 +4,17 @@ const html=fs.readFileSync("index.html","utf8");
 const pos=f=>html.search(new RegExp('<script src="src/'+f+'\\.js(\\?v=[0-9a-f]+)?"></script>'));
 const a=pos('engine'),b=pos('levels'),c=pos('app');
 assert(a>=0&&b>a&&c>b,"Projekt muss Engine → Levels → App laden");
-const standalone=fs.readFileSync("Hydra-Logic_V2.24.0_Standalone.html","utf8");
+const standalone=fs.readFileSync("Hydra-Logic_V2.25.0_Standalone.html","utf8");
 const e=standalone.indexOf("root.HydraEngine");
 const l=standalone.indexOf("root.HydraLevels");
 const app=standalone.indexOf("const Engine=window.HydraEngine, Levels=window.HydraLevels");
 assert(e>=0&&l>e&&app>l,"Standalone muss Engine → Levels → App inline laden");
-console.log("PASS V2.24.0: Startreihenfolge korrekt.");
+console.log("PASS V2.25.0: Startreihenfolge korrekt.");
 
 assert(!standalone.includes('<script src="src/engine.js"></script>'), "Standalone darf keine externen Engine-Skripte benötigen");
 assert(standalone.includes("splitterDirections") && !standalone.includes("findSwitch") && !standalone.includes("phaseBranch"), "Standalone enthält den Splitter, aber keine Weichenlogik mehr (V2.21.0)");
 assert(!standalone.includes("valve:{") && !standalone.includes("valve: {"), "Standalone darf das Ventil nicht als setzbares Bauteil anbieten (seit V2.22.0 nur festes Feld)");
-console.log("PASS V2.24.0: Standalone bündelt Engine und Levels, ohne Weiche und ohne Ventil-Bauteil.");
+console.log("PASS V2.25.0: Standalone bündelt Engine und Levels, ohne Weiche und ohne Ventil-Bauteil.");
 
 // App-Icon und Logo (V2.11.0)
 const pngSize=f=>{const b=fs.readFileSync(f);assert.equal(b.toString("ascii",1,4),"PNG",f+" ist kein PNG");return [b.readUInt32BE(16),b.readUInt32BE(20)].join("x")};
