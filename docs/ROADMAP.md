@@ -1,4 +1,4 @@
-# Roadmap und offene Punkte (Stand V2.23.0)
+# Roadmap und offene Punkte (Stand V2.24.0)
 
 ## Empfohlene Reihenfolge
 1. ~~**Abnahme Level 21–150**~~ Stand 14.12.2026: Projektinhaber hat 140 Missionen gelöst (Einfach 46/46, Mittel 40/40, Schwer 51/65, Experte 3/49), keine besonderen Auffälligkeiten. Rückmeldungen zu einzelnen Leveln weiterhin willkommen.
@@ -16,6 +16,7 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 - **Erweiterung 3 · Knotenpunkte (V2.20.0):** 30 Level 207–236 mit Kreuzung und Messpunkt (Mittel 41–50, Schwer 66–75, Experte 50–59). Stichproben auf dem iPhone (Mittel 46/49, Schwer 69/73, Experte 55/58) vom Projektinhaber freigegeben (14.12.2026).
 - **Ventil und Erweiterung 4 (V2.22.0, Nachtauftrag 14./15.12.2026):** neue Mechanik Ventil (festes Feld, nur die eigene Farbe, nur in Pfeilrichtung) und 20 Level 237–256 (je 5 in Einfach 53–57, Mittel 51–55, Schwer 76–80, Experte 60–64). **Offen:** Abnahme auf dem iPhone (Verständlichkeit des Ventils, Schwierigkeit).
 - **Handbuch und Kurzerklärung (V2.23.0, Rückmeldung 15.12.2026):** Handbuch mit allen Bauteilen und Regeln (Kopfzeile Start, Einstellungen); Kurzerklärung „Neu: …“ beim ersten Auftreten eines Bauteils; Ventil ist jetzt Pflicht. Auf dem iPhone abgenommen (15.12.2026): Handbuch und Kurzerklärung. Ventil-Pflicht nur automatisch geprüft (Umweg im Spiel praktisch nicht legbar, weil das Inventar genau auf die Lösung zugeschnitten ist). Mittel 55, Schwer 80, Experte 64 gespielt und freigegeben (15.12.2026). Offen: Austausch über die Konzepte (`docs/KONZEPTE-ERWEITERUNG.md`).
+- **Großes Projekt „Gesamtbild“ (Entscheidung 15.12.2026):** Ebenen mit Schächten als neue Mechanik (Darstellung: bauen flach, Überblick und Fluss-Test in 3D), eigene Story-Kampagne, Werkstatt als Fortschrittssystem (defekte Bauteile sammeln, reparieren, freischalten), Stufe „Hyper“ (knifflige Kombinationen). Die Konzepte Tagesschicht, Störfall und Konstrukteur überzeugten nicht. Stand V2.24.0: spielbarer Prototyp mit 3 Ebenen-Leveln unter `?ebenen`; Rückmeldung auf dem iPhone ausstehend. Danach: Engine, Solver und Generator echt dreidimensional (die Abbildung auf ein flaches Raster reicht nur bis 12 Zeilen), dann Planung der Story-Kampagne.
 - **Konzepte für Spielmodi (15.12.2026):** `docs/KONZEPTE-ERWEITERUNG.md` – Tagesschicht, Störfall, Konstrukteur. **Offen:** Entscheidung des Projektinhabers.
 - **Weichenlogik entfernen:** erledigt in V2.21.0 (Engine, Oberfläche, Solver, Generator, Tests; Fixture und `tools/weiche-zu-splitter.cjs` gelöscht).
 - **Hinweis 3** beschreibt bei den generierten Leveln den vollständigen Weg der ersten Farbe – bewusst sehr deutlich, kostet aber einen Stern.

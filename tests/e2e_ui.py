@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.23.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.24.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -287,6 +287,26 @@ with sync_playwright() as p:
     pg2.click('#modalActions [data-hb-all]');pg2.wait_for_timeout(200)
     check('„Alle Regeln“ zeigt das ganze Handbuch',pg2.eval_on_selector_all('#modalExtra .hb-item','e=>e.length')>=10)
     ctx2.close()
+    # V2.24.0: Prototyp Ebenen (versteckt, ?ebenen) – Level 1 per Antippen lösen, Spielstand bleibt unverändert
+    save_before=pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")
+    pg.goto(URL+'?ebenen=1');pg.wait_for_selector('#layerTabs');pg.click('#modalBackdrop [data-modal-close]')
+    check('Ebenen: zwei Ebenen-Tasten und 3D-Knopf',pg.eval_on_selector_all('#layerTabs [data-layer]','e=>e.length')==2 and pg.is_visible('#ly3d'))
+    def lay_place(z,cell,typ,deg=None):
+        pg.click(f'#layerTabs [data-layer="{z}"]');pg.click(f'[data-piece="{typ}"]');pg.click(f'[data-cell="{cell}"]')
+        if deg is None:return
+        for _ in range(4):
+            lab=pg.get_attribute(f'[data-cell="{cell}"]','aria-label') or ''
+            if f'{deg} Grad' in lab or f'{deg+180} Grad' in lab:break
+            pg.click(f'[data-cell="{cell}"]')
+    for c in (7,12,17):lay_place(0,c,'straight',90)
+    lay_place(0,11,'portal');lay_place(0,13,'portal');lay_place(1,42,'straight',0)
+    check('Ebenen: Schacht belegt beide Ebenen',pg.eval_on_selector_all('.ly-shaft','e=>e.length')==2,pg.eval_on_selector_all('.ly-shaft','e=>e.length'))
+    pg.click('#ly3d');check('Ebenen: 3D-Ansicht zeigt beide Ebenen',pg.eval_on_selector_all('#board .ly-plane','e=>e.length')==2);pg.click('#ly3d')
+    pg.click('#testBtn');pg.wait_for_selector('#nextLevel',timeout=6000)
+    check('Ebenen: Level 1 per Antippen gelöst, 3D-Ansicht mit Fluss',pg.eval_on_selector_all('#board .ly-flow','e=>e.length')==2)
+    check('Ebenen: Spielstand unverändert (keine XP, kein Eintrag)',pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")==save_before)
+    pg.click('#nextLevel');pg.wait_for_selector('#layerTabs');check('Ebenen: weiter zu Level 2',pg.inner_text('.gs-kicker').strip().endswith('2/3'),pg.inner_text('.gs-kicker'))
+    pg.goto(URL);pg.wait_for_selector('.home-screen')
     check('Keine Konsolenfehler',not errs,errs)
     b.close()
 print('FEHLER:',fails) if fails else print('ALLE E2E-CHECKS BESTANDEN')

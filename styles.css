@@ -347,3 +347,31 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 .hb-modal{max-height:min(58vh,520px);overflow:auto;padding-right:4px;margin:4px 0 6px}
 /* Kopfzeile mit drei Symbolknöpfen auf schmalen Geräten (V2.23.0) */
 @media(max-width:370px){.hs .topbrand{gap:6px;padding-left:2px;padding-right:2px}.hs .brandmark{width:34px;height:34px}.hs .brandname{font-size:14.5px;letter-spacing:.03em}.hs-brand .gs-kicker{font-size:9.5px;letter-spacing:.06em}}
+/* Prototyp Ebenen (V2.24.0): Umschalter, 3D-Ansicht, Schacht */
+.ly-panel .board-header{align-items:center;gap:8px}
+.ly-panel .board-header>span:first-child{flex:1}
+.ly-3d{min-width:52px;min-height:32px;padding:0 10px;border-radius:999px;background:#0b1828;border:1px solid #2e5e80;color:#79f3ff;font-family:var(--font-mono);font-weight:800;letter-spacing:.08em;position:relative}
+.ly-3d::before{content:"";position:absolute;inset:-6px -2px}
+.ly-3d.on{background:#19e5ff;color:#06101f;border-color:#19e5ff;box-shadow:0 0 12px rgba(25,229,255,.4)}
+.ly-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin:0 0 8px}
+.ly-tab{display:flex;align-items:center;gap:10px;min-height:52px;padding:5px 10px;border-radius:12px;background:#0b1828;border:1px solid #1f3654;color:#a9bdd7;text-align:left}
+.ly-tab.on{border-color:#19e5ff;box-shadow:0 0 0 1px #19e5ff inset,0 0 14px rgba(25,229,255,.22);color:#f4f8ff}
+.ly-mini svg{display:block;width:42px;height:42px}
+.ly-txt b{display:block;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.12em}.ly-txt small{font-size:11px;color:#6f88a5}
+.board.iso{display:block}
+.ly-iso{display:block;width:100%;height:auto;overflow:visible}
+.ly-plane{cursor:pointer;opacity:.62;transition:opacity .2s}.ly-plane.on{opacity:1}
+.ly-cell{fill:#0b1828;stroke:#24476a;stroke-width:1}.ly-cell.wall{fill:#1a2a40}
+.ly-wallx{stroke:#3a5270;stroke-width:2}
+.ly-pipe{stroke-width:7;stroke-linecap:round}
+.ly-riser{stroke-width:5;stroke-dasharray:2 6;stroke-linecap:round}
+.ly-lbl{font-size:11px;font-weight:900}
+.ly-name{font-size:10px;font-family:var(--font-mono);letter-spacing:.15em;fill:#79f3ff}
+.ly-flow{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:lyflow 1.3s ease-in-out forwards;filter:drop-shadow(0 0 5px currentColor)}
+@keyframes lyflow{to{stroke-dashoffset:0}}
+.ly-errdot{fill:none;stroke:var(--red);stroke-width:3;animation:lyblink .5s step-end 1.3s 6 both}
+@keyframes lyblink{50%{opacity:0}}
+.gs .board .cell.ly-err{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset;animation:lyblink .5s step-end 6}
+.reduce-motion .ly-flow,.reduce-motion .ly-errdot,.reduce-motion .cell.ly-err{animation:none;stroke-dashoffset:0}
+.ly-panel .board-header>span:first-child{flex:0 0 auto;white-space:nowrap}
+.ly-panel .board-header .flow-state{flex:1 1 auto;min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
