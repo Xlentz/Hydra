@@ -159,7 +159,7 @@ function homeHTML(){
   <span class="hs-bar rank"><i style="width:${rk.pct}%"></i></span><small>${esc(rk.label)}</small>
  </button>
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.26.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.27.0</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -484,7 +484,7 @@ function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get
   if(prior.locked&&selectedType==="erase"){history.pop();setFeedback("Fest eingebaut.",`Das reparierte Teil bleibt an seinem Platz. Antippen dreht ${prior.type==="portal"?"das Schachtende":"es"}.`);return}
   if(selectedType==="erase"){tactile("tap");placements.delete(index);if(prior.type==="portal")placements.delete(prior.link);selectedCell=null;return done(prior.type==="portal"?"Schacht entfernt.":"Rohr entfernt.",prior.type==="portal"?"Beide Enden sind entfernt, die Felder auf beiden Ebenen wieder frei.":"Das Feld ist wieder frei.")}
   tactile("rotate");prior.rotation=(prior.rotation+1)%4;selectedCell=index;rotation=prior.rotation;
-  return done(prior.type==="portal"?"Schachtende gedreht.":"Rohr gedreht.",prior.type==="portal"?`Der Anschluss zeigt jetzt nach ${DIR_WORD[lyPort(prior)]}.`:`Neue Ausrichtung: ${rotation*90}°.`)}
+  return done(prior.type==="portal"?"Schachtende gedreht.":prior.type==="splitter"?"Splitter gedreht.":"Rohr gedreht.",prior.type==="portal"?`Der Anschluss zeigt jetzt nach ${DIR_WORD[lyPort(prior)]}.`:`Neue Ausrichtung: ${rotation*90}°.`)}
  if(selectedType==="erase"){setFeedback("Kein Bauteil vorhanden.","Wähle ein belegtes Feld zum Entfernen.");return}
  const tip=lyTips(lyPre).get(index);
  if(selectedType==="portal"){const [x,y,z]=lyPos(index),cand=[z+1,z-1].filter(k=>k>=0&&k<l.layers).map(k=>lyIdx(x,y,k)).find(m=>!lyFixed(m)&&!placements.has(m));
@@ -496,7 +496,7 @@ function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get
  if(inventoryRemaining(selectedType)<=0){setFeedback("Bauteil-Limit erreicht.",`Alle ${currentLevel.inventory[selectedType]} ${({straight:"Geraden",elbow:"Bögen",splitter:"Splitter"})[selectedType]} dieser Mission sind verbaut.`);return}
  let r=rotation;if(saveData.settings.autoConnect&&tip){const need=(tip.dir+2)%4;for(let k=0;k<4;k++){const q=(rotation+k)%4;if(selectedType==="splitter"?Engine.splitterDirections({rotation:q}).input===need:Engine.portsFor({type:selectedType,rotation:q}).includes(need)){r=q;break}}}
  pushHistory();tactile("place");placements.set(index,{type:selectedType,rotation:r});selectedCell=index;rotation=r;
- done("Rohr eingesetzt.",r!==rotation||tip&&saveData.settings.autoConnect?"Am Leitungsende ausgerichtet. Antippen dreht das Rohr.":"Antippen dreht das Rohr.")}
+ done(selectedType==="splitter"?"Splitter eingesetzt.":"Rohr eingesetzt.",r!==rotation||tip&&saveData.settings.autoConnect?"Am Leitungsende ausgerichtet. Antippen dreht das Rohr.":"Antippen dreht das Rohr.")}
 function runFlowLayers(){const l=currentLevel;lastResult=lySim();tactile(lastResult.ok?"success":"error");flowing=lastResult.ok;lyErr=null;
  isoView=true;refreshGame();clearTimeout(runFlowLayers.t);const ms=saveData.settings.reducedMotion?0:1300;
  if(lastResult.ok){setFeedback("Energiefluss stabil.","Alle Leitungen erreichen ihre Senke – über alle Ebenen.");runFlowLayers.t=setTimeout(currentLevel.story?storyWin:showProtoWin,ms+300)}
@@ -521,14 +521,15 @@ function storyPart(part){let found=false,repaired=false;for(const c of Story)for
 function storyMissionHTML(ci,mi){const m=Story[ci].missions[mi],d=m.level||m,st=storyDone(m.id),open=storyOpen(ci,mi),rep=m.kind==="repair";
  return `<button class="level-card story-card${st?" done":""}${open?"":" locked"}${rep?" repair":""}" data-story="${ci}:${mi}" ${open?"":"disabled"} aria-label="${rep?"Werkstatt":"Mission"} ${esc(m.title)}"><span class="level-number">${rep?"⚙":String(Story[ci].missions.slice(0,mi+1).filter(x=>x.kind!=="repair").length).padStart(2,"0")}</span><span class="level-info"><strong>${esc(m.title)}</strong><small>${rep?"Werkstatt · Reparatur":`${d.layers===1?"1 Etage":`${d.layers} Etagen`} · ${d.cols}×${d.rows}`}${m.reward&&st?" · Fund ✓":""}</small><span class="level-stars">${"★".repeat(st)}<i>${"★".repeat(3-st)}</i></span></span><span class="level-status ${st?"complete":""}">${st?"✓":open?"›":"🔒"}</span></button>`}
 function storyHTML(){
+ const next=(()=>{for(let ci=0;ci<Story.length;ci++)for(let mi=0;mi<Story[ci].missions.length;mi++)if(!storyDone(Story[ci].missions[mi].id)&&storyOpen(ci,mi))return [ci,mi];return null})();
  const chapters=Story.map((c,ci)=>{const done=c.missions.filter(m=>storyDone(m.id)).length;
-  return `<div class="gs-card story-chapter"><div class="story-ch-head"><span class="gs-kicker">KAPITEL ${c.chapter}</span><b>${esc(c.title)}</b><span class="hs-bar"><i style="width:${Math.round(done/c.missions.length*100)}%"></i></span><small>${done}/${c.missions.length}</small></div><div class="level-list">${c.missions.map((m,mi)=>storyMissionHTML(ci,mi)).join("")}</div></div>`}).join("");
+  const open=storyOpen(ci,0),cur=next?next[0]===ci:ci===Story.length-1;
+  return `<details class="gs-card story-chapter${open?"":" locked"}" data-chapter="${ci}"${cur?" open":""}><summary class="story-ch-head"><span class="gs-kicker">KAPITEL ${c.chapter}${open?"":" · 🔒"}</span><b>${esc(c.title)}</b><span class="hs-bar"><i style="width:${Math.round(done/c.missions.length*100)}%"></i></span><small>${done}/${c.missions.length}</small></summary>${ci>0&&c.intro?`<p class="story-ch-intro">${esc(c.intro)}</p>`:""}<div class="level-list">${c.missions.map((m,mi)=>storyMissionHTML(ci,mi)).join("")}</div></details>`}).join("");
  const parts=Object.entries(STORY_PARTS).map(([k,p])=>{const s=storyPart(k),known=Story.some(c=>c.missions.some(m=>m.reward===k||m.part===k));
   return `<div class="ws-part ${s}"><span class="ws-icon" aria-hidden="true">${s==="repaired"?"✓":s==="found"?"⚙":"?"}</span><span><b>${s==="none"&&!known?"Unbekanntes Teil":esc(p.name)}</b><small>${s==="repaired"?"repariert – im Einsatz":s==="found"?"defekt – Reparatur offen":`Fund in Kapitel ${p.ch}`}</small></span></div>`}).join("");
- const next=(()=>{for(let ci=0;ci<Story.length;ci++)for(let mi=0;mi<Story[ci].missions.length;mi++)if(!storyDone(Story[ci].missions[mi].id)&&storyOpen(ci,mi))return [ci,mi];return null})();
  return `<section class="page-screen ps">${pageHead("STORY · PROTOTYP","Hydra wächst")}
  <p class="ps-intro">${esc(Story[0]?Story[0].intro:"")}</p>
- ${next?`<button class="gs-test ps-cta story-next" data-story="${next[0]}:${next[1]}">${ICON.play}<span>${esc(Story[next[0]].missions[next[1]].title)}</span></button>`:`<p class="ps-intro">Alle Missionen dieses Prototyps sind erledigt. Kapitel 2 folgt nach deiner Rückmeldung.</p>`}
+ ${next?`<button class="gs-test ps-cta story-next" data-story="${next[0]}:${next[1]}">${ICON.play}<span>${esc(Story[next[0]].missions[next[1]].title)}</span></button>`:`<p class="ps-intro">Alle Missionen dieses Prototyps sind erledigt. Weitere Kapitel folgen.</p>`}
  ${chapters}
  <div class="gs-card story-ws"><div class="story-ch-head"><span class="gs-kicker">WERKSTATT</span><b>Werkmeister Brandt</b></div><p class="ws-note">Defekte Teile aus den Missionen werden hier repariert und stehen danach in der Story zur Verfügung.</p><div class="ws-list">${parts}</div></div>
  <button class="action-btn ps-reset" id="storyReset">Story-Fortschritt zurücksetzen</button>

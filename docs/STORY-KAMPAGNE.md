@@ -75,5 +75,10 @@ das Energienetz, während Stockwerk um Stockwerk neue Bezirke entstehen. Jedes K
 5. Hyper als Finale der Story und danach als eigene Stufe (Vorschlag) oder nur als Stufe in den Missionen?
 
 ## 7. Stand des Prototyps
-Siehe `docs/changelog/` (ab V2.26.0): Kapitel 1 „Der Sockel“ als versteckter Prototyp unter `index.html?story`,
-mit eigenem, vom Spielstand getrenntem Fortschritt.
+Siehe `docs/changelog/` (ab V2.26.0): versteckter Prototyp unter `index.html?story`, mit eigenem, vom Spielstand
+getrenntem Fortschritt.
+- V2.26.0: Kapitel 1 „Der Sockel“ (Schacht, Werkstatt-Reparatur Schacht, bis 3 Etagen).
+- V2.27.0: Kapitel 2 „Hochhausviertel“ (Abbiegen am Schacht, zwei Farben, Fund und Reparatur des Splitters,
+  erste Splitter-Missionen auf Etagen). Abweichung vom Kapitelplan: Der Splitter wird schon in Kapitel 2 repariert
+  und eingesetzt, damit jedes Kapitel mit einer neuen Fähigkeit endet; Kapitel 3 kann damit direkt mit drei Etagen
+  und Splittern beginnen.

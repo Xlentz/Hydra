@@ -1,0 +1,17 @@
+Hydra-Logic V2.25.0 – Testprotokoll (Build 97610fb91a, Commit f16b8b8)
+
+Änderung: Prototyp „Ebenen“ Runde 2 – eigene Spiellogik Engine.simulateLayers, Schachtregel A (jedes Schachtende hat einen
+  drehbaren Anschluss), neue 3D-Grafik, Verbindungen schon beim Bauen sichtbar, Handbuch-Einträge, Level mit 3 Etagen,
+  Wischen entfernt. Kampagne unverändert.
+
+npm test: alle Gruppen PASS (tests/layers.test.cjs: 4 Ebenen-Level, eines mit 3 Etagen, je genau eine Lösung; Engine
+  bestätigt die Solver-Lösung; Inventar = Lösung; Einzelprüfungen der Schachtregel).
+Levelcheck: 256 Level, 0 Fehler, 1 Warnung (Level 16, unverändert).
+E2E-Browsertest index.html (lokal): ALLE E2E-CHECKS BESTANDEN (87 PASS; neu: Schachtenden einzeln drehbar, Vorschau der
+  Verbindungen, Level 4 mit drei Ebenen-Tasten und 3D ohne Scrollen, Handbuch „Ebenen (Prototyp)“ und „Schacht (Prototyp)“).
+E2E-Browsertest Standalone (lokal, sauberer Worktree auf f16b8b8): ALLE E2E-CHECKS BESTANDEN (87 PASS).
+Update-Test (lokal): ALLE UPDATE-CHECKS BESTANDEN.
+Level 1–40 per Antippen vom leeren Brett (lokal): ALLE SPIEL-CHECKS BESTANDEN (Kampagne unverändert).
+Zusatz (Skript, lokal): alle 4 Ebenen-Level per Antippen gelöst, kein Scrollen bei 390 x 844, keine Konsolenfehler;
+  Screenshots (flach, 3D vor dem Test, Fluss, Sieg) angesehen.
+Nicht geprüft: echtes iPhone (Lesbarkeit der neuen 3D-Grafik, Bedienung der drehbaren Schachtenden).

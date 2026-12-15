@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.26.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.27.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -316,8 +316,9 @@ with sync_playwright() as p:
     # V2.26.0: Prototyp Story (versteckt, ?story) – eigener Fortschritt, Funkspruch, Werkstatt mit fest eingebautem Schacht
     save_before=pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")
     pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
-    cards=pg.eval_on_selector_all('.story-card','e=>e.map(x=>x.disabled)')
+    cards=pg.eval_on_selector_all('.story-chapter[data-chapter="0"] .story-card','e=>e.map(x=>x.disabled)')
     check('Story: Kapitel 1 mit 9 Einträgen, nur der erste offen',len(cards)==9 and cards[0] is False and all(cards[1:]),cards)
+    check('Story: Kapitel 2 gesperrt und zugeklappt, Kapitel 1 aufgeklappt',pg.evaluate("[...document.querySelectorAll('.story-chapter')].map(d=>[d.open,d.classList.contains('locked')]).join('|')")=='true,false|false,true')
     check('Story: Werkstatt listet Teile',pg.eval_on_selector_all('.ws-part','e=>e.length')>=1)
     pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show')
     check('Story: Funkspruch vor der Mission',pg.inner_text('#modalKicker').startswith('FUNKSPRUCH'),pg.inner_text('#modalKicker'))
@@ -331,6 +332,21 @@ with sync_playwright() as p:
     check('Werkstatt: fest eingebauter Schacht lässt sich nicht entfernen',pg.eval_on_selector_all('#board .ly-shaft','e=>e.length')==1 and 'Fest eingebaut' in pg.inner_text('#gameFeedback'))
     pg.click('[data-piece="elbow"]');pg.click('[data-cell="4"]')
     check('Werkstatt: Schachtende lässt sich drehen',('Anschluss nach Osten' in (pg.get_attribute('[data-cell="4"]','aria-label') or '')))
+    # V2.27.0: Kapitel 2 – Werkstatt mit fest eingebautem Splitter
+    pg.evaluate("localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:{S1:3,S2:3,S3:3,R1:3,S4:3,S5:3,S6:3,S7:3,S8:3,H1:3,H2:3,H3:3,H4:3,H5:3,H6:3}}))");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
+    check('Story: Kapitel 1 erledigt und zugeklappt, Kapitel 2 aufgeklappt',pg.evaluate("[...document.querySelectorAll('.story-chapter')].map(d=>d.open).join()")=='false,true')
+    pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]')
+    check('Story: Kopfzeile „Kapitel 2 · Werkstatt“',pg.inner_text('.gs-kicker').strip().startswith('KAPITEL 2 · WERKSTATT'),pg.inner_text('.gs-kicker'))
+    pg.click('[data-piece="erase"]');pg.click('[data-cell="4"]')
+    check('Werkstatt: fest eingebauter Splitter lässt sich nicht entfernen','Fest eingebaut' in pg.inner_text('#gameFeedback') and '180' in (pg.get_attribute('[data-cell="4"]','aria-label') or ''))
+    pg.click('[data-piece="elbow"]');pg.click('[data-cell="4"]');pg.click('[data-cell="4"]')
+    check('Werkstatt: Splitter lässt sich drehen',' 0 Grad' in ' '+(pg.get_attribute('[data-cell="4"]','aria-label') or ''),pg.get_attribute('[data-cell="4"]','aria-label'))
+    pg.click('[data-cell="1"]')
+    while ' 90 Grad' not in ' '+(pg.get_attribute('[data-cell="1"]','aria-label') or ''): pg.click('[data-cell="1"]')
+    pg.click('#testBtn');pg.wait_for_selector('#storyBack',timeout=8000)
+    check('Werkstatt: Splitter-Reparatur gelöst',pg.inner_text('#modalTitle').strip()=='REPARATUR ABGESCHLOSSEN')
+    pg.click('#storyBack');pg.wait_for_selector('.story-chapter')
+    check('Werkstatt: Splitter repariert',pg.evaluate("[...document.querySelectorAll('.ws-part')][1].className").endswith('repaired'))
     check('Story: Spielstand der Missionen unverändert',pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")==save_before)
     pg.evaluate("localStorage.removeItem('hydra-logic-story-proto')")
     pg.goto(URL);pg.wait_for_selector('.home-screen')
