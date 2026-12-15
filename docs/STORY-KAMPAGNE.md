@@ -1,0 +1,79 @@
+# Story-Kampagne „Hydra wächst“ – Konzept (Entwurf, 16.12.2026)
+
+Grundlage sind die Entscheidungen des Projektinhabers vom 15.12.2026:
+- Richtung „3D im Raum“: **Ebenen mit Schächten** (Prototyp V2.24.0/V2.25.0, Schachtregel A).
+- **Story als eigene Kampagne**, alles soll zu einem Gesamtbild verbunden sein.
+- **Werkstatt als Fortschrittssystem**: defekte Bauteile sammeln, reparieren, freischalten.
+- **Stufe „Hyper“**: knifflige Kombinationen auf engem Raum, nicht größere Bretter.
+- Ausbau auf **3 oder 4 Etagen** mit fortschreitender Story ist erwünscht.
+
+Dieses Dokument ist eine Entscheidungsvorlage. Was davon schon als Prototyp spielbar ist, steht am Ende.
+
+## 1. Rahmenhandlung
+Die Stadt Hydra liegt in einem engen Tal und kann nur noch **in die Höhe** wachsen. Du übernimmst als neue Leitwarte
+das Energienetz, während Stockwerk um Stockwerk neue Bezirke entstehen. Jedes Kapitel ist ein Bauabschnitt.
+
+- **Tonfall:** sachlich, knapp, im Stil der Leitwarte (Funksprüche, Dienstanweisungen, Störmeldungen). Keine
+  Zwischensequenzen, nur kurze Texte vor und nach einer Mission (höchstens drei Sätze), damit das Spiel im Vordergrund bleibt.
+- **Figuren** (nur als Absender von Meldungen):
+  - **Mira Okafor**, Schichtleiterin – erklärt Aufgaben, lobt knapp.
+  - **Werkmeister Brandt** – führt die Werkstatt, meldet gefundene defekte Teile.
+  - **Leitrechner HL-7** – nüchterne Systemmeldungen, später der Gegenspieler im Finale (er hat das Netz „optimiert“
+    und dabei überlastet).
+  Namen und Rollen sind Vorschläge und frei änderbar.
+
+## 2. Kapitelplan (Vorschlag: 6 Kapitel, je 8–10 Missionen, zusammen etwa 55)
+
+| Kapitel | Titel | Etagen | Neue Mechanik | Werkstatt-Fund |
+|---|---|---|---|---|
+| 1 | Der Sockel | 1 → 2 | Ebenen, Schacht | defekter Schacht (Reparatur schaltet den Schacht frei) |
+| 2 | Hochhausviertel | 2 | Schacht mit Abbiegen (Regel A), zwei Farben | defekter Splitter |
+| 3 | Die Galerie | 2 → 3 | dritte Etage, Splitter über Etagen | defekte Kreuzung |
+| 4 | Brückenbezirk | 3 | Kreuzung und Messpunkt auf Etagen | defektes Ventil |
+| 5 | Turmkrone | 3 → 4 | vierte Etage, Ventil | Steuerkern von HL-7 |
+| 6 | Kern (Finale „Hyper“) | 2–4 | alles kombiniert auf engem Raum | – |
+
+- Jedes Kapitel beginnt mit 1–2 leichten Missionen, die nur die neue Mechanik zeigen (wie die Einführungslevel der Kampagne).
+- Kapitel 6 ist die Stufe **„Hyper“**: kleine Bretter (höchstens 6 × 6 je Etage), viele Mechaniken gleichzeitig, genau
+  eine Lösung. Danach bleiben die Hyper-Missionen als eigene Stufe in der Missionsübersicht spielbar.
+
+## 3. Werkstatt (Fortschrittssystem)
+- **Fund:** Bestimmte Missionen liefern ein **defektes Bauteil** (Meldung von Werkmeister Brandt nach dem Sieg).
+- **Reparatur:** In der Werkstatt wird ein defektes Teil durch einen **Reparaturauftrag** instand gesetzt: ein kleines
+  Rätsel (3 × 3 bis 4 × 4), in dessen Mitte das defekte Teil fest eingebaut ist. Der Strom muss hindurch. Das erklärt
+  das Bauteil spielerisch, ersetzt also die bisherigen Einführungsdialoge.
+- **Freischaltung:** Erst das reparierte Teil steht in den folgenden Story-Missionen zur Verfügung. Die nächste
+  Mission ist gesperrt, bis die Reparatur erledigt ist.
+- **Ausbaustufe (später, optional):** Mit Sternen aus der Story lassen sich Werkstatt-Verbesserungen kaufen, die nur
+  Komfort bringen, nie die Lösung erleichtern (z. B. Farbschema der Rohre, Animation, Statistik). Begründung: Die
+  Rätsel sollen eindeutig und fair bleiben; ein Kauf von Hinweisen würde die Sterne entwerten.
+
+## 4. Verhältnis zur bestehenden Kampagne
+- Die bestehenden 256 Missionen bleiben unverändert als **„Einsätze“** (freies Spiel nach Stufen).
+- Die Story ist ein zweiter Eintrag auf dem Startbildschirm („Story“ neben „Missionen“).
+- XP aus der Story zählen zum selben Rang. Die Story ist ab Start spielbar; wer sie spielt, lernt Ebenen und Schacht
+  dort kennen. Die Stufe Hyper öffnet in der Missionsübersicht, wenn Kapitel 6 erreicht ist.
+
+## 5. Technik (Plan)
+- **Spiellogik:** `Engine.simulateLayers` gibt es seit V2.25.0 (Gerade, Bogen, Schacht). Für Kapitel 2–6 muss sie
+  Splitter, Kreuzung, Messpunkt und Ventil auf Etagen lernen; Solver (`tools/layersolve.cjs`) und Generator
+  (`tools/layergen.cjs`) ebenso.
+- **Level-Daten:** eigenes Paket `levels/story-NN-name.json` mit `layers`, `z` an allen Objekten, Texten `before`/`after`,
+  optional `reward` (gefundenes Teil) und `repair` (Reparaturauftrag).
+- **Spielstand:** neuer optionaler Schlüssel `story` im Spielstand: `{chapter, levels:{<id>:{completed, stars}}, parts:{found:[], repaired:[]}}`.
+  Bestehende Spielstände haben ihn nicht und bekommen beim Laden einen leeren Eintrag (Migration mit Test,
+  Regel 1 der Projektanleitung). Export/Import nehmen ihn mit.
+- **Darstellung:** wie im Prototyp (bauen flach, Überblick und Fluss-Test in 3D). Bei 4 Etagen werden die Platten in
+  3D kleiner; ob das auf dem iPhone noch gut lesbar ist, muss der Prototyp zeigen.
+
+## 6. Offene Entscheidungen für den Projektinhaber
+1. Rahmenhandlung und Figuren so übernehmen oder anders?
+2. Werkstatt-Reparatur als kleines Rätsel (Vorschlag) oder einfacher (z. B. Teile mit Sternen „kaufen“)?
+3. Sollen die vorhandenen Mechaniken (Splitter, Kreuzung, Messpunkt, Ventil) in der Story erneut per Werkstatt
+   eingeführt werden (Vorschlag), oder gelten sie als bekannt?
+4. Kapitelzahl 6 mit etwa 55 Missionen – passt der Umfang?
+5. Hyper als Finale der Story und danach als eigene Stufe (Vorschlag) oder nur als Stufe in den Missionen?
+
+## 7. Stand des Prototyps
+Siehe `docs/changelog/` (ab V2.26.0): Kapitel 1 „Der Sockel“ als versteckter Prototyp unter `index.html?story`,
+mit eigenem, vom Spielstand getrenntem Fortschritt.

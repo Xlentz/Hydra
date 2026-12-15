@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.25.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.26.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -313,6 +313,26 @@ with sync_playwright() as p:
     pg.goto(URL+'?ebenen=4');pg.wait_for_selector('#layerTabs');pg.click('#modalBackdrop [data-modal-close]')
     pg.click('#ly3d');check('Ebenen: Level 4 mit drei Ebenen (Tasten und 3D)',pg.eval_on_selector_all('#layerTabs [data-layer]','e=>e.length')==3 and pg.eval_on_selector_all('#board .ly-plane','e=>e.length')==3)
     check('Ebenen: kein Scrollen bei drei Ebenen in 3D',pg.evaluate('document.documentElement.scrollHeight<=innerHeight'))
+    # V2.26.0: Prototyp Story (versteckt, ?story) – eigener Fortschritt, Funkspruch, Werkstatt mit fest eingebautem Schacht
+    save_before=pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")
+    pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
+    cards=pg.eval_on_selector_all('.story-card','e=>e.map(x=>x.disabled)')
+    check('Story: Kapitel 1 mit 9 Einträgen, nur der erste offen',len(cards)==9 and cards[0] is False and all(cards[1:]),cards)
+    check('Story: Werkstatt listet Teile',pg.eval_on_selector_all('.ws-part','e=>e.length')>=1)
+    pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show')
+    check('Story: Funkspruch vor der Mission',pg.inner_text('#modalKicker').startswith('FUNKSPRUCH'),pg.inner_text('#modalKicker'))
+    pg.click('#modalBackdrop [data-modal-close]')
+    check('Story: Kopfzeile „Kapitel 1 · Mission 1“, eine Etage ohne Ebenen-Tasten',pg.inner_text('.gs-kicker').strip().startswith('KAPITEL 1 · MISSION 1') and not pg.query_selector('#layerTabs'))
+    pg.click('#exitGame');pg.wait_for_selector('.story-chapter');check('Story: Zurück führt zur Story-Übersicht',True)
+    pg.evaluate("localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:{S1:3,S2:3,S3:2}}))");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
+    check('Story: Fund nach Mission drei – Schacht defekt in der Werkstatt',pg.query_selector('.ws-part.found') is not None)
+    pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]')
+    pg.click('[data-piece="erase"]');pg.click('#layerTabs [data-layer="0"]');pg.click('[data-cell="4"]')
+    check('Werkstatt: fest eingebauter Schacht lässt sich nicht entfernen',pg.eval_on_selector_all('#board .ly-shaft','e=>e.length')==1 and 'Fest eingebaut' in pg.inner_text('#gameFeedback'))
+    pg.click('[data-piece="elbow"]');pg.click('[data-cell="4"]')
+    check('Werkstatt: Schachtende lässt sich drehen',('Anschluss nach Osten' in (pg.get_attribute('[data-cell="4"]','aria-label') or '')))
+    check('Story: Spielstand der Missionen unverändert',pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")==save_before)
+    pg.evaluate("localStorage.removeItem('hydra-logic-story-proto')")
     pg.goto(URL);pg.wait_for_selector('.home-screen')
     check('Keine Konsolenfehler',not errs,errs)
     b.close()

@@ -76,3 +76,15 @@ Der Levelcheck prüft jede gefundene Lösung zusätzlich mit der Engine und meld
 Nicht unterstützt (Levelcheck meldet es, prüft dann nur die Referenzlösung): vom Spieler gesetzte Portale.
 Bekannte Vereinfachung: Abzweige derselben Quelle, die wieder zusammenlaufen, zählt der Solver nicht (die Engine ließe sie zu, sie verschenken aber einen Ausgang).
 Gute Level haben wenige Lösungen (1–3); der Levelcheck warnt ab 10 und bei Lösungen mit weniger Teilen als die Referenz.
+
+## Story-Missionen (Prototyp, seit V2.26.0)
+Datei `levels/story-NN-name.json` mit `{chapter, title, intro, missions:[…]}`; Kapitelnummern lückenlos ab 1.
+Eine Mission hat `id` (eindeutig, z. B. `S4`), `title`, `description`, `hints` (genau drei, ohne Ziffern),
+`before` und `after` (`{from, text}`, höchstens drei Sätze), dazu das Ebenen-Brett:
+`cols`, `rows`, `layers` (1–4), `sources`/`targets` mit `x, y, z` und `out` bzw. `entry`, `walls` mit `x, y, z`,
+`inventory` (`straight`, `elbow`, `shaft` – ein Schacht zählt einmal, belegt aber zwei Felder).
+- `reward: "shaft"`: Nach dem Sieg wird ein defektes Teil gefunden (Werkstatt).
+- `kind: "repair"`, `part`: Werkstatt-Reparatur; `fixed` enthält die beiden Enden eines fest eingebauten Schachts
+  (`{type:"shaft", x, y, z, rotation, link:{x,y,z}}`). Anschluss eines Schachtendes = Osten + `rotation`.
+- Entwurf mit `tools/layergen.cjs` (Generator) und `tools/layersolve.cjs` (Lösungszähler); Ziel genau eine Lösung,
+  das Inventar entspricht genau der Lösung. `tests/story.test.cjs` prüft das.

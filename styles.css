@@ -389,3 +389,22 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 .reduce-motion .ly-flow,.reduce-motion .ly-errdot,.reduce-motion .cell.ly-err{animation:none;stroke-dashoffset:0}
 .ly-panel .board-header>span:first-child{flex:0 0 auto;white-space:nowrap}
 .ly-panel .board-header .flow-state{flex:1 1 auto;min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Prototyp Story „Hydra wächst“ (V2.26.0): Kapitel, Werkstatt */
+.story-chapter,.story-ws{padding:12px;margin:0 0 12px}
+.story-ch-head{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 10px;margin:0 0 8px}
+.story-ch-head .gs-kicker{grid-column:1/-1}
+.story-ch-head b{font-size:17px;color:#f4f8ff}
+.story-ch-head small{font-family:var(--font-mono);color:#a9bdd7}
+.story-card.repair .level-number{color:#ffbd59}
+.ws-note{margin:0 0 10px;color:#a9bdd7;font-size:13px;line-height:1.4}
+.ws-list{display:grid;gap:8px}
+.ws-part{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:12px;background:#0b1828;border:1px solid #1f3654}
+.ws-part b{display:block;color:#f4f8ff;font-size:14px}.ws-part small{color:#6f88a5;font-size:12px}
+.ws-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:#06101f;border:1px solid #2e5e80;color:#6f88a5;font-weight:900}
+.ws-part.found{border-color:#ffbd59}.ws-part.found .ws-icon{color:#ffbd59;border-color:#ffbd59}
+.ws-part.repaired{border-color:#2e8a6a}.ws-part.repaired .ws-icon{color:#06101f;background:#46e0a6;border-color:#46e0a6}
+.ws-part.none{opacity:.6}
+.ps-reset{width:100%;min-height:44px;margin:0 0 12px}
+.story-next{margin:0 0 12px}
+.story-stars{display:flex;gap:6px;justify-content:center;margin:4px 0 8px}
+.story-reward{display:block;padding:8px 10px;border-radius:10px;border:1px solid #ffbd59;color:#ffbd59;font-weight:700;font-size:14px}

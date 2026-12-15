@@ -8,7 +8,7 @@ function solve(L, cap = 50) {
   const { cols, rows } = L, K = (x,y,z) => (z*rows + y)*cols + x;
   const block = new Set([...L.walls, ...L.sources, ...L.targets].map(o => K(o.x,o.y,o.z)));
   const tgt = new Map(L.targets.map(t => [K(t.x,t.y,t.z), t]));
-  const used = new Map(); const inv = { ...L.inventory }; const sols = [];
+  const used = new Map(); const inv = { ...L.inventory }; const sols = []; let nodes = 0;
   const srcs = L.sources;
   function color(i, pending) {
     if (i === srcs.length) { sols.push([...used].map(([k,v]) => k+':'+v).sort().join(' ')); return sols.length >= cap; }
@@ -16,6 +16,7 @@ function solve(L, cap = 50) {
     const targets = L.targets.filter(t => t.id === s.id);
     return walk(s.x, s.y, s.z, s.out, () => color(i+1));
     function walk(x,y,z,out,done) {
+      nodes++;
       const nx = x + D[out][0], ny = y + D[out][1];
       if (nx<0||ny<0||nx>=cols||ny>=rows) return false;
       const k = K(nx,ny,z);
@@ -31,7 +32,7 @@ function solve(L, cap = 50) {
     }
   }
   color(0);
-  return { count: sols.length, sols };
+  return { count: sols.length, sols, nodes };
 }
 // Lösung (Text aus solve) in Bauteile für Engine.simulateLayers umwandeln. Schacht: Code = Richtung seines Anschlusses.
 function toPlacements(L, sol, portsFor) {
