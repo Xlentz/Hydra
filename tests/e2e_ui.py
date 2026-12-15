@@ -284,7 +284,7 @@ with sync_playwright() as p:
     check('Level ohne neues Bauteil: keine Kurzerklärung',not pg2.is_visible('#modalExtra [data-intro]'))
     pg2.goto(URL+'?level=237');pg2.wait_for_selector('#modalExtra [data-intro]')
     check('Level 237: Kurzerklärung „Neu: Ventil“',pg2.inner_text('#modalTitle').strip()=='Neu: Ventil',pg2.inner_text('#modalTitle'))
-    pg2.click('#modalExtra [data-hb-all]');pg2.wait_for_timeout(200)
+    pg2.click('#modalActions [data-hb-all]');pg2.wait_for_timeout(200)
     check('„Alle Regeln“ zeigt das ganze Handbuch',pg2.eval_on_selector_all('#modalExtra .hb-item','e=>e.length')>=10)
     ctx2.close()
     check('Keine Konsolenfehler',not errs,errs)
