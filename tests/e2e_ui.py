@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.22.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.23.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -9,7 +9,7 @@ def check(name,cond,info=''):
     print(('PASS ' if cond else 'FAIL ')+name+(' | '+str(info) if info!='' else ''))
     if not cond:fails.append(name)
 with sync_playwright() as p:
-    b=p.chromium.launch();ctx=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,is_mobile=True,has_touch=True,accept_downloads=True);pg=ctx.new_page()
+    b=p.chromium.launch();ctx=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,is_mobile=True,has_touch=True,accept_downloads=True);ctx.add_init_script('window.HYDRA_NO_INTRO=true');pg=ctx.new_page()
     pg.on('pageerror',lambda e:errs.append(str(e)[:200]));pg.on('console',lambda m:errs.append(m.text[:200]) if m.type=='error' else None)
     pg.goto(URL);pg.wait_for_selector('.home-screen')
     pg.evaluate("document.querySelector('[data-nav=levels]').click()");pg.wait_for_selector('.level-list')
@@ -263,6 +263,30 @@ with sync_playwright() as p:
     pg.click('.hs-rank');pg.wait_for_selector('.profile-hero')
     check('Start: Rang öffnet „Dein Fortschritt“ mit Stufentabelle',pg.eval_on_selector_all('.ps-trow','e=>e.length')==4)
     pg.click('.ps-head .back-btn');pg.wait_for_selector('.home-screen')
+    # V2.23.0: Handbuch und Kurzerklärung bei neuen Bauteilen
+    pg.click('.topbrand [data-nav="handbook"]');pg.wait_for_selector('.hb-list')
+    hb=pg.eval_on_selector_all('.hb-list .hb-item b','e=>e.map(x=>x.textContent)')
+    check('Handbuch über die Kopfzeile: alle Bauteile und Regeln',all(k in hb for k in ['Gerade','Bogen','Splitter','Kreuzung','Portal','Messpunkt','Ventil']) and pg.eval_on_selector_all('.hb-item svg','e=>e.length')==len(hb),hb)
+    pg.click('.ps-head .back-btn');pg.wait_for_selector('.home-screen')
+    pg.click('[data-nav="settings"]');pg.wait_for_selector('.ps-head')
+    check('Handbuch in den Einstellungen verlinkt',pg.is_visible('.settings-group [data-nav="handbook"]'))
+    pg.goto(URL);pg.wait_for_selector('.home-screen')
+    ctx2=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True);pg2=ctx2.new_page();pg2.on('pageerror',lambda e:errs.append(str(e)))
+    pg2.goto(URL);pg2.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{unlockAll:true,autoConnect:true}}))")
+    pg2.goto(URL+'?level=1');pg2.wait_for_selector('#modalExtra [data-intro]')
+    t1=pg2.eval_on_selector_all('#modalExtra .hb-item b','e=>e.map(x=>x.textContent)')
+    check('Kurzerklärung in Level 1: Ziel, Bedienung, Gerade',all(k in t1 for k in ['Ziel','Bedienung','Gerade']),t1)
+    card=pg2.evaluate("(()=>{const r=document.querySelector('#modalBackdrop .modal-card').getBoundingClientRect();return [r.top,r.bottom,innerHeight]})()")
+    check('Kurzerklärung passt auf den Bildschirm',card[0]>=0 and card[1]<=card[2],card)
+    pg2.click('#modalBackdrop [data-modal-close]');pg2.wait_for_timeout(200)
+    check('„Verstanden“ schließt die Kurzerklärung',not pg2.is_visible('#modalBackdrop.show'))
+    pg2.goto(URL+'?level=10');pg2.wait_for_selector('.game-screen');pg2.wait_for_timeout(300)
+    check('Level ohne neues Bauteil: keine Kurzerklärung',not pg2.is_visible('#modalExtra [data-intro]'))
+    pg2.goto(URL+'?level=237');pg2.wait_for_selector('#modalExtra [data-intro]')
+    check('Level 237: Kurzerklärung „Neu: Ventil“',pg2.inner_text('#modalTitle').strip()=='Neu: Ventil',pg2.inner_text('#modalTitle'))
+    pg2.click('#modalExtra [data-hb-all]');pg2.wait_for_timeout(200)
+    check('„Alle Regeln“ zeigt das ganze Handbuch',pg2.eval_on_selector_all('#modalExtra .hb-item','e=>e.length')>=10)
+    ctx2.close()
     check('Keine Konsolenfehler',not errs,errs)
     b.close()
 print('FEHLER:',fails) if fails else print('ALLE E2E-CHECKS BESTANDEN')

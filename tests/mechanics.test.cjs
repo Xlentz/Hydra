@@ -59,4 +59,11 @@ assert.equal(E.suggestPlacement(vl, new Map(), E.indexOf(3, 0, 5), 'straight', 1
 const { enumerate } = require('../tools/solver.cjs');
 assert.equal(enumerate(vl, { verify: true }).count, 1, 'Solver: Ventil in Pfeilrichtung');
 assert.equal(enumerate({ ...vl, valves: [{ x: 2, y: 0, id: 'A', dir: 3 }], inventory: { straight: 2 } }, { verify: true }).count, 0, 'Solver: Ventil gegen die Richtung');
-console.log('PASS Ventil: Durchfluss, Gegenrichtung, fremde Farbe gesperrt, ungültige Ventile abgelehnt, Solver.');
+// V2.23.0: Das Ventil muss durchlaufen werden
+const must = { ...vl, inventory: { straight: 6, elbow: 4 }, valves: [{ x: 2, y: 2, id: 'A', dir: 1 }] };
+const bypass = E.simulate(must, at(must, [[1, 0, 'straight'], [2, 0, 'straight'], [3, 0, 'straight']]));
+assert.equal(bypass.ok, false); assert.match(bypass.errors.join(' '), /muss durch ihr Ventil/);
+const via = E.simulate(must, at(must, [[1, 0, 'elbow', 2], [1, 1, 'straight', 1], [1, 2, 'elbow', 0], [3, 2, 'elbow', 3], [3, 1, 'straight', 1], [3, 0, 'elbow', 1]]));
+assert.equal(via.ok, true, via.errors.join(' | '));
+assert.equal(enumerate(must, { verify: true }).count, 1, 'Solver: nur der Weg durch das Ventil zählt');
+console.log('PASS Ventil: Durchfluss, Gegenrichtung, fremde Farbe gesperrt, Pflicht zum Durchlaufen, ungültige Ventile abgelehnt, Solver.');

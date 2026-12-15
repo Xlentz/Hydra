@@ -33,7 +33,7 @@
 | `xp` | XP der Stufe (Einfach 100, Mittel 200, Schwer 400, Experte 800; seit V2.12.0, wird von `tools/tiers.cjs sync` gesetzt) |
 | `hints` | genau 3, vom Allgemeinen zum Konkreten |
 | `checkpoints` | optional (seit V2.19.0): Messpunkte `[{x, y, id}]` – freies Feld, `id` = Kennung einer Quelle; deren Leitung muss über das Feld laufen |
-| `valves` | optional (seit V2.22.0): Ventile `[{x, y, id, dir}]` – festes Feld (nicht bebaubar), `id` = Kennung einer Quelle, `dir` = einzige erlaubte Durchflussrichtung (0–3). Nur diese Leitung darf hindurch, nur in Pfeilrichtung; für andere Farben wirkt es wie ein Hindernis. Die Nutzung ist keine Pflicht, der Solver muss aber Eindeutigkeit bestätigen. |
+| `valves` | optional (seit V2.22.0): Ventile `[{x, y, id, dir}]` – festes Feld (nicht bebaubar), `id` = Kennung einer Quelle, `dir` = einzige erlaubte Durchflussrichtung (0–3). Nur diese Leitung darf hindurch, nur in Pfeilrichtung; für andere Farben wirkt es wie ein Hindernis. Seit V2.23.0 Pflicht: Die Leitung seiner Kennung muss hindurch (wie beim Messpunkt). Der Solver zählt nur Lösungen, die jedes Ventil nutzen. |
 | `boardVersion` | erhöhen, wenn ein bereits veröffentlichtes Level geändert wird (bis V2.15.0: verwarf gespeicherte Bretter; seit V2.15.1 werden Bretter nicht mehr gespeichert, das Feld dokumentiert nur noch die Änderung) |
 
 Koordinaten: `x` von links, `y` von oben, beginnend bei 0. Richtungen: 0 = Nord, 1 = Ost, 2 = Süd, 3 = West.

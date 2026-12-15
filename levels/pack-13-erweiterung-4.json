@@ -13,7 +13,7 @@
       },
       "cols": 5,
       "rows": 5,
-      "description": "Neues Feld: das Ventil. Es ist ein festes Rohrstück in der Farbe seiner Leitung; der Pfeil zeigt die einzige erlaubte Durchflussrichtung. Bringe Cyan durch das Ventil zur Senke.",
+      "description": "Neues Feld: das Ventil. Bringe Cyan durch das Ventil zur Senke – in Pfeilrichtung.",
       "sources": [
         {
           "x": 0,
@@ -49,7 +49,7 @@
       "par": 8,
       "xp": 100,
       "hints": [
-        "Ein Ventil lässt nur die Leitung seiner Farbe durch, und nur in Pfeilrichtung. Es lässt sich weder drehen noch überbauen.",
+        "Ein Ventil ist ein festes Rohrstück. Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung; andere Farben sperrt es. Es lässt sich weder drehen noch überbauen.",
         "Cyan läuft zuerst nach Norden an den oberen Rand und dann nach Osten, bis es von oben in das Ventil fließen kann.",
         "Weg von Cyan: 2× Norden, 3× Osten, 1× Süden, durch das Ventil, 3× Süden, 1× Osten, zur Senke."
       ],
@@ -115,7 +115,7 @@
       },
       "cols": 6,
       "rows": 6,
-      "description": "Cyan erreicht eine Senke und Violett erreicht eine Senke. Ein Ventil lässt nur seine Farbe durch, und nur in Pfeilrichtung. Die Leitungen dürfen sich kein Rohr teilen.",
+      "description": "Cyan erreicht eine Senke und Violett erreicht eine Senke. Ein Ventil muss von seiner Farbe in Pfeilrichtung durchlaufen werden. Die Leitungen dürfen sich kein Rohr teilen.",
       "sources": [
         {
           "x": 2,
@@ -160,7 +160,7 @@
       "par": 7,
       "xp": 100,
       "hints": [
-        "Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein Ventil ist ein festes Rohrstück: Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Das Ventil in der obersten Reihe gehört Violett. Violett läuft am linken Rand hinauf und von Westen hindurch; Cyan biegt darunter nach Süden ab.",
         "Weg von Violett: 3× Norden, 2× Osten, durch das Ventil, 1× Osten, zur Senke."
       ],
@@ -220,7 +220,7 @@
       },
       "cols": 6,
       "rows": 6,
-      "description": "Cyan erreicht eine Senke und Violett erreicht eine Senke. Zwei Ventile lassen nur ihre Farbe durch, und nur in Pfeilrichtung. Die Leitungen dürfen sich kein Rohr teilen.",
+      "description": "Cyan erreicht eine Senke und Violett erreicht eine Senke. Zwei Ventile müssen von ihrer Farbe in Pfeilrichtung durchlaufen werden. Die Leitungen dürfen sich kein Rohr teilen.",
       "sources": [
         {
           "x": 0,
@@ -271,7 +271,7 @@
       "par": 6,
       "xp": 100,
       "hints": [
-        "Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein Ventil ist ein festes Rohrstück: Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Violett läuft nach Westen durch sein Ventil bis an den linken Rand und biegt dann nach oben zurück zur Senke. Cyan fließt am linken Rand nach Süden durch sein Ventil.",
         "Weg von Violett: 2× Westen, durch das Ventil, 2× Westen, 1× Norden, 1× Osten, zur Senke."
       ],
@@ -326,7 +326,7 @@
       },
       "cols": 6,
       "rows": 6,
-      "description": "Cyan versorgt zwei Senken gleichzeitig. Ein Splitter teilt den Strom. Ein Ventil lässt nur seine Farbe durch, und nur in Pfeilrichtung.",
+      "description": "Cyan versorgt zwei Senken gleichzeitig. Ein Splitter teilt den Strom. Ein Ventil muss von seiner Farbe in Pfeilrichtung durchlaufen werden.",
       "sources": [
         {
           "x": 3,
@@ -364,7 +364,7 @@
       "par": 9,
       "xp": 100,
       "hints": [
-        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt.",
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein Ventil ist ein festes Rohrstück: Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung. Für alle anderen Farben ist es gesperrt.",
         "Der Splitter sitzt in der obersten Reihe. Sein gerader Ausgang führt an den linken Rand und dort durch das Ventil nach unten; der Abzweig fällt direkt nach Süden.",
         "Weg von Cyan: 1× Norden, 2× Westen, Splitter – geradeaus: 1× Westen, 2× Süden, durch das Ventil, 3× Süden, zur Senke; Abzweig: 3× Süden, zur Senke."
       ],
@@ -437,7 +437,7 @@
       },
       "cols": 6,
       "rows": 6,
-      "description": "Cyan erreicht eine Senke und Violett erreicht eine Senke. An einer Kreuzung queren sich zwei Leitungen. Ein Ventil lässt nur seine Farbe durch, und nur in Pfeilrichtung. Außer an Kreuzungen dürfen sich die Leitungen kein Rohr teilen.",
+      "description": "Cyan erreicht eine Senke und Violett erreicht eine Senke. An einer Kreuzung queren sich zwei Leitungen. Ein Ventil muss von seiner Farbe in Pfeilrichtung durchlaufen werden. Außer an Kreuzungen dürfen sich die Leitungen kein Rohr teilen.",
       "sources": [
         {
           "x": 1,
@@ -482,7 +482,7 @@
       "par": 7,
       "xp": 100,
       "hints": [
-        "Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung. Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung. Ein Ventil ist ein festes Rohrstück: Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Violett läuft nach Westen durch sein Ventil und in kleinen Stufen nach unten durch die Kreuzung. Cyan nimmt den linken Rand und quert Violett dort waagerecht.",
         "Weg von Violett: 1× Westen, durch das Ventil, 1× Westen, 1× Süden, 1× Westen, 1× Süden, über die Kreuzung, 1× Süden, zur Senke."
       ],
@@ -542,7 +542,7 @@
       },
       "cols": 7,
       "rows": 7,
-      "description": "Cyan erreicht eine Senke, Violett erreicht eine Senke und Orange erreicht eine Senke. Ein Ventil lässt nur seine Farbe durch, und nur in Pfeilrichtung. Die Leitungen dürfen sich kein Rohr teilen.",
+      "description": "Cyan erreicht eine Senke, Violett erreicht eine Senke und Orange erreicht eine Senke. Ein Ventil muss von seiner Farbe in Pfeilrichtung durchlaufen werden. Die Leitungen dürfen sich kein Rohr teilen.",
       "sources": [
         {
           "x": 2,
@@ -601,7 +601,7 @@
       "par": 14,
       "xp": 200,
       "hints": [
-        "Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein Ventil ist ein festes Rohrstück: Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan fließt zuerst nach unten und dann nach Westen durch sein Ventil, um seine Senke von links zu erreichen. Orange steigt daneben in einer Spalte auf, Violett biegt am rechten Rand nach oben.",
         "Weg von Cyan: 1× Süden, 1× Westen, durch das Ventil, 1× Westen, 2× Norden, 2× Osten, zur Senke."
       ],
@@ -704,7 +704,7 @@
       },
       "cols": 7,
       "rows": 7,
-      "description": "Cyan versorgt zwei Senken gleichzeitig und Violett erreicht eine Senke. Ein Splitter teilt den Strom. Ein Ventil lässt nur seine Farbe durch, und nur in Pfeilrichtung. Die Leitungen dürfen sich kein Rohr teilen.",
+      "description": "Cyan versorgt zwei Senken gleichzeitig und Violett erreicht eine Senke. Ein Splitter teilt den Strom. Ein Ventil muss von seiner Farbe in Pfeilrichtung durchlaufen werden. Die Leitungen dürfen sich kein Rohr teilen.",
       "sources": [
         {
           "x": 6,
@@ -761,7 +761,7 @@
       "par": 11,
       "xp": 200,
       "hints": [
-        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein Ventil ist ein festes Rohrstück: Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyans Splitter sitzt unter der Quelle. Geradeaus geht es nach Süden und in einem Haken von unten durch das Ventil, der Abzweig führt nach Osten. Violett braucht nur zwei Bögen.",
         "Weg von Cyan: 2× Westen, 1× Süden, Splitter – geradeaus: 2× Süden, 2× Westen, 1× Norden, durch das Ventil, 1× Norden, zur Senke; Abzweig: 2× Osten, 1× Süden, zur Senke."
       ],
@@ -845,7 +845,7 @@
       },
       "cols": 7,
       "rows": 7,
-      "description": "Cyan erreicht eine Senke und Violett erreicht eine Senke. Ein festes Portalpaar verbindet zwei entfernte Felder. Ein Ventil lässt nur seine Farbe durch, und nur in Pfeilrichtung. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "description": "Cyan erreicht eine Senke und Violett erreicht eine Senke. Ein festes Portalpaar verbindet zwei entfernte Felder. Ein Ventil muss von seiner Farbe in Pfeilrichtung durchlaufen werden. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
       "sources": [
         {
           "x": 6,
@@ -902,7 +902,7 @@
       "par": 10,
       "xp": 200,
       "hints": [
-        "Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Ein Ventil ist ein festes Rohrstück: Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Violett fließt nach Osten durch sein Ventil und umrundet seine eigene Senke. Cyan springt durch das Portal und fällt von oben in einer langen Geraden nach unten.",
         "Weg von Violett: 1× Osten, durch das Ventil, 1× Osten, 2× Süden, 2× Westen, 1× Norden, zur Senke."
       ],
@@ -980,7 +980,7 @@
       },
       "cols": 7,
       "rows": 7,
-      "description": "Cyan erreicht eine Senke und Violett erreicht eine Senke. Ein Messpunkt muss durchlaufen werden. Zwei Ventile lassen nur ihre Farbe durch, und nur in Pfeilrichtung. Die Leitungen dürfen sich kein Rohr teilen.",
+      "description": "Cyan erreicht eine Senke und Violett erreicht eine Senke. Ein Messpunkt muss durchlaufen werden. Zwei Ventile müssen von ihrer Farbe in Pfeilrichtung durchlaufen werden. Die Leitungen dürfen sich kein Rohr teilen.",
       "sources": [
         {
           "x": 5,
@@ -1043,7 +1043,7 @@
       "par": 12,
       "xp": 200,
       "hints": [
-        "Ein Messpunkt (Raute) muss von der Leitung seiner Farbe durchlaufen werden. Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein Messpunkt (Raute) muss von der Leitung seiner Farbe durchlaufen werden. Ein Ventil ist ein festes Rohrstück: Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan läuft gerade nach unten bis zum Messpunkt in der untersten Reihe und steigt am rechten Rand durch sein Ventil zur Senke auf. Violett macht einen Haken um die Sperre und kommt von Osten durch sein Ventil.",
         "Weg von Violett: 2× Osten, 2× Süden, 1× Westen, durch das Ventil, 1× Westen, 2× Süden, zur Senke."
       ],
@@ -1134,7 +1134,7 @@
       },
       "cols": 7,
       "rows": 7,
-      "description": "Cyan erreicht eine Senke und Violett erreicht eine Senke. An einer Kreuzung queren sich zwei Leitungen. Zwei Ventile lassen nur ihre Farbe durch, und nur in Pfeilrichtung. Außer an Kreuzungen dürfen sich die Leitungen kein Rohr teilen.",
+      "description": "Cyan erreicht eine Senke und Violett erreicht eine Senke. An einer Kreuzung queren sich zwei Leitungen. Zwei Ventile müssen von ihrer Farbe in Pfeilrichtung durchlaufen werden. Außer an Kreuzungen dürfen sich die Leitungen kein Rohr teilen.",
       "sources": [
         {
           "x": 1,
@@ -1185,7 +1185,7 @@
       "par": 9,
       "xp": 200,
       "hints": [
-        "Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung. Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung. Ein Ventil ist ein festes Rohrstück: Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Violett fließt am linken Rand nach Süden durch sein Ventil und quert unten nach Osten die Kreuzung. Cyan steigt senkrecht durch dieselbe Kreuzung und biegt dann nach Osten durch sein Ventil.",
         "Weg von Cyan: 1× Norden, über die Kreuzung, 1× Norden, 1× Osten, durch das Ventil, 2× Osten, 2× Norden, zur Senke."
       ],
@@ -1257,7 +1257,7 @@
       },
       "cols": 7,
       "rows": 7,
-      "description": "Cyan erreicht eine Senke, Violett erreicht eine Senke und Orange erreicht eine Senke. Zwei Ventile lassen nur ihre Farbe durch, und nur in Pfeilrichtung. Die Leitungen dürfen sich kein Rohr teilen.",
+      "description": "Cyan erreicht eine Senke, Violett erreicht eine Senke und Orange erreicht eine Senke. Zwei Ventile müssen von ihrer Farbe in Pfeilrichtung durchlaufen werden. Die Leitungen dürfen sich kein Rohr teilen.",
       "sources": [
         {
           "x": 0,
@@ -1322,7 +1322,7 @@
       "par": 16,
       "xp": 400,
       "hints": [
-        "Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein Ventil ist ein festes Rohrstück: Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan steigt durch sein Ventil auf und kehrt in einem Bogen von rechts zu seiner Senke zurück. Violett läuft nach oben und dann nach Westen durch sein Ventil. Orange umrundet seine eigene Quelle.",
         "Weg von Cyan: 1× Norden, durch das Ventil, 1× Norden, 2× Osten, 2× Süden, 1× Westen, zur Senke."
       ],
@@ -1438,7 +1438,7 @@
       },
       "cols": 7,
       "rows": 7,
-      "description": "Cyan versorgt zwei Senken gleichzeitig und Violett erreicht eine Senke. Ein Splitter teilt den Strom. An einer Kreuzung queren sich zwei Leitungen. Zwei Ventile lassen nur ihre Farbe durch, und nur in Pfeilrichtung. Außer an Kreuzungen dürfen sich die Leitungen kein Rohr teilen.",
+      "description": "Cyan versorgt zwei Senken gleichzeitig und Violett erreicht eine Senke. Ein Splitter teilt den Strom. An einer Kreuzung queren sich zwei Leitungen. Zwei Ventile müssen von ihrer Farbe in Pfeilrichtung durchlaufen werden. Außer an Kreuzungen dürfen sich die Leitungen kein Rohr teilen.",
       "sources": [
         {
           "x": 2,
@@ -1496,7 +1496,7 @@
       "par": 15,
       "xp": 400,
       "hints": [
-        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung. Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung. Ein Ventil ist ein festes Rohrstück: Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan fließt nach Westen durch sein Ventil, steigt am linken Rand auf und läuft von Westen in den Splitter. Geradeaus geht es über die Kreuzung nach Osten, der Abzweig steigt in die obere linke Ecke. Violett steigt senkrecht durch die Kreuzung und sein Ventil auf.",
         "Weg von Cyan: 1× Westen, durch das Ventil, 1× Westen, 2× Norden, 1× Osten, Splitter – geradeaus: 3× Osten, über die Kreuzung, 1× Osten, 1× Norden, zur Senke; Abzweig: 4× Norden, 1× Westen, 1× Süden, zur Senke."
       ],
@@ -1605,7 +1605,7 @@
       },
       "cols": 7,
       "rows": 7,
-      "description": "Cyan erreicht eine Senke, Violett erreicht eine Senke und Orange erreicht eine Senke. An einer Kreuzung queren sich zwei Leitungen. Ein Ventil lässt nur seine Farbe durch, und nur in Pfeilrichtung. Außer an Kreuzungen dürfen sich die Leitungen kein Rohr teilen.",
+      "description": "Cyan erreicht eine Senke, Violett erreicht eine Senke und Orange erreicht eine Senke. An einer Kreuzung queren sich zwei Leitungen. Ein Ventil muss von seiner Farbe in Pfeilrichtung durchlaufen werden. Außer an Kreuzungen dürfen sich die Leitungen kein Rohr teilen.",
       "sources": [
         {
           "x": 4,
@@ -1664,7 +1664,7 @@
       "par": 17,
       "xp": 400,
       "hints": [
-        "Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung. Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung. Ein Ventil ist ein festes Rohrstück: Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan steigt durch die Kreuzung auf und läuft am rechten Rand hinunter. Violett kommt von unten und quert die Kreuzung nach Westen. Orange umrundet seine eigene Quelle und fließt am linken Rand nach Süden durch sein Ventil.",
         "Weg von Orange: 1× Osten, 1× Norden, 2× Westen, 1× Süden, durch das Ventil, 1× Süden, 1× Osten, zur Senke."
       ],
@@ -1785,7 +1785,7 @@
       },
       "cols": 7,
       "rows": 7,
-      "description": "Cyan versorgt zwei Senken gleichzeitig und Violett erreicht eine Senke. Ein Splitter teilt den Strom. Ein festes Portalpaar verbindet zwei entfernte Felder. Ein Ventil lässt nur seine Farbe durch, und nur in Pfeilrichtung. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "description": "Cyan versorgt zwei Senken gleichzeitig und Violett erreicht eine Senke. Ein Splitter teilt den Strom. Ein festes Portalpaar verbindet zwei entfernte Felder. Ein Ventil muss von seiner Farbe in Pfeilrichtung durchlaufen werden. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
       "sources": [
         {
           "x": 3,
@@ -1858,7 +1858,7 @@
       "par": 19,
       "xp": 400,
       "hints": [
-        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Ein Ventil ist ein festes Rohrstück: Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan springt durch das Portal an den linken Rand, läuft unten nach Osten und in den Splitter. Geradeaus geht es am rechten Rand durch das Ventil nach oben, der Abzweig macht einen kleinen Haken nach oben. Violett schlängelt sich am linken Rand nach oben.",
         "Weg von Cyan: 1× Süden, durch das Portal, 2× Süden, 4× Osten, Splitter – geradeaus: 2× Osten, 2× Norden, durch das Ventil, 1× Norden, 1× Westen, zur Senke; Abzweig: 2× Norden, 1× Osten, 1× Süden, zur Senke."
       ],
@@ -1991,7 +1991,7 @@
       },
       "cols": 7,
       "rows": 7,
-      "description": "Cyan erreicht eine Senke, Violett erreicht eine Senke und Orange erreicht eine Senke. An einer Kreuzung queren sich zwei Leitungen. Ein Messpunkt muss durchlaufen werden. Zwei Ventile lassen nur ihre Farbe durch, und nur in Pfeilrichtung. Außer an Kreuzungen dürfen sich die Leitungen kein Rohr teilen.",
+      "description": "Cyan erreicht eine Senke, Violett erreicht eine Senke und Orange erreicht eine Senke. An einer Kreuzung queren sich zwei Leitungen. Ein Messpunkt muss durchlaufen werden. Zwei Ventile müssen von ihrer Farbe in Pfeilrichtung durchlaufen werden. Außer an Kreuzungen dürfen sich die Leitungen kein Rohr teilen.",
       "sources": [
         {
           "x": 4,
@@ -2063,7 +2063,7 @@
       "par": 15,
       "xp": 400,
       "hints": [
-        "Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung. Ein Messpunkt (Raute) muss von der Leitung seiner Farbe durchlaufen werden. Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung. Ein Messpunkt (Raute) muss von der Leitung seiner Farbe durchlaufen werden. Ein Ventil ist ein festes Rohrstück: Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Orange läuft nach unten, quert die Kreuzung nach Osten, holt den Messpunkt am rechten Rand und kommt unten herum senkrecht durch dieselbe Kreuzung zu seiner Senke. Cyan und Violett steigen nach oben und fließen durch ihre Ventile am oberen Rand nach außen.",
         "Weg von Orange: 2× Süden, 1× Osten, über die Kreuzung, 1× Osten, 1× Süden, 1× Westen, 1× Norden, über die Kreuzung, 1× Norden, zur Senke."
       ],
@@ -2172,7 +2172,7 @@
       },
       "cols": 8,
       "rows": 8,
-      "description": "Cyan versorgt zwei Senken gleichzeitig, Violett erreicht eine Senke und Orange erreicht eine Senke. Ein Splitter teilt den Strom. Zwei Ventile lassen nur ihre Farbe durch, und nur in Pfeilrichtung. Die Leitungen dürfen sich kein Rohr teilen.",
+      "description": "Cyan versorgt zwei Senken gleichzeitig, Violett erreicht eine Senke und Orange erreicht eine Senke. Ein Splitter teilt den Strom. Zwei Ventile müssen von ihrer Farbe in Pfeilrichtung durchlaufen werden. Die Leitungen dürfen sich kein Rohr teilen.",
       "sources": [
         {
           "x": 0,
@@ -2249,7 +2249,7 @@
       "par": 23,
       "xp": 800,
       "hints": [
-        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein Ventil ist ein festes Rohrstück: Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan steigt auf und fließt von unten durch sein Ventil direkt in den Splitter. Geradeaus geht es über den oberen Rand nach rechts und hinunter, der Abzweig kehrt in die linke obere Ecke zurück. Orange macht einen Haken nach oben und fällt durch sein Ventil zur Senke; Violett läuft den unteren Rand entlang.",
         "Weg von Cyan: 2× Norden, 2× Osten, 1× Norden, durch das Ventil, 1× Norden, Splitter – geradeaus: 1× Norden, 3× Osten, 3× Süden, zur Senke; Abzweig: 2× Westen, 1× Norden, 1× Osten, zur Senke."
       ],
@@ -2406,7 +2406,7 @@
       },
       "cols": 8,
       "rows": 8,
-      "description": "Cyan erreicht eine Senke, Violett erreicht eine Senke und Orange erreicht eine Senke. An zwei Kreuzungen queren sich Leitungen. Zwei Ventile lassen nur ihre Farbe durch, und nur in Pfeilrichtung. Außer an Kreuzungen dürfen sich die Leitungen kein Rohr teilen.",
+      "description": "Cyan erreicht eine Senke, Violett erreicht eine Senke und Orange erreicht eine Senke. An zwei Kreuzungen queren sich Leitungen. Zwei Ventile müssen von ihrer Farbe in Pfeilrichtung durchlaufen werden. Außer an Kreuzungen dürfen sich die Leitungen kein Rohr teilen.",
       "sources": [
         {
           "x": 5,
@@ -2471,7 +2471,7 @@
       "par": 16,
       "xp": 800,
       "hints": [
-        "Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung. Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung. Ein Ventil ist ein festes Rohrstück: Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Orange läuft nach Westen und senkrecht durch die erste Kreuzung, dann unten durch sein Ventil nach Osten über die zweite Kreuzung. Violett quert die erste Kreuzung nach Westen; Cyan quert die zweite nach Süden und kommt am rechten Rand durch sein Ventil zurück.",
         "Weg von Orange: 1× Süden, 2× Westen, 1× Süden, über die Kreuzung, 1× Süden, 1× Osten, durch das Ventil, 2× Osten, über die Kreuzung, 1× Osten, zur Senke."
       ],
@@ -2586,7 +2586,7 @@
       },
       "cols": 8,
       "rows": 8,
-      "description": "Cyan versorgt zwei Senken gleichzeitig und Violett versorgt zwei Senken gleichzeitig. Zwei Splitter teilen den Strom. Zwei Ventile lassen nur ihre Farbe durch, und nur in Pfeilrichtung. Die Leitungen dürfen sich kein Rohr teilen.",
+      "description": "Cyan versorgt zwei Senken gleichzeitig und Violett versorgt zwei Senken gleichzeitig. Zwei Splitter teilen den Strom. Zwei Ventile müssen von ihrer Farbe in Pfeilrichtung durchlaufen werden. Die Leitungen dürfen sich kein Rohr teilen.",
       "sources": [
         {
           "x": 3,
@@ -2664,7 +2664,7 @@
       "par": 26,
       "xp": 800,
       "hints": [
-        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein Ventil ist ein festes Rohrstück: Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan fließt von seiner Quelle nach Süden durch zwei Ventile; zwischen ihnen sitzt der Splitter. Geradeaus geht es hinunter und am unteren Rand nach Westen, der Abzweig führt nach Osten und hinab. Violett läuft am oberen und rechten Rand und teilt sich auf dem Rückweg nach Westen.",
         "Weg von Cyan: 1× Süden, durch das Ventil, 1× Süden, Splitter – geradeaus: 1× Süden, durch das Ventil, 2× Süden, 3× Westen, 1× Norden, zur Senke; Abzweig: 2× Osten, 3× Süden, 1× Osten, zur Senke."
       ],
@@ -2839,7 +2839,7 @@
       },
       "cols": 8,
       "rows": 8,
-      "description": "Cyan versorgt zwei Senken gleichzeitig, Violett erreicht eine Senke und Orange erreicht eine Senke. Ein Splitter teilt den Strom. Ein festes Portalpaar verbindet zwei entfernte Felder. Zwei Ventile lassen nur ihre Farbe durch, und nur in Pfeilrichtung. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
+      "description": "Cyan versorgt zwei Senken gleichzeitig, Violett erreicht eine Senke und Orange erreicht eine Senke. Ein Splitter teilt den Strom. Ein festes Portalpaar verbindet zwei entfernte Felder. Zwei Ventile müssen von ihrer Farbe in Pfeilrichtung durchlaufen werden. Die Leitungen dürfen sich kein Rohr und kein Portal teilen.",
       "sources": [
         {
           "x": 0,
@@ -2923,7 +2923,7 @@
       "par": 20,
       "xp": 800,
       "hints": [
-        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Ein Ventil ist ein festes Rohrstück: Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan fließt nach Osten durch sein erstes Ventil und biegt nach unten in den Splitter. Geradeaus geht es nach unten und am linken Rand durch das zweite Ventil zurück nach oben; der Abzweig springt durch das Portal nach rechts unten. Violett nimmt den oberen Rand, Orange fällt senkrecht nach unten.",
         "Weg von Cyan: 1× Osten, durch das Ventil, 1× Osten, 1× Süden, Splitter – geradeaus: 3× Süden, 2× Westen, 1× Norden, durch das Ventil, 1× Norden, zur Senke; Abzweig: 1× Osten, durch das Portal, 1× Osten, 1× Süden, 2× Westen, zur Senke."
       ],
@@ -3063,7 +3063,7 @@
       },
       "cols": 8,
       "rows": 8,
-      "description": "Cyan versorgt zwei Senken gleichzeitig, Violett erreicht eine Senke und Orange erreicht eine Senke. Ein Splitter teilt den Strom. An einer Kreuzung queren sich zwei Leitungen. Drei Ventile lassen nur ihre Farbe durch, und nur in Pfeilrichtung. Außer an Kreuzungen dürfen sich die Leitungen kein Rohr teilen.",
+      "description": "Cyan versorgt zwei Senken gleichzeitig, Violett erreicht eine Senke und Orange erreicht eine Senke. Ein Splitter teilt den Strom. An einer Kreuzung queren sich zwei Leitungen. Drei Ventile müssen von ihrer Farbe in Pfeilrichtung durchlaufen werden. Außer an Kreuzungen dürfen sich die Leitungen kein Rohr teilen.",
       "sources": [
         {
           "x": 3,
@@ -3150,7 +3150,7 @@
       "par": 20,
       "xp": 800,
       "hints": [
-        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung. Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
+        "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung. Ein Ventil ist ein festes Rohrstück: Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung. Für alle anderen Farben ist es gesperrt. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
         "Cyan läuft nach Süden über die Kreuzung in den Splitter. Geradeaus geht es nach Osten zur rechten Senke, der Abzweig kehrt nach Norden und Westen über dieselbe Kreuzung zurück. Violett und Orange umrunden ihre Quellen oben links und fallen durch ihre Ventile nach unten.",
         "Weg von Cyan: 1× Süden, über die Kreuzung, 1× Süden, 1× Osten, Splitter – geradeaus: 3× Osten, 2× Norden, zur Senke; Abzweig: 1× Norden, 1× Westen, über die Kreuzung, 1× Westen, 2× Norden, zur Senke."
       ],

@@ -12,7 +12,7 @@
 //   verschiedenen Farben. Eine Kreuzung mit nur einem benutzten Durchgang ist eine eigene Lösung (wie eine Gerade).
 // - Messpunkte (V2.19.0): Die Leitung der Farbe des Messpunkts muss durch dessen Feld laufen (Prüfung je fertigem Brett).
 // - Ventile (V2.22.0): festes Feld; nur die Leitung seiner Kennung darf hindurch, nur in Pfeilrichtung, höchstens einmal.
-//   Die Nutzung ist keine Pflicht.
+//   Seit V2.23.0 muss jedes Ventil durchlaufen werden (Prüfung je fertigem Brett).
 // - Gezählt werden nur Teile auf den Flusswegen; übrige Inventarteile bleiben ungenutzt.
 const path = require('path');
 const root = path.join(__dirname, '..');
@@ -68,6 +68,7 @@ function enumerate(level, opts = {}) {
   }
   function record() {
     if (checkpoints.some(c => !(owner.get(c.i) && owner.get(c.i).has(c.id)))) return;
+    if (valveAt.size && valveUsed.size !== valveAt.size) return; // V2.23.0: jedes Ventil muss durchlaufen werden
     const pieces = [...place.entries()].map(([i, p]) => ({ x: i % cols, y: Math.floor(i / cols), ...p }));
     if (opts.verify && !verify(level, pieces)) { rejected++; return; }
     count++;

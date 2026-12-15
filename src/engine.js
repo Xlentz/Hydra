@@ -76,6 +76,7 @@
       });
     }
     // V2.22.0: Ventile – feste Felder, die nur die Leitung ihrer Kennung durchlassen, und nur in Pfeilrichtung (dir).
+    // Seit V2.23.0 muss die Leitung jedes ihrer Ventile durchlaufen.
     if (level.valves !== undefined) {
       if (!Array.isArray(level.valves)) errors.push("valves muss eine Liste sein.");
       else level.valves.forEach(v => {
@@ -233,6 +234,12 @@
         const onPath=new Set(route.path.map(seg=>seg.index));
         const miss=level.checkpoints.filter(c=>c.id===source.id&&!onPath.has(indexOf(c.x,c.y,cols)));
         if(miss.length){route.ok=false;route.reason=miss.length===1?`Die Leitung ${source.id} muss durch ihren Messpunkt laufen.`:`Die Leitung ${source.id} muss durch alle ${miss.length} offenen Messpunkte laufen.`}
+      }
+      // V2.23.0: Jedes Ventil dieser Farbe muss durchlaufen werden.
+      if(route.ok&&Array.isArray(level.valves)){
+        const onPath=new Set(route.path.map(seg=>seg.index));
+        const miss=level.valves.filter(v=>v.id===source.id&&!onPath.has(indexOf(v.x,v.y,cols)));
+        if(miss.length){route.ok=false;route.reason=miss.length===1?`Die Leitung ${source.id} muss durch ihr Ventil laufen.`:`Die Leitung ${source.id} muss durch alle ${miss.length} offenen Ventile laufen.`}
       }
       routes.push(route);
       if(!route.ok)errors.push(`Route ${source.id}: ${route.reason}`);

@@ -193,8 +193,8 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 /* App teilen (V2.14.0) */
 .topbrand .ghost-icon{width:44px;height:44px;flex:0 0 auto}
 .topbrand .ghost-icon+.ghost-icon{margin-left:0}
-.share-icon{display:grid;place-items:center;padding:0}
-.share-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.share-icon,.hb-btn{display:grid;place-items:center;padding:0}
+.share-icon svg,.hb-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .share-url{display:block;margin:8px 4px 0;font-size:12px;color:#7fa3c4;word-break:break-all}
 .share-field{width:100%;box-sizing:border-box;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--edge);background:#0a1a30;color:#eafcff;font:inherit;font-size:14px;user-select:text;-webkit-user-select:text}
 /* Installierte App (V2.15.1): iOS blendet den Bereich direkt unter der Statusleiste aus – Inhalt etwas tiefer beginnen. */
@@ -337,3 +337,13 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 @media(max-width:360px){.gs-dock.crowded{gap:2px}.gs-dock.crowded .gs-rotate{flex:0 0 44px!important;width:44px!important}.gs-dock.crowded .gs-tile-label{font-size:8.5px;letter-spacing:0}}
 /* Ventil (V2.22.0): festes Feld, getönt in der Farbe seiner Leitung */
 .gs .board .cell.valve{border-color:color-mix(in srgb,var(--valve),transparent 50%);background:color-mix(in srgb,var(--valve),#0b1828 90%)}
+/* Handbuch und Kurzerklärung (V2.23.0) */
+.hb-list{display:flex;flex-direction:column;gap:12px}
+.hb-item{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.hb-icon{width:44px;height:44px;border-radius:10px;background:#0b1828;border:1px solid #1f3654;display:grid;place-items:center}
+.hb-icon svg{width:36px;height:36px}
+.hb-item b{display:block;font-size:15px;color:#f4f8ff;margin:2px 0 3px}
+.hb-item p{margin:0;font-size:13.5px;line-height:1.4;color:#b9cde0}
+.hb-modal{max-height:min(58vh,520px);overflow:auto;padding-right:4px;margin:4px 0 6px}
+/* Kopfzeile mit drei Symbolknöpfen auf schmalen Geräten (V2.23.0) */
+@media(max-width:370px){.hs .topbrand{gap:6px;padding-left:2px;padding-right:2px}.hs .brandmark{width:34px;height:34px}.hs .brandname{font-size:14.5px;letter-spacing:.03em}.hs-brand .gs-kicker{font-size:9.5px;letter-spacing:.06em}}

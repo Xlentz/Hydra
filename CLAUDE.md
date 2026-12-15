@@ -11,7 +11,7 @@ Diese Datei richtet sich an Claude (Claude Code) und an alle, die am Projekt wei
 ## Was ist Hydra-Logic?
 Ein Rohr-Puzzle über gerichtete Energieflüsse. Quellen senden Strom in eine Richtung, der Spieler legt Bauteile aus einem begrenzten Level-Inventar, bis jede Quelle ihre gleichfarbigen Senken erreicht. Reines HTML/CSS/JavaScript, **keine externen Bibliotheken, keine Build-Abhängigkeiten** außer Node.js für Build und Tests.
 
-Stand: **V2.22.0**, 256 Level in 13 Kapiteln und 4 Stufen (Level 26–256 generiert). Weitere Level kommen als Erweiterungen ans Ende einer Stufe (siehe `docs/ROADMAP.md`).
+Stand: **V2.23.0**, 256 Level in 13 Kapiteln und 4 Stufen (Level 26–256 generiert). Weitere Level kommen als Erweiterungen ans Ende einer Stufe (siehe `docs/ROADMAP.md`).
 
 ## Befehle
 | Befehl | Zweck |
@@ -28,7 +28,7 @@ Stand: **V2.22.0**, 256 Level in 13 Kapiteln und 4 Stufen (Level 26–256 generi
 - `index.html` – Gerüst, Meta-Tags (Versionsmarken `?v=` werden vom Build gesetzt)
 - `styles.css` – einzige CSS-Quelle
 - `src/engine.js` – Spiellogik ohne DOM (`window.HydraEngine`): `PIECES`, `DIR`, `validateLevel`, `simulate`, `suggestPlacement`, `solutionMap`, `withFixed`, `splitterDirections`
-- `src/app.js` – Oberfläche (eine IIFE, Rendering über Template-Strings; Ansichten `home`, `levels`, `game`, `profile`, `settings`). Achtung: Die lokale Variable `history` ist der Rückgängig-Verlauf – Browser-History immer als `window.history` ansprechen. Direktaufruf `index.html?level=N`.
+- `src/app.js` – Oberfläche (eine IIFE, Rendering über Template-Strings; Ansichten `home`, `levels`, `game`, `profile`, `settings`, seit V2.23.0 `handbook`; Kurzerklärung beim ersten Auftreten eines Bauteils über `maybeShowIntro`, in Browser-Tests mit `window.HYDRA_NO_INTRO=true` abschaltbar). Achtung: Die lokale Variable `history` ist der Rückgängig-Verlauf – Browser-History immer als `window.history` ansprechen. Direktaufruf `index.html?level=N`.
 - `levels/pack-NN-name.json` – Level-Pakete, ein Kapitel (Thema) pro Datei
 - `levels/tiers.json` – Stufen und Reihenfolge in der Missionsübersicht
 - `sw.js`, `manifest.json`, `assets/` (App-Icons, `hydra-logo.svg`; Quelldateien des Logos in `docs/icon/`)
@@ -45,7 +45,7 @@ Stand: **V2.22.0**, 256 Level in 13 Kapiteln und 4 Stufen (Level 26–256 generi
 
 ## Spielregeln und Datenmodell (Kurzfassung)
 - Koordinaten `x` von links, `y` von oben, ab 0. Richtungen: 0 = Nord, 1 = Ost, 2 = Süd, 3 = West. `rotation` in 90°-Schritten im Uhrzeigersinn.
-- Bauteile: Gerade, Bogen, Splitter (beide Ausgänge gleichzeitig), Kreuzung (seit V2.19.0: zwei getrennte Durchgänge Nord–Süd und West–Ost, je eine Leitung), Portal (Paar; Austritt in Eintrittsrichtung). Level können **feste Portale** (`fixedPortals`) **Messpunkte** (`checkpoints`, seit V2.19.0: freies Feld, das die Leitung seiner Kennung durchlaufen muss) und **Ventile** (`valves`, seit V2.22.0: festes Feld, nur die Leitung seiner Kennung darf hindurch, nur in Pfeilrichtung `dir`) enthalten.
+- Bauteile: Gerade, Bogen, Splitter (beide Ausgänge gleichzeitig), Kreuzung (seit V2.19.0: zwei getrennte Durchgänge Nord–Süd und West–Ost, je eine Leitung), Portal (Paar; Austritt in Eintrittsrichtung). Level können **feste Portale** (`fixedPortals`) **Messpunkte** (`checkpoints`, seit V2.19.0: freies Feld, das die Leitung seiner Kennung durchlaufen muss) und **Ventile** (`valves`, seit V2.22.0: festes Feld, nur die Leitung seiner Kennung darf hindurch, nur in Pfeilrichtung `dir`; seit V2.23.0 Pflicht: die Leitung muss hindurch) enthalten.
 - Weiche: seit V2.19.0 in keinem Level mehr (alle 48 Weichenlevel auf Splitter umgestellt), seit V2.21.0 vollständig aus Engine, Oberfläche, Solver, Generator und Tests entfernt. `validateLevel` und der Solver lehnen Level mit Weiche ab.
 - Jede Quelle muss **alle** Senken mit ihrer Kennung erreichen. Zwei Farben dürfen kein Rohr und kein Portal teilen – Ausnahme: die beiden Durchgänge einer Kreuzung.
 - Sterne: 3 ohne Hinweis und mit höchstens 3 Fehlversuchen; je ein Stern Abzug für Hinweis bzw. mehr Fehlversuche.

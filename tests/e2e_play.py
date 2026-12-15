@@ -13,6 +13,7 @@ def check(name, cond, info=''):
 with sync_playwright() as p:
     b = p.chromium.launch()
     ctx = b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=1, is_mobile=True, has_touch=True)
+    ctx.add_init_script('window.HYDRA_NO_INTRO=true')
     pg = ctx.new_page()
     pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     pg.goto(URL); pg.wait_for_selector('.home-screen')

@@ -174,7 +174,7 @@ function texts(level, meta) {
   if (portals) parts.push(portals === 1 ? 'Ein festes Portalpaar verbindet zwei entfernte Felder.' : `${ZAHL[portals][0].toUpperCase() + ZAHL[portals].slice(1)} feste Portalpaare verbinden entfernte Felder.`);
   if (crosses) parts.push(crosses === 1 ? 'An einer Kreuzung queren sich zwei Leitungen.' : `An ${ZAHL[crosses]} Kreuzungen queren sich Leitungen.`);
   if (cps) parts.push(cps === 1 ? 'Ein Messpunkt muss durchlaufen werden.' : `${ZAHL[cps][0].toUpperCase() + ZAHL[cps].slice(1)} Messpunkte müssen durchlaufen werden.`);
-  if (valves) parts.push(valves === 1 ? 'Ein Ventil lässt nur seine Farbe durch, und nur in Pfeilrichtung.' : `${ZAHL[valves][0].toUpperCase() + ZAHL[valves].slice(1)} Ventile lassen nur ihre Farbe durch, und nur in Pfeilrichtung.`);
+  if (valves) parts.push(valves === 1 ? 'Ein Ventil muss von seiner Farbe in Pfeilrichtung durchlaufen werden.' : `${ZAHL[valves][0].toUpperCase() + ZAHL[valves].slice(1)} Ventile müssen von ihrer Farbe in Pfeilrichtung durchlaufen werden.`);
   if (colors.length > 1) parts.push(portals ? 'Die Leitungen dürfen sich kein Rohr und kein Portal teilen.' : crosses ? 'Außer an Kreuzungen dürfen sich die Leitungen kein Rohr teilen.' : 'Die Leitungen dürfen sich kein Rohr teilen.');
   const description = parts.join(' ');
   // Hinweise
@@ -183,7 +183,7 @@ function texts(level, meta) {
   if (portals) general.push('Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist.');
   if (crosses) general.push('Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Jeder Durchgang trägt nur eine Leitung.');
   if (cps) general.push('Ein Messpunkt (Raute) muss von der Leitung seiner Farbe durchlaufen werden.');
-  if (valves) general.push('Ein Ventil ist ein festes Rohrstück: Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung. Für alle anderen Farben ist es gesperrt.');
+  if (valves) general.push('Ein Ventil ist ein festes Rohrstück: Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung. Für alle anderen Farben ist es gesperrt.');
   if (!general.length) general.push('Zähle die Bögen im Inventar: Jeder Bogen ist eine Richtungsänderung, und alle werden gebraucht.');
   if (colors.length > 1) general.push('Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.');
   const tr = level.sources.map(s => ({ id: s.id, segs: trace(level, s) }));

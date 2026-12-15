@@ -255,8 +255,8 @@ const T = {
   236: ["Knotenpunkt mit Prüfstelle", "Cyan läuft senkrecht nach unten, quert dabei Violett und teilt sich dann. Der Abzweig holt rechts den Messpunkt und kehrt über die zweite Kreuzung nach Westen zurück. Violett läuft am rechten Rand hinunter, Orange links herum."],
   // Erweiterung 4 (Ventil). 237: [Titel, Hinweis 2, Beschreibung, Hinweis 1]
   237: ["Das erste Ventil", "Cyan läuft zuerst nach Norden an den oberen Rand und dann nach Osten, bis es von oben in das Ventil fließen kann.",
-    "Neues Feld: das Ventil. Es ist ein festes Rohrstück in der Farbe seiner Leitung; der Pfeil zeigt die einzige erlaubte Durchflussrichtung. Bringe Cyan durch das Ventil zur Senke.",
-    "Ein Ventil lässt nur die Leitung seiner Farbe durch, und nur in Pfeilrichtung. Es lässt sich weder drehen noch überbauen."],
+    "Neues Feld: das Ventil. Bringe Cyan durch das Ventil zur Senke – in Pfeilrichtung.",
+    "Ein Ventil ist ein festes Rohrstück. Die Leitung seiner Farbe muss hindurch, und zwar in Pfeilrichtung; andere Farben sperrt es. Es lässt sich weder drehen noch überbauen."],
   238: ["Gesperrt für Cyan", "Das Ventil in der obersten Reihe gehört Violett. Violett läuft am linken Rand hinauf und von Westen hindurch; Cyan biegt darunter nach Süden ab."],
   239: ["Je ein Ventil", "Violett läuft nach Westen durch sein Ventil bis an den linken Rand und biegt dann nach oben zurück zur Senke. Cyan fließt am linken Rand nach Süden durch sein Ventil."],
   240: ["Teilung vor dem Ventil", "Der Splitter sitzt in der obersten Reihe. Sein gerader Ausgang führt an den linken Rand und dort durch das Ventil nach unten; der Abzweig fällt direkt nach Süden."],
