@@ -1,0 +1,16 @@
+Hydra-Logic V2.23.0 – Testprotokoll (Build af68b49b72)
+
+Änderung: Handbuch (Ansicht handbook), Kurzerklärung beim ersten Auftreten eines Bauteils, Ventil als Pflicht, Kopfzeile ≤ 370 px kompakter.
+
+npm test: alle Gruppen PASS (neu: Ventil-Pflicht in mechanics.test – Umweg ohne Ventil scheitert, Weg durch das Ventil gelingt, Solver zählt 1).
+Levelcheck: 256 Level, 0 Fehler, 1 Warnung (Level 16, unverändert). Alle 20 Ventil-Level (237–256) mit Pflichtregel genau 1 Lösung.
+E2E-Browsertest index.html und Standalone (lokal): ALLE E2E-CHECKS BESTANDEN (je 78 PASS; neu: Handbuch über Kopfzeile und Einstellungen,
+  alle Bauteile mit Symbol; Kurzerklärung Level 1 mit Ziel/Bedienung/Gerade, passt auf den Bildschirm; „Verstanden“ schließt;
+  Level 10 ohne Kurzerklärung; Level 237 „Neu: Ventil“; „Alle Regeln“ zeigt das ganze Handbuch).
+Update-Test (lokal): ALLE UPDATE-CHECKS BESTANDEN.
+Alle Level per Antippen vom leeren Brett (lokal): ALLE SPIEL-CHECKS BESTANDEN (256 Level).
+Sichtprüfung (Screenshots):
+  Start 390 x 844 ohne Scrollen (844/844); Kopfzeile mit drei Symbolknöpfen (44 px) und vollem Markennamen bei 390 und 320 px.
+  Kurzerklärung Level 1 bei 390 x 844: Dialog 174–670 px; Level 237: 286–558 px. Bei 320 x 568: 43–525 bzw. 139–429 px. Keine Konsolenfehler.
+Bekannt: Start bei 320 x 568 scrollt (870 px Inhalt), wie vor dieser Version.
+Nicht geprüft: echtes iPhone; GitHub-Lauf siehe Antwort.
