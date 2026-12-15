@@ -1,0 +1,16 @@
+Hydra-Logic V2.24.0 – Testprotokoll (Build 4045d64f2f)
+
+Änderung: Prototyp „Ebenen“ (versteckt unter index.html?ebenen), drei Level 5 × 5 × 2 mit Schacht; Kampagne unverändert.
+
+npm test: alle Gruppen PASS (neu: tests/layers.test.cjs – 3 Prototyp-Level, je genau eine Lösung laut tools/layersolve.cjs).
+Levelcheck: 256 Level, 0 Fehler, 1 Warnung (Level 16, unverändert).
+E2E-Browsertest index.html und Standalone (lokal): ALLE E2E-CHECKS BESTANDEN (je 84 PASS; neu: Ebenen-Tasten und 3D-Knopf,
+  Schacht belegt beide Ebenen, 3D-Ansicht mit beiden Ebenen, Level 1 per Antippen gelöst mit Fluss in 3D,
+  Spielstand unverändert, weiter zu Level 2).
+Update-Test (lokal): ALLE UPDATE-CHECKS BESTANDEN.
+Level 1–40 per Antippen vom leeren Brett (lokal): ALLE SPIEL-CHECKS BESTANDEN (Kampagne unverändert; nicht alle 256 erneut).
+Zusatz (Skript, lokal): alle 3 Ebenen-Level per Antippen gelöst; Fehlerfall: Fluss stoppt, Ansicht springt auf Ebene 2,
+  Fehlerfeld rot markiert; „Entfernen“ entfernt beide Schacht-Hälften; Spielstand ohne neuen Eintrag; keine Konsolenfehler.
+Sichtprüfung (Screenshots 390 x 844): flache Ebene mit Umschalter, 3D-Ansicht vor dem Test, Fluss-Animation in Level 3,
+  Siegdialog, Fehlerfall. Ohne Scrollen (844/844). Felder der flachen Ansicht etwa 52 px.
+Nicht geprüft: echtes iPhone (Wischen zum Ebenenwechsel, Flüssigkeit der Animation, Lesbarkeit der 3D-Ansicht); GitHub-Lauf siehe Antwort.
