@@ -77,6 +77,8 @@ das Energienetz, während Stockwerk um Stockwerk neue Bezirke entstehen. Jedes K
 Entschieden am 16.12.2026: Frage 3 – ja, Splitter, Kreuzung und Ventil werden in der Story per Werkstatt neu
 eingeführt (wie im Prototyp). Fragen 1, 2, 4 und 5 offen bis nach dem Spieltest (V2.32.0 veröffentlicht).
 
+Gesamtbild über Akt I hinaus (drei Akte, Wendung, Enden, Easter Eggs): Entwurf in `docs/STORY-GESAMTBILD.md`.
+
 Zu Frage 6 (Einbindung in die App) gibt es einen Umsetzungsplan: `docs/STORY-INTEGRATION.md`.
 
 Vorläufige Umsetzung im Prototyp (bis zur Entscheidung, Stand V2.31.0): Figuren und Rahmenhandlung wie in Abschnitt 1;
