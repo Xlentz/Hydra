@@ -159,7 +159,7 @@ function homeHTML(){
   <span class="hs-bar rank"><i style="width:${rk.pct}%"></i></span><small>${esc(rk.label)}</small>
  </button>
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.33.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.34.0</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -429,7 +429,7 @@ function startProto(n){startLayered(protoLevel(n));
 function boardPanelHTML(){const l=currentLevel,L=l.layered;
  if(!L)return `<div class="board-panel gs-board"><div class="board-header"><span>LEITUNGSRASTER ${l.cols} × ${l.rows}</span><span class="flow-state" id="flowState">● BEREIT</span></div><div class="board" id="board" style="--cols:${l.cols};--rows:${l.rows}" role="group" aria-label="Spielfeld">${boardHTML()}</div></div>`;
  if(L.layers===1)return `<div class="board-panel gs-board ly-panel"><div class="board-header"><span>LEITUNGSRASTER ${L.cols} × ${L.rows}</span><span class="flow-state" id="flowState">● BEREIT</span></div><div class="board" id="board" style="--cols:${L.cols};--rows:${L.rows}" role="group" aria-label="Spielfeld">${boardHTML()}</div></div>`;
- return `<div class="board-panel gs-board ly-panel"><div class="board-header"><span>RASTER ${L.cols} × ${L.rows} × ${L.layers}</span><button class="ly-3d${isoView?" on":""}" id="ly3d" aria-pressed="${isoView}" aria-label="3D-Ansicht aller Ebenen">3D</button><span class="flow-state" id="flowState">● BEREIT</span></div><div class="ly-tabs${L.layers>=3?" many":""}${L.layers>=4?" four":""}" id="layerTabs">${layerTabsHTML()}</div><div class="board${isoView?" iso":""}" id="board" style="--cols:${L.cols};--rows:${L.rows}" role="group" aria-label="Spielfeld">${boardHTML()}</div></div>`}
+ return `<div class="board-panel gs-board ly-panel"><div class="board-header"><span>RASTER ${L.cols} × ${L.rows} × ${L.layers}</span><button class="ly-3d${isoView?" on":""}${storyTeach()?" teach":""}" id="ly3d" aria-pressed="${isoView}" aria-label="3D-Ansicht aller Ebenen">3D</button><span class="flow-state" id="flowState">● BEREIT</span></div><div class="ly-tabs${L.layers>=3?" many":""}${L.layers>=4?" four":""}${storyTeach()?" teach":""}" id="layerTabs">${layerTabsHTML()}</div><div class="board${isoView?" iso":""}" id="board" style="--cols:${L.cols};--rows:${L.rows}" role="group" aria-label="Spielfeld">${boardHTML()}</div></div>`}
 function layerTabsHTML(){const L=LY();let h="";for(let z=L.layers-1;z>=0;z--){const on=!isoView&&z===layerZ;h+=`<button class="ly-tab${on?" on":""}" data-layer="${z}" aria-pressed="${on}" aria-label="Ebene ${z+1} bearbeiten"><span class="ly-mini">${layerMiniSVG(z)}</span><span class="ly-txt"><b>${lyName(z)}</b><small>Ebene ${z+1}</small></span></button>`}return h}
 function layerMiniSVG(z){const l=currentLevel,c=9,g=1.5,res=lastResult||lyPre;let s=`<svg viewBox="0 0 ${l.cols*(c+g)} ${l.rows*(c+g)}" aria-hidden="true">`;
  for(let y=0;y<l.rows;y++)for(let x=0;x<l.cols;x++){const i=lyIdx(x,y,z),px=x*(c+g),py=y*(c+g),f=lyFixed(i),e=f==="source"||f==="target"?[...l.sources,...l.targets].find(o=>o.x===x&&o.y===y&&o.z===z):null,p=placements.get(i),seg=p?lySeg(i,res):null;
@@ -490,7 +490,7 @@ function isoHTML(){const l=currentLevel,L=l.layers,res=lastResult||lyPre,n=l.col
   s+=`<path d="${d}" pathLength="1" class="ly-flow" style="stroke:${r.color};color:${r.color}${saveData.settings.reducedMotion?";animation:none;stroke-dashoffset:0":""}"/>`;
   if(!r.ok){const e=r.errAt!=null?C(...lyPos(r.errAt)):pts[pts.length-1];s+=`<circle cx="${e[0]}" cy="${e[1]}" r="9" class="ly-errdot"/>`}}
  return s+"</svg>"}
-function bindLayers(){document.querySelectorAll("#board .ly-plane,#layerTabs [data-layer]").forEach(b=>b.onclick=()=>{layerZ=Number(b.dataset.layer);isoView=false;refreshGame()});
+function bindLayers(){document.querySelectorAll("#board .ly-plane,#layerTabs [data-layer]").forEach(b=>b.onclick=()=>{layerZ=Number(b.dataset.layer);isoView=false;storyTaught();refreshGame()});
  const t=$("#ly3d");if(t)t.onclick=()=>{isoView=!isoView;refreshGame()}}
 function updateLayerChrome(){lyPre=lySim();const tabs=$("#layerTabs");if(tabs)tabs.innerHTML=layerTabsHTML();const b=$("#board");if(b){b.classList.toggle("iso",isoView);b.setAttribute("aria-label",isoView?"Spielfeld, 3D-Ansicht":`Spielfeld, Ebene ${layerZ+1}`)}const t=$("#ly3d");if(t){t.classList.toggle("on",isoView);t.setAttribute("aria-pressed",String(isoView))}}
 function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get(index);
@@ -572,10 +572,17 @@ function bindStory(){document.querySelectorAll("[data-story]").forEach(b=>b.oncl
 function storyLevel(ci,mi){const m=Story[ci].missions[mi],d=m.level||m,num=Story[ci].missions.slice(0,mi+1).filter(x=>x.kind!=="repair").length;
  return {id:"S-"+m.id,story:{ci,mi,id:m.id},logbook:m.logbook||null,storyLabel:`KAPITEL ${Story[ci].chapter} · ${m.kind==="repair"?"WERKSTATT":"MISSION "+num}`,layered:{cols:d.cols,rows:d.rows,layers:d.layers},title:m.title,description:m.description,hints:m.hints,sector:"Story",xp:0,
   cols:d.cols,rows:d.rows,layers:d.layers,sources:d.sources,targets:d.targets,walls:d.walls,fixed:d.fixed||[],valves:d.valves||[],checkpoints:d.checkpoints||[],inventory:{straight:d.inventory.straight||0,elbow:d.inventory.elbow||0,splitter:d.inventory.splitter||0,cross:d.inventory.cross||0,portal:2*(d.inventory.shaft||0)}}}
+// V2.34.0: Einstieg in die Etagen – Erklärung bei der ersten Story-Mission mit mehreren Etagen, Etagen-Tasten und
+// 3D-Knopf leuchten, bis zum ersten Mal die Etage gewechselt wurde (gespeichert als hint.layers im Story-Fortschritt)
+function storyTeach(){const l=currentLevel;return !!(l&&l.story&&l.layers>1&&!((storyLoad().hint||{}).layers))}
+function storyTaught(){if(!storyTeach())return;const s=storyLoad();s.hint={...(s.hint||{}),layers:1};storySave(s);document.querySelectorAll(".teach").forEach(e=>e.classList.remove("teach"))}
+function storyFirstLayered(ci,mi){for(let c=0;c<Story.length;c++)for(let i=0;i<Story[c].missions.length;i++){const m=Story[c].missions[i];if((m.layers||1)>1)return c===ci&&i===mi}return false}
+const STORY_LAYERS_SVG=`<svg class="story-teach-svg" viewBox="0 0 220 120" aria-hidden="true"><polygon points="110,62 200,84 110,106 20,84" fill="#0b1828" stroke="#2e5e80" stroke-width="2"/><polygon points="110,14 200,36 110,58 20,36" fill="#0b1828" stroke="#2e5e80" stroke-width="2"/><line x1="110" y1="84" x2="110" y2="36" stroke="#19e5ff" stroke-width="6" stroke-linecap="round"/><circle cx="110" cy="84" r="7" fill="#19e5ff"/><circle cx="110" cy="36" r="7" fill="#19e5ff"/><text x="204" y="40" fill="#a9bdd7" font-size="13" text-anchor="end">Etage 2</text><text x="204" y="104" fill="#a9bdd7" font-size="13" text-anchor="end">Etage 1</text><text x="20" y="64" fill="#19e5ff" font-size="13">Schacht</text></svg>`;
 function startStory(ci,mi){if(!Story[ci]||!Story[ci].missions[mi]||!storyOpen(ci,mi))return;const m=Story[ci].missions[mi];
  startLayered(storyLevel(ci,mi));
  openModal(m.title,m.before.text,`<button class="action-btn primary" data-modal-close>${m.kind==="repair"?"Reparatur beginnen":"Los geht’s"}</button>`);
- $("#modalKicker").textContent="FUNKSPRUCH · "+m.before.from.toUpperCase();}
+ $("#modalKicker").textContent="FUNKSPRUCH · "+m.before.from.toUpperCase();
+ if(storyFirstLayered(ci,mi))$("#modalExtra").innerHTML=`<div class="story-teach"><b>Neu: Etagen</b>${STORY_LAYERS_SVG}<p>Ab jetzt hat das Brett zwei Etagen übereinander. Mit den leuchtenden Tasten über dem Brett wechselst du die Etage, „3D“ zeigt beide auf einmal. Ein Schacht verbindet die Etagen an derselben Stelle.</p></div>`;}
 function storyWin(){if(view!=="game"||!LY()||!currentLevel.story)return;const {ci,mi,id}=currentLevel.story,m=Story[ci].missions[mi];
  const stars=Math.max(1,3-(hintsUsed?1:0)-(failedTests>3?1:0)),s=storyLoad();s.done[id]=Math.max(s.done[id]||0,stars);storySave(s);
  const nmi=mi+1<Story[ci].missions.length?[ci,mi+1]:ci+1<Story.length?[ci+1,0]:null;

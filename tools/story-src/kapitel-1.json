@@ -1,0 +1,594 @@
+{
+ "chapter": 1,
+ "title": "Der Sockel",
+ "intro": "Hydra liegt in einem engen Tal und kann nur noch in die Höhe wachsen. Du übernimmst die Leitwarte, während über dem Sockel Etage um Etage entsteht.",
+ "missions": [
+  {
+   "id": "S1",
+   "title": "Erster Anschluss",
+   "before": {
+    "from": "Mira Okafor · Schichtleitung",
+    "text": "Willkommen in der Leitwarte. Hydra wächst nur noch nach oben – aber zuerst braucht der Sockel Strom. Verbinde die Quelle mit der Senke."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Sauber. Der erste Block im Sockel ist am Netz."
+   },
+   "description": "Verbinde die Quelle mit ihrer Senke.",
+   "hints": [
+    "Der Strom fließt in Pfeilrichtung aus der Quelle und muss durch den Stutzen in die Senke.",
+    "Jeder Bogen ist eine Richtungsänderung – du hast drei.",
+    "Cyan läuft am linken Rand nach Süden, biegt nach Osten ab, geht am rechten Rand nach Süden und kommt von rechts in die Senke."
+   ],
+   "level": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 1,
+    "sources": [
+     {
+      "id": "A",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "out": 2,
+      "color": "#19e5ff"
+     }
+    ],
+    "targets": [
+     {
+      "id": "A",
+      "x": 2,
+      "y": 3,
+      "z": 0,
+      "entry": 1,
+      "color": "#19e5ff"
+     }
+    ],
+    "walls": [
+     {
+      "x": 3,
+      "y": 1,
+      "z": 0
+     }
+    ],
+    "inventory": {
+     "straight": 3,
+     "elbow": 3,
+     "shaft": 0
+    }
+   }
+  },
+  {
+   "id": "S2",
+   "title": "Zwei Stränge",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Im Sockel laufen zwei getrennte Netze. Zwei Farben dürfen sich kein Rohr teilen."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Beide Stränge stehen. Werkmeister Brandt meldet sich gleich aus der Baugrube."
+   },
+   "description": "Versorge beide Senken, ohne dass sich die Leitungen berühren.",
+   "hints": [
+    "Zwei Farben dürfen kein Rohr teilen.",
+    "Violett hat den kurzen Weg, Cyan den langen.",
+    "Cyan verlässt die Quelle nach Westen, macht einen Haken nach Süden und Osten, läuft am rechten Rand nach Norden und kommt von rechts in die Senke."
+   ],
+   "level": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 1,
+    "sources": [
+     {
+      "id": "A",
+      "x": 3,
+      "y": 1,
+      "z": 0,
+      "out": 3,
+      "color": "#19e5ff"
+     },
+     {
+      "id": "B",
+      "x": 1,
+      "y": 4,
+      "z": 0,
+      "out": 0,
+      "color": "#b28aff"
+     }
+    ],
+    "targets": [
+     {
+      "id": "A",
+      "x": 3,
+      "y": 0,
+      "z": 0,
+      "entry": 1,
+      "color": "#19e5ff"
+     },
+     {
+      "id": "B",
+      "x": 3,
+      "y": 4,
+      "z": 0,
+      "entry": 0,
+      "color": "#b28aff"
+     }
+    ],
+    "walls": [],
+    "inventory": {
+     "straight": 3,
+     "elbow": 6,
+     "shaft": 0
+    }
+   }
+  },
+  {
+   "id": "S3",
+   "title": "Baugrube",
+   "reward": "shaft",
+   "before": {
+    "from": "Werkmeister Brandt · Werkstatt",
+    "text": "Hier unten liegt Schrott von der alten Anlage. Leg du die Leitungen, ich sehe mich derweil um."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Fund in der Baugrube: ein alter Schacht, verbogen, aber zu retten. Daneben eine verrostete Plakette: „Hydra-Werk 1 – Zutritt verboten“. Nie davon gehört – bring den Schacht erst mal in die Werkstatt."
+   },
+   "logbook": {
+    "id": "L1",
+    "x": 2,
+    "y": 4,
+    "z": 0,
+    "title": "Bautagebuch, Hydra-Werk 1",
+    "from": "Dr. Thea Lorentz",
+    "text": "Das Werk versorgt das ganze Tal. Über Sektor null darf niemals gebaut werden: Das Werk braucht Raum zum Atmen."
+   },
+   "description": "Zwei Leitungen, wenig Platz am unteren Rand.",
+   "hints": [
+    "Am unteren Rand ist nur für eine Farbe Platz.",
+    "Cyan nimmt den langen Weg oben herum.",
+    "Violett schlängelt sich: von der Quelle nach Westen, kurz nach Norden, durch die Mitte nach Westen und wieder nach Süden in die Senke."
+   ],
+   "level": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 1,
+    "sources": [
+     {
+      "id": "A",
+      "x": 0,
+      "y": 3,
+      "z": 0,
+      "out": 0,
+      "color": "#19e5ff"
+     },
+     {
+      "id": "B",
+      "x": 4,
+      "y": 4,
+      "z": 0,
+      "out": 3,
+      "color": "#b28aff"
+     }
+    ],
+    "targets": [
+     {
+      "id": "A",
+      "x": 4,
+      "y": 2,
+      "z": 0,
+      "entry": 0,
+      "color": "#19e5ff"
+     },
+     {
+      "id": "B",
+      "x": 0,
+      "y": 4,
+      "z": 0,
+      "entry": 1,
+      "color": "#b28aff"
+     }
+    ],
+    "walls": [
+     {
+      "x": 2,
+      "y": 4,
+      "z": 0
+     }
+    ],
+    "inventory": {
+     "straight": 5,
+     "elbow": 6,
+     "shaft": 0
+    }
+   }
+  },
+  {
+   "id": "R1",
+   "kind": "repair",
+   "part": "shaft",
+   "title": "Schacht instandsetzen",
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Brett hat jetzt zwei Etagen. Dreh zuerst das untere Schachtende, dann tippe oben auf „Etage 2“ und dreh dort das obere Ende. Ein Bogen fehlt noch."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Schacht ist wieder dicht. Ab jetzt kannst du zwischen den Etagen verlegen."
+   },
+   "description": "Werkstatt: Dreh die Schachtenden richtig und schließ die Senke an.",
+   "hints": [
+    "Ein Schacht verbindet zwei Etagen an derselben Stelle. Jedes Ende hat einen eigenen Anschluss.",
+    "Das untere Ende muss zur Quelle zeigen.",
+    "Unten zeigt der Anschluss nach Westen, oben nach Osten. Dort lenkt ein Bogen den Strom nach Süden in die Senke."
+   ],
+   "level": {
+    "cols": 3,
+    "rows": 3,
+    "layers": 2,
+    "sources": [
+     {
+      "id": "A",
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "out": 1,
+      "color": "#19e5ff"
+     }
+    ],
+    "targets": [
+     {
+      "id": "A",
+      "x": 2,
+      "y": 2,
+      "z": 1,
+      "entry": 0,
+      "color": "#19e5ff"
+     }
+    ],
+    "walls": [
+     {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     {
+      "x": 2,
+      "y": 0,
+      "z": 0
+     },
+     {
+      "x": 0,
+      "y": 0,
+      "z": 1
+     },
+     {
+      "x": 0,
+      "y": 2,
+      "z": 1
+     }
+    ],
+    "inventory": {
+     "straight": 0,
+     "elbow": 1,
+     "shaft": 0
+    },
+    "fixed": [
+     {
+      "type": "shaft",
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "rotation": 3,
+      "link": {
+       "x": 1,
+       "y": 1,
+       "z": 1
+      }
+     },
+     {
+      "type": "shaft",
+      "x": 1,
+      "y": 1,
+      "z": 1,
+      "rotation": 1,
+      "link": {
+       "x": 1,
+       "y": 1,
+       "z": 0
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "S4",
+   "title": "Erstes Obergeschoss",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Das erste Obergeschoss steht. Die Senke liegt oben – führe den Strom per Schacht hinauf."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Strom im Obergeschoss. Die ersten Bewohner ziehen ein."
+   },
+   "description": "Die Senke liegt eine Etage höher.",
+   "hints": [
+    "Über dem Brett wählst du die Etage, die du bearbeitest. Der Knopf neben der Rastergröße zeigt beide Etagen übereinander.",
+    "Der Schacht steht am oberen Rand.",
+    "Cyan läuft nach Norden, versetzt sich mit zwei Bögen um eine Spalte nach rechts und steigt am oberen Rand auf. Oben zeigt der Anschluss nach Westen zur Senke."
+   ],
+   "level": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "sources": [
+     {
+      "id": "A",
+      "x": 1,
+      "y": 4,
+      "z": 0,
+      "out": 0,
+      "color": "#19e5ff"
+     }
+    ],
+    "targets": [
+     {
+      "id": "A",
+      "x": 1,
+      "y": 0,
+      "z": 1,
+      "entry": 1,
+      "color": "#19e5ff"
+     }
+    ],
+    "walls": [
+     {
+      "x": 2,
+      "y": 1,
+      "z": 1
+     },
+     {
+      "x": 1,
+      "y": 2,
+      "z": 0
+     }
+    ],
+    "inventory": {
+     "straight": 2,
+     "elbow": 2,
+     "shaft": 1
+    }
+   }
+  },
+  {
+   "id": "S5",
+   "title": "Hakenschlag",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Ein Schachtende darf in jede Richtung zeigen – auch quer zur Richtung, aus der der Strom kam. Nutz das."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Gut gesehen. Genau so sparen wir Platz."
+   },
+   "description": "Unten ist der Weg verstellt – oben geht es weiter.",
+   "hints": [
+    "Der obere Anschluss eines Schachts darf quer zur Ankunftsrichtung zeigen.",
+    "Unten brauchst du nur ein gerades Stück.",
+    "Cyan steigt nach zwei Feldern auf, läuft oben nach Osten und kommt mit einem Haken von unten in die Senke."
+   ],
+   "level": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "sources": [
+     {
+      "id": "A",
+      "x": 1,
+      "y": 3,
+      "z": 0,
+      "out": 0,
+      "color": "#19e5ff"
+     }
+    ],
+    "targets": [
+     {
+      "id": "A",
+      "x": 4,
+      "y": 1,
+      "z": 1,
+      "entry": 2,
+      "color": "#19e5ff"
+     }
+    ],
+    "walls": [
+     {
+      "x": 2,
+      "y": 2,
+      "z": 1
+     },
+     {
+      "x": 2,
+      "y": 2,
+      "z": 0
+     },
+     {
+      "x": 3,
+      "y": 1,
+      "z": 0
+     }
+    ],
+    "inventory": {
+     "straight": 2,
+     "elbow": 3,
+     "shaft": 1
+    }
+   }
+  },
+  {
+   "id": "S6",
+   "title": "Über Kreuz",
+   "before": {
+    "from": "Leitrechner HL-7",
+    "text": "SYSTEMMELDUNG: Zwei Netze kreuzen sich im Sockel. Empfehlung: eine Leitung eine Etage höher führen."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "HL-7 hatte recht. Diesmal."
+   },
+   "description": "Zwei Leitungen kreuzen sich – eine muss nach oben ausweichen.",
+   "hints": [
+    "Auf verschiedenen Etagen dürfen sich Leitungen kreuzen.",
+    "Cyan bleibt unten.",
+    "Violett steigt gleich hinter der Quelle auf, läuft oben nach Osten, biegt nach Süden und wieder nach Westen und kommt direkt neben der Senke herunter."
+   ],
+   "level": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "sources": [
+     {
+      "id": "A",
+      "x": 1,
+      "y": 4,
+      "z": 0,
+      "out": 1,
+      "color": "#19e5ff"
+     },
+     {
+      "id": "B",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "out": 1,
+      "color": "#b28aff"
+     }
+    ],
+    "targets": [
+     {
+      "id": "A",
+      "x": 3,
+      "y": 0,
+      "z": 0,
+      "entry": 2,
+      "color": "#19e5ff"
+     },
+     {
+      "id": "B",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "entry": 1,
+      "color": "#b28aff"
+     }
+    ],
+    "walls": [
+     {
+      "x": 1,
+      "y": 1,
+      "z": 0
+     },
+     {
+      "x": 3,
+      "y": 1,
+      "z": 1
+     },
+     {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     },
+     {
+      "x": 3,
+      "y": 2,
+      "z": 0
+     },
+     {
+      "x": 0,
+      "y": 0,
+      "z": 1
+     }
+    ],
+    "inventory": {
+     "straight": 3,
+     "elbow": 5,
+     "shaft": 2
+    }
+   }
+  },
+  {
+   "id": "S7",
+   "title": "Doppeldecker",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Zwei Etagen, zwei Netze, kaum Platz. Plan den Weg, bevor du baust."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Das Obergeschoss ist komplett. Morgen ist Richtfest."
+   },
+   "description": "Beide Netze müssen ins Obergeschoss, und unten ist kaum Platz.",
+   "hints": [
+    "Jede Farbe braucht genau einen Schacht.",
+    "Violett steigt nahe am linken Rand auf, Cyan direkt unter seiner Quelle."
+   ],
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     1
+    ],
+    "len": [
+     4,
+     7
+    ],
+    "seed": 277,
+    "tries": 60
+   }
+  },
+  {
+   "id": "S8",
+   "title": "Richtfest",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Richtfest! Das Obergeschoss steht. Zur Feier fließt der Strom in beide Richtungen: Cyan hinauf, Violett hinunter."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Der Sockel ist fertig. Als Nächstes kommt das Hochhausviertel – sobald die Bauleitung grünes Licht gibt."
+   },
+   "description": "Cyan muss hinauf, Violett hinunter.",
+   "hints": [
+    "Jede Farbe hat ihren eigenen Schacht. Die beiden liegen nicht übereinander.",
+    "Cyan läuft unten geradeaus bis an den Rand, bevor es aufsteigt. Violett steigt ab, sobald es um die Ecke ist."
+   ],
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "seed": 33,
+    "tries": 60
+   }
+  }
+ ]
+}

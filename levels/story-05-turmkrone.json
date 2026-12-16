@@ -110,8 +110,8 @@
    "description": "Führ beide Farben über die Etagen zu ihren Senken.",
    "hints": [
     "Zwei Farben dürfen kein Feld teilen, auch nicht verschiedene Enden desselben Schachts.",
-    "Cyan steigt aus dem Keller zwei Etagen hinauf, Violett will bis ganz nach oben.",
-    "Cyan: ein Feld nach Norden, durch den Schacht eine Etage hinauf, ein Feld nach Süden, durch den Schacht eine Etage hinauf, ein Feld nach Süden, ein Feld nach Westen, ein Feld nach Süden, ein Feld nach Westen in die Senke."
+    "Cyan steigt nur kurz eine Etage hinauf und kehrt in den Keller zurück. Violett steigt zweimal direkt hintereinander auf.",
+    "Cyan: ein Feld nach Westen, zwei Felder nach Norden, durch den Schacht eine Etage hinauf, ein Feld nach Westen, ein Feld nach Norden, durch den Schacht eine Etage hinab, zwei Felder nach Westen in die Senke."
    ],
    "cols": 5,
    "rows": 5,
@@ -119,18 +119,18 @@
    "sources": [
     {
      "id": "A",
-     "x": 2,
-     "y": 2,
+     "x": 4,
+     "y": 3,
      "z": 0,
-     "out": 0,
+     "out": 3,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 4,
+     "x": 1,
      "y": 4,
      "z": 1,
-     "out": 0,
+     "out": 3,
      "color": "#b28aff"
     }
    ],
@@ -138,35 +138,30 @@
     {
      "id": "A",
      "x": 0,
-     "y": 4,
-     "z": 2,
+     "y": 0,
+     "z": 0,
      "entry": 1,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 3,
-     "y": 3,
+     "x": 2,
+     "y": 1,
      "z": 3,
-     "entry": 0,
+     "entry": 1,
      "color": "#b28aff"
     }
    ],
    "walls": [
     {
-     "x": 3,
-     "y": 3,
-     "z": 1
-    },
-    {
-     "x": 4,
+     "x": 1,
      "y": 3,
      "z": 2
     },
     {
-     "x": 1,
-     "y": 3,
-     "z": 1
+     "x": 2,
+     "y": 2,
+     "z": 2
     },
     {
      "x": 3,
@@ -174,24 +169,79 @@
      "z": 2
     },
     {
+     "x": 1,
+     "y": 2,
+     "z": 2
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 2
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 2
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0
+    },
+    {
      "x": 3,
      "y": 2,
      "z": 1
     },
     {
-     "x": 4,
-     "y": 2,
+     "x": 2,
+     "y": 3,
+     "z": 3
+    },
+    {
+     "x": 2,
+     "y": 4,
      "z": 2
     },
     {
-     "x": 4,
-     "y": 2,
-     "z": 3
+     "x": 3,
+     "y": 0,
+     "z": 1
     }
    ],
    "inventory": {
-    "straight": 3,
-    "elbow": 5,
+    "straight": 5,
+    "elbow": 4,
     "shaft": 4
    }
   },

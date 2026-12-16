@@ -431,3 +431,12 @@ details.story-chapter.locked>summary b{opacity:.6}
 .story-choice b{color:#f4f8ff}
 .story-end .action-btn{width:100%;min-height:44px}
 button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+/* Story: Einstieg in die Etagen (V2.34.0) */
+.story-teach{margin-top:10px;padding:10px 12px;border-radius:12px;background:#0b1828;border:1px solid #19e5ff}
+.story-teach b{display:block;color:#19e5ff;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.story-teach-svg{display:block;width:100%;max-width:240px;height:auto;margin:6px auto}
+.story-teach p{margin:0;color:#d5e2f2;font-size:13px;line-height:1.4}
+@keyframes lyTeach{0%,100%{box-shadow:0 0 0 0 rgba(25,229,255,0)}50%{box-shadow:0 0 0 3px rgba(25,229,255,.55),0 0 18px rgba(25,229,255,.45)}}
+.ly-tabs.teach .ly-tab:not(.on),.ly-3d.teach{animation:lyTeach 1.6s ease-in-out infinite;border-color:#19e5ff}
+@media (prefers-reduced-motion:reduce){.ly-tabs.teach .ly-tab:not(.on),.ly-3d.teach{animation:none;box-shadow:0 0 0 2px #19e5ff}}
+.reduce-motion .ly-tabs.teach .ly-tab:not(.on),.reduce-motion .ly-3d.teach{animation:none;box-shadow:0 0 0 2px #19e5ff}

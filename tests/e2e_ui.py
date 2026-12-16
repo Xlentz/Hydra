@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.33.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.34.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -359,6 +359,16 @@ with sync_playwright() as p:
     tabs=pg.eval_on_selector_all('#layerTabs .ly-tab b','e=>e.map(b=>[b.textContent,b.getClientRects().length===1&&b.scrollWidth<=b.clientWidth+1])')
     check('Story Kapitel 5: vier Ebenen-Tasten ohne Umbruch',pg.inner_text('.gs-kicker').strip().startswith('KAPITEL 5 · MISSION 1') and len(tabs)==4 and all(t[1] for t in tabs),tabs)
     check('Story Kapitel 5: kein Scrollen',pg.evaluate('document.documentElement.scrollHeight<=innerHeight+1'))
+    # V2.34.0: Einstieg in die Etagen – Erklärung bei der ersten Mission mit zwei Etagen, Tasten leuchten bis zum ersten Wechsel
+    pg.evaluate("localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:{S1:3,S2:3,S3:3}}))");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
+    pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show')
+    check('Etagen: Erklärung „Neu: Etagen“ bei der ersten Mission mit zwei Etagen',pg.query_selector('#modalExtra .story-teach svg') is not None and 'NEU: ETAGEN' in pg.inner_text('#modalExtra').upper())
+    pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(150)
+    t1=pg.evaluate("[!!document.querySelector('#layerTabs.teach'),!!document.querySelector('#ly3d.teach')]")
+    pg.click('#layerTabs [data-layer="1"]');pg.wait_for_timeout(150)
+    t2=pg.evaluate("[!!document.querySelector('.teach'),JSON.parse(localStorage.getItem('hydra-logic-story-proto')).hint]")
+    check('Etagen: Tasten und 3D leuchten bis zum ersten Wechsel, danach gemerkt',t1==[True,True] and t2==[False,{'layers':1}],(t1,t2))
+    check('Etagen: kein Scrollen mit Erklärung',pg.evaluate('document.documentElement.scrollHeight<=innerHeight+1'))
     # V2.33.0: Logbuch – Wand mit Kerbe in „Baugrube“ (S3) antippen
     pg.evaluate("localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:{S1:3,S2:3}}))");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
     pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(150)

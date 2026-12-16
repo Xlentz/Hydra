@@ -57,7 +57,7 @@
      5,
      8
     ],
-    "seed": 31,
+    "seed": 1,
     "tries": 60
    },
    "before": {
@@ -71,7 +71,7 @@
    "description": "Führ beide Farben über die Etagen zu ihren Senken.",
    "hints": [
     "Zwei Farben dürfen kein Feld teilen, auch nicht verschiedene Enden desselben Schachts.",
-    "Cyan steigt aus dem Keller zwei Etagen hinauf, Violett will bis ganz nach oben."
+    "Cyan steigt nur kurz eine Etage hinauf und kehrt in den Keller zurück. Violett steigt zweimal direkt hintereinander auf."
    ]
   },
   {

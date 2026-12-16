@@ -425,8 +425,8 @@
    "description": "Versorge den Hochhausblock. Beide Farben wechseln zweimal die Etage.",
    "hints": [
     "Wände im Erdgeschoss zwingen beide Farben ins Obergeschoss.",
-    "Cyan bleibt am linken Rand des Bretts. Violett macht im Erdgeschoss einen kurzen Abstecher nach Osten.",
-    "Cyan: ein Feld nach Norden, durch den Schacht eine Etage hinauf, drei Felder nach Süden, durch den Schacht eine Etage hinab, zwei Felder nach Süden, zwei Felder nach Osten, ein Feld nach Norden in die Senke."
+    "Violett springt kurz ins Obergeschoss und gleich wieder hinunter. Cyan läuft oben in einem Bogen nach Norden und Osten.",
+    "Cyan: ein Feld nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Westen, zwei Felder nach Norden, zwei Felder nach Osten, ein Feld nach Süden, durch den Schacht eine Etage hinab, ein Feld nach Osten in die Senke."
    ],
    "cols": 6,
    "rows": 6,
@@ -434,63 +434,58 @@
    "sources": [
     {
      "id": "A",
-     "x": 0,
-     "y": 1,
+     "x": 2,
+     "y": 3,
      "z": 0,
-     "out": 0,
+     "out": 1,
      "color": "#19e5ff"
     },
     {
      "id": "B",
      "x": 2,
-     "y": 0,
-     "z": 1,
-     "out": 3,
+     "y": 4,
+     "z": 0,
+     "out": 1,
      "color": "#b28aff"
     }
    ],
    "targets": [
     {
      "id": "A",
-     "x": 2,
-     "y": 4,
+     "x": 5,
+     "y": 2,
      "z": 0,
-     "entry": 2,
+     "entry": 3,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 4,
-     "y": 3,
-     "z": 1,
-     "entry": 1,
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "entry": 2,
      "color": "#b28aff"
     }
    ],
    "walls": [
     {
      "x": 2,
-     "y": 2,
+     "y": 4,
      "z": 1
     },
     {
-     "x": 5,
-     "y": 3,
+     "x": 4,
+     "y": 1,
      "z": 0
     },
     {
      "x": 4,
-     "y": 2,
-     "z": 0
-    },
-    {
-     "x": 2,
-     "y": 3,
+     "y": 0,
      "z": 1
     },
     {
-     "x": 0,
-     "y": 4,
+     "x": 4,
+     "y": 3,
      "z": 1
     },
     {
@@ -500,28 +495,23 @@
     },
     {
      "x": 4,
-     "y": 1,
-     "z": 1
-    },
-    {
-     "x": 5,
-     "y": 1,
-     "z": 1
-    },
-    {
-     "x": 5,
-     "y": 2,
+     "y": 3,
      "z": 0
     },
     {
-     "x": 0,
+     "x": 3,
+     "y": 5,
+     "z": 1
+    },
+    {
+     "x": 3,
      "y": 2,
-     "z": 0
+     "z": 1
     }
    ],
    "inventory": {
     "straight": 7,
-    "elbow": 5,
+    "elbow": 4,
     "shaft": 4
    }
   },
@@ -667,7 +657,7 @@
    "description": "Cyan versorgt mit einem Splitter zwei Türme. Violett braucht einen Umweg.",
    "hints": [
     "Der Splitter muss so liegen, dass beide Ausgänge freie Wege zu einer Senke haben.",
-    "Cyan teilt den Strom erst im Erdgeschoss. Violett läuft oben in einem Bogen um die eigene Quelle.",
+    "Cyan teilt den Strom gleich im Obergeschoss, ein Ast steigt hinab. Violett steigt sofort ab und läuft unten am Rand entlang.",
     "Cyan: ein Feld nach Westen, über einen Bogen nach Norden in den Schacht hinab, unten in den Splitter. Geradeaus geht es nach Norden zur einen Senke, nach links nach Westen zur anderen."
    ],
    "cols": 6,
@@ -676,82 +666,77 @@
    "sources": [
     {
      "id": "A",
-     "x": 5,
+     "x": 1,
      "y": 5,
      "z": 1,
-     "out": 3,
+     "out": 1,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 1,
-     "y": 2,
+     "x": 4,
+     "y": 3,
      "z": 1,
-     "out": 3,
+     "out": 1,
      "color": "#b28aff"
     }
    ],
    "targets": [
     {
      "id": "A",
-     "x": 4,
-     "y": 0,
+     "x": 5,
+     "y": 4,
      "z": 0,
-     "entry": 2,
+     "entry": 3,
      "color": "#19e5ff"
     },
     {
      "id": "A",
-     "x": 1,
-     "y": 3,
-     "z": 0,
-     "entry": 1,
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "entry": 2,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 1,
-     "y": 0,
+     "x": 2,
+     "y": 1,
      "z": 0,
-     "entry": 2,
+     "entry": 1,
      "color": "#b28aff"
     }
    ],
    "walls": [
     {
-     "x": 2,
-     "y": 0,
+     "x": 4,
+     "y": 4,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 5,
+     "y": 1,
      "z": 1
     },
     {
      "x": 4,
-     "y": 5,
-     "z": 0
-    },
-    {
-     "x": 0,
      "y": 1,
-     "z": 0
-    },
-    {
-     "x": 2,
-     "y": 1,
-     "z": 1
-    },
-    {
-     "x": 1,
-     "y": 1,
-     "z": 1
-    },
-    {
-     "x": 0,
-     "y": 2,
      "z": 0
     }
    ],
    "inventory": {
     "straight": 6,
-    "elbow": 5,
+    "elbow": 4,
     "shaft": 2,
     "splitter": 1
    }

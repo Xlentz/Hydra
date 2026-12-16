@@ -1,0 +1,17 @@
+Testprotokoll Hydra-Logic V2.34.0 (Build 8e109389f5), 16.12.2026
+Umgebung: Linux-Container, Node, Chromium (Playwright), Viewport 390 x 844. Kein echtes iPhone.
+
+npm test ......................................... bestanden (Levelcheck 256 Level, 0 Fehler, 1 Warnung Level 16; Story 46 Missionen)
+storybuild --check (alle 6 Kapitel) .............. bestanden
+story-play Kapitel 1, 2, 5 (geänderte Kapitel) ... bestanden: alle Missionen und Werkstatt per Antippen gelöst,
+                                                   kein Scrollen, keine Konsolenfehler, Spielstand der Einsätze unverändert
+e2e_ui index.html ................................ 113 PASS, 1 FAIL im ersten Lauf:
+   "Etagen: Erklärung „Neu: Etagen“" – Testfehler, nicht App-Fehler: Überschrift wird per CSS in Großbuchstaben
+   angezeigt, inner_text liefert "NEU: ETAGEN". Test auf Groß-/Kleinschreibung unabhängig geändert, Einzelprüfung
+   danach bestanden. Vollständiger Lauf erneut: GitHub Actions.
+Screenshots angesehen: Erklärung „Neu: Etagen“ (R1), leuchtende Etagen-Tasten, S8 „Richtfest“ (2 Etagen), K2.
+
+Suchaufwand des Lösers (vorher -> nachher): S7 141.809 -> 18.174; S8 517.085 (3 Etagen) -> 30.673 (2 Etagen);
+H6 1.963.550 -> 456.680; H8 6.027.915 -> 841.699; K2 14.629.631 -> 335.942. Alle mit genau einer Lösung.
+
+Nicht geprüft: echtes iPhone; gefühlte Schwierigkeit; Einzeldatei-Browser-Test lokal (läuft in GitHub Actions).
