@@ -1,0 +1,384 @@
+{
+ "chapter": 5,
+ "title": "Turmkrone",
+ "intro": "Auf den höchsten Türmen entsteht die Krone der Stadt: vier Etagen übereinander. Hier laufen alle Leitungen zusammen – und hier hat der Leitrechner HL-7 zuletzt eigenmächtig umgebaut.",
+ "missions": [
+  {
+   "id": "K1",
+   "title": "Vierte Etage",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 4,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     3,
+     3
+    ],
+    "len": [
+     4,
+     7
+    ],
+    "seed": 30,
+    "tries": 60
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Die Krone hat jetzt vier Etagen. Die Quelle sitzt ganz oben, die Senke im untersten Stock. Bring den Strom Etage für Etage hinab."
+   },
+   "after": {
+    "from": "Leitrechner HL-7",
+    "text": "Vier Etagen verbunden. Höhenunterschied innerhalb der Norm."
+   },
+   "description": "Führ Cyan von der obersten bis in die unterste Etage.",
+   "hints": [
+    "Jeder Schacht führt nur eine Etage weit. Für vier Etagen brauchst du drei Schächte übereinander oder versetzt.",
+    "Auf jeder Etage liegen Ein- und Austritt nah beieinander; die Wände lassen nur kurze Wege zu."
+   ]
+  },
+  {
+   "id": "K2",
+   "title": "Aufzugsschacht",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 4,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     2,
+     3
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "seed": 31,
+    "tries": 60
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Zwei Leitungen, vier Etagen, ein enger Turm. Cyan beginnt im Keller, Violett weiter oben. Lass sie sich nicht in die Quere kommen."
+   },
+   "after": {
+    "from": "Leitrechner HL-7",
+    "text": "Beide Stränge stabil. Hinweis: Ich hätte es effizienter gelöst."
+   },
+   "description": "Führ beide Farben über die Etagen zu ihren Senken.",
+   "hints": [
+    "Zwei Farben dürfen kein Feld teilen, auch nicht verschiedene Enden desselben Schachts.",
+    "Cyan steigt aus dem Keller zwei Etagen hinauf, Violett will bis ganz nach oben."
+   ]
+  },
+  {
+   "id": "K3",
+   "title": "Antennenmast",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 4,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     3,
+     4
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "seed": 16,
+    "tries": 60
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Der Antennenmast versorgt zwei Etagen zugleich. Ein Splitter teilt den Strom – aber erst, wenn er tief genug unten angekommen ist."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Splitter hält, auch vier Etagen tief. Gute Arbeit."
+   },
+   "description": "Teile Cyan mit dem Splitter und versorge beide Senken.",
+   "hints": [
+    "Ein Splitter teilt den Strom geradeaus und nach links. Das gilt auf jeder Etage gleich.",
+    "Der Strom fällt von ganz oben. Ein Ast bleibt in der zweiten Etage von unten, der andere steigt noch tiefer."
+   ],
+   "hint3": "Cyan: ein Feld nach Osten, durch den Schacht hinab, ein Feld nach Süden, durch den Schacht hinab, eine Gerade nach Norden in den Splitter. Ein Ast biegt nach Osten und läuft über eine Gerade in die Senke; der andere geht nach Westen durch den Schacht hinab und biegt nach Osten in die Senke."
+  },
+  {
+   "id": "K4",
+   "title": "Ringleitung",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "checkpoints": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "seed": 37,
+    "tries": 60
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Rund um die Krone läuft eine Ringleitung mit Messstellen. Die Leitungen kreuzen sich in der Mitte – und eine muss für ihre Messung einen Abstecher machen."
+   },
+   "after": {
+    "from": "Leitrechner HL-7",
+    "text": "Messwerte erfasst. Kreuzung ohne Übersprechen."
+   },
+   "description": "Führ beide Farben über ihre Messpunkte; nutze die Kreuzung.",
+   "hints": [
+    "Eine Kreuzung trägt zwei Leitungen, eine längs und eine quer. Ein Messpunkt muss von seiner Farbe durchlaufen werden.",
+    "Eine Leitung macht für ihren Messpunkt einen Abstecher in die unterste Etage und kommt wieder herauf."
+   ]
+  },
+  {
+   "id": "K7",
+   "title": "Kreuzgang",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 4,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     2,
+     3
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     7
+    ],
+    "seed": 11,
+    "tries": 60
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Beide Leitungen beginnen im untersten Stock und kreuzen sich sofort. Danach müssen sie getrennt nach oben."
+   },
+   "after": {
+    "from": "Leitrechner HL-7",
+    "text": "Höhe erreicht. Die Krone ist fast versorgt."
+   },
+   "description": "Kreuze beide Farben und führ sie über vier Etagen zu ihren Senken.",
+   "hints": [
+    "Eine Kreuzung trägt zwei Leitungen, eine längs und eine quer. Jeder Schacht reicht genau eine Etage weit.",
+    "Cyan läuft quer, Violett längs durch die Kreuzung. Violett muss bis ganz nach oben."
+   ]
+  },
+  {
+   "id": "K5",
+   "title": "Sicherungskasten",
+   "reward": "core",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "valves": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "seed": 24,
+    "tries": 60
+   },
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Hinter dem Sicherungskasten summt etwas, das nicht in meinen Plänen steht. Leg die Leitungen frei, dann sehe ich nach."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Da ist er: ein Steuerkern von HL-7, angeschmort. Der Rechner hat das Netz an sich vorbei verdrahtet. Ab in die Werkstatt damit."
+   },
+   "description": "Teile beide Farben und führ jede durch ihr Ventil.",
+   "hints": [
+    "Ventile sind fest eingebaut: nur ihre Farbe, nur in Pfeilrichtung, und die Leitung muss hindurch.",
+    "Beide Farben teilen sich in einem Splitter. Das Ventil von Violett liegt in der untersten Etage."
+   ],
+   "hint3": "Cyan: ein Bogen nach Norden, durch sein Ventil, eine Gerade, durch den Schacht eine Etage hinab in den Splitter. Ein Ast läuft über eine Gerade nach Süden in die Senke; der andere geht nach Osten und biegt nach Süden in die zweite Senke."
+  },
+  {
+   "id": "R5",
+   "kind": "repair",
+   "part": "core",
+   "title": "Steuerkern instandsetzen",
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Im Steuerkern stecken ein Splitter und eine Kreuzung, beide verdreht. Richte den Splitter aus und verbinde alles, dann wissen wir, was HL-7 vorhatte."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Kern läuft wieder – und zeigt den Weg ins Rechenzentrum unter der Krone. Dort sitzt HL-7. Wir gehen hinein."
+   },
+   "description": "Werkstatt: Richte den Splitter aus, führ Cyan durch die Kreuzung und Violett quer darunter hindurch.",
+   "hints": [
+    "Splitter und Kreuzung sind fest eingebaut. Den Splitter kannst du drehen, die Kreuzung nicht.",
+    "Cyan kommt von Westen in den Splitter: Ein Ast führt nach Norden, der andere geradeaus durch die Kreuzung.",
+    "Cyan: nach Norden ein Bogen nach Westen in die obere Senke; nach Osten durch die Kreuzung und mit einem Bogen nach Süden in die rechte Senke. Violett: durch die Kreuzung nach Süden, eine Gerade, ein Bogen nach Westen, eine Gerade in die Senke."
+   ],
+   "level": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 1,
+    "sources": [
+     {
+      "id": "A",
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "out": 1,
+      "color": "#19e5ff"
+     },
+     {
+      "id": "B",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "out": 2,
+      "color": "#b28aff"
+     }
+    ],
+    "targets": [
+     {
+      "id": "A",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "entry": 1,
+      "color": "#19e5ff"
+     },
+     {
+      "id": "A",
+      "x": 3,
+      "y": 2,
+      "z": 0,
+      "entry": 0,
+      "color": "#19e5ff"
+     },
+     {
+      "id": "B",
+      "x": 0,
+      "y": 3,
+      "z": 0,
+      "entry": 1,
+      "color": "#b28aff"
+     }
+    ],
+    "walls": [],
+    "fixed": [
+     {
+      "type": "splitter",
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "rotation": 2
+     },
+     {
+      "type": "cross",
+      "x": 2,
+      "y": 1,
+      "z": 0,
+      "rotation": 0
+     }
+    ],
+    "inventory": {
+     "straight": 2,
+     "elbow": 3,
+     "shaft": 0
+    }
+   }
+  },
+  {
+   "id": "K6",
+   "title": "Turmkrone",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 4,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     2,
+     3
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "valves": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     7
+    ],
+    "seed": 1,
+    "tries": 60
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Mit dem reparierten Kern schließen wir die Krone selbst an. Vier Etagen, zwei Farben, Splitter und Ventile. Danach geht es zu HL-7."
+   },
+   "after": {
+    "from": "Leitrechner HL-7",
+    "text": "Krone versorgt. Zugriff auf das Rechenzentrum … wird geprüft."
+   },
+   "description": "Versorge alle Senken über vier Etagen; jede Farbe muss durch ihr Ventil.",
+   "hints": [
+    "Splitter, Ventile und Schächte funktionieren auf jeder Etage gleich. Plane erst die Etagenwechsel, dann die Wege.",
+    "Cyan kommt von ganz oben und teilt sich erst weit unten. Violett teilt sich in der untersten Etage."
+   ],
+   "hint3": "Cyan: durch den Schacht eine Etage hinab, durch sein Ventil nach Westen in den Splitter. Ein Ast führt geradeaus in den Schacht eine Etage hinab und nach Osten in die Senke; der andere biegt nach Süden und mit einem Bogen nach Westen in die Senke."
+  }
+ ]
+}

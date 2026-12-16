@@ -491,6 +491,288 @@
    ]
   },
   {
+   "id": "B6",
+   "title": "Brückenwaage",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Auf der Brückenwaage kreuzen sich zwei Leitungen, und jede muss durch ihr Ventil. Die Waage liegt in der oberen Etage."
+   },
+   "after": {
+    "from": "Leitrechner HL-7",
+    "text": "Durchfluss gewogen. Richtung korrekt."
+   },
+   "description": "Führ beide Farben durch ihre Ventile; nutze die Kreuzung.",
+   "hints": [
+    "Eine Kreuzung trägt zwei Leitungen, eine längs und eine quer. Ventile lassen nur ihre Farbe durch, nur in Pfeilrichtung.",
+    "In der oberen Etage läuft Cyan längs durch sein Ventil und die Kreuzung, Violett quer hindurch.",
+    "Cyan: ein Feld nach Osten, durch den Schacht eine Etage hinauf, drei Felder nach Süden, ein Feld nach Osten, durch den Schacht eine Etage hinab, zwei Felder nach Norden, ein Feld nach Osten, ein Feld nach Norden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 3,
+     "z": 1,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 4,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 2,
+    "elbow": 5,
+    "shaft": 3,
+    "cross": 1
+   },
+   "valves": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 2,
+     "z": 1,
+     "dir": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "dir": 0,
+     "color": "#b28aff"
+    }
+   ]
+  },
+  {
+   "id": "B7",
+   "title": "Messbrücke",
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Eine Leitung, drei Etagen, ein Messpunkt – und erst danach wird geteilt. Auf die Reihenfolge kommt es an."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Erst gemessen, dann geteilt. Genau so."
+   },
+   "description": "Führ Cyan über den Messpunkt und versorge danach beide Senken.",
+   "hints": [
+    "Ein Messpunkt muss von seiner Farbe durchlaufen werden. Liegt er vor dem Splitter, zählt er für beide Äste.",
+    "Cyan fällt aus der obersten Etage, läuft in der Mitte über den Messpunkt am Rand und teilt sich erst danach.",
+    "Cyan: ein Feld nach Osten, durch den Schacht eine Etage hinab, ein Feld nach Osten, ein Feld nach Süden, zwei Felder nach Westen in den Splitter. Ein Ast: ein Feld nach Westen, ein Feld nach Norden in die Senke; der andere: ein Feld nach Süden, durch den Schacht eine Etage hinab, ein Feld nach Süden, ein Feld nach Osten in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 1,
+     "z": 2,
+     "out": 1,
+     "color": "#19e5ff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 1,
+     "z": 1,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "A",
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "entry": 3,
+     "color": "#19e5ff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 4,
+     "y": 1,
+     "z": 2
+    }
+   ],
+   "inventory": {
+    "straight": 1,
+    "elbow": 4,
+    "shaft": 2,
+    "splitter": 1
+   },
+   "checkpoints": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 1,
+     "z": 1,
+     "color": "#19e5ff"
+    }
+   ]
+  },
+  {
+   "id": "B8",
+   "title": "Doppelkontrolle",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Zwei Ventile, zwei Messpunkte, drei Etagen. Die Brückenaufsicht nimmt es heute genau."
+   },
+   "after": {
+    "from": "Leitrechner HL-7",
+    "text": "Alle Prüfungen bestanden. Weiter."
+   },
+   "description": "Führ jede Farbe durch ihr Ventil und über ihren Messpunkt.",
+   "hints": [
+    "Ventile und Messpunkte sind Pflicht. Plane die Wege so, dass jede Farbe beide erreicht.",
+    "Cyan steigt aus der untersten bis in die oberste Etage; dort oben liegen beide Messpunkte an den Rändern.",
+    "Cyan: ein Feld nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Süden, ein Feld nach Westen, ein Feld nach Norden, drei Felder nach Westen in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 3,
+     "z": 2,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 2,
+     "z": 2,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 0,
+     "z": 1,
+     "entry": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 2
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 7,
+    "shaft": 3
+   },
+   "valves": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 2,
+     "z": 2,
+     "dir": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 4,
+     "z": 1,
+     "dir": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 3,
+     "z": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 3,
+     "z": 2,
+     "color": "#b28aff"
+    }
+   ]
+  },
+  {
    "id": "B5",
    "title": "Schleuse",
    "before": {

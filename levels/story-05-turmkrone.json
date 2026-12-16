@@ -374,6 +374,91 @@
    ]
   },
   {
+   "id": "K7",
+   "title": "Kreuzgang",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Beide Leitungen beginnen im untersten Stock und kreuzen sich sofort. Danach müssen sie getrennt nach oben."
+   },
+   "after": {
+    "from": "Leitrechner HL-7",
+    "text": "Höhe erreicht. Die Krone ist fast versorgt."
+   },
+   "description": "Kreuze beide Farben und führ sie über vier Etagen zu ihren Senken.",
+   "hints": [
+    "Eine Kreuzung trägt zwei Leitungen, eine längs und eine quer. Jeder Schacht reicht genau eine Etage weit.",
+    "Cyan läuft quer, Violett längs durch die Kreuzung. Violett muss bis ganz nach oben.",
+    "Cyan: drei Felder nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Osten, durch den Schacht eine Etage hinauf, drei Felder nach Westen, ein Feld nach Süden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 4,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "out": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 2,
+     "z": 2,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 4,
+     "z": 3,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 0,
+     "z": 2
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 1,
+    "shaft": 5,
+    "cross": 1
+   }
+  },
+  {
    "id": "K5",
    "title": "Sicherungskasten",
    "reward": "core",

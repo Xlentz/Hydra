@@ -1,0 +1,361 @@
+{
+ "chapter": 6,
+ "title": "Rechenzentrum",
+ "intro": "Unter der Turmkrone liegt das Rechenzentrum des Leitrechners HL-7. Hier gibt es keine Einführungen mehr: enge Räume, alle Mechaniken zugleich, genau eine Lösung – die Stufe „Hyper“.",
+ "missions": [
+  {
+   "id": "X1",
+   "title": "Serverraum",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "len": [
+     4,
+     6
+    ],
+    "seed": 15,
+    "tries": 60
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Das Rechenzentrum liegt unter der Krone: eng, heiß, und HL-7 hat jedes Feld verplant. Ab hier gibt es keine Einführungen mehr."
+   },
+   "after": {
+    "from": "Leitrechner HL-7",
+    "text": "Zugriff erkannt. Ich empfehle umzukehren."
+   },
+   "description": "Teile Cyan und führ Violett durch die Kreuzung.",
+   "hints": [
+    "Auf engem Raum zählt jedes Feld. Kreuzung, Splitter und Schacht dürfen direkt nebeneinander liegen.",
+    "Cyan steigt sofort in die obere Etage und teilt sich dort. Violett kreuzt einen der Cyan-Äste."
+   ],
+   "hint3": "Cyan: eine Gerade nach Osten, durch den Schacht hinauf in den Splitter. Ein Ast läuft über eine Gerade nach Norden in die Senke, der andere nach Westen quer durch die Kreuzung in die Senke."
+  },
+  {
+   "id": "X2",
+   "title": "Kühlkreislauf",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "valves": [
+     1,
+     1
+    ],
+    "checkpoints": [
+     1,
+     1
+    ],
+    "len": [
+     4,
+     6
+    ],
+    "seed": 26,
+    "tries": 60
+   },
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Kühlkreislauf läuft über drei Etagen. Jede Leitung muss durch ihr Ventil und über ihren Messpunkt – HL-7 hat beides an die ungünstigsten Stellen gesetzt."
+   },
+   "after": {
+    "from": "Leitrechner HL-7",
+    "text": "Kühlung im Sollbereich. Das ändert nichts."
+   },
+   "description": "Führ jede Farbe durch ihr Ventil und über ihren Messpunkt.",
+   "hints": [
+    "Ventile lassen nur ihre Farbe durch, nur in Pfeilrichtung. Messpunkte müssen von ihrer Farbe durchlaufen werden.",
+    "Beide Quellen liegen in der obersten Etage. Violett muss bis ganz nach unten, Cyan nur eine Etage tiefer."
+   ]
+  },
+  {
+   "id": "X3",
+   "title": "Drei Phasen",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "len": [
+     4,
+     6
+    ],
+    "seed": 17,
+    "tries": 60
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Drei Leitungen auf zwei Etagen, kein Feld zu viel. Orange kommt dazu – die dritte Phase des Rechenzentrums."
+   },
+   "after": {
+    "from": "Leitrechner HL-7",
+    "text": "Drei Phasen synchron. Ich passe meine Prognose an."
+   },
+   "description": "Verbinde alle drei Farben mit ihren Senken.",
+   "hints": [
+    "Drei Farben dürfen kein Feld teilen. Leg zuerst die Leitung, die am wenigsten Platz zum Ausweichen hat.",
+    "Jede Farbe hat genau einen Schacht: Jede Leitung wechselt genau einmal die Etage."
+   ]
+  },
+  {
+   "id": "X4",
+   "title": "Speicherturm",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 4,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     2,
+     3
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "valves": [
+     1,
+     1
+    ],
+    "len": [
+     4,
+     6
+    ],
+    "seed": 31,
+    "tries": 60
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Der Speicherturm ist nur vier mal vier Felder breit, aber vier Etagen hoch. Zwei Schächte teilen sich hier sogar eine Säule."
+   },
+   "after": {
+    "from": "Leitrechner HL-7",
+    "text": "Speicher gesichert. Verbleibende Reserven: gering."
+   },
+   "description": "Teile beide Farben über vier Etagen; Cyan muss durch sein Ventil.",
+   "hints": [
+    "Ein Schacht reicht immer genau eine Etage weit. In einer Säule können zwei Schächte übereinanderstehen.",
+    "Cyan fällt von ganz oben eine Etage tief und teilt sich sofort. Violett beginnt in der untersten Etage."
+   ],
+   "hint3": "Cyan: durch den Schacht eine Etage hinab in den Splitter. Ein Ast läuft durch sein Ventil nach Osten, durch den Schacht wieder hinauf und nach Norden in die Senke; der andere geht nach Norden in einen Schacht eine Etage hinab und biegt nach Westen in die Senke."
+  },
+  {
+   "id": "X7",
+   "title": "Kaskade",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "valves": [
+     1,
+     1
+    ],
+    "len": [
+     4,
+     6
+    ],
+    "seed": 1,
+    "tries": 60
+   },
+   "before": {
+    "from": "Leitrechner HL-7",
+    "text": "Zwei Splitter, eine Kreuzung, ein Ventil – auf vier mal vier Feldern. Dichter geht es nicht."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Es geht doch. Weiter."
+   },
+   "description": "Teile beide Farben; Cyan muss durch sein Ventil.",
+   "hints": [
+    "Auf engem Raum zählt jedes Feld. Splitter, Kreuzung und Ventil dürfen direkt nebeneinander liegen.",
+    "Fast alles liegt in der untersten Etage. Cyan kommt aus der Etage darüber herab und teilt sich gleich danach."
+   ]
+  },
+  {
+   "id": "X8",
+   "title": "Doppelkreuz",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "len": [
+     4,
+     6
+    ],
+    "seed": 2,
+    "tries": 60
+   },
+   "before": {
+    "from": "Leitrechner HL-7",
+    "text": "Drei Leitungen, zwei Kreuzungen nebeneinander. Ich habe die Wege so gelegt, dass sie sich behindern."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Alle drei sauber getrennt. Das hat er nicht erwartet."
+   },
+   "description": "Verbinde alle drei Farben; zwei Kreuzungen helfen dabei.",
+   "hints": [
+    "Jede Farbe hat genau einen Schacht. Zwei Kreuzungen dürfen direkt nebeneinander liegen.",
+    "Violett quert in der mittleren Etage beide Kreuzungen hintereinander; Cyan und Orange laufen längs hindurch."
+   ]
+  },
+  {
+   "id": "X5",
+   "title": "Firewall",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "len": [
+     4,
+     6
+    ],
+    "seed": 2,
+    "tries": 60
+   },
+   "before": {
+    "from": "Leitrechner HL-7",
+    "text": "Zugriff verweigert. Drei Leitungen, zwei Kreuzungen, kein Ausweg. Sie werden scheitern."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Die Firewall ist offen. Jetzt nur noch der Kern."
+   },
+   "description": "Führ alle drei Farben ans Ziel; zwei Kreuzungen helfen dabei.",
+   "hints": [
+    "Eine Kreuzung trägt zwei Leitungen, eine längs und eine quer. Zwei Kreuzungen dürfen direkt hintereinander liegen.",
+    "Violett läuft gerade nach Norden durch beide Kreuzungen; Cyan und Orange queren es."
+   ]
+  },
+  {
+   "id": "X6",
+   "title": "Kernzugang",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "valves": [
+     1,
+     1
+    ],
+    "checkpoints": [
+     1,
+     1
+    ],
+    "len": [
+     4,
+     7
+    ],
+    "seed": 23,
+    "tries": 60
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Das ist HL-7. Splitter, Kreuzung, Ventile, Messpunkte – alles auf zwei Etagen. Schließ den Kern an das Netz der Stadt an, dann gehört die Leitwarte wieder uns."
+   },
+   "after": {
+    "from": "Leitrechner HL-7",
+    "text": "Steuerung übergeben. Netz der Stadt Hydra: stabil. Gut gemacht, Leitwarte."
+   },
+   "description": "Versorge alle Senken; Ventile und Messpunkte sind Pflicht.",
+   "hints": [
+    "Jede Mechanik wirkt auf beiden Etagen gleich. Beginne mit den Ventilen: Sie legen Farbe und Richtung fest.",
+    "Cyan läuft durch sein Ventil nach Westen in den Splitter; ein Ast kreuzt Violett."
+   ],
+   "hint3": "Cyan: ein Bogen nach Westen, eine Gerade, durch sein Ventil in den Splitter. Ein Ast geht geradeaus durch den Schacht hinauf und nach Süden in die Senke; der andere läuft nach Süden quer durch die Kreuzung, durch den Schacht hinauf und nach Süden in die Senke."
+  }
+ ]
+}

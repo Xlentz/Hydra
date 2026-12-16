@@ -1,0 +1,82 @@
+// Erzeugt die Story-Kapitel levels/story-NN-*.json aus tools/story-src/kapitel-N.json (seit V2.32.0 im Repository).
+// Aufruf: node tools/storybuild.cjs [N ...]   (ohne Angabe: alle Kapitel mit Quelldatei)
+//         node tools/storybuild.cjs --check   (prüft, dass die Level-Dateien zu den Quellen passen)
+// Eine Mission mit „spec“ wird mit tools/layergen.cjs aus dem Seed erzeugt (genau eine Lösung), eine mit „level“
+// (Werkstatt) wird übernommen. Hinweis drei: von Hand („hint3“) oder aus dem Lösungsweg der Farbe Cyan, ohne Ziffern;
+// Splitter-Äste werden getrennt beschrieben.
+'use strict';
+const fs = require('fs'), path = require('path');
+global.window = global; require('../src/engine.js'); const E = window.HydraEngine;
+const { generate } = require('./layergen.cjs'); const { toPlacements } = require('./layersolve.cjs');
+const SRC = path.join(__dirname, 'story-src'), LV = path.join(__dirname, '..', 'levels');
+const NUM = ['', 'ein Feld', 'zwei Felder', 'drei Felder', 'vier Felder', 'fünf Felder', 'sechs Felder', 'sieben Felder', 'acht Felder'];
+const DIRW = ['Norden', 'Osten', 'Süden', 'Westen'], DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
+
+// Weg einer Farbe als Baum: von der Quelle über Rohre, Schächte und Splitter bis zu den Senken.
+function describe(L, route) {
+  const byIdx = new Map(); for (const p of route.path) if (!byIdx.has(p.index)) byIdx.set(p.index, p);
+  const idx = (x, y, z) => (z * L.rows + y) * L.cols + x;
+  const next = (p, d) => byIdx.get(idx(p.x + DX[d], p.y + DY[d], p.z));
+  const walk = (p, seen) => { // Teilstücke bis zur Senke oder zum nächsten Splitter
+    const parts = []; let cur = p, guard = 0;
+    while (cur && guard++ < 200) {
+      if (cur.kind === 'target') { parts.push({ t: 'end' }); break; }
+      if (cur.kind === 'shaft') { const ex = byIdx.get(cur.link); parts.push({ t: ex.z > cur.z ? 'up' : 'down' }); cur = ex; continue; }
+      if (cur.type === 'splitter' && cur.outputs) { parts.push({ t: 'split', branches: cur.outputs.map(d => { const w = walk(next(cur, d), seen);
+        if (w[0] && w[0].t === 'm' && w[0].d === d) w[0].n++; else w.unshift({ t: 'm', d, n: 1 }); return w; }) }); break; }
+      const d = cur.exit; if (d == null) break;
+      const last = parts[parts.length - 1];
+      if (last && last.t === 'm' && last.d === d) last.n++; else parts.push({ t: 'm', d, n: 1 });
+      cur = next(cur, d);
+    }
+    return parts;
+  };
+  const text = parts => {
+    const out = []; let end = '';
+    for (const s of parts) {
+      if (s.t === 'm') out.push(`${NUM[s.n] || s.n + ' Felder'} nach ${DIRW[s.d]}`);
+      else if (s.t === 'up') out.push('durch den Schacht eine Etage hinauf');
+      else if (s.t === 'down') out.push('durch den Schacht eine Etage hinab');
+      else if (s.t === 'end') end = ' in die Senke';
+      else if (s.t === 'split') { end = ` in den Splitter. Ein Ast: ${text(s.branches[0]) || 'direkt in die Senke'}; der andere: ${text(s.branches[1]) || 'direkt in die Senke'}`; }
+    }
+    return out.join(', ') + end;
+  };
+  const src = route.path[0];
+  return text(walk(src, new Set()));
+}
+
+function build(n) {
+  const T = JSON.parse(fs.readFileSync(path.join(SRC, `kapitel-${n}.json`), 'utf8'));
+  const out = { chapter: T.chapter || n, title: T.title, intro: T.intro, missions: [] };
+  for (const m of T.missions) {
+    let lv, h3;
+    if (m.spec) {
+      const r = generate(m.spec); if (!r || r.count !== 1) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein eindeutiges Level`);
+      lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));
+      if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt die Solver-Lösung ab`);
+      h3 = 'Cyan: ' + describe(lv, res.routes.find(x => x.id === 'A')).replace(/\.$/, '') + '.';
+    } else lv = m.level;
+    const { spec, level, hint3, ...rest } = m; const hints = [...m.hints];
+    if (hints.length === 2) hints.push(hint3 || h3);
+    if (hints.some(h => /\d/.test(h))) throw new Error(`Kapitel ${n} ${m.id}: Ziffer in einem Hinweis`);
+    out.missions.push({ ...rest, hints, cols: lv.cols, rows: lv.rows, layers: lv.layers, sources: lv.sources, targets: lv.targets, walls: lv.walls, inventory: lv.inventory,
+      ...(lv.fixed ? { fixed: lv.fixed } : {}), ...(lv.valves ? { valves: lv.valves } : {}), ...(lv.checkpoints ? { checkpoints: lv.checkpoints } : {}) });
+  }
+  return out;
+}
+const fileFor = (n, title) => { const ex = fs.readdirSync(LV).find(f => f.startsWith(`story-${String(n).padStart(2, '0')}-`));
+  return path.join(LV, ex || `story-${String(n).padStart(2, '0')}-${title.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-')}.json`); };
+module.exports = { build, describe };
+if (require.main === module) {
+  const args = process.argv.slice(2), check = args.includes('--check');
+  const ns = args.filter(a => /^\d+$/.test(a)).map(Number);
+  const all = fs.readdirSync(SRC).map(f => /^kapitel-(\d+)\.json$/.exec(f)).filter(Boolean).map(x => +x[1]).sort((a, b) => a - b);
+  let bad = 0;
+  for (const n of ns.length ? ns : all) {
+    const o = build(n), f = fileFor(n, o.title), txt = JSON.stringify(o, null, 1) + '\n';
+    if (check) { const same = fs.existsSync(f) && fs.readFileSync(f, 'utf8') === txt; if (!same) bad++; console.log(`${same ? 'OK ' : 'ABWEICHUNG'} ${path.basename(f)}`); }
+    else { fs.writeFileSync(f, txt); console.log(`geschrieben ${path.basename(f)} (${o.missions.length} Einträge)`); }
+  }
+  if (bad) process.exit(1);
+}

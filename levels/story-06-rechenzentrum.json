@@ -368,6 +368,188 @@
    ]
   },
   {
+   "id": "X7",
+   "title": "Kaskade",
+   "before": {
+    "from": "Leitrechner HL-7",
+    "text": "Zwei Splitter, eine Kreuzung, ein Ventil – auf vier mal vier Feldern. Dichter geht es nicht."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Es geht doch. Weiter."
+   },
+   "description": "Teile beide Farben; Cyan muss durch sein Ventil.",
+   "hints": [
+    "Auf engem Raum zählt jedes Feld. Splitter, Kreuzung und Ventil dürfen direkt nebeneinander liegen.",
+    "Fast alles liegt in der untersten Etage. Cyan kommt aus der Etage darüber herab und teilt sich gleich danach.",
+    "Cyan: ein Feld nach Osten, durch den Schacht eine Etage hinab, ein Feld nach Westen in den Splitter. Ein Ast: zwei Felder nach Westen, ein Feld nach Süden in die Senke; der andere: drei Felder nach Süden in die Senke."
+   ],
+   "cols": 4,
+   "rows": 4,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 0,
+     "z": 1,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "out": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "A",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 2,
+     "z": 2,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 1,
+    "elbow": 3,
+    "shaft": 3,
+    "splitter": 2,
+    "cross": 1
+   },
+   "valves": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "dir": 2,
+     "color": "#19e5ff"
+    }
+   ]
+  },
+  {
+   "id": "X8",
+   "title": "Doppelkreuz",
+   "before": {
+    "from": "Leitrechner HL-7",
+    "text": "Drei Leitungen, zwei Kreuzungen nebeneinander. Ich habe die Wege so gelegt, dass sie sich behindern."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Alle drei sauber getrennt. Das hat er nicht erwartet."
+   },
+   "description": "Verbinde alle drei Farben; zwei Kreuzungen helfen dabei.",
+   "hints": [
+    "Jede Farbe hat genau einen Schacht. Zwei Kreuzungen dürfen direkt nebeneinander liegen.",
+    "Violett quert in der mittleren Etage beide Kreuzungen hintereinander; Cyan und Orange laufen längs hindurch.",
+    "Cyan: zwei Felder nach Westen, zwei Felder nach Süden, durch den Schacht eine Etage hinauf, zwei Felder nach Norden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 4,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "out": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 0,
+     "z": 2,
+     "out": 3,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 2,
+     "y": 3,
+     "z": 1,
+     "out": 1,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 0,
+     "z": 1,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 0,
+     "z": 1,
+     "entry": 2,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 4,
+     "y": 0,
+     "z": 2,
+     "entry": 3,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 1,
+     "z": 2
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 4,
+    "shaft": 3,
+    "cross": 2
+   }
+  },
+  {
    "id": "X5",
    "title": "Firewall",
    "before": {

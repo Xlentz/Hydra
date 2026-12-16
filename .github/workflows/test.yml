@@ -21,6 +21,8 @@ jobs:
           node-version: 22
       - name: Tests, Levelcheck und Build-Aktualität
         run: npm test
+      - name: Story-Kapitel passen zu ihren Quellen (tools/story-src)
+        run: npm run storycheck
 
   # Browser-Tests (seit V2.18.0 in der CI): Oberfläche im iPhone-Format, Update-Ablauf der installierten App,
   # Lösen per Antippen. Die Veröffentlichung über GitHub Pages wartet nicht auf diesen Job.

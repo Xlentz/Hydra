@@ -76,8 +76,7 @@ das Energienetz, während Stockwerk um Stockwerk neue Bezirke entstehen. Jedes K
 
 Vorläufige Umsetzung im Prototyp (bis zur Entscheidung, Stand V2.31.0): Figuren und Rahmenhandlung wie in Abschnitt 1;
 Werkstatt als kleines Rätsel mit fest eingebautem Teil; Splitter, Kreuzung und Ventil werden per Werkstatt neu
-eingeführt, der Messpunkt ohne Werkstatt; 6 Kapitel mit 40 Missionen und 5 Werkstatt-Aufgaben (weniger als die
-geplanten etwa 55); Hyper nur als Finale (Kapitel 6), noch nicht als Stufe in der Missionsübersicht.
+eingeführt, der Messpunkt ohne Werkstatt; 6 Kapitel mit 46 Missionen und 5 Werkstatt-Aufgaben (seit V2.32.0; geplant waren etwa 55); Hyper nur als Finale (Kapitel 6), noch nicht als Stufe in der Missionsübersicht.
 
 ## 7. Stand des Prototyps
 Siehe `docs/changelog/` (ab V2.26.0): versteckter Prototyp unter `index.html?story`, mit eigenem, vom Spielstand
@@ -98,3 +97,6 @@ getrenntem Fortschritt.
   (6 Kapitel, 40 Missionen, 5 Werkstatt-Aufgaben).
   Offen (Entscheidung Projektinhaber): Einbindung in die App (Story-Eintrag auf dem Startbildschirm, Fortschritt im
   Spielstand mit Migration, XP), Hyper-Missionen zusätzlich als Stufe in der Missionsübersicht, Abschnitt 6.
+- V2.32.0: Kapitel 4–6 aufgefüllt (Brückenbezirk +3, Turmkrone +1, Rechenzentrum +2; jeweils vor der Abschlussmission
+  des Kapitels): 46 Missionen und 5 Werkstatt-Aufgaben. Quellen der Kapitel 2–6 jetzt im Repository
+  (`tools/story-src/`, Erzeugung mit `tools/storybuild.cjs`).

@@ -1,0 +1,415 @@
+{
+ "chapter": 4,
+ "title": "Brückenbezirk",
+ "intro": "Zwischen den Türmen spannen sich Brücken. Jede Leitung, die hier verläuft, wird überwacht: Messpunkte prüfen den Strom, später regeln Ventile die Richtung.",
+ "missions": [
+  {
+   "id": "B1",
+   "title": "Kontrollpunkt",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "checkpoints": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "seed": 10,
+    "tries": 60
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Auf den Brücken wird jede Leitung gemessen. Die Rauten sind Messpunkte: Die Leitung ihrer Farbe muss darüber laufen."
+   },
+   "after": {
+    "from": "Leitrechner HL-7",
+    "text": "Messwerte vollständig. Beide Stränge innerhalb der Toleranz."
+   },
+   "description": "Führ jede Farbe über ihren Messpunkt.",
+   "hints": [
+    "Ein Messpunkt ist ein freies Feld. Setz dort ein Rohr ein, durch das die Leitung seiner Farbe fließt.",
+    "Beide Messpunkte liegen am Rand des Bretts und zwingen die Leitungen zu Umwegen."
+   ]
+  },
+  {
+   "id": "B2",
+   "title": "Prüfstrecke",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 3,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     2,
+     2
+    ],
+    "checkpoints": [
+     2,
+     2
+    ],
+    "len": [
+     7,
+     10
+    ],
+    "seed": 3,
+    "tries": 60
+   },
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Eine Prüfstrecke über drei Etagen. Zwei Messpunkte, eine Leitung. Lass keinen aus."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Beide Messungen sauber. Die Strecke ist abgenommen."
+   },
+   "description": "Cyan muss über beide Messpunkte bis in die oberste Etage.",
+   "hints": [
+    "Die Reihenfolge der Messpunkte ergibt sich aus dem Weg: erst unten, dann im Mittelgeschoss.",
+    "Der erste Messpunkt liegt gleich neben der Quelle, der zweite gleich neben der Stelle, an der Cyan im Mittelgeschoss ankommt."
+   ]
+  },
+  {
+   "id": "B3",
+   "title": "Brückenkopf",
+   "reward": "valve",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "checkpoints": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     9
+    ],
+    "seed": 5,
+    "tries": 60
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Am Brückenkopf treffen alle drei Etagen zusammen. Brandt vermutet unter der Fahrbahn ein altes Ventil."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Da ist es: ein Ventil, festgerostet. Ich bekomme es wieder gängig. Komm in die Werkstatt."
+   },
+   "description": "Cyan bleibt unten, Violett kommt von oben ins Mittelgeschoss. Jede Farbe hat einen Messpunkt.",
+   "hints": [
+    "Cyan wechselt am Ostrand kurz ins Mittelgeschoss und gleich wieder zurück.",
+    "Cyan läuft über seinen Messpunkt am Südrand. Violett steigt hinab und biegt im Mittelgeschoss über seinen Messpunkt nach Osten."
+   ]
+  },
+  {
+   "id": "R4",
+   "kind": "repair",
+   "part": "valve",
+   "title": "Ventil prüfen",
+   "level": {
+    "cols": 4,
+    "rows": 3,
+    "layers": 1,
+    "sources": [
+     {
+      "id": "A",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "out": 2,
+      "color": "#19e5ff"
+     },
+     {
+      "id": "B",
+      "x": 3,
+      "y": 2,
+      "z": 0,
+      "out": 3,
+      "color": "#b28aff"
+     }
+    ],
+    "targets": [
+     {
+      "id": "A",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "entry": 2,
+      "color": "#19e5ff"
+     },
+     {
+      "id": "B",
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "entry": 1,
+      "color": "#b28aff"
+     }
+    ],
+    "walls": [],
+    "valves": [
+     {
+      "id": "A",
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "dir": 1,
+      "color": "#19e5ff"
+     }
+    ],
+    "inventory": {
+     "straight": 2,
+     "elbow": 2,
+     "shaft": 0
+    }
+   },
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Ventil ist wieder gängig. Es lässt nur Cyan durch, und nur in Pfeilrichtung. Prüf es unter Last."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Dicht in der Sperrrichtung, offen in Pfeilrichtung. So soll ein Ventil sein. Ab jetzt baue ich sie in die Brücken ein."
+   },
+   "description": "Werkstatt: Führ Cyan durch das Ventil und Violett daran vorbei.",
+   "hints": [
+    "Ein Ventil ist fest eingebaut. Nur die Leitung seiner Farbe darf hindurch, nur in Pfeilrichtung, und sie muss hindurch.",
+    "Cyan biegt unter der Quelle nach Osten ins Ventil."
+   ],
+   "hint3": "Cyan: ein Bogen nach Osten, durch das Ventil, ein Bogen nach Norden in die Senke. Violett läuft über zwei Geraden nach Westen in seine Senke."
+  },
+  {
+   "id": "B4",
+   "title": "Einbahnstraße",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "valves": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "seed": 5,
+    "tries": 60
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Auf dieser Brücke gilt Einbahnverkehr. Jede Farbe hat ihr eigenes Ventil."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Beide Richtungen eingehalten. Die Brücke ist frei."
+   },
+   "description": "Jede Farbe muss durch ihr Ventil im Obergeschoss, in Pfeilrichtung.",
+   "hints": [
+    "Das Ventil verrät, aus welcher Richtung die Leitung kommen muss.",
+    "Beide Farben steigen nahe am Ostrand nach oben."
+   ]
+  },
+  {
+   "id": "B6",
+   "title": "Brückenwaage",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "valves": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "seed": 22,
+    "tries": 60
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Auf der Brückenwaage kreuzen sich zwei Leitungen, und jede muss durch ihr Ventil. Die Waage liegt in der oberen Etage."
+   },
+   "after": {
+    "from": "Leitrechner HL-7",
+    "text": "Durchfluss gewogen. Richtung korrekt."
+   },
+   "description": "Führ beide Farben durch ihre Ventile; nutze die Kreuzung.",
+   "hints": [
+    "Eine Kreuzung trägt zwei Leitungen, eine längs und eine quer. Ventile lassen nur ihre Farbe durch, nur in Pfeilrichtung.",
+    "In der oberen Etage läuft Cyan längs durch sein Ventil und die Kreuzung, Violett quer hindurch."
+   ]
+  },
+  {
+   "id": "B7",
+   "title": "Messbrücke",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 3,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     2,
+     3
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "checkpoints": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "seed": 35,
+    "tries": 60
+   },
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Eine Leitung, drei Etagen, ein Messpunkt – und erst danach wird geteilt. Auf die Reihenfolge kommt es an."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Erst gemessen, dann geteilt. Genau so."
+   },
+   "description": "Führ Cyan über den Messpunkt und versorge danach beide Senken.",
+   "hints": [
+    "Ein Messpunkt muss von seiner Farbe durchlaufen werden. Liegt er vor dem Splitter, zählt er für beide Äste.",
+    "Cyan fällt aus der obersten Etage, läuft in der Mitte über den Messpunkt am Rand und teilt sich erst danach."
+   ]
+  },
+  {
+   "id": "B8",
+   "title": "Doppelkontrolle",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "checkpoints": [
+     1,
+     1
+    ],
+    "valves": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "seed": 20,
+    "tries": 60
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Zwei Ventile, zwei Messpunkte, drei Etagen. Die Brückenaufsicht nimmt es heute genau."
+   },
+   "after": {
+    "from": "Leitrechner HL-7",
+    "text": "Alle Prüfungen bestanden. Weiter."
+   },
+   "description": "Führ jede Farbe durch ihr Ventil und über ihren Messpunkt.",
+   "hints": [
+    "Ventile und Messpunkte sind Pflicht. Plane die Wege so, dass jede Farbe beide erreicht.",
+    "Cyan steigt aus der untersten bis in die oberste Etage; dort oben liegen beide Messpunkte an den Rändern."
+   ]
+  },
+  {
+   "id": "B5",
+   "title": "Schleuse",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "valves": [
+     1,
+     1
+    ],
+    "len": [
+     6,
+     9
+    ],
+    "seed": 6,
+    "tries": 60
+   },
+   "before": {
+    "from": "Leitrechner HL-7",
+    "text": "Letzte Brücke. Zwei Ventile, drei Etagen. Abweichungen werden nicht toleriert."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Der Brückenbezirk ist am Netz. Als Nächstes kommt die Turmkrone, mit vier Etagen. HL-7 verhält sich seltsam."
+   },
+   "description": "Cyan steigt von oben bis ins Erdgeschoss, Violett springt kurz ganz nach oben. Beide müssen durch ihr Ventil im Mittelgeschoss.",
+   "hints": [
+    "Violett steigt nur, um seiner eigenen Quelle auszuweichen, und kommt sofort wieder herunter.",
+    "Cyan kommt am Westrand ins Mittelgeschoss, läuft durch sein Ventil und steigt dann ins Erdgeschoss hinab."
+   ]
+  }
+ ]
+}

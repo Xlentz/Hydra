@@ -1,0 +1,376 @@
+{
+ "chapter": 2,
+ "title": "Hochhausviertel",
+ "intro": "Der Sockel trägt. Jetzt wächst Hydra in die Höhe: Im Hochhausviertel stehen die Leitungen so dicht, dass es oft nur über das Obergeschoss weitergeht.",
+ "missions": [
+  {
+   "id": "H1",
+   "title": "Nachtschicht",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     2,
+     2
+    ],
+    "len": [
+     6,
+     9
+    ],
+    "startLayer": 0,
+    "seed": 12,
+    "tries": 60
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Willkommen im Hochhausviertel. Hier ist der direkte Weg oft zugebaut. Dann geht es hoch, oben abbiegen und wieder runter."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Sauber umgangen. Genau so arbeiten wir hier."
+   },
+   "description": "Führ die Leitung über das Obergeschoss um das Hindernis herum.",
+   "hints": [
+    "Jedes Schachtende hat einen eigenen Anschluss. Oben darf der Strom in eine andere Richtung weiterlaufen als unten.",
+    "Der direkte Weg nach Süden ist versperrt. Steig gleich neben der Quelle nach oben."
+   ]
+  },
+  {
+   "id": "H2",
+   "title": "Gegenverkehr",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "startLayer": 0,
+    "seed": 21,
+    "tries": 60
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Zwei Abnehmer im Obergeschoss, zwei Quellen unten. Jede Farbe bekommt ihren eigenen Schacht."
+   },
+   "after": {
+    "from": "Leitrechner HL-7",
+    "text": "Last verteilt. Beide Stränge stabil."
+   },
+   "description": "Bring Cyan und Violett jeweils über einen eigenen Schacht zu ihrer Senke.",
+   "hints": [
+    "Zwei Farben dürfen kein Feld teilen, auch nicht auf verschiedenen Wegen durch dieselbe Etage.",
+    "Plane zuerst, wo jede Farbe nach oben steigt, ohne der anderen den Weg zu versperren."
+   ]
+  },
+  {
+   "id": "H3",
+   "title": "Lichtschacht",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "startLayer": 0,
+    "seed": 14,
+    "tries": 60
+   },
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Im Lichtschacht ist kaum Platz. Ihr werdet viele Bögen brauchen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Eng, aber dicht. Gute Arbeit."
+   },
+   "description": "Verlege beide Farben auf engem Raum ins Obergeschoss.",
+   "hints": [
+    "Im Erdgeschoss ist nur Platz für die Aufstiege.",
+    "Die eigentliche Arbeit passiert oben. Beide Leitungen schlängeln sich dort aneinander vorbei."
+   ]
+  },
+  {
+   "id": "H4",
+   "title": "Treppenhaus",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     6,
+     9
+    ],
+    "seed": 25,
+    "tries": 60
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Im Treppenhaus laufen die Leitungen gegeneinander: eine hinauf, eine hinunter."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Beide Richtungen in Betrieb. Das Treppenhaus ist versorgt."
+   },
+   "description": "Cyan muss hinunter, Violett hinauf.",
+   "hints": [
+    "Ein Schacht funktioniert in beide Richtungen. Der Strom kann auch von oben nach unten fließen.",
+    "Cyan beginnt oben und endet unten, Violett genau umgekehrt."
+   ]
+  },
+  {
+   "id": "H5",
+   "title": "Doppelsteiger",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     6,
+     9
+    ],
+    "seed": 16,
+    "tries": 60
+   },
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Dieser Block ist voller Altlasten. Jede Farbe muss zweimal die Etage wechseln."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Vier Schächte, kein Leck. So mag ich das."
+   },
+   "description": "Jede Farbe wechselt zweimal die Etage.",
+   "hints": [
+    "Eine Leitung kann so oft die Etage wechseln, wie Schächte im Inventar sind.",
+    "Cyan geht hinauf und wieder hinunter, Violett hinunter und wieder hinauf."
+   ]
+  },
+  {
+   "id": "H6",
+   "title": "Hochhausblock",
+   "reward": "splitter",
+   "spec": {
+    "cols": 6,
+    "rows": 6,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     7,
+     11
+    ],
+    "seed": 17,
+    "tries": 60
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Letzter Block vor dem neuen Turm. Brandt hat im Keller etwas entdeckt. Sobald hier Strom fließt, holt er es heraus."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Aus dem alten Verteiler: ein Splitter, ziemlich verbogen. Bring ihn zu mir in die Werkstatt."
+   },
+   "description": "Versorge den Hochhausblock. Beide Farben wechseln zweimal die Etage.",
+   "hints": [
+    "Wände im Erdgeschoss zwingen beide Farben ins Obergeschoss.",
+    "Cyan bleibt am linken Rand des Bretts. Violett macht im Erdgeschoss einen kurzen Abstecher nach Osten."
+   ]
+  },
+  {
+   "id": "R2",
+   "kind": "repair",
+   "part": "splitter",
+   "title": "Splitter instandsetzen",
+   "level": {
+    "cols": 3,
+    "rows": 3,
+    "layers": 1,
+    "sources": [
+     {
+      "id": "A",
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "out": 1,
+      "color": "#19e5ff"
+     }
+    ],
+    "targets": [
+     {
+      "id": "A",
+      "x": 2,
+      "y": 1,
+      "z": 0,
+      "entry": 3,
+      "color": "#19e5ff"
+     },
+     {
+      "id": "A",
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "entry": 3,
+      "color": "#19e5ff"
+     }
+    ],
+    "walls": [],
+    "inventory": {
+     "straight": 0,
+     "elbow": 1,
+     "shaft": 0
+    },
+    "fixed": [
+     {
+      "type": "splitter",
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "rotation": 2
+     }
+    ]
+   },
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Splitter ist verdreht eingebaut. Dreh ihn durch Antippen so, dass der Strom hineinfließt und sich teilt. Ein Bogen fehlt noch."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Er teilt wieder sauber: ein Teil geradeaus, ein Teil nach links. Ab jetzt kannst du ihn im Turm einsetzen."
+   },
+   "description": "Werkstatt: Dreh den Splitter richtig und versorge beide Senken.",
+   "hints": [
+    "Ein Splitter teilt den Strom: ein Ausgang geradeaus, einer nach links, aus Sicht des Stroms.",
+    "Der Strom muss von Westen in den Splitter fließen."
+   ],
+   "hint3": "Geradeaus erreicht der Strom die rechte Senke. Nach links führt ein Bogen nach Osten zur oberen Senke."
+  },
+  {
+   "id": "H7",
+   "title": "Erster Abzweig",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "len": [
+     7,
+     10
+    ],
+    "startLayer": 0,
+    "seed": 12,
+    "tries": 40
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Der Splitter ist zurück. Eine Quelle, zwei Abnehmer: einer oben, einer unten."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Eine Quelle, zwei Senken. Das spart uns im Turm viel Platz."
+   },
+   "description": "Teil den Strom und versorge beide Senken, eine davon im Obergeschoss.",
+   "hints": [
+    "Ein Splitter teilt den Strom: ein Ausgang geradeaus, einer nach links, aus Sicht des Stroms. Beide Äste müssen eine Senke erreichen.",
+    "Teil den Strom, bevor die Leitung nach oben steigt."
+   ],
+   "hint3": "Cyan: ein Feld nach Westen, über einen Bogen nach Norden in den Splitter. Geradeaus geht es über einen Bogen nach Osten in den Schacht und oben zur Senke, nach links über einen Bogen nach Süden zur unteren Senke."
+  },
+  {
+   "id": "H8",
+   "title": "Zwei Türme",
+   "spec": {
+    "cols": 6,
+    "rows": 6,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "len": [
+     6,
+     10
+    ],
+    "seed": 5,
+    "tries": 40
+   },
+   "before": {
+    "from": "Leitrechner HL-7",
+    "text": "Neuer Bedarf: Zwei Türme, eine Cyan-Quelle. Optimierung empfohlen."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Beide Türme leuchten. Das Hochhausviertel ist am Netz. Nächster Halt: die Galerie."
+   },
+   "description": "Cyan versorgt mit einem Splitter zwei Türme. Violett braucht einen Umweg.",
+   "hints": [
+    "Der Splitter muss so liegen, dass beide Ausgänge freie Wege zu einer Senke haben.",
+    "Cyan teilt den Strom erst im Erdgeschoss. Violett läuft oben in einem Bogen um die eigene Quelle."
+   ],
+   "hint3": "Cyan: ein Feld nach Westen, über einen Bogen nach Norden in den Schacht hinab, unten in den Splitter. Geradeaus geht es nach Norden zur einen Senke, nach links nach Westen zur anderen."
+  }
+ ]
+}
