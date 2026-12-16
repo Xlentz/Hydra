@@ -64,6 +64,10 @@ der Stufen-Logik (Einfach 100 … Experte 800). XP gibt es nur beim ersten Löse
   der Story.
 
 ## 7. Entscheidungen für den Projektinhaber
+Entschieden am 16.12.2026: Nr. 2 (XP wie Abschnitt 3), Nr. 3 (Prototyp-Fortschritt übernehmen, XP gutschreiben)
+und Nr. 4 (`?ebenen` entfällt) – jeweils ja, wie vorgeschlagen. Nr. 1 (Startbildschirm) offen bis nach dem
+Spieltest der Story. Umsetzung erst, wenn die Story-Inhalte (STORY-KAMPAGNE Abschnitt 6) entschieden sind.
+
 1. Story auf dem Startbildschirm einbinden (ja/nein)?
 2. XP wie in Abschnitt 3 oder andere Werte?
 3. Prototyp-Fortschritt übernehmen und XP dafür gutschreiben?

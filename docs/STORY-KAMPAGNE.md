@@ -74,6 +74,9 @@ das Energienetz, während Stockwerk um Stockwerk neue Bezirke entstehen. Jedes K
 4. Kapitelzahl 6 mit etwa 55 Missionen – passt der Umfang?
 5. Hyper als Finale der Story und danach als eigene Stufe (Vorschlag) oder nur als Stufe in den Missionen?
 
+Entschieden am 16.12.2026: Frage 3 – ja, Splitter, Kreuzung und Ventil werden in der Story per Werkstatt neu
+eingeführt (wie im Prototyp). Fragen 1, 2, 4 und 5 offen bis nach dem Spieltest (V2.32.0 veröffentlicht).
+
 Zu Frage 6 (Einbindung in die App) gibt es einen Umsetzungsplan: `docs/STORY-INTEGRATION.md`.
 
 Vorläufige Umsetzung im Prototyp (bis zur Entscheidung, Stand V2.31.0): Figuren und Rahmenhandlung wie in Abschnitt 1;
