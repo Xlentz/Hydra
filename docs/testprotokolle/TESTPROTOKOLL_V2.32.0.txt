@@ -1,0 +1,19 @@
+Hydra-Logic V2.32.0 – Testprotokoll (Build 5b3d85cd5f, Commit b231d2f; Nachtrag Commit ad216d5 nur Doku/Werkzeug)
+
+Änderung: Story auf 46 Missionen aufgefüllt (Kapitel 4: B6–B8, Kapitel 5: K7, Kapitel 6: X7, X8); Story-Kapitel 2–6
+  werden aus tools/story-src/kapitel-N.json mit tools/storybuild.cjs erzeugt (npm run storycheck, in der CI);
+  dritter Hinweis bei Splittern beschreibt beide Äste. Ebenen-Tasten bei 4 Etagen ohne Umbruch.
+  Kampagne und Spielstand unverändert.
+
+npm test: alle Gruppen PASS (Story: 6 Kapitel, 46 Missionen je genau eine Lösung, 5 Werkstatt-Reparaturen).
+Levelcheck: 256 Level, 0 Fehler, 1 Warnung (Level 16, unverändert).
+storycheck: alle 5 erzeugten Story-Dateien stimmen mit ihren Quellen überein.
+Lokal e2e_ui.py (index.html): ALLE E2E-CHECKS BESTANDEN (107 Prüfungen), darunter Kapitel 5 mit vier Ebenen-Tasten
+  ohne Umbruch und ohne Scrollen.
+Lokal tools/story-play.cjs (neu, npm run test:story): alle 46 Missionen und 5 Werkstatt-Aufgaben der Kapitel 1–6
+  vom leeren Brett per Antippen gelöst; je Mission kein Scrollen bei 390 x 844 (844/844); keine Konsolenfehler;
+  Spielstand der Einsätze unverändert.
+GitHub Actions (Commit b231d2f): erfolgreich (npm test, storycheck, e2e_ui.py index.html und Einzeldatei,
+  e2e_update.py, e2e_play.py Level 1–20).
+Lokal nicht ausgeführt: e2e_ui.py Einzeldatei, e2e_update.py, e2e_play.py (maßgeblich der GitHub-Lauf).
+Nicht geprüft: echtes iPhone; Schwierigkeitsempfinden der neuen Missionen.
