@@ -22,32 +22,32 @@ for (const f of files) {
       assert.ok(c.missions.slice(0, mi).some(x => x.reward === m.part), `${tag}: Teil wurde vorher gefunden`);
       // fest eingebautes Teil wie geliefert (verdreht) → kein Fluss; per Brute Force genau eine Lösung
       const N = m.cols * m.rows, K = o => (o.z * m.rows + o.y) * m.cols + o.x;
-      const base = new Map(m.fixed.map(o => [K(o), o.type === 'splitter' ? { type: 'splitter', rotation: o.rotation } : { type: 'shaft', rotation: o.rotation, link: K(o.link) }]));
+      const base = new Map(m.fixed.map(o => [K(o), o.type === 'splitter' || o.type === 'cross' ? { type: o.type, rotation: o.rotation || 0 } : { type: 'shaft', rotation: o.rotation, link: K(o.link) }]));
       const fx = t => m.fixed.filter(o => o.type === t).length;
-      const lvl = { ...m, inventory: { straight: 0, elbow: 0, ...m.inventory, splitter: (m.inventory.splitter || 0) + fx('splitter'), shaft: (m.inventory.shaft || 0) + fx('shaft') / 2 } };
-      assert.ok(!E.simulateLayers(lvl, base).ok, `${tag}: verdrehtes Teil leitet nicht`);
+      const lvl = { ...m, inventory: { straight: 0, elbow: 0, ...m.inventory, splitter: (m.inventory.splitter || 0) + fx('splitter'), cross: (m.inventory.cross || 0) + fx('cross'), shaft: (m.inventory.shaft || 0) + fx('shaft') / 2 } };
+      assert.ok(!E.simulateLayers(lvl, base).ok, `${tag}: Teil wie geliefert (ohne freie Bauteile) leitet nicht`);
       const keys = [...base.keys()], blocked = new Set(m.walls.concat(m.sources, m.targets).map(K));
       const items = []; for (const t of ['straight', 'elbow']) for (let i = 0; i < (m.inventory[t] || 0); i++) items.push(t);
       assert.ok(!m.inventory.shaft && !m.inventory.splitter, `${tag}: Reparatur ohne freie Schächte/Splitter (Brute Force)`);
-      let ok = 0;
+      let ok = 0; // Gerade: Drehung 0/2 und 1/3 sind gleichwertig und werden nur einmal gezählt
       const place = (pm, i, from) => {
         if (i === items.length) { if (E.simulateLayers(lvl, pm).ok) ok++; return; }
         for (let k = from; k < N * m.layers; k++) { if (pm.has(k) || blocked.has(k)) continue;
-          for (let e = 0; e < 4; e++) { pm.set(k, { type: items[i], rotation: e }); place(pm, i + 1, items[i + 1] === items[i] ? k + 1 : 0); pm.delete(k); } }
+          for (let e = 0; e < (items[i] === 'straight' ? 2 : 4); e++) { pm.set(k, { type: items[i], rotation: e }); place(pm, i + 1, items[i + 1] === items[i] ? k + 1 : 0); pm.delete(k); } }
       };
       const rot = (j, pm) => { if (j === keys.length) return place(pm, 0, 0);
-        for (let r = 0; r < 4; r++) { pm.set(keys[j], { ...base.get(keys[j]), rotation: r }); rot(j + 1, pm); } };
+        for (let r = 0; r < (base.get(keys[j]).type === 'cross' ? 1 : 4); r++) { pm.set(keys[j], { ...base.get(keys[j]), rotation: r }); rot(j + 1, pm); } };
       rot(0, new Map(base));
       assert.strictEqual(ok, 1, `${tag}: Reparatur hat genau eine Lösung (gefunden ${ok})`);
       return;
     }
     missions++;
-    const L = { ...m, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, ...m.inventory } };
+    const L = { ...m, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0, ...m.inventory } };
     const r = solve(L, 10);
     assert.strictEqual(r.count, 1, `${tag}: genau eine Lösung (gefunden ${r.count})`);
     const pm = toPlacements(L, r.sols[0], E.portsFor);
     assert.ok(E.simulateLayers(L, pm).ok, `${tag}: Engine bestätigt die Lösung`);
-    const used = { straight: 0, elbow: 0, shaft: 0, splitter: 0 };
+    const used = { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0 };
     for (const p of pm.values()) used[p.type] += p.type === 'shaft' ? 0.5 : 1;
     assert.deepStrictEqual(used, L.inventory, `${tag}: Inventar entspricht genau der Lösung`);
   });
@@ -58,4 +58,4 @@ const g1 = generate(spec), g2 = generate(spec);
 assert.ok(g1 && g1.count === 1, 'Generator: Level mit genau einer Lösung');
 assert.deepStrictEqual(g1.level, g2.level, 'Generator: gleicher Seed, gleiches Level');
 assert.ok(E.simulateLayers(g1.level, toPlacements(g1.level, g1.solution, E.portsFor)).ok, 'Generator: Engine bestätigt die Lösung');
-console.log(`PASS V2.27.0: Story – ${files.length} Kapitel, ${missions} Missionen (je genau eine Lösung) und ${repairs} Werkstatt-Reparaturen; Generator für Ebenen-Level geprüft.`);
+console.log(`PASS V2.28.0: Story – ${files.length} Kapitel, ${missions} Missionen (je genau eine Lösung) und ${repairs} Werkstatt-Reparaturen; Generator für Ebenen-Level geprüft.`);

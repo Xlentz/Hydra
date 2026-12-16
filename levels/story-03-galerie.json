@@ -1,0 +1,735 @@
+{
+ "chapter": 3,
+ "title": "Die Galerie",
+ "intro": "Über dem Hochhausviertel entsteht die Galerie, ein Bezirk auf drei Etagen. Leitungen müssen hier oft zwei Stockwerke überwinden oder sich kreuzen.",
+ "missions": [
+  {
+   "id": "G1",
+   "title": "Dritte Etage",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Willkommen in der Galerie. Die Senke liegt zwei Etagen über der Quelle. Ein Schacht reicht immer nur eine Etage weit."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Zwei Etagen überwunden. Die Galerie hat Strom."
+   },
+   "description": "Bring Cyan vom Erdgeschoss in die oberste Etage.",
+   "hints": [
+    "Ein Schacht verbindet nur zwei benachbarte Etagen. Für zwei Etagen brauchst du zwei Schächte.",
+    "Im Mittelgeschoss läuft die Leitung ein Stück weiter, bevor sie erneut steigt.",
+    "Cyan: ein Feld nach Westen, ein Feld nach Norden, durch den Schacht eine Etage hinauf, ein Feld nach Osten, zwei Felder nach Süden, ein Feld nach Osten, zwei Felder nach Süden, ein Feld nach Westen, durch den Schacht eine Etage hinauf, ein Feld nach Westen in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "out": 3,
+     "color": "#19e5ff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 4,
+     "z": 2,
+     "entry": 1,
+     "color": "#19e5ff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 4,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 2
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 2
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 2,
+    "elbow": 5,
+    "shaft": 2
+   }
+  },
+  {
+   "id": "G2",
+   "title": "Verteiler im Mittelgeschoss",
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Quelle sitzt in der Mitte des Hauses. Ein Abnehmer wohnt ganz oben, einer ganz unten, genau übereinander."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Ein Splitter, zwei Richtungen, drei Etagen. Sauber verlegt."
+   },
+   "description": "Teil den Strom im Mittelgeschoss: ein Ast nach oben, einer nach unten.",
+   "hints": [
+    "Ein Splitter teilt den Strom geradeaus und nach links, aus Sicht des Stroms. Jeder Ast darf danach selbst die Etage wechseln.",
+    "Teil den Strom gleich nach dem ersten Bogen.",
+    "Cyan: ein Feld nach Süden, über einen Bogen nach Osten in den Splitter. Geradeaus geht es nach Osten, über einen Bogen nach Süden und durch den Schacht hinauf zur oberen Senke. Nach links geht es nach Norden durch den Schacht hinab und unten nach Osten zur unteren Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 0,
+     "z": 1,
+     "out": 2,
+     "color": "#19e5ff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 1,
+     "z": 2,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "A",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 2,
+    "elbow": 3,
+    "shaft": 2,
+    "splitter": 1
+   }
+  },
+  {
+   "id": "G3",
+   "title": "Galerie",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Violett muss vom Erdgeschoss bis ganz nach oben, Cyan kommt von oben ins Mittelgeschoss. Die Galerie ist eng."
+   },
+   "after": {
+    "from": "Leitrechner HL-7",
+    "text": "Zwei Stränge über drei Etagen. Auslastung im Rahmen."
+   },
+   "description": "Violett steigt zwei Etagen, Cyan steigt eine Etage hinab.",
+   "hints": [
+    "Violett braucht zwei Schächte, Cyan einen.",
+    "Im Mittelgeschoss bleibt Violett am östlichen Rand, Cyan macht einen Bogen nach Westen.",
+    "Cyan: ein Feld nach Norden, ein Feld nach Westen, durch den Schacht eine Etage hinab, zwei Felder nach Norden, ein Feld nach Westen, ein Feld nach Norden, ein Feld nach Osten in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 4,
+     "z": 2,
+     "out": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 0,
+     "z": 1,
+     "entry": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 0,
+     "z": 2,
+     "entry": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 1,
+     "z": 2
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 2
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 2
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 2,
+    "elbow": 6,
+    "shaft": 3
+   }
+  },
+  {
+   "id": "G4",
+   "title": "Lastspitze",
+   "reward": "cross",
+   "before": {
+    "from": "Leitrechner HL-7",
+    "text": "Lastspitze in der Galerie. Cyan muss vom Erdgeschoss ganz nach oben. Violett muss einer Wand über die oberste Etage ausweichen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "In der Zwischendecke lag eine alte Kreuzung, verzogen, aber zu retten. Ab in die Werkstatt damit."
+   },
+   "description": "Cyan steigt zweimal, Violett weicht kurz nach oben aus.",
+   "hints": [
+    "Wände in allen Etagen lassen nur wenige Wege offen.",
+    "Violett steigt gleich neben der Quelle hinauf und kommt ein Feld weiter wieder herunter.",
+    "Cyan: ein Feld nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Süden, ein Feld nach Westen, ein Feld nach Norden, drei Felder nach Westen, ein Feld nach Süden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 1,
+     "z": 1,
+     "out": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 3,
+     "z": 2,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 1,
+     "z": 1,
+     "entry": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 2
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 2
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 2
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 2
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 2
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 6,
+    "shaft": 4
+   }
+  },
+  {
+   "id": "R3",
+   "kind": "repair",
+   "part": "cross",
+   "title": "Kreuzung prüfen",
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Kreuzung ist gerichtet. Jetzt muss sie unter Last zeigen, dass beide Durchgänge dicht sind: Cyan quer, Violett längs."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Beide Durchgänge halten. Zwei Farben auf einem Feld, ohne sich zu berühren. Ab jetzt gehört sie zum Inventar."
+   },
+   "description": "Werkstatt: Führ Cyan und Violett gleichzeitig durch die Kreuzung.",
+   "hints": [
+    "Eine Kreuzung hat zwei getrennte Durchgänge: Nord–Süd und West–Ost. Durch jeden darf eine Leitung.",
+    "Violett läuft längs durch die Kreuzung nach Süden und biegt danach ab.",
+    "Cyan läuft quer durch die Kreuzung und über eine Gerade in seine Senke. Violett biegt unter der Kreuzung mit dem Bogen nach Osten und erreicht über eine Gerade die untere Senke."
+   ],
+   "cols": 4,
+   "rows": 3,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "entry": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 2,
+    "elbow": 1,
+    "shaft": 0
+   },
+   "fixed": [
+    {
+     "type": "cross",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "rotation": 0
+    }
+   ]
+  },
+  {
+   "id": "G5",
+   "title": "Querverbindung",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Die Kreuzung ist im Einsatz. Statt eine Farbe über eine andere Etage zu schicken, darfst du sie jetzt direkt kreuzen."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Gekreuzt statt umgeleitet. Das spart Platz und Schächte."
+   },
+   "description": "Cyan und Violett kreuzen sich im Obergeschoss.",
+   "hints": [
+    "Eine Kreuzung muss nicht gedreht werden. Jede Farbe nutzt einen der beiden Durchgänge.",
+    "Die Leitungen treffen sich im Obergeschoss kurz vor der Senke von Cyan.",
+    "Cyan: ein Feld nach Westen, durch den Schacht eine Etage hinauf, ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Osten, drei Felder nach Süden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "out": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 0,
+     "z": 1,
+     "out": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 4,
+     "z": 1,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 4,
+    "shaft": 2,
+    "cross": 1
+   }
+  },
+  {
+   "id": "G6",
+   "title": "Brücke über die Galerie",
+   "before": {
+    "from": "Leitrechner HL-7",
+    "text": "Zwei Stränge, ein Knotenpunkt im Erdgeschoss. Kreuzung empfohlen."
+   },
+   "after": {
+    "from": "Leitrechner HL-7",
+    "text": "Knotenpunkt stabil. Ein letzter Abschnitt der Galerie fehlt noch."
+   },
+   "description": "Cyan kreuzt Violett gleich neben der Quelle und macht dann einen Umweg über das Obergeschoss.",
+   "hints": [
+    "Cyan nutzt die Kreuzung längs, Violett quer.",
+    "Cyan steigt nach der Kreuzung nach oben und kommt im Obergeschoss zurück nach Süden.",
+    "Cyan: zwei Felder nach Norden, ein Feld nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Süden, ein Feld nach Westen, drei Felder nach Süden in die Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "out": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 0,
+     "z": 1,
+     "out": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 4,
+     "z": 1,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 5,
+    "shaft": 2,
+    "cross": 1
+   }
+  },
+  {
+   "id": "G7",
+   "title": "Knotenpunkt",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Der letzte Abschnitt der Galerie. Violett muss vom Erdgeschoss ganz nach oben und dort quer durch die Leitung von Cyan."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Die Galerie ist am Netz. Als Nächstes geht es auf die Brücken. Brandt sagt, dort liegt noch mehr Schrott herum."
+   },
+   "description": "Violett steigt zwei Etagen und kreuzt oben die Leitung von Cyan.",
+   "hints": [
+    "Die Kreuzung liegt in der obersten Etage. Dort treffen sich beide Farben.",
+    "Violett steigt zweimal direkt nacheinander: einmal nach dem ersten Bogen, dann gleich daneben noch einmal.",
+    "Cyan: ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Westen, drei Felder nach Süden, durch den Schacht eine Etage hinab, ein Feld nach Osten in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 0,
+     "z": 2,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "out": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 4,
+     "z": 1,
+     "entry": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 3,
+     "z": 2,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 2
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 2
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 2,
+    "elbow": 6,
+    "shaft": 3,
+    "cross": 1
+   }
+  }
+ ]
+}

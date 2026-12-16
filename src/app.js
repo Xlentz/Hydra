@@ -117,7 +117,7 @@ const HB=[
  {k:"valve",t:"Ventil",x:"Festes Rohrstück in der Farbe einer Leitung. Diese Leitung muss hindurch, und zwar in Pfeilrichtung (Spitze = Ausgang). Für andere Farben ist es gesperrt."},
  {k:"wall",t:"Hindernis",x:"Gesperrtes Feld. Hier kann kein Rohr liegen."},
  {k:"colors",t:"Mehrere Farben",x:"Zwei Farben dürfen kein Rohr und kein Portal teilen. Einzige Ausnahme: die beiden Durchgänge einer Kreuzung."},
- {k:"layers",t:"Ebenen (Prototyp)",x:"Manche Bretter haben zwei oder mehr Ebenen übereinander. Über dem Brett wählst du die Ebene, die du bearbeitest; „3D“ zeigt alle Ebenen auf einmal. Auf verschiedenen Ebenen können sich Leitungen kreuzen, ohne sich zu berühren."},
+ {k:"layers",t:"Ebenen (Prototyp)",x:"Manche Bretter haben zwei oder mehr Ebenen übereinander. Über dem Brett wählst du die Ebene, die du bearbeitest; „3D“ zeigt alle Ebenen auf einmal. Auf verschiedenen Ebenen können sich Leitungen kreuzen, ohne sich zu berühren. Splitter und Kreuzung funktionieren auf jeder Ebene wie auf einem flachen Brett."},
  {k:"shaft",t:"Schacht (Prototyp)",x:"Verbindet zwei benachbarte Ebenen an derselben Stelle. Jedes Schachtende hat einen eigenen Anschluss, den du durch Antippen drehst. Der Strom fließt durch den Anschluss des einen Endes hinein und durch den Anschluss des anderen Endes hinaus – in jede Richtung. Der Pfeil zeigt, ob das andere Ende darüber oder darunter liegt."},
  {k:"stars",t:"Sterne",x:"3 Sterne ohne Hinweis und mit höchstens 3 Fehlversuchen. Ein Hinweis kostet einen Stern, mehr Fehlversuche ebenfalls."}
 ];
@@ -159,7 +159,7 @@ function homeHTML(){
   <span class="hs-bar rank"><i style="width:${rk.pct}%"></i></span><small>${esc(rk.label)}</small>
  </button>
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.27.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.28.0</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -389,7 +389,7 @@ let layerZ=0,isoView=false,lyErr=null,lyPre=null;
 // in der Bauteilleiste „portal“ (Inventar = 2 Enden je Schacht), für die Engine wird er zu „shaft“.
 function protoLevel(n){const p=PROTO_LAYERS[n-1];
  return {id:"E"+n,proto:n,layered:{cols:p.cols,rows:p.rows,layers:p.layers},title:p.title,description:p.description,hints:p.hints,sector:"Ebenen",xp:0,cols:p.cols,rows:p.rows,layers:p.layers,
-  sources:p.sources,targets:p.targets,walls:p.walls,inventory:{straight:p.inventory.straight||0,elbow:p.inventory.elbow||0,splitter:p.inventory.splitter||0,portal:2*(p.inventory.shaft||0)}}}
+  sources:p.sources,targets:p.targets,walls:p.walls,inventory:{straight:p.inventory.straight||0,elbow:p.inventory.elbow||0,splitter:p.inventory.splitter||0,cross:p.inventory.cross||0,portal:2*(p.inventory.shaft||0)}}}
 const LY=()=>currentLevel&&currentLevel.layered;
 const lyN=()=>currentLevel.cols*currentLevel.rows;
 const lyZ=i=>Math.floor(i/lyN());
@@ -400,8 +400,13 @@ function lyFixed(i){const l=currentLevel,[x,y,z]=lyPos(i),m=o=>o.x===x&&o.y===y&
 const lyPort=p=>(1+(p.rotation||0))%4; // Anschluss eines Schachtendes: Osten + Drehung
 function lySim(){const l=currentLevel,m=new Map();for(const [i,p] of placements)m.set(i,p.type==="portal"?{type:"shaft",rotation:p.rotation,link:p.link}:p);
  const fx=t=>(l.fixed||[]).filter(f=>f.type===t).length;
- return Engine.simulateLayers({...l,inventory:{straight:l.inventory.straight,elbow:l.inventory.elbow,splitter:(l.inventory.splitter||0)+fx("splitter"),shaft:l.inventory.portal/2+fx("shaft")/2}},m)}
+ return Engine.simulateLayers({...l,inventory:{straight:l.inventory.straight,elbow:l.inventory.elbow,splitter:(l.inventory.splitter||0)+fx("splitter"),cross:(l.inventory.cross||0)+fx("cross"),shaft:l.inventory.portal/2+fx("shaft")/2}},m)}
 function lySeg(i,res){if(!res)return null;for(const r of res.routes)for(const s of r.path)if(s.index===i)return {...s,color:r.color,routeOk:r.ok};return null}
+// Kreuzung (V2.28.0): Abschnitt je Durchgang (Achse 0 = Nord–Süd, 1 = West–Ost)
+function lyCrossSeg(i,res,axis){if(!res)return null;for(const r of res.routes)for(const s of r.path)if(s.index===i&&s.axis===axis)return {...s,color:r.color,routeOk:r.ok};return null}
+function lyCrossSVG(i,res){const part=(axis,d)=>{const g=lyCrossSeg(i,res,axis),st=g?(lastResult?(lastResult.ok||g.routeOk?"flow":"pre"):"pre"):"";
+  return `<g class="ly-pipe2${st?" "+st:""}" style="--c:${g?g.color:"#7f9bbd"}"><path d="${d}" class="ly-hull"/><path d="${d}" class="ly-core"/></g>`};
+ return `<svg class="pipe-svg ly-cross" viewBox="0 0 100 100" aria-hidden="true">${part(0,"M50 0V100")}<circle cx="50" cy="50" r="17" class="ly-bridge"/>${part(1,"M0 50H100")}</svg>`}
 // Vorschau: offene Leitungsenden → Pfeil auf dem nächsten freien Feld derselben Ebene.
 function lyTips(res){const tips=new Map();if(!res)return tips;
  for(const r of res.routes)for(const o of r.open||[]){const i=lyIdx(o.x,o.y,o.z);if(lyFixed(i)||placements.has(i)||tips.has(i))continue;tips.set(i,{dir:o.dir,color:r.color})}
@@ -438,8 +443,8 @@ function lyBoardHTML(){const l=currentLevel,res=lastResult||lyPre,tips=lyTips(ly
  for(let y=0;y<l.rows;y++)for(let x=0;x<l.cols;x++){const i=lyIdx(x,y,layerZ),f=lyFixed(i),e=f==="source"?l.sources.find(o=>o.x===x&&o.y===y&&o.z===layerZ):f==="target"?l.targets.find(o=>o.x===x&&o.y===y&&o.z===layerZ):null,p=placements.get(i),seg=p?lySeg(i,res):null;
   const state=seg?(lastResult?(lastResult.ok?"flow":seg.routeOk?"flow":"pre"):"pre"):"";
   const cls="cell"+(f==="wall"?" wall":"")+(f==="source"?" source":"")+(f==="target"?" target":"")+(selectedCell===i?" selected":"")+(seg?" flowed":"")+(lyErr===i?" ly-err":"");
-  const content=f==="source"?endpointHTML(e,true):f==="target"?endpointHTML(e,false):f==="wall"?WALL_SVG:p?(p.type==="portal"?lyShaftSVG(i,p,seg&&seg.color,state):lyPipeSVG(p,seg&&seg.color,state)):tips.has(i)?tipHTML(tips.get(i)):'<span class="cell-dot" aria-hidden="true"></span>';
-  const aria=e?(f==="source"?`Quelle ${e.id}, Richtung ${dirLabel(e.out)}`:`Senke ${e.id}, Eingang ${dirLabel(e.entry)}`):f==="wall"?"Hindernis":p?(p.type==="portal"?`Schachtende, Anschluss nach ${DIR_WORD[lyPort(p)]}, führt zu Ebene ${lyZ(p.link)+1}`:`${Engine.PIECES[p.type].label}, ${p.rotation*90} Grad`):tips.has(i)?`Freies Feld, hier fließt Strom nach ${DIR_WORD[tips.get(i).dir]} weiter`:"Freies Feld";
+  const content=f==="source"?endpointHTML(e,true):f==="target"?endpointHTML(e,false):f==="wall"?WALL_SVG:p?(p.type==="portal"?lyShaftSVG(i,p,seg&&seg.color,state):p.type==="cross"?lyCrossSVG(i,res):lyPipeSVG(p,seg&&seg.color,state)):tips.has(i)?tipHTML(tips.get(i)):'<span class="cell-dot" aria-hidden="true"></span>';
+  const aria=e?(f==="source"?`Quelle ${e.id}, Richtung ${dirLabel(e.out)}`:`Senke ${e.id}, Eingang ${dirLabel(e.entry)}`):f==="wall"?"Hindernis":p?(p.type==="portal"?`Schachtende, Anschluss nach ${DIR_WORD[lyPort(p)]}, führt zu Ebene ${lyZ(p.link)+1}`:(p.type==="cross"?"Kreuzung":`${Engine.PIECES[p.type].label}, ${p.rotation*90} Grad`)):tips.has(i)?`Freies Feld, hier fließt Strom nach ${DIR_WORD[tips.get(i).dir]} weiter`:"Freies Feld";
   html+=`<button class="${cls}" data-cell="${i}"${e?` style="--endpoint:${e.color}"`:""} aria-label="${aria}">${content}</button>`}
  return html}
 function isoHTML(){const l=currentLevel,L=l.layers,res=lastResult||lyPre,n=l.cols+l.rows,W=340,w=Math.min(68,318*4/(n*(1+.8*(L-1)))),h=w/2,T=Math.max(5,w*.14),H=.8*n*h/2,ox=(W+10-n*w/2)/2+l.rows*w/2,oy=14,total=Math.ceil(n*h/2+(L-1)*H+oy+T+18);
@@ -456,6 +461,7 @@ function isoHTML(){const l=currentLevel,L=l.layers,res=lastResult||lyPre,n=l.col
    s+=`<polygon points="${q}" class="ly-cell${f==="wall"?" wall":""}"/>`}
   hull="";core="";let ends="";
   for(const [i,p] of placements){const [x,y,pz]=lyPos(i);if(pz!==z)continue;const seg=lySeg(i,res),col=seg?seg.color:"#7f9bbd",st=seg?(lastResult?"flow":"pre"):"",c=C(x,y,z);
+   if(p.type==="cross"){for(const d of [0,1,2,3]){const g=lyCrossSeg(i,res,d%2);s+=stroke(c,P(x+ED[d][0],y+ED[d][1],z),g?g.color:"#7f9bbd",g?(lastResult?"flow":"pre"):"",w*.13)}continue}
    const ports=p.type==="portal"?[lyPort(p)]:Engine.portsFor(p);for(const d of ports)s+=stroke(c,P(x+ED[d][0],y+ED[d][1],z),col,st,w*.13);
    if(p.type==="portal")ends+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${w*.2}" ry="${h*.2}" class="ly-iend" style="stroke:${col}"/>`}
   for(const o of [...l.sources.map(o=>[o,1]),...l.targets.map(o=>[o,0])]){const [e,src]=o;if(e.z!==z)continue;const [cx,cy]=C(e.x,e.y,z),d=src?e.out:e.entry;
@@ -483,6 +489,7 @@ function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get
  if(prior){pushHistory();
   if(prior.locked&&selectedType==="erase"){history.pop();setFeedback("Fest eingebaut.",`Das reparierte Teil bleibt an seinem Platz. Antippen dreht ${prior.type==="portal"?"das Schachtende":"es"}.`);return}
   if(selectedType==="erase"){tactile("tap");placements.delete(index);if(prior.type==="portal")placements.delete(prior.link);selectedCell=null;return done(prior.type==="portal"?"Schacht entfernt.":"Rohr entfernt.",prior.type==="portal"?"Beide Enden sind entfernt, die Felder auf beiden Ebenen wieder frei.":"Das Feld ist wieder frei.")}
+  if(prior.type==="cross"){history.pop();selectedCell=index;return done("Kreuzung.","Sie hat zwei getrennte Durchgänge, Nord–Süd und West–Ost, und muss nicht gedreht werden.")}
   tactile("rotate");prior.rotation=(prior.rotation+1)%4;selectedCell=index;rotation=prior.rotation;
   return done(prior.type==="portal"?"Schachtende gedreht.":prior.type==="splitter"?"Splitter gedreht.":"Rohr gedreht.",prior.type==="portal"?`Der Anschluss zeigt jetzt nach ${DIR_WORD[lyPort(prior)]}.`:`Neue Ausrichtung: ${rotation*90}°.`)}
  if(selectedType==="erase"){setFeedback("Kein Bauteil vorhanden.","Wähle ein belegtes Feld zum Entfernen.");return}
@@ -493,10 +500,10 @@ function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get
   pushHistory();tactile("place");const din=tip?(tip.dir+2)%4:3,dout=tip?tip.dir:1;
   placements.set(index,{type:"portal",rotation:(din+3)%4,link:cand});placements.set(cand,{type:"portal",rotation:(dout+3)%4,link:index});selectedCell=index;
   return done("Schacht gesetzt.",`Er führt zu Ebene ${lyZ(cand)+1}. Tippe ein Schachtende an, um seinen Anschluss zu drehen.`)}
- if(inventoryRemaining(selectedType)<=0){setFeedback("Bauteil-Limit erreicht.",`Alle ${currentLevel.inventory[selectedType]} ${({straight:"Geraden",elbow:"Bögen",splitter:"Splitter"})[selectedType]} dieser Mission sind verbaut.`);return}
+ if(inventoryRemaining(selectedType)<=0){setFeedback("Bauteil-Limit erreicht.",`Alle ${currentLevel.inventory[selectedType]} ${({straight:"Geraden",elbow:"Bögen",splitter:"Splitter",cross:"Kreuzungen"})[selectedType]} dieser Mission sind verbaut.`);return}
  let r=rotation;if(saveData.settings.autoConnect&&tip){const need=(tip.dir+2)%4;for(let k=0;k<4;k++){const q=(rotation+k)%4;if(selectedType==="splitter"?Engine.splitterDirections({rotation:q}).input===need:Engine.portsFor({type:selectedType,rotation:q}).includes(need)){r=q;break}}}
  pushHistory();tactile("place");placements.set(index,{type:selectedType,rotation:r});selectedCell=index;rotation=r;
- done(selectedType==="splitter"?"Splitter eingesetzt.":"Rohr eingesetzt.",r!==rotation||tip&&saveData.settings.autoConnect?"Am Leitungsende ausgerichtet. Antippen dreht das Rohr.":"Antippen dreht das Rohr.")}
+ done(selectedType==="splitter"?"Splitter eingesetzt.":selectedType==="cross"?"Kreuzung eingesetzt.":"Rohr eingesetzt.",r!==rotation||tip&&saveData.settings.autoConnect?"Am Leitungsende ausgerichtet. Antippen dreht das Rohr.":"Antippen dreht das Rohr.")}
 function runFlowLayers(){const l=currentLevel;lastResult=lySim();tactile(lastResult.ok?"success":"error");flowing=lastResult.ok;lyErr=null;
  isoView=true;refreshGame();clearTimeout(runFlowLayers.t);const ms=saveData.settings.reducedMotion?0:1300;
  if(lastResult.ok){setFeedback("Energiefluss stabil.","Alle Leitungen erreichen ihre Senke – über alle Ebenen.");runFlowLayers.t=setTimeout(currentLevel.story?storyWin:showProtoWin,ms+300)}
@@ -538,7 +545,7 @@ function bindStory(){document.querySelectorAll("[data-story]").forEach(b=>b.oncl
  const r=$("#storyReset");if(r)r.onclick=()=>confirmModal("Story zurücksetzen","Den Fortschritt des Story-Prototyps auf diesem Gerät löschen? Der Spielstand der Missionen bleibt unberührt.",()=>{storySave({done:{}});render()})}
 function storyLevel(ci,mi){const m=Story[ci].missions[mi],d=m.level||m,num=Story[ci].missions.slice(0,mi+1).filter(x=>x.kind!=="repair").length;
  return {id:"S-"+m.id,story:{ci,mi,id:m.id},storyLabel:`KAPITEL ${Story[ci].chapter} · ${m.kind==="repair"?"WERKSTATT":"MISSION "+num}`,layered:{cols:d.cols,rows:d.rows,layers:d.layers},title:m.title,description:m.description,hints:m.hints,sector:"Story",xp:0,
-  cols:d.cols,rows:d.rows,layers:d.layers,sources:d.sources,targets:d.targets,walls:d.walls,fixed:d.fixed||[],inventory:{straight:d.inventory.straight||0,elbow:d.inventory.elbow||0,splitter:d.inventory.splitter||0,portal:2*(d.inventory.shaft||0)}}}
+  cols:d.cols,rows:d.rows,layers:d.layers,sources:d.sources,targets:d.targets,walls:d.walls,fixed:d.fixed||[],inventory:{straight:d.inventory.straight||0,elbow:d.inventory.elbow||0,splitter:d.inventory.splitter||0,cross:d.inventory.cross||0,portal:2*(d.inventory.shaft||0)}}}
 function startStory(ci,mi){if(!Story[ci]||!Story[ci].missions[mi]||!storyOpen(ci,mi))return;const m=Story[ci].missions[mi];
  startLayered(storyLevel(ci,mi));
  openModal(m.title,m.before.text,`<button class="action-btn primary" data-modal-close>${m.kind==="repair"?"Reparatur beginnen":"Los geht’s"}</button>`);

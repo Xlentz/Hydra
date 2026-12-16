@@ -332,8 +332,8 @@
     for (const s of level.sources) fixed.set(at(s.x, s.y, s.z), { kind: "source", data: s });
     for (const t of level.targets) fixed.set(at(t.x, t.y, t.z), { kind: "target", data: t });
     for (const w of level.walls || []) fixed.set(at(w.x, w.y, w.z), { kind: "wall" });
-    const LABEL = { straight: "Gerade", elbow: "Bogen", shaft: "Schacht", splitter: "Splitter" };
-    const used = { straight: 0, elbow: 0, shaft: 0, splitter: 0 };
+    const LABEL = { straight: "Gerade", elbow: "Bogen", shaft: "Schacht", splitter: "Splitter", cross: "Kreuzung" };
+    const used = { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0 };
     for (const [i, p] of map) {
       if (fixed.has(i)) errors.push(`Feld ${i} ist durch Quelle, Senke oder Hindernis belegt.`);
       if (p.type === "shaft") {
@@ -369,9 +369,12 @@
           }
           const p = map.get(i);
           if (!p) { route.open.push({ x, y, z, dir: out, from: at(px, py, pz) }); if (route.errAt === null) route.errAt = i; return "Die Leitung ist unterbrochen – der Pfeil zeigt, wo es weitergeht."; }
-          if (seen.has(i)) return fail("Kreislauf erkannt.");
-          seen.add(i);
-          if (!claim(i)) return fail("Zwei Farben dürfen sich kein Rohr teilen.");
+          // Kreuzung (seit V2.28.0 auf Etagen): zwei getrennte Durchgänge Nord–Süd und West–Ost, je eine Leitung
+          const key = p.type === "cross" ? N * layers * (1 + out % 2) + i : i;
+          if (seen.has(key)) return fail("Kreislauf erkannt.");
+          seen.add(key);
+          if (!claim(key)) return fail("Zwei Farben dürfen sich kein Rohr teilen.");
+          if (p.type === "cross") { route.path.push({ index: i, x, y, z, kind: "pipe", type: "cross", rotation: 0, axis: out % 2, entry, exit: out }); continue; }
           if (p.type === "shaft") {
             if (shaftPort(p) !== entry) return fail("Der Schacht zeigt nicht zur Leitung – drehe ihn.");
             const m = map.get(p.link);

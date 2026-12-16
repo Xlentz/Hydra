@@ -82,3 +82,6 @@ getrenntem Fortschritt.
   erste Splitter-Missionen auf Etagen). Abweichung vom Kapitelplan: Der Splitter wird schon in Kapitel 2 repariert
   und eingesetzt, damit jedes Kapitel mit einer neuen Fähigkeit endet; Kapitel 3 kann damit direkt mit drei Etagen
   und Splittern beginnen.
+- V2.28.0: Kapitel 3 „Die Galerie“ (drei Etagen, Splitter über Etagen, Fund und Prüfung der Kreuzung, Kreuzung auf
+  Etagen). Damit ist der Kapitelplan bis zur Kreuzung umgesetzt; Kapitel 4 (Messpunkt, Fund Ventil) braucht als Nächstes
+  Messpunkt und Ventil in `simulateLayers`, Solver und Generator.

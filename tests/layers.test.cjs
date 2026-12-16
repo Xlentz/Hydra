@@ -23,4 +23,17 @@ L.forEach((l, i) => {
   assert.ok(!E.simulateLayers(l, m(2, 1)).ok, 'Austritt nach Süden verlässt das Feld');
   assert.match(E.simulateLayers(l, m(0, 0)).routes[0].reason, /Schacht zeigt nicht/, 'Eintrittsende falsch gedreht');
   assert.match(E.simulateLayers(l, new Map([[1, { type: 'shaft', rotation: 2, link: 4 }]])).errors.join(), /Gegenstück/, 'halber Schacht'); }
+// V2.28.0: Kreuzung auf Etagen – zwei getrennte Durchgänge, je eine Leitung
+{ const { solve, toPlacements } = require('../tools/layersolve.cjs');
+  const l = { cols: 3, rows: 3, layers: 1, walls: [], inventory: { cross: 1, straight: 1 },
+    sources: [{ id: 'A', x: 0, y: 1, z: 0, out: 1 }, { id: 'B', x: 1, y: 0, z: 0, out: 2 }],
+    targets: [{ id: 'A', x: 2, y: 1, z: 0, entry: 3 }, { id: 'B', x: 1, y: 2, z: 0, entry: 0 }] };
+  assert.ok(E.simulateLayers(l, new Map([[4, { type: 'cross', rotation: 0 }]])).ok, 'Kreuzung: beide Farben passieren getrennt');
+  assert.ok(!E.simulateLayers(l, new Map([[4, { type: 'straight', rotation: 0 }]])).ok, 'Gerade statt Kreuzung: zweite Farbe blockiert');
+  const r = solve({ ...l, inventory: { straight: 0, elbow: 0, shaft: 0, cross: 1 } });
+  assert.strictEqual(r.count, 1, 'Solver: genau eine Lösung mit Kreuzung');
+  assert.ok(E.simulateLayers(l, toPlacements(l, r.sols[0], E.portsFor)).ok, 'Solver-Lösung mit Kreuzung von der Engine bestätigt');
+  const res = E.simulateLayers(l, new Map([[4, { type: 'cross', rotation: 0 }]]));
+  assert.deepStrictEqual(res.routes.map(x => x.path.find(p => p.type === 'cross').axis), [1, 0], 'Durchgang je Farbe (West–Ost, Nord–Süd)'); }
+console.log('PASS V2.28.0: Kreuzung auf Etagen (Engine und Solver).');
 console.log('PASS V2.25.0: Prototyp Ebenen – 4 Level (eines mit 3 Ebenen), je genau eine Lösung, Engine bestätigt; Schachtregel A.');

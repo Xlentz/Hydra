@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.27.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.28.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -318,7 +318,7 @@ with sync_playwright() as p:
     pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
     cards=pg.eval_on_selector_all('.story-chapter[data-chapter="0"] .story-card','e=>e.map(x=>x.disabled)')
     check('Story: Kapitel 1 mit 9 Einträgen, nur der erste offen',len(cards)==9 and cards[0] is False and all(cards[1:]),cards)
-    check('Story: Kapitel 2 gesperrt und zugeklappt, Kapitel 1 aufgeklappt',pg.evaluate("[...document.querySelectorAll('.story-chapter')].map(d=>[d.open,d.classList.contains('locked')]).join('|')")=='true,false|false,true')
+    check('Story: Kapitel 2 gesperrt und zugeklappt, Kapitel 1 aufgeklappt',pg.evaluate("[...document.querySelectorAll('.story-chapter')].slice(0,2).map(d=>[d.open,d.classList.contains('locked')]).join('|')")=='true,false|false,true')
     check('Story: Werkstatt listet Teile',pg.eval_on_selector_all('.ws-part','e=>e.length')>=1)
     pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show')
     check('Story: Funkspruch vor der Mission',pg.inner_text('#modalKicker').startswith('FUNKSPRUCH'),pg.inner_text('#modalKicker'))
@@ -334,7 +334,7 @@ with sync_playwright() as p:
     check('Werkstatt: Schachtende lässt sich drehen',('Anschluss nach Osten' in (pg.get_attribute('[data-cell="4"]','aria-label') or '')))
     # V2.27.0: Kapitel 2 – Werkstatt mit fest eingebautem Splitter
     pg.evaluate("localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:{S1:3,S2:3,S3:3,R1:3,S4:3,S5:3,S6:3,S7:3,S8:3,H1:3,H2:3,H3:3,H4:3,H5:3,H6:3}}))");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
-    check('Story: Kapitel 1 erledigt und zugeklappt, Kapitel 2 aufgeklappt',pg.evaluate("[...document.querySelectorAll('.story-chapter')].map(d=>d.open).join()")=='false,true')
+    check('Story: Kapitel 1 erledigt und zugeklappt, Kapitel 2 aufgeklappt',pg.evaluate("[...document.querySelectorAll('.story-chapter')].slice(0,2).map(d=>d.open).join()")=='false,true')
     pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]')
     check('Story: Kopfzeile „Kapitel 2 · Werkstatt“',pg.inner_text('.gs-kicker').strip().startswith('KAPITEL 2 · WERKSTATT'),pg.inner_text('.gs-kicker'))
     pg.click('[data-piece="erase"]');pg.click('[data-cell="4"]')
@@ -347,6 +347,12 @@ with sync_playwright() as p:
     check('Werkstatt: Splitter-Reparatur gelöst',pg.inner_text('#modalTitle').strip()=='REPARATUR ABGESCHLOSSEN')
     pg.click('#storyBack');pg.wait_for_selector('.story-chapter')
     check('Werkstatt: Splitter repariert',pg.evaluate("[...document.querySelectorAll('.ws-part')][1].className").endswith('repaired'))
+    # V2.28.0: Kapitel 3 – Werkstatt mit fest eingebauter Kreuzung (zwei Farben)
+    pg.evaluate("localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:{S1:3,S2:3,S3:3,R1:3,S4:3,S5:3,S6:3,S7:3,S8:3,H1:3,H2:3,H3:3,H4:3,H5:3,H6:3,R2:3,H7:3,H8:3,G1:3,G2:3,G3:3,G4:3}}))");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
+    pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]')
+    check('Werkstatt: Kreuzung fest eingebaut',pg.inner_text('.gs-kicker').strip().startswith('KAPITEL 3 · WERKSTATT') and pg.query_selector('#board .ly-cross') is not None)
+    pg.click('[data-piece="straight"]');pg.click('[data-cell="5"]')
+    check('Werkstatt: Kreuzung muss nicht gedreht werden','Kreuzung' in pg.inner_text('#gameFeedback'),pg.inner_text('#gameFeedback'))
     check('Story: Spielstand der Missionen unverändert',pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")==save_before)
     pg.evaluate("localStorage.removeItem('hydra-logic-story-proto')")
     pg.goto(URL);pg.wait_for_selector('.home-screen')

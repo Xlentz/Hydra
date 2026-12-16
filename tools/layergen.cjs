@@ -12,7 +12,7 @@ function generate(spec) {
   const K = (x, y, z) => (z * rows + y) * cols + x, inside = (x, y) => x >= 0 && y >= 0 && x < cols && y < rows;
   const [lmin, lmax] = spec.len || [4, 10], [smin, smax] = spec.shafts || [1, 2];
   for (let attempt = 0; attempt < (spec.tries || 400); attempt++) {
-    const used = new Set(), sources = [], targets = [], paths = [];
+    const used = new Set(), sources = [], targets = [], paths = [], straightAt = new Map(), crossAt = new Set();
     let fail = false;
     for (const id of spec.colors) {
       let ok = false;
@@ -21,15 +21,20 @@ function generate(spec) {
         const z0 = spec.startLayer != null ? spec.startLayer : Math.floor(R() * layers);
         const sx = Math.floor(R() * cols), sy = Math.floor(R() * rows);
         if (used.has(K(sx, sy, z0))) continue;
-        const loc = new Set([K(sx, sy, z0)]), steps = [], ends = [];
+        const loc = new Set([K(sx, sy, z0)]), steps = [], ends = [], locX = new Set();
         const want = lmin + Math.floor(R() * (lmax - lmin + 1)), wantS = smin + Math.floor(R() * (smax - smin + 1));
         const [pmin, pmax] = spec.splitters || [0, 0], wantP = pmin + Math.floor(R() * (pmax - pmin + 1));
-        const cnt = { s: 0, p: 0 };
+        const cnt = { s: 0, p: 0, x: 0 };
+        const [xmin, xmax] = sources.length && spec.crosses ? spec.crosses : [0, 0], wantX = xmax > xmin ? xmin + Math.floor(R() * (xmax - xmin + 1)) : xmin;
         const free = (x, y, z) => inside(x, y) && !used.has(K(x, y, z)) && !loc.has(K(x, y, z));
         const grow = (x, y, z, out, len) => {
           let n = 0;
           while (n < len) {
             const nx = x + D[out][0], ny = y + D[out][1];
+            // Kreuzung (seit V2.28.0): quer über eine Gerade einer früheren Farbe
+            const kx = K(nx, ny, z);
+            if (inside(nx, ny) && cnt.x < wantX && straightAt.has(kx) && straightAt.get(kx) !== out % 2 && !crossAt.has(kx) && !locX.has(kx) && len - n >= 2) {
+              steps.push({ k: kx, code: 'C' }); locX.add(kx); cnt.x++; x = nx; y = ny; n++; continue; }
             if (!free(nx, ny, z)) return false;
             const zs = [z + 1, z - 1].filter(k => k >= 0 && k < layers && free(nx, ny, k));
             if (zs.length && cnt.s < wantS && R() < 0.3) {
@@ -52,8 +57,10 @@ function generate(spec) {
           return true;
         };
         const so = Math.floor(R() * 4);
-        if (!grow(sx, sy, z0, so, want) || cnt.s < wantS || cnt.p < wantP || !steps.length) continue;
+        if (!grow(sx, sy, z0, so, want) || cnt.s < wantS || cnt.p < wantP || cnt.x < wantX || !steps.length) continue;
         for (const k of loc) used.add(k);
+        for (const k of locX) crossAt.add(k);
+        for (const st of steps) if (st.code[0] === 'S') straightAt.set(st.k, +st.code[1]);
         sources.push({ id, x: sx, y: sy, z: z0, out: so, color: COLORS[id] });
         for (const e of ends) targets.push({ id, ...e, color: COLORS[id] });
         paths.push(steps); ok = true;
@@ -62,7 +69,7 @@ function generate(spec) {
     }
     if (fail) continue;
     const inv = { straight: 0, elbow: 0, shaft: 0 };
-    for (const p of paths) for (const s of p) { const t = { S: 'straight', E: 'elbow', H: 'shaft', P: 'splitter' }[s.code[0]]; inv[t] = (inv[t] || 0) + (t === 'shaft' ? 0.5 : 1); }
+    for (const p of paths) for (const s of p) { if (s.code === 'C') continue; const t = s.code[0] === 'S' && crossAt.has(s.k) ? 'cross' : { S: 'straight', E: 'elbow', H: 'shaft', P: 'splitter' }[s.code[0]]; inv[t] = (inv[t] || 0) + (t === 'shaft' ? 0.5 : 1); }
     const level = { cols, rows, layers, sources, targets, walls: [], inventory: inv };
     const free = []; for (let z = 0; z < layers; z++) for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) if (!used.has(K(x, y, z))) free.push({ x, y, z });
     // Hindernisse ergänzen, bis genau eine Lösung

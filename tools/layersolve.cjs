@@ -8,7 +8,7 @@ function solve(L, cap = 50) {
   const { cols, rows } = L, K = (x,y,z) => (z*rows + y)*cols + x;
   const block = new Set([...L.walls, ...L.sources, ...L.targets].map(o => K(o.x,o.y,o.z)));
   const tgt = new Map(L.targets.map(t => [K(t.x,t.y,t.z), t]));
-  const used = new Map(); const inv = { splitter: 0, ...L.inventory }; const reached = new Set(); const sols = []; let nodes = 0;
+  const used = new Map(); const inv = { splitter: 0, cross: 0, ...L.inventory }; const pass = new Map(); const reached = new Set(); const sols = []; let nodes = 0;
   const srcs = L.sources;
   function color(i, pending) {
     if (i === srcs.length) { sols.push([...used].map(([k,v]) => k+':'+v).sort().join(' ')); return sols.length >= cap; }
@@ -22,7 +22,12 @@ function solve(L, cap = 50) {
       const k = K(nx,ny,z);
       const t = tgt.get(k);
       if (t) { if (t.id === s.id && t.entry === (out+2)%4 && !reached.has(k)) { reached.add(k); const r = done(); reached.delete(k); return r; } return false; }
-      if (block.has(k) || used.has(k)) return false;
+      if (block.has(k)) return false;
+      // Kreuzung (seit V2.28.0): zwei getrennte Durchgänge; eine schon gesetzte Kreuzung nimmt eine zweite Leitung quer auf
+      const pk = k + ':' + (out % 2);
+      if (used.get(k) === 'X') { if (pass.has(pk)) return false; pass.set(pk, s.id); const r = walk(nx,ny,z,out,done); pass.delete(pk); return r; }
+      if (used.has(k)) return false;
+      if (inv.cross > 0) { inv.cross--; used.set(k,'X'); pass.set(pk, s.id); if (walk(nx,ny,z,out,done)) return true; pass.delete(pk); used.delete(k); inv.cross++; }
       // Gerade
       if (inv.straight > 0) { inv.straight--; used.set(k, 'S'+(out%2)+s.id); if (walk(nx,ny,z,out,done)) return true; used.delete(k); inv.straight++; }
       if (inv.elbow > 0) for (const turn of [1,3]) { const no=(out+turn)%4; inv.elbow--; used.set(k,'E'+out+no+s.id); if (walk(nx,ny,z,no,done)) return true; used.delete(k); inv.elbow++; }
@@ -44,6 +49,7 @@ function toPlacements(L, sol, portsFor) {
   const parts = sol.split(' ').map(e => { const [k, c] = e.split(':'); return [Number(k), c]; });
   for (const [k, c] of parts) {
     if (c[0] === 'P') m.set(k, { type: 'splitter', rotation: +c[1] });
+    else if (c[0] === 'X') m.set(k, { type: 'cross', rotation: 0 });
     else if (c[0] === 'S') m.set(k, { type: 'straight', rotation: c[1] === '1' ? 0 : 1 });
     else if (c[0] === 'E') { const out = +c[1], no = +c[2], want = [(out + 2) % 4, no].sort().join();
       const rotation = [0, 1, 2, 3].find(r => portsFor({ type: 'elbow', rotation: r }).slice().sort().join() === want);

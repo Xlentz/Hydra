@@ -414,3 +414,5 @@ details.story-chapter>summary::-webkit-details-marker{display:none}
 details.story-chapter[open]>summary{margin:0 0 8px}
 details.story-chapter.locked>summary b{opacity:.6}
 .story-ch-intro{margin:0 0 10px;font-size:13px;line-height:1.45;color:#a9bdd6}
+/* Ebenen: Kreuzung mit zwei Durchgängen (V2.28.0); der West–Ost-Durchgang liegt sichtbar über einer Brücke */
+.ly-cross .ly-bridge{fill:#04101e;stroke:none}
