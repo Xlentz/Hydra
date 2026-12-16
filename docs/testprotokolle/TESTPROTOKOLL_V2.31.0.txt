@@ -1,0 +1,17 @@
+Hydra-Logic V2.31.0 – Testprotokoll (Build 56f10b7db3, Commit 03c70d6)
+
+Änderung: Story-Kapitel 6 „Rechenzentrum“ (Finale „Hyper“, 6 Missionen, bis 3 Farben und 4 Etagen), Abschlusstext
+  der Story; Werkzeug-Fehler behoben: toPlacements paart gestapelte Schachtenden je Spalte richtig.
+  Kampagne und Spielstand unverändert.
+
+npm test: alle Gruppen PASS (Story: 6 Kapitel, 40 Missionen je genau eine Lösung, 5 Werkstatt-Reparaturen; neu
+  Regressionstest „zwei Schächte übereinander in einer Spalte“). Laufzeit tests/story.test.cjs etwa 12 s.
+Levelcheck: 256 Level, 0 Fehler, 1 Warnung (Level 16, unverändert).
+GitHub Actions (Commit 03c70d6): Tests erfolgreich (npm test, e2e_ui.py index.html und Einzeldatei – neu: Kapitel 5
+  mit vier Ebenen-Tasten ohne Umbruch und ohne Scrollen –, e2e_update.py, e2e_play.py Level 1–20).
+Lokal: e2e_ui.py nicht vollständig lokal ausgeführt (frühere Läufe durch Neustarts abgebrochen); maßgeblich ist der
+  GitHub-Lauf.
+Zusatz (Skript, lokal): alle 6 Missionen von Kapitel 6 per Antippen gelöst, kein Scrollen bei 390 x 844 (844/844),
+  keine Konsolenfehler, Spielstand unverändert, Abschlusstext erscheint; Screenshots angesehen (drei Farben,
+  4 x 4 x 4 mit gestapelten Schächten in 3D).
+Nicht geprüft: echtes iPhone; Schwierigkeitsempfinden der Hyper-Missionen.

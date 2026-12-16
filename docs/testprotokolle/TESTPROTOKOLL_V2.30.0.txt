@@ -1,0 +1,15 @@
+Hydra-Logic V2.30.0 – Testprotokoll (Build 6bdafd6d07, Commit 045edb4)
+
+Änderung: Story-Kapitel 5 „Turmkrone“ (7 Einträge, bis 4 Etagen, Werkstatt Steuerkern aus Splitter und Kreuzung);
+  Ebenen-Tasten für vier Etagen. Kampagne und Spielstand unverändert.
+
+npm test: alle Gruppen PASS (Story: 5 Kapitel, 34 Missionen je genau eine Lösung, 5 Werkstatt-Reparaturen;
+  Werkstatt „core“ per Brute Force genau eine Lösung). Laufzeit tests/story.test.cjs etwa 10 s.
+Levelcheck: 256 Level, 0 Fehler, 1 Warnung (Level 16, unverändert).
+GitHub Actions (Commit 045edb4): Tests erfolgreich (npm test, e2e_ui.py index.html und Einzeldatei, e2e_update.py,
+  e2e_play.py Level 1–20).
+Zusatz (Skript, lokal): alle 7 Einträge von Kapitel 5 per Antippen gelöst, kein Scrollen bei 390 x 844 (844/844),
+  keine Konsolenfehler, Spielstand unverändert; Screenshots angesehen (4 Etagen flach und in 3D).
+Messwerte Ebenen-Tasten bei 4 Etagen: 390 px Breite je 88 x 52 px, 320 px je 71 x 52 px, Namen ohne Umbruch.
+  Bei 320 x 568 scrollt der Ebenen-Bildschirm (612 px Inhalt); Zielgerät 390 x 844 nicht betroffen.
+Nicht geprüft: echtes iPhone (Lesbarkeit der 3D-Ansicht mit 4 Etagen).
