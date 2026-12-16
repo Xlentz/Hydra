@@ -61,4 +61,4 @@ const g1 = generate(spec), g2 = generate(spec);
 assert.ok(g1 && g1.count === 1, 'Generator: Level mit genau einer Lösung');
 assert.deepStrictEqual(g1.level, g2.level, 'Generator: gleicher Seed, gleiches Level');
 assert.ok(E.simulateLayers(g1.level, toPlacements(g1.level, g1.solution, E.portsFor)).ok, 'Generator: Engine bestätigt die Lösung');
-console.log(`PASS V2.30.0: Story – ${files.length} Kapitel, ${missions} Missionen (je genau eine Lösung) und ${repairs} Werkstatt-Reparaturen; Generator für Ebenen-Level geprüft.`);
+console.log(`PASS V2.31.0: Story – ${files.length} Kapitel, ${missions} Missionen (je genau eine Lösung) und ${repairs} Werkstatt-Reparaturen; Generator für Ebenen-Level geprüft.`);

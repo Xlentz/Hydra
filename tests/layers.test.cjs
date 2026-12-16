@@ -50,4 +50,12 @@ console.log('PASS V2.28.0: Kreuzung auf Etagen (Engine und Solver).');
   const rc = solve(lc); assert.strictEqual(rc.count, 1, 'Solver: Messpunkt erzwingt den Umweg');
   assert.ok(E.simulateLayers(lc, toPlacements(lc, rc.sols[0], E.portsFor)).ok, 'Solver-Lösung mit Messpunkt bestätigt'); }
 console.log('PASS V2.29.0: Ventil und Messpunkt auf Etagen (Engine und Solver).');
+// V2.31.0: vier Schachtenden übereinander (zwei Schächte einer Spalte) werden von unten nach oben paarweise verbunden
+{ const { toPlacements } = require('../tools/layersolve.cjs');
+  const L = { cols: 1, rows: 1, layers: 4 }, pm = toPlacements(L, '0:H0A 1:H0A 2:H0B 3:H0B', E.portsFor);
+  assert.deepStrictEqual([0, 1, 2, 3].map(k => pm.get(k).link), [1, 0, 3, 2], 'Schachtpaare je Spalte');
+  const { generate } = require('../tools/layergen.cjs');
+  const g = generate({ cols: 4, rows: 4, layers: 4, colors: ['A', 'B'], shafts: [2, 3], splitters: [1, 1], valves: [1, 1], len: [4, 6], seed: 31, tries: 60 });
+  assert.ok(g && g.count === 1 && E.simulateLayers(g.level, toPlacements(g.level, g.solution, E.portsFor)).ok, 'gestapelte Schächte: Engine bestätigt die Solver-Lösung'); }
+console.log('PASS V2.31.0: Zwei Schächte übereinander in einer Spalte (Zuordnung der Enden).');
 console.log('PASS V2.25.0: Prototyp Ebenen – 4 Level (eines mit 3 Ebenen), je genau eine Lösung, Engine bestätigt; Schachtregel A.');

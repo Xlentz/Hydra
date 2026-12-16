@@ -1,4 +1,4 @@
-# Roadmap und offene Punkte (Stand V2.30.0)
+# Roadmap und offene Punkte (Stand V2.31.0)
 
 ## Empfohlene Reihenfolge
 1. ~~**Abnahme Level 21–150**~~ Stand 14.12.2026: Projektinhaber hat 140 Missionen gelöst (Einfach 46/46, Mittel 40/40, Schwer 51/65, Experte 3/49), keine besonderen Auffälligkeiten. Rückmeldungen zu einzelnen Leveln weiterhin willkommen.

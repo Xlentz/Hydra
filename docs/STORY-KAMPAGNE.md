@@ -88,4 +88,8 @@ getrenntem Fortschritt.
   Dafür kennen `simulateLayers`, `tools/layersolve.cjs` und `tools/layergen.cjs` jetzt Ventile und Messpunkte.
 - V2.30.0: Kapitel 5 „Turmkrone“ (vier Etagen, Kombinationen aus Splitter, Kreuzung, Messpunkt und Ventil; Fund
   und Reparatur des Steuerkerns von HL-7 – ein Verbund aus fest eingebautem Splitter und Kreuzung).
-  Offen: Kapitel 6 (Finale „Hyper“ im Rechenzentrum).
+- V2.31.0: Kapitel 6 „Rechenzentrum“ (Finale, Stufe „Hyper“: 4 × 4 bis 5 × 5, zwei bis vier Etagen, bis zu drei
+  Farben, alle Mechaniken; keine Werkstatt). Damit ist der Kapitelplan vollständig als Prototyp spielbar
+  (6 Kapitel, 40 Missionen, 5 Werkstatt-Aufgaben).
+  Offen (Entscheidung Projektinhaber): Einbindung in die App (Story-Eintrag auf dem Startbildschirm, Fortschritt im
+  Spielstand mit Migration, XP), Hyper-Missionen zusätzlich als Stufe in der Missionsübersicht, Abschnitt 6.

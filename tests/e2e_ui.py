@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.30.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.31.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -353,6 +353,12 @@ with sync_playwright() as p:
     check('Werkstatt: Kreuzung fest eingebaut',pg.inner_text('.gs-kicker').strip().startswith('KAPITEL 3 · WERKSTATT') and pg.query_selector('#board .ly-cross') is not None)
     pg.click('[data-piece="straight"]');pg.click('[data-cell="5"]')
     check('Werkstatt: Kreuzung muss nicht gedreht werden','Kreuzung' in pg.inner_text('#gameFeedback'),pg.inner_text('#gameFeedback'))
+    # V2.30.0: Kapitel 5 – vier Etagen: vier Ebenen-Tasten, Namen ohne Umbruch, kein Scrollen
+    pg.evaluate("localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:Object.fromEntries('S1 S2 S3 R1 S4 S5 S6 S7 S8 H1 H2 H3 H4 H5 H6 R2 H7 H8 G1 G2 G3 G4 R3 G5 G6 G7 B1 B2 B3 R4 B4 B5'.split(' ').map(k=>[k,3]))}))");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
+    pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]')
+    tabs=pg.eval_on_selector_all('#layerTabs .ly-tab b','e=>e.map(b=>[b.textContent,b.getClientRects().length===1&&b.scrollWidth<=b.clientWidth+1])')
+    check('Story Kapitel 5: vier Ebenen-Tasten ohne Umbruch',pg.inner_text('.gs-kicker').strip().startswith('KAPITEL 5 · MISSION 1') and len(tabs)==4 and all(t[1] for t in tabs),tabs)
+    check('Story Kapitel 5: kein Scrollen',pg.evaluate('document.documentElement.scrollHeight<=innerHeight+1'))
     check('Story: Spielstand der Missionen unverändert',pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")==save_before)
     pg.evaluate("localStorage.removeItem('hydra-logic-story-proto')")
     pg.goto(URL);pg.wait_for_selector('.home-screen')

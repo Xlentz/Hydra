@@ -60,7 +60,10 @@ function toPlacements(L, sol, portsFor) {
     else if (c[0] === 'E') { const out = +c[1], no = +c[2], want = [(out + 2) % 4, no].sort().join();
       const rotation = [0, 1, 2, 3].find(r => portsFor({ type: 'elbow', rotation: r }).slice().sort().join() === want);
       m.set(k, { type: 'elbow', rotation }); }
-    else if (c[0] === 'H') { const link = parts.find(([k2, c2]) => c2[0] === 'H' && k2 % N === k % N && Math.abs(Math.floor(k2 / N) - Math.floor(k / N)) === 1)[0];
+    else if (c[0] === 'H') { // Schächte einer Spalte von unten nach oben paarweise zuordnen: jeder Schacht reicht genau
+      // eine Etage weit, Enden belegen verschiedene Felder; bei vier Enden übereinander sind es zwei Schächte (V2.31.0).
+      const col = parts.filter(([k2, c2]) => c2[0] === 'H' && k2 % N === k % N).map(([k2]) => k2).sort((x, y) => x - y);
+      const i = col.indexOf(k), link = col[i % 2 === 0 ? i + 1 : i - 1];
       m.set(k, { type: 'shaft', rotation: (+c[1] + 3) % 4, link }); }
   }
   return m;
