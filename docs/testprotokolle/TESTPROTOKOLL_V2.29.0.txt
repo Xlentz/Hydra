@@ -1,0 +1,14 @@
+Hydra-Logic V2.29.0 – Testprotokoll (Build 42c94aace9, Commit b90c606)
+
+Änderung: Story-Kapitel 4 „Brückenbezirk“ (6 Einträge, Messpunkte und Ventile auf Etagen, Werkstatt Ventil);
+  vorher Ventil und Messpunkt in Engine, Solver, Generator und Darstellung (Commit 9546b7b). Kampagne und
+  Spielstand unverändert.
+
+npm test: alle Gruppen PASS (Story: 4 Kapitel, 28 Missionen je genau eine Lösung, 4 Werkstatt-Reparaturen;
+  Ebenen: Ventil und Messpunkt in Engine und Solver).
+Levelcheck: 256 Level, 0 Fehler, 1 Warnung (Level 16, unverändert).
+GitHub Actions (Commits 9546b7b und b90c606): Tests erfolgreich (npm test, e2e_ui.py index.html und Einzeldatei,
+  e2e_update.py, e2e_play.py Level 1–20).
+Zusatz (Skript, lokal): alle 6 Einträge von Kapitel 4 per Antippen gelöst, kein Scrollen bei 390 x 844 (844/844),
+  keine Konsolenfehler, Spielstand unverändert; Screenshots angesehen (Ventil, Messpunkt, drei Etagen).
+Nicht geprüft: echtes iPhone.

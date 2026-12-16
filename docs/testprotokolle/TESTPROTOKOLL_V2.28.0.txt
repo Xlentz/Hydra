@@ -1,0 +1,14 @@
+Hydra-Logic V2.28.0 – Testprotokoll (Build 719eda78e5, Commit 33bbf94)
+
+Änderung: Story-Kapitel 3 „Die Galerie“ (8 Einträge, bis 3 Etagen, Werkstatt Kreuzung); Kreuzung auf Etagen
+  (Engine, Solver, Generator, Oberfläche). Kampagne und Spielstand unverändert.
+
+npm test: alle Gruppen PASS (Story: 3 Kapitel, jede Mission genau eine Lösung, Werkstatt mit Kreuzung genau eine
+  Lösung per Brute Force; Ebenen: Kreuzung in Engine und Solver).
+Levelcheck: 256 Level, 0 Fehler, 1 Warnung (Level 16, unverändert).
+GitHub Actions (Commit 33bbf94): Tests erfolgreich (npm test, e2e_ui.py index.html und Einzeldatei, e2e_update.py,
+  e2e_play.py Level 1–20; neu im Oberflächentest: Werkstatt Kreuzung).
+Lokal: Browser-Läufe durch Neustart der Testumgebung abgebrochen; maßgeblich ist der GitHub-Lauf.
+Zusatz (Skript, lokal): alle 8 Einträge von Kapitel 3 per Antippen gelöst, keine Konsolenfehler; Screenshots angesehen
+  (Kreuzung mit zwei getrennt gefärbten Durchgängen; 3D-Ansicht 5 x 5 x 3 klein, aber lesbar).
+Nicht geprüft: echtes iPhone.
