@@ -416,3 +416,5 @@ details.story-chapter.locked>summary b{opacity:.6}
 .story-ch-intro{margin:0 0 10px;font-size:13px;line-height:1.45;color:#a9bdd6}
 /* Ebenen: Kreuzung mit zwei Durchgängen (V2.28.0); der West–Ost-Durchgang liegt sichtbar über einer Brücke */
 .ly-cross .ly-bridge{fill:#04101e;stroke:none}
+/* Ebenen: Messpunkt in der 3D-Ansicht (V2.29.0) */
+.ly-iso .ly-icp{fill:none;stroke-width:2.2;stroke-dasharray:4 3}

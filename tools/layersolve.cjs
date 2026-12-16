@@ -8,13 +8,17 @@ function solve(L, cap = 50) {
   const { cols, rows } = L, K = (x,y,z) => (z*rows + y)*cols + x;
   const block = new Set([...L.walls, ...L.sources, ...L.targets].map(o => K(o.x,o.y,o.z)));
   const tgt = new Map(L.targets.map(t => [K(t.x,t.y,t.z), t]));
+  // Ventile und Messpunkte (seit V2.29.0): Ventil = festes Feld (nur Farbe und Richtung), Messpunkt = Pflichtfeld der Farbe
+  const valveAt = new Map((L.valves || []).map(v => [K(v.x,v.y,v.z), v])), vUsed = new Set();
+  const onColor = (k, id) => { const u = used.get(k); return u === 'X' ? pass.get(k+':0') === id || pass.get(k+':1') === id : !!u && u.endsWith(id); };
   const used = new Map(); const inv = { splitter: 0, cross: 0, ...L.inventory }; const pass = new Map(); const reached = new Set(); const sols = []; let nodes = 0;
   const srcs = L.sources;
   function color(i, pending) {
     if (i === srcs.length) { sols.push([...used].map(([k,v]) => k+':'+v).sort().join(' ')); return sols.length >= cap; }
     const s = srcs[i];
     const targets = L.targets.filter(t => t.id === s.id).map(t => K(t.x,t.y,t.z));
-    return walk(s.x, s.y, s.z, s.out, () => targets.every(k => reached.has(k)) && color(i+1));
+    const cps = (L.checkpoints || []).filter(c => c.id === s.id).map(c => K(c.x,c.y,c.z)), vls = (L.valves || []).filter(v => v.id === s.id).map(v => K(v.x,v.y,v.z));
+    return walk(s.x, s.y, s.z, s.out, () => targets.every(k => reached.has(k)) && cps.every(k => onColor(k, s.id)) && vls.every(k => vUsed.has(k)) && color(i+1));
     function walk(x,y,z,out,done) {
       nodes++;
       const nx = x + D[out][0], ny = y + D[out][1];
@@ -23,6 +27,8 @@ function solve(L, cap = 50) {
       const t = tgt.get(k);
       if (t) { if (t.id === s.id && t.entry === (out+2)%4 && !reached.has(k)) { reached.add(k); const r = done(); reached.delete(k); return r; } return false; }
       if (block.has(k)) return false;
+      const v = valveAt.get(k);
+      if (v) { if (v.id !== s.id || v.dir !== out || vUsed.has(k)) return false; vUsed.add(k); const r = walk(nx,ny,z,out,done); vUsed.delete(k); return r; }
       // Kreuzung (seit V2.28.0): zwei getrennte Durchgänge; eine schon gesetzte Kreuzung nimmt eine zweite Leitung quer auf
       const pk = k + ':' + (out % 2);
       if (used.get(k) === 'X') { if (pass.has(pk)) return false; pass.set(pk, s.id); const r = walk(nx,ny,z,out,done); pass.delete(pk); return r; }
@@ -35,7 +41,7 @@ function solve(L, cap = 50) {
       if (inv.splitter > 0) { const a = out, b = (out+3)%4; inv.splitter--; used.set(k,'P'+((out+3)%4)+s.id);
         // Drehung r: Eingang (3+r)%4 = Richtung, aus der der Strom kommt = (out+2)%4 → r = (out+3)%4
         if (walk(nx,ny,z,a,() => walk(nx,ny,z,b,done))) return true; used.delete(k); inv.splitter++; }
-      if (inv.shaft > 0) for (const dz of [1,-1]) { const z2 = z+dz; if (z2<0||z2>=L.layers) continue; const k2=K(nx,ny,z2); if (block.has(k2)||used.has(k2)||tgt.has(k2)) continue;
+      if (inv.shaft > 0) for (const dz of [1,-1]) { const z2 = z+dz; if (z2<0||z2>=L.layers) continue; const k2=K(nx,ny,z2); if (block.has(k2)||used.has(k2)||tgt.has(k2)||valveAt.has(k2)) continue;
         for (let no = 0; no < 4; no++) { inv.shaft--; used.set(k,'H'+((out+2)%4)+s.id); used.set(k2,'H'+no+s.id); if (walk(nx,ny,z2,no,done)) return true; used.delete(k); used.delete(k2); inv.shaft++; } }
       return false;
     }

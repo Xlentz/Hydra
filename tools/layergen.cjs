@@ -48,7 +48,7 @@ function generate(spec) {
               return grow(nx, ny, z, out, a) && grow(nx, ny, z, (out + 3) % 4, b);
             }
             const turn = R(), no = turn < 0.55 ? out : turn < 0.775 ? (out + 1) % 4 : (out + 3) % 4;
-            steps.push({ k: K(nx, ny, z), code: no === out ? 'S' + (out % 2) : 'E' + out + no });
+            steps.push({ k: K(nx, ny, z), code: no === out ? 'S' + (out % 2) : 'E' + out + no, d: out });
             loc.add(K(nx, ny, z)); x = nx; y = ny; out = no; n++;
           }
           const tx = x + D[out][0], ty = y + D[out][1];
@@ -68,9 +68,19 @@ function generate(spec) {
       if (!ok) { fail = true; break; }
     }
     if (fail) continue;
+    // Ventile und Messpunkte (seit V2.29.0): je Farbe auf Geraden (Ventil, festes Feld) bzw. Rohren (Messpunkt) des Lösungswegs.
+    // Zufallszahlen nur, wenn die Spec sie verlangt – sonst bleiben ältere Seeds gültig.
+    const valves = [], checkpoints = [], P = (k) => ({ x: k % cols, y: Math.floor(k / cols) % rows, z: Math.floor(k / (cols * rows)) });
+    paths.forEach((p, ci) => { const id = spec.colors[ci];
+      for (const [key, list] of [['valves', valves], ['checkpoints', checkpoints]]) { if (!spec[key]) continue;
+        const [a, b] = spec[key], want = a + Math.floor(R() * (b - a + 1));
+        for (let n = 0; n < want; n++) {
+          const cand = p.filter(st => !st.taken && !crossAt.has(st.k) && (key === 'valves' ? st.code[0] === 'S' : st.code[0] === 'S' || st.code[0] === 'E'));
+          if (!cand.length) break; const st = pick(cand); st.taken = true;
+          if (key === 'valves') { st.code = 'V'; list.push({ id, ...P(st.k), dir: st.d, color: COLORS[id] }); } else list.push({ id, ...P(st.k), color: COLORS[id] }); } } });
     const inv = { straight: 0, elbow: 0, shaft: 0 };
-    for (const p of paths) for (const s of p) { if (s.code === 'C') continue; const t = s.code[0] === 'S' && crossAt.has(s.k) ? 'cross' : { S: 'straight', E: 'elbow', H: 'shaft', P: 'splitter' }[s.code[0]]; inv[t] = (inv[t] || 0) + (t === 'shaft' ? 0.5 : 1); }
-    const level = { cols, rows, layers, sources, targets, walls: [], inventory: inv };
+    for (const p of paths) for (const s of p) { if (s.code === 'C' || s.code === 'V') continue; const t = s.code[0] === 'S' && crossAt.has(s.k) ? 'cross' : { S: 'straight', E: 'elbow', H: 'shaft', P: 'splitter' }[s.code[0]]; inv[t] = (inv[t] || 0) + (t === 'shaft' ? 0.5 : 1); }
+    const level = { cols, rows, layers, sources, targets, walls: [], inventory: inv, ...(valves.length ? { valves } : {}), ...(checkpoints.length ? { checkpoints } : {}) };
     const free = []; for (let z = 0; z < layers; z++) for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) if (!used.has(K(x, y, z))) free.push({ x, y, z });
     // Hindernisse ergänzen, bis genau eine Lösung
     const order = free.map(f => [R(), f]).sort((a, b) => a[0] - b[0]).map(a => a[1]);

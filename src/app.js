@@ -389,14 +389,18 @@ let layerZ=0,isoView=false,lyErr=null,lyPre=null;
 // in der Bauteilleiste „portal“ (Inventar = 2 Enden je Schacht), für die Engine wird er zu „shaft“.
 function protoLevel(n){const p=PROTO_LAYERS[n-1];
  return {id:"E"+n,proto:n,layered:{cols:p.cols,rows:p.rows,layers:p.layers},title:p.title,description:p.description,hints:p.hints,sector:"Ebenen",xp:0,cols:p.cols,rows:p.rows,layers:p.layers,
-  sources:p.sources,targets:p.targets,walls:p.walls,inventory:{straight:p.inventory.straight||0,elbow:p.inventory.elbow||0,splitter:p.inventory.splitter||0,cross:p.inventory.cross||0,portal:2*(p.inventory.shaft||0)}}}
+  sources:p.sources,targets:p.targets,walls:p.walls,valves:p.valves||[],checkpoints:p.checkpoints||[],inventory:{straight:p.inventory.straight||0,elbow:p.inventory.elbow||0,splitter:p.inventory.splitter||0,cross:p.inventory.cross||0,portal:2*(p.inventory.shaft||0)}}}
 const LY=()=>currentLevel&&currentLevel.layered;
 const lyN=()=>currentLevel.cols*currentLevel.rows;
 const lyZ=i=>Math.floor(i/lyN());
 const lyPos=i=>{const l=currentLevel,r=i%lyN();return [r%l.cols,Math.floor(r/l.cols),lyZ(i)]};
 const lyIdx=(x,y,z)=>(z*currentLevel.rows+y)*currentLevel.cols+x;
 const lyName=z=>{const L=LY().layers;return z===L-1?"OBEN":z===0?"UNTEN":L===3?"MITTE":`MITTE ${z}`};
-function lyFixed(i){const l=currentLevel,[x,y,z]=lyPos(i),m=o=>o.x===x&&o.y===y&&o.z===z;return l.sources.find(m)?"source":l.targets.find(m)?"target":l.walls.find(m)?"wall":null}
+function lyFixed(i){const l=currentLevel,[x,y,z]=lyPos(i),m=o=>o.x===x&&o.y===y&&o.z===z;return l.sources.find(m)?"source":l.targets.find(m)?"target":l.walls.find(m)?"wall":(l.valves||[]).find(m)?"valve":null}
+// Messpunkt und Ventil auf Etagen (V2.29.0)
+function lyAt(list,i){const [x,y,z]=lyPos(i);return (list||[]).find(o=>o.x===x&&o.y===y&&o.z===z)}
+function lyCheckpointHTML(cp){const i=lyIdx(cp.x,cp.y,cp.z),hit=!!(lastResult&&lastResult.routes.some(r=>r.id===cp.id&&r.path.some(g=>g.index===i)));
+ return `<svg class="cp-mark${hit?" hit":""}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6L94 50L50 94L6 50Z"/><text x="50" y="84" text-anchor="middle">${esc(cp.id)}</text></svg>`}
 const lyPort=p=>(1+(p.rotation||0))%4; // Anschluss eines Schachtendes: Osten + Drehung
 function lySim(){const l=currentLevel,m=new Map();for(const [i,p] of placements)m.set(i,p.type==="portal"?{type:"shaft",rotation:p.rotation,link:p.link}:p);
  const fx=t=>(l.fixed||[]).filter(f=>f.type===t).length;
@@ -442,9 +446,11 @@ function lyShaftSVG(i,p,color,state){const z=lyZ(i),zm=lyZ(p.link),up=zm>z,d=lyP
 function lyBoardHTML(){const l=currentLevel,res=lastResult||lyPre,tips=lyTips(lyPre);let html="";
  for(let y=0;y<l.rows;y++)for(let x=0;x<l.cols;x++){const i=lyIdx(x,y,layerZ),f=lyFixed(i),e=f==="source"?l.sources.find(o=>o.x===x&&o.y===y&&o.z===layerZ):f==="target"?l.targets.find(o=>o.x===x&&o.y===y&&o.z===layerZ):null,p=placements.get(i),seg=p?lySeg(i,res):null;
   const state=seg?(lastResult?(lastResult.ok?"flow":seg.routeOk?"flow":"pre"):"pre"):"";
-  const cls="cell"+(f==="wall"?" wall":"")+(f==="source"?" source":"")+(f==="target"?" target":"")+(selectedCell===i?" selected":"")+(seg?" flowed":"")+(lyErr===i?" ly-err":"");
-  const content=f==="source"?endpointHTML(e,true):f==="target"?endpointHTML(e,false):f==="wall"?WALL_SVG:p?(p.type==="portal"?lyShaftSVG(i,p,seg&&seg.color,state):p.type==="cross"?lyCrossSVG(i,res):lyPipeSVG(p,seg&&seg.color,state)):tips.has(i)?tipHTML(tips.get(i)):'<span class="cell-dot" aria-hidden="true"></span>';
-  const aria=e?(f==="source"?`Quelle ${e.id}, Richtung ${dirLabel(e.out)}`:`Senke ${e.id}, Eingang ${dirLabel(e.entry)}`):f==="wall"?"Hindernis":p?(p.type==="portal"?`Schachtende, Anschluss nach ${DIR_WORD[lyPort(p)]}, führt zu Ebene ${lyZ(p.link)+1}`:(p.type==="cross"?"Kreuzung":`${Engine.PIECES[p.type].label}, ${p.rotation*90} Grad`)):tips.has(i)?`Freies Feld, hier fließt Strom nach ${DIR_WORD[tips.get(i).dir]} weiter`:"Freies Feld";
+  const cls="cell"+(f==="wall"?" wall":"")+(f==="valve"?" valve":"")+(lyAt(l.checkpoints,i)?" checkpoint":"")+(f==="source"?" source":"")+(f==="target"?" target":"")+(selectedCell===i?" selected":"")+(seg?" flowed":"")+(lyErr===i?" ly-err":"");
+  const vv=f==="valve"?lyAt(l.valves,i):null,cpp=lyAt(l.checkpoints,i);
+  let content=f==="source"?endpointHTML(e,true):f==="target"?endpointHTML(e,false):f==="wall"?WALL_SVG:vv?valveHTML(vv,true):p?(p.type==="portal"?lyShaftSVG(i,p,seg&&seg.color,state):p.type==="cross"?lyCrossSVG(i,res):lyPipeSVG(p,seg&&seg.color,state)):tips.has(i)?tipHTML(tips.get(i)):'<span class="cell-dot" aria-hidden="true"></span>';
+  if(cpp)content=lyCheckpointHTML(cpp)+content;
+  const aria=(vv?`Ventil ${vv.id}, Durchfluss nach ${DIR_WORD[vv.dir]}`:"")+(cpp?`Messpunkt ${cpp.id}, `:"")+(vv?"":e?(f==="source"?`Quelle ${e.id}, Richtung ${dirLabel(e.out)}`:`Senke ${e.id}, Eingang ${dirLabel(e.entry)}`):f==="wall"?"Hindernis":p?(p.type==="portal"?`Schachtende, Anschluss nach ${DIR_WORD[lyPort(p)]}, führt zu Ebene ${lyZ(p.link)+1}`:(p.type==="cross"?"Kreuzung":`${Engine.PIECES[p.type].label}, ${p.rotation*90} Grad`)):tips.has(i)?`Freies Feld, hier fließt Strom nach ${DIR_WORD[tips.get(i).dir]} weiter`:"Freies Feld");
   html+=`<button class="${cls}" data-cell="${i}"${e?` style="--endpoint:${e.color}"`:""} aria-label="${aria}">${content}</button>`}
  return html}
 function isoHTML(){const l=currentLevel,L=l.layers,res=lastResult||lyPre,n=l.cols+l.rows,W=340,w=Math.min(68,318*4/(n*(1+.8*(L-1)))),h=w/2,T=Math.max(5,w*.14),H=.8*n*h/2,ox=(W+10-n*w/2)/2+l.rows*w/2,oy=14,total=Math.ceil(n*h/2+(L-1)*H+oy+T+18);
@@ -464,6 +470,9 @@ function isoHTML(){const l=currentLevel,L=l.layers,res=lastResult||lyPre,n=l.col
    if(p.type==="cross"){for(const d of [0,1,2,3]){const g=lyCrossSeg(i,res,d%2);s+=stroke(c,P(x+ED[d][0],y+ED[d][1],z),g?g.color:"#7f9bbd",g?(lastResult?"flow":"pre"):"",w*.13)}continue}
    const ports=p.type==="portal"?[lyPort(p)]:Engine.portsFor(p);for(const d of ports)s+=stroke(c,P(x+ED[d][0],y+ED[d][1],z),col,st,w*.13);
    if(p.type==="portal")ends+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${w*.2}" ry="${h*.2}" class="ly-iend" style="stroke:${col}"/>`}
+  for(const v of l.valves||[]){if(v.z!==z)continue;const c=C(v.x,v.y,z);for(const d of [v.dir,(v.dir+2)%4])stroke(c,P(v.x+ED[d][0],v.y+ED[d][1],z),v.color,lastResult?"flow":"pre",w*.13);
+   const tip=P(v.x+.5+(ED[v.dir][0]-.5)*.8,v.y+.5+(ED[v.dir][1]-.5)*.8,z);ends+=`<rect x="${c[0]-w*.14}" y="${c[1]-h*.22}" width="${w*.28}" height="${h*.44}" rx="3" fill="#0b1c30" stroke="${v.color}" stroke-width="2"/><circle cx="${tip[0]}" cy="${tip[1]}" r="${w*.06}" fill="${v.color}"/>`}
+  for(const cp of l.checkpoints||[]){if(cp.z!==z)continue;const q=[P(cp.x+.5,cp.y+.12,z),P(cp.x+.88,cp.y+.5,z),P(cp.x+.5,cp.y+.88,z),P(cp.x+.12,cp.y+.5,z)].map(p=>p.join(",")).join(" ");ends+=`<polygon points="${q}" class="ly-icp" style="stroke:${cp.color||"#ffbd59"}"/>`}
   for(const o of [...l.sources.map(o=>[o,1]),...l.targets.map(o=>[o,0])]){const [e,src]=o;if(e.z!==z)continue;const [cx,cy]=C(e.x,e.y,z),d=src?e.out:e.entry;
    stroke([cx,cy],P(e.x+ED[d][0],e.y+ED[d][1],z),e.color,lastResult?"flow":"pre",w*.13);
    ends+=`<ellipse cx="${cx}" cy="${cy}" rx="${w*.26}" ry="${h*.3}" fill="${src?e.color:"#06101f"}" stroke="${e.color}" stroke-width="2.5"/><text x="${cx}" y="${cy+3.5}" text-anchor="middle" class="ly-lbl" fill="${src?"#06101f":e.color}">${esc(e.id)}</text>`}
@@ -484,7 +493,7 @@ function bindLayers(){document.querySelectorAll("#board .ly-plane,#layerTabs [da
  const t=$("#ly3d");if(t)t.onclick=()=>{isoView=!isoView;refreshGame()}}
 function updateLayerChrome(){lyPre=lySim();const tabs=$("#layerTabs");if(tabs)tabs.innerHTML=layerTabsHTML();const b=$("#board");if(b){b.classList.toggle("iso",isoView);b.setAttribute("aria-label",isoView?"Spielfeld, 3D-Ansicht":`Spielfeld, Ebene ${layerZ+1}`)}const t=$("#ly3d");if(t){t.classList.toggle("on",isoView);t.setAttribute("aria-pressed",String(isoView))}}
 function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get(index);
- if(f){setFeedback("Feld belegt.","Quelle, Senke und Hindernisse lassen sich nicht ändern.");return}
+ if(f){setFeedback("Feld belegt.",f==="valve"?"Das Ventil ist fest eingebaut. Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung.":"Quelle, Senke und Hindernisse lassen sich nicht ändern.");return}
  const done=(t,x)=>{lastResult=null;lyErr=null;setFeedback(t,x);refreshGame()};
  if(prior){pushHistory();
   if(prior.locked&&selectedType==="erase"){history.pop();setFeedback("Fest eingebaut.",`Das reparierte Teil bleibt an seinem Platz. Antippen dreht ${prior.type==="portal"?"das Schachtende":"es"}.`);return}
@@ -545,7 +554,7 @@ function bindStory(){document.querySelectorAll("[data-story]").forEach(b=>b.oncl
  const r=$("#storyReset");if(r)r.onclick=()=>confirmModal("Story zurücksetzen","Den Fortschritt des Story-Prototyps auf diesem Gerät löschen? Der Spielstand der Missionen bleibt unberührt.",()=>{storySave({done:{}});render()})}
 function storyLevel(ci,mi){const m=Story[ci].missions[mi],d=m.level||m,num=Story[ci].missions.slice(0,mi+1).filter(x=>x.kind!=="repair").length;
  return {id:"S-"+m.id,story:{ci,mi,id:m.id},storyLabel:`KAPITEL ${Story[ci].chapter} · ${m.kind==="repair"?"WERKSTATT":"MISSION "+num}`,layered:{cols:d.cols,rows:d.rows,layers:d.layers},title:m.title,description:m.description,hints:m.hints,sector:"Story",xp:0,
-  cols:d.cols,rows:d.rows,layers:d.layers,sources:d.sources,targets:d.targets,walls:d.walls,fixed:d.fixed||[],inventory:{straight:d.inventory.straight||0,elbow:d.inventory.elbow||0,splitter:d.inventory.splitter||0,cross:d.inventory.cross||0,portal:2*(d.inventory.shaft||0)}}}
+  cols:d.cols,rows:d.rows,layers:d.layers,sources:d.sources,targets:d.targets,walls:d.walls,fixed:d.fixed||[],valves:d.valves||[],checkpoints:d.checkpoints||[],inventory:{straight:d.inventory.straight||0,elbow:d.inventory.elbow||0,splitter:d.inventory.splitter||0,cross:d.inventory.cross||0,portal:2*(d.inventory.shaft||0)}}}
 function startStory(ci,mi){if(!Story[ci]||!Story[ci].missions[mi]||!storyOpen(ci,mi))return;const m=Story[ci].missions[mi];
  startLayered(storyLevel(ci,mi));
  openModal(m.title,m.before.text,`<button class="action-btn primary" data-modal-close>${m.kind==="repair"?"Reparatur beginnen":"Los geht’s"}</button>`);

@@ -17,7 +17,8 @@ for (const f of files) {
     assert.ok(m.cols <= 8 && m.rows <= 8 && m.layers >= 1 && m.layers <= 4, `${tag}: Größe im Rahmen`);
     if (m.kind === 'repair') {
       repairs++;
-      assert.ok(m.part && Array.isArray(m.fixed) && m.fixed.length >= 1, `${tag}: Reparatur mit fest eingebautem Teil`);
+      if (m.part === 'valve') { m.fixed = m.fixed || []; assert.ok((m.valves || []).length >= 1, `${tag}: Reparatur mit Ventil`); }
+      else assert.ok(m.part && Array.isArray(m.fixed) && m.fixed.length >= 1, `${tag}: Reparatur mit fest eingebautem Teil`);
       assert.ok(m.fixed.every(o => o.type === m.part || (m.part === 'shaft' && o.type === 'shaft')), `${tag}: fest eingebaut ist das reparierte Teil`);
       assert.ok(c.missions.slice(0, mi).some(x => x.reward === m.part), `${tag}: Teil wurde vorher gefunden`);
       // fest eingebautes Teil wie geliefert (verdreht) → kein Fluss; per Brute Force genau eine Lösung

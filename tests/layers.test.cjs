@@ -36,4 +36,18 @@ L.forEach((l, i) => {
   const res = E.simulateLayers(l, new Map([[4, { type: 'cross', rotation: 0 }]]));
   assert.deepStrictEqual(res.routes.map(x => x.path.find(p => p.type === 'cross').axis), [1, 0], 'Durchgang je Farbe (West–Ost, Nord–Süd)'); }
 console.log('PASS V2.28.0: Kreuzung auf Etagen (Engine und Solver).');
+// V2.29.0: Ventil und Messpunkt auf Etagen
+{ const { solve, toPlacements } = require('../tools/layersolve.cjs');
+  const base = { cols: 4, rows: 2, layers: 1, walls: [], sources: [{ id: 'A', x: 0, y: 0, z: 0, out: 1 }], targets: [{ id: 'A', x: 3, y: 0, z: 0, entry: 3 }] };
+  const lv = { ...base, valves: [{ id: 'A', x: 2, y: 0, z: 0, dir: 1 }], inventory: { straight: 1, elbow: 4, shaft: 0 } };
+  assert.ok(E.simulateLayers(lv, new Map([[1, { type: 'straight', rotation: 0 }]])).ok, 'Ventil in Pfeilrichtung passierbar');
+  assert.match(E.simulateLayers({ ...lv, valves: [{ id: 'A', x: 2, y: 0, z: 0, dir: 3 }] }, new Map([[1, { type: 'straight', rotation: 0 }]])).routes[0].reason, /Pfeilrichtung/, 'Ventil gegen den Pfeil gesperrt');
+  assert.match(E.simulateLayers({ ...lv, valves: [{ id: 'B', x: 2, y: 0, z: 0, dir: 1 }] }, new Map([[1, { type: 'straight', rotation: 0 }]])).routes[0].reason, /sperrt/, 'Ventil fremder Farbe gesperrt');
+  const r = solve({ ...lv }); assert.strictEqual(r.count, 1, 'Solver: Ventil');
+  assert.ok(E.simulateLayers(lv, toPlacements(lv, r.sols[0], E.portsFor)).ok, 'Solver-Lösung mit Ventil bestätigt');
+  const lc = { ...base, checkpoints: [{ id: 'A', x: 1, y: 1, z: 0 }], inventory: { straight: 2, elbow: 4, shaft: 0 } };
+  assert.match(E.simulateLayers(lc, new Map([[1, { type: 'straight', rotation: 0 }], [2, { type: 'straight', rotation: 0 }]])).routes[0].reason, /Messpunkt/, 'Messpunkt ausgelassen');
+  const rc = solve(lc); assert.strictEqual(rc.count, 1, 'Solver: Messpunkt erzwingt den Umweg');
+  assert.ok(E.simulateLayers(lc, toPlacements(lc, rc.sols[0], E.portsFor)).ok, 'Solver-Lösung mit Messpunkt bestätigt'); }
+console.log('PASS V2.29.0: Ventil und Messpunkt auf Etagen (Engine und Solver).');
 console.log('PASS V2.25.0: Prototyp Ebenen – 4 Level (eines mit 3 Ebenen), je genau eine Lösung, Engine bestätigt; Schachtregel A.');

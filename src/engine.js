@@ -332,6 +332,7 @@
     for (const s of level.sources) fixed.set(at(s.x, s.y, s.z), { kind: "source", data: s });
     for (const t of level.targets) fixed.set(at(t.x, t.y, t.z), { kind: "target", data: t });
     for (const w of level.walls || []) fixed.set(at(w.x, w.y, w.z), { kind: "wall" });
+    for (const v of level.valves || []) fixed.set(at(v.x, v.y, v.z), { kind: "valve", data: v }); // seit V2.29.0
     const LABEL = { straight: "Gerade", elbow: "Bogen", shaft: "Schacht", splitter: "Splitter", cross: "Kreuzung" };
     const used = { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0 };
     for (const [i, p] of map) {
@@ -361,6 +362,15 @@
           const fail = t => { if (route.errAt === null) route.errAt = i; return t; };
           if (f && f.kind === "wall") return fail("Der Fluss trifft auf ein Hindernis.");
           if (f && f.kind === "source") return fail("Der Fluss trifft auf eine andere Quelle.");
+          // Ventil (seit V2.29.0 auf Etagen): festes Feld, nur Leitung seiner Kennung, nur in Pfeilrichtung, Pflicht
+          if (f && f.kind === "valve") {
+            const v = f.data;
+            if (v.id !== source.id) return fail(`Das Ventil ${v.id} sperrt die Leitung ${source.id} – es lässt nur Leitung ${v.id} durch.`);
+            if (v.dir !== out) return fail(`Das Ventil ${v.id} lässt Strom nur in Pfeilrichtung durch.`);
+            if (seen.has(i)) return fail("Kreislauf erkannt.");
+            seen.add(i); route.path.push({ index: i, x, y, z, kind: "pipe", type: "valve", rotation: (v.dir + 1) % 2, entry, exit: out });
+            continue;
+          }
           if (f && f.kind === "target") {
             const t = f.data; route.path.push({ index: i, x, y, z, kind: "target", entry, exit: null });
             if (t.id !== source.id) return fail("Der Fluss erreicht die falsche Senke.");
@@ -407,6 +417,15 @@
       if (!reason) {
         const missing = level.targets.filter(t => t.id === source.id && !reached.has(at(t.x, t.y, t.z)));
         if (missing.length) route.reason = `Nicht alle Senken von Quelle ${source.id} werden versorgt.`;
+      }
+      // Messpunkte und Ventile (seit V2.29.0 auf Etagen): jede(s) dieser Farbe muss auf dem Weg liegen
+      if (!route.reason) {
+        const on = new Set(route.path.map(g => g.index));
+        const cp = (level.checkpoints || []).filter(c => c.id === source.id && !on.has(at(c.x, c.y, c.z)));
+        const vv = (level.valves || []).filter(v => v.id === source.id && !on.has(at(v.x, v.y, v.z)));
+        if (cp.length) route.reason = `Die Leitung ${source.id} muss durch ${cp.length === 1 ? "ihren Messpunkt" : "alle ihre Messpunkte"} laufen.`;
+        else if (vv.length) route.reason = `Die Leitung ${source.id} muss durch ${vv.length === 1 ? "ihr Ventil" : "alle ihre Ventile"} laufen.`;
+        if (route.reason && route.errAt === null) { const o = cp[0] || vv[0]; route.errAt = at(o.x, o.y, o.z); }
       }
       route.ok = !route.reason;
       routes.push(route);
