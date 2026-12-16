@@ -117,7 +117,7 @@ const HB=[
  {k:"valve",t:"Ventil",x:"Festes Rohrstück in der Farbe einer Leitung. Diese Leitung muss hindurch, und zwar in Pfeilrichtung (Spitze = Ausgang). Für andere Farben ist es gesperrt."},
  {k:"wall",t:"Hindernis",x:"Gesperrtes Feld. Hier kann kein Rohr liegen."},
  {k:"colors",t:"Mehrere Farben",x:"Zwei Farben dürfen kein Rohr und kein Portal teilen. Einzige Ausnahme: die beiden Durchgänge einer Kreuzung."},
- {k:"layers",t:"Ebenen (Prototyp)",x:"Manche Bretter haben zwei oder mehr Ebenen übereinander. Über dem Brett wählst du die Ebene, die du bearbeitest; „3D“ zeigt alle Ebenen auf einmal. Auf verschiedenen Ebenen können sich Leitungen kreuzen, ohne sich zu berühren. Splitter und Kreuzung funktionieren auf jeder Ebene wie auf einem flachen Brett."},
+ {k:"layers",t:"Ebenen (Prototyp)",x:"Manche Bretter haben zwei oder mehr Ebenen übereinander. Über dem Brett wählst du die Ebene, die du bearbeitest; „3D“ zeigt alle Ebenen auf einmal. Auf verschiedenen Ebenen können sich Leitungen kreuzen, ohne sich zu berühren. Splitter, Kreuzung, Messpunkt und Ventil funktionieren auf jeder Ebene wie auf einem flachen Brett."},
  {k:"shaft",t:"Schacht (Prototyp)",x:"Verbindet zwei benachbarte Ebenen an derselben Stelle. Jedes Schachtende hat einen eigenen Anschluss, den du durch Antippen drehst. Der Strom fließt durch den Anschluss des einen Endes hinein und durch den Anschluss des anderen Endes hinaus – in jede Richtung. Der Pfeil zeigt, ob das andere Ende darüber oder darunter liegt."},
  {k:"stars",t:"Sterne",x:"3 Sterne ohne Hinweis und mit höchstens 3 Fehlversuchen. Ein Hinweis kostet einen Stern, mehr Fehlversuche ebenfalls."}
 ];
@@ -159,7 +159,7 @@ function homeHTML(){
   <span class="hs-bar rank"><i style="width:${rk.pct}%"></i></span><small>${esc(rk.label)}</small>
  </button>
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.28.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.29.0</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];

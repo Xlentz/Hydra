@@ -83,5 +83,7 @@ getrenntem Fortschritt.
   und eingesetzt, damit jedes Kapitel mit einer neuen Fähigkeit endet; Kapitel 3 kann damit direkt mit drei Etagen
   und Splittern beginnen.
 - V2.28.0: Kapitel 3 „Die Galerie“ (drei Etagen, Splitter über Etagen, Fund und Prüfung der Kreuzung, Kreuzung auf
-  Etagen). Damit ist der Kapitelplan bis zur Kreuzung umgesetzt; Kapitel 4 (Messpunkt, Fund Ventil) braucht als Nächstes
-  Messpunkt und Ventil in `simulateLayers`, Solver und Generator.
+  Etagen). Damit ist der Kapitelplan bis zur Kreuzung umgesetzt.
+- V2.29.0: Kapitel 4 „Brückenbezirk“ (Messpunkte auf Etagen, Fund und Prüfung des Ventils, Ventile auf Etagen).
+  Dafür kennen `simulateLayers`, `tools/layersolve.cjs` und `tools/layergen.cjs` jetzt Ventile und Messpunkte.
+  Offen: Kapitel 5 (Kern, Hyper-Vorstufe) und 6 (Finale).

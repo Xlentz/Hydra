@@ -1,0 +1,601 @@
+{
+ "chapter": 4,
+ "title": "Brückenbezirk",
+ "intro": "Zwischen den Türmen spannen sich Brücken. Jede Leitung, die hier verläuft, wird überwacht: Messpunkte prüfen den Strom, später regeln Ventile die Richtung.",
+ "missions": [
+  {
+   "id": "B1",
+   "title": "Kontrollpunkt",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Auf den Brücken wird jede Leitung gemessen. Die Rauten sind Messpunkte: Die Leitung ihrer Farbe muss darüber laufen."
+   },
+   "after": {
+    "from": "Leitrechner HL-7",
+    "text": "Messwerte vollständig. Beide Stränge innerhalb der Toleranz."
+   },
+   "description": "Führ jede Farbe über ihren Messpunkt.",
+   "hints": [
+    "Ein Messpunkt ist ein freies Feld. Setz dort ein Rohr ein, durch das die Leitung seiner Farbe fließt.",
+    "Beide Messpunkte liegen am Rand des Bretts und zwingen die Leitungen zu Umwegen.",
+    "Cyan: ein Feld nach Osten, durch den Schacht eine Etage hinab, drei Felder nach Osten, zwei Felder nach Norden, ein Feld nach Westen in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 2,
+     "z": 1,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 4,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 5,
+    "shaft": 2
+   },
+   "checkpoints": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 4,
+     "z": 1,
+     "color": "#b28aff"
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "title": "Prüfstrecke",
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Eine Prüfstrecke über drei Etagen. Zwei Messpunkte, eine Leitung. Lass keinen aus."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Beide Messungen sauber. Die Strecke ist abgenommen."
+   },
+   "description": "Cyan muss über beide Messpunkte bis in die oberste Etage.",
+   "hints": [
+    "Die Reihenfolge der Messpunkte ergibt sich aus dem Weg: erst unten, dann im Mittelgeschoss.",
+    "Der erste Messpunkt liegt gleich neben der Quelle, der zweite gleich neben der Stelle, an der Cyan im Mittelgeschoss ankommt.",
+    "Cyan: ein Feld nach Osten, zwei Felder nach Norden, zwei Felder nach Westen, ein Feld nach Norden, durch den Schacht eine Etage hinauf, ein Feld nach Osten, ein Feld nach Süden, durch den Schacht eine Etage hinauf, zwei Felder nach Osten, ein Feld nach Norden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 0,
+     "z": 2,
+     "entry": 2,
+     "color": "#19e5ff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 1,
+     "z": 2
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 2
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 5,
+    "shaft": 2
+   },
+   "checkpoints": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "A",
+     "x": 1,
+     "y": 0,
+     "z": 1,
+     "color": "#19e5ff"
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "title": "Brückenkopf",
+   "reward": "valve",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Am Brückenkopf treffen alle drei Etagen zusammen. Brandt vermutet unter der Fahrbahn ein altes Ventil."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Da ist es: ein Ventil, festgerostet. Ich bekomme es wieder gängig. Komm in die Werkstatt."
+   },
+   "description": "Cyan bleibt unten, Violett kommt von oben ins Mittelgeschoss. Jede Farbe hat einen Messpunkt.",
+   "hints": [
+    "Cyan wechselt am Ostrand kurz ins Mittelgeschoss und gleich wieder zurück.",
+    "Cyan läuft über seinen Messpunkt am Südrand. Violett steigt hinab und biegt im Mittelgeschoss über seinen Messpunkt nach Osten.",
+    "Cyan: drei Felder nach Süden, drei Felder nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Norden, durch den Schacht eine Etage hinab, drei Felder nach Norden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "out": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 2,
+     "z": 2,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 1,
+     "z": 1,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 1
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 2
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 2
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 6,
+    "shaft": 3
+   },
+   "checkpoints": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "color": "#b28aff"
+    }
+   ]
+  },
+  {
+   "id": "R4",
+   "kind": "repair",
+   "part": "valve",
+   "title": "Ventil prüfen",
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Ventil ist wieder gängig. Es lässt nur Cyan durch, und nur in Pfeilrichtung. Prüf es unter Last."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Dicht in der Sperrrichtung, offen in Pfeilrichtung. So soll ein Ventil sein. Ab jetzt baue ich sie in die Brücken ein."
+   },
+   "description": "Werkstatt: Führ Cyan durch das Ventil und Violett daran vorbei.",
+   "hints": [
+    "Ein Ventil ist fest eingebaut. Nur die Leitung seiner Farbe darf hindurch, nur in Pfeilrichtung, und sie muss hindurch.",
+    "Cyan biegt unter der Quelle nach Osten ins Ventil.",
+    "Cyan: ein Bogen nach Osten, durch das Ventil, ein Bogen nach Norden in die Senke. Violett läuft über zwei Geraden nach Westen in seine Senke."
+   ],
+   "cols": 4,
+   "rows": 3,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "entry": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 2,
+    "elbow": 2,
+    "shaft": 0
+   },
+   "valves": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "dir": 1,
+     "color": "#19e5ff"
+    }
+   ]
+  },
+  {
+   "id": "B4",
+   "title": "Einbahnstraße",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Auf dieser Brücke gilt Einbahnverkehr. Jede Farbe hat ihr eigenes Ventil."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Beide Richtungen eingehalten. Die Brücke ist frei."
+   },
+   "description": "Jede Farbe muss durch ihr Ventil im Obergeschoss, in Pfeilrichtung.",
+   "hints": [
+    "Das Ventil verrät, aus welcher Richtung die Leitung kommen muss.",
+    "Beide Farben steigen nahe am Ostrand nach oben.",
+    "Cyan: drei Felder nach Süden, drei Felder nach Osten, durch den Schacht eine Etage hinauf, zwei Felder nach Norden, ein Feld nach Westen in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "out": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 2,
+     "z": 1,
+     "entry": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 4,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 5,
+    "shaft": 2
+   },
+   "valves": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 3,
+     "z": 1,
+     "dir": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 0,
+     "z": 1,
+     "dir": 3,
+     "color": "#b28aff"
+    }
+   ]
+  },
+  {
+   "id": "B5",
+   "title": "Schleuse",
+   "before": {
+    "from": "Leitrechner HL-7",
+    "text": "Letzte Brücke. Zwei Ventile, drei Etagen. Abweichungen werden nicht toleriert."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Der Brückenbezirk ist am Netz. Als Nächstes kommt die Turmkrone, mit vier Etagen. HL-7 verhält sich seltsam."
+   },
+   "description": "Cyan steigt von oben bis ins Erdgeschoss, Violett springt kurz ganz nach oben. Beide müssen durch ihr Ventil im Mittelgeschoss.",
+   "hints": [
+    "Violett steigt nur, um seiner eigenen Quelle auszuweichen, und kommt sofort wieder herunter.",
+    "Cyan kommt am Westrand ins Mittelgeschoss, läuft durch sein Ventil und steigt dann ins Erdgeschoss hinab.",
+    "Cyan: ein Feld nach Westen, ein Feld nach Süden, durch den Schacht eine Etage hinab, zwei Felder nach Osten, ein Feld nach Norden, ein Feld nach Osten, durch den Schacht eine Etage hinab, ein Feld nach Norden, ein Feld nach Westen, ein Feld nach Süden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 3,
+     "z": 2,
+     "out": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 3,
+     "z": 1,
+     "out": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 2,
+     "z": 1,
+     "entry": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 4,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 2
+    }
+   ],
+   "inventory": {
+    "straight": 1,
+    "elbow": 7,
+    "shaft": 4
+   },
+   "valves": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 4,
+     "z": 1,
+     "dir": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 1,
+     "z": 1,
+     "dir": 1,
+     "color": "#b28aff"
+    }
+   ]
+  }
+ ]
+}
