@@ -72,7 +72,7 @@
    },
    "description": "Bring Cyan und Violett jeweils über einen eigenen Schacht zu ihrer Senke.",
    "hints": [
-    "Zwei Farben dürfen kein Feld teilen, auch nicht auf verschiedenen Wegen durch dieselbe Etage.",
+    "Zwei Farben dürfen kein Feld teilen, also auch keinen Schacht.",
     "Plane zuerst, wo jede Farbe nach oben steigt, ohne der anderen den Weg zu versperren."
    ]
   },

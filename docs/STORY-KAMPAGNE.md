@@ -75,7 +75,9 @@ das Energienetz, während Stockwerk um Stockwerk neue Bezirke entstehen. Jedes K
 5. Hyper als Finale der Story und danach als eigene Stufe (Vorschlag) oder nur als Stufe in den Missionen?
 
 Entschieden am 16.12.2026: Frage 3 – ja, Splitter, Kreuzung und Ventil werden in der Story per Werkstatt neu
-eingeführt (wie im Prototyp). Fragen 1, 2, 4 und 5 offen bis nach dem Spieltest (V2.32.0 veröffentlicht).
+eingeführt (wie im Prototyp). Frage 2 (16.12.2026): Werkstatt bleibt ein kleines Rätsel.
+Fragen 1 und 4 sind durch die Abnahme der Rahmenhandlung entschieden (`docs/STORY-GESAMTBILD.md`: Figuren
+wie vorgeschlagen plus Vell und Lorentz, 9 Akte mit etwa 500 Missionen). Offen: Frage 5 (Hyper als eigene Stufe).
 
 Gesamtbild über Akt I hinaus (drei Akte, Wendung, Enden, Easter Eggs): Entwurf in `docs/STORY-GESAMTBILD.md`.
 

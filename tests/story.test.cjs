@@ -67,4 +67,4 @@ assert.ok(E.simulateLayers(g1.level, toPlacements(g1.level, g1.solution, E.ports
   for (const m of logs) assert.ok(m.walls.some(w => w.x === m.logbook.x && w.y === m.logbook.y && w.z === m.logbook.z), `${m.id}: Logbuch-Ort ist eine Wand`);
   assert.ok(logs.length >= 4, 'Logbuch: mindestens vier Einträge in Akt I');
   assert.strictEqual(dec.length, 1, 'genau eine Entscheidung'); assert.strictEqual(dec[0].decision.options.length, 2, 'Entscheidung: zwei Möglichkeiten'); }
-console.log(`PASS V2.35.0: Story – ${files.length} Kapitel, ${missions} Missionen (je genau eine Lösung) und ${repairs} Werkstatt-Reparaturen; Generator für Ebenen-Level geprüft.`);
+console.log(`PASS V2.35.1: Story – ${files.length} Kapitel, ${missions} Missionen (je genau eine Lösung) und ${repairs} Werkstatt-Reparaturen; Generator für Ebenen-Level geprüft.`);

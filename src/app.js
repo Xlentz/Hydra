@@ -159,7 +159,7 @@ function homeHTML(){
   <span class="hs-bar rank"><i style="width:${rk.pct}%"></i></span><small>${esc(rk.label)}</small>
  </button>
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.35.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.35.1</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -226,7 +226,7 @@ function gameHTML(){
  <div class="gs-actions"><button class="gs-icon-btn lg" id="undoBtn" aria-label="Rückgängig">${ICON.undo}</button><button class="gs-icon-btn lg" id="resetBtn" aria-label="Neu starten">${ICON.reset}</button><button class="gs-test" id="testBtn">${ICON.play}<span>Fluss testen</span></button><button class="gs-hint" id="hintBtn" aria-label="Hinweis anzeigen">${ICON.hint}<span id="hintCount">${hintCountLabel()}</span></button></div>
  </section>${modalHTML()}`;
 }
-function toggleInfo(){const d=$("#gameDesc"),b=$("#infoBtn");if(!d||!b)return;const open=d.hidden;d.hidden=!open;b.setAttribute("aria-expanded",String(open));b.querySelector("span").textContent=open?"Ausblenden":"Aufgabe";b.setAttribute("aria-label",open?"Aufgabe ausblenden":"Aufgabe anzeigen")}
+function toggleInfo(){const d=$("#gameDesc"),b=$("#infoBtn");if(!d||!b)return;const open=d.hidden;d.hidden=!open;b.setAttribute("aria-expanded",String(open));b.setAttribute("aria-label",open?"Aufgabe ausblenden":"Aufgabe anzeigen")}
 
 function pieceIcon(type){
  if(type==="cross")return `<svg viewBox="0 0 48 36" aria-hidden="true"><path d="M4 18H17M31 18H44"/><path d="M24 3V33"/><path d="M17 12V24M31 12V24" stroke-width="2"/></svg>`;

@@ -1,0 +1,14 @@
+Testprotokoll Hydra-Logic V2.35.1 (Build d58a9c2e1d), 16.12.2026
+Umgebung: Linux-Container, Node, Chromium (Playwright). Kein echtes iPhone.
+
+npm test ......................................... bestanden (Levelcheck 256 Level, 0 Fehler, 1 Warnung Level 16)
+e2e_ui index.html (390 x 844) .................... 115 PASS, 0 FAIL; neu: Aufgabe-Knopf klappt auf und zu ohne Fehler
+storyqa (tools/story-qa.cjs) ..................... alle 46 Story-Missionen eindeutig lösbar; Einordnung in docs/STORY-QUALITAET.md
+Zufallsbedienung (Skript, alle 51 Story-Aufgaben,
+  je 70 Aktionen, 390 x 844) ..................... vor der Korrektur: Fehler beim Aufgabe-Knopf in jeder Mission;
+                                                   danach 2.820 Aktionen ohne Konsolenfehler, ohne Scrollen,
+                                                   Spielstand der Einsätze unverändert
+Funkspruch vor jeder Mission ohne Scrollen ....... 390 x 844: max. 62 % der Höhe; 375 x 667: max. 78 % (R1)
+Übersicht aller Bretter angesehen ................ keine Darstellungsfehler
+
+Nicht geprüft: echtes iPhone; Einzeldatei lokal (GitHub Actions); Spielspaß und gefühlte Schwierigkeit.

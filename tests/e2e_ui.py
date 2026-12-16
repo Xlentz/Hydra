@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.35.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.35.1_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -160,6 +160,10 @@ with sync_playwright() as p:
     pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{reducedMotion:true,sound:false,autoConnect:true,unlockAll:true}}))")
     pg.goto(URL+'?level=14');pg.wait_for_selector('.game-screen')
     check('?level=14 öffnet Mission 14',pg.evaluate("document.body.dataset.view")=='game' and pg.inner_text('.gs-title h2')==pg.evaluate("HydraLevels[13].title"),pg.evaluate("location.search"))
+    # V2.35.1: Aufgabe-Knopf (ⓘ) klappt die Aufgabe auf und zu, ohne Konsolenfehler
+    e0=len(errs);pg.click('#infoBtn');i1=[pg.evaluate("document.querySelector('#gameDesc').hidden"),pg.get_attribute('#infoBtn','aria-label')]
+    pg.click('#infoBtn');i2=[pg.evaluate("document.querySelector('#gameDesc').hidden"),pg.get_attribute('#infoBtn','aria-label')]
+    check('Aufgabe-Knopf klappt auf und zu, ohne Fehler',i1==[False,'Aufgabe ausblenden'] and i2==[True,'Aufgabe anzeigen'] and len(errs)==e0,(i1,i2,errs[e0:]))
     pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{reducedMotion:true,sound:false,autoConnect:true,unlockAll:false}}))")
     pg.goto(URL+'?level=14');pg.wait_for_selector('.home-screen')
     check('Gesperrte Mission bleibt gesperrt',pg.evaluate("document.body.dataset.view")=='home' and 'gesperrt' in pg.inner_text('#toast'),pg.inner_text('#toast'))

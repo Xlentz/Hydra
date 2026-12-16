@@ -30,7 +30,7 @@ der Missionen bleibt unberührt.
   ungültige Einträge (unbekannte ID, Sterne außerhalb 1–3) werden verworfen.
 - **Zurücksetzen getrennt** (Wunsch Projektinhaber 16.12.2026): Die Story lässt sich separat zurücksetzen, damit sie
   nach neuen Inhalten von vorn durchgespielt werden kann – Knopf „Story-Fortschritt zurücksetzen“ in der
-  Story-Übersicht (gibt es schon im Prototyp) und zusätzlich in den Einstellungen. Vorschlag (offen): Dabei werden auch die mit der Story
+  Story-Übersicht (gibt es schon im Prototyp) und zusätzlich in den Einstellungen. Entschieden (16.12.2026): Dabei werden auch die mit der Story
   verdienten XP abgezogen, sonst ließen sich durch Wiederholen beliebig XP sammeln. „Fortschritt zurücksetzen“ der
   Missionen lässt die Story unberührt.
 - Bretter werden wie bei den Einsätzen nicht gespeichert.
@@ -69,8 +69,8 @@ der Stufen-Logik (Einfach 100 … Experte 800). XP gibt es nur beim ersten Löse
 
 ## 7. Entscheidungen für den Projektinhaber
 Entschieden am 16.12.2026: Nr. 2 (XP wie Abschnitt 3), Nr. 3 (Prototyp-Fortschritt übernehmen, XP gutschreiben)
-und Nr. 4 (`?ebenen` entfällt) – jeweils ja, wie vorgeschlagen. Nr. 1 (Startbildschirm) offen bis nach dem
-Spieltest der Story. Umsetzung erst, wenn die Story-Inhalte (STORY-KAMPAGNE Abschnitt 6) entschieden sind.
+und Nr. 4 (`?ebenen` entfällt) – jeweils ja, wie vorgeschlagen. Entschieden am 16.12.2026 (zweite Runde): Nr. 1 ja (Story-Karte auf dem Startbildschirm wie im Entwurf);
+XP-Abzug beim Story-Zurücksetzen ja; Werkstatt bleibt ein kleines Rätsel. Damit ist die Einbindung freigegeben.
 
 1. Story auf dem Startbildschirm einbinden (ja/nein)?
 2. XP wie in Abschnitt 3 oder andere Werte?
