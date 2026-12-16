@@ -129,7 +129,16 @@
    },
    "after": {
     "from": "Werkmeister Brandt",
-    "text": "Fund in der Baugrube: ein alter Schacht – verbogen, aber zu retten. Bring ihn in die Werkstatt."
+    "text": "Fund in der Baugrube: ein alter Schacht, verbogen, aber zu retten. Daneben eine verrostete Plakette: „Hydra-Werk 1 – Zutritt verboten“. Nie davon gehört – bring den Schacht erst mal in die Werkstatt."
+   },
+   "logbook": {
+    "id": "L1",
+    "x": 2,
+    "y": 4,
+    "z": 0,
+    "title": "Bautagebuch, Hydra-Werk 1",
+    "from": "Dr. Thea Lorentz",
+    "text": "Das Werk versorgt das ganze Tal. Über Sektor null darf niemals gebaut werden: Das Werk braucht Raum zum Atmen."
    },
    "description": "Zwei Leitungen, wenig Platz am unteren Rand.",
    "hints": [

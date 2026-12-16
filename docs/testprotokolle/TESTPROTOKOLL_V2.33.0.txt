@@ -1,0 +1,19 @@
+Hydra-Logic V2.33.0 – Testprotokoll (Build 0c2654a5f9)
+
+Änderung: Story Akt I – neues Ende mit Cliffhanger und Entscheidung 1 (HL-7 neu starten oder isolieren),
+  HL-7 mehrdeutiger, Vorausdeutungen, Logbuch mit vier versteckten Einträgen (Wand mit Kerbe). Missionen und Level
+  unverändert (storybuild: nur Texte und neue Felder). Kampagne und Spielstand der Missionen unverändert.
+
+npm test: alle Gruppen PASS (Story: 46 Missionen je genau eine Lösung, 5 Werkstatt-Aufgaben; neu: Logbuch-Orte sind
+  Wände, IDs eindeutig, genau eine Entscheidung mit zwei Möglichkeiten; der Build prüft logbook und decision).
+Levelcheck: 256 Level, 0 Fehler, 1 Warnung (Level 16, unverändert).
+Lokal e2e_ui.py (index.html): ALLE E2E-CHECKS BESTANDEN (111 Prüfungen), neu: Logbuch-Fund in „Baugrube“ (Kerbe
+  sichtbar, Eintrag öffnet, gespeichert), Entscheidung am Ende von Akt I (zwei Möglichkeiten, gespeichert, Übersicht
+  zeigt sie), Story zurücksetzen.
+Lokal tools/story-play.cjs: alle 46 Missionen und 5 Werkstatt-Aufgaben per Antippen gelöst, alle vier Logbuch-Kerben
+  gefunden, Entscheidung nach „Kernzugang“ getroffen; kein Scrollen bei 390 x 844 (844/844), keine Konsolenfehler,
+  Spielstand der Einsätze unverändert.
+Screenshots angesehen: Kerbe auf der Wand (dezent, erkennbar), Logbuch-Dialog, Entscheidungsdialog (beide Knöpfe
+  nebeneinander), Ergebnis „Ende von Akt I“, Story-Übersicht mit Ende-Karte und Logbuch-Karte.
+Lokal nicht ausgeführt: e2e_ui.py Einzeldatei, e2e_update.py, e2e_play.py (GitHub-Lauf maßgeblich).
+Nicht geprüft: echtes iPhone, besonders ob die Kerbe dort auffindbar, aber nicht zu auffällig ist.

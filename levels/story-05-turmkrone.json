@@ -8,7 +8,7 @@
    "title": "Vierte Etage",
    "before": {
     "from": "Mira Okafor",
-    "text": "Die Krone hat jetzt vier Etagen. Die Quelle sitzt ganz oben, die Senke im untersten Stock. Bring den Strom Etage für Etage hinab."
+    "text": "Die Krone hat jetzt vier Etagen, und Direktor Vell von der Bauleitung will sie noch diese Woche einweihen. Die Quelle sitzt ganz oben, die Senke im untersten Stock. Bring den Strom Etage für Etage hinab."
    },
    "after": {
     "from": "Leitrechner HL-7",
@@ -468,7 +468,7 @@
    },
    "after": {
     "from": "Werkmeister Brandt",
-    "text": "Da ist er: ein Steuerkern von HL-7, angeschmort. Der Rechner hat das Netz an sich vorbei verdrahtet. Ab in die Werkstatt damit."
+    "text": "Da ist er: ein Steuerkern von HL-7, angeschmort. Der Rechner hat das Netz an uns vorbei verdrahtet – und einen Teil der Leistung nach unten abgezweigt. Ab in die Werkstatt damit."
    },
    "description": "Teile beide Farben und führ jede durch ihr Ventil.",
    "hints": [

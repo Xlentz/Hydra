@@ -159,7 +159,7 @@ function homeHTML(){
   <span class="hs-bar rank"><i style="width:${rk.pct}%"></i></span><small>${esc(rk.label)}</small>
  </button>
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.32.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.33.0</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -446,7 +446,8 @@ function lyShaftSVG(i,p,color,state){const z=lyZ(i),zm=lyZ(p.link),up=zm>z,d=lyP
 function lyBoardHTML(){const l=currentLevel,res=lastResult||lyPre,tips=lyTips(lyPre);let html="";
  for(let y=0;y<l.rows;y++)for(let x=0;x<l.cols;x++){const i=lyIdx(x,y,layerZ),f=lyFixed(i),e=f==="source"?l.sources.find(o=>o.x===x&&o.y===y&&o.z===layerZ):f==="target"?l.targets.find(o=>o.x===x&&o.y===y&&o.z===layerZ):null,p=placements.get(i),seg=p?lySeg(i,res):null;
   const state=seg?(lastResult?(lastResult.ok?"flow":seg.routeOk?"flow":"pre"):"pre"):"";
-  const cls="cell"+(f==="wall"?" wall":"")+(f==="valve"?" valve":"")+(lyAt(l.checkpoints,i)?" checkpoint":"")+(f==="source"?" source":"")+(f==="target"?" target":"")+(selectedCell===i?" selected":"")+(seg?" flowed":"")+(lyErr===i?" ly-err":"");
+  const notch=f==="wall"&&l.logbook&&l.logbook.x===x&&l.logbook.y===y&&l.logbook.z===layerZ;
+  const cls="cell"+(f==="wall"?" wall":"")+(notch?" notch":"")+(f==="valve"?" valve":"")+(lyAt(l.checkpoints,i)?" checkpoint":"")+(f==="source"?" source":"")+(f==="target"?" target":"")+(selectedCell===i?" selected":"")+(seg?" flowed":"")+(lyErr===i?" ly-err":"");
   const vv=f==="valve"?lyAt(l.valves,i):null,cpp=lyAt(l.checkpoints,i);
   let content=f==="source"?endpointHTML(e,true):f==="target"?endpointHTML(e,false):f==="wall"?WALL_SVG:vv?valveHTML(vv,true):p?(p.type==="portal"?lyShaftSVG(i,p,seg&&seg.color,state):p.type==="cross"?lyCrossSVG(i,res):lyPipeSVG(p,seg&&seg.color,state)):tips.has(i)?tipHTML(tips.get(i)):'<span class="cell-dot" aria-hidden="true"></span>';
   if(cpp)content=lyCheckpointHTML(cpp)+content;
@@ -493,6 +494,7 @@ function bindLayers(){document.querySelectorAll("#board .ly-plane,#layerTabs [da
  const t=$("#ly3d");if(t)t.onclick=()=>{isoView=!isoView;refreshGame()}}
 function updateLayerChrome(){lyPre=lySim();const tabs=$("#layerTabs");if(tabs)tabs.innerHTML=layerTabsHTML();const b=$("#board");if(b){b.classList.toggle("iso",isoView);b.setAttribute("aria-label",isoView?"Spielfeld, 3D-Ansicht":`Spielfeld, Ebene ${layerZ+1}`)}const t=$("#ly3d");if(t){t.classList.toggle("on",isoView);t.setAttribute("aria-pressed",String(isoView))}}
 function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get(index);
+ if(f==="wall"&&l.logbook){const [x,y,z]=lyPos(index);if(l.logbook.x===x&&l.logbook.y===y&&l.logbook.z===z){storyLogFind(l.logbook);return}}
  if(f){setFeedback("Feld belegt.",f==="valve"?"Das Ventil ist fest eingebaut. Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung.":"Quelle, Senke und Hindernisse lassen sich nicht ändern.");return}
  const done=(t,x)=>{lastResult=null;lyErr=null;setFeedback(t,x);refreshGame()};
  if(prior){pushHistory();
@@ -532,10 +534,22 @@ const STORY_PARTS={"shaft":{name:"Schacht",ch:1},"splitter":{name:"Splitter",ch:
 function storyLoad(){try{const s=JSON.parse(localStorage.getItem(STORY_KEY));if(s&&typeof s.done==="object")return s}catch(e){}return {done:{}}}
 function storySave(s){try{localStorage.setItem(STORY_KEY,JSON.stringify(s))}catch(e){}}
 function storyDone(id){return storyLoad().done[id]||0}
+// V2.33.0: Logbuch (versteckte Einträge hinter Wänden mit Kerbe) und Entscheidungen; Teil des Story-Fortschritts
+const STORY_LOG=Story.flatMap(c=>c.missions.filter(m=>m.logbook).map(m=>({...m.logbook,mission:m.title})));
+function storyLogOpen(e){openModal(e.title,`${e.from}: ${e.text}`,'<button class="action-btn primary" data-modal-close>Weiter</button>');$("#modalKicker").textContent="LOGBUCH · FUNDSTÜCK"}
+function storyLogFind(e){const s=storyLoad();s.logbook=s.logbook||{};const neu=!s.logbook[e.id];s.logbook[e.id]=1;storySave(s);storyLogOpen(e);if(neu)$("#modalExtra").innerHTML=`<span class="story-reward">Neuer Logbuch-Eintrag (${Object.keys(s.logbook).length} von ${STORY_LOG.length})</span>`}
+function storyDecide(m,back){const d=m.decision;openModal(d.title,d.text,d.options.map(o=>`<button class="action-btn${o.id===d.options[0].id?" primary":""}" data-choice="${o.id}">${esc(o.label)}</button>`).join(""));$("#modalKicker").textContent="ENTSCHEIDUNG";
+ document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>{const o=d.options.find(x=>x.id===b.dataset.choice),s=storyLoad();s.choices=s.choices||{};s.choices[d.id]=o.id;storySave(s);
+  openModal(o.label,`${o.result} ${d.after}`,'<button class="action-btn primary" id="storyBack">Zur Übersicht</button>');$("#modalKicker").textContent="ENDE VON AKT I";$("#storyBack").onclick=()=>{closeModal();back()}})}
 function storyOpen(ci,mi){if(mi===0)return ci===0||Story[ci-1].missions.every(m=>storyDone(m.id));return !!storyDone(Story[ci].missions[mi-1].id)}
 function storyPart(part){let found=false,repaired=false;for(const c of Story)for(const m of c.missions){if(m.reward===part&&storyDone(m.id))found=true;if(m.kind==="repair"&&m.part===part&&storyDone(m.id))repaired=true}return repaired?"repaired":found?"found":"none"}
 function storyMissionHTML(ci,mi){const m=Story[ci].missions[mi],d=m.level||m,st=storyDone(m.id),open=storyOpen(ci,mi),rep=m.kind==="repair";
  return `<button class="level-card story-card${st?" done":""}${open?"":" locked"}${rep?" repair":""}" data-story="${ci}:${mi}" ${open?"":"disabled"} aria-label="${rep?"Werkstatt":"Mission"} ${esc(m.title)}"><span class="level-number">${rep?"⚙":String(Story[ci].missions.slice(0,mi+1).filter(x=>x.kind!=="repair").length).padStart(2,"0")}</span><span class="level-info"><strong>${esc(m.title)}</strong><small>${rep?"Werkstatt · Reparatur":`${d.layers===1?"1 Etage":`${d.layers} Etagen`} · ${d.cols}×${d.rows}`}${m.reward&&st?" · Fund ✓":""}</small><span class="level-stars">${"★".repeat(st)}<i>${"★".repeat(3-st)}</i></span></span><span class="level-status ${st?"complete":""}">${st?"✓":open?"›":"🔒"}</span></button>`}
+function storyDecisionMission(){for(const c of Story)for(const m of c.missions)if(m.decision)return m;return null}
+function storyEndHTML(){const m=storyDecisionMission(),s=storyLoad(),ch=m&&(s.choices||{})[m.decision.id],o=ch&&m.decision.options.find(x=>x.id===ch);
+ return `<div class="gs-card story-end"><span class="gs-kicker">ENDE VON AKT I</span><p class="ps-intro">HL-7 hat die Steuerung übergeben. Doch seit die Dämpfung von Sektor null abgeschaltet ist, bebt es unter dem Sockel. Fortsetzung folgt in Akt II „Tiefenalarm“.</p>${m?`<p class="story-choice">Deine Entscheidung: <b>${o?esc(o.label):"noch offen"}</b></p><button class="action-btn" id="storyDecide">${o?"Entscheidung ändern":"Entscheidung treffen"}</button>`:""}</div>`}
+function storyLogHTML(){if(!STORY_LOG.length)return "";const found=storyLoad().logbook||{},n=STORY_LOG.filter(e=>found[e.id]).length;
+ return `<div class="gs-card story-ws story-log"><div class="story-ch-head"><span class="gs-kicker">LOGBUCH · ${n}/${STORY_LOG.length}</span><b>Fundstücke</b></div><p class="ws-note">${n?"Gefundene Einträge lassen sich hier erneut lesen.":"In manchen Missionen ist etwas versteckt. Achte auf Wände, die anders aussehen."}</p><div class="ws-list">${STORY_LOG.map(e=>found[e.id]?`<button class="ws-part repaired log-entry" data-log="${e.id}"><span class="ws-icon" aria-hidden="true">✎</span><span><b>${esc(e.title)}</b><small>${esc(e.from)}</small></span></button>`:`<div class="ws-part none"><span class="ws-icon" aria-hidden="true">?</span><span><b>Verschollener Eintrag</b><small>noch nicht gefunden</small></span></div>`).join("")}</div></div>`}
 function storyHTML(){
  const next=(()=>{for(let ci=0;ci<Story.length;ci++)for(let mi=0;mi<Story[ci].missions.length;mi++)if(!storyDone(Story[ci].missions[mi].id)&&storyOpen(ci,mi))return [ci,mi];return null})();
  const chapters=Story.map((c,ci)=>{const done=c.missions.filter(m=>storyDone(m.id)).length;
@@ -543,17 +557,20 @@ function storyHTML(){
   return `<details class="gs-card story-chapter${open?"":" locked"}" data-chapter="${ci}"${cur?" open":""}><summary class="story-ch-head"><span class="gs-kicker">KAPITEL ${c.chapter}${open?"":" · 🔒"}</span><b>${esc(c.title)}</b><span class="hs-bar"><i style="width:${Math.round(done/c.missions.length*100)}%"></i></span><small>${done}/${c.missions.length}</small></summary>${ci>0&&c.intro?`<p class="story-ch-intro">${esc(c.intro)}</p>`:""}<div class="level-list">${c.missions.map((m,mi)=>storyMissionHTML(ci,mi)).join("")}</div></details>`}).join("");
  const parts=Object.entries(STORY_PARTS).map(([k,p])=>{const s=storyPart(k),known=Story.some(c=>c.missions.some(m=>m.reward===k||m.part===k));
   return `<div class="ws-part ${s}"><span class="ws-icon" aria-hidden="true">${s==="repaired"?"✓":s==="found"?"⚙":"?"}</span><span><b>${s==="none"&&!known?"Unbekanntes Teil":esc(p.name)}</b><small>${s==="repaired"?"repariert – im Einsatz":s==="found"?"defekt – Reparatur offen":`Fund in Kapitel ${p.ch}`}</small></span></div>`}).join("");
- return `<section class="page-screen ps">${pageHead("STORY · PROTOTYP","Hydra wächst")}
+ return `<section class="page-screen ps">${pageHead("STORY · AKT I","Hydra wächst")}
  <p class="ps-intro">${esc(Story[0]?Story[0].intro:"")}</p>
- ${next?`<button class="gs-test ps-cta story-next" data-story="${next[0]}:${next[1]}">${ICON.play}<span>${esc(Story[next[0]].missions[next[1]].title)}</span></button>`:`<p class="ps-intro">Alle Missionen sind erledigt: HL-7 hat die Steuerung übergeben, und das Netz der Stadt Hydra ist stabil. Ende des Story-Prototyps.</p>`}
+ ${next?`<button class="gs-test ps-cta story-next" data-story="${next[0]}:${next[1]}">${ICON.play}<span>${esc(Story[next[0]].missions[next[1]].title)}</span></button>`:storyEndHTML()}
  ${chapters}
  <div class="gs-card story-ws"><div class="story-ch-head"><span class="gs-kicker">WERKSTATT</span><b>Werkmeister Brandt</b></div><p class="ws-note">Defekte Teile aus den Missionen werden hier repariert und stehen danach in der Story zur Verfügung.</p><div class="ws-list">${parts}</div></div>
+ ${storyLogHTML()}
  <button class="action-btn ps-reset" id="storyReset">Story-Fortschritt zurücksetzen</button>
  <div class="bottom-note">PROTOTYP · FORTSCHRITT NUR AUF DIESEM GERÄT, GETRENNT VOM SPIELSTAND</div></section>`}
 function bindStory(){document.querySelectorAll("[data-story]").forEach(b=>b.onclick=()=>{const [ci,mi]=b.dataset.story.split(":").map(Number);startStory(ci,mi)});
- const r=$("#storyReset");if(r)r.onclick=()=>confirmModal("Story zurücksetzen","Den Fortschritt des Story-Prototyps auf diesem Gerät löschen? Der Spielstand der Missionen bleibt unberührt.",()=>{storySave({done:{}});render()})}
+ document.querySelectorAll("[data-log]").forEach(b=>b.onclick=()=>{const e=STORY_LOG.find(x=>x.id===b.dataset.log);if(e)storyLogOpen(e)});
+ const dc=$("#storyDecide");if(dc)dc.onclick=()=>storyDecide(storyDecisionMission(),render);
+ const r=$("#storyReset");if(r)r.onclick=()=>confirmModal("Story zurücksetzen","Den Story-Fortschritt auf diesem Gerät löschen, einschließlich Logbuch und Entscheidungen? Der Spielstand der Missionen bleibt unberührt.",()=>{storySave({done:{}});render()})}
 function storyLevel(ci,mi){const m=Story[ci].missions[mi],d=m.level||m,num=Story[ci].missions.slice(0,mi+1).filter(x=>x.kind!=="repair").length;
- return {id:"S-"+m.id,story:{ci,mi,id:m.id},storyLabel:`KAPITEL ${Story[ci].chapter} · ${m.kind==="repair"?"WERKSTATT":"MISSION "+num}`,layered:{cols:d.cols,rows:d.rows,layers:d.layers},title:m.title,description:m.description,hints:m.hints,sector:"Story",xp:0,
+ return {id:"S-"+m.id,story:{ci,mi,id:m.id},logbook:m.logbook||null,storyLabel:`KAPITEL ${Story[ci].chapter} · ${m.kind==="repair"?"WERKSTATT":"MISSION "+num}`,layered:{cols:d.cols,rows:d.rows,layers:d.layers},title:m.title,description:m.description,hints:m.hints,sector:"Story",xp:0,
   cols:d.cols,rows:d.rows,layers:d.layers,sources:d.sources,targets:d.targets,walls:d.walls,fixed:d.fixed||[],valves:d.valves||[],checkpoints:d.checkpoints||[],inventory:{straight:d.inventory.straight||0,elbow:d.inventory.elbow||0,splitter:d.inventory.splitter||0,cross:d.inventory.cross||0,portal:2*(d.inventory.shaft||0)}}}
 function startStory(ci,mi){if(!Story[ci]||!Story[ci].missions[mi]||!storyOpen(ci,mi))return;const m=Story[ci].missions[mi];
  startLayered(storyLevel(ci,mi));
@@ -563,8 +580,8 @@ function storyWin(){if(view!=="game"||!LY()||!currentLevel.story)return;const {c
  const stars=Math.max(1,3-(hintsUsed?1:0)-(failedTests>3?1:0)),s=storyLoad();s.done[id]=Math.max(s.done[id]||0,stars);storySave(s);
  const nmi=mi+1<Story[ci].missions.length?[ci,mi+1]:ci+1<Story.length?[ci+1,0]:null;
  const reward=m.reward?`<span class="story-reward">⚙ Fund: defekter ${esc((STORY_PARTS[m.reward]||{name:m.reward}).name)} – ab in die Werkstatt.</span>`:"";
- openModal(m.kind==="repair"?"REPARATUR ABGESCHLOSSEN":"MISSION ERFÜLLT",`${m.after.from}: ${m.after.text}`,`<button class="action-btn" id="storyBack">Zur Übersicht</button>${nmi?`<button class="action-btn primary" id="nextLevel">${Story[nmi[0]].missions[nmi[1]].kind==="repair"?"Zur Werkstatt →":"Nächste Mission →"}</button>`:""}`);
- $("#modalKicker").textContent=currentLevel.storyLabel;$("#modalExtra").innerHTML=`<div class="story-stars" aria-label="${stars} von 3 Sternen">${starsHTML(stars)}</div>${reward}`;$("#storyBack").onclick=()=>{closeModal();show("story")};const n=$("#nextLevel");if(n)n.onclick=()=>{closeModal();startStory(nmi[0],nmi[1])}}
+ openModal(m.kind==="repair"?"REPARATUR ABGESCHLOSSEN":"MISSION ERFÜLLT",`${m.after.from}: ${m.after.text}`,m.decision?'<button class="action-btn primary" id="storyBack">Weiter</button>':`<button class="action-btn" id="storyBack">Zur Übersicht</button>${nmi?`<button class="action-btn primary" id="nextLevel">${Story[nmi[0]].missions[nmi[1]].kind==="repair"?"Zur Werkstatt →":"Nächste Mission →"}</button>`:""}`);
+ $("#modalKicker").textContent=currentLevel.storyLabel;$("#modalExtra").innerHTML=`<div class="story-stars" aria-label="${stars} von 3 Sternen">${starsHTML(stars)}</div>${reward}`;$("#storyBack").onclick=()=>{closeModal();if(m.decision)storyDecide(m,()=>show("story"));else show("story")};const n=$("#nextLevel");if(n)n.onclick=()=>{closeModal();startStory(nmi[0],nmi[1])}}
 function startLevel(id){
  if(!isUnlocked(id)){const tp=tierPos[id];toast("Mission gesperrt",tp&&!tierOpen(tp.ti)?`Die Stufe „${Tiers[tp.ti].title}“ öffnet nach ${tierNeed(tp.ti)} gelösten Missionen in „${Tiers[tp.ti-1].title}“. Oder schalte alle Missionen in den Einstellungen frei.`:"Schließe zuerst die vorherige Mission dieser Stufe ab oder schalte alle Missionen in den Einstellungen frei.");return}
  currentLevel=Levels.find(l=>l.id===id);if(!currentLevel)return;

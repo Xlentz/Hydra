@@ -423,3 +423,11 @@ details.story-chapter.locked>summary b{opacity:.6}
 .ly-tabs.four .ly-tab{flex-direction:column;justify-content:center;gap:2px;padding:4px 2px;text-align:center}
 .ly-tabs.four .ly-mini svg{width:26px;height:26px}
 .ly-tabs.four .ly-txt b{font-size:11px;letter-spacing:.06em;white-space:nowrap}
+/* Story Akt I: Logbuch und Entscheidung (V2.33.0) */
+.cell.wall.notch::after{content:"";position:absolute;left:58%;top:30%;width:4%;height:34%;background:#d8e4f2;border-radius:2px;transform:rotate(18deg);opacity:.75;box-shadow:-5px 3px 0 -1px rgba(216,228,242,.45);pointer-events:none}
+.story-end{padding:12px;margin:0 0 12px;border-color:#ffbd59}
+.story-end .ps-intro{margin:6px 0 8px}
+.story-choice{margin:0 0 10px;color:#a9bdd7;font-size:13px}
+.story-choice b{color:#f4f8ff}
+.story-end .action-btn{width:100%;min-height:44px}
+button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}

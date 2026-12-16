@@ -1,2 +1,2 @@
 // GENERIERT durch tools/build.cjs – nicht von Hand bearbeiten.
-(function(root){root.HydraBuild=Object.freeze({"version":"2.32.0","build":"5b3d85cd5f"});})(typeof window !== "undefined" ? window : globalThis);
+(function(root){root.HydraBuild=Object.freeze({"version":"2.33.0","build":"0c2654a5f9"});})(typeof window !== "undefined" ? window : globalThis);

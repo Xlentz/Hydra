@@ -62,6 +62,12 @@ function repairSolution(m) {
           await turnTo(i, 'Anschluss nach ' + DW[(1 + p.rotation) % 4]); const q = pm.get(p.link); await layer(zl); await turnTo(p.link, 'Anschluss nach ' + DW[(1 + q.rotation) % 4]); }
         else { await layer(Math.floor(i / N)); if (!p.fixed) { await pg.click(`[data-piece="${p.type}"]`); await pg.click(`[data-cell="${i}"]`); } await pg.waitForTimeout(40); if (p.type !== 'cross') await turnTo(i, `${p.rotation * 90} Grad`); }
       }
+      if (m.logbook) { // Logbuch: Wand mit Kerbe antippen
+        const g = m.logbook, gi = (g.z * m.rows + g.y) * m.cols + g.x; await layer(g.z);
+        const notch = await pg.$eval(`[data-cell="${gi}"]`, e => e.classList.contains('notch')); await pg.click(`[data-cell="${gi}"]`); await pg.waitForSelector('#modalBackdrop.show');
+        const lk = await pg.$eval('#modalKicker', e => e.textContent); const lok = notch && lk.includes('LOGBUCH'); if (!lok) fails++;
+        console.log(`${lok ? 'PASS' : 'FAIL'} ${m.id} Logbuch ${g.id}: Kerbe ${notch}, ${lk}`); await pg.click('#modalBackdrop [data-modal-close]'); await pg.waitForTimeout(80);
+      }
       await layer(0);
       const sh = await pg.evaluate(() => [document.documentElement.scrollHeight, innerHeight]);
       if (shots) await pg.screenshot({ path: path.join(shots, `k${ch.chapter}-${m.id}-bau.png`) });
@@ -70,7 +76,15 @@ function repairSolution(m) {
       const ok = /ERFÜLLT|ABGESCHLOSSEN/.test(win) && sh[0] <= sh[1];
       if (!ok) fails++;
       console.log(`${ok ? 'PASS' : 'FAIL'} ${m.id} ${m.layers}E ${win} | Höhe ${sh.join('/')}`);
-      if (await pg.$('#storyBack')) { await pg.click('#storyBack'); await pg.waitForSelector('.story-chapter'); } else break;
+      if (await pg.$('#storyBack')) {
+        await pg.click('#storyBack');
+        if (m.decision) { // Entscheidung: erste Möglichkeit wählen, dann zur Übersicht
+          await pg.waitForSelector('[data-choice]'); const n = (await pg.$$('[data-choice]')).length; await pg.click('[data-choice]'); await pg.waitForSelector('#storyBack');
+          const end = await pg.$eval('#modalKicker', e => e.textContent); const dok = n === 2 && end.includes('ENDE VON AKT I'); if (!dok) fails++;
+          console.log(`${dok ? 'PASS' : 'FAIL'} ${m.id} Entscheidung: ${n} Möglichkeiten, ${end}`); await pg.click('#storyBack');
+        }
+        await pg.waitForSelector('.story-chapter');
+      } else break;
     }
     const same = saveBefore === await pg.evaluate(() => localStorage.getItem('hydra-logic-v2-save'));
     if (!same || errs.length) fails++;

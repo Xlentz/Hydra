@@ -96,7 +96,7 @@
    "title": "Verteiler im Mittelgeschoss",
    "before": {
     "from": "Werkmeister Brandt",
-    "text": "Die Quelle sitzt in der Mitte des Hauses. Ein Abnehmer wohnt ganz oben, einer ganz unten, genau übereinander."
+    "text": "Die Quelle sitzt in der Mitte des Hauses. Ein Abnehmer wohnt ganz oben, einer ganz unten, genau übereinander. Und hört ihr das Brummen? Es kommt von ganz unten, aus keiner unserer Leitungen."
    },
    "after": {
     "from": "Werkmeister Brandt",
@@ -268,6 +268,15 @@
    "after": {
     "from": "Werkmeister Brandt",
     "text": "In der Zwischendecke lag eine alte Kreuzung, verzogen, aber zu retten. Ab in die Werkstatt damit."
+   },
+   "logbook": {
+    "id": "L3",
+    "x": 4,
+    "y": 3,
+    "z": 1,
+    "title": "Zettel in der Zwischendecke",
+    "from": "Handschrift unbekannt",
+    "text": "Sie haben HL-4 abgeschaltet, weil er den Bau aufgehalten hat. Wer dämpft jetzt Sektor null?"
    },
    "description": "Cyan steigt zweimal, Violett weicht kurz nach oben aus.",
    "hints": [

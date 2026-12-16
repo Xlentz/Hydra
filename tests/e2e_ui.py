@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.32.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.33.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -359,6 +359,20 @@ with sync_playwright() as p:
     tabs=pg.eval_on_selector_all('#layerTabs .ly-tab b','e=>e.map(b=>[b.textContent,b.getClientRects().length===1&&b.scrollWidth<=b.clientWidth+1])')
     check('Story Kapitel 5: vier Ebenen-Tasten ohne Umbruch',pg.inner_text('.gs-kicker').strip().startswith('KAPITEL 5 · MISSION 1') and len(tabs)==4 and all(t[1] for t in tabs),tabs)
     check('Story Kapitel 5: kein Scrollen',pg.evaluate('document.documentElement.scrollHeight<=innerHeight+1'))
+    # V2.33.0: Logbuch – Wand mit Kerbe in „Baugrube“ (S3) antippen
+    pg.evaluate("localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:{S1:3,S2:3}}))");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
+    pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(150)
+    notch=pg.eval_on_selector('[data-cell="22"]','e=>e.classList.contains("notch")');pg.click('[data-cell="22"]');pg.wait_for_selector('#modalBackdrop.show')
+    check('Logbuch: Kerbe sichtbar, Fund öffnet Eintrag und wird gespeichert',notch and 'LOGBUCH' in pg.inner_text('#modalKicker') and pg.evaluate("JSON.parse(localStorage.getItem('hydra-logic-story-proto')).logbook.L1")==1,pg.inner_text('#modalKicker'))
+    pg.click('#modalBackdrop [data-modal-close]')
+    # V2.33.0: Ende von Akt I – Entscheidung zu HL-7 in der Story-Übersicht
+    import glob as _g
+    _ids=[m['id'] for f in sorted(_g.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','levels','story-*.json'))) for m in json.load(open(f,encoding='utf-8'))['missions']]
+    pg.evaluate("ids=>localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:Object.fromEntries(ids.map(i=>[i,3]))}))",_ids);pg.goto(URL+'?story');pg.wait_for_selector('.story-end')
+    pg.click('#storyDecide');pg.wait_for_selector('[data-choice]');nopt=len(pg.query_selector_all('[data-choice]'));pg.click('[data-choice="isolate"]');pg.wait_for_selector('#storyBack')
+    check('Ende Akt I: Entscheidung mit zwei Möglichkeiten, gespeichert',nopt==2 and 'ENDE VON AKT I' in pg.inner_text('#modalKicker') and pg.evaluate("JSON.parse(localStorage.getItem('hydra-logic-story-proto')).choices.hl7")=='isolate')
+    pg.click('#storyBack');pg.wait_for_selector('.story-end')
+    check('Ende Akt I: Übersicht zeigt die Entscheidung','HL-7 isoliert lassen' in pg.inner_text('.story-end'),pg.inner_text('.story-end'))
     # V2.32.0: Story separat zurücksetzen (Story-Übersicht), Spielstand der Missionen bleibt
     pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter');pg.click('#storyReset');pg.wait_for_selector('#confirmYes');pg.click('#confirmYes');pg.wait_for_selector('.story-next')
     check('Story zurücksetzen: Fortschritt leer, Story beginnt wieder bei Kapitel 1',pg.evaluate("JSON.parse(localStorage.getItem('hydra-logic-story-proto')).done")=={} and 'Erster Anschluss' in pg.inner_text('.story-next'),pg.inner_text('.story-next'))

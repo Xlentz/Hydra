@@ -107,3 +107,6 @@ getrenntem Fortschritt.
 - V2.32.0: Kapitel 4–6 aufgefüllt (Brückenbezirk +3, Turmkrone +1, Rechenzentrum +2; jeweils vor der Abschlussmission
   des Kapitels): 46 Missionen und 5 Werkstatt-Aufgaben. Quellen der Kapitel 2–6 jetzt im Repository
   (`tools/story-src/`, Erzeugung mit `tools/storybuild.cjs`).
+- V2.33.0: Die sechs Kapitel bilden Akt I der Rahmenhandlung (`docs/STORY-GESAMTBILD.md`): neues Ende mit
+  Cliffhanger und Entscheidung 1 (HL-7 neu starten oder isolieren), HL-7 mehrdeutiger, Vorausdeutungen auf das
+  Hydra-Werk und Direktor Vell, Logbuch mit vier versteckten Einträgen.

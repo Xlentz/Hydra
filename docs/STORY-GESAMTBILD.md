@@ -166,9 +166,8 @@ Neue Vorschläge:
   schon bei der Einbindung in die App angelegt werden (`docs/STORY-INTEGRATION.md`), damit keine zweite Migration
   nötig ist.
 
-## 9. Offene Fragen an den Projektinhaber
-1. Passen die neun Köpfe als Leitmotiv und die Abfolge der Akte?
-2. Passen die neuen Figuren Direktor Vell und Dr. Lorentz?
-3. Ist die zweite Entscheidung am Ende von Akt VIII (statt Ende Akt II) richtig?
-4. Welche Mechanik-Kandidaten gefallen dir, welche nicht? Vor allem: Umspanner und Sammler brechen Grundregeln.
-5. Gefallen dir die neuen Easter Eggs 8–11?
+## 9. Abnahme der Rahmenhandlung (16.12.2026)
+Alle fünf Fragen mit Ja beantwortet: neun Köpfe als Leitmotiv und Abfolge der Akte, die Figuren Vell und Lorentz,
+zweite Entscheidung am Ende von Akt VIII, alle Mechanik-Kandidaten (einschließlich Umspanner und Sammler, die
+Grundregeln brechen), Easter Eggs 8–11. Weitere Easter Eggs sind nicht nötig. Nächster Schritt: Akt I anpassen
+(Abschnitt 6).

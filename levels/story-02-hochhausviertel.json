@@ -8,7 +8,7 @@
    "title": "Nachtschicht",
    "before": {
     "from": "Mira Okafor",
-    "text": "Willkommen im Hochhausviertel. Hier ist der direkte Weg oft zugebaut. Dann geht es hoch, oben abbiegen und wieder runter."
+    "text": "Willkommen im Hochhausviertel. Die Bauleitung will die Türme bis Monatsende am Netz. Hier ist der direkte Weg oft zugebaut: Dann geht es hoch, oben abbiegen und wieder runter."
    },
    "after": {
     "from": "Mira Okafor",
@@ -312,6 +312,15 @@
    "after": {
     "from": "Werkmeister Brandt",
     "text": "Vier Schächte, kein Leck. So mag ich das."
+   },
+   "logbook": {
+    "id": "L2",
+    "x": 2,
+    "y": 2,
+    "z": 0,
+    "title": "Wartungsprotokoll HL-1",
+    "from": "Leitrechner HL-1",
+    "text": "Dämpfung Sektor null aktiv. Die Ausschläge nehmen mit jedem Neubau zu. Meldung an die Bauleitung erfolgt. Antwort: weiterbauen."
    },
    "description": "Jede Farbe wechselt zweimal die Etage.",
    "hints": [

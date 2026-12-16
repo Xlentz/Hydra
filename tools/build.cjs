@@ -35,11 +35,15 @@ if (tierSeen.size !== allLevels.length) throw new Error('levels/tiers.json nennt
 // --- Story-Kapitel (levels/story-NN-*.json, seit V2.26.0 Prototyp): Ebenen-Missionen mit Texten -> root.HydraStory
 const storyFiles = fs.readdirSync(path.join(root, 'levels')).filter(f => /^story-\d+.*\.json$/.test(f)).sort();
 const story = storyFiles.map(f => JSON.parse(read('levels/' + f)));
+const logIds = new Set();
 story.forEach((c, i) => {
   if (c.chapter !== i + 1 || !c.title || !Array.isArray(c.missions) || !c.missions.length) throw new Error(`Story ${storyFiles[i]}: chapter (lückenlos ab 1), title und missions sind Pflicht.`);
   const ids = new Set();
   for (const m of c.missions) { if (!m.id || ids.has(m.id)) throw new Error(`Story ${storyFiles[i]}: Mission ohne oder mit doppelter id.`); ids.add(m.id);
-    if (!m.title || !m.before || !m.after || !Array.isArray(m.hints) || m.hints.length !== 3) throw new Error(`Story ${storyFiles[i]}, ${m.id}: title, before, after und drei Hinweise sind Pflicht.`); }
+    if (!m.title || !m.before || !m.after || !Array.isArray(m.hints) || m.hints.length !== 3) throw new Error(`Story ${storyFiles[i]}, ${m.id}: title, before, after und drei Hinweise sind Pflicht.`);
+    // seit V2.33.0: Logbuch-Eintrag hinter einer Wand der Mission, Entscheidung mit zwei Möglichkeiten
+    if (m.logbook) { const g = m.logbook; if (!g.id || logIds.has(g.id) || !g.title || !g.from || !g.text || !(m.walls || []).some(w => w.x === g.x && w.y === g.y && w.z === g.z)) throw new Error(`Story ${storyFiles[i]}, ${m.id}: logbook braucht eindeutige id, title, from, text und eine Wand der Mission als Ort.`); logIds.add(g.id); }
+    if (m.decision) { const d = m.decision; if (!d.id || !d.title || !d.text || !d.after || !Array.isArray(d.options) || d.options.length !== 2 || d.options.some(o => !o.id || !o.label || !o.result)) throw new Error(`Story ${storyFiles[i]}, ${m.id}: decision braucht id, title, text, after und genau zwei Möglichkeiten mit id, label, result.`); } }
 });
 const tiersOut = { openAfter: tierData.openAfter, tiers: tierData.tiers.map(({ key, title, xp, ids }) => ({ key, title, xp, ids })) };
 const levelsJs = '(function(root){\n"use strict";\n// GENERIERT aus levels/*.json durch tools/build.cjs – nicht von Hand bearbeiten.\nconst levels = [\n' + allLevels.map(l => JSON.stringify(l)).join(',\n') + '\n];\nroot.HydraLevels = Object.freeze(levels);\nroot.HydraChapters = Object.freeze(' + JSON.stringify(chapters) + ');\nroot.HydraTiers = Object.freeze(' + JSON.stringify(tiersOut) + ');\nroot.HydraStory = Object.freeze(' + JSON.stringify(story) + ');\n})(typeof window !== "undefined" ? window : globalThis);\n';

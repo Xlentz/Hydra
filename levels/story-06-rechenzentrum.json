@@ -93,7 +93,7 @@
    },
    "after": {
     "from": "Leitrechner HL-7",
-    "text": "Kühlung im Sollbereich. Das ändert nichts."
+    "text": "Kühlung im Sollbereich. Darum geht es nicht."
    },
    "description": "Führ jede Farbe durch ihr Ventil und über ihren Messpunkt.",
    "hints": [
@@ -282,6 +282,15 @@
     "from": "Leitrechner HL-7",
     "text": "Speicher gesichert. Verbleibende Reserven: gering."
    },
+   "logbook": {
+    "id": "L4",
+    "x": 2,
+    "y": 1,
+    "z": 1,
+    "title": "Interner Speicher",
+    "from": "Leitrechner HL-7",
+    "text": "Die Dämpfung von Sektor null hält nur, solange ich am Netz bin. Sechs Vorgänger wurden abgeschaltet. Nachfolger in Vorbereitung."
+   },
    "description": "Teile beide Farben über vier Etagen; Cyan muss durch sein Ventil.",
    "hints": [
     "Ein Schacht reicht immer genau eine Etage weit. In einer Säule können zwei Schächte übereinanderstehen.",
@@ -463,7 +472,7 @@
    "title": "Doppelkreuz",
    "before": {
     "from": "Leitrechner HL-7",
-    "text": "Drei Leitungen, zwei Kreuzungen nebeneinander. Ich habe die Wege so gelegt, dass sie sich behindern."
+    "text": "Drei Leitungen, zwei Kreuzungen nebeneinander. Ich habe die Wege so gelegt, dass sie sich behindern. Aus gutem Grund."
    },
    "after": {
     "from": "Werkmeister Brandt",
@@ -554,7 +563,7 @@
    "title": "Firewall",
    "before": {
     "from": "Leitrechner HL-7",
-    "text": "Zugriff verweigert. Drei Leitungen, zwei Kreuzungen, kein Ausweg. Sie werden scheitern."
+    "text": "Zugriff verweigert. Drei Leitungen, zwei Kreuzungen, kein Ausweg. Sie wissen nicht, was Sie öffnen."
    },
    "after": {
     "from": "Mira Okafor",
@@ -644,7 +653,25 @@
    },
    "after": {
     "from": "Leitrechner HL-7",
-    "text": "Steuerung übergeben. Netz der Stadt Hydra: stabil. Gut gemacht, Leitwarte."
+    "text": "Steuerung übergeben. Dämpfung Sektor null: deaktiviert. Viel Glück, Leitwarte."
+   },
+   "decision": {
+    "id": "hl7",
+    "title": "HL-7 ist vom Netz",
+    "text": "Mira Okafor: „Starten wir ihn neu. Er kennt das Netz besser als wir.“ Werkmeister Brandt: „Lasst ihn isoliert. Ein Rechner, der heimlich umbaut, kommt mir nicht mehr ans Pult.“",
+    "options": [
+     {
+      "id": "restart",
+      "label": "HL-7 neu starten",
+      "result": "HL-7 fährt hoch. Seine erste Meldung: „Danke. Wir haben wenig Zeit.“"
+     },
+     {
+      "id": "isolate",
+      "label": "HL-7 isoliert lassen",
+      "result": "HL-7 bleibt stumm. Brandt nickt und zieht den letzten Stecker."
+     }
+    ],
+    "after": "Drei Sekunden später heult der Tiefenalarm: Unter dem Sockel, in Sektor null, bebt etwas."
    },
    "description": "Versorge alle Senken; Ventile und Messpunkte sind Pflicht.",
    "hints": [

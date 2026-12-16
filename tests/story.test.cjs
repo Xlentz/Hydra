@@ -61,4 +61,10 @@ const g1 = generate(spec), g2 = generate(spec);
 assert.ok(g1 && g1.count === 1, 'Generator: Level mit genau einer Lösung');
 assert.deepStrictEqual(g1.level, g2.level, 'Generator: gleicher Seed, gleiches Level');
 assert.ok(E.simulateLayers(g1.level, toPlacements(g1.level, g1.solution, E.portsFor)).ok, 'Generator: Engine bestätigt die Lösung');
-console.log(`PASS V2.32.0: Story – ${files.length} Kapitel, ${missions} Missionen (je genau eine Lösung) und ${repairs} Werkstatt-Reparaturen; Generator für Ebenen-Level geprüft.`);
+// V2.33.0: Logbuch (Ort ist eine Wand der Mission, IDs eindeutig) und genau eine Entscheidung mit zwei Möglichkeiten (Ende Akt I)
+{ const all = files.flatMap(f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'levels', f), 'utf8')).missions), logs = all.filter(m => m.logbook), dec = all.filter(m => m.decision);
+  assert.strictEqual(new Set(logs.map(m => m.logbook.id)).size, logs.length, 'Logbuch: IDs eindeutig');
+  for (const m of logs) assert.ok(m.walls.some(w => w.x === m.logbook.x && w.y === m.logbook.y && w.z === m.logbook.z), `${m.id}: Logbuch-Ort ist eine Wand`);
+  assert.ok(logs.length >= 4, 'Logbuch: mindestens vier Einträge in Akt I');
+  assert.strictEqual(dec.length, 1, 'genau eine Entscheidung'); assert.strictEqual(dec[0].decision.options.length, 2, 'Entscheidung: zwei Möglichkeiten'); }
+console.log(`PASS V2.33.0: Story – ${files.length} Kapitel, ${missions} Missionen (je genau eine Lösung) und ${repairs} Werkstatt-Reparaturen; Generator für Ebenen-Level geprüft.`);
