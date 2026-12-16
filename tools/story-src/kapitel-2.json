@@ -132,21 +132,21 @@
      6,
      9
     ],
-    "seed": 25,
+    "seed": 116,
     "tries": 60
    },
    "before": {
     "from": "Mira Okafor",
-    "text": "Im Treppenhaus laufen die Leitungen gegeneinander: eine hinauf, eine hinunter."
+    "text": "Im Treppenhaus ist es eng. Eine Leitung muss hinunter, die andere kommt oben nicht direkt ans Ziel."
    },
    "after": {
     "from": "Mira Okafor",
-    "text": "Beide Richtungen in Betrieb. Das Treppenhaus ist versorgt."
+    "text": "Beide Leitungen in Betrieb. Das Treppenhaus ist versorgt."
    },
-   "description": "Cyan muss hinunter, Violett hinauf.",
+   "description": "Cyan muss hinunter. Violett bleibt oben, findet dort aber keinen direkten Weg.",
    "hints": [
     "Ein Schacht funktioniert in beide Richtungen. Der Strom kann auch von oben nach unten fließen.",
-    "Cyan beginnt oben und endet unten, Violett genau umgekehrt."
+    "Cyan läuft oben bis an den unteren Rand und steigt erst dort ab. Violett weicht kurz ins Untergeschoss aus und kommt wieder herauf."
    ]
   },
   {
@@ -168,7 +168,7 @@
      6,
      9
     ],
-    "seed": 16,
+    "seed": 109,
     "tries": 60
    },
    "before": {
@@ -181,8 +181,8 @@
    },
    "logbook": {
     "id": "L2",
-    "x": 2,
-    "y": 2,
+    "x": 0,
+    "y": 3,
     "z": 0,
     "title": "Wartungsprotokoll HL-1",
     "from": "Leitrechner HL-1",
@@ -363,7 +363,7 @@
      6,
      10
     ],
-    "seed": 8,
+    "seed": 101,
     "tries": 40
    },
    "before": {
@@ -377,7 +377,7 @@
    "description": "Cyan versorgt mit einem Splitter zwei Türme. Violett braucht einen Umweg.",
    "hints": [
     "Der Splitter muss so liegen, dass beide Ausgänge freie Wege zu einer Senke haben.",
-    "Cyan teilt den Strom gleich im Obergeschoss, ein Ast steigt hinab. Violett steigt sofort ab und läuft unten am Rand entlang."
+    "Cyan teilt den Strom gleich im Obergeschoss, ein Ast steigt hinab. Violett weicht kurz ins Obergeschoss aus und läuft dann unten am Rand entlang."
    ],
    "hint3": "Cyan: ein Feld nach Westen, über einen Bogen nach Norden in den Schacht hinab, unten in den Splitter. Geradeaus geht es nach Norden zur einen Senke, nach links nach Westen zur anderen."
   }

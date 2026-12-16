@@ -218,17 +218,17 @@
    "title": "Treppenhaus",
    "before": {
     "from": "Mira Okafor",
-    "text": "Im Treppenhaus laufen die Leitungen gegeneinander: eine hinauf, eine hinunter."
+    "text": "Im Treppenhaus ist es eng. Eine Leitung muss hinunter, die andere kommt oben nicht direkt ans Ziel."
    },
    "after": {
     "from": "Mira Okafor",
-    "text": "Beide Richtungen in Betrieb. Das Treppenhaus ist versorgt."
+    "text": "Beide Leitungen in Betrieb. Das Treppenhaus ist versorgt."
    },
-   "description": "Cyan muss hinunter, Violett hinauf.",
+   "description": "Cyan muss hinunter. Violett bleibt oben, findet dort aber keinen direkten Weg.",
    "hints": [
     "Ein Schacht funktioniert in beide Richtungen. Der Strom kann auch von oben nach unten fließen.",
-    "Cyan beginnt oben und endet unten, Violett genau umgekehrt.",
-    "Cyan: ein Feld nach Westen, ein Feld nach Norden, drei Felder nach Osten, zwei Felder nach Süden, durch den Schacht eine Etage hinab, ein Feld nach Westen, ein Feld nach Süden, ein Feld nach Osten in die Senke."
+    "Cyan läuft oben bis an den unteren Rand und steigt erst dort ab. Violett weicht kurz ins Untergeschoss aus und kommt wieder herauf.",
+    "Cyan: vier Felder nach Süden, durch den Schacht eine Etage hinab, ein Feld nach Westen, ein Feld nach Norden, ein Feld nach Osten in die Senke."
    ],
    "cols": 6,
    "rows": 5,
@@ -237,32 +237,32 @@
     {
      "id": "A",
      "x": 1,
-     "y": 2,
+     "y": 0,
      "z": 1,
-     "out": 3,
+     "out": 2,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 2,
-     "y": 0,
-     "z": 0,
-     "out": 2,
+     "x": 4,
+     "y": 3,
+     "z": 1,
+     "out": 0,
      "color": "#b28aff"
     }
    ],
    "targets": [
     {
      "id": "A",
-     "x": 3,
-     "y": 4,
+     "x": 1,
+     "y": 3,
      "z": 0,
      "entry": 3,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 1,
+     "x": 4,
      "y": 4,
      "z": 1,
      "entry": 3,
@@ -272,34 +272,39 @@
    "walls": [
     {
      "x": 0,
-     "y": 4,
-     "z": 0
-    },
-    {
-     "x": 2,
-     "y": 4,
-     "z": 1
-    },
-    {
-     "x": 2,
      "y": 3,
      "z": 1
     },
     {
-     "x": 2,
-     "y": 2,
+     "x": 3,
+     "y": 4,
      "z": 0
     },
     {
+     "x": 2,
+     "y": 4,
+     "z": 0
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "z": 1
+    },
+    {
      "x": 3,
-     "y": 1,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 2,
      "z": 0
     }
    ],
    "inventory": {
-    "straight": 5,
-    "elbow": 8,
-    "shaft": 2
+    "straight": 6,
+    "elbow": 3,
+    "shaft": 3
    }
   },
   {
@@ -315,8 +320,8 @@
    },
    "logbook": {
     "id": "L2",
-    "x": 2,
-    "y": 2,
+    "x": 0,
+    "y": 3,
     "z": 0,
     "title": "Wartungsprotokoll HL-1",
     "from": "Leitrechner HL-1",
@@ -326,7 +331,7 @@
    "hints": [
     "Eine Leitung kann so oft die Etage wechseln, wie Schächte im Inventar sind.",
     "Cyan geht hinauf und wieder hinunter, Violett hinunter und wieder hinauf.",
-    "Cyan: ein Feld nach Norden, durch den Schacht eine Etage hinauf, ein Feld nach Süden, zwei Felder nach Osten, ein Feld nach Norden, durch den Schacht eine Etage hinab, ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Osten in die Senke."
+    "Cyan: ein Feld nach Süden, vier Felder nach Westen, durch den Schacht eine Etage hinauf, ein Feld nach Süden, ein Feld nach Osten, durch den Schacht eine Etage hinab, zwei Felder nach Osten in die Senke."
    ],
    "cols": 6,
    "rows": 5,
@@ -334,16 +339,16 @@
    "sources": [
     {
      "id": "A",
-     "x": 1,
-     "y": 4,
+     "x": 4,
+     "y": 1,
      "z": 0,
-     "out": 0,
+     "out": 2,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 3,
-     "y": 2,
+     "x": 5,
+     "y": 3,
      "z": 1,
      "out": 3,
      "color": "#b28aff"
@@ -352,36 +357,31 @@
    "targets": [
     {
      "id": "A",
-     "x": 5,
-     "y": 4,
+     "x": 3,
+     "y": 3,
      "z": 0,
      "entry": 3,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 0,
+     "x": 4,
      "y": 4,
      "z": 1,
-     "entry": 0,
+     "entry": 1,
      "color": "#b28aff"
     }
    ],
    "walls": [
     {
-     "x": 1,
+     "x": 5,
      "y": 2,
      "z": 1
     },
     {
-     "x": 2,
-     "y": 3,
+     "x": 3,
+     "y": 1,
      "z": 0
-    },
-    {
-     "x": 4,
-     "y": 3,
-     "z": 1
     },
     {
      "x": 3,
@@ -389,24 +389,39 @@
      "z": 0
     },
     {
-     "x": 2,
+     "x": 4,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 0,
      "y": 3,
-     "z": 1
+     "z": 0
     },
     {
      "x": 4,
-     "y": 4,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 2,
      "z": 1
     },
     {
      "x": 2,
      "y": 2,
-     "z": 0
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1
     }
    ],
    "inventory": {
-    "straight": 4,
-    "elbow": 5,
+    "straight": 7,
+    "elbow": 4,
     "shaft": 4
    }
   },
@@ -657,7 +672,7 @@
    "description": "Cyan versorgt mit einem Splitter zwei Türme. Violett braucht einen Umweg.",
    "hints": [
     "Der Splitter muss so liegen, dass beide Ausgänge freie Wege zu einer Senke haben.",
-    "Cyan teilt den Strom gleich im Obergeschoss, ein Ast steigt hinab. Violett steigt sofort ab und läuft unten am Rand entlang.",
+    "Cyan teilt den Strom gleich im Obergeschoss, ein Ast steigt hinab. Violett weicht kurz ins Obergeschoss aus und läuft dann unten am Rand entlang.",
     "Cyan: ein Feld nach Westen, über einen Bogen nach Norden in den Schacht hinab, unten in den Splitter. Geradeaus geht es nach Norden zur einen Senke, nach links nach Westen zur anderen."
    ],
    "cols": 6,
@@ -666,36 +681,10 @@
    "sources": [
     {
      "id": "A",
-     "x": 1,
-     "y": 5,
-     "z": 1,
-     "out": 1,
-     "color": "#19e5ff"
-    },
-    {
-     "id": "B",
-     "x": 4,
-     "y": 3,
-     "z": 1,
-     "out": 1,
-     "color": "#b28aff"
-    }
-   ],
-   "targets": [
-    {
-     "id": "A",
-     "x": 5,
-     "y": 4,
-     "z": 0,
-     "entry": 3,
-     "color": "#19e5ff"
-    },
-    {
-     "id": "A",
-     "x": 3,
+     "x": 2,
      "y": 2,
      "z": 1,
-     "entry": 2,
+     "out": 3,
      "color": "#19e5ff"
     },
     {
@@ -703,41 +692,62 @@
      "x": 2,
      "y": 1,
      "z": 0,
-     "entry": 1,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "A",
+     "x": 5,
+     "y": 3,
+     "z": 1,
+     "entry": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 5,
+     "z": 0,
+     "entry": 3,
      "color": "#b28aff"
     }
    ],
    "walls": [
     {
-     "x": 4,
+     "x": 2,
      "y": 4,
      "z": 1
     },
     {
-     "x": 3,
-     "y": 3,
-     "z": 0
+     "x": 0,
+     "y": 2,
+     "z": 1
     },
     {
-     "x": 4,
+     "x": 1,
      "y": 2,
      "z": 0
     },
     {
-     "x": 5,
-     "y": 1,
+     "x": 0,
+     "y": 5,
      "z": 1
-    },
-    {
-     "x": 4,
-     "y": 1,
-     "z": 0
     }
    ],
    "inventory": {
-    "straight": 6,
-    "elbow": 4,
-    "shaft": 2,
+    "straight": 8,
+    "elbow": 3,
+    "shaft": 3,
     "splitter": 1
    }
   }
