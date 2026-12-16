@@ -1,0 +1,15 @@
+Hydra-Logic V2.27.0 – Testprotokoll (Build 82ed8dbcb5, Commit eddd572)
+
+Änderung: Story-Kapitel 2 „Hochhausviertel“ (9 Einträge, Werkstatt Splitter), Kapitel in der Story-Übersicht
+  aufklappbar; vorher Splitter auf Etagen (Commit c77b8bf). Kampagne und Spielstand unverändert.
+
+npm test: alle Gruppen PASS (Story: 2 Kapitel, Werkstatt mit Splitter; Ebenen: Splitter in Engine und Solver).
+Levelcheck: 256 Level, 0 Fehler, 1 Warnung (Level 16, unverändert).
+E2E-Browsertest index.html (lokal): ALLE E2E-CHECKS BESTANDEN (103 PASS; neu: Kapitel 2, Splitter-Werkstatt –
+  Entfernen gesperrt, Drehen, Lösen, Werkstatt repariert).
+Einzeldatei, Update-Test, Spiel-Test (lokal): durch Neustart der Testumgebung abgebrochen.
+GitHub Actions (Commits c77b8bf und eddd572): Tests erfolgreich (npm test, e2e_ui.py index.html und Einzeldatei,
+  e2e_update.py, e2e_play.py Level 1–20).
+Zusatz (Skript, lokal): alle 9 Einträge von Kapitel 2 per Antippen gelöst, kein Scrollen bei 390 x 844,
+  keine Konsolenfehler, Spielstand unverändert; Screenshots angesehen.
+Nicht geprüft: echtes iPhone.

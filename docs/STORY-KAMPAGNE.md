@@ -86,4 +86,6 @@ getrenntem Fortschritt.
   Etagen). Damit ist der Kapitelplan bis zur Kreuzung umgesetzt.
 - V2.29.0: Kapitel 4 „Brückenbezirk“ (Messpunkte auf Etagen, Fund und Prüfung des Ventils, Ventile auf Etagen).
   Dafür kennen `simulateLayers`, `tools/layersolve.cjs` und `tools/layergen.cjs` jetzt Ventile und Messpunkte.
-  Offen: Kapitel 5 (Kern, Hyper-Vorstufe) und 6 (Finale).
+- V2.30.0: Kapitel 5 „Turmkrone“ (vier Etagen, Kombinationen aus Splitter, Kreuzung, Messpunkt und Ventil; Fund
+  und Reparatur des Steuerkerns von HL-7 – ein Verbund aus fest eingebautem Splitter und Kreuzung).
+  Offen: Kapitel 6 (Finale „Hyper“ im Rechenzentrum).

@@ -19,7 +19,9 @@ for (const f of files) {
       repairs++;
       if (m.part === 'valve') { m.fixed = m.fixed || []; assert.ok((m.valves || []).length >= 1, `${tag}: Reparatur mit Ventil`); }
       else assert.ok(m.part && Array.isArray(m.fixed) && m.fixed.length >= 1, `${tag}: Reparatur mit fest eingebautem Teil`);
-      assert.ok(m.fixed.every(o => o.type === m.part || (m.part === 'shaft' && o.type === 'shaft')), `${tag}: fest eingebaut ist das reparierte Teil`);
+      // Steuerkern (Kapitel 5): ein Verbund aus fest eingebautem Splitter und Kreuzung
+      assert.ok(m.fixed.every(o => o.type === m.part || (m.part === 'core' && (o.type === 'splitter' || o.type === 'cross'))), `${tag}: fest eingebaut ist das reparierte Teil`);
+      if (m.part === 'core') assert.ok(new Set(m.fixed.map(o => o.type)).size === 2, `${tag}: Steuerkern aus Splitter und Kreuzung`);
       assert.ok(c.missions.slice(0, mi).some(x => x.reward === m.part), `${tag}: Teil wurde vorher gefunden`);
       // fest eingebautes Teil wie geliefert (verdreht) → kein Fluss; per Brute Force genau eine Lösung
       const N = m.cols * m.rows, K = o => (o.z * m.rows + o.y) * m.cols + o.x;
@@ -59,4 +61,4 @@ const g1 = generate(spec), g2 = generate(spec);
 assert.ok(g1 && g1.count === 1, 'Generator: Level mit genau einer Lösung');
 assert.deepStrictEqual(g1.level, g2.level, 'Generator: gleicher Seed, gleiches Level');
 assert.ok(E.simulateLayers(g1.level, toPlacements(g1.level, g1.solution, E.portsFor)).ok, 'Generator: Engine bestätigt die Lösung');
-console.log(`PASS V2.29.0: Story – ${files.length} Kapitel, ${missions} Missionen (je genau eine Lösung) und ${repairs} Werkstatt-Reparaturen; Generator für Ebenen-Level geprüft.`);
+console.log(`PASS V2.30.0: Story – ${files.length} Kapitel, ${missions} Missionen (je genau eine Lösung) und ${repairs} Werkstatt-Reparaturen; Generator für Ebenen-Level geprüft.`);

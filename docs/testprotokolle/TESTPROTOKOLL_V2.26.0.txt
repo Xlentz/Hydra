@@ -1,0 +1,13 @@
+Hydra-Logic V2.26.0 – Testprotokoll (Build 34e07536f3, Commit 447aaba)
+
+Änderung: Versteckter Prototyp Story-Kampagne „Hydra wächst“ (index.html?story) – Kapitel 1 „Der Sockel“,
+  Werkstatt (Reparatur Schacht), Generator für Ebenen-Level (tools/layergen.cjs). Kampagne und Spielstand unverändert.
+
+npm test: alle Gruppen PASS (neu tests/story.test.cjs: jede Story-Mission genau eine Lösung, Engine bestätigt die
+  Lösung, Inventar = Lösung, Werkstatt-Reparatur genau eine Lösung per Brute Force; Generator deterministisch).
+Levelcheck: 256 Level, 0 Fehler, 1 Warnung (Level 16, unverändert).
+GitHub Actions (Commit 447aaba): Tests erfolgreich (npm test, e2e_ui.py index.html und Einzeldatei, e2e_update.py,
+  e2e_play.py Level 1–20).
+Lokal: Die Browser-Läufe wurden durch einen Neustart der Testumgebung abgebrochen und sind nicht vollständig;
+  maßgeblich ist der GitHub-Lauf.
+Nicht geprüft: echtes iPhone.
