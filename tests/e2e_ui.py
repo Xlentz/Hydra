@@ -359,6 +359,9 @@ with sync_playwright() as p:
     tabs=pg.eval_on_selector_all('#layerTabs .ly-tab b','e=>e.map(b=>[b.textContent,b.getClientRects().length===1&&b.scrollWidth<=b.clientWidth+1])')
     check('Story Kapitel 5: vier Ebenen-Tasten ohne Umbruch',pg.inner_text('.gs-kicker').strip().startswith('KAPITEL 5 · MISSION 1') and len(tabs)==4 and all(t[1] for t in tabs),tabs)
     check('Story Kapitel 5: kein Scrollen',pg.evaluate('document.documentElement.scrollHeight<=innerHeight+1'))
+    # V2.32.0: Story separat zurücksetzen (Story-Übersicht), Spielstand der Missionen bleibt
+    pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter');pg.click('#storyReset');pg.wait_for_selector('#confirmYes');pg.click('#confirmYes');pg.wait_for_selector('.story-next')
+    check('Story zurücksetzen: Fortschritt leer, Story beginnt wieder bei Kapitel 1',pg.evaluate("JSON.parse(localStorage.getItem('hydra-logic-story-proto')).done")=={} and 'Erster Anschluss' in pg.inner_text('.story-next'),pg.inner_text('.story-next'))
     check('Story: Spielstand der Missionen unverändert',pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")==save_before)
     pg.evaluate("localStorage.removeItem('hydra-logic-story-proto')")
     pg.goto(URL);pg.wait_for_selector('.home-screen')
