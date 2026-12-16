@@ -10,7 +10,8 @@
     "storycheck": "node tools/storybuild.cjs --check",
     "test:e2e": "python3 tests/e2e_ui.py",
     "test:update": "python3 tests/e2e_update.py",
-    "test:play": "python3 tests/e2e_play.py"
+    "test:play": "python3 tests/e2e_play.py",
+    "test:story": "node tools/story-play.cjs"
   },
   "engines": {
     "node": ">=18"

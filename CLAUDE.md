@@ -22,6 +22,7 @@ Stand: **V2.32.0**, 256 Level in 13 Kapiteln und 4 Stufen (Level 26–256 generi
 | `npm run test:e2e` | Browser-Test im iPhone-Viewport (Python + Playwright + Chromium). |
 | `npm run test:update` | Update-Ablauf der installierten App über lokalen Webserver mit Service Worker. |
 | `npm run test:play` | Browser-Test: jedes Level vom leeren Brett aus per Antippen lösen (Bauteil wählen, Feld antippen, drehen). |
+| `npm run test:story` | Story-Kapitel im Browser per Antippen lösen (Node-Playwright, nicht in der CI; `node tools/story-play.cjs 4 5` nur einzelne Kapitel, `--shots <Ordner>` für Screenshots). |
 
 ## Dateien
 **Quellen (von Hand bearbeiten):**

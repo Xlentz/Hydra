@@ -74,6 +74,8 @@ das Energienetz, während Stockwerk um Stockwerk neue Bezirke entstehen. Jedes K
 4. Kapitelzahl 6 mit etwa 55 Missionen – passt der Umfang?
 5. Hyper als Finale der Story und danach als eigene Stufe (Vorschlag) oder nur als Stufe in den Missionen?
 
+Zu Frage 6 (Einbindung in die App) gibt es einen Umsetzungsplan: `docs/STORY-INTEGRATION.md`.
+
 Vorläufige Umsetzung im Prototyp (bis zur Entscheidung, Stand V2.31.0): Figuren und Rahmenhandlung wie in Abschnitt 1;
 Werkstatt als kleines Rätsel mit fest eingebautem Teil; Splitter, Kreuzung und Ventil werden per Werkstatt neu
 eingeführt, der Messpunkt ohne Werkstatt; 6 Kapitel mit 46 Missionen und 5 Werkstatt-Aufgaben (seit V2.32.0; geplant waren etwa 55); Hyper nur als Finale (Kapitel 6), noch nicht als Stufe in der Missionsübersicht.
