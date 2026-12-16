@@ -141,12 +141,12 @@
      5,
      8
     ],
-    "seed": 37,
+    "seed": 151,
     "tries": 60
    },
    "before": {
     "from": "Mira Okafor",
-    "text": "Rund um die Krone läuft eine Ringleitung mit Messstellen. Die Leitungen kreuzen sich in der Mitte – und eine muss für ihre Messung einen Abstecher machen."
+    "text": "Rund um die Krone läuft eine Ringleitung mit Messstellen. Eine Leitung kommt von unten herauf, die andere von oben herab – in der Mitte kreuzen sie sich."
    },
    "after": {
     "from": "Leitrechner HL-7",
@@ -155,7 +155,7 @@
    "description": "Führ beide Farben über ihre Messpunkte; nutze die Kreuzung.",
    "hints": [
     "Eine Kreuzung trägt zwei Leitungen, eine längs und eine quer. Ein Messpunkt muss von seiner Farbe durchlaufen werden.",
-    "Eine Leitung macht für ihren Messpunkt einen Abstecher in die unterste Etage und kommt wieder herauf."
+    "Cyan steigt aus der untersten Etage herauf und läuft quer durch die Kreuzung. Violett kommt von oben herab und läuft längs."
    ]
   },
   {
@@ -181,12 +181,12 @@
      5,
      7
     ],
-    "seed": 11,
+    "seed": 109,
     "tries": 60
    },
    "before": {
     "from": "Mira Okafor",
-    "text": "Beide Leitungen beginnen im untersten Stock und kreuzen sich sofort. Danach müssen sie getrennt nach oben."
+    "text": "Im Kreuzgang laufen die Leitungen kreuz und quer durch vier Etagen. Cyan muss bis unters Dach, Violett macht einen Umweg durch den Keller."
    },
    "after": {
     "from": "Leitrechner HL-7",
@@ -195,7 +195,7 @@
    "description": "Kreuze beide Farben und führ sie über vier Etagen zu ihren Senken.",
    "hints": [
     "Eine Kreuzung trägt zwei Leitungen, eine längs und eine quer. Jeder Schacht reicht genau eine Etage weit.",
-    "Cyan läuft quer, Violett längs durch die Kreuzung. Violett muss bis ganz nach oben."
+    "Cyan läuft längs, Violett quer durch die Kreuzung. Cyan muss bis ganz nach oben, Violett weicht für einen Abschnitt in die unterste Etage aus."
    ]
   },
   {
@@ -226,7 +226,7 @@
      5,
      8
     ],
-    "seed": 24,
+    "seed": 116,
     "tries": 60
    },
    "before": {
@@ -240,7 +240,7 @@
    "description": "Teile beide Farben und führ jede durch ihr Ventil.",
    "hints": [
     "Ventile sind fest eingebaut: nur ihre Farbe, nur in Pfeilrichtung, und die Leitung muss hindurch.",
-    "Beide Farben teilen sich in einem Splitter. Das Ventil von Violett liegt in der untersten Etage."
+    "Cyan steigt gleich hinter der Quelle in die oberste Etage und teilt sich dort. Violett teilt sich schon in der untersten Etage, und beide Äste steigen eine Etage hinauf."
    ],
    "hint3": "Cyan: ein Bogen nach Norden, durch sein Ventil, eine Gerade, durch den Schacht eine Etage hinab in den Splitter. Ein Ast läuft über eine Gerade nach Süden in die Senke; der andere geht nach Osten und biegt nach Süden in die zweite Senke."
   },
@@ -362,7 +362,7 @@
      5,
      7
     ],
-    "seed": 1,
+    "seed": 6007,
     "tries": 60
    },
    "before": {
@@ -376,7 +376,7 @@
    "description": "Versorge alle Senken über vier Etagen; jede Farbe muss durch ihr Ventil.",
    "hints": [
     "Splitter, Ventile und Schächte funktionieren auf jeder Etage gleich. Plane erst die Etagenwechsel, dann die Wege.",
-    "Cyan kommt von ganz oben und teilt sich erst weit unten. Violett teilt sich in der untersten Etage."
+    "Cyan muss gleich hinter der Quelle durch sein Ventil, steigt dann in die unterste Etage und teilt sich dort. Violett steigt erst hinauf und teilt sich; ein Ast fällt zurück, der andere muss durch sein Ventil bis ganz nach oben."
    ],
    "hint3": "Cyan: durch den Schacht eine Etage hinab, durch sein Ventil nach Westen in den Splitter. Ein Ast führt geradeaus in den Schacht eine Etage hinab und nach Osten in die Senke; der andere biegt nach Süden und mit einem Bogen nach Westen in die Senke."
   }

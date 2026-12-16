@@ -156,12 +156,12 @@
      4,
      6
     ],
-    "seed": 31,
+    "seed": 396,
     "tries": 60
    },
    "before": {
     "from": "Mira Okafor",
-    "text": "Der Speicherturm ist nur vier mal vier Felder breit, aber vier Etagen hoch. Zwei Schächte teilen sich hier sogar eine Säule."
+    "text": "Der Speicherturm ist nur vier mal vier Felder breit, aber vier Etagen hoch. Cyan kommt von ganz oben, Violett von ganz unten."
    },
    "after": {
     "from": "Leitrechner HL-7",
@@ -178,8 +178,8 @@
    },
    "description": "Teile beide Farben über vier Etagen; Cyan muss durch sein Ventil.",
    "hints": [
-    "Ein Schacht reicht immer genau eine Etage weit. In einer Säule können zwei Schächte übereinanderstehen.",
-    "Cyan fällt von ganz oben eine Etage tief und teilt sich sofort. Violett beginnt in der untersten Etage."
+    "Ein Schacht reicht immer genau eine Etage weit. Wer zwei Etagen überwinden will, braucht zwei Schächte.",
+    "Cyan steigt von ganz oben zwei Etagen hinab und teilt sich dort; ein Ast muss durch das Ventil. Violett teilt sich in der untersten Etage, beide Äste steigen eine Etage hinauf."
    ],
    "hint3": "Cyan: durch den Schacht eine Etage hinab in den Splitter. Ein Ast läuft durch sein Ventil nach Osten, durch den Schacht wieder hinauf und nach Norden in die Senke; der andere geht nach Norden in einen Schacht eine Etage hinab und biegt nach Westen in die Senke."
   },
@@ -255,7 +255,7 @@
      4,
      6
     ],
-    "seed": 2,
+    "seed": 149,
     "tries": 60
    },
    "before": {
@@ -296,7 +296,7 @@
      4,
      6
     ],
-    "seed": 2,
+    "seed": 125,
     "tries": 60
    },
    "before": {
@@ -309,8 +309,8 @@
    },
    "description": "Führ alle drei Farben ans Ziel; zwei Kreuzungen helfen dabei.",
    "hints": [
-    "Eine Kreuzung trägt zwei Leitungen, eine längs und eine quer. Zwei Kreuzungen dürfen direkt hintereinander liegen.",
-    "Violett läuft gerade nach Norden durch beide Kreuzungen; Cyan und Orange queren es."
+    "Eine Kreuzung trägt zwei Leitungen, eine längs und eine quer. Zwei Kreuzungen dürfen direkt nebeneinander liegen.",
+    "Cyan läuft in der mittleren Etage gerade nach Westen durch beide Kreuzungen. Violett und Orange queren es, jede an einer anderen Kreuzung."
    ]
   },
   {

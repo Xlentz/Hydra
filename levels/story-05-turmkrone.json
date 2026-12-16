@@ -327,7 +327,7 @@
    "title": "Ringleitung",
    "before": {
     "from": "Mira Okafor",
-    "text": "Rund um die Krone läuft eine Ringleitung mit Messstellen. Die Leitungen kreuzen sich in der Mitte – und eine muss für ihre Messung einen Abstecher machen."
+    "text": "Rund um die Krone läuft eine Ringleitung mit Messstellen. Eine Leitung kommt von unten herauf, die andere von oben herab – in der Mitte kreuzen sie sich."
    },
    "after": {
     "from": "Leitrechner HL-7",
@@ -336,8 +336,8 @@
    "description": "Führ beide Farben über ihre Messpunkte; nutze die Kreuzung.",
    "hints": [
     "Eine Kreuzung trägt zwei Leitungen, eine längs und eine quer. Ein Messpunkt muss von seiner Farbe durchlaufen werden.",
-    "Eine Leitung macht für ihren Messpunkt einen Abstecher in die unterste Etage und kommt wieder herauf.",
-    "Cyan: ein Feld nach Norden, durch den Schacht eine Etage hinab, ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Westen, drei Felder nach Süden, zwei Felder nach Westen in die Senke."
+    "Cyan steigt aus der untersten Etage herauf und läuft quer durch die Kreuzung. Violett kommt von oben herab und läuft längs.",
+    "Cyan: zwei Felder nach Norden, ein Feld nach Osten, durch den Schacht eine Etage hinauf, vier Felder nach Westen in die Senke."
    ],
    "cols": 5,
    "rows": 5,
@@ -346,16 +346,16 @@
     {
      "id": "A",
      "x": 3,
-     "y": 1,
-     "z": 2,
+     "y": 4,
+     "z": 0,
      "out": 0,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 2,
-     "y": 2,
-     "z": 1,
+     "x": 1,
+     "y": 3,
+     "z": 2,
      "out": 1,
      "color": "#b28aff"
     }
@@ -363,54 +363,54 @@
    "targets": [
     {
      "id": "A",
-     "x": 1,
-     "y": 4,
+     "x": 0,
+     "y": 2,
      "z": 1,
      "entry": 1,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 4,
-     "y": 3,
+     "x": 2,
+     "y": 1,
      "z": 1,
-     "entry": 2,
+     "entry": 1,
      "color": "#b28aff"
     }
    ],
    "walls": [
     {
-     "x": 4,
+     "x": 2,
      "y": 3,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 2,
      "z": 0
     },
     {
-     "x": 2,
-     "y": 1,
-     "z": 1
-    },
-    {
-     "x": 2,
+     "x": 3,
      "y": 3,
-     "z": 1
+     "z": 2
     },
     {
-     "x": 4,
-     "y": 0,
+     "x": 3,
+     "y": 4,
      "z": 2
     }
    ],
    "inventory": {
-    "straight": 3,
-    "elbow": 6,
-    "shaft": 3,
+    "straight": 4,
+    "elbow": 4,
+    "shaft": 2,
     "cross": 1
    },
    "checkpoints": [
     {
      "id": "A",
-     "x": 3,
-     "y": 1,
+     "x": 2,
+     "y": 2,
      "z": 1,
      "color": "#19e5ff"
     },
@@ -418,7 +418,7 @@
      "id": "B",
      "x": 3,
      "y": 3,
-     "z": 0,
+     "z": 1,
      "color": "#b28aff"
     }
    ]
@@ -428,7 +428,7 @@
    "title": "Kreuzgang",
    "before": {
     "from": "Mira Okafor",
-    "text": "Beide Leitungen beginnen im untersten Stock und kreuzen sich sofort. Danach müssen sie getrennt nach oben."
+    "text": "Im Kreuzgang laufen die Leitungen kreuz und quer durch vier Etagen. Cyan muss bis unters Dach, Violett macht einen Umweg durch den Keller."
    },
    "after": {
     "from": "Leitrechner HL-7",
@@ -437,8 +437,8 @@
    "description": "Kreuze beide Farben und führ sie über vier Etagen zu ihren Senken.",
    "hints": [
     "Eine Kreuzung trägt zwei Leitungen, eine längs und eine quer. Jeder Schacht reicht genau eine Etage weit.",
-    "Cyan läuft quer, Violett längs durch die Kreuzung. Violett muss bis ganz nach oben.",
-    "Cyan: drei Felder nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Osten, durch den Schacht eine Etage hinauf, drei Felder nach Westen, ein Feld nach Süden in die Senke."
+    "Cyan läuft längs, Violett quer durch die Kreuzung. Cyan muss bis ganz nach oben, Violett weicht für einen Abschnitt in die unterste Etage aus.",
+    "Cyan: ein Feld nach Osten, durch den Schacht eine Etage hinab, drei Felder nach Norden, ein Feld nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Norden in die Senke."
    ],
    "cols": 5,
    "rows": 5,
@@ -446,9 +446,9 @@
    "sources": [
     {
      "id": "A",
-     "x": 0,
-     "y": 1,
-     "z": 0,
+     "x": 1,
+     "y": 4,
+     "z": 2,
      "out": 1,
      "color": "#19e5ff"
     },
@@ -456,53 +456,93 @@
      "id": "B",
      "x": 1,
      "y": 2,
-     "z": 0,
-     "out": 0,
+     "z": 1,
+     "out": 1,
      "color": "#b28aff"
     }
    ],
    "targets": [
     {
      "id": "A",
-     "x": 1,
-     "y": 2,
-     "z": 2,
-     "entry": 0,
+     "x": 4,
+     "y": 0,
+     "z": 3,
+     "entry": 2,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 1,
-     "y": 4,
-     "z": 3,
-     "entry": 3,
+     "x": 2,
+     "y": 0,
+     "z": 1,
+     "entry": 1,
      "color": "#b28aff"
     }
    ],
    "walls": [
     {
+     "x": 4,
+     "y": 4,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 3
+    },
+    {
      "x": 2,
-     "y": 0,
+     "y": 2,
      "z": 2
     },
     {
-     "x": 0,
-     "y": 0,
+     "x": 2,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
      "z": 1
     },
     {
      "x": 2,
-     "y": 1,
-     "z": 1
+     "y": 3,
+     "z": 2
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 2
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 3
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0
     },
     {
      "x": 4,
      "y": 1,
-     "z": 0
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 3
     }
    ],
    "inventory": {
-    "straight": 6,
+    "straight": 4,
     "elbow": 1,
     "shaft": 5,
     "cross": 1
@@ -523,7 +563,7 @@
    "description": "Teile beide Farben und führ jede durch ihr Ventil.",
    "hints": [
     "Ventile sind fest eingebaut: nur ihre Farbe, nur in Pfeilrichtung, und die Leitung muss hindurch.",
-    "Beide Farben teilen sich in einem Splitter. Das Ventil von Violett liegt in der untersten Etage.",
+    "Cyan steigt gleich hinter der Quelle in die oberste Etage und teilt sich dort. Violett teilt sich schon in der untersten Etage, und beide Äste steigen eine Etage hinauf.",
     "Cyan: ein Bogen nach Norden, durch sein Ventil, eine Gerade, durch den Schacht eine Etage hinab in den Splitter. Ein Ast läuft über eine Gerade nach Süden in die Senke; der andere geht nach Osten und biegt nach Süden in die zweite Senke."
    ],
    "cols": 5,
@@ -533,15 +573,15 @@
     {
      "id": "A",
      "x": 0,
-     "y": 3,
-     "z": 2,
-     "out": 1,
+     "y": 4,
+     "z": 1,
+     "out": 0,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 3,
-     "y": 1,
+     "x": 0,
+     "y": 3,
      "z": 0,
      "out": 1,
      "color": "#b28aff"
@@ -550,47 +590,47 @@
    "targets": [
     {
      "id": "A",
-     "x": 1,
+     "x": 4,
      "y": 3,
-     "z": 1,
-     "entry": 0,
+     "z": 2,
+     "entry": 3,
      "color": "#19e5ff"
     },
     {
      "id": "A",
-     "x": 2,
-     "y": 2,
-     "z": 1,
-     "entry": 0,
+     "x": 1,
+     "y": 0,
+     "z": 2,
+     "entry": 2,
      "color": "#19e5ff"
     },
     {
      "id": "B",
      "x": 1,
-     "y": 3,
-     "z": 0,
+     "y": 2,
+     "z": 1,
      "entry": 0,
      "color": "#b28aff"
     },
     {
      "id": "B",
-     "x": 4,
-     "y": 3,
-     "z": 0,
-     "entry": 3,
+     "x": 0,
+     "y": 1,
+     "z": 1,
+     "entry": 2,
      "color": "#b28aff"
     }
    ],
    "walls": [
     {
-     "x": 4,
+     "x": 1,
      "y": 1,
-     "z": 1
+     "z": 0
     }
    ],
    "inventory": {
-    "straight": 2,
-    "elbow": 5,
+    "straight": 4,
+    "elbow": 2,
     "shaft": 3,
     "splitter": 2
    },
@@ -605,10 +645,10 @@
     },
     {
      "id": "B",
-     "x": 3,
-     "y": 3,
+     "x": 1,
+     "y": 2,
      "z": 0,
-     "dir": 1,
+     "dir": 3,
      "color": "#b28aff"
     }
    ]
@@ -716,7 +756,7 @@
    "description": "Versorge alle Senken über vier Etagen; jede Farbe muss durch ihr Ventil.",
    "hints": [
     "Splitter, Ventile und Schächte funktionieren auf jeder Etage gleich. Plane erst die Etagenwechsel, dann die Wege.",
-    "Cyan kommt von ganz oben und teilt sich erst weit unten. Violett teilt sich in der untersten Etage.",
+    "Cyan muss gleich hinter der Quelle durch sein Ventil, steigt dann in die unterste Etage und teilt sich dort. Violett steigt erst hinauf und teilt sich; ein Ast fällt zurück, der andere muss durch sein Ventil bis ganz nach oben.",
     "Cyan: durch den Schacht eine Etage hinab, durch sein Ventil nach Westen in den Splitter. Ein Ast führt geradeaus in den Schacht eine Etage hinab und nach Osten in die Senke; der andere biegt nach Süden und mit einem Bogen nach Westen in die Senke."
    ],
    "cols": 5,
@@ -725,60 +765,60 @@
    "sources": [
     {
      "id": "A",
-     "x": 4,
-     "y": 3,
-     "z": 3,
-     "out": 3,
+     "x": 2,
+     "y": 4,
+     "z": 1,
+     "out": 0,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 4,
-     "y": 2,
+     "x": 3,
+     "y": 1,
      "z": 1,
-     "out": 0,
+     "out": 2,
      "color": "#b28aff"
     }
    ],
    "targets": [
     {
      "id": "A",
-     "x": 1,
-     "y": 3,
+     "x": 4,
+     "y": 4,
      "z": 1,
      "entry": 3,
      "color": "#19e5ff"
     },
     {
      "id": "A",
-     "x": 0,
+     "x": 4,
      "y": 4,
-     "z": 2,
-     "entry": 1,
+     "z": 0,
+     "entry": 0,
      "color": "#19e5ff"
     },
     {
      "id": "B",
      "x": 1,
-     "y": 1,
+     "y": 3,
      "z": 1,
      "entry": 0,
      "color": "#b28aff"
     },
     {
      "id": "B",
-     "x": 2,
+     "x": 1,
      "y": 4,
-     "z": 0,
-     "entry": 0,
+     "z": 3,
+     "entry": 1,
      "color": "#b28aff"
     }
    ],
    "walls": [],
    "inventory": {
-    "straight": 2,
+    "straight": 0,
     "elbow": 2,
-    "shaft": 4,
+    "shaft": 5,
     "splitter": 2
    },
    "valves": [
@@ -786,15 +826,15 @@
      "id": "A",
      "x": 2,
      "y": 3,
-     "z": 2,
-     "dir": 3,
+     "z": 1,
+     "dir": 0,
      "color": "#19e5ff"
     },
     {
      "id": "B",
      "x": 2,
      "y": 3,
-     "z": 0,
+     "z": 2,
      "dir": 2,
      "color": "#b28aff"
     }

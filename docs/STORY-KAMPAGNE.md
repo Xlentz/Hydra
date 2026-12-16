@@ -111,3 +111,4 @@ getrenntem Fortschritt.
   Cliffhanger und Entscheidung 1 (HL-7 neu starten oder isolieren), HL-7 mehrdeutiger, Vorausdeutungen auf das
   Hydra-Werk und Direktor Vell, Logbuch mit vier versteckten Einträgen.
 - V2.34.0: Einstieg in die Etagen (Erklärung „Neu: Etagen“, leuchtende Etagen-Tasten bis zum ersten Wechsel), Schwierigkeit geglättet: S7, S8 (jetzt 2 statt 3 Etagen), H6, H8, K2 ersetzt (Spieltest 16.12.2026).
+- V2.35.0: Schwierigkeit der Kapitel 3–6 geglättet: G6, G7, B8, K4, K7, K5, K6, X4, X8, X5 ersetzt (je Kapitel ansteigend, Obergrenze wächst von Kapitel zu Kapitel).

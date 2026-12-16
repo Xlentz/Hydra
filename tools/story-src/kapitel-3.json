@@ -301,7 +301,7 @@
      6,
      9
     ],
-    "seed": 7,
+    "seed": 109,
     "tries": 60
    },
    "before": {
@@ -312,10 +312,10 @@
     "from": "Leitrechner HL-7",
     "text": "Knotenpunkt stabil. Ein letzter Abschnitt der Galerie fehlt noch."
    },
-   "description": "Cyan kreuzt Violett gleich neben der Quelle und macht dann einen Umweg über das Obergeschoss.",
+   "description": "Beide Quellen liegen im Obergeschoss. Unten kreuzen sich die Leitungen genau einmal.",
    "hints": [
     "Cyan nutzt die Kreuzung längs, Violett quer.",
-    "Cyan steigt nach der Kreuzung nach oben und kommt im Obergeschoss zurück nach Süden."
+    "Beide steigen gleich hinter ihrer Quelle hinab. Cyan läuft unten am südlichen Rand entlang, bevor es nach Norden abbiegt."
    ]
   },
   {
@@ -346,20 +346,20 @@
      9
     ],
     "tries": 40,
-    "seed": 9
+    "seed": 601
    },
    "before": {
     "from": "Mira Okafor",
-    "text": "Der letzte Abschnitt der Galerie. Violett muss vom Erdgeschoss ganz nach oben und dort quer durch die Leitung von Cyan."
+    "text": "Der letzte Abschnitt der Galerie. Violett muss vom Erdgeschoss ganz nach oben und kreuzt im Mittelgeschoss die Leitung von Cyan."
    },
    "after": {
     "from": "Mira Okafor",
     "text": "Die Galerie ist am Netz. Als Nächstes geht es auf die Brücken. Brandt sagt, dort liegt noch mehr Schrott herum."
    },
-   "description": "Violett steigt zwei Etagen und kreuzt oben die Leitung von Cyan.",
+   "description": "Violett steigt zwei Etagen und kreuzt unterwegs die Leitung von Cyan.",
    "hints": [
-    "Die Kreuzung liegt in der obersten Etage. Dort treffen sich beide Farben.",
-    "Violett steigt zweimal direkt nacheinander: einmal nach dem ersten Bogen, dann gleich daneben noch einmal."
+    "Die Kreuzung liegt in der mittleren Etage. Dort treffen sich beide Farben.",
+    "Cyan steigt einmal auf und läuft längs durch die Kreuzung. Violett steigt gleich hinter der Quelle auf, quert die Kreuzung und steigt danach ein zweites Mal."
    ]
   }
  ]

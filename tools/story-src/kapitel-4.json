@@ -354,7 +354,7 @@
      5,
      8
     ],
-    "seed": 20,
+    "seed": 163,
     "tries": 60
    },
    "before": {
@@ -368,7 +368,7 @@
    "description": "Führ jede Farbe durch ihr Ventil und über ihren Messpunkt.",
    "hints": [
     "Ventile und Messpunkte sind Pflicht. Plane die Wege so, dass jede Farbe beide erreicht.",
-    "Cyan steigt aus der untersten bis in die oberste Etage; dort oben liegen beide Messpunkte an den Rändern."
+    "Cyan steigt zuerst hinab zu Messpunkt und Ventil und kommt danach wieder herauf. Violett steigt stufenweise bis ganz nach oben und läuft dort am östlichen Rand nach Süden."
    ]
   },
   {

@@ -276,7 +276,7 @@
    "title": "Speicherturm",
    "before": {
     "from": "Mira Okafor",
-    "text": "Der Speicherturm ist nur vier mal vier Felder breit, aber vier Etagen hoch. Zwei Schächte teilen sich hier sogar eine Säule."
+    "text": "Der Speicherturm ist nur vier mal vier Felder breit, aber vier Etagen hoch. Cyan kommt von ganz oben, Violett von ganz unten."
    },
    "after": {
     "from": "Leitrechner HL-7",
@@ -293,8 +293,8 @@
    },
    "description": "Teile beide Farben über vier Etagen; Cyan muss durch sein Ventil.",
    "hints": [
-    "Ein Schacht reicht immer genau eine Etage weit. In einer Säule können zwei Schächte übereinanderstehen.",
-    "Cyan fällt von ganz oben eine Etage tief und teilt sich sofort. Violett beginnt in der untersten Etage.",
+    "Ein Schacht reicht immer genau eine Etage weit. Wer zwei Etagen überwinden will, braucht zwei Schächte.",
+    "Cyan steigt von ganz oben zwei Etagen hinab und teilt sich dort; ein Ast muss durch das Ventil. Violett teilt sich in der untersten Etage, beide Äste steigen eine Etage hinauf.",
     "Cyan: durch den Schacht eine Etage hinab in den Splitter. Ein Ast läuft durch sein Ventil nach Osten, durch den Schacht wieder hinauf und nach Norden in die Senke; der andere geht nach Norden in einen Schacht eine Etage hinab und biegt nach Westen in die Senke."
    ],
    "cols": 4,
@@ -303,16 +303,16 @@
    "sources": [
     {
      "id": "A",
-     "x": 0,
+     "x": 1,
      "y": 0,
      "z": 3,
-     "out": 2,
+     "out": 1,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 3,
-     "y": 2,
+     "x": 1,
+     "y": 1,
      "z": 0,
      "out": 3,
      "color": "#b28aff"
@@ -321,25 +321,25 @@
    "targets": [
     {
      "id": "A",
-     "x": 3,
+     "x": 1,
      "y": 0,
-     "z": 3,
-     "entry": 2,
+     "z": 2,
+     "entry": 3,
      "color": "#19e5ff"
     },
     {
      "id": "A",
-     "x": 0,
-     "y": 1,
+     "x": 1,
+     "y": 2,
      "z": 1,
-     "entry": 1,
+     "entry": 0,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 3,
-     "y": 0,
-     "z": 0,
+     "x": 0,
+     "y": 2,
+     "z": 1,
      "entry": 2,
      "color": "#b28aff"
     },
@@ -348,7 +348,7 @@
      "x": 2,
      "y": 3,
      "z": 1,
-     "entry": 0,
+     "entry": 3,
      "color": "#b28aff"
     }
    ],
@@ -361,17 +361,17 @@
    ],
    "inventory": {
     "straight": 0,
-    "elbow": 4,
+    "elbow": 3,
     "shaft": 5,
     "splitter": 2
    },
    "valves": [
     {
      "id": "A",
-     "x": 2,
+     "x": 1,
      "y": 1,
-     "z": 2,
-     "dir": 1,
+     "z": 1,
+     "dir": 2,
      "color": "#19e5ff"
     }
    ]
@@ -482,7 +482,7 @@
    "hints": [
     "Jede Farbe hat genau einen Schacht. Zwei Kreuzungen dürfen direkt nebeneinander liegen.",
     "Violett quert in der mittleren Etage beide Kreuzungen hintereinander; Cyan und Orange laufen längs hindurch.",
-    "Cyan: zwei Felder nach Westen, zwei Felder nach Süden, durch den Schacht eine Etage hinauf, zwei Felder nach Norden in die Senke."
+    "Cyan: drei Felder nach Süden, zwei Felder nach Osten, durch den Schacht eine Etage hinab, ein Feld nach Norden in die Senke."
    ],
    "cols": 5,
    "rows": 4,
@@ -490,70 +490,90 @@
    "sources": [
     {
      "id": "A",
-     "x": 4,
+     "x": 2,
      "y": 0,
-     "z": 0,
-     "out": 3,
+     "z": 1,
+     "out": 2,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 1,
+     "x": 4,
      "y": 0,
      "z": 2,
-     "out": 3,
+     "out": 2,
      "color": "#b28aff"
     },
     {
      "id": "C",
-     "x": 2,
-     "y": 3,
+     "x": 3,
+     "y": 0,
      "z": 1,
-     "out": 1,
+     "out": 2,
      "color": "#ffbd59"
     }
    ],
    "targets": [
     {
      "id": "A",
-     "x": 2,
-     "y": 0,
-     "z": 1,
+     "x": 4,
+     "y": 2,
+     "z": 0,
      "entry": 2,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 4,
-     "y": 0,
+     "x": 0,
+     "y": 2,
      "z": 1,
-     "entry": 2,
+     "entry": 1,
      "color": "#b28aff"
     },
     {
      "id": "C",
-     "x": 4,
-     "y": 0,
-     "z": 2,
-     "entry": 3,
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "entry": 0,
      "color": "#ffbd59"
     }
    ],
    "walls": [
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 2
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 1
+    },
     {
      "x": 1,
      "y": 1,
      "z": 2
     },
     {
-     "x": 0,
-     "y": 0,
-     "z": 1
+     "x": 3,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 2
     }
    ],
    "inventory": {
-    "straight": 4,
-    "elbow": 4,
+    "straight": 2,
+    "elbow": 6,
     "shaft": 3,
     "cross": 2
    }
@@ -571,9 +591,9 @@
    },
    "description": "Führ alle drei Farben ans Ziel; zwei Kreuzungen helfen dabei.",
    "hints": [
-    "Eine Kreuzung trägt zwei Leitungen, eine längs und eine quer. Zwei Kreuzungen dürfen direkt hintereinander liegen.",
-    "Violett läuft gerade nach Norden durch beide Kreuzungen; Cyan und Orange queren es.",
-    "Cyan: ein Feld nach Norden, durch den Schacht eine Etage hinauf, ein Feld nach Süden, durch den Schacht eine Etage hinauf, vier Felder nach Osten in die Senke."
+    "Eine Kreuzung trägt zwei Leitungen, eine längs und eine quer. Zwei Kreuzungen dürfen direkt nebeneinander liegen.",
+    "Cyan läuft in der mittleren Etage gerade nach Westen durch beide Kreuzungen. Violett und Orange queren es, jede an einer anderen Kreuzung.",
+    "Cyan: zwei Felder nach Süden, durch den Schacht eine Etage hinauf, vier Felder nach Westen in die Senke."
    ],
    "cols": 5,
    "rows": 5,
@@ -581,66 +601,71 @@
    "sources": [
     {
      "id": "A",
-     "x": 0,
-     "y": 3,
+     "x": 4,
+     "y": 0,
      "z": 0,
-     "out": 0,
+     "out": 2,
      "color": "#19e5ff"
     },
     {
      "id": "B",
      "x": 2,
-     "y": 4,
-     "z": 2,
-     "out": 0,
+     "y": 3,
+     "z": 0,
+     "out": 2,
      "color": "#b28aff"
     },
     {
      "id": "C",
-     "x": 4,
-     "y": 0,
+     "x": 3,
+     "y": 1,
      "z": 2,
-     "out": 2,
+     "out": 3,
      "color": "#ffbd59"
     }
    ],
    "targets": [
     {
      "id": "A",
-     "x": 4,
-     "y": 3,
-     "z": 2,
-     "entry": 3,
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "entry": 1,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 3,
-     "y": 2,
+     "x": 2,
+     "y": 0,
      "z": 1,
-     "entry": 0,
+     "entry": 2,
      "color": "#b28aff"
     },
     {
      "id": "C",
-     "x": 0,
-     "y": 2,
-     "z": 2,
-     "entry": 1,
+     "x": 1,
+     "y": 4,
+     "z": 1,
+     "entry": 0,
      "color": "#ffbd59"
     }
    ],
    "walls": [
     {
-     "x": 3,
+     "x": 1,
      "y": 1,
+     "z": 2
+    },
+    {
+     "x": 1,
+     "y": 3,
      "z": 2
     }
    ],
    "inventory": {
-    "straight": 4,
-    "elbow": 1,
-    "shaft": 5,
+    "straight": 6,
+    "elbow": 2,
+    "shaft": 3,
     "cross": 2
    }
   },

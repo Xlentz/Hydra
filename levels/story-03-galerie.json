@@ -556,11 +556,11 @@
     "from": "Leitrechner HL-7",
     "text": "Knotenpunkt stabil. Ein letzter Abschnitt der Galerie fehlt noch."
    },
-   "description": "Cyan kreuzt Violett gleich neben der Quelle und macht dann einen Umweg über das Obergeschoss.",
+   "description": "Beide Quellen liegen im Obergeschoss. Unten kreuzen sich die Leitungen genau einmal.",
    "hints": [
     "Cyan nutzt die Kreuzung längs, Violett quer.",
-    "Cyan steigt nach der Kreuzung nach oben und kommt im Obergeschoss zurück nach Süden.",
-    "Cyan: zwei Felder nach Norden, ein Feld nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Süden, ein Feld nach Westen, drei Felder nach Süden in die Senke."
+    "Beide steigen gleich hinter ihrer Quelle hinab. Cyan läuft unten am südlichen Rand entlang, bevor es nach Norden abbiegt.",
+    "Cyan: ein Feld nach Osten, durch den Schacht eine Etage hinab, zwei Felder nach Osten, vier Felder nach Norden in die Senke."
    ],
    "cols": 6,
    "rows": 5,
@@ -569,14 +569,14 @@
     {
      "id": "A",
      "x": 1,
-     "y": 2,
-     "z": 0,
-     "out": 0,
+     "y": 4,
+     "z": 1,
+     "out": 1,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 4,
+     "x": 5,
      "y": 0,
      "z": 1,
      "out": 2,
@@ -586,56 +586,46 @@
    "targets": [
     {
      "id": "A",
-     "x": 1,
-     "y": 4,
-     "z": 1,
-     "entry": 0,
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 1,
-     "y": 4,
+     "x": 0,
+     "y": 3,
      "z": 0,
-     "entry": 3,
+     "entry": 1,
      "color": "#b28aff"
     }
    ],
    "walls": [
     {
-     "x": 0,
-     "y": 3,
-     "z": 1
-    },
-    {
      "x": 1,
-     "y": 3,
-     "z": 0
-    },
-    {
-     "x": 0,
      "y": 1,
-     "z": 1
-    },
-    {
-     "x": 0,
-     "y": 0,
      "z": 0
     },
     {
-     "x": 2,
+     "x": 5,
      "y": 2,
      "z": 1
     },
     {
-     "x": 1,
-     "y": 0,
+     "x": 3,
+     "y": 4,
      "z": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0
     }
    ],
    "inventory": {
-    "straight": 6,
-    "elbow": 5,
+    "straight": 5,
+    "elbow": 4,
     "shaft": 2,
     "cross": 1
    }
@@ -645,17 +635,17 @@
    "title": "Knotenpunkt",
    "before": {
     "from": "Mira Okafor",
-    "text": "Der letzte Abschnitt der Galerie. Violett muss vom Erdgeschoss ganz nach oben und dort quer durch die Leitung von Cyan."
+    "text": "Der letzte Abschnitt der Galerie. Violett muss vom Erdgeschoss ganz nach oben und kreuzt im Mittelgeschoss die Leitung von Cyan."
    },
    "after": {
     "from": "Mira Okafor",
     "text": "Die Galerie ist am Netz. Als Nächstes geht es auf die Brücken. Brandt sagt, dort liegt noch mehr Schrott herum."
    },
-   "description": "Violett steigt zwei Etagen und kreuzt oben die Leitung von Cyan.",
+   "description": "Violett steigt zwei Etagen und kreuzt unterwegs die Leitung von Cyan.",
    "hints": [
-    "Die Kreuzung liegt in der obersten Etage. Dort treffen sich beide Farben.",
-    "Violett steigt zweimal direkt nacheinander: einmal nach dem ersten Bogen, dann gleich daneben noch einmal.",
-    "Cyan: ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Westen, drei Felder nach Süden, durch den Schacht eine Etage hinab, ein Feld nach Osten in die Senke."
+    "Die Kreuzung liegt in der mittleren Etage. Dort treffen sich beide Farben.",
+    "Cyan steigt einmal auf und läuft längs durch die Kreuzung. Violett steigt gleich hinter der Quelle auf, quert die Kreuzung und steigt danach ein zweites Mal.",
+    "Cyan: zwei Felder nach Süden, zwei Felder nach Westen, durch den Schacht eine Etage hinauf, ein Feld nach Norden, ein Feld nach Osten, zwei Felder nach Norden in die Senke."
    ],
    "cols": 5,
    "rows": 5,
@@ -663,34 +653,34 @@
    "sources": [
     {
      "id": "A",
-     "x": 2,
-     "y": 0,
-     "z": 2,
-     "out": 1,
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "out": 2,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 0,
-     "y": 3,
+     "x": 4,
+     "y": 0,
      "z": 0,
-     "out": 1,
+     "out": 2,
      "color": "#b28aff"
     }
    ],
    "targets": [
     {
      "id": "A",
-     "x": 3,
-     "y": 4,
+     "x": 2,
+     "y": 1,
      "z": 1,
-     "entry": 3,
+     "entry": 2,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 4,
-     "y": 3,
+     "x": 3,
+     "y": 2,
      "z": 2,
      "entry": 3,
      "color": "#b28aff"
@@ -698,18 +688,8 @@
    ],
    "walls": [
     {
-     "x": 1,
-     "y": 1,
-     "z": 1
-    },
-    {
-     "x": 3,
-     "y": 4,
-     "z": 2
-    },
-    {
-     "x": 2,
-     "y": 3,
+     "x": 4,
+     "y": 2,
      "z": 1
     },
     {
@@ -718,24 +698,34 @@
      "z": 0
     },
     {
-     "x": 1,
+     "x": 3,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 3,
      "y": 3,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 1,
      "z": 2
     },
     {
      "x": 1,
      "y": 3,
-     "z": 1
-    },
-    {
-     "x": 3,
-     "y": 2,
-     "z": 1
+     "z": 0
     }
    ],
    "inventory": {
-    "straight": 2,
-    "elbow": 6,
+    "straight": 3,
+    "elbow": 5,
     "shaft": 3,
     "cross": 1
    }

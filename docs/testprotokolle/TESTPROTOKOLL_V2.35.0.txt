@@ -1,0 +1,18 @@
+Testprotokoll Hydra-Logic V2.35.0 (Build 1458e54cdc), 16.12.2026
+Umgebung: Linux-Container, Node, Chromium (Playwright), Viewport 390 x 844. Kein echtes iPhone.
+
+npm test ......................................... bestanden (Levelcheck 256 Level, 0 Fehler, 1 Warnung Level 16;
+                                                   Story 6 Kapitel, 46 Missionen, je genau eine Lösung)
+storybuild --check (alle 6 Kapitel) .............. bestanden
+story-play Kapitel 3, 4, 5, 6 (geänderte Kapitel)  bestanden: alle Missionen und Werkstatt per Antippen gelöst,
+                                                   kein Scrollen, keine Konsolenfehler, Spielstand der Einsätze unverändert
+e2e_ui index.html ................................ 114 PASS, 0 FAIL
+Screenshots angesehen: K6 „Turmkrone“, X5 „Firewall“.
+Geprüft per Skript: Ventile und Messpunkte je Mission wie vorher (B8 AB/AB, K5 Ventile AB, K6 Ventile AB, X4 Ventil A,
+K4 Messpunkte AB); Logbuch-Wand L4 in X4 an derselben Stelle.
+
+Suchaufwand des Lösers (vorher -> nachher): G6 2.397.700 -> 265.539; G7 1.876.889 -> 415.220; B8 3.035.245 -> 359.648;
+K4 5.586.459 -> 589.622; K7 5.769.686 -> 719.773; K5 6.236.292 -> 873.707; K6 3.847.405 -> 1.659.530;
+X4 2.960.476 -> 527.427; X8 10.050.363 -> 1.509.671; X5 6.173.794 -> 2.105.772.
+
+Nicht geprüft: echtes iPhone; gefühlte Schwierigkeit; Einzeldatei-Browser-Test lokal (läuft in GitHub Actions).
