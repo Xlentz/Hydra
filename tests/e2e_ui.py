@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.40.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.41.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -367,7 +367,7 @@ with sync_playwright() as p:
     pg.click('#modalBackdrop [data-modal-close]');pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
     pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]')
     pg.click('#hintBtn');pg.wait_for_selector('#modalBackdrop.show')
-    check('Funkreserve: bezahlter Hinweis 2 bleibt frei (kein zweites Abbuchen)','Nächster Hinweis' in pg.inner_text('#nextHint'));pg.click('#nextHint')
+    check('Funkreserve: bezahlter Hinweis 2 bleibt frei (Dialog öffnet bei Hinweis 2, Hinweis 1 darüber)','2 / 3' in pg.inner_text('#modalTitle') and len(pg.query_selector_all('.hint-prev p'))==1,pg.inner_text('#modalTitle'))
     check('Funkreserve: Reserve unverändert 2 bei erneutem Ansehen','Funkreserve: 2' in pg.inner_text('#modalExtra'),pg.inner_text('#modalExtra'))
     pg.click('#modalBackdrop [data-modal-close]');pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
     pg.evaluate("(s=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));v.story=s;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})({done:{},hints:{S2:3,S3:2}})");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
@@ -387,6 +387,17 @@ with sync_playwright() as p:
     check('Störfall in der Story: Briefing von HL-7 mit Ziel',all(t in pg.inner_text('#modalBackdrop') for t in ['HL-7','HÖCHSTENS 2']),pg.inner_text('#modalBackdrop')[:200])
     pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_selector('#faultCount')
     check('Störfall in der Story: Zähler 0/2, rissige Wand, kein Scrollen',pg.inner_text('#faultCount')=='0/2' and pg.query_selector('#board [aria-label*="Bruchstelle"]') is not None and pg.evaluate('document.documentElement.scrollHeight')<=844,pg.inner_text('#faultCount'))
+    # V2.41.0: Story-Brett bleibt erhalten, bezahlte Hinweise bleiben freigeschaltet
+    pg.click('[data-piece="erase"]');pg.click('#board [aria-label*="Bogen"]');pg.wait_for_timeout(150)
+    pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
+    _bd=pg.evaluate("JSON.stringify((JSON.parse(localStorage.getItem('hydra-logic-v2-save')).story.boards||{}).RS1||null)")
+    pg.click('[data-story="6:0"]');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_selector('#faultCount')
+    check('Story-Brett: Änderung bleibt nach Verlassen erhalten (Zähler 1/2)',_bd!='null' and pg.inner_text('#faultCount')=='1/2',(_bd,pg.inner_text('#faultCount')))
+    pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
+    pg.evaluate("(()=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));v.story.hints={RS1:3};localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})()");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter');pg.click('[data-story="6:0"]');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_selector('#hintBtn')
+    pg.click('#hintBtn');pg.wait_for_selector('#modalBackdrop.show')
+    check('Bezahlte Hinweise: Dialog öffnet bei Hinweis 3, frühere sichtbar, keine neuen Kosten','3 / 3' in pg.inner_text('#modalTitle') and len(pg.query_selector_all('.hint-prev p'))==2 and pg.query_selector('.radio-buy') is None,pg.inner_text('#modalTitle'))
+    pg.click('#modalBackdrop [data-modal-close]')
     pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
     pg.evaluate("(s=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));v.story=s;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})({done:{}})");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
     pg.evaluate("(s=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save')||'null')||{version:2,xp:0,levels:{},settings:{}};v.story=s;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})({done:{S1:3,S2:3,S3:2}})");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')

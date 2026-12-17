@@ -172,7 +172,7 @@
    "description": "Violett steigt zwei Etagen, Cyan steigt eine Etage hinab.",
    "hints": [
     "Violett braucht zwei Schächte, Cyan einen.",
-    "Im Mittelgeschoss bleibt Violett am östlichen Rand, Cyan macht einen Bogen nach Westen.",
+    "Violett steigt gleich nach dem Start eine Etage hinauf, schlägt im Mittelgeschoss einen kurzen Haken nach Westen und Süden und steigt dann ein zweites Mal. Cyan macht im Mittelgeschoss einen Bogen nach Westen.",
     "Cyan: ein Feld nach Norden, ein Feld nach Westen, durch den Schacht eine Etage hinab, zwei Felder nach Norden, ein Feld nach Westen, ein Feld nach Norden, ein Feld nach Osten in die Senke."
    ],
    "cols": 5,

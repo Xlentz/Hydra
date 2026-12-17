@@ -20,6 +20,8 @@ function storyClean(v){const I=storyIndex(),o={done:{}};if(!v||typeof v!=="objec
  if(v.hint&&typeof v.hint==="object"){const h={};if(v.hint.layers)h.layers=1;if(v.hint.radio)h.radio=1;if(Object.keys(h).length)o.hint=h}
  // V2.39.0 Funkreserve: je Mission die Zahl der freigeschalteten Hinweise (2–5); Hinweis 1 ist frei und wird nicht gespeichert.
  if(v.hints&&typeof v.hints==="object"){const h={};for(const k in v.hints){const n=Math.floor(Number(v.hints[k]));if(I.ids.has(k)&&n>=2&&n<=5)h[k]=n}if(Object.keys(h).length)o.hints=h}
+ // V2.41.0: angefangene Story-Bretter (story.boards[id] = [[Feld,Typ,Drehung,Verbindung?],…]); nur gültige Einträge
+ if(v.boards&&typeof v.boards==="object"&&!Array.isArray(v.boards)){const B={};for(const k in v.boards){if(!I.ids.has(k)||!Array.isArray(v.boards[k]))continue;const a=[];for(const e of v.boards[k].slice(0,400)){if(!Array.isArray(e))continue;const c=Math.floor(Number(e[0])),r=Math.floor(Number(e[2])),l=e[3]==null?null:Math.floor(Number(e[3]));if(c>=0&&c<1000&&["straight","elbow","splitter","cross","portal"].includes(e[1])&&r>=0&&r<=3&&(l===null||(l>=0&&l<1000)))a.push(l===null?[c,e[1],r]:[c,e[1],r,l])}if(a.length)B[k]=a}if(Object.keys(B).length)o.boards=B}
  for(const k of ["endings","eggs"])if(v[k]&&typeof v[k]==="object"&&!Array.isArray(v[k])){const e={};for(const x in v[k])if(/^[a-z0-9_-]{1,40}$/i.test(x)&&v[k][x])e[x]=1;if(Object.keys(e).length)o[k]=e}
  return o}
 // V2.39.0 Funkreserve: 3 zu Beginn, +1 je Logbuch-Fund, erledigter Werkstatt und erreichtem Störfall-Ziel (done=2).
@@ -191,7 +193,7 @@ function homeHTML(){
  </div>
  ${saveData.xp>0?rankCardHTML(rk,"hs-rank","button"):""}
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.40.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.41.0</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -571,6 +573,14 @@ function actComplete(n){const a=actInfo(n);return !!a&&a.cis.length>=(a.plan||a.
 function actDone(n){const a=actInfo(n);return actComplete(n)&&a.cis.every(ci=>Story[ci].missions.every(m=>storyDone(m.id)))}
 let storyActSel=null;
 const STORY_PARTS={"shaft":{name:"Schacht",ch:1},"splitter":{name:"Splitter",ch:2},"cross":{name:"Kreuzung",ch:3},"valve":{name:"Ventil",ch:4},"core":{name:"Steuerkern",ch:5},"seal":{name:"Dichtmanschette",ch:7}};
+// V2.41.0: Story-Bretter bleiben erhalten (keine Sterne in der Story, daher kein Vorteil beim Wiederholen).
+function storyBoardSave(){if(view!=="game"||!currentLevel||!currentLevel.story||currentLevel.boardDone||!LY())return;const s=storyLoad(),id=currentLevel.story.id,a=[];for(const [k,p] of placements)if(!p.locked)a.push(p.type==="portal"?[k,p.type,p.rotation||0,p.link]:[k,p.type,p.rotation||0]);s.boards=s.boards||{};
+ const init=[...lyInitPlacements()].filter(([,p])=>!p.locked).map(([k,p])=>k+lySig(p)).sort().join(),now=a.map(e=>e[0]+lySig({type:e[1],rotation:e[2],link:e[3]})).sort().join();
+ if(now===init)delete s.boards[id];else s.boards[id]=a;if(!Object.keys(s.boards).length)delete s.boards;storySave(s)}
+function storyBoardRestore(){const s=storyLoad(),a=(s.boards||{})[currentLevel.story.id];if(!a)return false;const L=currentLevel,N=L.cols*L.rows*L.layers,m=new Map([...placements].filter(([,p])=>p.locked)),used={};
+ const blocked=new Set([...(L.walls||[]),...(L.sources||[]),...(L.targets||[]),...(L.valves||[])].map(o=>lyIdx(o.x,o.y,o.z||0)));
+ for(const [c,t,r,l] of a){if(c>=N||blocked.has(c)||m.has(c)||(t==="portal"&&(l==null||l>=N)))return false;m.set(c,t==="portal"?{type:t,rotation:r,link:l}:{type:t,rotation:r});used[t]=(used[t]||0)+1}
+ for(const t in used)if(used[t]>(L.inventory[t]||0))return false;placements=m;return true}
 function storyLoad(){if(!saveData.story||typeof saveData.story.done!=="object")saveData.story={done:{}};return saveData.story}
 function storySave(s){saveData.story=s;persist()}
 function storyDone(id){return storyLoad().done[id]||0}
@@ -643,14 +653,16 @@ function storyTaught(){if(!storyTeach())return;const s=storyLoad();s.hint={...(s
 function storyFirstLayered(ci,mi){for(let c=0;c<Story.length;c++)for(let i=0;i<Story[c].missions.length;i++){const m=Story[c].missions[i];if((m.layers||1)>1)return c===ci&&i===mi}return false}
 const STORY_LAYERS_SVG=`<svg class="story-teach-svg" viewBox="0 0 220 120" aria-hidden="true"><polygon points="110,62 200,84 110,106 20,84" fill="#0b1828" stroke="#2e5e80" stroke-width="2"/><polygon points="110,14 200,36 110,58 20,36" fill="#0b1828" stroke="#2e5e80" stroke-width="2"/><line x1="110" y1="84" x2="110" y2="36" stroke="#19e5ff" stroke-width="6" stroke-linecap="round"/><circle cx="110" cy="84" r="7" fill="#19e5ff"/><circle cx="110" cy="36" r="7" fill="#19e5ff"/><text x="204" y="40" fill="#a9bdd7" font-size="13" text-anchor="end">Etage 2</text><text x="204" y="104" fill="#a9bdd7" font-size="13" text-anchor="end">Etage 1</text><text x="20" y="64" fill="#19e5ff" font-size="13">Schacht</text></svg>`;
 function startStory(ci,mi){if(!Story[ci]||!Story[ci].missions[mi]||!storyOpen(ci,mi))return;const m=Story[ci].missions[mi],b=storyText(m,"before");
- startLayered(storyLevel(ci,mi));faultStart=m.fault?new Map([...placements].map(([k,p])=>[k,lySig(p)])):null;if(m.fault)faultChipUpdate();
+ startLayered(storyLevel(ci,mi));faultStart=m.fault?new Map([...placements].map(([k,p])=>[k,lySig(p)])):null;
+ const restored=storyBoardRestore();if(restored)render();if(m.fault)faultChipUpdate();
+ const paid=Math.max(1,(storyLoad().hints||{})[m.id]||1);if(paid>1){hintIndex=paid-1;hintsUsed=1;const hc=$("#hintCount");if(hc)hc.textContent=hintCountLabel()}
  openModal(m.title,b.text,`<button class="action-btn primary" data-modal-close>${m.kind==="repair"?"Reparatur beginnen":m.fault?"Reparatur beginnen":"Los geht’s"}</button>`);
  $("#modalKicker").textContent="FUNKSPRUCH · "+b.from.toUpperCase();
  if(storyFirstLayered(ci,mi))$("#modalExtra").innerHTML=`<div class="story-teach"><b>Neu: Etagen</b>${STORY_LAYERS_SVG}<p>Ab jetzt hat das Brett zwei Etagen übereinander. Mit den leuchtenden Tasten über dem Brett wechselst du die Etage, „3D“ zeigt beide auf einmal. Ein Schacht verbindet die Etagen an derselben Stelle.</p></div>`;
  else if(m.fault){const first=storyFirstFault(ci,mi),hl=first&&(storyLoad().choices||{}).hl7==="restart";$("#modalExtra").innerHTML=`<div class="story-teach"><b>${first?"Neu: Störfall":"Störfall"} · Ziel: höchstens ${m.fault.minChanges} Eingriffe</b><p>${first?"Das alte Netz liegt schon auf dem Brett. Das rissige Feld ist verschüttet, dort kann kein Rohr mehr liegen. Vorhandene Teile darfst du drehen, entfernen und umsetzen. Jedes Feld, das am Ende anders aussieht als zu Beginn, ist ein Eingriff – der Zähler oben zeigt sie. Wer das Ziel erreicht, bekommt einen Funkspruch.":"Jedes geänderte Feld ist ein Eingriff. Erreichst du das Ziel, gibt es einen Funkspruch."}</p>${hl?'<p class="story-reward">📻 HL-7 hat dir zu Beginn von Akt II zwei Funksprüche überlassen.</p>':""}</div>`}}
 function storyFirstFault(ci,mi){for(let c=0;c<Story.length;c++)for(let i=0;i<Story[c].missions.length;i++)if(Story[c].missions[i].fault)return c===ci&&i===mi;return false}
 function storyWin(){if(view!=="game"||!LY()||!currentLevel.story)return;const {ci,mi,id}=currentLevel.story,m=Story[ci].missions[mi];
- const nf=m.fault&&currentLevel.fault?faultChanges():0,stars=m.fault&&currentLevel.fault?(nf<=m.fault.minChanges?2:1):1,s=storyLoad(),prev=s.done[id]||0,first=!prev,gain=first?storyMissionXp({...m,chapter:Story[ci].chapter}):0,goalNew=stars===2&&prev<2&&m.kind!=="repair";s.done[id]=Math.max(prev,stars);if(gain)saveData.xp=(Number(saveData.xp)||0)+gain;storySave(s);radioChipUpdate();
+ const nf=m.fault&&currentLevel.fault?faultChanges():0,stars=m.fault&&currentLevel.fault?(nf<=m.fault.minChanges?2:1):1,s=storyLoad(),prev=s.done[id]||0,first=!prev,gain=first?storyMissionXp({...m,chapter:Story[ci].chapter}):0,goalNew=stars===2&&prev<2&&m.kind!=="repair";s.done[id]=Math.max(prev,stars);currentLevel.boardDone=true;if(s.boards){delete s.boards[id];if(!Object.keys(s.boards).length)delete s.boards}if(gain)saveData.xp=(Number(saveData.xp)||0)+gain;storySave(s);radioChipUpdate();
  const nmi=mi+1<Story[ci].missions.length?[ci,mi+1]:ci+1<Story.length?[ci+1,0]:null;
  const reward=m.reward?`<span class="story-reward">⚙ Fund: defekter ${esc((STORY_PARTS[m.reward]||{name:m.reward}).name)} – ab in die Werkstatt.</span>`:"";
  const af=storyText(m,"after");openModal(m.kind==="repair"?"REPARATUR ABGESCHLOSSEN":"MISSION ERFÜLLT",`${af.from}: ${af.text}`,m.decision?'<button class="action-btn primary" id="storyBack">Weiter</button>':`<button class="action-btn" id="storyBack">Zur Übersicht</button>${nmi?`<button class="action-btn primary" id="nextLevel">${Story[nmi[0]].missions[nmi[1]].kind==="repair"?"Zur Werkstatt →":"Nächste Mission →"}</button>`:""}`);
@@ -665,7 +677,7 @@ function startLevel(id){
  history=[];selectedCell=null;selectedType="straight";rotation=0;lastResult=null;flowing=false;hintIndex=0;hintsUsed=0;failedTests=0;show("game");maybeShowIntro();
 }
 function bindGame(){
- $("#exitGame").onclick=()=>{clearTimeout(runFlowLayers.t);show(currentLevel&&currentLevel.story?"story":currentLevel&&currentLevel.faultProto?"fault":LY()?"home":"levels")};if(LY())bindLayers()
+ $("#exitGame").onclick=()=>{clearTimeout(runFlowLayers.t);storyBoardSave();show(currentLevel&&currentLevel.story?"story":currentLevel&&currentLevel.faultProto?"fault":LY()?"home":"levels")};if(LY())bindLayers()
  $("#board").querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));
  document.querySelectorAll("[data-piece]").forEach(b=>b.onclick=()=>{selectedType=b.dataset.piece;selectedCell=null;rotation=0;refreshGame();});
  $("#rotateBtn").onclick=rotateSelection;
@@ -746,7 +758,7 @@ function rankCardHTML(rk,cls,tag){const r=rk.req,nx=rk.next;
   <div class="hs-grade">${gradeBadge(rk.grade)}<div class="hs-grade-main"><div class="hs-rank-name">${esc(rk.name)}${tag==="button"?" <span>›</span>":""}</div><span class="hs-bar rank"><i style="width:${rk.pct}%"></i></span>
   <small class="hs-grade-next">${nx?`<span class="${nx.xpOk?"ok":""}">${nx.xpOk?"✓":"○"} ${esc(nx.name)} ab ${nx.xp.toLocaleString("de-DE")} XP</span>${r?`<span class="${r.ok?"ok":""}">${r.ok?"✓":"○"} ${esc(r.text)}</span>`:""}`:"Höchster Dienstgrad erreicht"}</small></div></div>
  </${tag}>`}
-function pushHistory(){history.push({placements:[...placements.entries()].map(([i,p])=>[i,{...p}]),selectedCell,rotation,selectedType});if(history.length>80)history.shift()}
+function pushHistory(){if(currentLevel&&currentLevel.story)setTimeout(()=>{if(view==="game"&&currentLevel&&currentLevel.story)storyBoardSave()},0);history.push({placements:[...placements.entries()].map(([i,p])=>[i,{...p}]),selectedCell,rotation,selectedType});if(history.length>80)history.shift()}
 function toggleAutoConnect(){
  saveData.settings.autoConnect=!saveData.settings.autoConnect;persist();
  const btn=$("#autoConnectBtn");
@@ -785,7 +797,7 @@ function showHint(){const hints=currentLevel.hints||[];hintIndex=Math.min(hintIn
  let btn="";if(more)btn=free||!st?'<button class="action-btn primary" id="nextHint">Nächster Hinweis →</button>':ri.left>0?`<button class="action-btn primary radio-buy" id="nextHint" aria-label="Hinweis ${hintIndex+2} für 1 Funkspruch">Hinweis ${hintIndex+2} · 📻 1</button>`:"";
  openModal(`HINWEIS ${hintIndex+1} / ${hints.length}`,hints[hintIndex],`<button class="action-btn" data-modal-close>Schließen</button>${btn}`);
  const ex=$("#modalExtra");if(!st)ex.textContent=currentLevel.storyLabel?"Im Prototyp kosten Hinweise nichts.":"Hinweise senken die Sternewertung um einen Stern.";
- else ex.innerHTML=`<span class="radio-info"><b class="radio-left">📻 Funkreserve: ${ri.left}</b><br>${more&&!free&&!ri.left?"<span class=\"radio-empty\">Mira: „Die Leitung ist belegt. Neue Funksprüche gibt es für Logbuch-Funde und erledigte Werkstatt-Aufträge.“</span>":(more&&!free&&ri.left===1?"<span class=\"radio-empty\">Achtung: dein letzter Funkspruch.</span>":"Hinweis 1 ist frei, jeder weitere kostet einmalig 1 Funkspruch. Sparsam einsetzen.")}</span>`;
+ else ex.innerHTML=(hintIndex>0?`<div class="hint-prev">${hints.slice(0,hintIndex).map((h,i)=>`<p><b>Hinweis ${i+1}:</b> ${esc(h)}</p>`).join("")}</div>`:"")+`<span class="radio-info"><b class="radio-left">📻 Funkreserve: ${ri.left}</b><br>${more&&!free&&!ri.left?"<span class=\"radio-empty\">Mira: „Die Leitung ist belegt. Neue Funksprüche gibt es für Logbuch-Funde und erledigte Werkstatt-Aufträge.“</span>":(more&&!free&&ri.left===1?"<span class=\"radio-empty\">Achtung: dein letzter Funkspruch.</span>":(more&&free?"Bereits bezahlt – kostet nichts mehr.":hintIndex>0&&!more?"Alle Hinweise dieser Mission sind freigeschaltet und bleiben es.":"Hinweis 1 ist frei, jeder weitere kostet einmalig 1 Funkspruch. Sparsam einsetzen."))}</span>`;
  $("#nextHint")?.addEventListener("click",()=>{if(st&&!free){const s2=storyLoad();if(radioInfo(s2).left<1)return;s2.hints=s2.hints||{};s2.hints[st.id]=Math.max(s2.hints[st.id]||1,hintIndex+2);storySave(s2);const gr=$("#gsRadio");if(gr){const n=radioInfo(s2).left;gr.textContent="📻 "+n;gr.setAttribute("aria-label","Funkreserve "+n)}}hintIndex=Math.min(hintIndex+1,hints.length-1);showHint()})}
 // V2.7.4: Der Dialog existiert nur im Spielbildschirm-HTML; in anderen Ansichten (z. B. Einstellungen) wird er bei Bedarf angelegt.
 function ensureModal(){if($("#modalBackdrop"))return;$("#app").insertAdjacentHTML("beforeend",modalHTML());$("#modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")closeModal()}}
@@ -824,7 +836,7 @@ render();
 if("serviceWorker" in navigator&&canUpdate()){navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>{swReg=r}).catch(()=>{})}
 if(canUpdate()){
  window.addEventListener("load",()=>setTimeout(()=>checkForUpdate(false),1200));
- document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkForUpdate(false)});
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkForUpdate(false);else storyBoardSave()});window.addEventListener("pagehide",storyBoardSave);
  window.addEventListener("pageshow",e=>{if(e.persisted)checkForUpdate(false)});
  window.addEventListener("online",()=>checkForUpdate(false));
  setInterval(()=>{if(document.visibilityState==="visible")checkForUpdate(false)},15*60*1000);

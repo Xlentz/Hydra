@@ -498,3 +498,6 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
 .story-act.on{border-color:#b28aff;background:rgba(178,138,255,.18);box-shadow:0 0 0 1px rgba(178,138,255,.35) inset}
 .story-act:disabled{opacity:.45;cursor:default}
 .story-to-act{margin-top:12px}
+/* V2.41.0: bereits freigeschaltete Hinweise im Hinweis-Dialog */
+.hint-prev{margin:0 0 10px;padding:8px 10px;border-left:2px solid rgba(178,138,255,.5);color:#bfb3e6;font-size:14px;line-height:1.4;text-align:left}
+.hint-prev p{margin:0 0 6px}

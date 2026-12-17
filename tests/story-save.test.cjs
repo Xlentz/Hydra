@@ -81,3 +81,12 @@ const ms = Story.flatMap(c => c.missions.map(m => ({ ...m, chapter: c.chapter })
   assert.deepEqual(storyClean({ done: {}, hint: { radio: true } }), { done: {}, hint: { radio: 1 } });
   assert.deepEqual(storyClean({ done: {}, hint: { x: 1 } }), { done: {} });
   console.log('PASS V2.39.1: Merker für die Funkreserve-Erklärung wird bereinigt und erhalten.'); }
+
+// V2.41.0: angefangene Story-Bretter (story.boards) werden bereinigt und erhalten
+{ const { storyClean } = run({});
+  const c = storyClean({ done: {}, boards: { S1: [[3, 'elbow', 1], [7, 'portal', 2, 32], [5, 'weiche', 0], [-1, 'straight', 0], [9, 'straight', 7], 'x'], XX: [[1, 'elbow', 0]], S2: [] } });
+  assert.deepEqual(c.boards, { S1: [[3, 'elbow', 1], [7, 'portal', 2, 32]] });
+  assert.deepEqual(storyClean({ done: {}, boards: [1, 2] }), { done: {} });
+  assert.deepEqual(storyClean({ done: {} }), { done: {} }, 'ohne boards bleibt der Spielstand wie bisher');
+  console.log('PASS V2.41.0: Story-Bretter werden bereinigt; alte Spielstände ohne boards unverändert.'); }
+
