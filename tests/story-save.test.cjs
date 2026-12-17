@@ -68,3 +68,10 @@ const ms = Story.flatMap(c => c.missions.map(m => ({ ...m, chapter: c.chapter })
   r = radioInfo({ done: {}, hints: { S1: 3, S2: 3, S3: 3 } }); assert.equal(r.left, 0, 'nie negativ');
   const all = { done: Object.fromEntries(ms.map(m => [m.id, 1])), logbook: Object.fromEntries(logs.map(m => [m.logbook.id, 1])) };
   console.log(`PASS V2.39.0: Funkreserve bereinigt und berechnet (Akt I vollständig: ${radioInfo(all).earned} Funksprüche).`); }
+
+// V2.39.1: Merker „Funkreserve erklärt“ (story.hint.radio) bleibt erhalten, Unbekanntes fällt weg
+{ const { storyClean } = run({});
+  assert.deepEqual(storyClean({ done: {}, hint: { layers: 1, radio: 1, x: 1 } }), { done: {}, hint: { layers: 1, radio: 1 } });
+  assert.deepEqual(storyClean({ done: {}, hint: { radio: true } }), { done: {}, hint: { radio: 1 } });
+  assert.deepEqual(storyClean({ done: {}, hint: { x: 1 } }), { done: {} });
+  console.log('PASS V2.39.1: Merker für die Funkreserve-Erklärung wird bereinigt und erhalten.'); }

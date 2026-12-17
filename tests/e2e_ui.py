@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.39.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.39.1_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -350,11 +350,19 @@ with sync_playwright() as p:
     check('Story: Kopfzeile „Kapitel 1 · Mission 1“, eine Etage ohne Ebenen-Tasten',pg.inner_text('.gs-kicker').strip().startswith('KAPITEL 1 · MISSION 1') and not pg.query_selector('#layerTabs'))
     pg.click('#exitGame');pg.wait_for_selector('.story-chapter');check('Story: Zurück führt zur Story-Übersicht',True)
     # V2.39.0: Funkreserve – Hinweis 1 frei, weitere kosten je 1 Funkspruch (Start 3), leere Reserve ohne Knopf mit Erklärung
-    check('Funkreserve: Anzeige in der Story-Übersicht','Funkreserve: 3' in pg.inner_text('.radio-note'),pg.inner_text('.story-log') if pg.query_selector('.story-log') else '')
+    check('Funkreserve: eigene Karte in der Story-Übersicht mit 3 Funksprüchen','3 Funksprüche' in pg.inner_text('#radioCard') and 'Sparsam' in pg.inner_text('#radioCard'),pg.inner_text('#radioCard'))
+    pg.goto(URL);pg.wait_for_selector('.hs-story');check('Funkreserve: Anzeige auf der Story-Karte des Startbildschirms','3' in pg.inner_text('.hs-story .radio-chip'))
+    pg.evaluate('window.HYDRA_NO_INTRO=false');pg.click('.hs-story-open');pg.wait_for_selector('#modalBackdrop.show')
+    check('Funkreserve: einmalige Erklärung beim ersten Öffnen der Story','FUNKRESERVE' in pg.inner_text('#modalTitle').upper() if pg.query_selector('#modalTitle') else 'Funksprüche' in pg.inner_text('#modalBackdrop'),pg.inner_text('#modalBackdrop'))
+    pg.click('#modalBackdrop [data-modal-close]');pg.click('.ps-head .back-btn');pg.wait_for_selector('.hs-story');pg.click('.hs-story-open');pg.wait_for_selector('.story-chapter');pg.wait_for_timeout(300)
+    check('Funkreserve: Erklärung erscheint nur einmal (Merker story.hint.radio)',not pg.is_visible('#modalBackdrop.show') and pg.evaluate("JSON.parse(localStorage.getItem('hydra-logic-v2-save')).story.hint.radio")==1)
+    pg.evaluate('window.HYDRA_NO_INTRO=true')
     pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]')
+    check('Funkreserve: Anzeige im Spielkopf statt Sternen',pg.inner_text('#gsRadio').strip().endswith('3') and not pg.query_selector('.gs-stars'))
     pg.click('#hintBtn');pg.wait_for_selector('#modalBackdrop.show')
     check('Funkreserve: Hinweis 1 frei, Knopf für Hinweis 2 kostet 1 Funkspruch','Funkreserve: 3' in pg.inner_text('#modalExtra') and '1 Funkspruch' in (pg.get_attribute('#nextHint','aria-label') or ''),pg.inner_text('#modalExtra'))
     pg.click('#nextHint');sv=pg.evaluate("JSON.parse(localStorage.getItem('hydra-logic-v2-save')).story")
+    check('Funkreserve: Spielkopf zeigt nach dem Kauf 2',pg.inner_text('#gsRadio').strip().endswith('2'))
     check('Funkreserve: Hinweis 2 gekauft und gespeichert, Reserve 2',sv.get('hints')=={'S1':2} and 'Funkreserve: 2' in pg.inner_text('#modalExtra'),[sv,pg.inner_text('#modalExtra')])
     pg.click('#modalBackdrop [data-modal-close]');pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
     pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]')

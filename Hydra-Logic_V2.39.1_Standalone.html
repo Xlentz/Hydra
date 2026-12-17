@@ -499,6 +499,13 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
 .radio-info .radio-left{color:#c9b3ff}
 .radio-empty{color:#ffbd59}
 .radio-note b{color:#c9b3ff}
+/* V2.39.1: Funkreserve sichtbar */
+.radio-card{border-color:rgba(178,138,255,.35)}
+.radio-card .radio-count{color:#c9b3ff}
+.radio-pips{color:#b28aff;letter-spacing:3px;font-size:14px;margin-left:auto}
+.radio-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;border:1px solid rgba(178,138,255,.45);color:#c9b3ff;font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+.hs-meta .radio-chip{margin-left:auto}
+.gs-radio{margin-top:4px}
 
 </style>
 </head>
@@ -1218,7 +1225,7 @@ root.HydraFaultProto = Object.freeze({"chapter":1,"title":"Tiefenalarm (Prototyp
 </script>
 <script>
 // GENERIERT durch tools/build.cjs – nicht von Hand bearbeiten.
-(function(root){root.HydraBuild=Object.freeze({"version":"2.39.0","build":"cff3c6a2ea"});})(typeof window !== "undefined" ? window : globalThis);
+(function(root){root.HydraBuild=Object.freeze({"version":"2.39.1","build":"3fef430fde"});})(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
 (function(){
@@ -1240,7 +1247,7 @@ function storyClean(v){const I=storyIndex(),o={done:{}};if(!v||typeof v!=="objec
  if(v.done&&typeof v.done==="object")for(const k in v.done){const n=Math.floor(Number(v.done[k]));if(I.ids.has(k)&&n>=1&&n<=3)o.done[k]=n}
  if(v.logbook&&typeof v.logbook==="object"){const l={};for(const k in v.logbook)if(I.log.has(k)&&v.logbook[k])l[k]=1;if(Object.keys(l).length)o.logbook=l}
  if(v.choices&&typeof v.choices==="object"){const c={};for(const k in v.choices)if(I.dec[k]&&I.dec[k].includes(v.choices[k]))c[k]=v.choices[k];if(Object.keys(c).length)o.choices=c}
- if(v.hint&&typeof v.hint==="object"&&v.hint.layers)o.hint={layers:1};
+ if(v.hint&&typeof v.hint==="object"){const h={};if(v.hint.layers)h.layers=1;if(v.hint.radio)h.radio=1;if(Object.keys(h).length)o.hint=h}
  // V2.39.0 Funkreserve: je Mission die Zahl der freigeschalteten Hinweise (2–5); Hinweis 1 ist frei und wird nicht gespeichert.
  if(v.hints&&typeof v.hints==="object"){const h={};for(const k in v.hints){const n=Math.floor(Number(v.hints[k]));if(I.ids.has(k)&&n>=2&&n<=5)h[k]=n}if(Object.keys(h).length)o.hints=h}
  for(const k of ["endings","eggs"])if(v[k]&&typeof v[k]==="object"&&!Array.isArray(v[k])){const e={};for(const x in v[k])if(/^[a-z0-9_-]{1,40}$/i.test(x)&&v[k][x])e[x]=1;if(Object.keys(e).length)o[k]=e}
@@ -1251,6 +1258,7 @@ const RADIO_START=3;
 function radioInfo(s){s=s||storyLoad();const I=storyIndex(),done=s.done||{};let earned=RADIO_START+Object.keys(s.logbook||{}).length;
  for(const m of I.ms)if(done[m.id]&&(m.kind==="repair"||(m.fault&&done[m.id]>=2)))earned++;
  let spent=0;for(const k in s.hints||{})spent+=Math.max(0,s.hints[k]-1);return {earned,spent,left:Math.max(0,earned-spent)}}
+function radioPips(n){return `<span class="radio-pips" aria-hidden="true">${"▮".repeat(Math.min(n,12))}</span>`}
 // XP je Story-Mission: Kapitel 1–2 100, 3–4 200, 5 400, 6 (Hyper) 800, Werkstatt 100 – nur beim ersten Lösen.
 function storyMissionXp(m){return m.kind==="repair"?100:({1:100,2:100,3:200,4:200,5:400,6:800}[m.chapter]||100)}
 function storyXp(st){const I=storyIndex();let x=0;for(const m of I.ms)if(st&&st.done&&st.done[m.id])x+=storyMissionXp(m);return x}
@@ -1411,7 +1419,7 @@ function homeHTML(){
  </div>
  ${saveData.xp>0?rankCardHTML(rk,"hs-rank","button"):""}
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.39.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.39.1</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -1467,7 +1475,7 @@ function gameHTML(){
  const toolCount=Object.keys(Engine.PIECES).filter(type=>(l.inventory[type]||0)>0).length; // ab 4 Bauteilarten wird die Leiste enger (V2.20.0)
  const tools=Object.entries(Engine.PIECES).filter(([type])=>(l.inventory[type]||0)>0).map(([type,pc])=>`<button class="piece-btn ${selectedType===type?"active":""}" data-piece="${type}" ${inventoryRemaining(type)===0?"disabled":""}><span class="piece-preview">${pieceIcon(type)}</span><span class="gs-tile-label">${toolLabel(type)} <b data-count="${type}">${countText(type)}</b></span></button>`).join("");
  return `<section class="game-screen gs">
- <header class="gs-head"><button class="gs-icon-btn" id="exitGame" aria-label="Zurück zur Missionsübersicht">${ICON.back}</button><div class="gs-title"><div class="gs-kicker">${l.storyLabel?esc(l.storyLabel):`${esc(levelLabel(l.id).toUpperCase())} · ${esc(l.sector.toUpperCase())}`}</div><h2${l.title.length>20?' class="long"':""} title="${esc(l.title)}">${esc(l.title)}</h2></div><div class="gs-side"><div class="gs-xp">${saveData.xp.toLocaleString("de-DE")} XP</div>${l.storyLabel?"":`<span class="gs-stars" aria-label="${p.stars} von 3 Sternen">${starsHTML(p.stars)}</span>`}</div></header>
+ <header class="gs-head"><button class="gs-icon-btn" id="exitGame" aria-label="Zurück zur Missionsübersicht">${ICON.back}</button><div class="gs-title"><div class="gs-kicker">${l.storyLabel?esc(l.storyLabel):`${esc(levelLabel(l.id).toUpperCase())} · ${esc(l.sector.toUpperCase())}`}</div><h2${l.title.length>20?' class="long"':""} title="${esc(l.title)}">${esc(l.title)}</h2></div><div class="gs-side"><div class="gs-xp">${saveData.xp.toLocaleString("de-DE")} XP</div>${l.story?`<span class="radio-chip gs-radio" id="gsRadio" aria-label="Funkreserve ${radioInfo().left}">📻 ${radioInfo().left}</span>`:l.storyLabel?"":`<span class="gs-stars" aria-label="${p.stars} von 3 Sternen">${starsHTML(p.stars)}</span>`}</div></header>
  <div class="gs-card gs-bar">
   <div class="gs-row"><div class="gs-chips">${objectiveChipsHTML(l)}</div><button id="autoConnectBtn" class="gs-pill auto-connect ${auto?"on":""}" aria-pressed="${auto}">Auto ${auto?"an":"aus"}</button><button id="infoBtn" class="gs-pill gs-info" aria-expanded="false" aria-controls="gameDesc" aria-label="Aufgabe anzeigen">${ICON.info}</button></div>
   <div class="gs-desc" id="gameDesc" hidden><p>${esc(l.description)}</p></div>
@@ -1802,8 +1810,11 @@ function storyMissionHTML(ci,mi){const m=Story[ci].missions[mi],d=m.level||m,st=
 function storyDecisionMission(){for(const c of Story)for(const m of c.missions)if(m.decision)return m;return null}
 function storyEndHTML(){const m=storyDecisionMission(),s=storyLoad(),ch=m&&(s.choices||{})[m.decision.id],o=ch&&m.decision.options.find(x=>x.id===ch);
  return `<div class="gs-card story-end"><span class="gs-kicker">ENDE VON AKT I</span><p class="ps-intro">HL-7 hat die Steuerung übergeben. Doch seit die Dämpfung von Sektor null abgeschaltet ist, bebt es unter dem Sockel. Fortsetzung folgt in Akt II „Tiefenalarm“.</p>${m?`<p class="story-choice">Deine Entscheidung: <b>${o?esc(o.label):"noch offen"}</b></p><button class="action-btn" id="storyDecide">${o?"Entscheidung ändern":"Entscheidung treffen"}</button>`:""}</div>`}
+function radioCardHTML(){const r=radioInfo();return `<div class="gs-card radio-card" id="radioCard"><div class="story-ch-head"><span class="gs-kicker">FUNKRESERVE</span><b class="radio-count">📻 ${r.left} ${r.left===1?"Funkspruch":"Funksprüche"}</b>${radioPips(r.left)}</div><p class="ws-note">Hinweis 1 ist immer frei. Hinweis 2 und 3 kosten je einen Funkspruch. <b>Sparsam einsetzen:</b> Nachschub gibt es nur für Logbuch-Funde und Werkstatt-Aufträge${r.spent?` · bisher eingesetzt: ${r.spent}`:""}.</p></div>`}
+function storyRadioIntro(){const s=storyLoad();if(window.HYDRA_NO_INTRO||(s.hint&&s.hint.radio))return;s.hint={...(s.hint||{}),radio:1};storySave(s);const r=radioInfo(s);
+ openModal("FUNKRESERVE",`Mira: „Du hast ${r.left} Funksprüche für Rückfragen bei mir. Den ersten Hinweis jeder Mission gebe ich dir immer. Für den zweiten und dritten brauchst du einen Funkspruch – und die Leitung ist knapp. Nachschub gibt es nur, wenn du Logbuch-Einträge findest oder Brandt in der Werkstatt hilfst.“`,'<button class="action-btn primary" data-modal-close>Verstanden</button>');$("#modalKicker").textContent="NEU IN DER STORY";$("#modalExtra").innerHTML=radioPips(r.left)}
 function storyLogHTML(){if(!STORY_LOG.length)return "";const found=storyLoad().logbook||{},n=STORY_LOG.filter(e=>found[e.id]).length;
- return `<div class="gs-card story-ws story-log"><div class="story-ch-head"><span class="gs-kicker">LOGBUCH · ${n}/${STORY_LOG.length}</span><b>Fundstücke</b></div><p class="ws-note radio-note">📻 Funkreserve: <b>${radioInfo().left}</b> – für Hinweise ab Nr. 2. Jeder Logbuch-Fund und jeder Werkstatt-Auftrag bringt einen Funkspruch.</p><p class="ws-note">${n?"Gefundene Einträge lassen sich hier erneut lesen.":"In manchen Missionen ist etwas versteckt. Achte auf Wände, die anders aussehen."}</p><div class="ws-list">${STORY_LOG.map(e=>found[e.id]?`<button class="ws-part repaired log-entry" data-log="${e.id}"><span class="ws-icon" aria-hidden="true">✎</span><span><b>${esc(e.title)}</b><small>${esc(e.from)}</small></span></button>`:`<div class="ws-part none"><span class="ws-icon" aria-hidden="true">?</span><span><b>Verschollener Eintrag</b><small>noch nicht gefunden</small></span></div>`).join("")}</div></div>`}
+ return `<div class="gs-card story-ws story-log"><div class="story-ch-head"><span class="gs-kicker">LOGBUCH · ${n}/${STORY_LOG.length}</span><b>Fundstücke</b></div><p class="ws-note">${n?"Gefundene Einträge lassen sich hier erneut lesen.":"In manchen Missionen ist etwas versteckt. Achte auf Wände, die anders aussehen."}</p><div class="ws-list">${STORY_LOG.map(e=>found[e.id]?`<button class="ws-part repaired log-entry" data-log="${e.id}"><span class="ws-icon" aria-hidden="true">✎</span><span><b>${esc(e.title)}</b><small>${esc(e.from)}</small></span></button>`:`<div class="ws-part none"><span class="ws-icon" aria-hidden="true">?</span><span><b>Verschollener Eintrag</b><small>noch nicht gefunden</small></span></div>`).join("")}</div></div>`}
 function storyNext(){for(let ci=0;ci<Story.length;ci++)for(let mi=0;mi<Story[ci].missions.length;mi++)if(!storyDone(Story[ci].missions[mi].id)&&storyOpen(ci,mi))return [ci,mi];return null}
 // V2.36.0: Story-Karte auf dem Startbildschirm (Kapitel, Fortschritt im Kapitel, nächste Mission)
 const STORY_SKYLINE='<svg class="hs-skyline" viewBox="0 0 360 120" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g fill="none" stroke="#b28aff" stroke-width="1.2"><path d="M150 120V78h26v42M182 120V52h22v68M210 120V30h30v90M246 120V64h20v56M272 120V44h26v76M304 120V70h22v50M330 120V56h30v64"/><path d="M210 50h30M210 70h30M210 90h30M272 64h26M272 84h26M182 72h22M182 92h22" opacity=".6"/><path d="M0 112H360" stroke-dasharray="4 6" opacity=".5"/></g></svg>';
@@ -1813,7 +1824,7 @@ function storyCardHTML(icon){if(!Story.length)return "";const nx=storyNext(),sta
  const meta=m?(m.kind==="repair"?"Werkstatt · Reparatur":`${d.layers>1?`${d.layers} Etagen`:"1 Etage"} · ${d.cols} × ${d.rows}`):"Alle Kapitel von Akt I gelöst";
  return `<div class="gs-card hs-mission hs-story">${STORY_SKYLINE}
   <div class="hs-row"><span class="gs-kicker">STORY · AKT I · KAPITEL ${c.chapter}/${Story.length}</span><button class="hs-story-open" data-nav="story" aria-label="Story-Übersicht öffnen: Kapitel ${c.chapter}, ${done} von ${c.missions.length} gelöst"><span class="gs-xp">${done}/${c.missions.length} ›</span></button></div>
-  <div class="hs-next"><span class="hs-label">HYDRA WÄCHST · ${esc(c.title.toUpperCase())}</span><strong>${esc(m?m.title:"Ende von Akt I")}</strong><span class="hs-meta">${esc(meta)}</span></div>
+  <div class="hs-next"><span class="hs-label">HYDRA WÄCHST · ${esc(c.title.toUpperCase())}</span><strong>${esc(m?m.title:"Ende von Akt I")}</strong><span class="hs-meta">${esc(meta)}<span class="radio-chip" aria-label="Funkreserve ${radioInfo().left}">📻 ${radioInfo().left}</span></span></div>
   <span class="hs-bar"><i style="width:${Math.round(done/c.missions.length*100)}%"></i></span>
   <button class="gs-test" id="storyContinue">${icon('<path d="M8 5v14l11-7z"/>')} ${nx?(started?"Story fortsetzen":"Story beginnen"):"Zur Story-Übersicht"}</button>
  </div>`}
@@ -1826,13 +1837,14 @@ function storyHTML(){
   return `<div class="ws-part ${s}"><span class="ws-icon" aria-hidden="true">${s==="repaired"?"✓":s==="found"?"⚙":"?"}</span><span><b>${s==="none"&&!known?"Unbekanntes Teil":esc(p.name)}</b><small>${s==="repaired"?"repariert – im Einsatz":s==="found"?"defekt – Reparatur offen":`Fund in Kapitel ${p.ch}`}</small></span></div>`}).join("");
  return `<section class="page-screen ps">${pageHead("STORY · AKT I","Hydra wächst")}
  <p class="ps-intro">${esc(Story[0]?Story[0].intro:"")}</p>
+ ${radioCardHTML()}
  ${next?`<button class="gs-test ps-cta story-next" data-story="${next[0]}:${next[1]}">${ICON.play}<span>${esc(Story[next[0]].missions[next[1]].title)}</span></button>`:storyEndHTML()}
  ${chapters}
  <div class="gs-card story-ws"><div class="story-ch-head"><span class="gs-kicker">WERKSTATT</span><b>Werkmeister Brandt</b></div><p class="ws-note">Defekte Teile aus den Missionen werden hier repariert und stehen danach in der Story zur Verfügung.</p><div class="ws-list">${parts}</div></div>
  ${storyLogHTML()}
  <button class="action-btn ps-reset" id="storyReset">Story-Fortschritt zurücksetzen</button>
  <div class="bottom-note">FORTSCHRITT IM SPIELSTAND · STORY-XP ZÄHLEN ZUM RANG</div></section>`}
-function bindStory(){document.querySelectorAll("[data-story]").forEach(b=>b.onclick=()=>{const [ci,mi]=b.dataset.story.split(":").map(Number);startStory(ci,mi)});
+function bindStory(){storyRadioIntro();document.querySelectorAll("[data-story]").forEach(b=>b.onclick=()=>{const [ci,mi]=b.dataset.story.split(":").map(Number);startStory(ci,mi)});
  document.querySelectorAll("[data-log]").forEach(b=>b.onclick=()=>{const e=STORY_LOG.find(x=>x.id===b.dataset.log);if(e)storyLogOpen(e)});
  const dc=$("#storyDecide");if(dc)dc.onclick=()=>storyDecide(storyDecisionMission(),render);
  const r=$("#storyReset");if(r)r.onclick=()=>storyResetAsk(render)}
@@ -1987,8 +1999,8 @@ function showHint(){const hints=currentLevel.hints||[];hintIndex=Math.min(hintIn
  let btn="";if(more)btn=free||!st?'<button class="action-btn primary" id="nextHint">Nächster Hinweis →</button>':ri.left>0?`<button class="action-btn primary radio-buy" id="nextHint" aria-label="Hinweis ${hintIndex+2} für 1 Funkspruch">Hinweis ${hintIndex+2} · 📻 1</button>`:"";
  openModal(`HINWEIS ${hintIndex+1} / ${hints.length}`,hints[hintIndex],`<button class="action-btn" data-modal-close>Schließen</button>${btn}`);
  const ex=$("#modalExtra");if(!st)ex.textContent=currentLevel.storyLabel?"Im Prototyp kosten Hinweise nichts.":"Hinweise senken die Sternewertung um einen Stern.";
- else ex.innerHTML=`<span class="radio-info"><b class="radio-left">📻 Funkreserve: ${ri.left}</b><br>${more&&!free&&!ri.left?"<span class=\"radio-empty\">Mira: „Die Leitung ist belegt. Neue Funksprüche gibt es für Logbuch-Funde und erledigte Werkstatt-Aufträge.“</span>":"Hinweis 1 ist frei, jeder weitere kostet einmalig 1 Funkspruch."}</span>`;
- $("#nextHint")?.addEventListener("click",()=>{if(st&&!free){const s2=storyLoad();if(radioInfo(s2).left<1)return;s2.hints=s2.hints||{};s2.hints[st.id]=Math.max(s2.hints[st.id]||1,hintIndex+2);storySave(s2)}hintIndex=Math.min(hintIndex+1,hints.length-1);showHint()})}
+ else ex.innerHTML=`<span class="radio-info"><b class="radio-left">📻 Funkreserve: ${ri.left}</b><br>${more&&!free&&!ri.left?"<span class=\"radio-empty\">Mira: „Die Leitung ist belegt. Neue Funksprüche gibt es für Logbuch-Funde und erledigte Werkstatt-Aufträge.“</span>":(more&&!free&&ri.left===1?"<span class=\"radio-empty\">Achtung: dein letzter Funkspruch.</span>":"Hinweis 1 ist frei, jeder weitere kostet einmalig 1 Funkspruch. Sparsam einsetzen.")}</span>`;
+ $("#nextHint")?.addEventListener("click",()=>{if(st&&!free){const s2=storyLoad();if(radioInfo(s2).left<1)return;s2.hints=s2.hints||{};s2.hints[st.id]=Math.max(s2.hints[st.id]||1,hintIndex+2);storySave(s2);const gr=$("#gsRadio");if(gr){const n=radioInfo(s2).left;gr.textContent="📻 "+n;gr.setAttribute("aria-label","Funkreserve "+n)}}hintIndex=Math.min(hintIndex+1,hints.length-1);showHint()})}
 // V2.7.4: Der Dialog existiert nur im Spielbildschirm-HTML; in anderen Ansichten (z. B. Einstellungen) wird er bei Bedarf angelegt.
 function ensureModal(){if($("#modalBackdrop"))return;$("#app").insertAdjacentHTML("beforeend",modalHTML());$("#modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")closeModal()}}
 function openModal(title,body,actions){ensureModal();tactile("tap");if(!$("#modalBackdrop").classList.contains("show"))lastFocus=document.activeElement;$("#modalTitle").textContent=title;$("#modalKicker").textContent="HYDRA SYSTEM";$("#modalBody").hidden=false;$("#modalBody").textContent=body;$("#modalBody").classList.remove("win-message");$("#modalExtra").textContent="";$("#modalActions").innerHTML=actions||'<button class="action-btn" data-modal-close>Schließen</button>';$("#modalBackdrop").classList.add("show");document.querySelectorAll("[data-modal-close]").forEach(b=>b.onclick=closeModal);$("#modalActions button")?.focus()}

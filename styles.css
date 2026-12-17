@@ -483,3 +483,10 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
 .radio-info .radio-left{color:#c9b3ff}
 .radio-empty{color:#ffbd59}
 .radio-note b{color:#c9b3ff}
+/* V2.39.1: Funkreserve sichtbar */
+.radio-card{border-color:rgba(178,138,255,.35)}
+.radio-card .radio-count{color:#c9b3ff}
+.radio-pips{color:#b28aff;letter-spacing:3px;font-size:14px;margin-left:auto}
+.radio-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;border:1px solid rgba(178,138,255,.45);color:#c9b3ff;font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+.hs-meta .radio-chip{margin-left:auto}
+.gs-radio{margin-top:4px}
