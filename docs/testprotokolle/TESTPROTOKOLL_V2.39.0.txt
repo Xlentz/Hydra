@@ -1,0 +1,14 @@
+Testprotokoll Hydra-Logic V2.39.0 – Dienstgrade „Energie“, Funkreserve
+Datum: 17.12.2026 · Umgebung: Linux-Container, Node, Chromium (Playwright), Viewport 390 × 844
+
+npm test: grün (Node-Tests, Levelcheck 256 Level 0 Fehler 1 Warnung, Build aktuell).
+  neu: story-save.test.cjs – story.hints bereinigt (ungültige IDs/Werte verworfen), radioInfo:
+  Start 3, +Logbuch +Werkstatt, Verbrauch = Hinweise−1, nie negativ; Akt I vollständig 12 Funksprüche.
+Browser-Test tests/e2e_ui.py index.html: 135 PASS, 0 FAIL („ALLE E2E-CHECKS BESTANDEN“).
+  neu: Funkreserve in der Story-Übersicht (3), Hinweis 1 frei, Kaufknopf Hinweis 2 (aria-label „1 Funkspruch“),
+  Kauf gespeichert als story.hints {S1:2}, Reserve 2; erneutes Ansehen kostet nichts; leere Reserve ohne
+  Kaufknopf mit Erklärung; keine Seitenfehler.
+Update-Test tests/e2e_update.py: bestanden.
+Screenshots angesehen: Hinweis-Dialog (Reserve getrennt vom Text, Knopf „Hinweis 2 · 📻 1“ einzeilig),
+  Dienstgrad-Liste Funke … Hydrakraft, Logbuch-Karte mit Funkreserve.
+Nicht geprüft: echtes iPhone (Safari und installierte App); Spielgefühl der Knappheit (12 Funksprüche / 46 Missionen).
