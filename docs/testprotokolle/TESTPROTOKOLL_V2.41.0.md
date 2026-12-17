@@ -15,3 +15,5 @@ iPhone/Safari, installierte App.
 
 Geändert außerdem: Hinweis 2 von G3 beschrieb Violett ungenau („bleibt am östlichen Rand“) und beschreibt jetzt den
 tatsächlichen Weg in groben Zügen.
+
+GitHub-Lauf für `d5e275a`: Oberfläche `index.html` mit 1 Fehler („Story Kapitel 5: vier Ebenen-Tasten ohne Umbruch“, gemessene Liste leer), Einzeldatei bestanden, lokal bestanden. Ursache: Messung, bevor die Ebenen-Tasten gezeichnet waren. Der Test wartet jetzt auf die Tasten; geprüft wird unverändert dasselbe.

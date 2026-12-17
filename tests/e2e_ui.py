@@ -432,6 +432,7 @@ with sync_playwright() as p:
     # V2.30.0: Kapitel 5 – vier Etagen: vier Ebenen-Tasten, Namen ohne Umbruch, kein Scrollen
     pg.evaluate("(s=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save')||'null')||{version:2,xp:0,levels:{},settings:{}};v.story=s;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})({done:Object.fromEntries('S1 S2 S3 R1 S4 S5 S6 S7 S8 H1 H2 H3 H4 H5 H6 R2 H7 H8 G1 G2 G3 G4 R3 G5 G6 G7 B1 B2 B3 R4 B4 B5 B6 B7 B8'.split(' ').map(k=>[k,3]))})");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
     pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]')
+    pg.wait_for_selector('#layerTabs .ly-tab b')  # V2.41.0: in der CI waren die Tasten einmal noch nicht gezeichnet
     tabs=pg.eval_on_selector_all('#layerTabs .ly-tab b','e=>e.map(b=>[b.textContent,b.getClientRects().length===1&&b.scrollWidth<=b.clientWidth+1])')
     check('Story Kapitel 5: vier Ebenen-Tasten ohne Umbruch',pg.inner_text('.gs-kicker').strip().startswith('KAPITEL 5 · MISSION 1') and len(tabs)==4 and all(t[1] for t in tabs),tabs)
     check('Story Kapitel 5: kein Scrollen',pg.evaluate('document.documentElement.scrollHeight<=innerHeight+1'))
