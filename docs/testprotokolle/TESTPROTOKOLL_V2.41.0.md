@@ -17,3 +17,5 @@ Geändert außerdem: Hinweis 2 von G3 beschrieb Violett ungenau („bleibt am ö
 tatsächlichen Weg in groben Zügen.
 
 GitHub-Lauf für `d5e275a`: Oberfläche `index.html` mit 1 Fehler („Story Kapitel 5: vier Ebenen-Tasten ohne Umbruch“, gemessene Liste leer), Einzeldatei bestanden, lokal bestanden. Ursache: Messung, bevor die Ebenen-Tasten gezeichnet waren. Der Test wartet jetzt auf die Tasten; geprüft wird unverändert dasselbe.
+
+Zweiter GitHub-Lauf (`ad5318e`): 4 Fehler in beiden Oberflächen-Läufen (Werkstatt-Abschnitt). Ursache im App-Code: Beim Verlassen der Seite (`pagehide`) schrieb `storyBoardSave` den ganzen Spielstand aus dem Speicher zurück und überschrieb so eine zwischenzeitliche Änderung von außen (im Test: direkt gesetzter Spielstand vor dem Neuladen; im Alltag z. B. ein zweiter Tab). Korrektur: geschrieben wird nur, wenn sich das Brett gegenüber dem gespeicherten Stand geändert hat. Danach lokal: `npm test` grün, Browser-Test `index.html` 149 PASS, 0 FAIL, Nachstellung Brett/Hinweise wie oben.
