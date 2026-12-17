@@ -37,12 +37,17 @@ const storyFiles = fs.readdirSync(path.join(root, 'levels')).filter(f => /^story
 const story = storyFiles.map(f => JSON.parse(read('levels/' + f)));
 const logIds = new Set();
 story.forEach((c, i) => {
+  if ((c.act || 1) < (i ? (story[i - 1].act || 1) : 1)) throw new Error(`Story ${storyFiles[i]}: act darf nicht kleiner werden.`);
   if (c.chapter !== i + 1 || !c.title || !Array.isArray(c.missions) || !c.missions.length) throw new Error(`Story ${storyFiles[i]}: chapter (lückenlos ab 1), title und missions sind Pflicht.`);
   const ids = new Set();
   for (const m of c.missions) { if (!m.id || ids.has(m.id)) throw new Error(`Story ${storyFiles[i]}: Mission ohne oder mit doppelter id.`); ids.add(m.id);
     if (!m.title || !m.before || !m.after || !Array.isArray(m.hints) || m.hints.length !== 3) throw new Error(`Story ${storyFiles[i]}, ${m.id}: title, before, after und drei Hinweise sind Pflicht.`);
     // seit V2.33.0: Logbuch-Eintrag hinter einer Wand der Mission, Entscheidung mit zwei Möglichkeiten
     if (m.logbook) { const g = m.logbook; if (!g.id || logIds.has(g.id) || !g.title || !g.from || !g.text || !(m.walls || []).some(w => w.x === g.x && w.y === g.y && w.z === g.z)) throw new Error(`Story ${storyFiles[i]}, ${m.id}: logbook braucht eindeutige id, title, from, text und eine Wand der Mission als Ort.`); logIds.add(g.id); }
+    // seit V2.40.0: Störfall in der Story (altes Netz + Ziel), Textvarianten je Entscheidung 1
+    if (m.prebuilt && !(Array.isArray(m.prebuilt) && m.prebuilt.length && m.fault && m.fault.minChanges >= 1)) throw new Error(`Story ${storyFiles[i]}, ${m.id}: Störfall braucht prebuilt und fault.minChanges.`);
+    if (m.variants) for (const k in m.variants) { if (!['restart', 'isolate'].includes(k)) throw new Error(`Story ${storyFiles[i]}, ${m.id}: unbekannte Variante ${k}.`);
+      for (const w of ['before', 'after']) { const v = m.variants[k][w]; if (v && (!v.from || !v.text)) throw new Error(`Story ${storyFiles[i]}, ${m.id}: Variante ${k}.${w} braucht from und text.`); } }
     if (m.decision) { const d = m.decision; if (!d.id || !d.title || !d.text || !d.after || !Array.isArray(d.options) || d.options.length !== 2 || d.options.some(o => !o.id || !o.label || !o.result)) throw new Error(`Story ${storyFiles[i]}, ${m.id}: decision braucht id, title, text, after und genau zwei Möglichkeiten mit id, label, result.`); } }
 });
 // --- Prototyp Störfall (seit V2.37.0): levels/proto-stoerfall.json -> root.HydraFaultProto (nur über ?stoerfall erreichbar)

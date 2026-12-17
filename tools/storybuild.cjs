@@ -49,7 +49,7 @@ function describe(L, route) {
 
 function build(n) {
   const T = JSON.parse(fs.readFileSync(path.join(SRC, typeof n === 'string' ? n : `kapitel-${n}.json`), 'utf8'));
-  const out = { chapter: T.chapter || n, title: T.title, intro: T.intro, missions: [] };
+  const out = { chapter: T.chapter || n, ...(T.act ? { act: T.act } : {}), ...(T.actTitle ? { actTitle: T.actTitle, actPlan: T.actPlan } : {}), title: T.title, intro: T.intro, ...(T.recap ? { recap: T.recap } : {}), missions: [] };
   for (const m of T.missions) {
     let lv, h3;
     if (m.spec && m.spec.fault) { // Störfall (seit V2.37.0, Prototyp): Startbrett mit altem Netz, Ziel = kleinste Zahl an Eingriffen

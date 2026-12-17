@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.39.1_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.40.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -375,6 +375,19 @@ with sync_playwright() as p:
     pg.click('#hintBtn');pg.wait_for_selector('#modalBackdrop.show')
     check('Funkreserve leer: kein Kaufknopf, Mira erklärt neue Funksprüche',not pg.query_selector('#nextHint') and 'Logbuch' in pg.inner_text('#modalExtra'),pg.inner_text('#modalExtra'))
     pg.click('#modalBackdrop [data-modal-close]');pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
+    # V2.40.0: Akt-Auswahl, Akt II erst nach Entscheidung 1, Störfall in der Story
+    pg.evaluate("(c=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));const done={};for(const ch of HydraStory.slice(0,6))for(const m of ch.missions)done[m.id]=1;v.story={done,hint:{layers:1,radio:1}};if(c)v.story.choices={hl7:c};localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})(null)");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
+    check('Akt II: ohne Entscheidung 1 gesperrt',pg.eval_on_selector('.story-act[data-act="2"]','e=>e.disabled'))
+    pg.evaluate("(c=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));const done={};for(const ch of HydraStory.slice(0,6))for(const m of ch.missions)done[m.id]=1;v.story={done,hint:{layers:1,radio:1}};if(c)v.story.choices={hl7:c};localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})('restart')");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
+    check('Akt II: nach der Entscheidung geöffnet und ausgewählt',pg.eval_on_selector('.story-act.on','e=>e.dataset.act')=='2' and 'Risse im Sockel' in pg.inner_text('.story-chapter'))
+    check('Akt II: HL-7 neu gestartet bringt 2 Funksprüche','10 Funksprüche' in pg.eval_on_selector('.radio-count','e=>e.textContent'),pg.eval_on_selector('.radio-count','e=>e.textContent'))
+    pg.click('.story-act[data-act="1"]');pg.wait_for_timeout(200)
+    check('Akt I: sechs Kapitel und Knopf „Weiter zu Akt II“',len(pg.query_selector_all('.story-chapter'))==6 and pg.query_selector('.story-to-act') is not None)
+    pg.click('.story-to-act');pg.wait_for_timeout(200);pg.click('[data-story="6:0"]');pg.wait_for_selector('#modalBackdrop.show')
+    check('Störfall in der Story: Briefing von HL-7 mit Ziel',all(t in pg.inner_text('#modalBackdrop') for t in ['HL-7','HÖCHSTENS 2']),pg.inner_text('#modalBackdrop')[:200])
+    pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_selector('#faultCount')
+    check('Störfall in der Story: Zähler 0/2, rissige Wand, kein Scrollen',pg.inner_text('#faultCount')=='0/2' and pg.query_selector('#board [aria-label*="Bruchstelle"]') is not None and pg.evaluate('document.documentElement.scrollHeight')<=844,pg.inner_text('#faultCount'))
+    pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
     pg.evaluate("(s=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));v.story=s;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})({done:{}})");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
     pg.evaluate("(s=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save')||'null')||{version:2,xp:0,levels:{},settings:{}};v.story=s;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})({done:{S1:3,S2:3,S3:2}})");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
     check('Story: Fund nach Mission drei – Schacht defekt in der Werkstatt',pg.query_selector('.ws-part.found') is not None)
@@ -430,11 +443,13 @@ with sync_playwright() as p:
     pg.click('#modalBackdrop [data-modal-close]')
     # V2.33.0: Ende von Akt I – Entscheidung zu HL-7 in der Story-Übersicht
     import glob as _g
-    _ids=[m['id'] for f in sorted(_g.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','levels','story-*.json'))) for m in json.load(open(f,encoding='utf-8'))['missions']]
+    _ids=[m['id'] for f in sorted(_g.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','levels','story-*.json'))) for m in json.load(open(f,encoding='utf-8'))['missions'] if json.load(open(f,encoding='utf-8')).get('act',1)==1]  # nur Akt I (V2.40.0)
     pg.evaluate("ids=>(s=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save')||'null')||{version:2,xp:0,levels:{},settings:{}};v.story=s;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})({done:Object.fromEntries(ids.map(i=>[i,3]))})",_ids);pg.goto(URL+'?story');pg.wait_for_selector('.story-end')
     pg.click('#storyDecide');pg.wait_for_selector('[data-choice]');nopt=len(pg.query_selector_all('[data-choice]'));pg.click('[data-choice="isolate"]');pg.wait_for_selector('#storyBack')
     check('Ende Akt I: Entscheidung mit zwei Möglichkeiten, gespeichert',nopt==2 and 'ENDE VON AKT I' in pg.inner_text('#modalKicker') and pg.evaluate("JSON.parse(localStorage.getItem('hydra-logic-v2-save')).story.choices.hl7")=='isolate')
-    pg.click('#storyBack');pg.wait_for_selector('.story-end')
+    pg.click('#storyBack');pg.wait_for_selector('.story-chapter')
+    check('Nach Entscheidung 1: Übersicht wechselt zu Akt II',pg.eval_on_selector('.story-act.on','e=>e.dataset.act')=='2')
+    pg.click('.story-act[data-act="1"]');pg.wait_for_selector('.story-end')
     check('Ende Akt I: Übersicht zeigt die Entscheidung','HL-7 isoliert lassen' in pg.inner_text('.story-end'),pg.inner_text('.story-end'))
     # V2.32.0: Story separat zurücksetzen (Story-Übersicht), Spielstand der Missionen bleibt
     pg.evaluate("(()=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));v.xp=20000;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})()")

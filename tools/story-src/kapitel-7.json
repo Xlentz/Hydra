@@ -1,0 +1,401 @@
+{
+ "chapter": 7,
+ "act": 2,
+ "actTitle": "Tiefenalarm",
+ "actPlan": 6,
+ "title": "Risse im Sockel",
+ "recap": "Bisher: Hydra ist bis zum Rechenzentrum gewachsen. HL-7 hat die Steuerung übergeben und dabei die Dämpfung von Sektor null abgeschaltet. Seitdem heult der Tiefenalarm, und im Sockel reißen die Leitungen.",
+ "intro": "Der Sockel bebt. Alte Leitungen liegen noch, aber Risse ziehen sich durch die Wände. Ab jetzt reparierst du bestehende Netze – mit so wenigen Eingriffen wie möglich.",
+ "missions": [
+  {
+   "id": "RS1",
+   "title": "Der erste Riss",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 1,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     5,
+     7
+    ],
+    "tries": 60,
+    "fault": "bruch",
+    "seed": 11
+   },
+   "before": {
+    "from": "Mira Okafor · Schichtleitung",
+    "text": "Tiefenalarm im Sockel. Ein Stoß von unten hat eine Leitung zerrissen. Das alte Netz liegt noch da – leg es nicht neu, flick es. Jedes Feld, das du änderst, zählt als Eingriff."
+   },
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Erschütterung im Sockel, Leitung A unterbrochen. Empfehlung: Bruchstelle umgehen, übriges Netz unverändert lassen. Jeder Eingriff zählt."
+     }
+    }
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Strom ist wieder da. Aber der Stoß kam von unten. Unter dem Sockel ist doch nur Fels."
+   },
+   "description": "Leite Cyan um die Bruchstelle herum, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Das verschüttete Feld mit dem Riss kann kein Rohr mehr tragen. Fast alles andere vom alten Netz kann bleiben.",
+    "Ändere nur die Felder rund um die Bruchstelle; zwei Eingriffe genügen."
+   ]
+  },
+  {
+   "id": "RS2",
+   "title": "Notleitung",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 2,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "tries": 60,
+    "seed": 3
+   },
+   "before": {
+    "from": "Werkmeister Brandt · Werkstatt",
+    "text": "Bevor wir weiter flicken: Ich brauche eine Notleitung von oben in den Sockel, falls noch mehr reißt. Die legst du neu – hier liegt nichts Altes."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Gut. Wenn der Sockel nachgibt, haben wir wenigstens einen zweiten Weg."
+   },
+   "description": "Neubau: Bring Cyan von der oberen Etage hinunter zur Senke.",
+   "hints": [
+    "Der Schacht verbindet die Etagen an derselben Stelle; jedes Ende hat einen eigenen Anschluss.",
+    "Unten läuft die Leitung zwischen den beiden Wänden hindurch und am rechten Rand hinunter zur Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Reserveleitung Etage zwei nach Etage eins wird benötigt. Kein Altbestand vorhanden. Neubau freigegeben."
+     }
+    }
+   }
+  },
+  {
+   "id": "RS3",
+   "title": "Schutt im Gang",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     7,
+     10
+    ],
+    "tries": 60,
+    "fault": "bruch",
+    "seed": 8
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Der Gang im Westen ist verschüttet. Das Netz läuft noch zur Hälfte – find die Stelle, an der es abreißt, und leg es um."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Im Schutt lag eine alte Dichtmanschette, aus Messing, mit eingeschlagenem Zeichen: ein Kopf mit vielen Hälsen. Die nehme ich mit in die Werkstatt."
+   },
+   "description": "Leite Cyan um den Schutt herum, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Der lange Strang in der Mitte funktioniert noch. Der Fehler liegt dort, wo das alte Netz in das verschüttete Feld läuft.",
+    "Biege früher nach Osten ab, statt in den Schutt zu laufen; zwei Eingriffe genügen."
+   ],
+   "reward": "seal",
+   "variants": {
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Ohne HL-7 sehen wir nur, was wir selbst messen. Im westlichen Gang ist Schutt runtergekommen. Flick das Netz, ich räume derweil."
+     }
+    }
+   }
+  },
+  {
+   "id": "R6",
+   "title": "Dichtmanschette",
+   "spec": {
+    "cols": 4,
+    "rows": 3,
+    "layers": 1,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     4,
+     6
+    ],
+    "tries": 60,
+    "fault": "bruch",
+    "seed": 2
+   },
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Manschette hält Druck, wenn sie sauber sitzt. Auf der Werkbank liegt ein kurzes Prüfnetz mit einem Riss – setz es so um, dass es dicht ist."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Dicht. Mit der Manschette halten unsere Rohre auch, wenn es von unten drückt. Das Zeichen darauf – ich habe es schon mal gesehen. Auf der Plakette in der Baugrube."
+   },
+   "description": "Werkstatt: Leite das Prüfnetz um den Riss, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Auch in der Werkstatt zählt jeder Eingriff. Das Prüfnetz ist fast fertig.",
+    "Führe die Leitung über die obere Reihe statt durch den Riss."
+   ],
+   "kind": "repair",
+   "part": "seal"
+  },
+  {
+   "id": "RS4",
+   "title": "Riss im Steigrohr",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 2,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "tries": 60,
+    "fault": "bruch",
+    "seed": 17
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Jetzt hat es ein Steigrohr erwischt. Unten ist der Weg zur Senke gerissen. Das obere Ende und der Schacht sind noch heil."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Der Druck kam diesmal von unten durch den Schacht. Als würde da etwas atmen."
+   },
+   "description": "Repariere die Leitung auf der unteren Etage, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Oben stimmt alles. Wechsel auf die untere Etage: Dort liegt der Riss direkt neben dem Schachtende.",
+    "Dreh den Anschluss des unteren Schachtendes zur Seite und führ die Leitung im Bogen um den Riss."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Schaden an Steigleitung, untere Etage. Schacht intakt. Hinweis: Der Ausgang des unteren Schachtendes kann gedreht werden."
+     }
+    }
+   }
+  },
+  {
+   "id": "RS5",
+   "title": "Zwei Stränge, neu verlegt",
+   "spec": {
+    "cols": 6,
+    "rows": 6,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     6,
+     9
+    ],
+    "tries": 60,
+    "seed": 4
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Zwei Wohnblöcke im Sockel waren komplett vom Netz. Die alten Leitungen sind nicht zu retten – verleg beide Stränge neu."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Beide Blöcke haben Licht. Die Bewohner fragen, warum die Wände summen. Ich wüsste es selbst gern."
+   },
+   "description": "Neubau: Versorge beide Senken mit ihrer Farbe.",
+   "hints": [
+    "Cyan hat den kürzeren Weg: ein Stück nach Westen, dann gerade nach Norden. Plane Cyan zuerst.",
+    "Violett kann nicht direkt nach oben: Es läuft erst nach Süden, unten um die Wand herum und in einer Schleife zurück zu seiner Senke."
+   ]
+  },
+  {
+   "id": "RS6",
+   "title": "Getrennte Netze",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "tries": 60,
+    "fault": "bruch",
+    "seed": 6
+   },
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Zwei Netze, ein Riss. Cyan ist oben abgerissen, Violett läuft noch. Fass Violett nicht an."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Sauber getrennt. Wer an zwei Netzen gleichzeitig herumschraubt, verliert beide."
+   },
+   "description": "Repariere Cyan, ohne Violett zu verändern.",
+   "hints": [
+    "Violett unten ist in Ordnung. Der Riss liegt in der oberen Reihe, auf dem alten Weg von Cyan.",
+    "Cyan muss früher nach Süden abbiegen; zwei Eingriffe genügen."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Netz A unterbrochen, Netz B intakt. Eingriffe in Netz B vermeiden."
+     }
+    }
+   }
+  },
+  {
+   "id": "RS7",
+   "title": "Doppelte Etage",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "tries": 60,
+    "seed": 1
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Die Bauleitung will die Versorgung über zwei Etagen doppelt absichern. Neue Leitungen für beide Farben – Cyan kommt von oben, Violett muss einer Wand ausweichen."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Die Bauleitung ist zufrieden. Direktor Vell lässt ausrichten, der Tiefenalarm sei ein Messfehler. Ein Messfehler, der Rohre zerreißt?"
+   },
+   "description": "Neubau: Versorge beide Senken; beide Farben brauchen Schächte.",
+   "hints": [
+    "Cyan steigt einmal hinab. Violett wechselt zweimal die Etage: einmal hinauf und gleich wieder hinab.",
+    "Cyan läuft oben die erste Reihe entlang nach Osten, steigt vor der rechten Ecke hinab und läuft unten am rechten Rand nach Süden."
+   ],
+   "variants": {
+    "isolate": {
+     "before": {
+      "from": "Mira Okafor",
+      "text": "Die Bauleitung will die Versorgung doppelt absichern – und fragt, warum HL-7 schweigt. Ich habe gesagt, er sei in Wartung. Leg die neuen Leitungen: Cyan kommt von oben, Violett muss einer Wand ausweichen."
+     }
+    }
+   }
+  },
+  {
+   "id": "RS8",
+   "title": "Bebender Sockel",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "tries": 60,
+    "fault": "bruch",
+    "seed": 30
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Ein neuer Stoß, der stärkste bisher. Unten rechts ist Cyan gerissen, Violett hält noch. Das ist der letzte Riss im Sockel – hoffe ich."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Der Sockel hält. Aber die Risse zeigen alle in dieselbe Richtung: nach unten, auf Sektor null. Wir müssen in den Keller."
+   },
+   "description": "Repariere Cyan auf der unteren Etage, ohne Violett zu verändern.",
+   "hints": [
+    "Oben stimmt alles. Der Riss liegt unten in der Ecke, auf dem alten Weg von Cyan zur Senke.",
+    "Lass Cyan unten gerade nach Süden bis in die unterste Reihe laufen und erst dort nach Westen zur Senke abbiegen."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Stoß aus Sektor null, Stärke steigend. Leitung A untere Etage unterbrochen. Leitwarte: Der Sockel ist nicht die Ursache. Die Ursache liegt darunter."
+     }
+    },
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Der stärkste Stoß bisher. Unten rechts ist Cyan gerissen, Violett hält. Und ich schwöre dir: Ich habe es unter dem Boden atmen hören."
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,5 +1,8 @@
 {
  "chapter": 1,
+ "act": 1,
+ "actTitle": "Hydra wächst",
+ "actPlan": 6,
  "title": "Der Sockel",
  "intro": "Hydra liegt in einem engen Tal und kann nur noch in die Höhe wachsen. Du übernimmst die Leitwarte, während über dem Sockel Etage um Etage entsteht.",
  "missions": [

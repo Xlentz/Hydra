@@ -15,7 +15,9 @@ for (const f of files) {
     assert.ok(m.title && m.description && m.before && m.before.from && m.before.text && m.after && m.after.text, `${tag}: Texte vollständig`);
     assert.ok(m.hints.length === 3 && m.hints.every(h => !/\d/.test(h)), `${tag}: drei Hinweise ohne Koordinaten`);
     assert.ok(m.cols <= 8 && m.rows <= 8 && m.layers >= 1 && m.layers <= 4, `${tag}: Größe im Rahmen`);
-    if (m.kind === 'repair') {
+    if (m.kind === 'repair' && m.fault) { // V2.40.0: Werkstatt als Störfall (Dichtmanschette): kein fest eingebautes Teil
+      repairs++; assert.ok(m.part && c.missions.slice(0, mi).some(x => x.reward === m.part), `${tag}: Teil wurde vorher gefunden`);
+    } else if (m.kind === 'repair') {
       repairs++;
       if (m.part === 'valve') { m.fixed = m.fixed || []; assert.ok((m.valves || []).length >= 1, `${tag}: Reparatur mit Ventil`); }
       else assert.ok(m.part && Array.isArray(m.fixed) && m.fixed.length >= 1, `${tag}: Reparatur mit fest eingebautem Teil`);
@@ -52,7 +54,9 @@ for (const f of files) {
     assert.ok(E.simulateLayers(L, pm).ok, `${tag}: Engine bestätigt die Lösung`);
     const used = { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0 };
     for (const p of pm.values()) used[p.type] += p.type === 'shaft' ? 0.5 : 1;
-    assert.deepStrictEqual(used, L.inventory, `${tag}: Inventar entspricht genau der Lösung`);
+    if (m.fault) { // Störfall (V2.40.0): Inventar = altes Netz; die Lösung braucht höchstens so viele Teile
+      for (const k of Object.keys(used)) assert.ok(used[k] <= L.inventory[k], `${tag}: Lösung passt ins Inventar (${k})`);
+    } else assert.deepStrictEqual(used, L.inventory, `${tag}: Inventar entspricht genau der Lösung`);
   });
 }
 // Generator: deterministisch und eindeutig lösbar

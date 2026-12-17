@@ -490,3 +490,11 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
 .radio-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;border:1px solid rgba(178,138,255,.45);color:#c9b3ff;font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
 .hs-meta .radio-chip{margin-left:auto}
 .gs-radio{margin-top:4px}
+/* Akt-Auswahl in der Story (V2.40.0) */
+.story-acts{display:flex;gap:8px;margin:0 0 12px}
+.story-act{flex:1 1 0;min-height:48px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:6px 12px;border-radius:12px;border:1px solid rgba(178,138,255,.3);background:rgba(20,16,40,.7);color:#d9ccff;font:inherit;text-align:left;cursor:pointer}
+.story-act b{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-size:12px;letter-spacing:.12em}
+.story-act small{font-size:12px;color:#a99bd6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.story-act.on{border-color:#b28aff;background:rgba(178,138,255,.18);box-shadow:0 0 0 1px rgba(178,138,255,.35) inset}
+.story-act:disabled{opacity:.45;cursor:default}
+.story-to-act{margin-top:12px}

@@ -1,6 +1,8 @@
 // Löst die Störfall-Missionen des Prototyps (?stoerfall) im Browser per Antippen mit der kleinsten Zahl an Eingriffen
 // (seit V2.37.0, Entwicklerwerkzeug wie tools/story-play.cjs, nicht in der CI).
 // Aufruf: node tools/fault-play.cjs [--shots <Ordner>]
+//         node tools/fault-play.cjs --story <Kapitel> [--choice restart|isolate] [--shots <Ordner>]   (seit V2.40.0: Story-Kapitel
+//         mit Störfällen und Neubau; vorherige Kapitel gelten als gelöst, Entscheidung 1 wie angegeben)
 // Prüft je Mission: Startbrett zeigt 0 Eingriffe und besteht den Fluss-Test nicht; nach der Reparatur zeigt der Zähler
 // genau das Ziel (fault.minChanges), der Fluss-Test gelingt („bestanden“, seit V2.38.0 ohne Sterne), kein Scrollen bei 390 × 844, keine Konsolenfehler.
 'use strict';
@@ -10,7 +12,9 @@ const { solve, toPlacements } = require('./layersolve.cjs');
 const { sig } = require('./faultgen.cjs');
 const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..'), DW = ['Norden', 'Osten', 'Süden', 'Westen'];
-const proto = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels', 'proto-stoerfall.json'), 'utf8'));
+const argv = process.argv.slice(2), sti = argv.indexOf('--story'), STORY = sti >= 0 ? +argv[sti + 1] : 0, chi = argv.indexOf('--choice'), CHOICE = chi >= 0 ? argv[chi + 1] : 'restart';
+const storyFile = STORY ? fs.readdirSync(path.join(ROOT, 'levels')).find(f => f.startsWith(`story-${String(STORY).padStart(2, '0')}-`)) : null;
+const proto = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels', STORY ? storyFile : 'proto-stoerfall.json'), 'utf8'));
 const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
 
 (async () => {
@@ -20,30 +24,36 @@ const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
   const ctx = await br.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage();
   const errs = []; pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await pg.addInitScript(() => { window.HYDRA_NO_INTRO = true; });
-  await pg.goto('file://' + path.join(ROOT, 'index.html') + '?stoerfall'); await pg.waitForSelector('[data-fault]');
+  if (STORY) { // Spielstand: alle Kapitel davor gelöst, Entscheidung 1 getroffen
+    await pg.goto('file://' + path.join(ROOT, 'index.html')); await pg.waitForSelector('.home-screen');
+    await pg.evaluate(([n, c]) => { const done = {}; for (const ch of window.HydraStory.slice(0, n - 1)) for (const m of ch.missions) done[m.id] = 1;
+      localStorage.setItem('hydra-logic-v2-save', JSON.stringify({ version: 2, xp: 0, levels: {}, settings: {}, story: { done, choices: { hl7: c } } })); }, [STORY, CHOICE]);
+    await pg.goto('file://' + path.join(ROOT, 'index.html') + '?story'); await pg.waitForSelector('.story-chapter');
+  } else { await pg.goto('file://' + path.join(ROOT, 'index.html') + '?stoerfall'); await pg.waitForSelector('[data-fault]'); }
+  const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : `[data-fault="${mi}"]`, BACK = STORY ? '#storyBack' : '#faultBack', LIST = STORY ? '.story-chapter' : '[data-fault]';
   const saveBefore = await pg.evaluate(() => localStorage.getItem('hydra-logic-v2-save'));
   if (shots) await pg.screenshot({ path: path.join(shots, 'uebersicht.png') });
   let fails = 0;
   for (const [mi, m] of proto.missions.entries()) {
-    await pg.click(`[data-fault="${mi}"]`); await pg.waitForSelector('#modalBackdrop.show');
+    const F = !!m.fault; await pg.click(OPEN(mi)); await pg.waitForSelector('#modalBackdrop.show');
     if (shots && mi === 0) await pg.screenshot({ path: path.join(shots, `${m.id}-funk.png`) });
     await pg.click('#modalBackdrop [data-modal-close]'); await pg.waitForTimeout(120);
     const N = m.cols * m.rows, K = o => (o.z * m.rows + o.y) * m.cols + o.x;
     const layer = async z => { if (await pg.$('#layerTabs [data-layer]')) { await pg.click(`#layerTabs [data-layer="${z}"]`); await pg.waitForTimeout(30); } };
     const label = i => pg.$eval(`[data-cell="${i}"]`, e => e.getAttribute('aria-label'));
     const turnTo = async (i, w) => { for (let k = 0; k < 5; k++) { if ((' ' + await label(i)).includes(' ' + w)) return; await pg.click(`[data-cell="${i}"]`); await pg.waitForTimeout(30); } throw new Error(`${m.id}: Drehung ${i} ${w} / ${await label(i)}`); };
-    const count = () => pg.$eval('#faultCount', e => e.textContent);
+    const count = () => F ? pg.$eval('#faultCount', e => e.textContent) : Promise.resolve('–');
     // Startbrett: Zähler 0, Fluss-Test schlägt fehl
     await layer(0); const c0 = await count();
     if (shots) await pg.screenshot({ path: path.join(shots, `${m.id}-start.png`) });
     await pg.click('#testBtn'); await pg.waitForTimeout(400); const fb0 = await pg.$eval('#gameFeedback', e => e.textContent);
-    const okStart = c0 === `0/${m.fault.minChanges}` && /Kein gültiger/.test(fb0);
+    const okStart = F ? c0 === `0/${m.fault.minChanges}` && /Kein gültiger/.test(fb0) : true;
     await pg.waitForSelector('#board [data-cell]', { timeout: 5000 }); await pg.waitForTimeout(200);
     // Ziel: Lösung des Levels nach dem Störfall; liegen gebliebene Teile nur entfernen, wenn das Inventar es verlangt
     const L = { ...m, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0, ...m.inventory } };
     const r = solve(L, 3); if (r.count !== 1) throw new Error(`${m.id}: ${r.count} Lösungen`);
     const S2 = toPlacements(L, r.sols[0], E.portsFor);
-    const start = new Map(m.prebuilt.map(o => [K(o), o.type === 'shaft' ? { type: 'shaft', rotation: o.rotation, link: K(o.link) } : { type: o.type, rotation: o.rotation }]));
+    const start = new Map((m.prebuilt || []).map(o => [K(o), o.type === 'shaft' ? { type: 'shaft', rotation: o.rotation, link: K(o.link) } : { type: o.type, rotation: o.rotation }]));
     const erase = new Set();
     for (const [k, p] of start) if (S2.has(k) && sig(S2.get(k)) !== sig(p)) { erase.add(k); if (p.type === 'shaft') erase.add(p.link); }
     const keep = Object.fromEntries(TYPES.map(t => [t, 0])), need = Object.fromEntries(TYPES.map(t => [t, 0]));
@@ -65,19 +75,21 @@ const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
     await layer(0); const c1 = await count();
     const sh = await pg.evaluate(() => [document.documentElement.scrollHeight, innerHeight]);
     if (shots) await pg.screenshot({ path: path.join(shots, `${m.id}-repariert.png`) });
-    await pg.click('#testBtn'); await pg.waitForSelector('#faultBack', { timeout: 6000 }).catch(() => {}); await pg.waitForTimeout(150);
+    await pg.click('#testBtn'); await pg.waitForSelector(BACK, { timeout: 6000 }).catch(() => {}); await pg.waitForTimeout(150);
     const win = await pg.$eval('#modalTitle', e => e.textContent).catch(() => '');
     const stars = await pg.$eval('#modalExtra .story-pass', e => e.textContent).catch(() => '');
     const res = await pg.$eval('#modalExtra .fault-result', e => e.textContent).catch(() => '');
     if (shots) await pg.screenshot({ path: path.join(shots, `${m.id}-sieg.png`) });
-    const ok = okStart && c1 === `${m.fault.minChanges}/${m.fault.minChanges}` && /BEHOBEN/.test(win) && stars.includes('BESTANDEN') && sh[0] <= sh[1];
+    const goal = F ? await pg.$eval('#modalExtra', e => e.textContent.includes('Funkspruch')).catch(() => false) : true;
+    const ok = okStart && (!F || c1 === `${m.fault.minChanges}/${m.fault.minChanges}`) && (STORY ? /ERFÜLLT|ABGESCHLOSSEN/ : /BEHOBEN/).test(win) && stars.includes('BESTANDEN') && sh[0] <= sh[1] && (!STORY || goal);
     if (!ok) fails++;
     console.log(`${ok ? 'PASS' : 'FAIL'} ${m.id} ${m.layers}E Start ${c0} (${fb0.slice(0, 26)}…) | nach Reparatur ${c1} | ${win} ${stars} | ${res} | Höhe ${sh.join('/')}`);
-    if (await pg.$('#faultBack')) { await pg.click('#faultBack'); await pg.waitForSelector('[data-fault]'); } else break;
+    if (await pg.$(BACK)) { await pg.click(BACK); await pg.waitForSelector(LIST); } else break;
   }
-  const done = await pg.$$eval('[data-fault] .level-status.complete', e => e.length);
+  const done = await pg.$$eval(STORY ? `.story-chapter[data-chapter="${STORY - 1}"] .level-status.complete` : '[data-fault] .level-status.complete', e => e.length);
   const same = saveBefore === await pg.evaluate(() => localStorage.getItem('hydra-logic-v2-save'));
-  if (!same || errs.length || done !== proto.missions.length) fails++;
+  if ((!STORY && !same) || errs.length || done !== proto.missions.length) fails++;
+  if (STORY) console.log('Spielstand Story:', await pg.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('hydra-logic-v2-save')).story.done)));
   console.log(`Übersicht: ${done}/${proto.missions.length} erledigt; Spielstand unverändert: ${same}; Konsolenfehler: ${errs.length ? errs.join(' | ') : 'keine'}`);
   await br.close();
   console.log(fails ? `FEHLER: ${fails}` : 'ALLE STÖRFÄLLE MIT KLEINSTER EINGRIFFZAHL GELÖST'); process.exit(fails ? 1 : 0);

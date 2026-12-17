@@ -6,6 +6,10 @@ const { sig, minChanges } = require('../tools/faultgen.cjs');
 const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
 const proto = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'levels', 'proto-stoerfall.json'), 'utf8'));
 assert.ok(proto.missions.length >= 3, 'mindestens drei Störfälle');
+// V2.40.0: Störfälle der Story (Akt II) werden genauso geprüft
+const LV = path.join(__dirname, '..', 'levels'), storyFaults = fs.readdirSync(LV).filter(f => /^story-\d+-.*\.json$/.test(f))
+  .flatMap(f => JSON.parse(fs.readFileSync(path.join(LV, f), 'utf8')).missions.filter(m => m.fault));
+const protoCount = proto.missions.length; proto.missions = proto.missions.concat(storyFaults);
 const ids = new Set();
 for (const m of proto.missions) {
   const tag = `Störfall ${m.id}`; assert.ok(!ids.has(m.id), `${tag}: id eindeutig`); ids.add(m.id);
@@ -34,4 +38,4 @@ for (const m of proto.missions) {
   assert.strictEqual(sig({ type: 'straight', rotation: 0 }), sig({ type: 'straight', rotation: 2 }));
   assert.notStrictEqual(sig({ type: 'straight', rotation: 1 }), sig({ type: 'splitter', rotation: 1 }), 'Splitter und Gerade unterscheidbar');
 }
-console.log(`PASS V2.37.0: ${proto.missions.length} Störfälle mit gültigem Startbrett, eindeutiger Reparatur und kleinster Eingriffzahl.`);
+console.log(`PASS V2.37.0/V2.40.0: ${protoCount} Prototyp- und ${storyFaults.length} Story-Störfälle mit gültigem Startbrett, eindeutiger Reparatur und kleinster Eingriffzahl.`);
