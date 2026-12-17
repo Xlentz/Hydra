@@ -1,0 +1,26 @@
+Testprotokoll Hydra-Logic V2.36.0 (Build 1987a21c30), 17.12.2026
+Umgebung: Linux-Container, Node, Chromium (Playwright). Kein echtes iPhone.
+
+npm test ......................................... bestanden (Levelcheck 256 Level, 0 Fehler, 1 Warnung Level 16;
+                                                   neu tests/story-save.test.cjs: XP-Tabelle, Laden ohne story,
+                                                   Übernahme Prototyp-Schlüssel, Bereinigung)
+storycheck ....................................... alle 6 Story-Dateien stimmen mit den Quellen überein
+storyqa .......................................... alle 46 Missionen eindeutig; Kapitel 2 jetzt 2 x Mittel, 6 x Schwer
+                                                   (H4 206 T, H5 259 T, H8 485 T; vorher bis 1,1 Mio)
+e2e_ui index.html (390 x 844) .................... 122 PASS, 0 FAIL; neu: ?ebenen ohne Prototyp, Übernahme des
+                                                   Prototyp-Fortschritts mit XP-Gutschrift, Story-Karte (Kapitel,
+                                                   Fortschritt, nächste Mission), Knopf zur Übersicht >= 44 px,
+                                                   „Story fortsetzen“ startet die Mission, neuer Spieler ohne
+                                                   Scrollen, Rang-Karte erst ab XP, +100 XP nach Werkstatt-Lösung,
+                                                   3D-Ansicht zwei Etagen, Story-Zurücksetzen zieht 14.300 XP ab,
+                                                   Einstellungen mit getrenntem Zurücksetzen
+                                                   (erster Lauf: 2 Fehler im Test – Handbuch-Titel noch mit
+                                                   „(Prototyp)“, Knopf gerendert 43,9 px; Knopf auf 46 px erhöht)
+e2e_update ....................................... alle Prüfungen bestanden; neu: Story-Fortschritt bleibt beim Update
+story-play Kapitel 1 und 2 (Antippen) ............ alle 18 Aufgaben gelöst, je +100 XP im Siegfenster, kein Scrollen,
+                                                   keine Konsolenfehler, Ergebnisse der Einsätze unverändert
+Startbildschirm, Höhe des Inhalts ................ 390 x 844: 844 px (mit Fortschritt), 844 px (neuer Spieler);
+                                                   375 x 667: 827 px (scrollt); 320 x 568: 869 px (scrollt, wie bisher)
+Screenshots angesehen ............................ Startbildschirm mit Story-Karte, Siegfenster mit XP
+
+Nicht geprüft: echtes iPhone; Einzeldatei lokal (läuft in GitHub Actions); Spielgefühl der neuen Kapitel-2-Bretter.

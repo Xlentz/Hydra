@@ -33,7 +33,7 @@ with sync_playwright() as p:
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(URL); pg.wait_for_selector('.home-screen')
     pg.evaluate("navigator.serviceWorker.ready.then(()=>true)")
-    pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:500,levels:{'1':{completed:true,stars:3,bestPieces:3,board:[]}},settings:{reducedMotion:true,sound:false,autoConnect:true,unlockAll:true}}))")
+    pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:500,levels:{'1':{completed:true,stars:3,bestPieces:3,board:[]}},settings:{reducedMotion:true,sound:false,autoConnect:true,unlockAll:true}}));localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:{S1:3,S2:2}}))")
     pg.reload(); pg.wait_for_selector('.home-screen')
     check('Service Worker steuert die Seite', pg.evaluate('!!navigator.serviceWorker.controller'))
     b0 = pg.evaluate('HydraBuild.build')
@@ -50,6 +50,8 @@ with sync_playwright() as p:
     pg.wait_for_timeout(600)
     check('Hinweis „Aktualisiert“ erscheint', 'Aktualisiert' in pg.inner_text('#toast'))
     check('Spielstand bleibt erhalten', json.loads(pg.evaluate("localStorage.getItem('hydra-logic-v2-save')"))['levels']['1']['completed'])
+    sv0 = json.loads(pg.evaluate("localStorage.getItem('hydra-logic-v2-save')"))
+    check('Story-Fortschritt (übernommen aus dem Prototyp) bleibt nach dem Update erhalten', sv0.get('story', {}).get('done') == {'S1': 3, 'S2': 2} and sv0['xp'] == 700, (sv0.get('story'), sv0['xp']))
 
     # 2) Update während einer Mission: kein Abbruch, Laden erst beim Verlassen
     pg.evaluate("document.querySelector('[data-nav=levels]').click()"); pg.wait_for_selector('details.level-group')

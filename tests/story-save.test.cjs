@@ -1,0 +1,58 @@
+// V2.36.0: Story im Spielstand – Laden, Übernahme des Prototyp-Fortschritts, Bereinigung, XP je Mission, Import.
+// Die Speicherfunktionen werden direkt aus src/app.js gelesen (Abschnitt loadSave … persist) und mit einem
+// nachgebildeten localStorage ausgeführt.
+const assert = require('node:assert/strict');
+const fs = require('node:fs'), vm = require('node:vm');
+const src = fs.readFileSync('src/app.js', 'utf8');
+const a = src.indexOf('const SAVE_KEY='), b = src.indexOf('function persist(');
+assert.ok(a >= 0 && b > a, 'Speicherabschnitt in src/app.js gefunden');
+const code = src.slice(a, b).replace(/^let saveData=loadSave\(\),[^\n]*\n/m, '');
+const win = {}; vm.runInNewContext(fs.readFileSync('src/levels.js', 'utf8'), { window: win });
+const Story = win.HydraStory; assert.ok(Story && Story.length >= 6, 'Story-Daten geladen');
+function run(store) {
+  const ls = { d: { ...store }, getItem(k) { return k in this.d ? this.d[k] : null }, setItem(k, v) { this.d[k] = String(v) }, removeItem(k) { delete this.d[k] } };
+  const ctx = { window: win, localStorage: ls, JSON, Math, Number, Object, Set, Array, String };
+  vm.runInNewContext(code + '\nthis.api={loadSave,storyClean,storyXp,storyMissionXp,defaultSave};', ctx);
+  const J = x => JSON.parse(JSON.stringify(x)); // Objekte aus dem VM-Kontext für deepEqual angleichen
+  return { ...ctx.api, loadSave: () => J(ctx.api.loadSave()), storyClean: v => J(ctx.api.storyClean(v)), ls };
+}
+const SAVE = 'hydra-logic-v2-save', PROTO = 'hydra-logic-story-proto';
+const ms = Story.flatMap(c => c.missions.map(m => ({ ...m, chapter: c.chapter })));
+
+// XP-Tabelle: Kapitel 1–2 100, 3–4 200, 5 400, 6 800, Werkstatt 100; Summe Akt I
+{ const { storyMissionXp, storyXp } = run({});
+  for (const m of ms) assert.equal(storyMissionXp(m), m.kind === 'repair' ? 100 : { 1: 100, 2: 100, 3: 200, 4: 200, 5: 400, 6: 800 }[m.chapter], `XP ${m.id}`);
+  const all = { done: Object.fromEntries(ms.map(m => [m.id, 3])) };
+  assert.equal(storyXp(all), ms.reduce((s, m) => s + storyMissionXp(m), 0));
+  console.log(`PASS V2.36.0: XP je Story-Mission nach Kapitel, Akt I zusammen ${storyXp(all)} XP.`); }
+
+// Neuer Spieler und alter Spielstand ohne story
+{ let r = run({}); let d = r.loadSave(); assert.deepEqual(d.story, { done: {} }); assert.equal(d.xp, 0);
+  r = run({ [SAVE]: JSON.stringify({ version: 2, xp: 1234, levels: { 1: { completed: true, stars: 3, bestPieces: 4 } }, settings: { sound: true } }) });
+  d = r.loadSave(); assert.deepEqual(d.story, { done: {} }); assert.equal(d.xp, 1234); assert.equal(d.levels[1].stars, 3); assert.equal(d.settings.sound, true);
+  console.log('PASS V2.36.0: Spielstand ohne story wird mit leerem Story-Fortschritt geladen, Einsätze und XP bleiben.'); }
+
+// Übernahme des Prototyp-Schlüssels: bessere Sterne gewinnen, XP für neue Lösungen, Schlüssel gelöscht, unbekannte Einträge verworfen
+{ const dec = ms.find(m => m.decision).decision, log = ms.find(m => m.logbook).logbook;
+  const r = run({ [SAVE]: JSON.stringify({ version: 2, xp: 500, levels: {}, settings: {}, story: { done: { S1: 3, S2: 1 } } }),
+    [PROTO]: JSON.stringify({ done: { S1: 2, S2: 3, S3: 2, XX: 3, S4: 7 }, logbook: { [log.id]: 1, LX: 1 }, choices: { [dec.id]: dec.options[1].id, foo: 'bar' }, hint: { layers: 1 } }) });
+  const d = r.loadSave();
+  assert.deepEqual(d.story.done, { S1: 3, S2: 3, S3: 2 }, 'bessere Sterne, nur bekannte Missionen, Sterne 1–3');
+  assert.deepEqual(d.story.logbook, { [log.id]: 1 }); assert.deepEqual(d.story.choices, { [dec.id]: dec.options[1].id }); assert.deepEqual(d.story.hint, { layers: 1 });
+  assert.equal(d.xp, 500 + r.storyMissionXp(ms.find(m => m.id === 'S3')), 'XP nur für die neu übernommene Mission S3');
+  assert.equal(r.ls.getItem(PROTO), null, 'Prototyp-Schlüssel gelöscht');
+  assert.deepEqual(JSON.parse(r.ls.getItem(SAVE)).story.done, d.story.done, 'Übernahme sofort gespeichert');
+  const again = run(r.ls.d).loadSave(); assert.equal(again.xp, d.xp, 'zweites Laden schreibt keine XP doppelt gut');
+  console.log('PASS V2.36.0: Prototyp-Fortschritt wird einmalig übernommen (bessere Sterne, XP-Gutschrift, alter Schlüssel gelöscht).'); }
+
+// Nur Prototyp-Schlüssel, noch kein Spielstand; kaputter Prototyp-Schlüssel
+{ let r = run({ [PROTO]: JSON.stringify({ done: { S1: 3, R1: 2 } }) }); let d = r.loadSave();
+  assert.deepEqual(d.story.done, { S1: 3, R1: 2 }); assert.equal(d.xp, 200);
+  r = run({ [PROTO]: '{kaputt' }); d = r.loadSave(); assert.deepEqual(d.story, { done: {} }); assert.equal(r.ls.getItem(PROTO), null);
+  console.log('PASS V2.36.0: Übernahme ohne vorhandenen Spielstand; unlesbarer Prototyp-Schlüssel wird verworfen.'); }
+
+// Bereinigung für Import: ungültige Typen
+{ const { storyClean } = run({});
+  assert.deepEqual(storyClean(null), { done: {} }); assert.deepEqual(storyClean('x'), { done: {} });
+  assert.deepEqual(storyClean({ done: { S1: '2', S2: 0, S3: 3.7, H1: -1 }, endings: { a: 1, 'b c': 1 }, eggs: [1] }), { done: { S1: 2, S3: 3 }, endings: { a: 1 } });
+  console.log('PASS V2.36.0: Story-Daten aus Import und Spielstand werden bereinigt.'); }

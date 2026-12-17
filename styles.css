@@ -225,13 +225,19 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 .hs .gs-test{flex:none;width:100%}
 .hs .gs-test svg{fill:currentColor;stroke:none}
 .hs-total{font-family:var(--font-mono);font-size:12px;color:#7fdcf0}
-.hs-tier{display:grid;grid-template-columns:72px 1fr 74px;align-items:center;gap:10px;min-height:44px;padding:0 10px;border-radius:12px;border:1px solid #1f3654;background:#0b1829;color:#dbe7f5;font:inherit;font-size:14px;font-weight:600;text-align:left;cursor:pointer}
-.hs-tier.locked{color:#6f86a0}
-.hs-tier-count{font-family:var(--font-mono);font-size:12px;text-align:right;color:#9fb6cf}
+.hs-tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.hs-tier{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:3px;min-height:52px;min-width:0;padding:5px 6px;border-radius:10px;border:1px solid #1f3654;background:#0b1829;color:#dbe7f5;font:inherit;font-size:12.5px;font-weight:600;text-align:center;cursor:pointer}
+.hs-tier .hs-bar{height:4px}
+.hs-tier.locked{color:#6f86a0;opacity:.75}
+.hs-tier-count{font-family:var(--font-mono);font-size:11px;text-align:center;color:#9fb6cf;white-space:nowrap}
 .hs-bar{display:block;height:6px;border-radius:99px;background:#12243a;overflow:hidden}
 .hs-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#19e5ff,#b28aff)}
 .hs-tier.locked .hs-bar i{background:#3a5470}
 .hs-rank{cursor:pointer;gap:8px}
+/* Story-Karte (V2.36.0) */
+.hs-story .hs-bar{margin:2px 0 2px}
+.hs-story-open{display:flex;align-items:center;min-height:46px;min-width:46px;margin:-10px -6px -10px 0;padding:0 6px;border:0;background:none;cursor:pointer;font:inherit}
+.story-xp{display:block;margin:6px 0;font-family:var(--font-mono);font-size:15px;font-weight:700;color:#ffd57a;text-align:center}
 .hs-rank-name{font-family:var(--font-display);font-size:20px;font-weight:700;color:#f4f8ff}
 .hs-rank-name span{color:#5d7a99;font-weight:400}
 .hs-bar.rank i{background:linear-gradient(90deg,#ffbd59,#ffd57a)}
@@ -240,7 +246,7 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 .hs-nav .gs-pill{min-height:48px;justify-content:center;border-radius:14px;font-size:14px;font-weight:600}
 .hs-nav .gs-pill svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 .hs .home-foot{padding:6px 5px 10px}
-@media(max-width:370px){.hs .brandname{font-size:16px;letter-spacing:.06em}.hs-brand{overflow:hidden}.hs-nav .gs-pill{font-size:13px;padding:0 8px;gap:5px}.hs-tier{grid-template-columns:64px 1fr 70px;gap:8px}}
+@media(max-width:370px){.hs .brandname{font-size:16px;letter-spacing:.06em}.hs-brand{overflow:hidden}.hs-nav .gs-pill{font-size:13px;padding:0 8px;gap:5px}.hs-tier{font-size:11.5px;padding:5px 3px}.hs-tier-count{font-size:10px}}
 /* Unterseiten und Dialoge „Technische Leitwarte“ (V2.17.0) */
 .ps{display:flex;flex-direction:column;gap:10px;padding:14px 0 22px}
 .ps .ps-head{padding:0 0 4px}

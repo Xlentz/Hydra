@@ -1,7 +1,7 @@
 // Löst Story-Kapitel im Browser vom leeren Brett aus per Antippen (seit V2.32.0, Entwicklerwerkzeug).
 // Aufruf: node tools/story-play.cjs [N ...] [--shots <Ordner>]   (ohne N: alle Kapitel)
 // Braucht Node-Playwright mit Chromium (nicht Teil der CI; dort laufen die Python-Browser-Tests).
-// Prüft je Mission: Sieg, kein Scrollen bei 390 × 844, keine Konsolenfehler; am Ende: Spielstand der Einsätze unverändert.
+// Prüft je Mission: Sieg, kein Scrollen bei 390 × 844, keine Konsolenfehler; am Ende: Ergebnisse der Einsätze unverändert (Story und XP liegen seit V2.36.0 im selben Spielstand).
 'use strict';
 const fs = require('fs'), path = require('path');
 global.window = global; require('../src/engine.js'); const E = window.HydraEngine;
@@ -43,7 +43,7 @@ function repairSolution(m) {
     const ctx = await br.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage();
     const errs = []; pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
     const done = Object.fromEntries(chapters.slice(0, ci).flatMap(c => c.missions.map(m => [m.id, 3])));
-    await pg.addInitScript(d => { window.HYDRA_NO_INTRO = true; if (!sessionStorage.getItem('sp')) { localStorage.setItem('hydra-logic-story-proto', JSON.stringify({ done: d })); sessionStorage.setItem('sp', '1'); } }, done);
+    await pg.addInitScript(d => { window.HYDRA_NO_INTRO = true; if (!sessionStorage.getItem('sp')) { localStorage.setItem('hydra-logic-v2-save', JSON.stringify({ version: 2, xp: 0, levels: {}, settings: {}, story: { done: d } })); sessionStorage.setItem('sp', '1'); } }, done);
     await pg.goto('file://' + path.join(ROOT, 'index.html') + '?story'); await pg.waitForSelector('.story-chapter');
     const saveBefore = await pg.evaluate(() => localStorage.getItem('hydra-logic-v2-save'));
     console.log(`== Kapitel ${ch.chapter} „${ch.title}“`);
@@ -73,9 +73,11 @@ function repairSolution(m) {
       if (shots) await pg.screenshot({ path: path.join(shots, `k${ch.chapter}-${m.id}-bau.png`) });
       await pg.click('#testBtn'); await pg.waitForSelector('#storyBack', { timeout: 6000 }).catch(() => {}); await pg.waitForTimeout(150);
       const win = await pg.$eval('#modalTitle', e => e.textContent).catch(() => '');
+      const xp = await pg.$eval('#modalExtra .story-xp', e => e.textContent).catch(() => '');
+      if (shots) await pg.screenshot({ path: path.join(shots, `k${ch.chapter}-${m.id}-sieg.png`) });
       const ok = /ERFÜLLT|ABGESCHLOSSEN/.test(win) && sh[0] <= sh[1];
       if (!ok) fails++;
-      console.log(`${ok ? 'PASS' : 'FAIL'} ${m.id} ${m.layers}E ${win} | Höhe ${sh.join('/')}`);
+      console.log(`${ok ? 'PASS' : 'FAIL'} ${m.id} ${m.layers}E ${win}${xp ? ' ' + xp : ''} | Höhe ${sh.join('/')}`);
       if (await pg.$('#storyBack')) {
         await pg.click('#storyBack');
         if (m.decision) { // Entscheidung: erste Möglichkeit wählen, dann zur Übersicht
@@ -86,7 +88,7 @@ function repairSolution(m) {
         await pg.waitForSelector('.story-chapter');
       } else break;
     }
-    const same = saveBefore === await pg.evaluate(() => localStorage.getItem('hydra-logic-v2-save'));
+    const same = JSON.stringify(JSON.parse(saveBefore).levels) === await pg.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('hydra-logic-v2-save')).levels));
     if (!same || errs.length) fails++;
     console.log(`Spielstand der Einsätze unverändert: ${same}; Konsolenfehler: ${errs.length ? errs.join(' | ') : 'keine'}`);
     await ctx.close();

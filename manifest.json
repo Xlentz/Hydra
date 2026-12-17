@@ -1,7 +1,7 @@
 {
-  "name": "Hydra-Logic V2.35.1",
+  "name": "Hydra-Logic V2.36.0",
   "short_name": "Hydra-Logic",
-  "description": "Hydra-Logic V2.35.1 – 256 Level, begrenztes Level-Inventar, Splitter, Portale, Kreuzungen, Messpunkte, Ventile und intelligente Rohrplatzierung",
+  "description": "Hydra-Logic V2.36.0 – 256 Level, begrenztes Level-Inventar, Splitter, Portale, Kreuzungen, Messpunkte, Ventile und intelligente Rohrplatzierung",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -1,7 +1,7 @@
 // Lösungszähler für Ebenen-Level (Prototyp, seit V2.25.0 Schachtregel A): Gerade, Bogen, Schacht. Hilfswerkzeug, nicht Teil des Builds.
 // Ein Schacht belegt dasselbe Feld auf zwei benachbarten Ebenen. Jedes Ende hat einen eigenen, drehbaren Anschluss:
 // Der Strom tritt durch den Anschluss des einen Endes ein und verlässt das andere Ende in jede der vier Richtungen. Jede Quelle hat genau eine Senke. Gezählt werden alle Bretter, nicht nur solche mit
-// vollem Inventar. Aufruf: node tools/layersolve.cjs  → Lösungsanzahl je Prototyp-Level (aus src/app.js, PROTO_LAYERS).
+// vollem Inventar. Aufruf: node tools/layersolve.cjs  → Lösungsanzahl je Prototyp-Level (tools/layers-proto.cjs).
 const fs = require('fs'), path = require('path');
 const D = [[0,-1],[1,0],[0,1],[-1,0]];
 function solve(L, cap = 50) {
@@ -69,11 +69,7 @@ function toPlacements(L, sol, portsFor) {
   return m;
 }
 module.exports = { solve, toPlacements };
-// PROTO_LAYERS aus src/app.js lesen (zwischen „const PROTO_C=“ und „let layerZ“).
-function protoLevels() {
-  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'app.js'), 'utf8');
-  const a = src.indexOf('const PROTO_C='), b = src.indexOf('let layerZ');
-  return new Function(src.slice(a, b) + '\nreturn PROTO_LAYERS;')();
-}
+// Übungslevel des früheren Ebenen-Prototyps (seit V2.36.0 in tools/layers-proto.cjs statt in src/app.js).
+function protoLevels() { return require('./layers-proto.cjs').PROTO_LAYERS; }
 module.exports.protoLevels = protoLevels;
 if (require.main === module) protoLevels().forEach((l, i) => console.log(`Ebenen ${i + 1} „${l.title}“: ${solve({ ...l, inventory: { straight: 0, elbow: 0, shaft: 0, ...l.inventory } }).count} Lösung(en)`));

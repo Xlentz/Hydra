@@ -14,7 +14,7 @@ Methode: Derselbe Löser misst den Suchaufwand der 151 Einsätze ohne Portale (a
 | Kapitel | Missionen nach Stufe der Einsätze | schwerste Mission |
 |---|---|---|
 | 1 Der Sockel | 4 × Einfach, 4 × Mittel | S6 (Mittel) |
-| 2 Hochhausviertel | 2 × Mittel, 3 × Schwer, **3 × Experte** | H5 (1,1 Mio) |
+| 2 Hochhausviertel | 2 × Mittel, 3 × Schwer, **3 × Experte** (seit V2.36.0: 2 × Mittel, 6 × Schwer) | H5 (1,1 Mio; seit V2.36.0 H8 mit 485 T) |
 | 3 Die Galerie | 1 × Mittel, 6 × Schwer | G7 (Schwer) |
 | 4 Brückenbezirk | 8 × Schwer (+ Werkstatt) | B5 (Schwer) |
 | 5 Turmkrone | 1 × Mittel, 3 × Schwer, 3 × Experte | K6 (1,7 Mio) |
@@ -64,7 +64,7 @@ Aufgabe, Auto), zusammen etwa 2.800 Aktionen.
   Spielstand mitzuschreiben.
 
 ## 6. Empfehlungen
-1. Kapitel 2 entschärfen: H4, H5, H8 auf Schwer-Niveau (etwa 200–400 T), damit die Kurve über Kapitel 2–4
-   gleichmäßig steigt.
+1. ~~Kapitel 2 entschärfen~~ – erledigt in V2.36.0: H4 206 T, H5 259 T, H8 485 T (alle Schwer); Kapitel 2 jetzt
+   2 × Mittel, 6 × Schwer.
 2. Mehr Abwechslung bei den Brettgrößen in künftigen Akten (4 × 4 bis 6 × 6 gemischt, gelegentlich 6 × 7).
 3. Ob das Finale über Experte liegen soll („Hyper“), ist eine Entscheidung; derzeit liegt es im Experte-Bereich.

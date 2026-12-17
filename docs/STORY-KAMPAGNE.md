@@ -104,8 +104,8 @@ getrenntem Fortschritt.
 - V2.31.0: Kapitel 6 „Rechenzentrum“ (Finale, Stufe „Hyper“: 4 × 4 bis 5 × 5, zwei bis vier Etagen, bis zu drei
   Farben, alle Mechaniken; keine Werkstatt). Damit ist der Kapitelplan vollständig als Prototyp spielbar
   (6 Kapitel, 40 Missionen, 5 Werkstatt-Aufgaben).
-  Offen (Entscheidung Projektinhaber): Einbindung in die App (Story-Eintrag auf dem Startbildschirm, Fortschritt im
-  Spielstand mit Migration, XP), Hyper-Missionen zusätzlich als Stufe in der Missionsübersicht, Abschnitt 6.
+  Einbindung in die App: umgesetzt in V2.36.0. Offen: Hyper-Missionen zusätzlich als Stufe in der Missionsübersicht
+  (Abschnitt 6, Frage 5).
 - V2.32.0: Kapitel 4–6 aufgefüllt (Brückenbezirk +3, Turmkrone +1, Rechenzentrum +2; jeweils vor der Abschlussmission
   des Kapitels): 46 Missionen und 5 Werkstatt-Aufgaben. Quellen der Kapitel 2–6 jetzt im Repository
   (`tools/story-src/`, Erzeugung mit `tools/storybuild.cjs`).
@@ -114,3 +114,4 @@ getrenntem Fortschritt.
   Hydra-Werk und Direktor Vell, Logbuch mit vier versteckten Einträgen.
 - V2.34.0: Einstieg in die Etagen (Erklärung „Neu: Etagen“, leuchtende Etagen-Tasten bis zum ersten Wechsel), Schwierigkeit geglättet: S7, S8 (jetzt 2 statt 3 Etagen), H6, H8, K2 ersetzt (Spieltest 16.12.2026).
 - V2.35.0: Schwierigkeit der Kapitel 3–6 geglättet: G6, G7, B8, K4, K7, K5, K6, X4, X8, X5 ersetzt (je Kapitel ansteigend, Obergrenze wächst von Kapitel zu Kapitel).
+- V2.36.0: Story in die App eingebunden (Startbildschirm, Spielstand, XP); Kapitel 2 entschärft (H4, H5, H8).

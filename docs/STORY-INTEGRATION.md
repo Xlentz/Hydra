@@ -1,6 +1,7 @@
-# Story in die App einbinden – Umsetzungsplan (Entwurf, 16.12.2026)
+# Story in die App einbinden – Umsetzungsplan (16.12.2026, umgesetzt in V2.36.0)
 
-Entscheidungsvorlage zu Frage 6 in `docs/STORY-KAMPAGNE.md`. **Noch nicht umgesetzt.** Heute ist die Story ein
+Entscheidungsvorlage zu Frage 6 in `docs/STORY-KAMPAGNE.md`. **Umgesetzt in V2.36.0** (Abweichung: die Rang-Karte
+erscheint erst ab den ersten XP, damit der Startbildschirm für neue Spieler mit Einführungstext ohne Scrollen passt). Heute ist die Story ein
 versteckter Prototyp (`index.html?story`) mit eigenem Fortschritt unter `hydra-logic-story-proto`; der Spielstand
 der Missionen bleibt unberührt.
 
