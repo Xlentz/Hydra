@@ -1,0 +1,37 @@
+// V2.37.0: Prototyp „Störfall“ (Akt II) – Daten, Startbrett, eindeutige Reparatur, kleinste Zahl an Eingriffen.
+const assert = require('assert'), fs = require('fs'), path = require('path');
+global.window = global; require('../src/engine.js'); const E = window.HydraEngine;
+const { solve, toPlacements } = require('../tools/layersolve.cjs');
+const { sig, minChanges } = require('../tools/faultgen.cjs');
+const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
+const proto = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'levels', 'proto-stoerfall.json'), 'utf8'));
+assert.ok(proto.missions.length >= 3, 'mindestens drei Störfälle');
+const ids = new Set();
+for (const m of proto.missions) {
+  const tag = `Störfall ${m.id}`; assert.ok(!ids.has(m.id), `${tag}: id eindeutig`); ids.add(m.id);
+  assert.ok(m.title && m.description && m.before && m.before.text && m.after && m.after.text, `${tag}: Texte vollständig`);
+  assert.ok(m.hints.length === 3 && m.hints.every(h => !/\d/.test(h)), `${tag}: drei Hinweise ohne Ziffern`);
+  assert.ok(['bruch', 'abnehmer'].includes(m.fault.type) && m.fault.minChanges >= 2, `${tag}: Art und Ziel des Störfalls`);
+  if (m.fault.type === 'bruch') assert.strictEqual(m.walls.filter(w => w.crack).length, 1, `${tag}: genau eine Bruchstelle`);
+  else assert.strictEqual(m.targets.filter(t => t.isNew).length, 1, `${tag}: genau ein neuer Abnehmer`);
+  const K = o => (o.z * m.rows + o.y) * m.cols + o.x;
+  const blocked = new Set([...m.walls, ...m.sources, ...m.targets].map(K));
+  const start = new Map(m.prebuilt.map(o => [K(o), o.type === 'shaft' ? { type: 'shaft', rotation: o.rotation, link: K(o.link) } : { type: o.type, rotation: o.rotation }]));
+  assert.ok([...start.keys()].every(k => !blocked.has(k)), `${tag}: altes Netz liegt nur auf freien Feldern`);
+  const L = { ...m, inventory: Object.fromEntries(TYPES.map(t => [t, m.inventory[t] || 0])) };
+  // Startbrett passt ins Inventar, ist ein gültiges Brett, löst die Mission aber noch nicht
+  const used = Object.fromEntries(TYPES.map(t => [t, 0])); for (const p of start.values()) used[p.type] += p.type === 'shaft' ? 0.5 : 1;
+  assert.ok(TYPES.every(t => used[t] <= L.inventory[t]), `${tag}: Startbrett im Inventar`);
+  const r0 = E.simulateLayers(L, start); assert.ok(!r0.ok && !r0.errors.length, `${tag}: Startbrett gültig, aber ohne Durchfluss`);
+  // genau eine Reparatur; Ziel = kleinste Zahl an Eingriffen; mit den liegen gelassenen Teilen fließt der Strom
+  const r = solve(L, 3); assert.strictEqual(r.count, 1, `${tag}: genau eine Lösung`);
+  const S2 = toPlacements(L, r.sols[0], E.portsFor);
+  assert.strictEqual(minChanges(start, S2, L.inventory), m.fault.minChanges, `${tag}: Ziel = kleinste Zahl an Eingriffen`);
+  const fin = new Map(S2); for (const [k, p] of start) if (!S2.has(k)) fin.set(k, p);
+  const over = TYPES.some(t => { let n = 0; for (const p of fin.values()) if (p.type === t) n += p.type === 'shaft' ? 0.5 : 1; return n > L.inventory[t]; });
+  if (!over) assert.ok(E.simulateLayers(L, fin).ok, `${tag}: Reparatur mit liegen gelassenen Teilen fließt`);
+  // Gerade um 180° gedreht zählt nicht als Eingriff
+  assert.strictEqual(sig({ type: 'straight', rotation: 0 }), sig({ type: 'straight', rotation: 2 }));
+  assert.notStrictEqual(sig({ type: 'straight', rotation: 1 }), sig({ type: 'splitter', rotation: 1 }), 'Splitter und Gerade unterscheidbar');
+}
+console.log(`PASS V2.37.0: ${proto.missions.length} Störfälle mit gültigem Startbrett, eindeutiger Reparatur und kleinster Eingriffzahl.`);

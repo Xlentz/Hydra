@@ -1,5 +1,5 @@
 // Erzeugt aus den Quelldateien alle abgeleiteten Dateien.
-// Quellen: index.html, styles.css, src/engine.js, src/app.js, levels/pack-*.json, levels/tiers.json, levels/story-*.json.
+// Quellen: index.html, styles.css, src/engine.js, src/app.js, levels/pack-*.json, levels/tiers.json, levels/story-*.json, levels/proto-stoerfall.json.
 // Abgeleitet: src/levels.js (Level-Bundle), src/build-info.js und version.json (Build-Kennung) sowie die Standalone-HTML.
 //   node tools/build.cjs          -> schreibt Standalone-HTML und Level-JSONs
 //   node tools/build.cjs --check  -> bricht mit Fehler ab, wenn abgeleitete Dateien veraltet sind
@@ -45,8 +45,14 @@ story.forEach((c, i) => {
     if (m.logbook) { const g = m.logbook; if (!g.id || logIds.has(g.id) || !g.title || !g.from || !g.text || !(m.walls || []).some(w => w.x === g.x && w.y === g.y && w.z === g.z)) throw new Error(`Story ${storyFiles[i]}, ${m.id}: logbook braucht eindeutige id, title, from, text und eine Wand der Mission als Ort.`); logIds.add(g.id); }
     if (m.decision) { const d = m.decision; if (!d.id || !d.title || !d.text || !d.after || !Array.isArray(d.options) || d.options.length !== 2 || d.options.some(o => !o.id || !o.label || !o.result)) throw new Error(`Story ${storyFiles[i]}, ${m.id}: decision braucht id, title, text, after und genau zwei Möglichkeiten mit id, label, result.`); } }
 });
+// --- Prototyp Störfall (seit V2.37.0): levels/proto-stoerfall.json -> root.HydraFaultProto (nur über ?stoerfall erreichbar)
+const faultProto = fs.existsSync(path.join(root, 'levels', 'proto-stoerfall.json')) ? JSON.parse(read('levels/proto-stoerfall.json')) : { missions: [] };
+for (const m of faultProto.missions) {
+  if (!m.id || !m.title || !m.before || !m.after || !Array.isArray(m.hints) || m.hints.length !== 3 || !Array.isArray(m.prebuilt) || !m.prebuilt.length || !m.fault || !(m.fault.minChanges >= 1))
+    throw new Error(`Störfall ${m.id}: title, before, after, drei Hinweise, prebuilt und fault.minChanges sind Pflicht.`);
+}
 const tiersOut = { openAfter: tierData.openAfter, tiers: tierData.tiers.map(({ key, title, xp, ids }) => ({ key, title, xp, ids })) };
-const levelsJs = '(function(root){\n"use strict";\n// GENERIERT aus levels/*.json durch tools/build.cjs – nicht von Hand bearbeiten.\nconst levels = [\n' + allLevels.map(l => JSON.stringify(l)).join(',\n') + '\n];\nroot.HydraLevels = Object.freeze(levels);\nroot.HydraChapters = Object.freeze(' + JSON.stringify(chapters) + ');\nroot.HydraTiers = Object.freeze(' + JSON.stringify(tiersOut) + ');\nroot.HydraStory = Object.freeze(' + JSON.stringify(story) + ');\n})(typeof window !== "undefined" ? window : globalThis);\n';
+const levelsJs = '(function(root){\n"use strict";\n// GENERIERT aus levels/*.json durch tools/build.cjs – nicht von Hand bearbeiten.\nconst levels = [\n' + allLevels.map(l => JSON.stringify(l)).join(',\n') + '\n];\nroot.HydraLevels = Object.freeze(levels);\nroot.HydraChapters = Object.freeze(' + JSON.stringify(chapters) + ');\nroot.HydraTiers = Object.freeze(' + JSON.stringify(tiersOut) + ');\nroot.HydraStory = Object.freeze(' + JSON.stringify(story) + ');\nroot.HydraFaultProto = Object.freeze(' + JSON.stringify(faultProto) + ');\n})(typeof window !== "undefined" ? window : globalThis);\n';
 const levelsSource = levelsJs;
 // --- Build-Kennung: Hash über alle ausgelieferten Quellen. Jede Änderung ergibt eine neue Kennung,
 // an der die installierte App erkennt, dass sie neu laden muss (version.json vs. src/build-info.js).

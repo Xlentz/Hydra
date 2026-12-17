@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.36.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.37.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -296,6 +296,25 @@ with sync_playwright() as p:
     # V2.36.0: Prototyp-Link ?ebenen entfällt (Inhalte deckt Story-Kapitel 1 ab) – Aufruf führt ohne Fehler zum Start
     pg.goto(URL+'?ebenen=1');pg.wait_for_selector('.home-screen')
     check('?ebenen: kein Prototyp mehr, Startbildschirm ohne Fehler',not pg.query_selector('#layerTabs') and not errs,errs)
+    # V2.37.0: Prototyp Störfall (?stoerfall) – Übersicht, Startbrett mit altem Netz, Bruchstelle, Eingriffszähler, kein Spielstand
+    before=pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")
+    pg.goto(URL+'?stoerfall');pg.wait_for_selector('[data-fault]')
+    check('?stoerfall: Übersicht mit 5 Störfällen',pg.eval_on_selector_all('[data-fault]','e=>e.length')==5 and 'Tiefenalarm' in pg.inner_text('.ps-head'))
+    pg.click('[data-fault="0"]');pg.wait_for_selector('#modalBackdrop.show')
+    check('Störfall: Funkspruch erklärt Eingriffe und Ziel','Ziel: höchstens 2' in pg.inner_text('#modalExtra'),pg.inner_text('#modalExtra'))
+    pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200)
+    st=pg.evaluate("[document.querySelector('#faultCount').textContent,document.querySelectorAll('.cell.wall.crack').length,[...document.querySelectorAll('[data-cell]')].filter(b=>/Grad/.test(b.getAttribute('aria-label'))).length,document.documentElement.scrollHeight,innerHeight]")
+    check('Störfall: Startbrett mit altem Netz, Bruchstelle, Zähler 0/2, kein Scrollen',st[0]=='0/2' and st[1]==1 and st[2]>=5 and st[3]<=st[4],st)
+    cell=pg.evaluate("[...document.querySelectorAll('[data-cell]')].find(b=>/Grad/.test(b.getAttribute('aria-label'))).dataset.cell")
+    pg.click(f'[data-cell="{cell}"]');pg.wait_for_timeout(100)
+    c1=pg.inner_text('#faultCount')
+    pg.click('#resetBtn');pg.wait_for_timeout(150)
+    if pg.is_visible('#modalBackdrop.show'):
+        pg.click('#modalActions .primary');pg.wait_for_timeout(150)
+    c2=pg.inner_text('#faultCount')
+    check('Störfall: Drehen zählt als Eingriff, Neustart stellt das alte Netz wieder her',c1=='1/2' and c2=='0/2' and pg.evaluate("document.querySelectorAll('.cell.wall.crack').length")==1,[c1,c2])
+    pg.click('#exitGame');pg.wait_for_selector('[data-fault]')
+    check('Störfall: Zurück führt zur Übersicht, Spielstand unverändert, keine Fehler',pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")==before and not errs,errs)
     # V2.36.0: Story im Spielstand – Startbildschirm-Karte, Übernahme des Prototyp-Fortschritts, XP
     pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:700,levels:{1:{completed:true,stars:3,bestPieces:3}},settings:{}}));localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:{S1:3,S2:2,XX:3},hint:{layers:1}}))")
     pg.goto(URL);pg.wait_for_selector('.hs-story')

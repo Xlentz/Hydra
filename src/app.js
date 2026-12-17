@@ -102,10 +102,12 @@ function render(){
  else if(view==="settings")root.innerHTML=settingsHTML();
  else if(view==="handbook")root.innerHTML=handbookHTML();
  else if(view==="story")root.innerHTML=storyHTML();
+ else if(view==="fault")root.innerHTML=faultHTML();
  bindCommon();
  if(view==="game"){bindGame();fitBoard();}
  if(view==="settings")bindSettings();
  if(view==="story")bindStory();
+ if(view==="fault")bindFault();
 }
 // Startbildschirm im Stil „Technische Leitwarte“ (V2.17.0): nächste Mission, Systemstatus je Stufe, Rang.
 // Handbuch (V2.23.0): alle Bauteile, Felder und Regeln an einer Stelle. Dieselben Einträge erscheinen als Kurzerklärung,
@@ -126,6 +128,7 @@ const HB_ICON={
  controls:`<svg viewBox="0 0 48 48" fill="none" stroke="#d7e8f7" stroke-width="3" stroke-linecap="round"><rect x="8" y="8" width="32" height="32" rx="7"/><path d="M30 18a8 8 0 1 0 2 8M32 12v6h-6"/></svg>`,
  layers:`<svg viewBox="0 0 48 48" fill="none" stroke-linejoin="round"><path d="M24 30L44 38L24 46L4 38Z" fill="#0d1e33" stroke="#3b6d96" stroke-width="2"/><path d="M24 17L44 25L24 33L4 25Z" fill="#0d1e33" stroke="#3b6d96" stroke-width="2"/><path d="M24 3L44 11L24 19L4 11Z" fill="#0d1e33" stroke="${HB_C}" stroke-width="2.5"/></svg>`,
  shaft:`<svg viewBox="0 0 48 48" fill="none"><path d="M24 24H46" stroke="#04101e" stroke-width="13"/><path d="M24 24H46" stroke="${HB_C}" stroke-width="7"/><circle cx="20" cy="24" r="14" fill="#06101f" stroke="${HB_C}" stroke-width="4"/><path d="M20 14l7 9H13z" fill="${HB_C}"/><text x="20" y="35" text-anchor="middle" font-size="9" font-weight="900" fill="${HB_C}">E2</text></svg>`,
+ fault:`<svg viewBox="0 0 48 48" fill="none"><rect x="4" y="4" width="40" height="40" rx="6" fill="#33465f" stroke="#ff7a59" stroke-width="2"/><path d="M27 4L20 18L28 24L18 44" stroke="#ff7a59" stroke-width="3" stroke-linejoin="round"/></svg>`,
  stars:`<svg viewBox="0 0 48 48"><path d="M24 5l5.6 11.8 12.9 1.7-9.5 9 2.4 12.8L24 34l-11.4 6.3 2.4-12.8-9.5-9 12.9-1.7z" fill="#ffbd59"/></svg>`
 };
 const HB=[
@@ -183,7 +186,7 @@ function homeHTML(){
   <span class="hs-bar rank"><i style="width:${rk.pct}%"></i></span><small>${esc(rk.label)}</small>
  </button>`:""}
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.36.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.37.0</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -231,7 +234,7 @@ const ICON={
 };
 function starsHTML(n){return [0,1,2].map(i=>`<span class="gs-star ${i<n?"on":""}">${ICON.star}</span>`).join("")}
 function objectiveChipsHTML(l){
- return l.sources.map(s=>`<div class="gs-chip" style="--pair:${s.color}" title="Quelle ${esc(s.id)} → alle Senken ${esc(s.id)}"><span class="dot"></span><span>${esc(s.id)} → ${esc(s.id)}</span></div>`).join("");
+ return (l.fault?`<div class="gs-chip fault-chip" id="faultChip" title="Eingriffe / Ziel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3L9 11L15 14L9 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span id="faultCount">${faultChanges()}/${l.fault.minChanges}</span></div>`:"")+l.sources.map(s=>`<div class="gs-chip" style="--pair:${s.color}" title="Quelle ${esc(s.id)} → alle Senken ${esc(s.id)}"><span class="dot"></span><span>${esc(s.id)} → ${esc(s.id)}</span></div>`).join("");
 }
 function hintCountLabel(){const n=(currentLevel.hints||[]).length;return `${hintsUsed?Math.min(hintIndex+1,n):0}/${n}`}
 function gameHTML(){
@@ -239,7 +242,7 @@ function gameHTML(){
  const toolCount=Object.keys(Engine.PIECES).filter(type=>(l.inventory[type]||0)>0).length; // ab 4 Bauteilarten wird die Leiste enger (V2.20.0)
  const tools=Object.entries(Engine.PIECES).filter(([type])=>(l.inventory[type]||0)>0).map(([type,pc])=>`<button class="piece-btn ${selectedType===type?"active":""}" data-piece="${type}" ${inventoryRemaining(type)===0?"disabled":""}><span class="piece-preview">${pieceIcon(type)}</span><span class="gs-tile-label">${toolLabel(type)} <b data-count="${type}">${countText(type)}</b></span></button>`).join("");
  return `<section class="game-screen gs">
- <header class="gs-head"><button class="gs-icon-btn" id="exitGame" aria-label="Zurück zur Missionsübersicht">${ICON.back}</button><div class="gs-title"><div class="gs-kicker">${l.story?esc(l.storyLabel):`${esc(levelLabel(l.id).toUpperCase())} · ${esc(l.sector.toUpperCase())}`}</div><h2${l.title.length>20?' class="long"':""} title="${esc(l.title)}">${esc(l.title)}</h2></div><div class="gs-side"><div class="gs-xp">${saveData.xp.toLocaleString("de-DE")} XP</div><span class="gs-stars" aria-label="${p.stars} von 3 Sternen">${starsHTML(p.stars)}</span></div></header>
+ <header class="gs-head"><button class="gs-icon-btn" id="exitGame" aria-label="Zurück zur Missionsübersicht">${ICON.back}</button><div class="gs-title"><div class="gs-kicker">${l.storyLabel?esc(l.storyLabel):`${esc(levelLabel(l.id).toUpperCase())} · ${esc(l.sector.toUpperCase())}`}</div><h2${l.title.length>20?' class="long"':""} title="${esc(l.title)}">${esc(l.title)}</h2></div><div class="gs-side"><div class="gs-xp">${saveData.xp.toLocaleString("de-DE")} XP</div><span class="gs-stars" aria-label="${p.stars} von 3 Sternen">${starsHTML(p.stars)}</span></div></header>
  <div class="gs-card gs-bar">
   <div class="gs-row"><div class="gs-chips">${objectiveChipsHTML(l)}</div><button id="autoConnectBtn" class="gs-pill auto-connect ${auto?"on":""}" aria-pressed="${auto}">Auto ${auto?"an":"aus"}</button><button id="infoBtn" class="gs-pill gs-info" aria-expanded="false" aria-controls="gameDesc" aria-label="Aufgabe anzeigen">${ICON.info}</button></div>
   <div class="gs-desc" id="gameDesc" hidden><p>${esc(l.description)}</p></div>
@@ -424,7 +427,7 @@ function lyTips(res){const tips=new Map();if(!res)return tips;
 function toolLabel(type){return LY()&&type==="portal"?"Schacht":Engine.PIECES[type].label}
 function countText(type){const inv=currentLevel.inventory[type]||0,left=inventoryRemaining(type);return LY()&&type==="portal"?`${left/2}/${inv/2}`:`${left}/${inv}`}
 // Fest eingebaute Teile (Werkstatt-Reparatur): gesperrt gegen Entfernen, drehbar; zählen nicht zum Inventar.
-function lyInitPlacements(){const m=new Map();for(const f of currentLevel.fixed||[])m.set(lyIdx(f.x,f.y,f.z),f.type==="shaft"?{type:"portal",rotation:f.rotation||0,link:lyIdx(f.link.x,f.link.y,f.link.z),locked:true}:{type:f.type,rotation:f.rotation||0,locked:true});return m}
+function lyInitPlacements(){const m=new Map();for(const f of currentLevel.prebuilt||[])m.set(lyIdx(f.x,f.y,f.z),f.type==="shaft"?{type:"portal",rotation:f.rotation||0,link:lyIdx(f.link.x,f.link.y,f.link.z)}:{type:f.type,rotation:f.rotation||0});for(const f of currentLevel.fixed||[])m.set(lyIdx(f.x,f.y,f.z),f.type==="shaft"?{type:"portal",rotation:f.rotation||0,link:lyIdx(f.link.x,f.link.y,f.link.z),locked:true}:{type:f.type,rotation:f.rotation||0,locked:true});return m}
 function startLayered(level){currentLevel=level;
  placements=lyInitPlacements();history=[];selectedCell=null;selectedType=level.inventory.straight?"straight":level.inventory.elbow?"elbow":"portal";rotation=0;lastResult=null;flowing=false;hintIndex=0;hintsUsed=0;failedTests=0;layerZ=0;isoView=false;lyErr=null;show("game")}
 
@@ -449,11 +452,12 @@ function lyBoardHTML(){const l=currentLevel,res=lastResult||lyPre,tips=lyTips(ly
  for(let y=0;y<l.rows;y++)for(let x=0;x<l.cols;x++){const i=lyIdx(x,y,layerZ),f=lyFixed(i),e=f==="source"?l.sources.find(o=>o.x===x&&o.y===y&&o.z===layerZ):f==="target"?l.targets.find(o=>o.x===x&&o.y===y&&o.z===layerZ):null,p=placements.get(i),seg=p?lySeg(i,res):null;
   const state=seg?(lastResult?(lastResult.ok?"flow":seg.routeOk?"flow":"pre"):"pre"):"";
   const notch=f==="wall"&&l.logbook&&l.logbook.x===x&&l.logbook.y===y&&l.logbook.z===layerZ;
-  const cls="cell"+(f==="wall"?" wall":"")+(notch?" notch":"")+(f==="valve"?" valve":"")+(lyAt(l.checkpoints,i)?" checkpoint":"")+(f==="source"?" source":"")+(f==="target"?" target":"")+(selectedCell===i?" selected":"")+(seg?" flowed":"")+(lyErr===i?" ly-err":"");
+  const crack=f==="wall"&&(l.walls||[]).some(w=>w.crack&&w.x===x&&w.y===y&&w.z===layerZ),isNew=f==="target"&&e&&e.isNew;
+  const cls="cell"+(f==="wall"?" wall":"")+(crack?" crack":"")+(isNew?" new-target":"")+(notch?" notch":"")+(f==="valve"?" valve":"")+(lyAt(l.checkpoints,i)?" checkpoint":"")+(f==="source"?" source":"")+(f==="target"?" target":"")+(selectedCell===i?" selected":"")+(seg?" flowed":"")+(lyErr===i?" ly-err":"");
   const vv=f==="valve"?lyAt(l.valves,i):null,cpp=lyAt(l.checkpoints,i);
-  let content=f==="source"?endpointHTML(e,true):f==="target"?endpointHTML(e,false):f==="wall"?WALL_SVG:vv?valveHTML(vv,true):p?(p.type==="portal"?lyShaftSVG(i,p,seg&&seg.color,state):p.type==="cross"?lyCrossSVG(i,res):lyPipeSVG(p,seg&&seg.color,state)):tips.has(i)?tipHTML(tips.get(i)):'<span class="cell-dot" aria-hidden="true"></span>';
+  let content=f==="source"?endpointHTML(e,true):f==="target"?endpointHTML(e,false):f==="wall"?(crack?CRACK_SVG:WALL_SVG):vv?valveHTML(vv,true):p?(p.type==="portal"?lyShaftSVG(i,p,seg&&seg.color,state):p.type==="cross"?lyCrossSVG(i,res):lyPipeSVG(p,seg&&seg.color,state)):tips.has(i)?tipHTML(tips.get(i)):'<span class="cell-dot" aria-hidden="true"></span>';
   if(cpp)content=lyCheckpointHTML(cpp)+content;
-  const aria=(vv?`Ventil ${vv.id}, Durchfluss nach ${DIR_WORD[vv.dir]}`:"")+(cpp?`Messpunkt ${cpp.id}, `:"")+(vv?"":e?(f==="source"?`Quelle ${e.id}, Richtung ${dirLabel(e.out)}`:`Senke ${e.id}, Eingang ${dirLabel(e.entry)}`):f==="wall"?"Hindernis":p?(p.type==="portal"?`Schachtende, Anschluss nach ${DIR_WORD[lyPort(p)]}, führt zu Ebene ${lyZ(p.link)+1}`:(p.type==="cross"?"Kreuzung":`${Engine.PIECES[p.type].label}, ${p.rotation*90} Grad`)):tips.has(i)?`Freies Feld, hier fließt Strom nach ${DIR_WORD[tips.get(i).dir]} weiter`:"Freies Feld");
+  const aria=(vv?`Ventil ${vv.id}, Durchfluss nach ${DIR_WORD[vv.dir]}`:"")+(cpp?`Messpunkt ${cpp.id}, `:"")+(vv?"":e?(f==="source"?`Quelle ${e.id}, Richtung ${dirLabel(e.out)}`:`${isNew?"Neue ":""}Senke ${e.id}, Eingang ${dirLabel(e.entry)}`):f==="wall"?(crack?"Bruchstelle, verschüttet":"Hindernis"):p?(p.type==="portal"?`Schachtende, Anschluss nach ${DIR_WORD[lyPort(p)]}, führt zu Ebene ${lyZ(p.link)+1}`:(p.type==="cross"?"Kreuzung":`${Engine.PIECES[p.type].label}, ${p.rotation*90} Grad`)):tips.has(i)?`Freies Feld, hier fließt Strom nach ${DIR_WORD[tips.get(i).dir]} weiter`:"Freies Feld");
   html+=`<button class="${cls}" data-cell="${i}"${e?` style="--endpoint:${e.color}"`:""} aria-label="${aria}">${content}</button>`}
  return html}
 function isoHTML(){const l=currentLevel,L=l.layers,res=lastResult||lyPre,n=l.cols+l.rows,W=340,w=Math.min(68,318*4/(n*(1+.8*(L-1)))),h=w/2,T=Math.max(5,w*.14),H=.8*n*h/2,ox=(W+10-n*w/2)/2+l.rows*w/2,oy=14,total=Math.ceil(n*h/2+(L-1)*H+oy+T+18);
@@ -519,11 +523,37 @@ function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get
  done(selectedType==="splitter"?"Splitter eingesetzt.":selectedType==="cross"?"Kreuzung eingesetzt.":"Rohr eingesetzt.",r!==rotation||tip&&saveData.settings.autoConnect?"Am Leitungsende ausgerichtet. Antippen dreht das Rohr.":"Antippen dreht das Rohr.")}
 function runFlowLayers(){const l=currentLevel;lastResult=lySim();tactile(lastResult.ok?"success":"error");flowing=lastResult.ok;lyErr=null;
  isoView=true;refreshGame();clearTimeout(runFlowLayers.t);const ms=saveData.settings.reducedMotion?0:1300;
- if(lastResult.ok){setFeedback("Energiefluss stabil.","Alle Leitungen erreichen ihre Senke – über alle Ebenen.");runFlowLayers.t=setTimeout(storyWin,ms+300)}
+ if(lastResult.ok){setFeedback("Energiefluss stabil.","Alle Leitungen erreichen ihre Senke – über alle Ebenen.");runFlowLayers.t=setTimeout(()=>{if(currentLevel.faultProto)faultWin();else storyWin()},ms+300)}
  else{failedTests++;const bad=lastResult.routes.find(r=>!r.ok);let reason=bad?bad.reason:(lastResult.errors[0]||"Prüfe die Anschlüsse."),z=layerZ;
   if(bad){if(bad.errAt!=null){lyErr=bad.errAt;z=lyZ(bad.errAt)}else{const s=bad.path[bad.path.length-1];z=s.z}}
   setFeedback("Kein gültiger Durchfluss.",`Ebene ${z+1}: ${reason}`);runFlowLayers.t=setTimeout(()=>{if(!isoView||view!=="game"||!LY())return;layerZ=z;isoView=false;lastResult=null;refreshGame()},ms+700)}
  refreshFlowState()}
+// ===== Prototyp „Störfall“ (Akt II „Tiefenalarm“, seit V2.37.0) =====
+// Nur über ?stoerfall erreichbar, ohne Spielstand (Fortschritt nur bis zum Neuladen). Daten: levels/proto-stoerfall.json
+// (aus tools/story-src/stoerfall-proto.json mit tools/storybuild.cjs und tools/faultgen.cjs). Das Brett startet mit dem
+// alten Netz (prebuilt, frei veränderbar, zählt zum Inventar). Eingriff = Feld, das anders aussieht als zu Beginn
+// (Gerade um 180° gedreht und Kreuzung zählen nicht). Sterne: Hinweis −1, mehr als 3 Fehlversuche −1, Ziel überschritten −1.
+const FaultProto=((window.HydraFaultProto||{}).missions)||[];
+// Handbuch-Eintrag erst mit Akt II im allgemeinen Handbuch; bis dahin auf der Prototyp-Übersicht
+const FAULT_HB={k:"fault",t:"Störfall",x:"Das Brett startet mit einem alten Netz, das nicht mehr funktioniert: Ein Rohr ist gebrochen (rissiges Feld) oder ein neuer Abnehmer ist dazugekommen (pulsierende Senke). Die vorhandenen Teile darfst du drehen, entfernen und umsetzen. Jedes Feld, das am Ende anders aussieht als zu Beginn, ist ein Eingriff. Wer das Ziel überschreitet, verliert einen Stern."};let faultDone={},faultStart=null;
+const CRACK_SVG='<svg class="plate" viewBox="0 0 100 100" aria-hidden="true"><path d="M18 82L82 18M40 88L88 40M12 60L60 12" stroke="#4a6180" stroke-width="5" opacity=".4"/><path d="M58 4L42 34L60 50L38 74L48 96" fill="none" stroke="#ff7a59" stroke-width="6" stroke-linejoin="round"/><path d="M42 34L24 40M60 50L80 58" stroke="#ff7a59" stroke-width="3.5"/></svg>';
+function lySig(p){if(!p)return"";if(p.type==="straight")return"S"+p.rotation%2;if(p.type==="cross")return"X";if(p.type==="portal")return"H"+p.rotation+">"+p.link;return p.type+p.rotation}
+function faultChanges(){if(!faultStart||!currentLevel||!currentLevel.fault)return 0;let n=0;for(const k of new Set([...faultStart.keys(),...placements.keys()]))if(faultStart.get(k)!==lySig(placements.get(k)))n++;return n}
+function faultChipUpdate(){const c=$("#faultCount");if(!c||!currentLevel.fault)return;const n=faultChanges(),m=currentLevel.fault.minChanges;c.textContent=`${n}/${m}`;const chip=$("#faultChip");if(chip){chip.classList.toggle("over",n>m);chip.setAttribute("aria-label",`Eingriffe ${n}, Ziel höchstens ${m}`)}}
+function faultLevel(i){const m=FaultProto[i];
+ return {id:"F-"+m.id,faultProto:{i,id:m.id},fault:m.fault,prebuilt:m.prebuilt,storyLabel:`STÖRFALL · ${m.fault.type==="abnehmer"?"NEUER ABNEHMER":"ROHRBRUCH"} · ${i+1}/${FaultProto.length}`,layered:{cols:m.cols,rows:m.rows,layers:m.layers},title:m.title,description:m.description,hints:m.hints,sector:"Störfall",xp:0,
+  cols:m.cols,rows:m.rows,layers:m.layers,sources:m.sources,targets:m.targets,walls:m.walls,fixed:[],valves:m.valves||[],checkpoints:m.checkpoints||[],inventory:{straight:m.inventory.straight||0,elbow:m.inventory.elbow||0,splitter:m.inventory.splitter||0,cross:m.inventory.cross||0,portal:2*(m.inventory.shaft||0)}}}
+function startFault(i){const m=FaultProto[i];if(!m)return;startLayered(faultLevel(i));faultStart=new Map([...placements].map(([k,p])=>[k,lySig(p)]));faultChipUpdate();
+ openModal(m.title,m.before.text,'<button class="action-btn primary" data-modal-close>Reparatur beginnen</button>');$("#modalKicker").textContent="FUNKSPRUCH · "+m.before.from.toUpperCase();
+ $("#modalExtra").innerHTML=`<div class="story-teach"><b>Störfall: ${m.fault.type==="abnehmer"?"neuer Abnehmer":"Rohrbruch"}</b><p>${m.fault.type==="abnehmer"?"Die pulsierende Senke ist neu und muss mitversorgt werden.":"Das rissige Feld ist verschüttet, dort kann kein Rohr mehr liegen."} Das alte Netz liegt schon auf dem Brett. Jedes Feld, das du änderst, ist ein Eingriff – Ziel: höchstens ${m.fault.minChanges}.</p></div>`}
+function faultWin(){if(view!=="game"||!LY()||!currentLevel.faultProto)return;const {i,id}=currentLevel.faultProto,m=FaultProto[i],n=faultChanges(),goal=m.fault.minChanges;
+ const stars=Math.max(1,3-(hintsUsed?1:0)-(failedTests>3?1:0)-(n>goal?1:0));faultDone[id]=Math.max(faultDone[id]||0,stars);const nx=i+1<FaultProto.length?i+1:null;
+ openModal("STÖRFALL BEHOBEN",`${m.after.from}: ${m.after.text}`,`<button class="action-btn" id="faultBack">Zur Übersicht</button>${nx!==null?'<button class="action-btn primary" id="nextLevel">Nächster Störfall →</button>':""}`);
+ $("#modalKicker").textContent=currentLevel.storyLabel;$("#modalExtra").innerHTML=`<div class="story-stars" aria-label="${stars} von 3 Sternen">${starsHTML(stars)}</div><span class="fault-result${n>goal?" over":""}">Eingriffe: ${n} · Ziel: höchstens ${goal}${n<=goal?" ✓":" – ein Stern Abzug"}</span>`;
+ $("#faultBack").onclick=()=>{closeModal();show("fault")};const b=$("#nextLevel");if(b)b.onclick=()=>{closeModal();startFault(nx)}}
+function faultHTML(){const items=FaultProto.map((m,i)=>{const st=faultDone[m.id]||0;return `<button class="level-card story-card${st?" done":""}" data-fault="${i}" aria-label="Störfall ${esc(m.title)}"><span class="level-number">T${i+1}</span><span class="level-info"><strong>${esc(m.title)}</strong><small>${m.fault.type==="abnehmer"?"Neuer Abnehmer":"Rohrbruch"} · ${m.layers===1?"1 Etage":`${m.layers} Etagen`} · Ziel ${m.fault.minChanges} Eingriffe</small><span class="level-stars">${"★".repeat(st)}<i>${"★".repeat(3-st)}</i></span></span><span class="level-status ${st?"complete":""}">${st?"✓":"›"}</span></button>`}).join("");
+ return `<section class="page-screen ps">${pageHead("PROTOTYP · AKT II","Tiefenalarm")}<p class="ps-intro">Störfall: Das alte Netz liegt schon auf dem Brett, aber es funktioniert nicht mehr. Repariere es mit möglichst wenigen Eingriffen. Ergebnisse werden nicht gespeichert.</p><div class="gs-card hb-list">${hbItemHTML(FAULT_HB)}</div><div class="gs-card"><div class="level-list">${items}</div></div><div class="bottom-note">PROTOTYP · KEIN SPIELSTAND · ?stoerfall</div></section>`}
+function bindFault(){document.querySelectorAll("[data-fault]").forEach(b=>b.onclick=()=>startFault(Number(b.dataset.fault)))}
 // ===== Story-Kampagne „Hydra wächst“ (seit V2.26.0, in der App seit V2.36.0) =====
 // Daten: levels/story-NN-*.json (Build → window.HydraStory). Fortschritt seit V2.36.0 im Spielstand unter story
 // (vorher eigener Schlüssel hydra-logic-story-proto, wird beim Laden übernommen, siehe storyMigrate). Werkstatt: Fund eines defekten Teils nach einer Mission
@@ -610,7 +640,7 @@ function startLevel(id){
  history=[];selectedCell=null;selectedType="straight";rotation=0;lastResult=null;flowing=false;hintIndex=0;hintsUsed=0;failedTests=0;show("game");maybeShowIntro();
 }
 function bindGame(){
- $("#exitGame").onclick=()=>{clearTimeout(runFlowLayers.t);show(currentLevel&&currentLevel.story?"story":LY()?"home":"levels")};if(LY())bindLayers()
+ $("#exitGame").onclick=()=>{clearTimeout(runFlowLayers.t);show(currentLevel&&currentLevel.story?"story":currentLevel&&currentLevel.faultProto?"fault":LY()?"home":"levels")};if(LY())bindLayers()
  $("#board").querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));
  document.querySelectorAll("[data-piece]").forEach(b=>b.onclick=()=>{selectedType=b.dataset.piece;selectedCell=null;rotation=0;refreshGame();});
  $("#rotateBtn").onclick=rotateSelection;
@@ -622,7 +652,7 @@ function bindGame(){
  $("#infoBtn").onclick=toggleInfo;
  $("#modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")closeModal()};
 }
-function refreshGame(){const old=$("#board");if(!old)return;if(LY())updateLayerChrome();old.innerHTML=boardHTML();if(LY())bindLayers();old.querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));document.querySelectorAll("[data-piece]").forEach(b=>{b.classList.toggle("active",b.dataset.piece===selectedType);const isErase=b.dataset.piece==="erase";const left=isErase?null:inventoryRemaining(b.dataset.piece);b.disabled=isErase?false:left===0;const count=b.querySelector("[data-count]");if(count)count.textContent=countText(b.dataset.piece);});const inv=$("#inventorySummary");if(inv)inv.textContent=inventorySummary();const sel=$("#selectedLabel");if(sel)sel.textContent=selectedType==="erase"?"Entfernen":toolLabel(selectedType);$("#rotationLabel").textContent=(rotation*90)+"°";const autoBtn=$("#autoConnectBtn");if(autoBtn){autoBtn.textContent=`Auto ${saveData.settings.autoConnect?"an":"aus"}`;autoBtn.classList.toggle("on",!!saveData.settings.autoConnect);autoBtn.setAttribute("aria-pressed",String(!!saveData.settings.autoConnect));}refreshFlowState()}
+function refreshGame(){const old=$("#board");if(!old)return;if(LY())updateLayerChrome();old.innerHTML=boardHTML();if(LY())bindLayers();old.querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));document.querySelectorAll("[data-piece]").forEach(b=>{b.classList.toggle("active",b.dataset.piece===selectedType);const isErase=b.dataset.piece==="erase";const left=isErase?null:inventoryRemaining(b.dataset.piece);b.disabled=isErase?false:left===0;const count=b.querySelector("[data-count]");if(count)count.textContent=countText(b.dataset.piece);});const inv=$("#inventorySummary");if(inv)inv.textContent=inventorySummary();const sel=$("#selectedLabel");if(sel)sel.textContent=selectedType==="erase"?"Entfernen":toolLabel(selectedType);$("#rotationLabel").textContent=(rotation*90)+"°";const autoBtn=$("#autoConnectBtn");if(autoBtn){autoBtn.textContent=`Auto ${saveData.settings.autoConnect?"an":"aus"}`;autoBtn.classList.toggle("on",!!saveData.settings.autoConnect);autoBtn.setAttribute("aria-pressed",String(!!saveData.settings.autoConnect));}faultChipUpdate();refreshFlowState()}
 function tapCell(index){
  if(LY())return lyTap(index);
  const x=index%currentLevel.cols,y=Math.floor(index/currentLevel.cols);
@@ -734,6 +764,7 @@ render();
 // der Parameter wird danach aus der Adresse entfernt, damit ein späteres Neuladen (Update) nicht erneut in die Mission springt.
 {let q=null;try{q=new URLSearchParams(location.search).get("level")}catch(e){}if(q!==null){try{const rest=new URLSearchParams(location.search);rest.delete("level");const r=rest.toString();window.history.replaceState(null,"",location.pathname+(r?"?"+r:"")+location.hash)}catch(e){}const id=Number(q);if(Number.isInteger(id)&&Levels.some(l=>l.id===id))startLevel(id);else toast("Mission nicht gefunden",`Es gibt keine Mission „${q.slice(0,12)}“.`)}}
 // Story direkt öffnen: index.html?story (seit V2.26.0; seit V2.36.0 auch über die Story-Karte auf dem Startbildschirm)
+{let q=null;try{q=new URLSearchParams(location.search).get("stoerfall")}catch(e){}if(q!==null&&FaultProto.length){try{window.history.replaceState(null,"",location.pathname+location.hash)}catch(e){}show("fault")}}
 {let q=null;try{q=new URLSearchParams(location.search).get("story")}catch(e){}if(q!==null&&Story.length){try{window.history.replaceState(null,"",location.pathname+location.hash)}catch(e){}show("story")}}
 // --- Automatische Updates (V2.7.2): version.json gegen den laufenden Build vergleichen und bei Abweichung neu laden.
 if("serviceWorker" in navigator&&canUpdate()){navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>{swReg=r}).catch(()=>{})}

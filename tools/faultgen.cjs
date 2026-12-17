@@ -1,0 +1,85 @@
+// Generator für Störfall-Missionen (Prototyp Akt II „Tiefenalarm“, seit V2.37.0). Hilfswerkzeug, nicht Teil des Builds.
+// Idee: Das Brett startet mit einem funktionierenden alten Netz. Ein Störfall macht es ungültig, der Spieler repariert
+// es mit möglichst wenigen Eingriffen. Vorgehen:
+//   1. layergen erzeugt das Ziel-Level L2 (nach dem Störfall) mit genau einer Lösung S2.
+//   2. Das Level vor dem Störfall L1 entsteht durch Rückgängigmachen des Störfalls:
+//        bruch   – L2 hat an der Bruchstelle ein Hindernis; in L1 ist das Feld frei und das alte Netz läuft hindurch.
+//        abnehmer – L2 hat eine zusätzliche Senke; in L1 fehlt sie (das alte Netz versorgt sie nicht).
+//   3. Unter den Lösungen von L1 wird das alte Netz N1 gewählt, das S2 am nächsten liegt (aber mindestens 2 Eingriffe
+//      braucht). Startbrett = N1 ohne das Teil an der Bruchstelle.
+//   4. Inventar T je Bauteil = max(Startbrett, S2); mit T muss L2 weiterhin genau eine Lösung haben.
+//   5. Kleinste Zahl an Eingriffen (Felder, die sich gegenüber dem Start ändern; liegen gebliebene Teile sind erlaubt,
+//      solange das Inventar reicht) wird berechnet und als Ziel gespeichert.
+// Aufruf: node tools/faultgen.cjs '<spec>' [von bis]   spec = layergen-Spec plus fault:"bruch"|"abnehmer"
+const { generate } = require('./layergen.cjs');
+const { solve, toPlacements } = require('./layersolve.cjs');
+global.window = global.window || global; require('../src/engine.js'); const E = window.HydraEngine;
+
+const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
+// Feldinhalt vergleichbar machen: Gerade 0/2 und 1/3 gleich, Kreuzung ohne Drehung, Schacht mit Gegenstück
+function sig(p) { if (!p) return ''; if (p.type === 'straight') return 'S' + (p.rotation % 2); if (p.type === 'cross') return 'X';
+  if (p.type === 'shaft') return 'H' + p.rotation + '>' + p.link; return (p.type === 'splitter' ? 'P' : p.type[0].toUpperCase()) + p.rotation; }
+function count(map) { const c = Object.fromEntries(TYPES.map(t => [t, 0])); for (const p of map.values()) c[p.type] += p.type === 'shaft' ? 0.5 : 1; return c; }
+// Kleinste Eingriffe: alle Felder von S2, die im Start anders aussehen, plus liegen gebliebene Teile, die für das Inventar weg müssen
+function minChanges(start, s2, T) {
+  let n = 0; const keep = Object.fromEntries(TYPES.map(t => [t, 0]));
+  for (const [k, p] of s2) if (sig(start.get(k)) !== sig(p)) n++;
+  for (const [k, p] of start) if (!s2.has(k)) keep[p.type] += p.type === 'shaft' ? 0.5 : 1;
+  const need = count(s2);
+  for (const t of TYPES) { const over = need[t] + keep[t] - T[t]; if (over > 0) n += t === 'shaft' ? over * 2 : over; }
+  return n;
+}
+function diff(a, b) { let n = 0; for (const k of new Set([...a.keys(), ...b.keys()])) if (sig(a.get(k)) !== sig(b.get(k))) n++; return n; }
+
+function makeFault(spec) {
+  const r = generate(spec); if (!r || r.count !== 1) return null;
+  const L2 = { ...r.level, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0, ...r.level.inventory } };
+  const N = L2.cols * L2.rows, idx = o => (o.z * L2.rows + o.y) * L2.cols + o.x;
+  const S2 = toPlacements(L2, r.solution, E.portsFor);
+  if (!E.simulateLayers(L2, S2).ok) return null;
+  const extra = { straight: 3, elbow: 3, shaft: 1, splitter: 0, cross: 0 };
+  const Tbig = Object.fromEntries(TYPES.map(t => [t, L2.inventory[t] + extra[t]]));
+  const variants = [];
+  if (spec.fault === 'bruch') {
+    // Hindernisse von L2, deren Feld in L1 frei wäre (nicht neben einer Quelle/Senke, damit der Bruch mitten im Netz liegt)
+    for (const w of L2.walls) variants.push({ w, L1: { ...L2, walls: L2.walls.filter(o => o !== w), inventory: Tbig } });
+  } else if (spec.fault === 'abnehmer') {
+    const ids = [...new Set(L2.targets.map(t => t.id))].filter(id => L2.targets.filter(t => t.id === id).length >= 2);
+    for (const id of ids) for (const t of L2.targets.filter(o => o.id === id))
+      variants.push({ t, L1: { ...L2, targets: L2.targets.filter(o => o !== t), inventory: { ...Tbig, splitter: Math.max(0, L2.inventory.splitter - 1) } } });
+  }
+  let best = null;
+  for (const v of variants) {
+    const s1 = solve(v.L1, 400);
+    for (const sol of s1.sols) {
+      const N1 = toPlacements(v.L1, sol, E.portsFor);
+      if (v.w) { const k = idx(v.w); const p = N1.get(k); if (!p || p.type === 'shaft') continue; }
+      const start = new Map(N1); if (v.w) start.delete(idx(v.w));
+      if (E.simulateLayers(L2, start).ok) continue; // Start darf nicht schon eine Lösung sein
+      const d = diff(start, S2);
+      if (d < 2) continue;
+      const cS = count(start), cT = count(S2), T = Object.fromEntries(TYPES.map(t => [t, Math.max(cS[t], cT[t])]));
+      const m = minChanges(start, S2, T);
+      if (!best || m < best.m || (m === best.m && d < best.d)) best = { v, start, T, m, d };
+    }
+  }
+  if (!best) return null;
+  const check = solve({ ...L2, inventory: best.T }, 3);
+  if (check.count !== 1) return null;
+  const pos = k => { const z = Math.floor(k / N), r0 = k % N; return { x: r0 % L2.cols, y: Math.floor(r0 / L2.cols), z }; };
+  const prebuilt = [...best.start].map(([k, p]) => ({ ...pos(k), type: p.type, rotation: p.rotation, ...(p.type === 'shaft' ? { link: pos(p.link) } : {}) }));
+  const level = { cols: L2.cols, rows: L2.rows, layers: L2.layers, sources: L2.sources, targets: L2.targets.map(t => best.v.t === t ? { ...t, isNew: true } : t),
+    walls: L2.walls.map(w => best.v.w === w ? { ...w, crack: true } : w), ...(L2.valves && L2.valves.length ? { valves: L2.valves } : {}), ...(L2.checkpoints && L2.checkpoints.length ? { checkpoints: L2.checkpoints } : {}),
+    inventory: Object.fromEntries(TYPES.filter(t => best.T[t] > 0).map(t => [t, best.T[t]])), prebuilt,
+    fault: { type: spec.fault, minChanges: best.m } };
+  return { level, minChanges: best.m, startDiff: best.d, nodes: check.nodes, solution: r.solution };
+}
+module.exports = { makeFault, sig, minChanges };
+
+if (require.main === module) {
+  const spec = JSON.parse(process.argv[2]), from = +(process.argv[3] || spec.seed || 1), to = +(process.argv[4] || from);
+  for (let seed = from; seed <= to; seed++) {
+    let f = null; try { f = makeFault({ ...spec, seed }); } catch (e) { console.log(seed, 'Fehler', e.message); continue; }
+    if (f) console.log(JSON.stringify({ seed, min: f.minChanges, diff: f.startDiff, nodes: f.nodes, inv: f.level.inventory, pre: f.level.prebuilt.length }));
+  }
+}

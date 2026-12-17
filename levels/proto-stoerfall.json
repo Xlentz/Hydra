@@ -1,0 +1,657 @@
+{
+ "chapter": 1,
+ "title": "Tiefenalarm (Prototyp Störfall)",
+ "intro": "Akt II beginnt unter dem Sockel. Das alte Netz läuft noch, aber das Werk in der Tiefe rührt sich: Leitungen reißen, neue Abnehmer melden sich. Repariere mit so wenigen Eingriffen wie möglich.",
+ "missions": [
+  {
+   "id": "T1",
+   "title": "Erster Riss",
+   "description": "Ein Rohr ist gebrochen, das Feld ist jetzt verschüttet. Leite Cyan um die Bruchstelle herum, mit möglichst wenigen Eingriffen.",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Tiefenalarm im Sockel. Ein Stoß von unten, und eine Leitung ist gerissen. Das alte Netz liegt noch da, du musst nur die Bruchstelle umgehen. Jedes Feld, das du änderst, ist ein Eingriff – je weniger, desto besser."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Strom ist wieder da. Aber der Riss kam von unten, nicht von oben. Das gefällt mir nicht."
+   },
+   "hints": [
+    "Das meiste vom alten Netz kann bleiben, wie es ist. Ändere nur die Felder rund um die Bruchstelle.",
+    "Die Leitung muss die Bruchstelle seitlich umfahren. Dafür brauchst du keine neuen Teile: Ein Bogen und eine Gerade tauschen die Plätze.",
+    "Cyan nach der Reparatur: zwei Felder nach Süden, zwei Felder nach Westen, ein Feld nach Süden, zwei Felder nach Westen in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#19e5ff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "crack": true
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 4
+   },
+   "prebuilt": [
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    }
+   ],
+   "fault": {
+    "type": "bruch",
+    "minChanges": 2
+   }
+  },
+  {
+   "id": "T2",
+   "title": "Riss im Steigrohr",
+   "description": "Unten ist ein Rohr gebrochen. Der Schacht bleibt, aber das Stück danach muss neu verlegt werden.",
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Riss sitzt direkt hinter dem Steigrohr. Den Schacht lass, wo er ist – den habe ich gerade erst abgedichtet. Kümmere dich um das Stück dahinter."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Hält. Und hörst du das? Unter dem Keller brummt etwas, das in keinem Plan steht."
+   },
+   "hints": [
+    "Der Schacht und die obere Etage stimmen schon. Die Reparatur liegt ganz auf der unteren Etage.",
+    "Nach dem Schacht muss die Leitung anders abbiegen als bisher und einen Bogen mehr nehmen.",
+    "Cyan nach der Reparatur: zwei Felder nach Norden, durch den Schacht eine Etage hinab, ein Feld nach Osten, ein Feld nach Süden, drei Felder nach Osten in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "out": 0,
+     "color": "#19e5ff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "entry": 3,
+     "color": "#19e5ff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "crack": true
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 2,
+    "shaft": 1
+   },
+   "prebuilt": [
+    {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 0,
+      "y": 0,
+      "z": 1
+     }
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 1,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    }
+   ],
+   "fault": {
+    "type": "bruch",
+    "minChanges": 3
+   }
+  },
+  {
+   "id": "T3",
+   "title": "Neuer Abnehmer",
+   "description": "Eine Senke ist neu dazugekommen. Das alte Netz versorgt sie nicht. Baue einen Splitter ein, ohne die alte Senke zu verlieren.",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Die Bauleitung hat ohne Absprache einen neuen Abnehmer angeklemmt. Er ist markiert. Das alte Netz bleibt in Betrieb – teile den Strom so, dass beide Senken etwas bekommen."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Beide versorgt. Ich frage mich nur, wer der Bauleitung erlaubt, nachts im Keller zu bauen."
+   },
+   "hints": [
+    "Der Splitter gehört an eine Stelle, an der das alte Netz schon vorbeiführt.",
+    "Teile den Strom kurz hinter der Quelle, oben am Rand. Ein Ast bleibt auf dem alten Weg, der andere führt mit einem neuen Bogen zur neuen Senke.",
+    "Cyan nach der Reparatur: ein Feld nach Norden, ein Feld nach Westen in den Splitter. Ein Ast: ein Feld nach Westen, ein Feld nach Süden in die Senke; der andere: drei Felder nach Süden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "out": 0,
+     "color": "#19e5ff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff",
+     "isNew": true
+    },
+    {
+     "id": "A",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 2,
+    "elbow": 2,
+    "splitter": 1
+   },
+   "prebuilt": [
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    }
+   ],
+   "fault": {
+    "type": "abnehmer",
+    "minChanges": 2
+   }
+  },
+  {
+   "id": "T4",
+   "title": "Zwei Netze, ein Riss",
+   "description": "Zwei Farben, zwei Etagen, ein gebrochenes Rohr. Repariere Violett, ohne Cyan zu stören.",
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Diesmal hat es die obere Etage erwischt, genau zwischen zwei Netzen. Fass Cyan nicht an, das läuft. Violett muss um den Riss herum zum Schacht."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Sauber, ohne das Nachbarnetz zu berühren. Die Risse wandern übrigens. Jeder sitzt ein Stück tiefer als der letzte."
+   },
+   "hints": [
+    "Cyan ist in Ordnung. Alle Eingriffe betreffen Violett auf der oberen Etage.",
+    "Violett muss am Riss vorbei zum Schacht: Eine Gerade ersetzt einen Bogen, ein neuer Bogen kommt dazu, und das Schachtende wird gedreht.",
+    "Violett nach der Reparatur: zwei Felder nach Norden, ein Feld nach Osten, durch den Schacht eine Etage hinab, drei Felder nach Süden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 2,
+     "z": 1,
+     "out": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "out": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 1,
+     "crack": true
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 3,
+    "shaft": 2
+   },
+   "prebuilt": [
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 4,
+      "y": 0,
+      "z": 0
+     }
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 1,
+      "y": 1,
+      "z": 0
+     }
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 4,
+      "y": 0,
+      "z": 1
+     }
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    }
+   ],
+   "fault": {
+    "type": "bruch",
+    "minChanges": 3
+   }
+  },
+  {
+   "id": "T5",
+   "title": "Notversorgung",
+   "description": "Oben meldet sich ein neuer Abnehmer. Zweige ihn vom alten Netz ab, gleich nachdem es heraufkommt.",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Notversorgung für die Pumpen im Obergeschoss. Der neue Abnehmer ist markiert. Das alte Netz steigt durch den Schacht nach oben – zapf es dort an."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Pumpen laufen. Und jetzt zeigt der Tiefenmesser etwas, das gar nicht da sein dürfte: ein zweites Netz, tief unter uns. Es ist nicht unseres."
+   },
+   "hints": [
+    "Der Abzweig gehört auf die obere Etage, direkt hinter den Schacht.",
+    "Ersetze den Bogen hinter dem Schacht durch einen Splitter. Ein Ast folgt dem alten Weg, der andere führt mit einem neuen Bogen zur neuen Senke.",
+    "Cyan nach der Reparatur: zwei Felder nach Norden, durch den Schacht eine Etage hinauf, ein Feld nach Westen in den Splitter. Ein Ast: ein Feld nach Westen, ein Feld nach Süden in die Senke; der andere: drei Felder nach Süden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "out": 0,
+     "color": "#19e5ff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 1,
+     "z": 1,
+     "entry": 0,
+     "color": "#19e5ff",
+     "isNew": true
+    },
+    {
+     "id": "A",
+     "x": 3,
+     "y": 3,
+     "z": 1,
+     "entry": 0,
+     "color": "#19e5ff"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 3,
+    "elbow": 1,
+    "splitter": 1,
+    "shaft": 1
+   },
+   "prebuilt": [
+    {
+     "x": 3,
+     "y": 0,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 4,
+      "y": 0,
+      "z": 0
+     }
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 1,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 4,
+      "y": 0,
+      "z": 1
+     }
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    }
+   ],
+   "fault": {
+    "type": "abnehmer",
+    "minChanges": 2
+   }
+  }
+ ]
+}

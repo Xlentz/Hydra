@@ -8,6 +8,7 @@
 const fs = require('fs'), path = require('path');
 global.window = global; require('../src/engine.js'); const E = window.HydraEngine;
 const { generate } = require('./layergen.cjs'); const { toPlacements } = require('./layersolve.cjs');
+const { makeFault } = require('./faultgen.cjs');
 const SRC = path.join(__dirname, 'story-src'), LV = path.join(__dirname, '..', 'levels');
 const NUM = ['', 'ein Feld', 'zwei Felder', 'drei Felder', 'vier Felder', 'fünf Felder', 'sechs Felder', 'sieben Felder', 'acht Felder'];
 const DIRW = ['Norden', 'Osten', 'Süden', 'Westen'], DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
@@ -47,11 +48,21 @@ function describe(L, route) {
 }
 
 function build(n) {
-  const T = JSON.parse(fs.readFileSync(path.join(SRC, `kapitel-${n}.json`), 'utf8'));
+  const T = JSON.parse(fs.readFileSync(path.join(SRC, typeof n === 'string' ? n : `kapitel-${n}.json`), 'utf8'));
   const out = { chapter: T.chapter || n, title: T.title, intro: T.intro, missions: [] };
   for (const m of T.missions) {
     let lv, h3;
-    if (m.spec) {
+    if (m.spec && m.spec.fault) { // Störfall (seit V2.37.0, Prototyp): Startbrett mit altem Netz, Ziel = kleinste Zahl an Eingriffen
+      const f = makeFault(m.spec); if (!f) throw new Error(`${n} ${m.id}: Seed liefert keinen Störfall`);
+      lv = f.level; const res = E.simulateLayers(lv, toPlacements(lv, f.solution, E.portsFor));
+      if (!res.ok) throw new Error(`${n} ${m.id}: Engine lehnt die Reparatur ab`);
+      // Hinweis drei beschreibt die Farbe, deren Weg sich bei der Reparatur ändert
+      const K = o => (o.z * lv.rows + o.y) * lv.cols + o.x, start = new Map(lv.prebuilt.map(o => [K(o), o]));
+      const fixedSol = toPlacements(lv, f.solution, E.portsFor), changed = new Set([...fixedSol].filter(([k, p]) => { const o = start.get(k);
+        return !o || o.type !== p.type || (p.type === 'straight' ? o.rotation % 2 !== p.rotation % 2 : p.type !== 'cross' && o.rotation !== p.rotation); }).map(([k]) => k));
+      const route = res.routes.find(x => x.path.some(q => changed.has(q.index))) || res.routes[0];
+      h3 = ({ A: 'Cyan', B: 'Violett', C: 'Orange' })[route.id] + ' nach der Reparatur: ' + describe(lv, route).replace(/\.$/, '') + '.';
+    } else if (m.spec) {
       const r = generate(m.spec); if (!r || r.count !== 1) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein eindeutiges Level`);
       lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));
       if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt die Solver-Lösung ab`);
@@ -61,7 +72,7 @@ function build(n) {
     if (hints.length === 2) hints.push(hint3 || h3);
     if (hints.some(h => /\d/.test(h))) throw new Error(`Kapitel ${n} ${m.id}: Ziffer in einem Hinweis`);
     out.missions.push({ ...rest, hints, cols: lv.cols, rows: lv.rows, layers: lv.layers, sources: lv.sources, targets: lv.targets, walls: lv.walls, inventory: lv.inventory,
-      ...(lv.fixed ? { fixed: lv.fixed } : {}), ...(lv.valves ? { valves: lv.valves } : {}), ...(lv.checkpoints ? { checkpoints: lv.checkpoints } : {}) });
+      ...(lv.fixed ? { fixed: lv.fixed } : {}), ...(lv.prebuilt ? { prebuilt: lv.prebuilt, fault: lv.fault } : {}), ...(lv.valves ? { valves: lv.valves } : {}), ...(lv.checkpoints ? { checkpoints: lv.checkpoints } : {}) });
   }
   return out;
 }
@@ -77,6 +88,12 @@ if (require.main === module) {
     const o = build(n), f = fileFor(n, o.title), txt = JSON.stringify(o, null, 1) + '\n';
     if (check) { const same = fs.existsSync(f) && fs.readFileSync(f, 'utf8') === txt; if (!same) bad++; console.log(`${same ? 'OK ' : 'ABWEICHUNG'} ${path.basename(f)}`); }
     else { fs.writeFileSync(f, txt); console.log(`geschrieben ${path.basename(f)} (${o.missions.length} Einträge)`); }
+  }
+  // Prototyp Störfall (seit V2.37.0): tools/story-src/stoerfall-proto.json -> levels/proto-stoerfall.json
+  if (!ns.length && fs.existsSync(path.join(SRC, 'stoerfall-proto.json'))) {
+    const o = build('stoerfall-proto.json'), f = path.join(LV, 'proto-stoerfall.json'), txt = JSON.stringify(o, null, 1) + '\n';
+    if (check) { const same = fs.existsSync(f) && fs.readFileSync(f, 'utf8') === txt; if (!same) bad++; console.log(`${same ? 'OK ' : 'ABWEICHUNG'} proto-stoerfall.json`); }
+    else { fs.writeFileSync(f, txt); console.log(`geschrieben proto-stoerfall.json (${o.missions.length} Einträge)`); }
   }
   if (bad) process.exit(1);
 }

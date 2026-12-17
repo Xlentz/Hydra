@@ -1,0 +1,196 @@
+{
+ "chapter": 1,
+ "title": "Tiefenalarm (Prototyp Störfall)",
+ "intro": "Akt II beginnt unter dem Sockel. Das alte Netz läuft noch, aber das Werk in der Tiefe rührt sich: Leitungen reißen, neue Abnehmer melden sich. Repariere mit so wenigen Eingriffen wie möglich.",
+ "missions": [
+  {
+   "id": "T1",
+   "title": "Erster Riss",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     6,
+     9
+    ],
+    "tries": 60,
+    "fault": "bruch",
+    "seed": 5
+   },
+   "description": "Ein Rohr ist gebrochen, das Feld ist jetzt verschüttet. Leite Cyan um die Bruchstelle herum, mit möglichst wenigen Eingriffen.",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Tiefenalarm im Sockel. Ein Stoß von unten, und eine Leitung ist gerissen. Das alte Netz liegt noch da, du musst nur die Bruchstelle umgehen. Jedes Feld, das du änderst, ist ein Eingriff – je weniger, desto besser."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Strom ist wieder da. Aber der Riss kam von unten, nicht von oben. Das gefällt mir nicht."
+   },
+   "hints": [
+    "Das meiste vom alten Netz kann bleiben, wie es ist. Ändere nur die Felder rund um die Bruchstelle.",
+    "Die Leitung muss die Bruchstelle seitlich umfahren. Dafür brauchst du keine neuen Teile: Ein Bogen und eine Gerade tauschen die Plätze."
+   ]
+  },
+  {
+   "id": "T2",
+   "title": "Riss im Steigrohr",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "len": [
+     6,
+     9
+    ],
+    "tries": 60,
+    "fault": "bruch",
+    "seed": 3
+   },
+   "description": "Unten ist ein Rohr gebrochen. Der Schacht bleibt, aber das Stück danach muss neu verlegt werden.",
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Riss sitzt direkt hinter dem Steigrohr. Den Schacht lass, wo er ist – den habe ich gerade erst abgedichtet. Kümmere dich um das Stück dahinter."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Hält. Und hörst du das? Unter dem Keller brummt etwas, das in keinem Plan steht."
+   },
+   "hints": [
+    "Der Schacht und die obere Etage stimmen schon. Die Reparatur liegt ganz auf der unteren Etage.",
+    "Nach dem Schacht muss die Leitung anders abbiegen als bisher und einen Bogen mehr nehmen."
+   ]
+  },
+  {
+   "id": "T3",
+   "title": "Neuer Abnehmer",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "tries": 60,
+    "fault": "abnehmer",
+    "seed": 25
+   },
+   "description": "Eine Senke ist neu dazugekommen. Das alte Netz versorgt sie nicht. Baue einen Splitter ein, ohne die alte Senke zu verlieren.",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Die Bauleitung hat ohne Absprache einen neuen Abnehmer angeklemmt. Er ist markiert. Das alte Netz bleibt in Betrieb – teile den Strom so, dass beide Senken etwas bekommen."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Beide versorgt. Ich frage mich nur, wer der Bauleitung erlaubt, nachts im Keller zu bauen."
+   },
+   "hints": [
+    "Der Splitter gehört an eine Stelle, an der das alte Netz schon vorbeiführt.",
+    "Teile den Strom kurz hinter der Quelle, oben am Rand. Ein Ast bleibt auf dem alten Weg, der andere führt mit einem neuen Bogen zur neuen Senke."
+   ]
+  },
+  {
+   "id": "T4",
+   "title": "Zwei Netze, ein Riss",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "tries": 60,
+    "fault": "bruch",
+    "seed": 25
+   },
+   "description": "Zwei Farben, zwei Etagen, ein gebrochenes Rohr. Repariere Violett, ohne Cyan zu stören.",
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Diesmal hat es die obere Etage erwischt, genau zwischen zwei Netzen. Fass Cyan nicht an, das läuft. Violett muss um den Riss herum zum Schacht."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Sauber, ohne das Nachbarnetz zu berühren. Die Risse wandern übrigens. Jeder sitzt ein Stück tiefer als der letzte."
+   },
+   "hints": [
+    "Cyan ist in Ordnung. Alle Eingriffe betreffen Violett auf der oberen Etage.",
+    "Violett muss am Riss vorbei zum Schacht: Eine Gerade ersetzt einen Bogen, ein neuer Bogen kommt dazu, und das Schachtende wird gedreht."
+   ]
+  },
+  {
+   "id": "T5",
+   "title": "Notversorgung",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "len": [
+     6,
+     9
+    ],
+    "tries": 40,
+    "fault": "abnehmer",
+    "seed": 30
+   },
+   "description": "Oben meldet sich ein neuer Abnehmer. Zweige ihn vom alten Netz ab, gleich nachdem es heraufkommt.",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Notversorgung für die Pumpen im Obergeschoss. Der neue Abnehmer ist markiert. Das alte Netz steigt durch den Schacht nach oben – zapf es dort an."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Pumpen laufen. Und jetzt zeigt der Tiefenmesser etwas, das gar nicht da sein dürfte: ein zweites Netz, tief unter uns. Es ist nicht unseres."
+   },
+   "hints": [
+    "Der Abzweig gehört auf die obere Etage, direkt hinter den Schacht.",
+    "Ersetze den Bogen hinter dem Schacht durch einen Splitter. Ein Ast folgt dem alten Weg, der andere führt mit einem neuen Bogen zur neuen Senke."
+   ]
+  }
+ ]
+}

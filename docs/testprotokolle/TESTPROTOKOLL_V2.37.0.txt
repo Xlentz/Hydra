@@ -1,0 +1,26 @@
+Testprotokoll Hydra-Logic V2.37.0 (Build ec0106a881), 17.12.2026
+Umgebung: Linux-Container, Node, Chromium (Playwright). Kein echtes iPhone.
+
+npm test ......................................... bestanden (Levelcheck 256 Level, 0 Fehler, 1 Warnung Level 16;
+                                                   neu tests/fault.test.cjs: 5 Störfälle mit gültigem Startbrett
+                                                   ohne Durchfluss, genau einer Reparatur und Ziel = kleinste
+                                                   Zahl an Eingriffen)
+storycheck ....................................... 6 Story-Dateien und proto-stoerfall.json stimmen mit den Quellen
+                                                   überein (Story-Kapitel unverändert)
+e2e_ui index.html (390 x 844) .................... 127 PASS, 0 FAIL; neu: ?stoerfall mit 5 Störfällen, Funkspruch
+                                                   nennt das Ziel, Startbrett mit altem Netz und Bruchstelle,
+                                                   Zähler 0/2, kein Scrollen, Drehen zählt als Eingriff (1/2),
+                                                   Neu starten stellt das alte Netz wieder her, Zurück zur
+                                                   Übersicht, Spielstand unverändert, keine Fehler
+e2e_update ....................................... alle Prüfungen bestanden
+fault-play (Antippen, 390 x 844) ................. T1–T5: Startbrett 0/Ziel und Fluss-Test schlägt fehl; nach
+                                                   Reparatur genau Ziel Eingriffe (2, 3, 2, 3, 2), 3 Sterne,
+                                                   Höhe 844/844, keine Konsolenfehler, Spielstand unverändert
+Screenshots angesehen ............................ Übersicht, Funkspruch T1, Start und Reparatur T1, T4, T5,
+                                                   Siegfenster T1
+Gefunden und behoben ............................. faultgen verglich Splitter und Gerade mit gleicher Drehung als
+                                                   gleich (Ziel von T5 war dadurch zu niedrig); T4 beschrieb die
+                                                   falsche Farbe (repariert wird Violett, nicht Cyan)
+
+Nicht geprüft: echtes iPhone; Einzeldatei lokal (läuft in GitHub Actions); ob Störfälle Spaß machen und der Zähler
+ohne Beschriftung verständlich ist.
