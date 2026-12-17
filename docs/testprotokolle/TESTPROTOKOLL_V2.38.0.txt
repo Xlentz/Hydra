@@ -1,0 +1,20 @@
+Testprotokoll Hydra-Logic V2.38.0 (Build 625f83c963), 17.12.2026
+Umgebung: Linux-Container, Node, Chromium (Playwright). Kein echtes iPhone.
+
+npm test ......................................... bestanden (Levelcheck 256 Level, 0 Fehler, 1 Warnung Level 16)
+e2e_ui index.html (390 x 844) .................... 128 PASS, 1 FAIL im ersten Lauf: Test erwartete noch den alten
+                                                   Kopf „KAPITEL 1 VON“ (jetzt „AKT I · KAPITEL 1/6“); Test
+                                                   angepasst, betroffener Abschnitt (Story-Karte, Übernahme, XP,
+                                                   kein Scrollen, neuer Spieler) danach 10 PASS, 0 FAIL.
+                                                   Neu: Reihenfolge Story, Einsätze, Dienstgrad; Systemstatus in
+                                                   der Einsatz-Karte; Skyline der Story-Karte; Fortschritt mit
+                                                   Abzeichen und 12 Dienstgraden
+e2e_update ....................................... alle Prüfungen bestanden
+story-play Kapitel 1 ............................. alle 9 Aufgaben gelöst, Siegfenster „bestanden“ mit +100 XP
+fault-play T1–T5 ................................. alle mit Zielzahl an Eingriffen, „✓ BESTANDEN“, keine Fehler
+Startbildschirm, Höhe des Inhalts ................ 390 x 844: 844 px (Spielstand wie Projektinhaber, mit Story,
+                                                   neuer Spieler); 320 x 568: 837 / 784 px (scrollt, wie bisher)
+Screenshots angesehen ............................ Startbildschirm (Spielstand mit 83.060 XP, neuer Spieler),
+                                                   „Dein Fortschritt“ mit Dienstgraden
+
+Nicht geprüft: echtes iPhone; Einzeldatei lokal (läuft in GitHub Actions).

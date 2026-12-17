@@ -2,7 +2,7 @@
 // (seit V2.37.0, Entwicklerwerkzeug wie tools/story-play.cjs, nicht in der CI).
 // Aufruf: node tools/fault-play.cjs [--shots <Ordner>]
 // Prüft je Mission: Startbrett zeigt 0 Eingriffe und besteht den Fluss-Test nicht; nach der Reparatur zeigt der Zähler
-// genau das Ziel (fault.minChanges), der Fluss-Test gelingt mit 3 Sternen, kein Scrollen bei 390 × 844, keine Konsolenfehler.
+// genau das Ziel (fault.minChanges), der Fluss-Test gelingt („bestanden“, seit V2.38.0 ohne Sterne), kein Scrollen bei 390 × 844, keine Konsolenfehler.
 'use strict';
 const fs = require('fs'), path = require('path');
 global.window = global; require('../src/engine.js'); const E = window.HydraEngine;
@@ -67,10 +67,10 @@ const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
     if (shots) await pg.screenshot({ path: path.join(shots, `${m.id}-repariert.png`) });
     await pg.click('#testBtn'); await pg.waitForSelector('#faultBack', { timeout: 6000 }).catch(() => {}); await pg.waitForTimeout(150);
     const win = await pg.$eval('#modalTitle', e => e.textContent).catch(() => '');
-    const stars = await pg.$eval('#modalExtra .story-stars', e => e.getAttribute('aria-label')).catch(() => '');
+    const stars = await pg.$eval('#modalExtra .story-pass', e => e.textContent).catch(() => '');
     const res = await pg.$eval('#modalExtra .fault-result', e => e.textContent).catch(() => '');
     if (shots) await pg.screenshot({ path: path.join(shots, `${m.id}-sieg.png`) });
-    const ok = okStart && c1 === `${m.fault.minChanges}/${m.fault.minChanges}` && /BEHOBEN/.test(win) && stars.startsWith('3') && sh[0] <= sh[1];
+    const ok = okStart && c1 === `${m.fault.minChanges}/${m.fault.minChanges}` && /BEHOBEN/.test(win) && stars.includes('BESTANDEN') && sh[0] <= sh[1];
     if (!ok) fails++;
     console.log(`${ok ? 'PASS' : 'FAIL'} ${m.id} ${m.layers}E Start ${c0} (${fb0.slice(0, 26)}…) | nach Reparatur ${c1} | ${win} ${stars} | ${res} | Höhe ${sh.join('/')}`);
     if (await pg.$('#faultBack')) { await pg.click('#faultBack'); await pg.waitForSelector('[data-fault]'); } else break;

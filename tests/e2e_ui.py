@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.37.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.38.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -256,7 +256,10 @@ with sync_playwright() as p:
     check('Anleitung: „Link teilen“ startet das Teilen',pg.input_value('#modalExtra .share-field').startswith('http'));close()
     # Leitwarte-Startbildschirm (V2.17.0): nächste Mission, Systemstatus je Stufe, Rang
     pg.evaluate("document.querySelector('[data-nav=home]')?.click()");pg.wait_for_selector('.home-screen .hs-mission')
-    check('Start: Karte „Nächste Mission“ mit Stufe und Titel',pg.inner_text('.hs-next .hs-label').split(' ')[0] in ('EINFACH','MITTEL','SCHWER','EXPERTE') and len(pg.inner_text('.hs-next strong'))>2,pg.inner_text('.hs-next'))
+    check('Start: Karte „Einsätze“ mit Stufe und Titel',pg.inner_text('.hs-ops .hs-next .hs-label').split(' ')[0] in ('EINFACH','MITTEL','SCHWER','EXPERTE') and len(pg.inner_text('.hs-ops .hs-next strong'))>2,pg.inner_text('.hs-ops .hs-next'))
+    # V2.38.0: Story oben und abgesetzt, Systemstatus in der Einsatz-Karte, Dienstgrad statt Rang
+    order=pg.evaluate("[...document.querySelectorAll('.home-screen > .gs-card')].map(e=>e.classList.contains('hs-story')?'story':e.classList.contains('hs-ops')?'ops':e.classList.contains('hs-rank')?'rank':'?')")
+    check('Start: Reihenfolge Story, Einsätze, Dienstgrad; Systemstatus in der Einsatz-Karte',order[:2]==['story','ops'] and pg.query_selector('.hs-ops .hs-tiers') is not None and pg.query_selector('.hs-story .hs-skyline') is not None,order)
     check('Start: Systemstatus mit vier Stufen',pg.eval_on_selector_all('.hs-tier','e=>e.length')==4)
     pg.click('[data-tier-jump="mittel"]') if pg.query_selector('[data-tier-jump="mittel"]') else pg.click('.hs-tier:nth-child(3)')
     pg.wait_for_selector('details.level-group[open] .level-list')
@@ -268,6 +271,7 @@ with sync_playwright() as p:
     check('Start: ohne XP keine Rang-Karte',(pg.query_selector('.hs-rank') is None)==(json.loads(pg.evaluate("localStorage.getItem('hydra-logic-v2-save')"))['xp']==0))
     pg.click('.hs-rank' if pg.query_selector('.hs-rank') else '.hs-nav [data-nav=profile]');pg.wait_for_selector('.profile-hero')
     check('Start: Rang bzw. „Fortschritt“ öffnet „Dein Fortschritt“ mit Stufentabelle',pg.eval_on_selector_all('.ps-trow','e=>e.length')==4)
+    check('Fortschritt: Dienstgrad mit Abzeichen und Liste der 12 Dienstgrade',pg.query_selector('.profile-hero .grade-badge') is not None and pg.eval_on_selector_all('.grade-row','e=>e.length')==12 and pg.eval_on_selector_all('.grade-row.cur','e=>e.length')==1)
     pg.click('.ps-head .back-btn');pg.wait_for_selector('.home-screen')
     # V2.23.0: Handbuch und Kurzerklärung bei neuen Bauteilen
     pg.click('.topbrand [data-nav="handbook"]');pg.wait_for_selector('.hb-list')
@@ -321,7 +325,7 @@ with sync_playwright() as p:
     sv=json.loads(pg.evaluate("localStorage.getItem('hydra-logic-v2-save')"))
     check('Übernahme: Prototyp-Fortschritt im Spielstand, unbekannte Einträge verworfen, alter Schlüssel gelöscht',sv['story']=={'done':{'S1':3,'S2':2},'hint':{'layers':1}} and pg.evaluate("localStorage.getItem('hydra-logic-story-proto')") is None,sv.get('story'))
     check('Übernahme: XP für übernommene Story-Missionen gutgeschrieben (+200)',sv['xp']==900 and sv['levels']['1']['stars']==3,sv['xp'])
-    check('Start: Story-Karte mit Kapitel, Fortschritt und nächster Mission','KAPITEL 1 VON' in pg.inner_text('.hs-story .gs-kicker') and pg.inner_text('.hs-story .hs-next strong').strip()=='Baugrube' and '2/9' in pg.inner_text('.hs-story-open'),pg.inner_text('.hs-story'))
+    check('Start: Story-Karte mit Kapitel, Fortschritt und nächster Mission','AKT I · KAPITEL 1/6' in pg.inner_text('.hs-story .gs-kicker') and pg.inner_text('.hs-story .hs-next strong').strip()=='Baugrube' and '2/9' in pg.inner_text('.hs-story-open'),pg.inner_text('.hs-story'))
     check('Start: Story-Übersicht-Knopf 44 px hoch',pg.evaluate("document.querySelector('.hs-story-open').getBoundingClientRect().height")>=44)
     check('Start mit Story-Karte: kein Scrollen bei 390 x 844',pg.evaluate('document.documentElement.scrollHeight<=innerHeight'))
     check('Start: Rang-Karte mit XP sichtbar',pg.query_selector('.hs-rank') is not None and '900 XP' in pg.inner_text('.hs-rank'))

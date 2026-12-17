@@ -107,7 +107,7 @@ Neu durch die neun Akte ist nur die Lage der zweiten Entscheidung.
 | **C „Allein am Pult“** | HL-7 isoliert und anschließen | Die Leitwarte hält das Werk allein, knapp. Die Stadt wächst, jede Schicht bleibt ein Kampf. |
 | **Geheim „Der achte Rechner“** | alle Logbuch-Einträge gefunden | Zusätzlicher Epilog, unabhängig vom Ende. |
 
-- **Sterne:** Die Abschlusskarte der Stadt leuchtet je nach Story-Sternen heller (Lichter in den Türmen).
+- **Sterne:** Seit V2.38.0 (Entscheidung 17.12.2026) gibt es in der Story keine Sterne mehr, nur „bestanden“. Wonach die Abschlusskarte der Stadt heller leuchtet, ist neu zu entscheiden (Vorschlag: gefundene Logbuch-Einträge und erreichte Störfall-Ziele).
 - **Wiederspielbarkeit:** Nach dem ersten Abschluss lassen sich beide Entscheidungen in der Story-Übersicht ändern, und
   die Schlussmissionen sind erneut spielbar, ohne alles zurückzusetzen. Eine Galerie zeigt die gesehenen Enden.
 
