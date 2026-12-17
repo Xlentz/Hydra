@@ -1,0 +1,12 @@
+Testprotokoll Hydra-Logic V2.39.1 – Funkreserve sichtbar
+Datum: 17.12.2026 · Umgebung: Linux-Container, Node, Chromium (Playwright), Viewport 390 × 844
+
+npm test: grün (u. a. story-save.test.cjs: Merker story.hint.radio bleibt erhalten, Unbekanntes fällt weg).
+Browser-Test tests/e2e_ui.py index.html: 140 PASS, 0 FAIL („ALLE E2E-CHECKS BESTANDEN“).
+  neu: Funkreserve-Karte in der Story-Übersicht (3 Funksprüche, „Sparsam“), Anzeige auf der Story-Karte des
+  Startbildschirms, einmalige Erklärung beim ersten Öffnen der Story und kein zweites Mal, Anzeige im Spielkopf
+  statt Sternen, sinkt nach dem Kauf auf 2.
+Update-Test tests/e2e_update.py: bestanden.
+Höhe: Startbildschirm, Story-Mission (Werkstatt 3 × 3 × 2) bei 390 × 844 = 844 px, kein Scrollen.
+Screenshots angesehen: Story-Übersicht, Erklärung, Spielkopf, Startbildschirm.
+Nicht geprüft: echtes iPhone.
