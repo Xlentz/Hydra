@@ -574,7 +574,10 @@ function actDone(n){const a=actInfo(n);return actComplete(n)&&a.cis.every(ci=>St
 let storyActSel=null;
 const STORY_PARTS={"shaft":{name:"Schacht",ch:1},"splitter":{name:"Splitter",ch:2},"cross":{name:"Kreuzung",ch:3},"valve":{name:"Ventil",ch:4},"core":{name:"Steuerkern",ch:5},"seal":{name:"Dichtmanschette",ch:7}};
 // V2.41.0: Story-Bretter bleiben erhalten (keine Sterne in der Story, daher kein Vorteil beim Wiederholen).
-function storyBoardSave(){if(view!=="game"||!currentLevel||!currentLevel.story||currentLevel.boardDone||!LY())return;const s=storyLoad(),id=currentLevel.story.id,a=[];for(const [k,p] of placements)if(!p.locked)a.push(p.type==="portal"?[k,p.type,p.rotation||0,p.link]:[k,p.type,p.rotation||0]);s.boards=s.boards||{};
+function storyBoardSave(){if(view!=="game"||!currentLevel||!currentLevel.story||currentLevel.boardDone||!LY())return;
+ // aktuellen Spielstand neu einlesen, damit eine zwischenzeitliche Änderung (anderer Tab, Import) nicht überschrieben wird
+ try{const raw=localStorage.getItem(SAVE_KEY);if(raw&&JSON.parse(raw).version===2)saveData=loadSave()}catch(e){}
+const s=storyLoad(),id=currentLevel.story.id,a=[];for(const [k,p] of placements)if(!p.locked)a.push(p.type==="portal"?[k,p.type,p.rotation||0,p.link]:[k,p.type,p.rotation||0]);s.boards=s.boards||{};
  const init=[...lyInitPlacements()].filter(([,p])=>!p.locked).map(([k,p])=>k+lySig(p)).sort().join(),now=a.map(e=>e[0]+lySig({type:e[1],rotation:e[2],link:e[3]})).sort().join();
  const old=JSON.stringify(s.boards[id]||null),nw=now===init?"null":JSON.stringify(a);if(old===nw){if(!Object.keys(s.boards).length)delete s.boards;return}
  if(now===init)delete s.boards[id];else s.boards[id]=a;if(!Object.keys(s.boards).length)delete s.boards;storySave(s)}
