@@ -478,3 +478,8 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
 .grade-row.done{color:#d7e8f7}.grade-row.done .grade-no{color:#ffd57a}
 .grade-row.cur{background:#ffd57a14;border:1px solid #ffd57a40}
 .story-pass{display:block;margin:4px 0;font-family:var(--font-mono);font-size:14px;font-weight:700;letter-spacing:.08em;color:#7be0a6;text-align:center}
+/* V2.39.0: Funkreserve im Hinweis-Dialog */
+.radio-info{display:block;margin-bottom:10px;font-size:.92em;line-height:1.4}
+.radio-info .radio-left{color:#c9b3ff}
+.radio-empty{color:#ffbd59}
+.radio-note b{color:#c9b3ff}

@@ -12,7 +12,7 @@ const Story = win.HydraStory; assert.ok(Story && Story.length >= 6, 'Story-Daten
 function run(store) {
   const ls = { d: { ...store }, getItem(k) { return k in this.d ? this.d[k] : null }, setItem(k, v) { this.d[k] = String(v) }, removeItem(k) { delete this.d[k] } };
   const ctx = { window: win, localStorage: ls, JSON, Math, Number, Object, Set, Array, String };
-  vm.runInNewContext(code + '\nthis.api={loadSave,storyClean,storyXp,storyMissionXp,defaultSave};', ctx);
+  vm.runInNewContext(code + '\nthis.api={loadSave,storyClean,storyXp,storyMissionXp,defaultSave,radioInfo};', ctx);
   const J = x => JSON.parse(JSON.stringify(x)); // Objekte aus dem VM-Kontext für deepEqual angleichen
   return { ...ctx.api, loadSave: () => J(ctx.api.loadSave()), storyClean: v => J(ctx.api.storyClean(v)), ls };
 }
@@ -56,3 +56,15 @@ const ms = Story.flatMap(c => c.missions.map(m => ({ ...m, chapter: c.chapter })
   assert.deepEqual(storyClean(null), { done: {} }); assert.deepEqual(storyClean('x'), { done: {} });
   assert.deepEqual(storyClean({ done: { S1: '2', S2: 0, S3: 3.7, H1: -1 }, endings: { a: 1, 'b c': 1 }, eggs: [1] }), { done: { S1: 2, S3: 3 }, endings: { a: 1 } });
   console.log('PASS V2.36.0: Story-Daten aus Import und Spielstand werden bereinigt.'); }
+
+// V2.39.0 Funkreserve: Bereinigung von story.hints und Berechnung der Reserve
+{ const { storyClean, radioInfo } = run({});
+  assert.deepEqual(storyClean({ done: {}, hints: { S1: 3, S2: 1, S3: 9, XX: 2, S4: '2' } }), { done: {}, hints: { S1: 3, S4: 2 } });
+  assert.deepEqual(storyClean({ done: {}, hints: 'x' }), { done: {} });
+  const rep = ms.filter(m => m.kind === 'repair'), logs = ms.filter(m => m.logbook);
+  let r = radioInfo({ done: {} }); assert.equal(r.earned, 3); assert.equal(r.left, 3);
+  r = radioInfo({ done: { [rep[0].id]: 1 }, logbook: { [logs[0].logbook.id]: 1 }, hints: { S1: 3, S2: 2 } });
+  assert.deepEqual([r.earned, r.spent, r.left], [5, 3, 2]);
+  r = radioInfo({ done: {}, hints: { S1: 3, S2: 3, S3: 3 } }); assert.equal(r.left, 0, 'nie negativ');
+  const all = { done: Object.fromEntries(ms.map(m => [m.id, 1])), logbook: Object.fromEntries(logs.map(m => [m.logbook.id, 1])) };
+  console.log(`PASS V2.39.0: Funkreserve bereinigt und berechnet (Akt I vollständig: ${radioInfo(all).earned} Funksprüche).`); }

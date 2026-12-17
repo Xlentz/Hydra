@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.38.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.39.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -349,6 +349,25 @@ with sync_playwright() as p:
     pg.click('#modalBackdrop [data-modal-close]')
     check('Story: Kopfzeile „Kapitel 1 · Mission 1“, eine Etage ohne Ebenen-Tasten',pg.inner_text('.gs-kicker').strip().startswith('KAPITEL 1 · MISSION 1') and not pg.query_selector('#layerTabs'))
     pg.click('#exitGame');pg.wait_for_selector('.story-chapter');check('Story: Zurück führt zur Story-Übersicht',True)
+    # V2.39.0: Funkreserve – Hinweis 1 frei, weitere kosten je 1 Funkspruch (Start 3), leere Reserve ohne Knopf mit Erklärung
+    check('Funkreserve: Anzeige in der Story-Übersicht','Funkreserve: 3' in pg.inner_text('.radio-note'),pg.inner_text('.story-log') if pg.query_selector('.story-log') else '')
+    pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]')
+    pg.click('#hintBtn');pg.wait_for_selector('#modalBackdrop.show')
+    check('Funkreserve: Hinweis 1 frei, Knopf für Hinweis 2 kostet 1 Funkspruch','Funkreserve: 3' in pg.inner_text('#modalExtra') and '1 Funkspruch' in (pg.get_attribute('#nextHint','aria-label') or ''),pg.inner_text('#modalExtra'))
+    pg.click('#nextHint');sv=pg.evaluate("JSON.parse(localStorage.getItem('hydra-logic-v2-save')).story")
+    check('Funkreserve: Hinweis 2 gekauft und gespeichert, Reserve 2',sv.get('hints')=={'S1':2} and 'Funkreserve: 2' in pg.inner_text('#modalExtra'),[sv,pg.inner_text('#modalExtra')])
+    pg.click('#modalBackdrop [data-modal-close]');pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
+    pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]')
+    pg.click('#hintBtn');pg.wait_for_selector('#modalBackdrop.show')
+    check('Funkreserve: bezahlter Hinweis 2 bleibt frei (kein zweites Abbuchen)','Nächster Hinweis' in pg.inner_text('#nextHint'));pg.click('#nextHint')
+    check('Funkreserve: Reserve unverändert 2 bei erneutem Ansehen','Funkreserve: 2' in pg.inner_text('#modalExtra'),pg.inner_text('#modalExtra'))
+    pg.click('#modalBackdrop [data-modal-close]');pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
+    pg.evaluate("(s=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));v.story=s;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})({done:{},hints:{S2:3,S3:2}})");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
+    pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]')
+    pg.click('#hintBtn');pg.wait_for_selector('#modalBackdrop.show')
+    check('Funkreserve leer: kein Kaufknopf, Mira erklärt neue Funksprüche',not pg.query_selector('#nextHint') and 'Logbuch' in pg.inner_text('#modalExtra'),pg.inner_text('#modalExtra'))
+    pg.click('#modalBackdrop [data-modal-close]');pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
+    pg.evaluate("(s=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));v.story=s;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})({done:{}})");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
     pg.evaluate("(s=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save')||'null')||{version:2,xp:0,levels:{},settings:{}};v.story=s;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})({done:{S1:3,S2:3,S3:2}})");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
     check('Story: Fund nach Mission drei – Schacht defekt in der Werkstatt',pg.query_selector('.ws-part.found') is not None)
     pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]')
