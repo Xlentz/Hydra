@@ -39,6 +39,7 @@ const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
     if (shots && mi === 0) await pg.screenshot({ path: path.join(shots, `${m.id}-funk.png`) });
     await pg.click('#modalBackdrop [data-modal-close]'); await pg.waitForTimeout(120);
     const N = m.cols * m.rows, K = o => (o.z * m.rows + o.y) * m.cols + o.x;
+    const shaftUpTool = async () => { if (!await pg.$('[data-piece="portal"].active')) await pg.click('[data-piece="portal"]'); if ((await pg.textContent('[data-shaft-dir]')) !== '▲') await pg.click('[data-piece="portal"]'); }; // V2.42.0: erneutes Antippen wechselt die Schachtrichtung
     const layer = async z => { if (await pg.$('#layerTabs [data-layer]')) { await pg.click(`#layerTabs [data-layer="${z}"]`); await pg.waitForTimeout(30); } };
     const label = i => pg.$eval(`[data-cell="${i}"]`, e => e.getAttribute('aria-label'));
     const turnTo = async (i, w) => { for (let k = 0; k < 5; k++) { if ((' ' + await label(i)).includes(' ' + w)) return; await pg.click(`[data-cell="${i}"]`); await pg.waitForTimeout(30); } throw new Error(`${m.id}: Drehung ${i} ${w} / ${await label(i)}`); };
@@ -66,7 +67,7 @@ const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
     for (const [i, p] of S2) {
       const present = start.has(i) && !erase.has(i);
       if (p.type === 'shaft') { const z = Math.floor(i / N), zl = Math.floor(p.link / N); if (z > zl) continue;
-        await layer(z); if (!present) { await pg.click('[data-piece="portal"]'); await pg.click(`[data-cell="${i}"]`); await pg.waitForTimeout(40); }
+        await layer(z); if (!present) { await shaftUpTool(); await pg.click(`[data-cell="${i}"]`); await pg.waitForTimeout(40); }
         await turnTo(i, 'Anschluss nach ' + DW[(1 + p.rotation) % 4]); const q = S2.get(p.link); await layer(zl); await turnTo(p.link, 'Anschluss nach ' + DW[(1 + q.rotation) % 4]); }
       else { await layer(Math.floor(i / N)); if (!present) { await pg.click(`[data-piece="${p.type}"]`); await pg.click(`[data-cell="${i}"]`); await pg.waitForTimeout(40); }
         if (p.type === 'straight') { const l = await label(i); if (!l.includes(`${p.rotation * 90} Grad`) && !l.includes(`${((p.rotation + 2) % 4) * 90} Grad`)) await turnTo(i, `${p.rotation * 90} Grad`); }

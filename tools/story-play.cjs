@@ -50,6 +50,7 @@ function repairSolution(m) {
     for (const m of ch.missions) {
       await pg.click('.story-next'); await pg.waitForSelector('#modalBackdrop.show'); await pg.click('#modalBackdrop [data-modal-close]'); await pg.waitForTimeout(120);
       const N = m.cols * m.rows;
+      const shaftUpTool = async () => { if (!await pg.$('[data-piece="portal"].active')) await pg.click('[data-piece="portal"]'); if ((await pg.textContent('[data-shaft-dir]')) !== '▲') await pg.click('[data-piece="portal"]'); }; // V2.42.0: erneutes Antippen wechselt die Schachtrichtung
       const layer = async z => { if (await pg.$('#layerTabs [data-layer]')) { await pg.click(`#layerTabs [data-layer="${z}"]`); await pg.waitForTimeout(30); } };
       const label = i => pg.$eval(`[data-cell="${i}"]`, e => e.getAttribute('aria-label'));
       const turnTo = async (i, w) => { for (let k = 0; k < 5; k++) { if ((' ' + await label(i)).includes(' ' + w)) return; await pg.click(`[data-cell="${i}"]`); await pg.waitForTimeout(30); } throw new Error(`${m.id}: Drehung ${i} ${w} / ${await label(i)}`); };
@@ -58,7 +59,7 @@ function repairSolution(m) {
       else { const L = { ...m, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0, ...m.inventory } }; const r = solve(L); if (r.count !== 1) throw new Error(`${m.id}: ${r.count} Lösungen`); pm = toPlacements(L, r.sols[0], E.portsFor); }
       for (const [i, p] of pm) {
         if (p.type === 'shaft') { const z = Math.floor(i / N), zl = Math.floor(p.link / N); if (z > zl) continue;
-          await layer(z); if (!p.fixed) { await pg.click('[data-piece="portal"]'); await pg.click(`[data-cell="${i}"]`); await pg.waitForTimeout(40); }
+          await layer(z); if (!p.fixed) { await shaftUpTool(); await pg.click(`[data-cell="${i}"]`); await pg.waitForTimeout(40); }
           await turnTo(i, 'Anschluss nach ' + DW[(1 + p.rotation) % 4]); const q = pm.get(p.link); await layer(zl); await turnTo(p.link, 'Anschluss nach ' + DW[(1 + q.rotation) % 4]); }
         else { await layer(Math.floor(i / N)); if (!p.fixed) { await pg.click(`[data-piece="${p.type}"]`); await pg.click(`[data-cell="${i}"]`); } await pg.waitForTimeout(40); if (p.type !== 'cross') await turnTo(i, `${p.rotation * 90} Grad`); }
       }

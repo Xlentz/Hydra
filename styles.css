@@ -507,3 +507,6 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
 .gs .gs-dock.packed .piece-btn{padding:0}
 .gs-dock.packed .gs-tile-label{font-size:9.5px;letter-spacing:-.2px}
 @media(max-width:360px){.gs-dock.packed .gs-tile-label{font-size:8.5px}}
+/* Schachtrichtung (V2.42.0) */
+.piece-btn{position:relative}
+.shaft-dir{position:absolute;right:4px;top:3px;font-style:normal;font-size:14px;line-height:1;color:var(--cyan);text-shadow:0 0 4px #19e5ff}

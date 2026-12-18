@@ -523,6 +523,9 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
 .gs .gs-dock.packed .piece-btn{padding:0}
 .gs-dock.packed .gs-tile-label{font-size:9.5px;letter-spacing:-.2px}
 @media(max-width:360px){.gs-dock.packed .gs-tile-label{font-size:8.5px}}
+/* Schachtrichtung (V2.42.0) */
+.piece-btn{position:relative}
+.shaft-dir{position:absolute;right:4px;top:3px;font-style:normal;font-size:14px;line-height:1;color:var(--cyan);text-shadow:0 0 4px #19e5ff}
 
 </style>
 </head>
@@ -1242,7 +1245,7 @@ root.HydraFaultProto = Object.freeze({"chapter":1,"title":"Tiefenalarm (Prototyp
 </script>
 <script>
 // GENERIERT durch tools/build.cjs – nicht von Hand bearbeiten.
-(function(root){root.HydraBuild=Object.freeze({"version":"2.41.2","build":"2f30a0bf9c"});})(typeof window !== "undefined" ? window : globalThis);
+(function(root){root.HydraBuild=Object.freeze({"version":"2.42.0","build":"90240f6508"});})(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
 (function(){
@@ -1404,7 +1407,7 @@ const HB=[
  {k:"wall",t:"Hindernis",x:"Gesperrtes Feld. Hier kann kein Rohr liegen."},
  {k:"colors",t:"Mehrere Farben",x:"Zwei Farben dürfen kein Rohr und kein Portal teilen. Einzige Ausnahme: die beiden Durchgänge einer Kreuzung."},
  {k:"layers",t:"Ebenen",x:"Manche Bretter haben zwei oder mehr Ebenen übereinander. Über dem Brett wählst du die Ebene, die du bearbeitest; „3D“ zeigt alle Ebenen auf einmal. Auf verschiedenen Ebenen können sich Leitungen kreuzen, ohne sich zu berühren. Splitter, Kreuzung, Messpunkt und Ventil funktionieren auf jeder Ebene wie auf einem flachen Brett."},
- {k:"shaft",t:"Schacht",x:"Verbindet zwei benachbarte Ebenen an derselben Stelle. Jedes Schachtende hat einen eigenen Anschluss, den du durch Antippen drehst. Der Strom fließt durch den Anschluss des einen Endes hinein und durch den Anschluss des anderen Endes hinaus – in jede Richtung. Der Pfeil zeigt, ob das andere Ende darüber oder darunter liegt."},
+ {k:"shaft",t:"Schacht",x:"Verbindet zwei benachbarte Ebenen an derselben Stelle. Jedes Schachtende hat einen eigenen Anschluss, den du durch Antippen drehst. Der Strom fließt durch den Anschluss des einen Endes hinein und durch den Anschluss des anderen Endes hinaus – in jede Richtung. Der Pfeil zeigt, ob das andere Ende darüber oder darunter liegt. Ob ein neuer Schacht nach oben oder unten führt, wählst du mit dem Pfeil am Schacht-Knopf: Erneut auf „Schacht“ tippen wechselt die Richtung."},
  {k:"stars",t:"Sterne",x:"3 Sterne ohne Hinweis und mit höchstens 3 Fehlversuchen. Ein Hinweis kostet einen Stern, mehr Fehlversuche ebenfalls. In der Story gibt es keine Sterne: Eine Mission ist bestanden. Hinweis 1 ist frei, jeder weitere kostet einmalig einen Funkspruch aus der Funkreserve (3 zu Beginn, je +1 für Logbuch-Funde und Werkstatt-Aufträge)."}
 ];
 function hbItemHTML(e){return `<div class="hb-item" data-hb="${e.k}"><span class="hb-icon" aria-hidden="true">${HB_ICON[e.k]}</span><div><b>${esc(e.t)}</b><p>${esc(e.x)}</p></div></div>`}
@@ -1440,7 +1443,7 @@ function homeHTML(){
  </div>
  ${saveData.xp>0?rankCardHTML(rk,"hs-rank","button"):""}
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.41.2</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.42.0</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -1494,7 +1497,7 @@ function hintCountLabel(){const n=(currentLevel.hints||[]).length;return `${hint
 function gameHTML(){
  const l=currentLevel,p=levelProgress(l.id),auto=!!saveData.settings.autoConnect;
  const toolCount=Object.keys(Engine.PIECES).filter(type=>(l.inventory[type]||0)>0).length; // ab 4 Bauteilarten wird die Leiste enger (V2.20.0)
- const tools=Object.entries(Engine.PIECES).filter(([type])=>(l.inventory[type]||0)>0).map(([type,pc])=>`<button class="piece-btn ${selectedType===type?"active":""}" data-piece="${type}" ${inventoryRemaining(type)===0?"disabled":""}><span class="piece-preview">${pieceIcon(type)}</span><span class="gs-tile-label">${toolLabel(type)} <b data-count="${type}">${countText(type)}</b></span></button>`).join("");
+ const tools=Object.entries(Engine.PIECES).filter(([type])=>(l.inventory[type]||0)>0).map(([type,pc])=>`<button class="piece-btn ${selectedType===type?"active":""}" data-piece="${type}" ${inventoryRemaining(type)===0?"disabled":""}>${LY()&&type==="portal"?`<i class="shaft-dir" data-shaft-dir aria-hidden="true">${shaftUp?"▲":"▼"}</i>`:""}<span class="piece-preview">${pieceIcon(type)}</span><span class="gs-tile-label">${toolLabel(type)} <b data-count="${type}">${countText(type)}</b></span></button>`).join("");
  return `<section class="game-screen gs">
  <header class="gs-head"><button class="gs-icon-btn" id="exitGame" aria-label="Zurück zur Missionsübersicht">${ICON.back}</button><div class="gs-title"><div class="gs-kicker">${l.storyLabel?esc(l.storyLabel):`${esc(levelLabel(l.id).toUpperCase())} · ${esc(l.sector.toUpperCase())}`}</div><h2${l.title.length>20?' class="long"':""} title="${esc(l.title)}">${esc(l.title)}</h2></div><div class="gs-side"><div class="gs-xp">${saveData.xp.toLocaleString("de-DE")} XP</div>${l.story?`<span class="radio-chip gs-radio" id="gsRadio" aria-label="Funkreserve ${radioInfo().left}">📻 ${radioInfo().left}</span>`:l.storyLabel?"":`<span class="gs-stars" aria-label="${p.stars} von 3 Sternen">${starsHTML(p.stars)}</span>`}</div></header>
  <div class="gs-card gs-bar">
@@ -1650,7 +1653,7 @@ function bindCommon(){
 // Ein Ebenen-Level (cols × rows × layers, Objekte mit z) wird auf ein flaches Level abgebildet: Die Ebenen liegen
 // untereinander, getrennt durch eine Zeile Hindernisse. Ein Schacht ist ein Portalpaar an derselben Stelle zweier Ebenen
 // (Austritt in Eintrittsrichtung) – so prüft die vorhandene Engine den Fluss ohne Änderung. Kein Spielstand, keine XP.
-let layerZ=0,isoView=false,lyErr=null,lyPre=null;
+let layerZ=0,isoView=false,lyErr=null,lyPre=null,shaftUp=true;
 // V2.25.0: echtes Ebenen-Brett (Feldnummer (z*rows+y)*cols+x), eigene Engine-Funktion simulateLayers. Intern heißt der Schacht
 // in der Bauteilleiste „portal“ (Inventar = 2 Enden je Schacht), für die Engine wird er zu „shaft“.
 const LY=()=>currentLevel&&currentLevel.layered;
@@ -1683,7 +1686,7 @@ function countText(type){const inv=currentLevel.inventory[type]||0,left=inventor
 // Fest eingebaute Teile (Werkstatt-Reparatur): gesperrt gegen Entfernen, drehbar; zählen nicht zum Inventar.
 function lyInitPlacements(){const m=new Map();for(const f of currentLevel.prebuilt||[])m.set(lyIdx(f.x,f.y,f.z),f.type==="shaft"?{type:"portal",rotation:f.rotation||0,link:lyIdx(f.link.x,f.link.y,f.link.z)}:{type:f.type,rotation:f.rotation||0});for(const f of currentLevel.fixed||[])m.set(lyIdx(f.x,f.y,f.z),f.type==="shaft"?{type:"portal",rotation:f.rotation||0,link:lyIdx(f.link.x,f.link.y,f.link.z),locked:true}:{type:f.type,rotation:f.rotation||0,locked:true});return m}
 function startLayered(level){currentLevel=level;
- placements=lyInitPlacements();history=[];selectedCell=null;selectedType=level.inventory.straight?"straight":level.inventory.elbow?"elbow":"portal";rotation=0;lastResult=null;flowing=false;hintIndex=0;hintsUsed=0;failedTests=0;layerZ=0;isoView=false;lyErr=null;show("game")}
+ placements=lyInitPlacements();history=[];selectedCell=null;selectedType=level.inventory.straight?"straight":level.inventory.elbow?"elbow":"portal";rotation=0;lastResult=null;flowing=false;hintIndex=0;hintsUsed=0;failedTests=0;layerZ=0;isoView=!!(level.story&&level.layers>1);shaftUp=true;lyErr=null;show("game")}
 
 function boardPanelHTML(){const l=currentLevel,L=l.layered;
  if(!L)return `<div class="board-panel gs-board"><div class="board-header"><span>LEITUNGSRASTER ${l.cols} × ${l.rows}</span><span class="flow-state" id="flowState">● BEREIT</span></div><div class="board" id="board" style="--cols:${l.cols};--rows:${l.rows}" role="group" aria-label="Spielfeld">${boardHTML()}</div></div>`;
@@ -1768,12 +1771,12 @@ function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get
   return done(prior.type==="portal"?"Schachtende gedreht.":prior.type==="splitter"?"Splitter gedreht.":"Rohr gedreht.",prior.type==="portal"?`Der Anschluss zeigt jetzt nach ${DIR_WORD[lyPort(prior)]}.`:`Neue Ausrichtung: ${rotation*90}°.`)}
  if(selectedType==="erase"){setFeedback("Kein Bauteil vorhanden.","Wähle ein belegtes Feld zum Entfernen.");return}
  const tip=lyTips(lyPre).get(index);
- if(selectedType==="portal"){const [x,y,z]=lyPos(index),cand=[z+1,z-1].filter(k=>k>=0&&k<l.layers).map(k=>lyIdx(x,y,k)).find(m=>!lyFixed(m)&&!placements.has(m));
+ if(selectedType==="portal"){const [x,y,z]=lyPos(index),cand=(shaftUp?[z+1,z-1]:[z-1,z+1]).filter(k=>k>=0&&k<l.layers).map(k=>lyIdx(x,y,k)).find(m=>!lyFixed(m)&&!placements.has(m));
   if(inventoryRemaining("portal")<2){setFeedback("Bauteil-Limit erreicht.","Alle Schächte dieser Mission sind verbaut. Entferne zuerst einen.");return}
   if(cand===undefined){setFeedback("Kein Platz für einen Schacht.","Auf den benachbarten Ebenen ist dieses Feld belegt.");return}
   pushHistory();tactile("place");const din=tip?(tip.dir+2)%4:3,dout=tip?tip.dir:1;
   placements.set(index,{type:"portal",rotation:(din+3)%4,link:cand});placements.set(cand,{type:"portal",rotation:(dout+3)%4,link:index});selectedCell=index;
-  return done("Schacht gesetzt.",`Er führt zu Ebene ${lyZ(cand)+1}. Tippe ein Schachtende an, um seinen Anschluss zu drehen.`)}
+  const up=lyZ(cand)>z,want=shaftUp?"oben":"unten";return done("Schacht gesetzt.",up===shaftUp?`Er führt nach ${want} zu Ebene ${lyZ(cand)+1}. Tippe ein Schachtende an, um seinen Anschluss zu drehen.`:`Nach ${want} ist hier kein Platz, deshalb führt er nach ${up?"oben":"unten"} zu Ebene ${lyZ(cand)+1}. Tippe ein Schachtende an, um seinen Anschluss zu drehen.`)}
  if(inventoryRemaining(selectedType)<=0){setFeedback("Bauteil-Limit erreicht.",`Alle ${currentLevel.inventory[selectedType]} ${({straight:"Geraden",elbow:"Bögen",splitter:"Splitter",cross:"Kreuzungen"})[selectedType]} dieser Mission sind verbaut.`);return}
  let r=rotation;if(saveData.settings.autoConnect&&tip){const need=(tip.dir+2)%4;for(let k=0;k<4;k++){const q=(rotation+k)%4;if(selectedType==="splitter"?Engine.splitterDirections({rotation:q}).input===need:Engine.portsFor({type:selectedType,rotation:q}).includes(need)){r=q;break}}}
  pushHistory();tactile("place");placements.set(index,{type:selectedType,rotation:r});selectedCell=index;rotation=r;
@@ -1912,7 +1915,7 @@ function startStory(ci,mi){if(!Story[ci]||!Story[ci].missions[mi]||!storyOpen(ci
  const paid=Math.max(1,(storyLoad().hints||{})[m.id]||1);if(paid>1){hintIndex=paid-1;hintsUsed=1;const hc=$("#hintCount");if(hc)hc.textContent=hintCountLabel()}
  openModal(m.title,b.text,`<button class="action-btn primary" data-modal-close>${m.kind==="repair"?"Reparatur beginnen":m.fault?"Reparatur beginnen":"Los geht’s"}</button>`);
  $("#modalKicker").textContent="FUNKSPRUCH · "+b.from.toUpperCase();
- if(storyFirstLayered(ci,mi))$("#modalExtra").innerHTML=`<div class="story-teach"><b>Neu: Etagen</b>${STORY_LAYERS_SVG}<p>Ab jetzt hat das Brett zwei Etagen übereinander. Mit den leuchtenden Tasten über dem Brett wechselst du die Etage, „3D“ zeigt beide auf einmal. Ein Schacht verbindet die Etagen an derselben Stelle.</p></div>`;
+ if(storyFirstLayered(ci,mi))$("#modalExtra").innerHTML=`<div class="story-teach"><b>Neu: Etagen</b>${STORY_LAYERS_SVG}<p>Ab jetzt hat das Brett zwei Etagen übereinander. Die Mission beginnt in der 3D-Ansicht mit beiden Etagen; tippe eine Etage an, um dort zu bauen. Mit den leuchtenden Tasten über dem Brett wechselst du die Etage, „3D“ zeigt wieder beide. Ein Schacht verbindet die Etagen an derselben Stelle.</p></div>`;
  else if(m.fault){const first=storyFirstFault(ci,mi),hl=first&&(storyLoad().choices||{}).hl7==="restart";$("#modalExtra").innerHTML=`<div class="story-teach"><b>${first?"Neu: Störfall":"Störfall"} · Ziel: höchstens ${m.fault.minChanges} Eingriffe</b><p>${first?"Das alte Netz liegt schon auf dem Brett. Das rissige Feld ist verschüttet, dort kann kein Rohr mehr liegen. Vorhandene Teile darfst du drehen, entfernen und umsetzen. Jedes Feld, das am Ende anders aussieht als zu Beginn, ist ein Eingriff – der Zähler oben zeigt sie. Wer das Ziel erreicht, bekommt einen Funkspruch.":"Jedes geänderte Feld ist ein Eingriff. Erreichst du das Ziel, gibt es einen Funkspruch."}</p>${hl?'<p class="story-reward">📻 HL-7 hat dir zu Beginn von Akt II zwei Funksprüche überlassen.</p>':""}</div>`}}
 function storyFirstFault(ci,mi){for(let c=0;c<Story.length;c++)for(let i=0;i<Story[c].missions.length;i++)if(Story[c].missions[i].fault)return c===ci&&i===mi;return false}
 function storyWin(){if(view!=="game"||!LY()||!currentLevel.story)return;const {ci,mi,id}=currentLevel.story,m=Story[ci].missions[mi];
@@ -1933,7 +1936,7 @@ function startLevel(id){
 function bindGame(){
  $("#exitGame").onclick=()=>{clearTimeout(runFlowLayers.t);storyBoardSave();show(currentLevel&&currentLevel.story?"story":currentLevel&&currentLevel.faultProto?"fault":LY()?"home":"levels")};if(LY())bindLayers()
  $("#board").querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));
- document.querySelectorAll("[data-piece]").forEach(b=>b.onclick=()=>{selectedType=b.dataset.piece;selectedCell=null;rotation=0;refreshGame();});
+ document.querySelectorAll("[data-piece]").forEach(b=>b.onclick=()=>{const pc=b.dataset.piece;if(LY()&&pc==="portal"){if(selectedType==="portal")shaftUp=!shaftUp;selectedType=pc;selectedCell=null;rotation=0;refreshGame();setFeedback(`Schacht nach ${shaftUp?"oben":"unten"} ${shaftUp?"▲":"▼"}.`,`Erneut antippen: nach ${shaftUp?"unten":"oben"}.`);return}selectedType=pc;selectedCell=null;rotation=0;refreshGame();});
  $("#rotateBtn").onclick=rotateSelection;
  $("#autoConnectBtn").onclick=toggleAutoConnect;
  $("#undoBtn").onclick=undo;
@@ -1943,7 +1946,7 @@ function bindGame(){
  $("#infoBtn").onclick=toggleInfo;
  $("#modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")closeModal()};
 }
-function refreshGame(){const old=$("#board");if(!old)return;if(LY())updateLayerChrome();old.innerHTML=boardHTML();if(LY())bindLayers();old.querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));document.querySelectorAll("[data-piece]").forEach(b=>{b.classList.toggle("active",b.dataset.piece===selectedType);const isErase=b.dataset.piece==="erase";const left=isErase?null:inventoryRemaining(b.dataset.piece);b.disabled=isErase?false:left===0;const count=b.querySelector("[data-count]");if(count)count.textContent=countText(b.dataset.piece);});const inv=$("#inventorySummary");if(inv)inv.textContent=inventorySummary();const sel=$("#selectedLabel");if(sel)sel.textContent=selectedType==="erase"?"Entfernen":toolLabel(selectedType);$("#rotationLabel").textContent=(rotation*90)+"°";const autoBtn=$("#autoConnectBtn");if(autoBtn){autoBtn.textContent=`Auto ${saveData.settings.autoConnect?"an":"aus"}`;autoBtn.classList.toggle("on",!!saveData.settings.autoConnect);autoBtn.setAttribute("aria-pressed",String(!!saveData.settings.autoConnect));}faultChipUpdate();refreshFlowState()}
+function refreshGame(){const old=$("#board");if(!old)return;if(LY())updateLayerChrome();old.innerHTML=boardHTML();if(LY())bindLayers();old.querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));document.querySelectorAll("[data-piece]").forEach(b=>{b.classList.toggle("active",b.dataset.piece===selectedType);const isErase=b.dataset.piece==="erase";const left=isErase?null:inventoryRemaining(b.dataset.piece);b.disabled=isErase?false:left===0;const count=b.querySelector("[data-count]");if(count)count.textContent=countText(b.dataset.piece);});const inv=$("#inventorySummary");if(inv)inv.textContent=inventorySummary();document.querySelectorAll("[data-shaft-dir]").forEach(e=>e.textContent=shaftUp?"▲":"▼");const sel=$("#selectedLabel");if(sel)sel.textContent=selectedType==="erase"?"Entfernen":toolLabel(selectedType);$("#rotationLabel").textContent=(rotation*90)+"°";const autoBtn=$("#autoConnectBtn");if(autoBtn){autoBtn.textContent=`Auto ${saveData.settings.autoConnect?"an":"aus"}`;autoBtn.classList.toggle("on",!!saveData.settings.autoConnect);autoBtn.setAttribute("aria-pressed",String(!!saveData.settings.autoConnect));}faultChipUpdate();refreshFlowState()}
 function tapCell(index){
  if(LY())return lyTap(index);
  const x=index%currentLevel.cols,y=Math.floor(index/currentLevel.cols);

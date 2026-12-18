@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.41.2_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.42.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -451,12 +451,27 @@ with sync_playwright() as p:
     pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show')
     check('Etagen: Erklärung „Neu: Etagen“ bei der ersten Mission mit zwei Etagen',pg.query_selector('#modalExtra .story-teach svg') is not None and 'NEU: ETAGEN' in pg.inner_text('#modalExtra').upper())
     pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(150)
+    check('Etagen: Story-Mission startet in der 3D-Ansicht (V2.42.0)',pg.query_selector('#ly3d.on') is not None and pg.eval_on_selector_all('#board .ly-plane','e=>e.length')==2)
     t1=pg.evaluate("[!!document.querySelector('#layerTabs.teach'),!!document.querySelector('#ly3d.teach')]")
     pg.click('#layerTabs [data-layer="1"]');pg.wait_for_timeout(150)
     t2=pg.evaluate("[!!document.querySelector('.teach'),JSON.parse(localStorage.getItem('hydra-logic-v2-save')).story.hint]")
     check('Etagen: Tasten und 3D leuchten bis zum ersten Wechsel, danach gemerkt',t1==[True,True] and t2==[False,{'layers':1}],(t1,t2))
     check('Etagen: kein Scrollen mit Erklärung',pg.evaluate('document.documentElement.scrollHeight<=innerHeight+1'))
     pg.click('#ly3d');check('Etagen: 3D-Ansicht zeigt beide Etagen',pg.eval_on_selector_all('#board .ly-plane','e=>e.length')==2);pg.click('#ly3d')
+    # V2.42.0: Schachtrichtung wählbar – erneutes Antippen von „Schacht“ wechselt nach oben/unten
+    pg.evaluate("(s=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));v.story=s;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})({done:{S1:1,S2:1,S3:1,R1:1},hint:{layers:1,radio:1}})");pg.goto(URL+'?story');pg.wait_for_selector('.story-next')
+    pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_selector('#layerTabs')
+    pg.click('#layerTabs [data-layer="1"]');pg.wait_for_timeout(100)
+    pg.click('[data-piece="portal"]');_d1=pg.text_content('[data-shaft-dir]');pg.click('[data-piece="portal"]');_d2=pg.text_content('[data-shaft-dir]')
+    check('Schacht: erneutes Antippen wechselt die Richtung (▲ → ▼)',_d1=='▲' and _d2=='▼' and 'Schacht nach unten' in pg.inner_text('#gameFeedback'),(_d1,_d2,pg.inner_text('#gameFeedback')))
+    _free=pg.eval_on_selector_all('#board [data-cell][aria-label^="Freies Feld"]','e=>e.map(b=>+b.dataset.cell)')
+    pg.click(f'[data-cell="{_free[0]}"]');pg.wait_for_timeout(100)
+    _fb=pg.inner_text('#gameFeedback')
+    check('Schacht nach unten: führt von Etage 2 zu Etage 1','nach unten zu Ebene 1' in _fb,_fb)
+    pg.click('[data-piece="erase"]');pg.click(f'[data-cell="{_free[0]}"]');pg.wait_for_timeout(80)
+    pg.click('[data-piece="portal"]');pg.click('[data-piece="portal"]');_d3=pg.text_content('[data-shaft-dir]')
+    pg.click(f'[data-cell="{_free[0]}"]');pg.wait_for_timeout(100);_fb=pg.inner_text('#gameFeedback')
+    check('Schacht nach oben auf oberster Etage: Hinweis und Ausweichen nach unten',_d3=='▲' and 'Nach oben ist hier kein Platz' in _fb,(_d3,_fb))
     # V2.33.0: Logbuch – Wand mit Kerbe in „Baugrube“ (S3) antippen
     pg.evaluate("(s=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save')||'null')||{version:2,xp:0,levels:{},settings:{}};v.story=s;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})({done:{S1:3,S2:3}})");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
     pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(150)
