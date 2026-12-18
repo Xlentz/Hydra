@@ -385,6 +385,8 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 .ly-tube-in{fill:none;stroke:var(--c);stroke-width:2;opacity:.45}
 .ly-tube-lbl{font-size:15px;font-weight:900;font-family:var(--font-mono)}
 .ly-tabs.many .ly-txt small{display:none}.ly-tabs.many .ly-tab{gap:6px;padding:5px 6px}.ly-tabs.many .ly-mini svg{width:36px;height:36px}
+.ly-tabs.many:not(.four) .ly-mini svg{width:30px;height:30px}
+.ly-tabs.many:not(.four) .ly-txt b{font-size:11px;letter-spacing:.05em;white-space:nowrap}
 .ly-lbl{font-size:11px;font-weight:900}
 .ly-name{font-size:10px;font-family:var(--font-mono);letter-spacing:.15em;fill:#79f3ff}
 .ly-flow{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:lyflow 1.3s ease-in-out forwards;filter:drop-shadow(0 0 5px currentColor)}

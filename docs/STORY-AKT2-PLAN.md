@@ -1,4 +1,4 @@
-# Akt II „Tiefenalarm“ – Kapitelplan (freigegeben 17.12.2026 mit „K“: Antworten 1–4 wie empfohlen; Etappe 1 umgesetzt in V2.40.0; Kapitel 8–9 in V2.43.0; Kapitel 10–11 in V2.44.0)
+# Akt II „Tiefenalarm“ – Kapitelplan (freigegeben 17.12.2026 mit „K“: Antworten 1–4 wie empfohlen; Etappe 1 umgesetzt in V2.40.0; Kapitel 8–9 in V2.43.0; Kapitel 10–11 in V2.44.0; Finale Kapitel 12 in V2.45.0 – Akt II vollständig)
 
 Grundlage: `docs/STORY-GESAMTBILD.md` (Akt II, Kopf 1 „Der Riss“), Störfall-Prototyp V2.37.0 (abgenommen:
 verständlich, macht Spaß), Funkreserve V2.39.x. Noch nichts davon ist umgesetzt.

@@ -5,6 +5,7 @@
  "actPlan": 6,
  "title": "Der Riss",
  "intro": "Hinter dem Eingang unter Keller 2 liegt ein Netz, älter als die Stadt. Ein Riss zieht sich durch alle Etagen bis nach Sektor null. Flick es Stück für Stück – das Finale von Akt II.",
+ "outro": "Der Riss ist geflickt, die Stadt hat wieder Strom. Doch unter Sektor null liegt ein Werk, das in keinem Plan steht – und auf seinem Tor der erste von neun Köpfen.",
  "missions": [
   {
    "id": "Z1",
