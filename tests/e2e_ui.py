@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.41.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.41.1_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -387,6 +387,16 @@ with sync_playwright() as p:
     check('Störfall in der Story: Briefing von HL-7 mit Ziel',all(t in pg.inner_text('#modalBackdrop') for t in ['HL-7','HÖCHSTENS 2']),pg.inner_text('#modalBackdrop')[:200])
     pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_selector('#faultCount')
     check('Störfall in der Story: Zähler 0/2, rissige Wand, kein Scrollen',pg.inner_text('#faultCount')=='0/2' and pg.query_selector('#board [aria-label*="Bruchstelle"]') is not None and pg.evaluate('document.documentElement.scrollHeight')<=844,pg.inner_text('#faultCount'))
+    # V2.41.1: Messpunkt auf Etagen-Brettern in seiner Farbe (Raute sichtbar)
+    pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
+    pg.evaluate("(()=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));const done={};for(const ch of HydraStory.slice(0,3))for(const m of ch.missions)done[m.id]=1;v.story={done,hint:{layers:1,radio:1}};localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})()");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
+    pg.click('[data-story="3:0"]');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_selector('#layerTabs')
+    pg.click('#layerTabs [data-layer="0"]');pg.wait_for_selector('#board [aria-label^="Messpunkt A"]')
+    _cp=pg.eval_on_selector('#board [aria-label^="Messpunkt A"]','e=>[e.style.getPropertyValue("--cp").trim(),getComputedStyle(e.querySelector(".cp-mark path")).stroke]')
+    check('Messpunkt auf Etagen: Raute in der Farbe der Leitung',_cp[0].lower()=='#19e5ff' and _cp[1] not in ('none',''),_cp)
+    pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
+    pg.evaluate("(()=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));const done={};for(const ch of HydraStory.slice(0,6))for(const m of ch.missions)done[m.id]=1;v.story={done,choices:{hl7:'restart'},hint:{layers:1,radio:1}};localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})()");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
+    pg.click('[data-story="6:0"]');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_selector('#faultCount')
     # V2.41.0: Story-Brett bleibt erhalten, bezahlte Hinweise bleiben freigeschaltet
     pg.click('[data-piece="erase"]');pg.click('#board [aria-label*="Bogen"]');pg.wait_for_timeout(150)
     pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
