@@ -517,6 +517,12 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
 /* V2.41.0: bereits freigeschaltete Hinweise im Hinweis-Dialog */
 .hint-prev{margin:0 0 10px;padding:8px 10px;border-left:2px solid rgba(178,138,255,.5);color:#bfb3e6;font-size:14px;line-height:1.4;text-align:left}
 .hint-prev p{margin:0 0 6px}
+/* V2.41.2: sieben Knöpfe (fünf Bauteile, Entfernen, Drehen) – Drehknopf schmaler, Beschriftungen passen */
+.gs-dock.packed{gap:3px}
+.gs .gs-dock.packed .gs-rotate{flex:0 0 46px;width:46px}
+.gs .gs-dock.packed .piece-btn{padding:0}
+.gs-dock.packed .gs-tile-label{font-size:9.5px;letter-spacing:-.2px}
+@media(max-width:360px){.gs-dock.packed .gs-tile-label{font-size:8.5px}}
 
 </style>
 </head>
@@ -1236,7 +1242,7 @@ root.HydraFaultProto = Object.freeze({"chapter":1,"title":"Tiefenalarm (Prototyp
 </script>
 <script>
 // GENERIERT durch tools/build.cjs – nicht von Hand bearbeiten.
-(function(root){root.HydraBuild=Object.freeze({"version":"2.41.1","build":"ee705e3fad"});})(typeof window !== "undefined" ? window : globalThis);
+(function(root){root.HydraBuild=Object.freeze({"version":"2.41.2","build":"2f30a0bf9c"});})(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
 (function(){
@@ -1434,7 +1440,7 @@ function homeHTML(){
  </div>
  ${saveData.xp>0?rankCardHTML(rk,"hs-rank","button"):""}
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.41.1</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.41.2</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -1497,7 +1503,7 @@ function gameHTML(){
  </div>
  ${boardPanelHTML()}
  <div class="game-feedback gs-msg" id="gameFeedback" role="status" aria-live="polite"><b>Aufgabe.</b> ${esc(l.description)}</div>
- <div class="gs-dock${toolCount>=4?" crowded":""}">${tools}<button class="piece-btn erase ${selectedType==="erase"?"active":""}" data-piece="erase"><span class="piece-preview"><svg viewBox="0 0 48 30" aria-hidden="true"><path d="M16 7L32 23M32 7L16 23"/></svg></span><span class="gs-tile-label">Entfernen</span></button><button id="rotateBtn" class="gs-rotate" aria-label="Ausgewähltes Bauteil drehen">${ICON.rotate}<span id="rotationLabel">${rotation*90}°</span></button></div>
+ <div class="gs-dock${toolCount>=4?" crowded":""}${toolCount>=5?" packed":""}">${tools}<button class="piece-btn erase ${selectedType==="erase"?"active":""}" data-piece="erase"><span class="piece-preview"><svg viewBox="0 0 48 30" aria-hidden="true"><path d="M16 7L32 23M32 7L16 23"/></svg></span><span class="gs-tile-label">Entfernen</span></button><button id="rotateBtn" class="gs-rotate" aria-label="Ausgewähltes Bauteil drehen">${ICON.rotate}<span id="rotationLabel">${rotation*90}°</span></button></div>
  <div class="gs-actions"><button class="gs-icon-btn lg" id="undoBtn" aria-label="Rückgängig">${ICON.undo}</button><button class="gs-icon-btn lg" id="resetBtn" aria-label="Neu starten">${ICON.reset}</button><button class="gs-test" id="testBtn">${ICON.play}<span>Fluss testen</span></button><button class="gs-hint" id="hintBtn" aria-label="Hinweis anzeigen">${ICON.hint}<span id="hintCount">${hintCountLabel()}</span></button></div>
  </section>${modalHTML()}`;
 }
@@ -1687,7 +1693,10 @@ function layerTabsHTML(){const L=LY();let h="";for(let z=L.layers-1;z>=0;z--){co
 function layerMiniSVG(z){const l=currentLevel,c=9,g=1.5,res=lastResult||lyPre;let s=`<svg viewBox="0 0 ${l.cols*(c+g)} ${l.rows*(c+g)}" aria-hidden="true">`;
  for(let y=0;y<l.rows;y++)for(let x=0;x<l.cols;x++){const i=lyIdx(x,y,z),px=x*(c+g),py=y*(c+g),f=lyFixed(i),e=f==="source"||f==="target"?[...l.sources,...l.targets].find(o=>o.x===x&&o.y===y&&o.z===z):null,p=placements.get(i),seg=p?lySeg(i,res):null;
   s+=`<rect x="${px}" y="${py}" width="${c}" height="${c}" rx="2" fill="${f==="wall"?"#2a3d57":"#0b1828"}" stroke="#1f3654" stroke-width=".6"/>`;
+  const cp=lyAt(l.checkpoints,i),vv=f==="valve"?lyAt(l.valves,i):null; // V2.41.2: Messpunkt (Raute) und Ventil (Quadrat) in ihrer Farbe
   if(e)s+=`<circle cx="${px+c/2}" cy="${py+c/2}" r="3.4" fill="${e.color}"/>`;
+  else if(vv)s+=`<rect x="${px+2}" y="${py+2}" width="${c-4}" height="${c-4}" rx="1" fill="none" stroke="${vv.color}" stroke-width="1.4"/>`;
+  else if(cp&&!p)s+=`<path d="M${px+c/2} ${py+1.2}L${px+c-1.2} ${py+c/2}L${px+c/2} ${py+c-1.2}L${px+1.2} ${py+c/2}Z" fill="none" stroke="${cp.color}" stroke-width="1.2"/>`;
   else if(p)s+=p.type==="portal"?`<rect x="${px+1.5}" y="${py+1.5}" width="${c-3}" height="${c-3}" rx="1.5" fill="none" stroke="${seg?seg.color:"#a9bdd7"}" stroke-width="1.4"/>`:`<rect x="${px+2.5}" y="${py+2.5}" width="${c-5}" height="${c-5}" rx="1" fill="${seg?seg.color:"#6f88a5"}"/>`}
  return s+"</svg>"}
 const LY_EDGE=[[50,0],[100,50],[50,100],[0,50]];

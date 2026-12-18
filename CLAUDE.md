@@ -11,7 +11,7 @@ Diese Datei richtet sich an Claude (Claude Code) und an alle, die am Projekt wei
 ## Was ist Hydra-Logic?
 Ein Rohr-Puzzle über gerichtete Energieflüsse. Quellen senden Strom in eine Richtung, der Spieler legt Bauteile aus einem begrenzten Level-Inventar, bis jede Quelle ihre gleichfarbigen Senken erreicht. Reines HTML/CSS/JavaScript, **keine externen Bibliotheken, keine Build-Abhängigkeiten** außer Node.js für Build und Tests.
 
-Stand: **V2.41.1**, 256 Level in 13 Kapiteln und 4 Stufen (Level 26–256 generiert); Story: Akt I (Kapitel 1–6) und Akt II Kapitel 7. Weitere Level kommen als Erweiterungen ans Ende einer Stufe (siehe `docs/ROADMAP.md`).
+Stand: **V2.41.2**, 256 Level in 13 Kapiteln und 4 Stufen (Level 26–256 generiert); Story: Akt I (Kapitel 1–6) und Akt II Kapitel 7. Weitere Level kommen als Erweiterungen ans Ende einer Stufe (siehe `docs/ROADMAP.md`).
 
 ## Befehle
 | Befehl | Zweck |
@@ -24,6 +24,7 @@ Stand: **V2.41.1**, 256 Level in 13 Kapiteln und 4 Stufen (Level 26–256 generi
 | `npm run test:play` | Browser-Test: jedes Level vom leeren Brett aus per Antippen lösen (Bauteil wählen, Feld antippen, drehen). |
 | `npm run test:story` | Story-Kapitel im Browser per Antippen lösen (Node-Playwright, nicht in der CI; `node tools/story-play.cjs 4 5` nur einzelne Kapitel, `--shots <Ordner>` für Screenshots). |
 | `npm run test:fault` | Prototyp Störfall im Browser per Antippen mit der kleinsten Zahl an Eingriffen lösen (Node-Playwright, nicht in der CI, `--shots <Ordner>`; seit V2.40.0 `node tools/fault-play.cjs --story 7 [--choice isolate]` für Story-Kapitel mit Störfällen). |
+| `npm run test:storyaudit` | Darstellungsprüfung aller Story-Missionen im Browser (seit V2.41.2): jede Etage und 3D-Ansicht, Farben und Symbole je Feld, Feldgröße, kein Scrollen, abgeschnittene Beschriftungen; `node tools/story-audit.cjs <Ordner>` zusätzlich mit Screenshots. Vor jeder Veröffentlichung neuer Story-Kapitel ausführen. |
 | `npm run storyqa` | Story-Qualitätsprüfung ohne Durchspielen: Suchaufwand je Mission, Einordnung in die Stufen der Einsätze, eindeutige Lösung; mit `node tools/story-qa.cjs --facts` zusätzlich Hinweise neben den Wegen der Lösung. |
 
 ## Dateien
