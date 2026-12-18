@@ -1,0 +1,363 @@
+{
+ "chapter": 12,
+ "act": 2,
+ "actTitle": "Tiefenalarm",
+ "actPlan": 6,
+ "title": "Der Riss",
+ "intro": "Hinter dem Eingang unter Keller 2 liegt ein Netz, älter als die Stadt. Ein Riss zieht sich durch alle Etagen bis nach Sektor null. Flick es Stück für Stück – das Finale von Akt II.",
+ "missions": [
+  {
+   "id": "Z1",
+   "title": "Hinter dem Eingang",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "valves": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "fault": "bruch",
+    "seed": 33,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 3",
+    "Keller 2",
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Wir sind durch. Unter Keller 2 liegt ein dritter Keller, und er ist verkabelt. Alte Leitungen, älter als die Stadt. Eine davon ist gerissen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Leitung hält. Schau dir die Ventile an – kein Hersteller, keine Seriennummer. Nur ein Zeichen: ein Kopf mit einem Riss."
+   },
+   "description": "Ein Riss hat das alte Netz unterbrochen. Leg die Leitung neu, mit möglichst wenigen Eingriffen. Jede Leitung muss durch ihr Ventil.",
+   "hints": [
+    "Der Riss liegt in der untersten Etage, am Ostrand hinter dem Cyan-Ventil. Violett ist nicht betroffen.",
+    "Cyan steigt direkt hinter dem Ventil an der Ostkante durch einen Schacht in die mittlere Etage. Dort ein Feld nach Süden, nach Westen und dann nach Süden in die Senke. Der alte Schacht an der Südostecke fällt weg."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Keller 3 erfasst. Die Leitungen hier sind nicht in meinen Plänen. Sie sind älter als ich."
+     }
+    },
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Keller 3. Ohne HL-7 haben wir keine Pläne mehr. Wir müssen uns auf unsere Augen verlassen."
+     }
+    }
+   }
+  },
+  {
+   "id": "Z2",
+   "title": "Doppelter Druck",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "fault": "doppelt",
+    "seed": 28,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 3",
+    "Keller 2",
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Je tiefer wir gehen, desto stärker drückt es. Ein Bruch, und gleichzeitig verlangt eine neue Senke Strom. Das Werk zieht Energie zu sich."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Beides geflickt. Die neue Senke ist kein Abnehmer der Stadt. Sie liegt im Fels – das Werk hat sie selbst gesetzt."
+   },
+   "description": "Ein Bruch und ein neuer Abnehmer zugleich. Repariere beides, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Cyan ist doppelt betroffen: Der Riss liegt in der mittleren Etage am Nordrand, und dort wartet auch die neue Senke. Violett bleibt, wie es ist.",
+    "Führ Cyan in der untersten Etage ein Feld nach Norden, dann nach Westen und steig dort durch einen neuen Schacht hinauf. Oben läuft die Leitung nach Süden in einen Splitter: ein Ast weiter zum alten Schacht, der andere über ein gerades Stück nach Osten zur neuen Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Zwei Störungen gleichzeitig. Die neue Senke meldet sich mit einer Kennung, die ich nicht vergeben habe."
+     }
+    }
+   }
+  },
+  {
+   "id": "Z3",
+   "title": "Die Quelle weicht aus",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "valves": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "fault": "verlegt",
+    "turn": true,
+    "seed": 3,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 3",
+    "Keller 2",
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Eine Quelle ist umgezogen, mitten zwischen den Ventilen. Diesmal hat sie sich auch gedreht."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Angeschlossen. Ich glaube, sie weicht nicht uns aus. Sie weicht dem Riss aus, der sich unter uns auftut."
+   },
+   "description": "Die Quelle ist umgezogen und zeigt in eine neue Richtung. Schließ das Netz an ihrem neuen Ort an, mit möglichst wenigen Eingriffen. Jede Leitung muss durch ihr Ventil.",
+   "hints": [
+    "Cyan ist in der mittleren Etage umgezogen, schräg vor seinen alten Platz. Der Rest des Netzes bleibt, wie er ist.",
+    "Zwei Bögen genügen: Von der neuen Quelle ein Feld nach Norden, dann nach Osten auf den alten Platz und dort nach Norden in den Schacht."
+   ],
+   "variants": {
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Wieder eine Wanderung. Ohne HL-7 sehe ich nur, was vor mir liegt: Die Quelle hat sich gedreht."
+     }
+    }
+   }
+  },
+  {
+   "id": "Z4",
+   "title": "Sektor null",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "checkpoints": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "seed": 97,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 3",
+    "Keller 2",
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Hier beginnt Sektor null, der Bereich aus Vells Bauprotokoll. Wir brauchen ein eigenes Netz, quer durch drei Keller, jede Leitung über ihren Messpunkt."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Das Netz läuft. Und hinter der Wand lag ein Notizbuch. Die Handschrift kenne ich aus dem Labor: Dr. Lorentz."
+   },
+   "description": "Neubau: Verbinde beide Quellen über drei Etagen mit ihren Senken, jede Leitung über ihren Messpunkt.",
+   "hints": [
+    "Beide Leitungen wechseln mehrmals die Etage. Cyan muss hinunter zu seinem Messpunkt und wieder herauf.",
+    "Violett: direkt südlich der Quelle hinab in die mittlere Etage, dort zwei Felder nach Westen, dann nach Süden über den Messpunkt in einen Schacht. Unten liegt die Senke gleich östlich davon."
+   ],
+   "logbook": {
+    "id": "L10",
+    "x": 2,
+    "y": 2,
+    "z": 0,
+    "title": "Letzte Notiz von Dr. Lorentz",
+    "from": "Dr. Lorentz",
+    "text": "Wir haben den ersten Kopf geweckt, um die Stadt zu speisen. Er hat den Fels gespalten und sich selbst begraben. Vell will ihn wieder öffnen. Wenn jemand das liest: Flickt den Riss, aber verschließt ihn nicht. Er atmet."
+   },
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Sektor null. Die Dämpfung, die ich abgeschaltet habe, lag hier. In einer Wand der untersten Etage messe ich Papier."
+     }
+    },
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Sektor null. Vells Protokoll hat ihn beschrieben, aber nie betreten. Klopf die Wände ab – hier hat jemand etwas versteckt."
+     }
+    }
+   }
+  },
+  {
+   "id": "Z5",
+   "title": "Vier Etagen",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 4,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     2,
+     3
+    ],
+    "valves": [
+     1,
+     1
+    ],
+    "len": [
+     6,
+     9
+    ],
+    "fault": "bruch",
+    "seed": 6,
+    "tries": 60
+   },
+   "floors": [
+    "Sektor null",
+    "Keller 3",
+    "Keller 2",
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Direktor Vell · Bauleitung",
+    "text": "Ich habe Ihre Berichte gelesen. Sie flicken? Ich will, dass das Ding unter der Stadt endlich Strom liefert. Schließen Sie es an, über alle Etagen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Vier Etagen, alles dicht. Und Vell hat recht mit einem: Da unten ist eine Quelle. Aber sie gehört nicht ihm."
+   },
+   "description": "Ein Riss hat das alte Netz unterbrochen. Leg die Leitung neu, mit möglichst wenigen Eingriffen. Das Netz reicht über vier Etagen, jede Leitung muss durch ihr Ventil.",
+   "hints": [
+    "Der Riss liegt in der zweiten Etage von unten. Nur Cyan ist betroffen, und es braucht kein neues Teil.",
+    "Die zwei Cyan-Schächte dort liegen direkt nebeneinander. Dreh ihre Anschlüsse zueinander und nimm den Bogen am Riss weg."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Vier Etagen, ein Riss durch alle. Direktor Vell fordert Volllast. Ich empfehle das Gegenteil."
+     }
+    }
+   }
+  },
+  {
+   "id": "Z6",
+   "title": "Der Riss",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 4,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     2,
+     3
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "len": [
+     6,
+     9
+    ],
+    "fault": "bruch",
+    "seed": 99,
+    "tries": 60
+   },
+   "floors": [
+    "Sektor null",
+    "Keller 3",
+    "Keller 2",
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Das ist er. Der Riss geht von Sektor null bis unter den Sockel. Ein letztes Netz, vier Etagen, eine Kreuzung mitten im Riss. Wenn es hält, hält die Stadt."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Es hält. Und unter dem Riss öffnet sich etwas: ein Werk, riesig, in keinem Plan verzeichnet. Und auf dem Tor, eingeschlagen in den Stein, der erste von neun Köpfen."
+   },
+   "description": "Ein Riss hat das alte Netz unterbrochen. Leg die Leitung neu, mit möglichst wenigen Eingriffen. Das Netz reicht über vier Etagen.",
+   "hints": [
+    "Der Riss liegt in der zweiten Etage von unten am Nordrand. Cyan muss nach Süden ausweichen, mitten durch die Leitung von Violett.",
+    "Die Kreuzung wandert aus der untersten in die zweite Etage, dorthin, wo Cyan die violette Leitung kreuzt. Cyan steigt direkt nördlich der Quelle auf, läuft durch die Kreuzung nach Süden und steigt dahinter weiter. Oben führt die Leitung nach Norden, mit einem Bogen nach Westen und gleich wieder nach Norden zur Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Letzte Reparatur dieses Abschnitts. Unter Sektor null messe ich ein Bauwerk von der Größe der Stadt. Es ist nicht in meinen Plänen."
+     }
+    },
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Letzte Reparatur. Danach gehen wir runter, mit oder ohne Vells Erlaubnis."
+     }
+    }
+   }
+  }
+ ]
+}
