@@ -5,12 +5,13 @@
 //   2. Das Level vor dem Störfall L1 entsteht durch Rückgängigmachen des Störfalls:
 //        bruch   – L2 hat an der Bruchstelle ein Hindernis; in L1 ist das Feld frei und das alte Netz läuft hindurch.
 //        abnehmer – L2 hat eine zusätzliche Senke; in L1 fehlt sie (das alte Netz versorgt sie nicht).
+//        doppelt  – (seit V2.44.0, „Doppelschaden“) beides zugleich: eine Bruchstelle und eine neue Senke.
 //   3. Unter den Lösungen von L1 wird das alte Netz N1 gewählt, das S2 am nächsten liegt (aber mindestens 2 Eingriffe
 //      braucht). Startbrett = N1 ohne das Teil an der Bruchstelle.
 //   4. Inventar T je Bauteil = max(Startbrett, S2); mit T muss L2 weiterhin genau eine Lösung haben.
 //   5. Kleinste Zahl an Eingriffen (Felder, die sich gegenüber dem Start ändern; liegen gebliebene Teile sind erlaubt,
 //      solange das Inventar reicht) wird berechnet und als Ziel gespeichert.
-// Aufruf: node tools/faultgen.cjs '<spec>' [von bis]   spec = layergen-Spec plus fault:"bruch"|"abnehmer"
+// Aufruf: node tools/faultgen.cjs '<spec>' [von bis]   spec = layergen-Spec plus fault:"bruch"|"abnehmer"|"doppelt"
 const { generate } = require('./layergen.cjs');
 const { solve, toPlacements } = require('./layersolve.cjs');
 global.window = global.window || global; require('../src/engine.js'); const E = window.HydraEngine;
@@ -43,10 +44,12 @@ function makeFault(spec) {
   if (spec.fault === 'bruch') {
     // Hindernisse von L2, deren Feld in L1 frei wäre (nicht neben einer Quelle/Senke, damit der Bruch mitten im Netz liegt)
     for (const w of L2.walls) variants.push({ w, L1: { ...L2, walls: L2.walls.filter(o => o !== w), inventory: Tbig } });
-  } else if (spec.fault === 'abnehmer') {
+  } else if (spec.fault === 'abnehmer' || spec.fault === 'doppelt') {
     const ids = [...new Set(L2.targets.map(t => t.id))].filter(id => L2.targets.filter(t => t.id === id).length >= 2);
-    for (const id of ids) for (const t of L2.targets.filter(o => o.id === id))
-      variants.push({ t, L1: { ...L2, targets: L2.targets.filter(o => o !== t), inventory: { ...Tbig, splitter: Math.max(0, L2.inventory.splitter - 1) } } });
+    const walls = spec.fault === 'doppelt' ? L2.walls : [null];
+    for (const w of walls) for (const id of ids) for (const t of L2.targets.filter(o => o.id === id))
+      variants.push({ t, ...(w ? { w } : {}), L1: { ...L2, walls: w ? L2.walls.filter(o => o !== w) : L2.walls, targets: L2.targets.filter(o => o !== t),
+        inventory: { ...Tbig, splitter: Math.max(0, L2.inventory.splitter - 1) } } });
   }
   let best = null;
   for (const v of variants) {

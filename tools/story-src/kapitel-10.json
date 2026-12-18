@@ -1,0 +1,546 @@
+{
+ "chapter": 10,
+ "act": 2,
+ "actTitle": "Tiefenalarm",
+ "actPlan": 6,
+ "title": "Doppelschaden",
+ "intro": "Die Störungen kommen jetzt paarweise: Wo Vell einen Abnehmer anschließt, reißt gleichzeitig eine Wand. Riss und neue Senke werden in einem Zug repariert – mit so wenigen Eingriffen wie möglich.",
+ "missions": [
+  {
+   "id": "D1",
+   "title": "Zwei auf einmal",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 1,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "len": [
+     4,
+     7
+    ],
+    "fault": "doppelt",
+    "seed": 22,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Ab jetzt kommt es doppelt: Ein Riss trennt die Leitung, und gleichzeitig hängt Vell einen neuen Abnehmer an. Beides in einem Zug reparieren."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Riss und Abnehmer, zur selben Stunde. Ich glaube langsam nicht mehr an Zufälle."
+   },
+   "description": "Repariere den Riss und versorge die neue Senke, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Zwei Störungen: eine Bruchstelle und eine pulsierende neue Senke. Beides gehört zu derselben Leitung.",
+    "Die Leitung meidet die unterste Reihe: Gleich hinter der Quelle biegt sie nach Norden in einen Splitter. Ein Ast läuft über die oberste Reihe zur alten Senke, der andere nach Westen, mit einem Haken nach Süden und von unten in die neue Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Zwei Störungen gleichzeitig in Keller 1: Wandriss und neuer Abnehmer. Ich empfehle eine gemeinsame Reparatur."
+     }
+    }
+   }
+  },
+  {
+   "id": "D2",
+   "title": "Doppelt hält besser",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "len": [
+     4,
+     7
+    ],
+    "fault": "doppelt",
+    "seed": 297,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Zwei Netze, ein Riss, ein neuer Abnehmer. Schau genau hin, welche Farbe was abbekommt."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Sauber. Brandt hat recht: Jedes Mal, wenn Vell anschließt, reißt irgendwo eine Wand."
+   },
+   "description": "Repariere den Riss und versorge die neue Senke, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Riss und neue Senke treffen beide Violett. Cyan bleibt, wie es ist.",
+    "Ersetz bei Violett das gerade Stück direkt nördlich des Bogens hinter der Quelle durch einen Splitter. Ein Ast läuft geradeaus nach Norden zur neuen Senke, der andere unter dem Riss hindurch nach Westen."
+   ]
+  },
+  {
+   "id": "D3",
+   "title": "Schwingungen",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "fault": "doppelt",
+    "seed": 101,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 1",
+    "Sockel"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Ein Riss zwischen Sockel und Keller, und Vells nächstes Gerät will Strom. Diesmal über zwei Etagen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Erledigt. Und schau, was hinter dem Riss lag: eine alte Messsonde, verbogen, aber mit Werksstempel. Die nehm ich mit."
+   },
+   "description": "Repariere den Riss und versorge die neue Senke, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Riss und neue Senke liegen beide im Sockel. Der Keller bleibt, wie er ist.",
+    "Ersetz im Sockel das gerade Stück direkt unter dem Schacht durch den Splitter. Ein Ast läuft geradeaus nach Osten zur neuen Senke, der andere hinauf in den Schacht; dreh dessen Anschluss im Sockel passend dazu."
+   ],
+   "reward": "probe",
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Riss zwischen Sockel und Keller 1, dazu ein Abnehmer der Bauleitung. Ich messe Schwingungen im Takt von elf Sekunden."
+     }
+    }
+   }
+  },
+  {
+   "id": "R9",
+   "title": "Messsonde",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 2,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "checkpoints": [
+     1,
+     1
+    ],
+    "len": [
+     4,
+     6
+    ],
+    "fault": "bruch",
+    "seed": 192,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 1",
+    "Sockel"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Messsonde gehört an einen Messpunkt. Auf der Werkbank liegt ein Prüfnetz mit Riss – die Leitung muss wieder über die Raute laufen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Sie misst wieder. Und was sie misst, gefällt mir nicht: Da unten fließt mehr Strom nach oben als von uns nach unten."
+   },
+   "description": "Werkstatt: Repariere das Prüfnetz, mit möglichst wenigen Eingriffen. Die Leitung muss über ihren Messpunkt.",
+   "hints": [
+    "Auch in der Werkstatt zählt jeder Eingriff. Der Messpunkt muss im Weg bleiben.",
+    "Im Sockel führt der Schacht nach Westen statt nach Süden. Ein Bogen lenkt die Leitung von dort hinunter, geradeaus über den Messpunkt in die Senke."
+   ],
+   "kind": "repair",
+   "part": "probe"
+  },
+  {
+   "id": "D4",
+   "title": "Messgang",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "checkpoints": [
+     1,
+     1
+    ],
+    "len": [
+     4,
+     7
+    ],
+    "fault": "doppelt",
+    "seed": 131,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Brandt hat überall Messpunkte gesetzt. Jede Leitung muss über ihre Raute, auch nach der Reparatur."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Die Messwerte kommen an. HL-2 sagt, das Muster sieht aus wie ein Herzschlag. Ich wünschte, es hätte das nicht gesagt."
+   },
+   "description": "Repariere den Riss und versorge die neue Senke, mit möglichst wenigen Eingriffen. Jede Leitung muss über ihren Messpunkt.",
+   "hints": [
+    "Die Rauten sind Pflicht. Eine Umleitung darf sie nicht umgehen.",
+    "Violett weicht dem Riss gleich unter seiner Quelle aus: Bieg dort nach Westen in einen Splitter. Ein Ast nimmt den alten Weg zur Senke im Norden, der andere läuft nach Süden, über den Messpunkt und hinunter zur neuen Senke."
+   ]
+  },
+  {
+   "id": "D5",
+   "title": "Gegen die Richtung",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "valves": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "fault": "doppelt",
+    "seed": 83,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 1",
+    "Sockel"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Riss und Abnehmer, und dazwischen Ventile. Die alten Dinger lassen nur in eine Richtung durch."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Vell war heute selbst hier unten. Er hat nicht nach den Rissen gefragt. Nur danach, ob die Geräte laufen."
+   },
+   "description": "Repariere den Riss und versorge die neue Senke, mit möglichst wenigen Eingriffen. Jede Leitung muss durch ihr Ventil.",
+   "hints": [
+    "Die Ventile bleiben, wo sie sind. Plane die Umleitung in Pfeilrichtung.",
+    "Cyan teilt sich im Sockel gleich hinter seinem Schacht: Ein Ast läuft geradeaus durch das Ventil nach Westen zur neuen Senke, der andere biegt nach Süden und mit einem Haken am Riss vorbei zur alten Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Doppelstörung bei den Ventilen. Bauleitung hat Zugriff auf meine Messdaten angefordert. Ich habe abgelehnt."
+     }
+    },
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Riss und Abnehmer, dazwischen Ventile. Ohne HL-7 sieht niemand mehr, was Vell mit den Messdaten macht. Also schauen wir selbst."
+     }
+    }
+   }
+  },
+  {
+   "id": "D6",
+   "title": "Neue Messleitung",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "checkpoints": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "seed": 111,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 1",
+    "Sockel"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Wir legen eine eigene Messleitung, an Vell vorbei. Zwei Farben, jede über ihren Messpunkt. Brandt schwört, in einer der Wände hier stecke ein altes Aktenfach."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Unsere Leitung steht. Jetzt sehen wir dieselben Daten wie Vell. Und noch etwas: Die Schwingungen werden stärker."
+   },
+   "description": "Neubau: Verbinde beide Quellen mit ihren Senken, jede Leitung über ihren Messpunkt.",
+   "hints": [
+    "Jede Farbe hat einen Messpunkt. Beide Leitungen wechseln die Etage.",
+    "Violett steigt gleich östlich seiner Quelle in den Keller, läuft dort am Ostrand nach Norden, von Osten über seinen Messpunkt und dann hinunter zur Senke."
+   ],
+   "logbook": {
+    "id": "L7",
+    "x": 2,
+    "y": 1,
+    "z": 0,
+    "title": "Bauprotokoll Sektor null",
+    "from": "Bauleitung Hydra",
+    "text": "Freigabe zur Überbauung von Sektor null erteilt. Bedenken der Werksleitung (Dr. Lorentz) zurückgewiesen. Gezeichnet: Vell, stellvertretender Bauleiter."
+   }
+  },
+  {
+   "id": "D7",
+   "title": "Verteiler im Keller",
+   "spec": {
+    "cols": 6,
+    "rows": 6,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "seed": 17,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 1",
+    "Sockel"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Bevor das nächste Unglück kommt, bauen wir einen Verteiler im Keller. Vier Abnehmer, zwei Farben, eine Kreuzung."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Verteiler läuft. Wenn Vell wüsste, dass wir hier unten eigene Netze bauen …"
+   },
+   "description": "Neubau: Verbinde beide Quellen mit allen Senken ihrer Farbe.",
+   "hints": [
+    "Beide Farben teilen sich mit einem Splitter. Die Kreuzung lässt sie aneinander vorbei.",
+    "Violett steigt gleich östlich seiner Quelle in den Sockel, läuft nach Norden durch die Kreuzung und teilt sich direkt dahinter: ein Ast weiter nach Norden, einer nach Westen."
+   ]
+  },
+  {
+   "id": "D8",
+   "title": "Doppelschaden",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "fault": "doppelt",
+    "seed": 14,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 1",
+    "Sockel"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Der schwerste Schaden bisher. Ein Riss mitten durch das Netz und ein neuer Abnehmer – und kaum ein Stück bleibt, wo es war."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Geschafft. Laut Messsonde hat das Werk unten gerade seine Leistung verdoppelt. Als hätte es auf uns reagiert."
+   },
+   "description": "Repariere den Riss und versorge die neue Senke, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Hier hilft kein kleines Flicken. Bau die betroffene Leitung in Gedanken neu und behalte nur, was passt.",
+    "Cyan: Im Keller ein Feld nach Norden, eins nach Westen und hinauf durch den Schacht. Oben teilt ein Splitter gleich westlich des Schachts den Strom: nach Süden zur alten Senke und nach Westen durch eine Kreuzung zur neuen."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Schwere Doppelstörung. Wahrscheinlich viele Eingriffe nötig. Ich habe das Werk in der Tiefe angefunkt. Es hat geantwortet."
+     }
+    },
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Das wird viel Arbeit. Ich hätte nie gedacht, dass ich HL-7 mal vermisse."
+     }
+    }
+   }
+  },
+  {
+   "id": "D9",
+   "title": "Gleichtakt",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "valves": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "fault": "doppelt",
+    "seed": 47,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 1",
+    "Sockel"
+   ],
+   "before": {
+    "from": "Direktor Vell · Bauleitung",
+    "text": "Ihre Reparaturen sind gut. Zu gut. Der letzte Abnehmer dieses Abschnitts ist der wichtigste. Schließen Sie ihn an, und stellen Sie keine Fragen."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Das Gerät ist angeschlossen – und das Brummen ist verstummt. Vollkommene Stille aus der Tiefe. Brandt sagt, so still war es noch nie."
+   },
+   "description": "Repariere den Riss und versorge die neue Senke, mit möglichst wenigen Eingriffen. Jede Leitung muss durch ihr Ventil.",
+   "hints": [
+    "Nur Cyan ist betroffen. Violett bleibt, wie es ist.",
+    "Cyan teilt sich im Sockel zwei Felder westlich seiner Quelle: Ein Ast läuft weiter nach Westen in den Schacht, dessen Anschluss zum Splitter zeigen muss; der andere nach Süden und mit einem Haken nach Westen zur neuen Senke."
+   ],
+   "logbook": {
+    "id": "L8",
+    "x": 3,
+    "y": 2,
+    "z": 1,
+    "choice": "isolate",
+    "title": "Speicherauszug HL-7",
+    "from": "Leitrechner HL-7 (isoliert)",
+    "text": "Isoliert. Keine Verbindung. Ich schreibe trotzdem: Das Werk ruft nicht um Hilfe. Es zählt. Die Geräte der Bauleitung messen nichts. Sie sind Schlösser."
+   },
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Letzter Abnehmer der Bauleitung in diesem Abschnitt. Gerätetyp: unbekannt. Funktion: unbekannt. Ich rate zur Vorsicht."
+     }
+    }
+   }
+  }
+ ]
+}

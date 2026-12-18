@@ -15,9 +15,10 @@ for (const m of proto.missions) {
   const tag = `Störfall ${m.id}`; assert.ok(!ids.has(m.id), `${tag}: id eindeutig`); ids.add(m.id);
   assert.ok(m.title && m.description && m.before && m.before.text && m.after && m.after.text, `${tag}: Texte vollständig`);
   assert.ok(m.hints.length === 3 && m.hints.every(h => !/\d/.test(h)), `${tag}: drei Hinweise ohne Ziffern`);
-  assert.ok(['bruch', 'abnehmer'].includes(m.fault.type) && m.fault.minChanges >= 2, `${tag}: Art und Ziel des Störfalls`);
-  if (m.fault.type === 'bruch') assert.strictEqual(m.walls.filter(w => w.crack).length, 1, `${tag}: genau eine Bruchstelle`);
-  else assert.strictEqual(m.targets.filter(t => t.isNew).length, 1, `${tag}: genau ein neuer Abnehmer`);
+  assert.ok(['bruch', 'abnehmer', 'doppelt'].includes(m.fault.type) && m.fault.minChanges >= 2, `${tag}: Art und Ziel des Störfalls`);
+  if (m.fault.type !== 'abnehmer') assert.strictEqual(m.walls.filter(w => w.crack).length, 1, `${tag}: genau eine Bruchstelle`);
+  if (m.fault.type !== 'bruch') assert.strictEqual(m.targets.filter(t => t.isNew).length, 1, `${tag}: genau eine neue Senke`); // V2.44.0
+  if (m.fault.type === 'bruch') assert.strictEqual(m.targets.filter(t => t.isNew).length, 0, `${tag}: keine neue Senke`);
   const K = o => (o.z * m.rows + o.y) * m.cols + o.x;
   const blocked = new Set([...m.walls, ...m.sources, ...m.targets].map(K));
   const start = new Map(m.prebuilt.map(o => [K(o), o.type === 'shaft' ? { type: 'shaft', rotation: o.rotation, link: K(o.link) } : { type: o.type, rotation: o.rotation }]));

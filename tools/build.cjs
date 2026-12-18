@@ -43,7 +43,7 @@ story.forEach((c, i) => {
   for (const m of c.missions) { if (!m.id || ids.has(m.id)) throw new Error(`Story ${storyFiles[i]}: Mission ohne oder mit doppelter id.`); ids.add(m.id);
     if (!m.title || !m.before || !m.after || !Array.isArray(m.hints) || m.hints.length !== 3) throw new Error(`Story ${storyFiles[i]}, ${m.id}: title, before, after und drei Hinweise sind Pflicht.`);
     // seit V2.33.0: Logbuch-Eintrag hinter einer Wand der Mission, Entscheidung mit zwei Möglichkeiten
-    if (m.logbook) { const g = m.logbook; if (!g.id || logIds.has(g.id) || !g.title || !g.from || !g.text || !(m.walls || []).some(w => w.x === g.x && w.y === g.y && w.z === g.z)) throw new Error(`Story ${storyFiles[i]}, ${m.id}: logbook braucht eindeutige id, title, from, text und eine Wand der Mission als Ort.`); logIds.add(g.id); }
+    if (m.logbook) { const g = m.logbook; if (g.choice && !['restart', 'isolate'].includes(g.choice)) throw new Error(`Story: Logbuch ${g.id} mit unbekannter Entscheidung`); if (!g.id || logIds.has(g.id) || !g.title || !g.from || !g.text || !(m.walls || []).some(w => w.x === g.x && w.y === g.y && w.z === g.z)) throw new Error(`Story ${storyFiles[i]}, ${m.id}: logbook braucht eindeutige id, title, from, text und eine Wand der Mission als Ort.`); logIds.add(g.id); }
     // seit V2.40.0: Störfall in der Story (altes Netz + Ziel), Textvarianten je Entscheidung 1
     if (m.prebuilt && !(Array.isArray(m.prebuilt) && m.prebuilt.length && m.fault && m.fault.minChanges >= 1)) throw new Error(`Story ${storyFiles[i]}, ${m.id}: Störfall braucht prebuilt und fault.minChanges.`);
     if (m.variants) for (const k in m.variants) { if (!['restart', 'isolate'].includes(k)) throw new Error(`Story ${storyFiles[i]}, ${m.id}: unbekannte Variante ${k}.`);
