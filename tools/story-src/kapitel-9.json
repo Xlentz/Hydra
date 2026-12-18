@@ -1,0 +1,528 @@
+{
+ "chapter": 9,
+ "act": 2,
+ "actTitle": "Tiefenalarm",
+ "actPlan": 6,
+ "title": "Keller 1",
+ "intro": "Unter dem Sockel liegt Keller 1 – laut Plan ein leerer Lagerraum. Doch dort unten laufen Leitungen, sitzen Ventile, die niemand eingebaut hat, und hinter einer Wand wartet ein vergessenes Labor.",
+ "missions": [
+  {
+   "id": "U1",
+   "title": "Feuchte Wände",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 1,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "fault": "bruch",
+    "seed": 65,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Wir sind unter dem Sockel. Keller 1 – laut Plan ein leerer Lagerraum. Laut Messung läuft hier eine Leitung, und ein Riss hat sie unterbrochen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Rohre hier unten sind älter als alles, was ich im Sockel gesehen habe. Und trotzdem passen sie auf unsere Anschlüsse."
+   },
+   "description": "Leg die Leitung um den Riss herum, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Der Riss sperrt ein Feld. Nur das Stück davor und dahinter muss neu.",
+    "Führ die Leitung am Riss vorbei eine Reihe tiefer: Statt nach Westen abzubiegen, läuft sie geradeaus bis in die unterste Reihe und biegt erst dort ab."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Keller 1 erreicht. Leitung A unterbrochen, Ursache: Wandriss. Umgehung mit wenigen Teilen möglich."
+     }
+    }
+   }
+  },
+  {
+   "id": "U2",
+   "title": "Ventil im Keller",
+   "spec": {
+    "cols": 6,
+    "rows": 4,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "valves": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "fault": "bruch",
+    "seed": 86,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Hier unten sitzen Ventile, die niemand eingebaut hat. Jedenfalls niemand, der in unseren Akten steht. Sie lassen nur eine Farbe durch, und nur in eine Richtung."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Die Ventile sind beschriftet: HW-1. Hydra-Werk 1. Dieselbe Plakette wie in der Baugrube."
+   },
+   "description": "Repariere das Netz, mit möglichst wenigen Eingriffen. Jede Leitung muss durch ihr Ventil.",
+   "hints": [
+    "Die Ventile sind fest. Nur Violett ist vom Riss betroffen.",
+    "Violett läuft über dem Riss eine Spalte weiter nach Osten und biegt erst dann nach Süden zu seinem Ventil ab."
+   ]
+  },
+  {
+   "id": "U3",
+   "title": "Ein Abnehmer im Keller",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "valves": [
+     1,
+     1
+    ],
+    "len": [
+     6,
+     9
+    ],
+    "fault": "abnehmer",
+    "seed": 91,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 1",
+    "Sockel"
+   ],
+   "before": {
+    "from": "Direktor Vell · Bauleitung",
+    "text": "Ich habe gehört, Sie spielen im Keller. Gut. Dort unten braucht ein Messgerät meiner Bauleitung Strom. Schließen Sie es an."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Fertig. Und dabei habe ich einen alten Kellerschacht gefunden, verbeult, aber zu retten. Ich bring ihn in die Werkstatt."
+   },
+   "description": "Versorge die neue Senke im Keller zusätzlich, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Die neue Senke liegt im Keller, dicht am alten Netz. Ein Splitter teilt den Strom.",
+    "Ersetz im Keller das gerade Stück direkt unter dem Ventil durch den Splitter. Ein gerades Stück nach Westen führt zur neuen Senke."
+   ],
+   "reward": "cellar",
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Anforderung der Bauleitung: Abnehmer in Keller 1. Hinweis: Das Gerät misst nicht. Es sendet."
+     }
+    }
+   }
+  },
+  {
+   "id": "R8",
+   "title": "Kellerschacht",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 2,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "len": [
+     4,
+     6
+    ],
+    "fault": "bruch",
+    "seed": 117,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 1",
+    "Sockel"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Kellerschacht ist durchgerostet. Auf der Werkbank liegt ein Prüfnetz über zwei Etagen, mit einem Riss. Bring es wieder zum Laufen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Er hält wieder. Jetzt kommen wir überall hin, wo die Rohre hinführen. Ich bin nicht sicher, ob ich das will."
+   },
+   "description": "Werkstatt: Repariere das Prüfnetz, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Auch in der Werkstatt zählt jeder Eingriff. Der Riss trennt die Leitung auf einer Etage.",
+    "Im Keller läuft die Leitung in der obersten Reihe bis zum Ostrand und erst dort nach Süden, am Riss vorbei."
+   ],
+   "kind": "repair",
+   "part": "cellar"
+  },
+  {
+   "id": "U4",
+   "title": "Kreuzweg",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "valves": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     7
+    ],
+    "seed": 186,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Ein Gang, der in keinem Plan steht. Zwei Leitungen müssen hindurch, und ein Ventil bestimmt die Richtung."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Am Ende des Gangs ist eine Tür. Verschlossen, von unten."
+   },
+   "description": "Neubau: Verbinde beide Quellen mit ihren Senken. Jede Leitung muss durch ihr Ventil.",
+   "hints": [
+    "Die Kreuzung lässt beide Farben getrennt übereinander laufen.",
+    "Die Kreuzung liegt direkt östlich von Cyans Ventil. Violett kommt von Süden hindurch und biegt danach zu seinem Ventil ab."
+   ]
+  },
+  {
+   "id": "U5",
+   "title": "Gesperrter Durchgang",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "valves": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "fault": "bruch",
+    "seed": 167,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 1",
+    "Sockel"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Wieder ein Riss, diesmal zwischen Keller und Sockel. Die Ventile lassen dir wenig Spielraum."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Mir fällt was auf: Die Risse laufen alle in dieselbe Richtung. Nach unten."
+   },
+   "description": "Repariere das Netz über beide Etagen, mit möglichst wenigen Eingriffen. Jede Leitung muss durch ihr Ventil.",
+   "hints": [
+    "Der Riss trifft Violett im Sockel, gleich neben seinem Schacht. Cyan bleibt, wie es ist.",
+    "Dreh im Sockel den Ausgang des violetten Schachts nach Norden. Von dort führt ein Bogen nach Westen und ein zweiter hinauf zur Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Riss zwischen Keller 1 und Sockel. Ventile sperren die Gegenrichtung. Empfehlung: Umweg über die andere Etage."
+     }
+    },
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Wieder ein Riss, diesmal zwischen Keller und Sockel. Ohne HL-7 müssen wir die Ventile selbst lesen: Pfeilrichtung beachten."
+     }
+    }
+   }
+  },
+  {
+   "id": "U6",
+   "title": "Zwei Wege, ein Schacht",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "seed": 64,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 1",
+    "Sockel"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Wir verlegen ein neues Netz zwischen Keller und Sockel. Zwei Farben, ein enger Raum."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Läuft. Brandt meint, die Kellerwände seien hohl. Da ist noch ein Raum dahinter."
+   },
+   "description": "Neubau: Verbinde beide Quellen mit ihren Senken, über beide Etagen.",
+   "hints": [
+    "Beide Farben müssen hinunter in den Keller, und ihre Wege kreuzen sich im Sockel.",
+    "Die Kreuzung liegt direkt östlich der Cyan-Quelle. Cyan läuft hindurch nach Osten zu seinem Schacht, Violett von Süden nach Norden zu seinem."
+   ]
+  },
+  {
+   "id": "U7",
+   "title": "Das Labor",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "fault": "bruch",
+    "seed": 15,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 1",
+    "Sockel"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Hinter der Kellerwand ist ein Raum. Ein Labor, sauber aufgeräumt, als wäre die Besitzerin nur kurz raus. Das Netz darin hat einen Riss."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Auf dem Schreibtisch liegen Unterlagen von Dr. Lorentz. Die Frau aus dem Bautagebuch. Sie hat hier unten gearbeitet."
+   },
+   "description": "Repariere das Netz im Labor, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Der Riss trifft nur Violett. Die Kreuzung und Cyan bleiben, wie sie sind.",
+    "Violett umgeht den Riss am Westrand: zwei Felder geradeaus nach Norden, dann nach Osten und gleich wieder nach Norden zum Schacht."
+   ],
+   "logbook": {
+    "id": "L6",
+    "x": 1,
+    "y": 2,
+    "z": 0,
+    "title": "Laborbuch, Keller 1",
+    "from": "Dr. Thea Lorentz",
+    "text": "Das Werk hat heute zum ersten Mal geantwortet. Wir schicken Strom hinunter, es schickt mehr zurück. Ich habe der Bauleitung geraten, Sektor null zu versiegeln. Man hat mich ausgelacht."
+   },
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Raum ohne Planeintrag in Keller 1. Netz mit Wandriss. Zugangsdaten: Dr. T. Lorentz. Letzte Anmeldung vor 31 Jahren."
+     }
+    }
+   }
+  },
+  {
+   "id": "U8",
+   "title": "Abzweig über Kreuz",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "fault": "abnehmer",
+    "seed": 8,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 1",
+    "Sockel"
+   ],
+   "before": {
+    "from": "Direktor Vell · Bauleitung",
+    "text": "Ein weiteres Gerät meiner Bauleitung braucht Strom. Fragen Sie nicht, was es tut."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Das Gerät ist angeschlossen. HL-2 meldet: Es zeichnet die Schwingungen aus der Tiefe auf. Vell weiß, dass da unten etwas ist."
+   },
+   "description": "Versorge die neue Senke zusätzlich, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Die neue Senke gehört zu Cyan. Das übrige Netz bleibt, wie es ist.",
+    "Im Keller läuft Cyan aus seinem Schacht nach Osten zur Senke. Ersetz das erste gerade Stück dahinter durch einen Splitter, sein Abzweig führt nach Norden."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Neue Anforderung der Bauleitung. Gerätetyp: Schwingungsschreiber. Anschluss über einen Splitter möglich."
+     }
+    },
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Vell will noch ein Gerät hier unten. Ich trau dem Kerl nicht. Schließ es an, ich schau mir an, was es aufzeichnet."
+     }
+    }
+   }
+  },
+  {
+   "id": "U9",
+   "title": "Tiefer als Keller 1",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "fault": "bruch",
+    "seed": 5,
+    "tries": 60
+   },
+   "floors": [
+    "Keller 2",
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Unter dem Labor führt eine Treppe weiter hinab. Keller 2. Laut Bauamt gibt es den nicht. Das Netz reicht von dort herauf, und es ist schwer beschädigt."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Beide Etagen laufen. Von hier unten hört man es deutlich: ein Brummen, gleichmäßig, wie ein Herzschlag. Das ist kein Lagerraum. Das ist ein Werk."
+   },
+   "description": "Repariere das Netz zwischen Keller 2 und Keller 1, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Der Riss trifft nur eine Leitung. Folge ihr durch beide Etagen, bevor du etwas änderst.",
+    "Cyan bekommt einen neuen Schacht: Oben von der Quelle nach Westen und zwei Felder nach Süden hinab, unten nach Osten durch die Kreuzung. Den alten Schacht ganz im Westen brauchst du nicht mehr."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Etage unter Keller 1 erkannt, in keinem Plan verzeichnet. Netz mit Riss. Ich messe Strom, der nicht von uns stammt."
+     }
+    }
+   }
+  }
+ ]
+}

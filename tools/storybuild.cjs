@@ -51,7 +51,7 @@ function build(n) {
   const T = JSON.parse(fs.readFileSync(path.join(SRC, typeof n === 'string' ? n : `kapitel-${n}.json`), 'utf8'));
   const out = { chapter: T.chapter || n, ...(T.act ? { act: T.act } : {}), ...(T.actTitle ? { actTitle: T.actTitle, actPlan: T.actPlan } : {}), title: T.title, intro: T.intro, ...(T.recap ? { recap: T.recap } : {}), missions: [] };
   for (const m of T.missions) {
-    let lv, h3;
+    let lv, h3, usedZ = null;
     if (m.spec && m.spec.fault) { // Störfall (seit V2.37.0, Prototyp): Startbrett mit altem Netz, Ziel = kleinste Zahl an Eingriffen
       const f = makeFault(m.spec); if (!f) throw new Error(`${n} ${m.id}: Seed liefert keinen Störfall`);
       lv = f.level; const res = E.simulateLayers(lv, toPlacements(lv, f.solution, E.portsFor));
@@ -61,15 +61,19 @@ function build(n) {
       const fixedSol = toPlacements(lv, f.solution, E.portsFor), changed = new Set([...fixedSol].filter(([k, p]) => { const o = start.get(k);
         return !o || o.type !== p.type || (p.type === 'straight' ? o.rotation % 2 !== p.rotation % 2 : p.type !== 'cross' && o.rotation !== p.rotation); }).map(([k]) => k));
       const route = res.routes.find(x => x.path.some(q => changed.has(q.index))) || res.routes[0];
+      usedZ = res.routes;
       h3 = ({ A: 'Cyan', B: 'Violett', C: 'Orange' })[route.id] + ' nach der Reparatur: ' + describe(lv, route).replace(/\.$/, '') + '.';
     } else if (m.spec) {
       const r = generate(m.spec); if (!r || r.count !== 1) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein eindeutiges Level`);
       lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));
       if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt die Solver-Lösung ab`);
+      usedZ = res.routes;
       h3 = 'Cyan: ' + describe(lv, res.routes.find(x => x.id === 'A')).replace(/\.$/, '') + '.';
     } else lv = m.level;
     const { spec, level, hint3, ...rest } = m; const hints = [...m.hints];
     if (hints.length === 2) hints.push(hint3 || h3);
+    if (usedZ && lv.layers > 1) { const per = lv.cols * lv.rows, zs = new Set(usedZ.flatMap(r => r.path.map(q => Math.floor(q.index / per))));
+      for (let z = 0; z < lv.layers; z++) if (!zs.has(z)) throw new Error(`Kapitel ${n} ${m.id}: Etage ${z + 1} bleibt in der Lösung leer`); } // V2.43.0
     if (m.floors && m.floors.length !== lv.layers) throw new Error(`Kapitel ${n} ${m.id}: floors braucht einen Namen je Etage`); // V2.43.0: Etagen-Namen (z. B. Keller 1)
     if (hints.some(h => /\d/.test(h))) throw new Error(`Kapitel ${n} ${m.id}: Ziffer in einem Hinweis`);
     out.missions.push({ ...rest, hints, cols: lv.cols, rows: lv.rows, layers: lv.layers, sources: lv.sources, targets: lv.targets, walls: lv.walls, inventory: lv.inventory,

@@ -1,0 +1,1587 @@
+{
+ "chapter": 9,
+ "act": 2,
+ "actTitle": "Tiefenalarm",
+ "actPlan": 6,
+ "title": "Keller 1",
+ "intro": "Unter dem Sockel liegt Keller 1 – laut Plan ein leerer Lagerraum. Doch dort unten laufen Leitungen, sitzen Ventile, die niemand eingebaut hat, und hinter einer Wand wartet ein vergessenes Labor.",
+ "missions": [
+  {
+   "id": "U1",
+   "title": "Feuchte Wände",
+   "floors": [
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Wir sind unter dem Sockel. Keller 1 – laut Plan ein leerer Lagerraum. Laut Messung läuft hier eine Leitung, und ein Riss hat sie unterbrochen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Rohre hier unten sind älter als alles, was ich im Sockel gesehen habe. Und trotzdem passen sie auf unsere Anschlüsse."
+   },
+   "description": "Leg die Leitung um den Riss herum, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Der Riss sperrt ein Feld. Nur das Stück davor und dahinter muss neu.",
+    "Führ die Leitung am Riss vorbei eine Reihe tiefer: Statt nach Westen abzubiegen, läuft sie geradeaus bis in die unterste Reihe und biegt erst dort ab.",
+    "Cyan nach der Reparatur: zwei Felder nach Osten, drei Felder nach Süden, drei Felder nach Westen, ein Feld nach Norden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Keller 1 erreicht. Leitung A unterbrochen, Ursache: Wandriss. Umgehung mit wenigen Teilen möglich."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 4,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "crack": true
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 4
+   },
+   "prebuilt": [
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    }
+   ],
+   "fault": {
+    "type": "bruch",
+    "minChanges": 3
+   }
+  },
+  {
+   "id": "U2",
+   "title": "Ventil im Keller",
+   "floors": [
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Hier unten sitzen Ventile, die niemand eingebaut hat. Jedenfalls niemand, der in unseren Akten steht. Sie lassen nur eine Farbe durch, und nur in eine Richtung."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Die Ventile sind beschriftet: HW-1. Hydra-Werk 1. Dieselbe Plakette wie in der Baugrube."
+   },
+   "description": "Repariere das Netz, mit möglichst wenigen Eingriffen. Jede Leitung muss durch ihr Ventil.",
+   "hints": [
+    "Die Ventile sind fest. Nur Violett ist vom Riss betroffen.",
+    "Violett läuft über dem Riss eine Spalte weiter nach Osten und biegt erst dann nach Süden zu seinem Ventil ab.",
+    "Violett nach der Reparatur: ein Feld nach Norden, drei Felder nach Osten, ein Feld nach Süden, zwei Felder nach Osten in die Senke."
+   ],
+   "cols": 6,
+   "rows": 4,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "out": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 5,
+     "y": 3,
+     "z": 0,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "crack": true
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 5
+   },
+   "prebuilt": [
+    {
+     "x": 5,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 5,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    }
+   ],
+   "fault": {
+    "type": "bruch",
+    "minChanges": 3
+   },
+   "valves": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "dir": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "dir": 1,
+     "color": "#b28aff"
+    }
+   ]
+  },
+  {
+   "id": "U3",
+   "title": "Ein Abnehmer im Keller",
+   "floors": [
+    "Keller 1",
+    "Sockel"
+   ],
+   "before": {
+    "from": "Direktor Vell · Bauleitung",
+    "text": "Ich habe gehört, Sie spielen im Keller. Gut. Dort unten braucht ein Messgerät meiner Bauleitung Strom. Schließen Sie es an."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Fertig. Und dabei habe ich einen alten Kellerschacht gefunden, verbeult, aber zu retten. Ich bring ihn in die Werkstatt."
+   },
+   "description": "Versorge die neue Senke im Keller zusätzlich, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Die neue Senke liegt im Keller, dicht am alten Netz. Ein Splitter teilt den Strom.",
+    "Ersetz im Keller das gerade Stück direkt unter dem Ventil durch den Splitter. Ein gerades Stück nach Westen führt zur neuen Senke.",
+    "Cyan nach der Reparatur: ein Feld nach Osten, ein Feld nach Süden, durch den Schacht eine Etage hinab, ein Feld nach Westen, ein Feld nach Norden in den Splitter. Ein Ast: zwei Felder nach Norden in die Senke; der andere: zwei Felder nach Westen in die Senke."
+   ],
+   "reward": "cellar",
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Anforderung der Bauleitung: Abnehmer in Keller 1. Hinweis: Das Gerät misst nicht. Es sendet."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "out": 1,
+     "color": "#19e5ff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "A",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff",
+     "isNew": true
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 1,
+    "elbow": 2,
+    "splitter": 1,
+    "shaft": 1
+   },
+   "prebuilt": [
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 4,
+      "y": 3,
+      "z": 1
+     }
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 4,
+      "y": 3,
+      "z": 0
+     }
+    }
+   ],
+   "fault": {
+    "type": "abnehmer",
+    "minChanges": 2
+   },
+   "valves": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "dir": 0,
+     "color": "#19e5ff"
+    }
+   ]
+  },
+  {
+   "id": "R8",
+   "title": "Kellerschacht",
+   "floors": [
+    "Keller 1",
+    "Sockel"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Kellerschacht ist durchgerostet. Auf der Werkbank liegt ein Prüfnetz über zwei Etagen, mit einem Riss. Bring es wieder zum Laufen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Er hält wieder. Jetzt kommen wir überall hin, wo die Rohre hinführen. Ich bin nicht sicher, ob ich das will."
+   },
+   "description": "Werkstatt: Repariere das Prüfnetz, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Auch in der Werkstatt zählt jeder Eingriff. Der Riss trennt die Leitung auf einer Etage.",
+    "Im Keller läuft die Leitung in der obersten Reihe bis zum Ostrand und erst dort nach Süden, am Riss vorbei.",
+    "Cyan nach der Reparatur: ein Feld nach Norden, durch den Schacht eine Etage hinab, ein Feld nach Norden, zwei Felder nach Osten, drei Felder nach Süden in die Senke."
+   ],
+   "kind": "repair",
+   "part": "cellar",
+   "cols": 4,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "out": 0,
+     "color": "#19e5ff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "crack": true
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 3,
+    "shaft": 1
+   },
+   "prebuilt": [
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 1,
+      "y": 1,
+      "z": 0
+     }
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    }
+   ],
+   "fault": {
+    "type": "bruch",
+    "minChanges": 3
+   }
+  },
+  {
+   "id": "U4",
+   "title": "Kreuzweg",
+   "floors": [
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Ein Gang, der in keinem Plan steht. Zwei Leitungen müssen hindurch, und ein Ventil bestimmt die Richtung."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Am Ende des Gangs ist eine Tür. Verschlossen, von unten."
+   },
+   "description": "Neubau: Verbinde beide Quellen mit ihren Senken. Jede Leitung muss durch ihr Ventil.",
+   "hints": [
+    "Die Kreuzung lässt beide Farben getrennt übereinander laufen.",
+    "Die Kreuzung liegt direkt östlich von Cyans Ventil. Violett kommt von Süden hindurch und biegt danach zu seinem Ventil ab.",
+    "Cyan: ein Feld nach Norden, ein Feld nach Westen, ein Feld nach Norden, vier Felder nach Westen in die Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 5,
+     "y": 4,
+     "z": 0,
+     "out": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "out": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "entry": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 5,
+    "shaft": 0,
+    "cross": 1
+   },
+   "valves": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "dir": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "dir": 3,
+     "color": "#b28aff"
+    }
+   ]
+  },
+  {
+   "id": "U5",
+   "title": "Gesperrter Durchgang",
+   "floors": [
+    "Keller 1",
+    "Sockel"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Wieder ein Riss, diesmal zwischen Keller und Sockel. Die Ventile lassen dir wenig Spielraum."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Mir fällt was auf: Die Risse laufen alle in dieselbe Richtung. Nach unten."
+   },
+   "description": "Repariere das Netz über beide Etagen, mit möglichst wenigen Eingriffen. Jede Leitung muss durch ihr Ventil.",
+   "hints": [
+    "Der Riss trifft Violett im Sockel, gleich neben seinem Schacht. Cyan bleibt, wie es ist.",
+    "Dreh im Sockel den Ausgang des violetten Schachts nach Norden. Von dort führt ein Bogen nach Westen und ein zweiter hinauf zur Senke.",
+    "Violett nach der Reparatur: ein Feld nach Westen, zwei Felder nach Süden, durch den Schacht eine Etage hinauf, ein Feld nach Norden, ein Feld nach Westen, ein Feld nach Norden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Riss zwischen Keller 1 und Sockel. Ventile sperren die Gegenrichtung. Empfehlung: Umweg über die andere Etage."
+     }
+    },
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Wieder ein Riss, diesmal zwischen Keller und Sockel. Ohne HL-7 müssen wir die Ventile selbst lesen: Pfeilrichtung beachten."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "out": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 1,
+     "z": 1,
+     "entry": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 3,
+     "z": 1,
+     "crack": true
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 4,
+    "shaft": 2
+   },
+   "prebuilt": [
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 1,
+      "y": 3,
+      "z": 1
+     }
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 0,
+      "y": 4,
+      "z": 1
+     }
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 1,
+      "y": 3,
+      "z": 0
+     }
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 0,
+      "y": 4,
+      "z": 0
+     }
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    }
+   ],
+   "fault": {
+    "type": "bruch",
+    "minChanges": 3
+   },
+   "valves": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 3,
+     "z": 1,
+     "dir": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "dir": 2,
+     "color": "#b28aff"
+    }
+   ]
+  },
+  {
+   "id": "U6",
+   "title": "Zwei Wege, ein Schacht",
+   "floors": [
+    "Keller 1",
+    "Sockel"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Wir verlegen ein neues Netz zwischen Keller und Sockel. Zwei Farben, ein enger Raum."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Läuft. Brandt meint, die Kellerwände seien hohl. Da ist noch ein Raum dahinter."
+   },
+   "description": "Neubau: Verbinde beide Quellen mit ihren Senken, über beide Etagen.",
+   "hints": [
+    "Beide Farben müssen hinunter in den Keller, und ihre Wege kreuzen sich im Sockel.",
+    "Die Kreuzung liegt direkt östlich der Cyan-Quelle. Cyan läuft hindurch nach Osten zu seinem Schacht, Violett von Süden nach Norden zu seinem.",
+    "Cyan: zwei Felder nach Osten, durch den Schacht eine Etage hinab, drei Felder nach Süden, ein Feld nach Westen in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 1,
+     "z": 1,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 4,
+     "z": 1,
+     "out": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 3,
+    "shaft": 2,
+    "cross": 1
+   }
+  },
+  {
+   "id": "U7",
+   "title": "Das Labor",
+   "floors": [
+    "Keller 1",
+    "Sockel"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Hinter der Kellerwand ist ein Raum. Ein Labor, sauber aufgeräumt, als wäre die Besitzerin nur kurz raus. Das Netz darin hat einen Riss."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Auf dem Schreibtisch liegen Unterlagen von Dr. Lorentz. Die Frau aus dem Bautagebuch. Sie hat hier unten gearbeitet."
+   },
+   "description": "Repariere das Netz im Labor, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Der Riss trifft nur Violett. Die Kreuzung und Cyan bleiben, wie sie sind.",
+    "Violett umgeht den Riss am Westrand: zwei Felder geradeaus nach Norden, dann nach Osten und gleich wieder nach Norden zum Schacht.",
+    "Violett nach der Reparatur: drei Felder nach Westen, zwei Felder nach Norden, ein Feld nach Osten, ein Feld nach Norden, durch den Schacht eine Etage hinab, ein Feld nach Westen in die Senke."
+   ],
+   "logbook": {
+    "id": "L6",
+    "x": 1,
+    "y": 2,
+    "z": 0,
+    "title": "Laborbuch, Keller 1",
+    "from": "Dr. Thea Lorentz",
+    "text": "Das Werk hat heute zum ersten Mal geantwortet. Wir schicken Strom hinunter, es schickt mehr zurück. Ich habe der Bauleitung geraten, Sektor null zu versiegeln. Man hat mich ausgelacht."
+   },
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Raum ohne Planeintrag in Keller 1. Netz mit Wandriss. Zugangsdaten: Dr. T. Lorentz. Letzte Anmeldung vor 31 Jahren."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "out": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 3,
+     "z": 1,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 4,
+     "z": 1,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "entry": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "crack": true
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 5,
+    "cross": 1,
+    "shaft": 2
+   },
+   "prebuilt": [
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 4,
+      "y": 2,
+      "z": 1
+     }
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 1,
+      "y": 0,
+      "z": 1
+     }
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 1,
+      "y": 0,
+      "z": 0
+     }
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 1,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 4,
+      "y": 2,
+      "z": 0
+     }
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1,
+     "type": "cross",
+     "rotation": 0
+    }
+   ],
+   "fault": {
+    "type": "bruch",
+    "minChanges": 3
+   }
+  },
+  {
+   "id": "U8",
+   "title": "Abzweig über Kreuz",
+   "floors": [
+    "Keller 1",
+    "Sockel"
+   ],
+   "before": {
+    "from": "Direktor Vell · Bauleitung",
+    "text": "Ein weiteres Gerät meiner Bauleitung braucht Strom. Fragen Sie nicht, was es tut."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Das Gerät ist angeschlossen. HL-2 meldet: Es zeichnet die Schwingungen aus der Tiefe auf. Vell weiß, dass da unten etwas ist."
+   },
+   "description": "Versorge die neue Senke zusätzlich, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Die neue Senke gehört zu Cyan. Das übrige Netz bleibt, wie es ist.",
+    "Im Keller läuft Cyan aus seinem Schacht nach Osten zur Senke. Ersetz das erste gerade Stück dahinter durch einen Splitter, sein Abzweig führt nach Norden.",
+    "Cyan nach der Reparatur: zwei Felder nach Westen, durch den Schacht eine Etage hinab, ein Feld nach Osten in den Splitter. Ein Ast: zwei Felder nach Osten in die Senke; der andere: zwei Felder nach Norden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Neue Anforderung der Bauleitung. Gerätetyp: Schwingungsschreiber. Anschluss über einen Splitter möglich."
+     }
+    },
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Vell will noch ein Gerät hier unten. Ich trau dem Kerl nicht. Schließ es an, ich schau mir an, was es aufzeichnet."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 2,
+     "z": 1,
+     "out": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "entry": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "A",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff",
+     "isNew": true
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 4,
+     "z": 1,
+     "entry": 1,
+     "color": "#b28aff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 3,
+     "z": 1,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 3,
+    "elbow": 2,
+    "splitter": 2,
+    "cross": 1,
+    "shaft": 2
+   },
+   "prebuilt": [
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 0,
+      "y": 2,
+      "z": 1
+     }
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 2,
+      "y": 1,
+      "z": 0
+     }
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 0,
+      "y": 2,
+      "z": 0
+     }
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "type": "cross",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "type": "splitter",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 2,
+      "y": 1,
+      "z": 1
+     }
+    }
+   ],
+   "fault": {
+    "type": "abnehmer",
+    "minChanges": 2
+   }
+  },
+  {
+   "id": "U9",
+   "title": "Tiefer als Keller 1",
+   "floors": [
+    "Keller 2",
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Unter dem Labor führt eine Treppe weiter hinab. Keller 2. Laut Bauamt gibt es den nicht. Das Netz reicht von dort herauf, und es ist schwer beschädigt."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Beide Etagen laufen. Von hier unten hört man es deutlich: ein Brummen, gleichmäßig, wie ein Herzschlag. Das ist kein Lagerraum. Das ist ein Werk."
+   },
+   "description": "Repariere das Netz zwischen Keller 2 und Keller 1, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Der Riss trifft nur eine Leitung. Folge ihr durch beide Etagen, bevor du etwas änderst.",
+    "Cyan bekommt einen neuen Schacht: Oben von der Quelle nach Westen und zwei Felder nach Süden hinab, unten nach Osten durch die Kreuzung. Den alten Schacht ganz im Westen brauchst du nicht mehr.",
+    "Cyan nach der Reparatur: ein Feld nach Westen, zwei Felder nach Süden, durch den Schacht eine Etage hinab, zwei Felder nach Osten, ein Feld nach Norden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Etage unter Keller 1 erkannt, in keinem Plan verzeichnet. Netz mit Riss. Ich messe Strom, der nicht von uns stammt."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 1,
+     "z": 1,
+     "out": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 3,
+     "z": 1,
+     "out": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "entry": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "crack": true
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 4,
+    "cross": 1,
+    "shaft": 2
+   },
+   "prebuilt": [
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "type": "cross",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 1,
+      "y": 1,
+      "z": 0
+     }
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 4,
+      "y": 1,
+      "z": 0
+     }
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 1,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 4,
+      "y": 1,
+      "z": 1
+     }
+    }
+   ],
+   "fault": {
+    "type": "bruch",
+    "minChanges": 6
+   }
+  }
+ ]
+}
