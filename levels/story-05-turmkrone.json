@@ -101,7 +101,7 @@
    "title": "Aufzugsschacht",
    "before": {
     "from": "Mira Okafor",
-    "text": "Zwei Leitungen, vier Etagen, ein enger Turm. Cyan beginnt im Keller, Violett weiter oben. Lass sie sich nicht in die Quere kommen."
+    "text": "Zwei Leitungen, vier Etagen, ein enger Turm. Cyan beginnt in der untersten Etage, Violett weiter oben. Lass sie sich nicht in die Quere kommen."
    },
    "after": {
     "from": "Leitrechner HL-7",
@@ -110,7 +110,7 @@
    "description": "Führ beide Farben über die Etagen zu ihren Senken.",
    "hints": [
     "Zwei Farben dürfen kein Feld teilen, auch nicht verschiedene Enden desselben Schachts.",
-    "Cyan steigt nur kurz eine Etage hinauf und kehrt in den Keller zurück. Violett steigt zweimal direkt hintereinander auf.",
+    "Cyan steigt nur kurz eine Etage hinauf und kehrt in die unterste Etage zurück. Violett steigt zweimal direkt hintereinander auf.",
     "Cyan: ein Feld nach Westen, zwei Felder nach Norden, durch den Schacht eine Etage hinauf, ein Feld nach Westen, ein Feld nach Norden, durch den Schacht eine Etage hinab, zwei Felder nach Westen in die Senke."
    ],
    "cols": 5,
@@ -428,7 +428,7 @@
    "title": "Kreuzgang",
    "before": {
     "from": "Mira Okafor",
-    "text": "Im Kreuzgang laufen die Leitungen kreuz und quer durch vier Etagen. Cyan muss bis unters Dach, Violett macht einen Umweg durch den Keller."
+    "text": "Im Kreuzgang laufen die Leitungen kreuz und quer durch vier Etagen. Cyan muss bis unters Dach, Violett macht einen Umweg durch die unterste Etage."
    },
    "after": {
     "from": "Leitrechner HL-7",

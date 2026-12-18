@@ -36,7 +36,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'levels')).filter(f => /^story-\d
     const mech = [['splitter', 'Splitter'], ['cross', 'Kreuzung']].filter(([k]) => m.inventory[k]).map(x => x[1]).concat((m.valves || []).length ? ['Ventil'] : [], (m.checkpoints || []).length ? ['Messpunkt'] : []);
     console.log(`  ${m.id.padEnd(3)} ${fmt(s.nodes).padStart(8)}  ${classify(s.nodes).padEnd(13)} ${L.layers} Et. ${L.cols}x${L.rows}  ${mech.join('+') || '–'}${ok ? '' : `  !! Lösungen ${s.count}, Fluss ${sim.ok}`}`);
     if (!FACTS) continue;
-    console.log(`      Beschreibung: ${m.description}\n      H1: ${m.hints[0]}\n      H2: ${m.hints[1]}\n      Vorher: ${(m.before || {}).text || ''}`);
+    console.log(`      Beschreibung: ${m.description}\n      H1: ${m.hints[0]}\n      H2: ${m.hints[1]}${m.hints[2] ? `\n      H3: ${m.hints[2]}` : ''}\n      Vorher: ${(m.before || {}).text || ''}`);
     const N = L.cols * L.rows;
     for (const r of sim.routes) { const p = r.path; const seq = []; for (const q of p) if (seq[seq.length - 1] !== q.z) seq.push(q.z);
       const src = L.sources.find(o => o.id === r.id); const extra = [];
@@ -44,7 +44,13 @@ for (const f of fs.readdirSync(path.join(ROOT, 'levels')).filter(f => /^story-\d
       const cr = p.filter(q => q.type === 'cross').map(q => 'z' + q.z + (q.entry % 2 === 0 ? ' längs' : ' quer')); if (cr.length) extra.push('Kreuzung ' + cr.join(','));
       const v = (L.valves || []).filter(o => o.id === r.id).map(o => 'z' + o.z); if (v.length) extra.push('Ventil ' + v.join(','));
       const cp = (L.checkpoints || []).filter(o => o.id === r.id).map(o => 'z' + o.z); if (cp.length) extra.push('Messpunkt ' + cp.join(','));
-      console.log(`      ${NM[r.id]}: Quelle z${src.z} nach ${D[src.out]}, Senken ${L.targets.filter(o => o.id === r.id).map(o => 'z' + o.z).join(',')}, Etagen ${seq.join('>')}${extra.length ? ', ' + extra.join(', ') : ''} (z0 = unten)`); }
+      // V2.42.1: Weg Schritt für Schritt (N/O/S/W je Feld, ↑/↓ = Schacht, | = Abzweig hinter einem Splitter)
+      let w = ''; for (let i = 1; i < p.length; i++) { const a = p[i - 1], b = p[i];
+        if (a.z !== b.z && a.x === b.x && a.y === b.y) w += b.z > a.z ? ' ↑ ' : ' ↓ ';
+        else if (a.z === b.z && Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1) w += b.y < a.y ? 'N' : b.x > a.x ? 'O' : b.y > a.y ? 'S' : 'W';
+        else w += ' | '; }
+      r.walk = w.replace(/([NOSW])\1+/g, (m, c) => m.length + c);
+      console.log(`      ${NM[r.id]}: Quelle z${src.z} nach ${D[src.out]}, Senken ${L.targets.filter(o => o.id === r.id).map(o => 'z' + o.z).join(',')}, Etagen ${seq.join('>')}${extra.length ? ', ' + extra.join(', ') : ''} (z0 = unten)`); console.log(`        Weg: ${r.walk}`); }
   }
 }
 console.log(problems ? `\nFEHLER: ${problems} Missionen ohne eindeutige Lösung` : '\nAlle Missionen eindeutig lösbar.');

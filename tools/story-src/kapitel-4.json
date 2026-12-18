@@ -324,7 +324,7 @@
    "description": "Führ Cyan über den Messpunkt und versorge danach beide Senken.",
    "hints": [
     "Ein Messpunkt muss von seiner Farbe durchlaufen werden. Liegt er vor dem Splitter, zählt er für beide Äste.",
-    "Cyan fällt aus der obersten Etage, läuft in der Mitte über den Messpunkt am Rand und teilt sich erst danach."
+    "Cyan fällt aus der obersten Etage, läuft im Mittelgeschoss über den Messpunkt am Ostrand und teilt sich erst danach."
    ]
   },
   {
@@ -407,7 +407,7 @@
    },
    "description": "Cyan steigt von oben bis ins Erdgeschoss, Violett springt kurz ganz nach oben. Beide müssen durch ihr Ventil im Mittelgeschoss.",
    "hints": [
-    "Violett steigt nur, um seiner eigenen Quelle auszuweichen, und kommt sofort wieder herunter.",
+    "Violett steigt gleich hinter seiner Quelle ganz nach oben und kommt ein Feld weiter nördlich sofort wieder herunter.",
     "Cyan kommt am Westrand ins Mittelgeschoss, läuft durch sein Ventil und steigt dann ins Erdgeschoss hinab."
    ]
   }

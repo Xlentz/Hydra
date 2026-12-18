@@ -521,7 +521,7 @@
    "description": "Beide Netze müssen ins Obergeschoss, und unten ist kaum Platz.",
    "hints": [
     "Jede Farbe braucht genau einen Schacht.",
-    "Violett steigt nahe am linken Rand auf, Cyan direkt unter seiner Quelle.",
+    "Violett steigt nahe am linken Rand auf, Cyan direkt südlich seiner Quelle.",
     "Cyan: ein Feld nach Süden, durch den Schacht eine Etage hinauf, ein Feld nach Westen, drei Felder nach Norden, zwei Felder nach Westen in die Senke."
    ],
    "cols": 5,

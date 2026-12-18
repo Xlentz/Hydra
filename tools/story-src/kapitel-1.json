@@ -535,7 +535,7 @@
    "description": "Beide Netze müssen ins Obergeschoss, und unten ist kaum Platz.",
    "hints": [
     "Jede Farbe braucht genau einen Schacht.",
-    "Violett steigt nahe am linken Rand auf, Cyan direkt unter seiner Quelle."
+    "Violett steigt nahe am linken Rand auf, Cyan direkt südlich seiner Quelle."
    ],
    "spec": {
     "cols": 5,
