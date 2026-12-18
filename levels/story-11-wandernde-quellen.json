@@ -1,0 +1,1449 @@
+{
+ "chapter": 11,
+ "act": 2,
+ "actTitle": "Tiefenalarm",
+ "actPlan": 6,
+ "title": "Wandernde Quellen",
+ "intro": "Seit Vells Geräte schweigen, wandern die Quellen in Keller 2. Eine Quelle steht plötzlich ein Stück weiter, ihr altes Netz endet ins Leere. Schließ sie an ihrem neuen Ort an – mit so wenigen Eingriffen wie möglich.",
+ "missions": [
+  {
+   "id": "V1",
+   "title": "Verrückt",
+   "floors": [
+    "Keller 2"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Keller 2. Seit die Geräte still sind, passiert etwas Seltsames: Die Quellen wandern. Heute Nacht ist eine ein Stück zur Seite gerückt. Der gestrichelte Rahmen zeigt, wo sie vorher stand."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Ich hab dreißig Jahre Leitungen verlegt. Noch nie hat sich eine Quelle von allein bewegt."
+   },
+   "description": "Die Quelle ist umgezogen. Schließ das Netz an ihrem neuen Ort an, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Das alte Netz endet am gestrichelten Rahmen, dem früheren Standort. Nur der Anfang muss zur pulsierenden Quelle.",
+    "Bieg direkt östlich der neuen Quelle nach Süden ab, in das alte Netz. Das Stück, das zum alten Standort führt, kann weg.",
+    "Cyan nach der Reparatur: ein Feld nach Osten, ein Feld nach Süden, zwei Felder nach Osten, zwei Felder nach Norden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Quelle A hat ihren Standort verändert. Ursache: unbekannt. Das Netz ist noch da, nur der Anschluss fehlt."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 4,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff",
+     "isMoved": true,
+     "from": {
+      "x": 1,
+      "y": 1,
+      "z": 0
+     }
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 3
+   },
+   "prebuilt": [
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    }
+   ],
+   "fault": {
+    "type": "verlegt",
+    "minChanges": 2
+   }
+  },
+  {
+   "id": "V2",
+   "title": "Zwei Quellen, ein Umzug",
+   "floors": [
+    "Keller 2"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Diesmal zwei Netze. Nur eine Quelle ist gewandert – finde heraus, welche."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Angeschlossen. Ich habe die Wanderungen auf einer Karte eingetragen. Sie bewegen sich alle von Vells Geräten weg."
+   },
+   "description": "Die Quelle ist umgezogen. Schließ das Netz an ihrem neuen Ort an, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Nur eine Quelle pulsiert. Die andere Farbe bleibt, wie sie ist.",
+    "Cyan ist umgezogen. Führ es von der neuen Quelle geradeaus nach Norden bis zum alten Standort und dort mit einem Bogen nach Westen ins alte Netz.",
+    "Cyan nach der Reparatur: zwei Felder nach Norden, vier Felder nach Westen in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "out": 0,
+     "color": "#19e5ff",
+     "isMoved": true,
+     "from": {
+      "x": 4,
+      "y": 1,
+      "z": 0
+     }
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 5,
+    "elbow": 4
+   },
+   "prebuilt": [
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    }
+   ],
+   "fault": {
+    "type": "verlegt",
+    "minChanges": 2
+   }
+  },
+  {
+   "id": "V3",
+   "title": "Auf der Flucht",
+   "floors": [
+    "Keller 2",
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Eine Quelle ist gewandert, zwischen Kreuzung und Ventil. Wer auch immer sie verschiebt, achtet auf die Ventile."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Erledigt. Unter dem Ventil steckte ein altes Steuerventil – damit hat man die Quellen früher gelenkt. Ich nehm es mit."
+   },
+   "description": "Die Quelle ist umgezogen. Schließ das Netz an ihrem neuen Ort an, mit möglichst wenigen Eingriffen. Jede Leitung muss durch ihr Ventil.",
+   "hints": [
+    "Die Ventile und die Kreuzung bleiben, wo sie sind. Nur das Stück an der Quelle ändert sich.",
+    "Cyan läuft von der neuen Quelle nach Westen durch die Kreuzung auf den alten Standort und biegt dort nach Norden direkt in den Schacht. Der alte Umweg am Westrand fällt weg.",
+    "Cyan nach der Reparatur: zwei Felder nach Westen, ein Feld nach Norden, durch den Schacht eine Etage hinauf, ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Osten in die Senke."
+   ],
+   "reward": "ctrl",
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Quellenwanderung in Keller 2. Muster erkannt: Die Quellen weichen den Geräten der Bauleitung aus."
+     }
+    }
+   },
+   "cols": 6,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "out": 3,
+     "color": "#19e5ff",
+     "isMoved": true,
+     "from": {
+      "x": 1,
+      "y": 3,
+      "z": 0
+     }
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 3,
+     "z": 1,
+     "entry": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 4,
+     "z": 1,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 3,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "elbow": 7,
+    "cross": 1,
+    "shaft": 2
+   },
+   "prebuilt": [
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 1,
+      "y": 2,
+      "z": 1
+     }
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "cross",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 2,
+      "y": 4,
+      "z": 1
+     }
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 1,
+      "y": 2,
+      "z": 0
+     }
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 2,
+      "y": 4,
+      "z": 0
+     }
+    }
+   ],
+   "fault": {
+    "type": "verlegt",
+    "minChanges": 3
+   },
+   "valves": [
+    {
+     "id": "B",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "dir": 2,
+     "color": "#b28aff"
+    }
+   ]
+  },
+  {
+   "id": "R10",
+   "title": "Steuerventil",
+   "floors": [
+    "Keller 2",
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Steuerventil ist verklemmt. Auf der Werkbank wandert die Prüfquelle hin und her – schließ sie an, dann wissen wir, ob das Ventil wieder schaltet."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Es schaltet. Wer so etwas baut, will die Quellen nicht festhalten, sondern führen. Das Werk war nie als Gefängnis gedacht."
+   },
+   "description": "Werkstatt: Schließ die umgezogene Prüfquelle an, mit möglichst wenigen Eingriffen. Die Leitung muss durch ihr Ventil.",
+   "hints": [
+    "Auch in der Werkstatt zählt jeder Eingriff. Das Ventil bleibt fest.",
+    "Der Schacht zieht mit um: Setz ihn direkt östlich der neuen Quelle. Oben führt die Leitung von dort nach Süden und mit einem Bogen nach Westen durch das Ventil. Den alten Schacht brauchst du nicht mehr.",
+    "Cyan nach der Reparatur: ein Feld nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Süden, zwei Felder nach Westen, ein Feld nach Norden in die Senke."
+   ],
+   "kind": "repair",
+   "part": "ctrl",
+   "cols": 4,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff",
+     "isMoved": true,
+     "from": {
+      "x": 2,
+      "y": 2,
+      "z": 0
+     }
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 0,
+     "z": 1,
+     "entry": 2,
+     "color": "#19e5ff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "elbow": 2,
+    "shaft": 1
+   },
+   "prebuilt": [
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 3,
+      "y": 2,
+      "z": 1
+     }
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 3,
+      "y": 2,
+      "z": 0
+     }
+    }
+   ],
+   "fault": {
+    "type": "verlegt",
+    "minChanges": 5
+   },
+   "valves": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 1,
+     "z": 1,
+     "dir": 3,
+     "color": "#19e5ff"
+    }
+   ]
+  },
+  {
+   "id": "V4",
+   "title": "Messpunkte auf Wanderschaft",
+   "floors": [
+    "Keller 2",
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Die Messsonden zeigen es deutlich: Die Quelle ist gewandert, aber die Messpunkte sind geblieben. Die Leitung muss weiter über ihre Raute."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Die Messwerte sind eindeutig. Das Werk schiebt seine Quellen nach oben, zu uns. Als wollte es etwas zeigen."
+   },
+   "description": "Die Quelle ist umgezogen. Schließ das Netz an ihrem neuen Ort an, mit möglichst wenigen Eingriffen. Jede Leitung muss über ihren Messpunkt.",
+   "hints": [
+    "Die Rauten sind Pflicht. Der neue Anschluss darf sie nicht umgehen.",
+    "Cyan läuft von der neuen Quelle nach Westen über den Messpunkt und biegt dort sofort nach Süden in den Schacht. Das Stück vom alten Standort fällt weg.",
+    "Cyan nach der Reparatur: ein Feld nach Westen, ein Feld nach Süden, durch den Schacht eine Etage hinab, drei Felder nach Osten, ein Feld nach Norden in die Senke."
+   ],
+   "logbook": {
+    "id": "L9",
+    "x": 0,
+    "y": 2,
+    "z": 0,
+    "title": "Wartungsnotiz HL-1",
+    "from": "Leitrechner HL-1",
+    "text": "Die Quellen sind nicht fest. Das Werk verlegt sie, wenn es Druck spürt. Wer oben baut, muss mitwandern. Wer sie festhält, bricht sie."
+   },
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Quelle gewandert, Messpunkte unverändert. In der Wand neben der Quelle registriere ich einen alten Datenträger von HL-1."
+     }
+    },
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Die Quelle ist gewandert, die Messpunkte nicht. Und in einer Wand hier klingt es hohl. Klopf mal."
+     }
+    }
+   },
+   "cols": 6,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "out": 3,
+     "color": "#19e5ff",
+     "isMoved": true,
+     "from": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "out": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 5,
+     "y": 4,
+     "z": 1,
+     "entry": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 5,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 4,
+    "shaft": 2
+   },
+   "prebuilt": [
+    {
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 0,
+      "y": 3,
+      "z": 1
+     }
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 4,
+      "y": 4,
+      "z": 1
+     }
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 0,
+      "y": 3,
+      "z": 0
+     }
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 5,
+     "y": 3,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 4,
+      "y": 4,
+      "z": 0
+     }
+    }
+   ],
+   "fault": {
+    "type": "verlegt",
+    "minChanges": 2
+   },
+   "checkpoints": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "color": "#b28aff"
+    }
+   ]
+  },
+  {
+   "id": "V5",
+   "title": "Kartierung",
+   "floors": [
+    "Keller 2",
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Bevor die Quellen weiterziehen, legen wir ein neues Netz durch beide Keller. Mira will jede Leitung über einen Messpunkt."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Die Karte ist fertig. Alle Wanderungen zeigen auf eine Stelle unter Keller 2. Dort, wo laut Plan nur Fels ist."
+   },
+   "description": "Neubau: Verbinde beide Quellen mit ihren Senken, jede Leitung über ihren Messpunkt.",
+   "hints": [
+    "Jede Farbe hat einen Messpunkt. Beide Leitungen wechseln die Etage.",
+    "Violett steigt gleich westlich seiner Quelle hinauf. Oben: ein Feld nach Süden, nach Osten über den Messpunkt, dann mit einem Haken nach Süden und Osten zur Senke.",
+    "Cyan: zwei Felder nach Westen, durch den Schacht eine Etage hinauf, zwei Felder nach Süden, drei Felder nach Osten in die Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "out": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 5,
+     "y": 3,
+     "z": 1,
+     "entry": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 4,
+     "z": 1,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 4,
+    "shaft": 2
+   },
+   "checkpoints": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 3,
+     "z": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "color": "#b28aff"
+    }
+   ]
+  },
+  {
+   "id": "V6",
+   "title": "Gegenzug",
+   "floors": [
+    "Keller 2",
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Direktor Vell · Bauleitung",
+    "text": "Die Quellen bewegen sich? Dann binden Sie sie wieder an. Ich will morgen keinen einzigen Ausfall in der Stadt sehen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Vell will die Quellen festnageln. Wir schließen sie nur an. Das ist ein Unterschied, auch wenn er ihn nicht versteht."
+   },
+   "description": "Die Quelle ist umgezogen. Schließ das Netz an ihrem neuen Ort an, mit möglichst wenigen Eingriffen. Jede Leitung muss durch ihr Ventil.",
+   "hints": [
+    "Prüf zuerst, welche Quelle pulsiert. Das Netz der anderen Farbe bleibt, wie es ist.",
+    "Der Schacht zieht mit: Setz ihn auf den alten Standort der Quelle, direkt nördlich der neuen. Unten führt er nach Westen ins alte Netz; der alte Schacht fällt weg.",
+    "Cyan nach der Reparatur: ein Feld nach Norden, durch den Schacht eine Etage hinab, drei Felder nach Westen, zwei Felder nach Norden, ein Feld nach Westen in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Direktor Vell verlangt eine feste Verankerung der Quellen. Technisch nicht vorgesehen. Ich schließe nur an."
+     }
+    },
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Vell schickt Befehle, und kein HL-7 filtert sie mehr. Wir machen es trotzdem auf unsere Art."
+     }
+    }
+   },
+   "cols": 6,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 5,
+     "y": 4,
+     "z": 1,
+     "out": 0,
+     "color": "#19e5ff",
+     "isMoved": true,
+     "from": {
+      "x": 5,
+      "y": 3,
+      "z": 1
+     }
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "out": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 4,
+     "z": 1,
+     "entry": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 4,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 1,
+    "elbow": 6,
+    "cross": 1,
+    "shaft": 2
+   },
+   "prebuilt": [
+    {
+     "x": 5,
+     "y": 2,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 5,
+      "y": 2,
+      "z": 1
+     }
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "type": "cross",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 4,
+      "y": 4,
+      "z": 1
+     }
+    },
+    {
+     "x": 5,
+     "y": 2,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 5,
+      "y": 2,
+      "z": 0
+     }
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 4,
+      "y": 4,
+      "z": 0
+     }
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    }
+   ],
+   "fault": {
+    "type": "verlegt",
+    "minChanges": 4
+   },
+   "valves": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "dir": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 3,
+     "z": 1,
+     "dir": 3,
+     "color": "#b28aff"
+    }
+   ]
+  },
+  {
+   "id": "V7",
+   "title": "Neuer Strang",
+   "floors": [
+    "Keller 2",
+    "Keller 1"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Wir verlegen einen Strang, der den Wanderungen folgt. Zwei Farben, zwei Messpunkte, kaum Platz."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Der Strang steht. Und unten, unter Keller 2, hat sich der Fels geöffnet. Brandt sagt, das ist kein Riss mehr. Das ist ein Eingang."
+   },
+   "description": "Neubau: Verbinde beide Quellen mit ihren Senken, jede Leitung über ihren Messpunkt.",
+   "hints": [
+    "Plane zuerst den Weg von Violett, er hat weniger Platz.",
+    "Violett: ein Feld nach Süden, dann nach Osten über den Messpunkt und mit einem Haken nach Süden und Osten in den Schacht. Unten steigt es am Ostrand nach Norden zur Senke.",
+    "Cyan: ein Feld nach Süden, durch den Schacht eine Etage hinab, ein Feld nach Osten, drei Felder nach Norden, zwei Felder nach Osten in die Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "out": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 0,
+     "z": 1,
+     "out": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "entry": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 5,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 5,
+    "shaft": 2
+   },
+   "checkpoints": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 1,
+     "z": 1,
+     "color": "#b28aff"
+    }
+   ]
+  },
+  {
+   "id": "V8",
+   "title": "Drei Etagen in Bewegung",
+   "floors": [
+    "Keller 2",
+    "Keller 1",
+    "Sockel"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Die letzte Wanderung reicht vom Sockel bis Keller 2. Eine Quelle ist umgezogen, das Netz läuft über drei Etagen. Danach gehen wir durch den Eingang."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Alle Quellen angeschlossen. Und jetzt hören wir es alle: kein Brummen mehr, sondern ein Atmen. Unter uns liegt das Werk. Und es ist wach."
+   },
+   "description": "Die Quelle ist umgezogen. Schließ das Netz an ihrem neuen Ort an, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Violett ist auf der mittleren Etage umgezogen. Die Schächte bleiben, wo sie sind.",
+    "Violett läuft von der neuen Quelle nach Süden durch die Kreuzung und mit einem Bogen nach Westen zu seinem Schacht. Die Kreuzung rückt dafür ein Feld nach Osten, an ihren alten Platz kommt ein gerades Stück für Cyan.",
+    "Cyan nach der Reparatur: ein Feld nach Süden, durch den Schacht eine Etage hinab, ein Feld nach Norden, vier Felder nach Osten in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Letzte Quellenwanderung dieses Abschnitts, über drei Etagen. Unter Keller 2 messe ich einen offenen Hohlraum. Ich empfehle, ihn zu betreten."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 5,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 3,
+     "z": 2,
+     "out": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "out": 2,
+     "color": "#b28aff",
+     "isMoved": true,
+     "from": {
+      "x": 2,
+      "y": 2,
+      "z": 1
+     }
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 3,
+     "z": 1,
+     "entry": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "entry": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 3,
+     "z": 2
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 2
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 3,
+    "cross": 1,
+    "shaft": 2
+   },
+   "prebuilt": [
+    {
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 1,
+      "y": 4,
+      "z": 1
+     }
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1,
+     "type": "cross",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 0,
+      "y": 4,
+      "z": 2
+     }
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 1,
+      "y": 4,
+      "z": 0
+     }
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "z": 2,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 0,
+      "y": 4,
+      "z": 1
+     }
+    }
+   ],
+   "fault": {
+    "type": "verlegt",
+    "minChanges": 4
+   }
+  }
+ ]
+}

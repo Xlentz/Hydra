@@ -6,12 +6,15 @@
 //        bruch   – L2 hat an der Bruchstelle ein Hindernis; in L1 ist das Feld frei und das alte Netz läuft hindurch.
 //        abnehmer – L2 hat eine zusätzliche Senke; in L1 fehlt sie (das alte Netz versorgt sie nicht).
 //        doppelt  – (seit V2.44.0, „Doppelschaden“) beides zugleich: eine Bruchstelle und eine neue Senke.
+//        verlegt  – (seit V2.44.0, „Wandernde Quellen“) eine Quelle ist umgezogen; in L1 stand sie auf einem nahen freien
+//                   Feld (höchstens zwei Schritte entfernt, gleiche Etage, gleiche Richtung; mit spec.turn auch gedreht).
+//                   Der alte Ort bleibt frei.
 //   3. Unter den Lösungen von L1 wird das alte Netz N1 gewählt, das S2 am nächsten liegt (aber mindestens 2 Eingriffe
 //      braucht). Startbrett = N1 ohne das Teil an der Bruchstelle.
 //   4. Inventar T je Bauteil = max(Startbrett, S2); mit T muss L2 weiterhin genau eine Lösung haben.
 //   5. Kleinste Zahl an Eingriffen (Felder, die sich gegenüber dem Start ändern; liegen gebliebene Teile sind erlaubt,
 //      solange das Inventar reicht) wird berechnet und als Ziel gespeichert.
-// Aufruf: node tools/faultgen.cjs '<spec>' [von bis]   spec = layergen-Spec plus fault:"bruch"|"abnehmer"|"doppelt"
+// Aufruf: node tools/faultgen.cjs '<spec>' [von bis]   spec = layergen-Spec plus fault:"bruch"|"abnehmer"|"doppelt"|"verlegt"
 const { generate } = require('./layergen.cjs');
 const { solve, toPlacements } = require('./layersolve.cjs');
 global.window = global.window || global; require('../src/engine.js'); const E = window.HydraEngine;
@@ -38,7 +41,8 @@ function makeFault(spec) {
   const N = L2.cols * L2.rows, idx = o => (o.z * L2.rows + o.y) * L2.cols + o.x;
   const S2 = toPlacements(L2, r.solution, E.portsFor);
   if (!E.simulateLayers(L2, S2).ok) return null;
-  const extra = { straight: 3, elbow: 3, shaft: 1, splitter: 0, cross: 0 };
+  const extra = spec.fault === 'verlegt' ? { straight: 2, elbow: 2, shaft: 0, splitter: 0, cross: 0 } // V2.44.0: Umzug um höchstens zwei Felder braucht keinen Schacht mehr
+    : { straight: 3, elbow: 3, shaft: 1, splitter: 0, cross: 0 };
   const Tbig = Object.fromEntries(TYPES.map(t => [t, L2.inventory[t] + extra[t]]));
   const variants = [];
   if (spec.fault === 'bruch') {
@@ -51,6 +55,17 @@ function makeFault(spec) {
       variants.push({ t, ...(w ? { w } : {}), L1: { ...L2, walls: w ? L2.walls.filter(o => o !== w) : L2.walls, targets: L2.targets.filter(o => o !== t),
         inventory: { ...Tbig, splitter: Math.max(0, L2.inventory.splitter - 1) } } });
   }
+  else if (spec.fault === 'verlegt') {
+    const busy = new Set([...L2.walls, ...L2.sources, ...L2.targets, ...(L2.valves || []), ...(L2.checkpoints || [])].map(idx));
+    for (const s of L2.sources) for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+      const d = Math.abs(dx) + Math.abs(dy), x = s.x + dx, y = s.y + dy; if (d < 1 || d > 2 || x < 0 || y < 0 || x >= L2.cols || y >= L2.rows) continue;
+      const c = { x, y, z: s.z }; if (busy.has(idx(c))) continue;
+      for (let out = 0; out < 4; out++) { if (!spec.turn && out !== s.out) continue; // turn:true = Quelle darf sich beim Umzug auch drehen (sonst gleiche Richtung, deutlich schneller)
+        const nx = x + [0, 1, 0, -1][out], ny = y + [-1, 0, 1, 0][out];
+        if (nx < 0 || ny < 0 || nx >= L2.cols || ny >= L2.rows || busy.has(idx({ x: nx, y: ny, z: s.z }))) continue; const o = { ...s, x, y, out };
+        variants.push({ s, o, L1: { ...L2, sources: L2.sources.map(q => q === s ? o : q), inventory: Tbig } }); }
+    }
+  }
   let best = null;
   for (const v of variants) {
     const s1 = solve(v.L1, 400);
@@ -58,6 +73,7 @@ function makeFault(spec) {
       const N1 = toPlacements(v.L1, sol, E.portsFor);
       if (v.w) { const k = idx(v.w); const p = N1.get(k); if (!p || p.type === 'shaft') continue; }
       if (v.t && N1.has(idx(v.t))) continue; // V2.43.0: die neue Senke darf nicht auf dem alten Netz liegen
+      if (v.s && N1.has(idx(v.s))) continue; // verlegt: der neue Quellort darf nicht auf dem alten Netz liegen
       const start = new Map(N1); if (v.w) start.delete(idx(v.w));
       if (E.simulateLayers(L2, start).ok) continue; // Start darf nicht schon eine Lösung sein
       const d = diff(start, S2);
@@ -72,7 +88,7 @@ function makeFault(spec) {
   if (check.count !== 1) return null;
   const pos = k => { const z = Math.floor(k / N), r0 = k % N; return { x: r0 % L2.cols, y: Math.floor(r0 / L2.cols), z }; };
   const prebuilt = [...best.start].map(([k, p]) => ({ ...pos(k), type: p.type, rotation: p.rotation, ...(p.type === 'shaft' ? { link: pos(p.link) } : {}) }));
-  const level = { cols: L2.cols, rows: L2.rows, layers: L2.layers, sources: L2.sources, targets: L2.targets.map(t => best.v.t === t ? { ...t, isNew: true } : t),
+  const level = { cols: L2.cols, rows: L2.rows, layers: L2.layers, sources: L2.sources.map(q => best.v.s === q ? { ...q, isMoved: true, from: { x: best.v.o.x, y: best.v.o.y, z: best.v.o.z } } : q), targets: L2.targets.map(t => best.v.t === t ? { ...t, isNew: true } : t),
     walls: L2.walls.map(w => best.v.w === w ? { ...w, crack: true } : w), ...(L2.valves && L2.valves.length ? { valves: L2.valves } : {}), ...(L2.checkpoints && L2.checkpoints.length ? { checkpoints: L2.checkpoints } : {}),
     inventory: Object.fromEntries(TYPES.filter(t => best.T[t] > 0).map(t => [t, best.T[t]])), prebuilt,
     fault: { type: spec.fault, minChanges: best.m } };
