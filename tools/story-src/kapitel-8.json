@@ -403,7 +403,7 @@
     ],
     "tries": 60,
     "fault": "abnehmer",
-    "seed": 2
+    "seed": 30
    },
    "before": {
     "from": "Direktor Vell · Bauleitung",
@@ -416,7 +416,7 @@
    "description": "Versorge die neue Senke über zwei Etagen, mit möglichst wenigen Eingriffen.",
    "hints": [
     "Das alte Netz über zwei Etagen funktioniert. Such die Farbe, deren Weg der neuen Senke am nächsten kommt.",
-    "Cyan bekommt den Abzweig: Ersetz in der unteren Etage den Bogen gleich südlich des Schachts durch einen Splitter und führ den neuen Ast geradeaus nach Süden."
+    "Cyan bekommt den Abzweig: Ersetz in der unteren Etage den Bogen direkt östlich des Schachts durch einen Splitter. Der neue Ast läuft ein Feld nach Osten und biegt dort nach Norden zur neuen Senke."
    ],
    "variants": {
     "restart": {

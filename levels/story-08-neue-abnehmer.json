@@ -1058,8 +1058,8 @@
    "description": "Versorge die neue Senke über zwei Etagen, mit möglichst wenigen Eingriffen.",
    "hints": [
     "Das alte Netz über zwei Etagen funktioniert. Such die Farbe, deren Weg der neuen Senke am nächsten kommt.",
-    "Cyan bekommt den Abzweig: Ersetz in der unteren Etage den Bogen gleich südlich des Schachts durch einen Splitter und führ den neuen Ast geradeaus nach Süden.",
-    "Cyan nach der Reparatur: drei Felder nach Norden, durch den Schacht eine Etage hinab, ein Feld nach Süden in den Splitter. Ein Ast: zwei Felder nach Süden in die Senke; der andere: ein Feld nach Osten, ein Feld nach Süden in die Senke."
+    "Cyan bekommt den Abzweig: Ersetz in der unteren Etage den Bogen direkt östlich des Schachts durch einen Splitter. Der neue Ast läuft ein Feld nach Osten und biegt dort nach Norden zur neuen Senke.",
+    "Cyan nach der Reparatur: ein Feld nach Osten, durch den Schacht eine Etage hinab, ein Feld nach Osten in den Splitter. Ein Ast: ein Feld nach Osten, ein Feld nach Norden in die Senke; der andere: drei Felder nach Norden in die Senke."
    ],
    "variants": {
     "restart": {
@@ -1081,18 +1081,18 @@
    "sources": [
     {
      "id": "A",
-     "x": 3,
+     "x": 0,
      "y": 3,
      "z": 1,
-     "out": 0,
+     "out": 1,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 4,
-     "y": 4,
-     "z": 0,
-     "out": 3,
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "out": 0,
      "color": "#b28aff"
     }
    ],
@@ -1100,148 +1100,141 @@
     {
      "id": "A",
      "x": 3,
-     "y": 3,
+     "y": 2,
      "z": 0,
-     "entry": 0,
+     "entry": 2,
      "color": "#19e5ff",
      "isNew": true
     },
     {
      "id": "A",
-     "x": 4,
-     "y": 2,
+     "x": 2,
+     "y": 0,
      "z": 0,
-     "entry": 0,
+     "entry": 2,
      "color": "#19e5ff"
     },
     {
      "id": "B",
-     "x": 5,
+     "x": 0,
      "y": 3,
-     "z": 1,
-     "entry": 2,
+     "z": 0,
+     "entry": 0,
      "color": "#b28aff"
     },
     {
      "id": "B",
-     "x": 4,
-     "y": 1,
-     "z": 1,
-     "entry": 2,
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "entry": 0,
      "color": "#b28aff"
     }
    ],
    "walls": [],
    "inventory": {
-    "straight": 5,
-    "elbow": 3,
+    "straight": 4,
+    "elbow": 2,
     "splitter": 2,
     "shaft": 2
    },
    "prebuilt": [
     {
-     "x": 4,
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 0,
+      "y": 0,
+      "z": 1
+     }
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 1,
+      "y": 3,
+      "z": 1
+     }
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 1,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 1,
+      "y": 3,
+      "z": 0
+     }
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "type": "splitter",
+     "rotation": 1
+    },
+    {
+     "x": 1,
      "y": 1,
      "z": 0,
      "type": "elbow",
      "rotation": 2
     },
     {
-     "x": 3,
-     "y": 4,
-     "z": 0,
-     "type": "shaft",
-     "rotation": 0,
-     "link": {
-      "x": 3,
-      "y": 4,
-      "z": 1
-     }
-    },
-    {
-     "x": 3,
-     "y": 0,
-     "z": 1,
-     "type": "shaft",
-     "rotation": 1,
-     "link": {
-      "x": 3,
-      "y": 0,
-      "z": 0
-     }
-    },
-    {
-     "x": 3,
-     "y": 1,
-     "z": 1,
-     "type": "straight",
-     "rotation": 1
-    },
-    {
-     "x": 3,
-     "y": 0,
-     "z": 0,
-     "type": "shaft",
-     "rotation": 1,
-     "link": {
-      "x": 3,
-      "y": 0,
-      "z": 1
-     }
-    },
-    {
-     "x": 3,
-     "y": 2,
-     "z": 1,
-     "type": "straight",
-     "rotation": 1
-    },
-    {
-     "x": 4,
-     "y": 2,
-     "z": 1,
-     "type": "straight",
-     "rotation": 1
-    },
-    {
-     "x": 4,
-     "y": 3,
-     "z": 1,
-     "type": "straight",
-     "rotation": 1
-    },
-    {
-     "x": 3,
-     "y": 4,
-     "z": 1,
-     "type": "shaft",
-     "rotation": 0,
-     "link": {
-      "x": 3,
-      "y": 4,
-      "z": 0
-     }
-    },
-    {
-     "x": 4,
-     "y": 4,
-     "z": 1,
-     "type": "splitter",
-     "rotation": 0
-    },
-    {
-     "x": 5,
-     "y": 4,
-     "z": 1,
-     "type": "elbow",
-     "rotation": 3
-    },
-    {
-     "x": 3,
+     "x": 2,
      "y": 1,
      "z": 0,
-     "type": "elbow",
-     "rotation": 0
+     "type": "straight",
+     "rotation": 1
     }
    ],
    "fault": {
