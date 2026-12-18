@@ -1,0 +1,437 @@
+{
+ "chapter": 8,
+ "act": 2,
+ "actTitle": "Tiefenalarm",
+ "actPlan": 6,
+ "title": "Neue Abnehmer",
+ "intro": "Die Bauleitung schließt trotz Tiefenalarm neue Abnehmer an das alte Netz an. Wo eine neue Senke auftaucht, bekommt das bestehende Netz einen Abzweig – mit so wenigen Eingriffen wie möglich.",
+ "missions": [
+  {
+   "id": "N1",
+   "title": "Der neue Anschluss",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 1,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "len": [
+     3,
+     6
+    ],
+    "tries": 60,
+    "fault": "abnehmer",
+    "seed": 140
+   },
+   "before": {
+    "from": "Direktor Vell · Bauleitung",
+    "text": "Direktor Vell hier. Ab heute hängen neue Abnehmer am Sockelnetz. Ich erwarte keine Ausreden wegen ein paar Erschütterungen."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Ein Splitter, ein neuer Anschluss. So soll es aussehen. Vell wird trotzdem nicht zufrieden sein."
+   },
+   "description": "Versorge die neue Senke zusätzlich, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Die neue Senke ist markiert. Das alte Netz bleibt fast ganz, ein Splitter teilt den Strom.",
+    "Ersetz den Bogen, an dem das alte Netz nach Osten abbiegt, durch einen Splitter. Der neue Ast läuft geradeaus nach Süden und über die unterste Reihe zur neuen Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Neuer Abnehmer im Sockel angemeldet, Auftraggeber Bauleitung. Netz A um einen Abzweig erweitern. Ein Splitter liegt bereit."
+     }
+    }
+   }
+  },
+  {
+   "id": "N2",
+   "title": "Verteiler auf Vorrat",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 1,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "len": [
+     4,
+     7
+    ],
+    "tries": 60,
+    "seed": 43
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Neubau: Der Block nebenan bekommt gleich zwei Anschlüsse. Hier liegt noch nichts – leg das Netz mit Splitter neu."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Gut. Wenigstens ein Netz, das nicht schon vorher kaputt war."
+   },
+   "description": "Neubau: Versorge beide Senken mit einem Splitter.",
+   "hints": [
+    "Ein Splitter teilt den Strom: ein Ausgang geradeaus, einer nach links, aus Sicht des Stroms.",
+    "Teil den Strom gleich nach dem ersten Bogen hinter der Quelle. Ein Ast läuft oben herum zur nördlichen Senke, der andere nach Süden zur südlichen."
+   ]
+  },
+  {
+   "id": "N3",
+   "title": "Abzweig nach oben",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "tries": 60,
+    "fault": "abnehmer",
+    "seed": 148
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Die Bauleitung hat einen Abnehmer im Obergeschoss nachgemeldet. Das alte Steigrohr bleibt, du brauchst nur einen Abzweig."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Unter dem alten Verteiler lag ein Teil, das ich nicht kenne. Ein Verteilerkopf, sehr alt, mit derselben Plakette wie in der Baugrube. Bring es in die Werkstatt."
+   },
+   "description": "Versorge die neue Senke im Obergeschoss, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Das alte Netz und der Schacht bleiben. Der Abzweig entsteht dort, wo der neue Anschluss am nächsten am alten Netz liegt.",
+    "Setz den Splitter direkt vor das Steigrohr im Obergeschoss. Sein Abzweig führt nach Norden und Westen zur neuen Senke."
+   ],
+   "reward": "head",
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Nachmeldung: Abnehmer Obergeschoss. Steigleitung intakt. Abzweig mit Splitter empfohlen."
+     }
+    }
+   }
+  },
+  {
+   "id": "R7",
+   "title": "Verteilerkopf",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 1,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "len": [
+     3,
+     5
+    ],
+    "tries": 60,
+    "fault": "abnehmer",
+    "seed": 395
+   },
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Verteilerkopf ist uralt, aber gut gebaut. Auf der Werkbank liegt ein Prüfnetz – gib ihm einen zweiten Ausgang, dann wissen wir, ob er hält."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Er hält. Wer immer das gebaut hat, wusste, was er tut. Und er hat lange vor der Stadt gebaut."
+   },
+   "description": "Werkstatt: Gib dem Prüfnetz einen zweiten Ausgang, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Auch in der Werkstatt zählt jeder Eingriff. Der Splitter ersetzt ein Stück des alten Netzes.",
+    "Ersetz den zweiten Bogen hinter der Quelle durch den Splitter; sein gerader Ausgang zeigt nach Norden zur neuen Senke."
+   ],
+   "kind": "repair",
+   "part": "head"
+  },
+  {
+   "id": "N4",
+   "title": "Riss am Verteiler",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "tries": 60,
+    "fault": "bruch",
+    "seed": 234
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Wieder ein Stoß. Diesmal hat es eine Leitung mit Verteiler erwischt. Flick sie, ohne das Ganze neu zu legen."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Hält. Die Stöße kommen jetzt öfter, wenn neue Abnehmer ans Netz gehen. Als ob unten jemand mitzieht."
+   },
+   "description": "Leite das Netz um die Bruchstelle, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Das verschüttete Feld trägt kein Rohr mehr. Ändere nur, was um die Bruchstelle herum nötig ist.",
+    "Der Riss trifft Violett. Führ Violett eine Reihe weiter nördlich und von oben in seine Senke; Cyan bleibt, wie es ist."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Erschütterung, Leitung unterbrochen. Korrelation: Lastanstieg durch neue Abnehmer und Stöße aus Sektor null."
+     }
+    },
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Noch ein Riss. Und jedes Mal, wenn Vell einen Abnehmer anschließt, bebt es. Das ist kein Zufall."
+     }
+    }
+   }
+  },
+  {
+   "id": "N5",
+   "title": "Zwei Netze, ein Neuer",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "len": [
+     4,
+     7
+    ],
+    "tries": 60,
+    "fault": "abnehmer",
+    "seed": 29
+   },
+   "before": {
+    "from": "Direktor Vell · Bauleitung",
+    "text": "Der Block an der Südseite braucht einen weiteren Anschluss. Bis heute Abend."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Erledigt. Ich habe mir die Liste der neuen Abnehmer angesehen. Bei einigen steht als Ort nur: Sektor null."
+   },
+   "description": "Versorge die neue Senke, ohne das andere Netz zu stören.",
+   "hints": [
+    "Beide Farben teilen schon je einen Strom. Nur eine Farbe bekommt den neuen Anschluss.",
+    "Cyan bekommt den Abzweig. Ersetz den Bogen am westlichen Ende der Cyan-Leitung durch einen Splitter; geradeaus geht es zur neuen Senke."
+   ]
+  },
+  {
+   "id": "N6",
+   "title": "Anschluss für Sektor null",
+   "spec": {
+    "cols": 6,
+    "rows": 6,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "tries": 60,
+    "seed": 38
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Neubau, angeordnet von der Bauleitung: zwei Leitungen über zwei Etagen. Laut Plan gehen sie zu Lagerräumen. Lagerräume, die niemand je gesehen hat."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Die Leitungen stehen. Brandt sagt, die Wände hier klingen hohl."
+   },
+   "description": "Neubau: Versorge alle Senken über zwei Etagen.",
+   "hints": [
+    "Plane zuerst, wo jede Farbe die Etage wechselt. Zwei Farben dürfen kein Feld teilen.",
+    "Cyan taucht kurz in die untere Etage ab, um ein Hindernis zu umgehen, und läuft oben im Bogen nach Westen zur Senke. Violett steigt in der Südostecke hinab und teilt sich unten."
+   ],
+   "logbook": {
+    "id": "L5",
+    "x": 2,
+    "y": 1,
+    "z": 0,
+    "title": "Betriebsbuch HL-2",
+    "from": "Leitrechner HL-2",
+    "text": "Neue Abnehmer in Sektor null genehmigt. Herkunft der Anforderungen: unbekannt. Sie kommen nicht von der Bauleitung. Sie kommen von unten."
+   }
+  },
+  {
+   "id": "N7",
+   "title": "Lastspitze",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "tries": 60,
+    "fault": "abnehmer",
+    "seed": 11
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Noch ein Abnehmer, mitten in der Lastspitze. Das alte Netz über zwei Etagen läuft – erweitere es, ohne es umzubauen."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Das Netz trägt. Aber die Last fließt nicht dorthin, wo die Abnehmer sitzen. Sie fließt nach unten."
+   },
+   "description": "Versorge die neue Senke, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Das alte Netz bleibt fast unverändert. Such die Stelle, an der ein Splitter den neuen Anschluss erreicht.",
+    "Der Abzweig liegt gleich am Anfang: Ersetz das Rohr vor dem Schacht durch einen Splitter und führ den neuen Ast gerade nach Süden zur neuen Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Lastspitze. Abnehmer Nummer sieben in dieser Schicht. Messung: ein Teil der Leistung verschwindet unterhalb des Sockels."
+     }
+    }
+   }
+  },
+  {
+   "id": "N8",
+   "title": "Der Abnehmer ohne Namen",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     1
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "tries": 60,
+    "fault": "abnehmer",
+    "seed": 2
+   },
+   "before": {
+    "from": "Direktor Vell · Bauleitung",
+    "text": "Letzter Anschluss dieser Woche. Zwei Etagen, zwei Netze. Fragen Sie nicht, wohin die Leitung führt. Schließen Sie an."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Ich habe nachgemessen. Der neue Abnehmer zieht mehr Strom als der ganze Block darüber – und er sitzt unter dem Sockel. Wir gehen runter. Heute noch."
+   },
+   "description": "Versorge die neue Senke über zwei Etagen, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Das alte Netz über zwei Etagen funktioniert. Such die Farbe, deren Weg der neuen Senke am nächsten kommt.",
+    "Cyan bekommt den Abzweig: Ersetz in der unteren Etage den Bogen gleich südlich des Schachts durch einen Splitter und führ den neuen Ast geradeaus nach Süden."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Neuer Abnehmer, Kennung fehlt. Leistungsbedarf: hoch. Lage: Sockel, Richtung Sektor null. Ich rate davon ab. Die Leitwarte entscheidet."
+     }
+    },
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Vell will noch einen Abnehmer, diesmal ohne Namen im Plan. Schließ ihn an, damit wir sehen, wohin der Strom geht. Danach gehen wir nachsehen."
+     }
+    }
+   }
+  }
+ ]
+}

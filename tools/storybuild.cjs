@@ -70,6 +70,7 @@ function build(n) {
     } else lv = m.level;
     const { spec, level, hint3, ...rest } = m; const hints = [...m.hints];
     if (hints.length === 2) hints.push(hint3 || h3);
+    if (m.floors && m.floors.length !== lv.layers) throw new Error(`Kapitel ${n} ${m.id}: floors braucht einen Namen je Etage`); // V2.43.0: Etagen-Namen (z. B. Keller 1)
     if (hints.some(h => /\d/.test(h))) throw new Error(`Kapitel ${n} ${m.id}: Ziffer in einem Hinweis`);
     out.missions.push({ ...rest, hints, cols: lv.cols, rows: lv.rows, layers: lv.layers, sources: lv.sources, targets: lv.targets, walls: lv.walls, inventory: lv.inventory,
       ...(lv.fixed ? { fixed: lv.fixed } : {}), ...(lv.prebuilt ? { prebuilt: lv.prebuilt, fault: lv.fault } : {}), ...(lv.valves ? { valves: lv.valves } : {}), ...(lv.checkpoints ? { checkpoints: lv.checkpoints } : {}) });

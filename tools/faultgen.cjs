@@ -54,6 +54,7 @@ function makeFault(spec) {
     for (const sol of s1.sols) {
       const N1 = toPlacements(v.L1, sol, E.portsFor);
       if (v.w) { const k = idx(v.w); const p = N1.get(k); if (!p || p.type === 'shaft') continue; }
+      if (v.t && N1.has(idx(v.t))) continue; // V2.43.0: die neue Senke darf nicht auf dem alten Netz liegen
       const start = new Map(N1); if (v.w) start.delete(idx(v.w));
       if (E.simulateLayers(L2, start).ok) continue; // Start darf nicht schon eine Lösung sein
       const d = diff(start, S2);

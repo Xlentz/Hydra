@@ -411,7 +411,7 @@ const lyN=()=>currentLevel.cols*currentLevel.rows;
 const lyZ=i=>Math.floor(i/lyN());
 const lyPos=i=>{const l=currentLevel,r=i%lyN();return [r%l.cols,Math.floor(r/l.cols),lyZ(i)]};
 const lyIdx=(x,y,z)=>(z*currentLevel.rows+y)*currentLevel.cols+x;
-const lyName=z=>{const L=LY().layers;return z===L-1?"OBEN":z===0?"UNTEN":L===3?"MITTE":`MITTE ${z}`};
+const lyName=z=>{const l=LY(),L=l.layers;if(l.floors&&l.floors[z])return l.floors[z].toUpperCase();return z===L-1?"OBEN":z===0?"UNTEN":L===3?"MITTE":`MITTE ${z}`};
 function lyFixed(i){const l=currentLevel,[x,y,z]=lyPos(i),m=o=>o.x===x&&o.y===y&&o.z===z;return l.sources.find(m)?"source":l.targets.find(m)?"target":l.walls.find(m)?"wall":(l.valves||[]).find(m)?"valve":null}
 // Messpunkt und Ventil auf Etagen (V2.29.0)
 function lyAt(list,i){const [x,y,z]=lyPos(i);return (list||[]).find(o=>o.x===x&&o.y===y&&o.z===z)}
@@ -575,7 +575,7 @@ const actOf=ci=>(Story[ci]&&Story[ci].act)||1,actInfo=n=>STORY_ACTS.find(a=>a.ac
 function actComplete(n){const a=actInfo(n);return !!a&&a.cis.length>=(a.plan||a.cis.length)}
 function actDone(n){const a=actInfo(n);return actComplete(n)&&a.cis.every(ci=>Story[ci].missions.every(m=>storyDone(m.id)))}
 let storyActSel=null;
-const STORY_PARTS={"shaft":{name:"Schacht",ch:1},"splitter":{name:"Splitter",ch:2},"cross":{name:"Kreuzung",ch:3},"valve":{name:"Ventil",ch:4},"core":{name:"Steuerkern",ch:5},"seal":{name:"Dichtmanschette",ch:7}};
+const STORY_PARTS={"shaft":{name:"Schacht",ch:1},"splitter":{name:"Splitter",ch:2},"cross":{name:"Kreuzung",ch:3},"valve":{name:"Ventil",ch:4},"core":{name:"Steuerkern",ch:5},"seal":{name:"Dichtmanschette",ch:7},"head":{name:"Verteilerkopf",ch:8},"cellar":{name:"Kellerschacht",ch:9}};
 // V2.41.0: Story-Bretter bleiben erhalten (keine Sterne in der Story, daher kein Vorteil beim Wiederholen).
 function storyBoardSave(){if(view!=="game"||!currentLevel||!currentLevel.story||currentLevel.boardDone||!LY())return;
  // aktuellen Spielstand neu einlesen, damit eine zwischenzeitliche Änderung (anderer Tab, Import) nicht überschrieben wird
@@ -651,7 +651,7 @@ function bindStory(){storyRadioIntro();document.querySelectorAll("[data-act]").f
  const r=$("#storyReset");if(r)r.onclick=()=>storyResetAsk(render)}
 function storyResetAsk(after){const x=storyXp(storyLoad());confirmModal("Story zurücksetzen",`Den Story-Fortschritt löschen, einschließlich Logbuch und Entscheidungen? Die mit der Story verdienten ${x.toLocaleString("de-DE")} XP werden abgezogen. Die Einsätze bleiben unberührt.`,()=>{saveData.xp=Math.max(0,(Number(saveData.xp)||0)-x);storySave({done:{}});after()})}
 function storyLevel(ci,mi){const m=Story[ci].missions[mi],d=m.level||m,num=Story[ci].missions.slice(0,mi+1).filter(x=>x.kind!=="repair").length;
- return {id:"S-"+m.id,story:{ci,mi,id:m.id},logbook:m.logbook||null,storyLabel:`KAPITEL ${Story[ci].chapter} · ${m.kind==="repair"?"WERKSTATT":"MISSION "+num}`,layered:{cols:d.cols,rows:d.rows,layers:d.layers},title:m.title,description:m.description,hints:m.hints,sector:"Story",xp:0,
+ return {id:"S-"+m.id,story:{ci,mi,id:m.id},logbook:m.logbook||null,storyLabel:`KAPITEL ${Story[ci].chapter} · ${m.kind==="repair"?"WERKSTATT":"MISSION "+num}`,layered:{cols:d.cols,rows:d.rows,layers:d.layers,...(m.floors?{floors:m.floors}:{})},title:m.title,description:m.description,hints:m.hints,sector:"Story",xp:0,
   cols:d.cols,rows:d.rows,layers:d.layers,sources:d.sources,targets:d.targets,walls:d.walls,fixed:d.fixed||[],valves:d.valves||[],checkpoints:d.checkpoints||[],...(d.prebuilt?{prebuilt:d.prebuilt,fault:d.fault}:{}),inventory:{straight:d.inventory.straight||0,elbow:d.inventory.elbow||0,splitter:d.inventory.splitter||0,cross:d.inventory.cross||0,portal:2*(d.inventory.shaft||0)}}}
 // V2.34.0: Einstieg in die Etagen – Erklärung bei der ersten Story-Mission mit mehreren Etagen, Etagen-Tasten und
 // 3D-Knopf leuchten, bis zum ersten Mal die Etage gewechselt wurde (gespeichert als hint.layers im Story-Fortschritt)
