@@ -1,7 +1,6 @@
 # Akt III „Alte Kanäle“ – Kapitelplan (freigegeben am 19.12.2026)
 
 Grundlage: `docs/STORY-GESAMTBILD.md` (Akt III, Kopf 2), Erfahrungen aus Akt II (`docs/STORY-AKT2-PLAN.md`).
-Noch nichts davon ist umgesetzt.
 
 ## Rahmen
 - **Ort:** das stillgelegte Kanalnetz von Dr. Lorentz unter dem Werk. Etagen-Namen z. B. „Kanal 1“ bis „Kanal 3“,
@@ -65,4 +64,4 @@ Technisch: eigener Feldtyp in `Engine.simulateLayers` (Verbindung beliebiger Fel
 3. Passen Umfang (6 Kapitel, 53 Aufgaben), Mischung und XP?
 4. Finale als einmaliger Störfall „gekappt“ – einverstanden?
 
-Stand: Prototyp Rohrpost mit 5 Übungen seit V2.46.0 (`index.html?rohrpost`); Kapitel 13 folgt nach dem Spieltest.
+Stand: Prototyp Rohrpost mit 5 Übungen seit V2.46.0 (`index.html?rohrpost`), im Spieltest abgenommen (Regeln klar, Station erkennbar, Täuschung macht Spaß). Kapitel 13 „Der Abstieg“ seit V2.47.0 (8 Missionen + Werkstatt „Rohrpostkapsel“, alles Neubau, Logbuch L11).

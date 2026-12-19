@@ -21,7 +21,7 @@ const ms = Story.flatMap(c => c.missions.map(m => ({ ...m, chapter: c.chapter })
 
 // XP-Tabelle: Kapitel 1–2 100, 3–4 200, 5 400, 6 800, Werkstatt 100; Summe Akt I
 { const { storyMissionXp, storyXp } = run({});
-  for (const m of ms) assert.equal(storyMissionXp(m), m.kind === 'repair' ? 100 : { 1: 100, 2: 100, 3: 200, 4: 200, 5: 400, 6: 800, 7: 200, 8: 200, 9: 300, 10: 300, 11: 400, 12: 800 }[m.chapter], `XP ${m.id}`);
+  for (const m of ms) assert.equal(storyMissionXp(m), m.kind === 'repair' ? 100 : { 1: 100, 2: 100, 3: 200, 4: 200, 5: 400, 6: 800, 7: 200, 8: 200, 9: 300, 10: 300, 11: 400, 12: 800, 13: 400, 14: 400, 15: 500, 16: 500, 17: 600, 18: 1000 }[m.chapter], `XP ${m.id}`);
   const all = { done: Object.fromEntries(ms.map(m => [m.id, 3])) };
   assert.equal(storyXp(all), ms.reduce((s, m) => s + storyMissionXp(m), 0));
   console.log(`PASS V2.36.0: XP je Story-Mission nach Kapitel, Akt I zusammen ${storyXp(all)} XP.`); }

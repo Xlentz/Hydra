@@ -17,6 +17,8 @@ for (const f of files) {
     assert.ok(m.cols <= 8 && m.rows <= 8 && m.layers >= 1 && m.layers <= 4, `${tag}: Größe im Rahmen`);
     if (m.kind === 'repair' && m.fault) { // V2.40.0: Werkstatt als Störfall (Dichtmanschette): kein fest eingebautes Teil
       repairs++; assert.ok(m.part && c.missions.slice(0, mi).some(x => x.reward === m.part), `${tag}: Teil wurde vorher gefunden`);
+    } else if (m.kind === 'repair' && (m.tubes || []).length) { // V2.47.0: Werkstatt Rohrpostkapsel – die Rohrpost ist das geprüfte Teil
+      repairs++; assert.ok(m.part && c.missions.slice(0, mi).some(x => x.reward === m.part), `${tag}: Teil wurde vorher gefunden`);
     } else if (m.kind === 'repair') {
       repairs++;
       if (m.part === 'valve') { m.fixed = m.fixed || []; assert.ok((m.valves || []).length >= 1, `${tag}: Reparatur mit Ventil`); }

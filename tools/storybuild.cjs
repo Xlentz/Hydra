@@ -9,6 +9,7 @@ const fs = require('fs'), path = require('path');
 global.window = global; require('../src/engine.js'); const E = window.HydraEngine;
 const { generate } = require('./layergen.cjs'); const { toPlacements } = require('./layersolve.cjs');
 const { makeFault } = require('./faultgen.cjs');
+const { gen: tubeGen } = require('./tubegen.cjs'); // V2.47.0: Missionen mit Rohrpost (spec.tubes > 0)
 const SRC = path.join(__dirname, 'story-src'), LV = path.join(__dirname, '..', 'levels');
 const NUM = ['', 'ein Feld', 'zwei Felder', 'drei Felder', 'vier Felder', 'fünf Felder', 'sechs Felder', 'sieben Felder', 'acht Felder'];
 const DIRW = ['Norden', 'Osten', 'Süden', 'Westen'], DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
@@ -22,6 +23,7 @@ function describe(L, route) {
     const parts = []; let cur = p, guard = 0;
     while (cur && guard++ < 200) {
       if (cur.kind === 'target') { parts.push({ t: 'end' }); break; }
+      if (cur.kind === 'tube') { parts.push({ t: 'tube', id: cur.tube }); cur = route.path.find(q => q.kind === 'tube-exit' && q.tube === cur.tube); if (!cur) break; const d = cur.exit; parts.push({ t: 'm', d, n: 1 }); cur = next(cur, d); continue; }
       if (cur.kind === 'shaft') { const ex = byIdx.get(cur.link); parts.push({ t: ex.z > cur.z ? 'up' : 'down' }); cur = ex; continue; }
       if (cur.type === 'splitter' && cur.outputs) { parts.push({ t: 'split', branches: cur.outputs.map(d => { const w = walk(next(cur, d), seen);
         if (w[0] && w[0].t === 'm' && w[0].d === d) w[0].n++; else w.unshift({ t: 'm', d, n: 1 }); return w; }) }); break; }
@@ -38,6 +40,7 @@ function describe(L, route) {
       if (s.t === 'm') out.push(`${NUM[s.n] || s.n + ' Felder'} nach ${DIRW[s.d]}`);
       else if (s.t === 'up') out.push('durch den Schacht eine Etage hinauf');
       else if (s.t === 'down') out.push('durch den Schacht eine Etage hinab');
+      else if (s.t === 'tube') out.push((L.tubes || []).length > 1 ? `in die ${['erste', 'zweite', 'dritte', 'vierte'][+s.id.slice(1) - 1]} Rohrpost` : 'in die Rohrpost');
       else if (s.t === 'end') end = ' in die Senke';
       else if (s.t === 'split') { end = ` in den Splitter. Ein Ast: ${text(s.branches[0]) || 'direkt in die Senke'}; der andere: ${text(s.branches[1]) || 'direkt in die Senke'}`; }
     }
@@ -63,6 +66,13 @@ function build(n) {
       const route = res.routes.find(x => x.path.some(q => changed.has(q.index))) || res.routes[0];
       usedZ = res.routes;
       h3 = ({ A: 'Cyan', B: 'Violett', C: 'Orange' })[route.id] + ' nach der Reparatur: ' + describe(lv, route).replace(/\.$/, '') + '.';
+    } else if (m.spec && m.spec.tubes) { // V2.47.0: Rohrpost (Akt III), Generator tools/tubegen.cjs
+      const r = tubeGen(m.spec, m.spec.seed); if (!r) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein Rohrpost-Level`);
+      lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));
+      if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt die Solver-Lösung ab`);
+      usedZ = res.routes;
+      const rt = res.routes.find(x => x.path.some(q => q.kind === 'tube')) || res.routes[0];
+      h3 = ({ A: 'Cyan', B: 'Violett', C: 'Orange' })[rt.id] + ': ' + describe(lv, rt).replace(/\.$/, '') + '.';
     } else if (m.spec) {
       const r = generate(m.spec); if (!r || r.count !== 1) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein eindeutiges Level`);
       lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));
@@ -75,9 +85,9 @@ function build(n) {
     if (usedZ && lv.layers > 1) { const per = lv.cols * lv.rows, zs = new Set(usedZ.flatMap(r => r.path.map(q => Math.floor(q.index / per))));
       for (let z = 0; z < lv.layers; z++) if (!zs.has(z)) throw new Error(`Kapitel ${n} ${m.id}: Etage ${z + 1} bleibt in der Lösung leer`); } // V2.43.0
     if (m.floors && m.floors.length !== lv.layers) throw new Error(`Kapitel ${n} ${m.id}: floors braucht einen Namen je Etage`); // V2.43.0: Etagen-Namen (z. B. Keller 1)
-    if (hints.some(h => /\d/.test(h))) throw new Error(`Kapitel ${n} ${m.id}: Ziffer in einem Hinweis`);
+    if (hints.some(h => /\d/.test(h))) throw new Error(`Kapitel ${n} ${m.id}: Ziffer in einem Hinweis: ${hints.find(h => /\d/.test(h))}`);
     out.missions.push({ ...rest, hints, cols: lv.cols, rows: lv.rows, layers: lv.layers, sources: lv.sources, targets: lv.targets, walls: lv.walls, inventory: lv.inventory,
-      ...(lv.fixed ? { fixed: lv.fixed } : {}), ...(lv.prebuilt ? { prebuilt: lv.prebuilt, fault: lv.fault } : {}), ...(lv.valves ? { valves: lv.valves } : {}), ...(lv.checkpoints ? { checkpoints: lv.checkpoints } : {}) });
+      ...(lv.fixed ? { fixed: lv.fixed } : {}), ...(lv.prebuilt ? { prebuilt: lv.prebuilt, fault: lv.fault } : {}), ...(lv.valves ? { valves: lv.valves } : {}), ...(lv.checkpoints && lv.checkpoints.length ? { checkpoints: lv.checkpoints } : {}), ...(lv.tubes && lv.tubes.length ? { tubes: lv.tubes } : {}) });
   }
   return out;
 }
