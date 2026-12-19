@@ -519,3 +519,30 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
 .cell.tube{background:#0a1626}
 .tube-svg{width:100%;height:100%;display:block}
 .ly-tube{stroke-width:2.5;stroke-dasharray:6 5;opacity:.75;fill:none;pointer-events:none}
+/* V2.48.0: Feierlicher Abschluss von Kapitel und Akt */
+.modal-backdrop.celebrate{background:radial-gradient(circle at 50% 38%,#19e5ff22,transparent 55%),#020817ee}
+.modal-backdrop.cel-act-wrap{background:radial-gradient(circle at 50% 32%,#b28aff33,transparent 60%),#020817f2}
+.celebrate .modal-card{border-color:#19e5ff;box-shadow:0 0 0 1px #19e5ff55,0 0 48px #19e5ff44,0 20px 70px #000c;text-align:center}
+.cel-act-wrap .modal-card{border-color:#b28aff;box-shadow:0 0 0 1px #b28aff66,0 0 60px #b28aff55,0 20px 70px #000c}
+.celebrate #modalTitle{font-size:24px;letter-spacing:.04em}
+.cel-emblem{display:flex;justify-content:center;margin:4px 0 2px}
+.cel-svg{width:150px;height:150px;overflow:visible}
+.cel-svg.cel-act{width:min(100%,280px);height:auto}
+.cel-ring{stroke-dasharray:100;stroke-dashoffset:100;animation:celRing 1s .15s ease-out forwards;filter:drop-shadow(0 0 6px #19e5ff)}
+.cel-num{animation:celPop .5s .9s both;transform-box:fill-box;transform-origin:center}
+.cel-spark{opacity:0;animation:celSpark .9s ease-out both}
+.cel-head{animation:celHead 1.6s .3s ease-in-out infinite;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 8px #b28aff)}
+.cel-neck{stroke-dasharray:120;stroke-dashoffset:120;animation:celRing 1.2s .2s ease-out forwards}
+.cel-heads{margin:2px 0 8px;color:#d9c8ff;font-weight:700}
+.cel-stats{display:grid;gap:4px;margin:8px 0;padding:10px 12px;border-radius:12px;border:1px solid #2e5e80;background:#0b1c30aa;text-align:left}
+.cel-row{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#a9bdd7}
+.cel-row b{font-family:var(--font-mono);color:#e8f6ff}
+.cel-grade{color:#7be0a6}
+@keyframes celRing{to{stroke-dashoffset:0}}
+@keyframes celPop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes celSpark{0%{opacity:0;transform:none}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@keyframes celHead{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.reduce-motion .cel-ring,.reduce-motion .cel-neck{animation:none;stroke-dashoffset:0}
+.reduce-motion .cel-spark{display:none}
+.reduce-motion .cel-head,.reduce-motion .cel-num{animation:none}
+@media(prefers-reduced-motion:reduce){.cel-ring,.cel-neck{animation:none;stroke-dashoffset:0}.cel-spark{display:none}.cel-head,.cel-num{animation:none}}
