@@ -196,7 +196,7 @@ function homeHTML(){
  </div>
  ${saveData.xp>0?rankCardHTML(rk,"hs-rank","button"):""}
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.49.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.49.1</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -654,9 +654,14 @@ function gradeListHTML(r){return `<div class="gs-card grade-list"><div class="hs
 // Abgeschlossene Akte: Haken und Titel; laufender Akt: pulsierender Punkt; gesperrte und künftige Akte: Umriss ohne Namen.
 const STORY_MAP="assets/story-karte.webp";
 const MAP_SPOTS={1:[74,17],2:[27,33],3:[22,48],4:[20,16],5:[75,53],6:[20.5,62],7:[50,25],8:[80,33],9:[50,83]};
+// V2.49.1: Verbindung zweier Orte als Bogen, der an allen anderen Orten vorbeiführt (Abstand im Bildmaß 300 × 400)
+function mapArc(a,b){const P=n=>[MAP_SPOTS[n][0]*3,MAP_SPOTS[n][1]*4],[x1,y1]=P(a),[x2,y2]=P(b),dx=x2-x1,dy=y2-y1,others=Object.keys(MAP_SPOTS).map(Number).filter(n=>n!==a&&n!==b).map(P);let best=null;
+ for(const k of [0,.15,-.15,.3,-.3,.45,-.45,.6,-.6,.75,-.75,.9,-.9]){const cx=(x1+x2)/2-dy*k,cy=(y1+y2)/2+dx*k;let d=1e9;for(let t=.08;t<.93;t+=.04){const u=1-t,x=u*u*x1+2*u*t*cx+t*t*x2,y=u*u*y1+2*u*t*cy+t*t*y2;for(const [ox,oy] of others)d=Math.min(d,Math.hypot(x-ox,y-oy))}
+  if(!best||d>best.d+.5)best={d,cx,cy};if(d>=46)break}
+ return `M${x1} ${y1}Q${best.cx.toFixed(1)} ${best.cy.toFixed(1)} ${x2} ${y2}`}
 function mapState(n){const a=actInfo(n);if(!a||!a.cis.length||!storyOpen(a.cis[0],0))return "locked";return actDone(n)?"done":"open"}
 function storyMapHTML(sel){const st={};for(let n=1;n<=9;n++)st[n]=mapState(n);const lit=Object.keys(MAP_SPOTS).map(Number).filter(n=>st[n]!=="locked");
- const holes=lit.map(n=>`<circle cx="${MAP_SPOTS[n][0]*3}" cy="${MAP_SPOTS[n][1]*4}" r="58"/>`).join(""),line=lit.length>1?`<polyline points="${lit.map(n=>MAP_SPOTS[n][0]*3+","+MAP_SPOTS[n][1]*4).join(" ")}" fill="none" stroke="#19e5ff" stroke-width="1.4" stroke-dasharray="2 4" opacity=".7" vector-effect="non-scaling-stroke"/>`:"";
+ const holes=lit.map(n=>`<circle cx="${MAP_SPOTS[n][0]*3}" cy="${MAP_SPOTS[n][1]*4}" r="58"/>`).join(""),line=lit.length>1?`<path d="${lit.slice(1).map((n,i)=>mapArc(lit[i],n)).join(" ")}" fill="none" stroke="#19e5ff" stroke-width="1.4" stroke-dasharray="2 4" opacity=".7" vector-effect="non-scaling-stroke"/>`:"";
  const spots=Object.entries(MAP_SPOTS).map(([k,[x,y]])=>{const n=Number(k),a=actInfo(n),s=st[n],pos=`style="left:${x}%;top:${y}%"`;
   if(s==="locked")return a?`<button class="story-act map-spot locked" data-act="${n}" ${pos} disabled aria-label="Akt ${ROMAN[n]} gesperrt"><span class="map-dot">?</span></button>`:`<span class="map-spot locked" data-spot="${n}" ${pos} aria-hidden="true"><span class="map-dot">?</span></span>`;
   return `<button class="story-act map-spot ${s}${n===sel?" on":""}" data-act="${n}" ${pos} aria-pressed="${n===sel}" aria-label="Akt ${ROMAN[n]} ${esc(a.title)}${s==="done"?", abgeschlossen":""}"><span class="map-dot">${s==="done"?"✓":ROMAN[n]}</span><span class="map-label">${s==="done"?ROMAN[n]+" · ":""}${esc((a.title||"").toUpperCase())}</span></button>`}).join("");
