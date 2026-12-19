@@ -11,7 +11,7 @@
 
 ## Messwerte
 - Bild `assets/story-karte.webp`: 780 × 1040 px, 89 KB. Einzeldatei 1,17 MB (vorher 1,04 MB).
-- Story-Übersicht bei 390 × 844: Karte 358 × 477 px, Knopf zur nächsten Mission ohne Scrollen sichtbar (Unterkante etwa 645 px).
+- Story-Übersicht bei 390 × 844: Karte 374 × 498 px (gemessen, neuer Spielstand), Knopf zur nächsten Mission ohne Scrollen sichtbar (Unterkante 648 px).
 - Orte auf der Karte: 46 × 46 px (erster Lauf mit 44 px ergab 43,99 px wegen Subpixel-Versatz → auf 46 px erhöht).
 - Startbildschirm: weiterhin ohne Scrollen.
 
