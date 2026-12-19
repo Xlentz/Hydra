@@ -89,7 +89,7 @@ swap('<script src="src/build-info.js"></script>', '<script>\n' + buildInfoJs + '
 for (const f of ['engine', 'levels', 'app']) swap(`<script src="src/${f}.js"></script>`, '<script>\n' + (f === 'levels' ? levelsSource : read(`src/${f}.js`)) + '\n</script>');
 html = html.replace(/<link rel="manifest"[^>]*>\n?/, '');
 // Einzeldatei: alle Verweise auf assets/* (Icons, Logo) als data:-URI einbetten.
-html = html.replace(/assets\/([a-z0-9-]+\.(png|svg))/g, (m, f, ext) => `data:image/${ext === 'svg' ? 'svg+xml' : 'png'};base64,` + fs.readFileSync(path.join(root, 'assets', f)).toString('base64'));
+html = html.replace(/assets\/([a-z0-9-]+\.(png|svg|webp))/g, (m, f, ext) => `data:image/${ext === 'svg' ? 'svg+xml' : ext};base64,` + fs.readFileSync(path.join(root, 'assets', f)).toString('base64'));
 if (/["'(]assets\//.test(html)) throw new Error('Build: Einzeldatei verweist noch auf assets/.');
 const out = {
   'src/levels.js': levelsJs,

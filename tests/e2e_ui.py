@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.48.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.49.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -259,7 +259,7 @@ with sync_playwright() as p:
     check('Start: Karte „Einsätze“ mit Stufe und Titel',pg.inner_text('.hs-ops .hs-next .hs-label').split(' ')[0] in ('EINFACH','MITTEL','SCHWER','EXPERTE') and len(pg.inner_text('.hs-ops .hs-next strong'))>2,pg.inner_text('.hs-ops .hs-next'))
     # V2.38.0: Story oben und abgesetzt, Systemstatus in der Einsatz-Karte, Dienstgrad statt Rang
     order=pg.evaluate("[...document.querySelectorAll('.home-screen > .gs-card')].map(e=>e.classList.contains('hs-story')?'story':e.classList.contains('hs-ops')?'ops':e.classList.contains('hs-rank')?'rank':'?')")
-    check('Start: Reihenfolge Story, Einsätze, Dienstgrad; Systemstatus in der Einsatz-Karte',order[:2]==['story','ops'] and pg.query_selector('.hs-ops .hs-tiers') is not None and pg.query_selector('.hs-story .hs-skyline') is not None,order)
+    check('Start: Reihenfolge Story, Einsätze, Dienstgrad; Systemstatus in der Einsatz-Karte',order[:2]==['story','ops'] and pg.query_selector('.hs-ops .hs-tiers') is not None and pg.query_selector('.hs-story .hs-map') is not None,order)
     check('Start: Systemstatus mit vier Stufen',pg.eval_on_selector_all('.hs-tier','e=>e.length')==4)
     pg.click('[data-tier-jump="mittel"]') if pg.query_selector('[data-tier-jump="mittel"]') else pg.click('.hs-tier:nth-child(3)')
     pg.wait_for_selector('details.level-group[open] .level-list')
@@ -380,6 +380,8 @@ with sync_playwright() as p:
     check('Akt II: ohne Entscheidung 1 gesperrt',pg.eval_on_selector('.story-act[data-act="2"]','e=>e.disabled'))
     pg.evaluate("(c=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));const done={};for(const ch of HydraStory.slice(0,6))for(const m of ch.missions)done[m.id]=1;v.story={done,hint:{layers:1,radio:1}};if(c)v.story.choices={hl7:c};localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})('restart')");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
     check('Akt II: nach der Entscheidung geöffnet und ausgewählt',pg.eval_on_selector('.story-act.on','e=>e.dataset.act')=='2' and 'Risse im Sockel' in pg.inner_text('.story-chapter'))
+    check('Story-Karte: Bild geladen, neun Orte, Akt I abgeschlossen, Akt II gewählt, künftige Akte ohne Namen',pg.eval_on_selector('.story-map img','e=>e.complete&&e.naturalWidth>0') and len(pg.query_selector_all('.map-spot'))==9 and pg.eval_on_selector('.map-spot[data-act="1"]','e=>e.classList.contains("done")') and pg.eval_on_selector('.map-spot.on','e=>e.dataset.act')=='2' and pg.inner_text('.map-spot[data-spot="9"]').strip()=='?')
+    check('Story-Karte: Orte mindestens 44 px',all(b['width']>=44 and b['height']>=44 for b in [e.bounding_box() for e in pg.query_selector_all('.map-spot')]))
     check('Akt II: HL-7 neu gestartet bringt 2 Funksprüche','10 Funksprüche' in pg.eval_on_selector('.radio-count','e=>e.textContent'),pg.eval_on_selector('.radio-count','e=>e.textContent'))
     pg.click('.story-act[data-act="1"]');pg.wait_for_timeout(200)
     check('Akt I: sechs Kapitel und Knopf „Weiter zu Akt II“',len(pg.query_selector_all('.story-chapter'))==6 and pg.query_selector('.story-to-act') is not None)

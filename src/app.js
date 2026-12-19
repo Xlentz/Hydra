@@ -196,7 +196,7 @@ function homeHTML(){
  </div>
  ${saveData.xp>0?rankCardHTML(rk,"hs-rank","button"):""}
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.48.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.49.0</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -649,12 +649,22 @@ function storyLogHTML(){const LOGS=storyLogs();if(!LOGS.length)return "";const f
  return `<div class="gs-card story-ws story-log"><div class="story-ch-head"><span class="gs-kicker">LOGBUCH · ${n}/${LOGS.length}</span><b>Fundstücke</b></div><p class="ws-note">${n?"Gefundene Einträge lassen sich hier erneut lesen.":"In manchen Missionen ist etwas versteckt. Achte auf Wände, die anders aussehen."}</p><div class="ws-list">${LOGS.map(e=>found[e.id]?`<button class="ws-part repaired log-entry" data-log="${e.id}"><span class="ws-icon" aria-hidden="true">✎</span><span><b>${esc(e.title)}</b><small>${esc(e.from)}</small></span></button>`:`<div class="ws-part none"><span class="ws-icon" aria-hidden="true">?</span><span><b>Verschollener Eintrag</b><small>noch nicht gefunden</small></span></div>`).join("")}</div></div>`}
 function storyNext(){for(let ci=0;ci<Story.length;ci++)for(let mi=0;mi<Story[ci].missions.length;mi++)if(!storyDone(Story[ci].missions[mi].id)&&storyOpen(ci,mi))return [ci,mi];return null}
 // V2.36.0: Story-Karte auf dem Startbildschirm (Kapitel, Fortschritt im Kapitel, nächste Mission)
-const STORY_SKYLINE='<svg class="hs-skyline" viewBox="0 0 360 120" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g fill="none" stroke="#b28aff" stroke-width="1.2"><path d="M150 120V78h26v42M182 120V52h22v68M210 120V30h30v90M246 120V64h20v56M272 120V44h26v76M304 120V70h22v50M330 120V56h30v64"/><path d="M210 50h30M210 70h30M210 90h30M272 64h26M272 84h26M182 72h22M182 92h22" opacity=".6"/><path d="M0 112H360" stroke-dasharray="4 6" opacity=".5"/></g></svg>';
 function gradeListHTML(r){return `<div class="gs-card grade-list"><div class="hs-row"><span class="gs-kicker">DIENSTGRADE</span><span class="ps-legend">XP · Meilenstein</span></div>${GRADES.map((g,i)=>`<div class="grade-row${i<r.grade?" done":""}${i===r.grade-1?" cur":""}"><span class="grade-no">${i+1}</span><b>${esc(g.n)}</b><small>${g.xp.toLocaleString("de-DE")} XP${g.req?` · ${esc(g.req.map(gradeReqText).join(" oder "))}`:""}</small></div>`).join("")}</div>`}
+// V2.49.0: Story-Karte – Schnittbild der Stadt (Datei story-karte.webp im Ordner assets, 3:4), Orte der neun Akte in Prozent des Bilds.
+// Abgeschlossene Akte: Haken und Titel; laufender Akt: pulsierender Punkt; gesperrte und künftige Akte: Umriss ohne Namen.
+const STORY_MAP="assets/story-karte.webp";
+const MAP_SPOTS={1:[74,17],2:[27,33],3:[22,48],4:[20,16],5:[75,53],6:[20.5,62],7:[50,25],8:[80,33],9:[50,83]};
+function mapState(n){const a=actInfo(n);if(!a||!a.cis.length||!storyOpen(a.cis[0],0))return "locked";return actDone(n)?"done":"open"}
+function storyMapHTML(sel){const st={};for(let n=1;n<=9;n++)st[n]=mapState(n);const lit=Object.keys(MAP_SPOTS).map(Number).filter(n=>st[n]!=="locked");
+ const holes=lit.map(n=>`<circle cx="${MAP_SPOTS[n][0]*3}" cy="${MAP_SPOTS[n][1]*4}" r="58"/>`).join(""),line=lit.length>1?`<polyline points="${lit.map(n=>MAP_SPOTS[n][0]*3+","+MAP_SPOTS[n][1]*4).join(" ")}" fill="none" stroke="#19e5ff" stroke-width="1.4" stroke-dasharray="2 4" opacity=".7" vector-effect="non-scaling-stroke"/>`:"";
+ const spots=Object.entries(MAP_SPOTS).map(([k,[x,y]])=>{const n=Number(k),a=actInfo(n),s=st[n],pos=`style="left:${x}%;top:${y}%"`;
+  if(s==="locked")return a?`<button class="story-act map-spot locked" data-act="${n}" ${pos} disabled aria-label="Akt ${ROMAN[n]} gesperrt"><span class="map-dot">?</span></button>`:`<span class="map-spot locked" data-spot="${n}" ${pos} aria-hidden="true"><span class="map-dot">?</span></span>`;
+  return `<button class="story-act map-spot ${s}${n===sel?" on":""}" data-act="${n}" ${pos} aria-pressed="${n===sel}" aria-label="Akt ${ROMAN[n]} ${esc(a.title)}${s==="done"?", abgeschlossen":""}"><span class="map-dot">${s==="done"?"✓":ROMAN[n]}</span><span class="map-label">${s==="done"?ROMAN[n]+" · ":""}${esc((a.title||"").toUpperCase())}</span></button>`}).join("");
+ return `<div class="story-map"><img src="${STORY_MAP}" alt="Schnittbild der Stadt mit den Orten der Akte" draggable="false"><svg class="map-shade" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="mapBlur"><feGaussianBlur stdDeviation="20"/></filter><mask id="mapMask"><rect width="300" height="400" fill="#fff"/><g fill="#000" filter="url(#mapBlur)">${holes}</g></mask></defs><rect width="300" height="400" fill="#020817" opacity=".64" mask="url(#mapMask)"/>${line}</svg>${spots}</div>`}
 function storyCardHTML(icon){if(!Story.length)return "";const nx=storyNext(),started=Object.keys(storyLoad().done).length>0;
  const ci=nx?nx[0]:Math.max(0,...Story.map((c,i)=>storyOpen(i,0)?i:0)),A=actInfo(actOf(ci))||{act:1,title:"Hydra wächst",plan:Story.length,cis:[ci]},c=Story[ci],done=c.missions.filter(m=>storyDone(m.id)).length,m=nx?c.missions[nx[1]]:null,d=m?(m.level||m):null;
  const meta=m?(m.kind==="repair"?"Werkstatt · Reparatur":`${d.layers>1?`${d.layers} Etagen`:"1 Etage"} · ${d.cols} × ${d.rows}`):`Alle verfügbaren Kapitel von Akt ${ROMAN[A.act]} gelöst`;
- return `<div class="gs-card hs-mission hs-story">${STORY_SKYLINE}
+ return `<div class="gs-card hs-mission hs-story"><img class="hs-map" src="${STORY_MAP}" alt="" aria-hidden="true" draggable="false">
   <div class="hs-row"><span class="gs-kicker">STORY · AKT ${ROMAN[A.act]} · KAPITEL ${A.cis.indexOf(ci)+1}/${A.plan||A.cis.length}</span><button class="hs-story-open" data-nav="story" aria-label="Story-Übersicht öffnen: Kapitel ${c.chapter}, ${done} von ${c.missions.length} gelöst"><span class="gs-xp">${done}/${c.missions.length} ›</span></button></div>
   <div class="hs-next"><span class="hs-label">${esc((A.title||"Hydra wächst").toUpperCase())} · ${esc(c.title.toUpperCase())}</span><strong>${esc(m?m.title:`Ende von Akt ${ROMAN[A.act]}`)}</strong><span class="hs-meta">${esc(meta)}<span class="radio-chip" aria-label="Funkreserve ${radioInfo().left}">📻 ${radioInfo().left}</span></span></div>
   <span class="hs-bar"><i style="width:${Math.round(done/c.missions.length*100)}%"></i></span>
@@ -662,7 +672,7 @@ function storyCardHTML(icon){if(!Story.length)return "";const nx=storyNext(),sta
  </div>`}
 function storyHTML(){
  const next=storyNext(),curAct=next?actOf(next[0]):(STORY_ACTS.filter(a=>storyOpen(a.cis[0],0)).pop()||STORY_ACTS[0]||{act:1}).act,act=storyActSel&&actInfo(storyActSel)?storyActSel:curAct,A=actInfo(act)||{act:1,title:"",cis:[]},aOpen=A.cis.length&&storyOpen(A.cis[0],0);
- const tabs=STORY_ACTS.length>1?`<div class="story-acts" role="tablist">${STORY_ACTS.map(a=>{const o=storyOpen(a.cis[0],0);return `<button class="story-act${a.act===act?" on":""}" data-act="${a.act}" role="tab" aria-selected="${a.act===act}"${o?"":" disabled"}><b>AKT ${ROMAN[a.act]}</b><small>${esc(a.title)}${o?"":" · 🔒"}</small></button>`}).join("")}</div>`:"";
+ const tabs=storyMapHTML(act);
  const chapters=Story.map((c,ci)=>{if(actOf(ci)!==act)return "";const done=c.missions.filter(m=>storyDone(m.id)).length;
   const open=storyOpen(ci,0),cur=next?next[0]===ci:ci===Story.length-1;
   return `<details class="gs-card story-chapter${open?"":" locked"}" data-chapter="${ci}"${cur?" open":""}><summary class="story-ch-head"><span class="gs-kicker">KAPITEL ${c.chapter}${open?"":" · 🔒"}</span><b>${esc(c.title)}</b><span class="hs-bar"><i style="width:${Math.round(done/c.missions.length*100)}%"></i></span><small>${done}/${c.missions.length}</small></summary>${(ci>0||act>1)&&c.intro?`<p class="story-ch-intro">${esc(c.intro)}</p>`:""}<div class="level-list">${c.missions.map((m,mi)=>storyMissionHTML(ci,mi)).join("")}</div></details>`}).join("");
@@ -670,9 +680,9 @@ function storyHTML(){
   return `<div class="ws-part ${s}"><span class="ws-icon" aria-hidden="true">${s==="repaired"?"✓":s==="found"?"⚙":"?"}</span><span><b>${s==="none"&&!known?"Unbekanntes Teil":esc(p.name)}</b><small>${s==="repaired"?"repariert – im Einsatz":s==="found"?"defekt – Reparatur offen":`Fund in Kapitel ${p.ch}`}</small></span></div>`}).join("");
  return `<section class="page-screen ps">${pageHead(`STORY · AKT ${ROMAN[act]}`,A.title||"Hydra wächst")}
  ${tabs}
+${!aOpen?`<div class="gs-card story-end"><span class="gs-kicker">AKT ${ROMAN[act]} GESPERRT</span><p class="ps-intro">Öffnet nach dem Finale von Akt ${ROMAN[act-1]||"I"} und deiner Entscheidung.</p></div>`:next&&actOf(next[0])===act?`<button class="gs-test ps-cta story-next" data-story="${next[0]}:${next[1]}">${ICON.play}<span>${esc(Story[next[0]].missions[next[1]].title)}</span></button>`:storyEndHTML(act)}
  <p class="ps-intro">${esc(act===1?(Story[0]?Story[0].intro:""):(Story[A.cis[0]].recap||Story[A.cis[0]].intro||""))}</p>
  ${radioCardHTML()}
- ${!aOpen?`<div class="gs-card story-end"><span class="gs-kicker">AKT ${ROMAN[act]} GESPERRT</span><p class="ps-intro">Öffnet nach dem Finale von Akt ${ROMAN[act-1]||"I"} und deiner Entscheidung.</p></div>`:next&&actOf(next[0])===act?`<button class="gs-test ps-cta story-next" data-story="${next[0]}:${next[1]}">${ICON.play}<span>${esc(Story[next[0]].missions[next[1]].title)}</span></button>`:storyEndHTML(act)}
  ${chapters}
  <div class="gs-card story-ws"><div class="story-ch-head"><span class="gs-kicker">WERKSTATT</span><b>Werkmeister Brandt</b></div><p class="ws-note">Defekte Teile aus den Missionen werden hier repariert und stehen danach in der Story zur Verfügung.</p><div class="ws-list">${parts}</div></div>
  ${storyLogHTML()}
