@@ -1,4 +1,4 @@
-# Akt III „Alte Kanäle“ – Kapitelplan (Entwurf zur Freigabe, 19.12.2026)
+# Akt III „Alte Kanäle“ – Kapitelplan (freigegeben am 19.12.2026)
 
 Grundlage: `docs/STORY-GESAMTBILD.md` (Akt III, Kopf 2), Erfahrungen aus Akt II (`docs/STORY-AKT2-PLAN.md`).
 Noch nichts davon ist umgesetzt.
@@ -59,8 +59,10 @@ Technisch: eigener Feldtyp in `Engine.simulateLayers` (Verbindung beliebiger Fel
   von Akt IV. Ich würde es als einmaligen Störfall „gekappt“ umsetzen (Startnetz der alten Quelle, zwei neue
   Quellen derselben Farbe). Ob das spielbar ist, zeigt erst der Generator.
 
-## Offene Fragen an den Projektinhaber
+## Entscheidungen des Projektinhabers (19.12.2026: alle vier Punkte wie vorgeschlagen freigegeben)
 1. Passen die Regeln der Rohrpost (feste Stationen, feste Öffnung, neutral, beide Richtungen, keine Pflicht)?
 2. Zuerst Prototyp mit 5 Übungsmissionen, dann Kapitel?
 3. Passen Umfang (6 Kapitel, 53 Aufgaben), Mischung und XP?
 4. Finale als einmaliger Störfall „gekappt“ – einverstanden?
+
+Stand: Prototyp Rohrpost mit 5 Übungen seit V2.46.0 (`index.html?rohrpost`); Kapitel 13 folgt nach dem Spieltest.

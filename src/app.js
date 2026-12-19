@@ -116,11 +116,13 @@ function render(){
  else if(view==="handbook")root.innerHTML=handbookHTML();
  else if(view==="story")root.innerHTML=storyHTML();
  else if(view==="fault")root.innerHTML=faultHTML();
+ else if(view==="tubes")root.innerHTML=tubeListHTML();
  bindCommon();
  if(view==="game"){bindGame();fitBoard();}
  if(view==="settings")bindSettings();
  if(view==="story")bindStory();
  if(view==="fault")bindFault();
+ if(view==="tubes")bindTubes();
 }
 // Startbildschirm im Stil „Technische Leitwarte“ (V2.17.0): nächste Mission, Systemstatus je Stufe, Rang.
 // Handbuch (V2.23.0): alle Bauteile, Felder und Regeln an einer Stelle. Dieselben Einträge erscheinen als Kurzerklärung,
@@ -141,7 +143,8 @@ const HB_ICON={
  controls:`<svg viewBox="0 0 48 48" fill="none" stroke="#d7e8f7" stroke-width="3" stroke-linecap="round"><rect x="8" y="8" width="32" height="32" rx="7"/><path d="M30 18a8 8 0 1 0 2 8M32 12v6h-6"/></svg>`,
  layers:`<svg viewBox="0 0 48 48" fill="none" stroke-linejoin="round"><path d="M24 30L44 38L24 46L4 38Z" fill="#0d1e33" stroke="#3b6d96" stroke-width="2"/><path d="M24 17L44 25L24 33L4 25Z" fill="#0d1e33" stroke="#3b6d96" stroke-width="2"/><path d="M24 3L44 11L24 19L4 11Z" fill="#0d1e33" stroke="${HB_C}" stroke-width="2.5"/></svg>`,
  shaft:`<svg viewBox="0 0 48 48" fill="none"><path d="M24 24H46" stroke="#04101e" stroke-width="13"/><path d="M24 24H46" stroke="${HB_C}" stroke-width="7"/><circle cx="20" cy="24" r="14" fill="#06101f" stroke="${HB_C}" stroke-width="4"/><path d="M20 14l7 9H13z" fill="${HB_C}"/><text x="20" y="35" text-anchor="middle" font-size="9" font-weight="900" fill="${HB_C}">E2</text></svg>`,
- fault:`<svg viewBox="0 0 48 48" fill="none"><rect x="4" y="4" width="40" height="40" rx="6" fill="#33465f" stroke="#ff7a59" stroke-width="2"/><path d="M27 4L20 18L28 24L18 44" stroke="#ff7a59" stroke-width="3" stroke-linejoin="round"/></svg>`,
+ tube:`<svg viewBox="0 0 48 48" fill="none"><rect x="3" y="27" width="16" height="16" rx="6" stroke="#cfe0f2" stroke-width="2.5"/><rect x="29" y="5" width="16" height="16" rx="6" stroke="#cfe0f2" stroke-width="2.5"/><path d="M11 27C11 14 24 30 37 21" stroke="#cfe0f2" stroke-width="2.5" stroke-dasharray="4 3"/></svg>`,
+fault:`<svg viewBox="0 0 48 48" fill="none"><rect x="4" y="4" width="40" height="40" rx="6" fill="#33465f" stroke="#ff7a59" stroke-width="2"/><path d="M27 4L20 18L28 24L18 44" stroke="#ff7a59" stroke-width="3" stroke-linejoin="round"/></svg>`,
  stars:`<svg viewBox="0 0 48 48"><path d="M24 5l5.6 11.8 12.9 1.7-9.5 9 2.4 12.8L24 34l-11.4 6.3 2.4-12.8-9.5-9 12.9-1.7z" fill="#ffbd59"/></svg>`
 };
 const HB=[
@@ -193,7 +196,7 @@ function homeHTML(){
  </div>
  ${saveData.xp>0?rankCardHTML(rk,"hs-rank","button"):""}
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.45.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.46.0</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -412,7 +415,11 @@ const lyZ=i=>Math.floor(i/lyN());
 const lyPos=i=>{const l=currentLevel,r=i%lyN();return [r%l.cols,Math.floor(r/l.cols),lyZ(i)]};
 const lyIdx=(x,y,z)=>(z*currentLevel.rows+y)*currentLevel.cols+x;
 const lyName=z=>{const l=LY(),L=l.layers;if(l.floors&&l.floors[z])return l.floors[z].toUpperCase();return z===L-1?"OBEN":z===0?"UNTEN":L===3?"MITTE":`MITTE ${z}`};
-function lyFixed(i){const l=currentLevel,[x,y,z]=lyPos(i),m=o=>o.x===x&&o.y===y&&o.z===z;return l.sources.find(m)?"source":l.targets.find(m)?"target":l.walls.find(m)?"wall":(l.valves||[]).find(m)?"valve":null}
+function lyFixed(i){const l=currentLevel,[x,y,z]=lyPos(i),m=o=>o.x===x&&o.y===y&&o.z===z;return l.sources.find(m)?"source":l.targets.find(m)?"target":l.walls.find(m)?"wall":(l.valves||[]).find(m)?"valve":lyTube(i)?"tube":null}
+// Rohrpost (seit V2.46.0, Prototyp Akt III): Station auf Feld i → {t,end,other} oder null
+function lyTube(i){const l=currentLevel;if(!l||!l.tubes)return null;const [x,y,z]=lyPos(i);for(const t of l.tubes)for(const [e,o] of [[t.a,t.b],[t.b,t.a]])if(e.x===x&&e.y===y&&e.z===z)return {t,end:e,other:o};return null}
+function tubeHTML(st,col){const c=col||"#cfe0f2",r=((st.end.dir+3)%4)*90,o=st.other,far=o.z!==st.end.z?`E${o.z+1}`:"";
+ return `<svg class="tube-svg" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${r} 50 50)"><rect x="60" y="38" width="40" height="24" rx="4" fill="${c}"/></g><rect x="16" y="16" width="68" height="68" rx="22" fill="#0b1c30" stroke="${c}" stroke-width="6" stroke-dasharray="${col?"none":"10 6"}"/><text x="50" y="${far?54:61}" text-anchor="middle" font-size="${far?24:30}" font-weight="800" fill="${c}">${esc(st.t.id)}</text>${far?`<text x="50" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="${c}" opacity=".8">→${far}</text>`:""}</svg>`}
 // Messpunkt und Ventil auf Etagen (V2.29.0)
 function lyAt(list,i){const [x,y,z]=lyPos(i);return (list||[]).find(o=>o.x===x&&o.y===y&&o.z===z)}
 function lyCheckpointHTML(cp){const i=lyIdx(cp.x,cp.y,cp.z),hit=!!(lastResult&&lastResult.routes.some(r=>r.id===cp.id&&r.path.some(g=>g.index===i)));
@@ -464,11 +471,11 @@ function lyBoardHTML(){const l=currentLevel,res=lastResult||lyPre,tips=lyTips(ly
   const notch=f==="wall"&&l.logbook&&l.logbook.x===x&&l.logbook.y===y&&l.logbook.z===layerZ;
   const crack=f==="wall"&&(l.walls||[]).some(w=>w.crack&&w.x===x&&w.y===y&&w.z===layerZ),isNew=f==="target"&&e&&e.isNew;
   const moved=f==="source"&&e&&e.isMoved,ghost=!f&&!p&&(l.sources||[]).find(o=>o.from&&o.from.x===x&&o.from.y===y&&o.from.z===layerZ); // V2.44.0: umgezogene Quelle und ihr alter Ort
-  const cls="cell"+(f==="wall"?" wall":"")+(crack?" crack":"")+(isNew||moved?" new-target":"")+(ghost?" old-source":"")+(notch?" notch":"")+(f==="valve"?" valve":"")+(lyAt(l.checkpoints,i)?" checkpoint":"")+(f==="source"?" source":"")+(f==="target"?" target":"")+(selectedCell===i?" selected":"")+(seg?" flowed":"")+(lyErr===i?" ly-err":"");
-  const vv=f==="valve"?lyAt(l.valves,i):null,cpp=lyAt(l.checkpoints,i);
-  let content=f==="source"?endpointHTML(e,true):f==="target"?endpointHTML(e,false):f==="wall"?(crack?CRACK_SVG:WALL_SVG):vv?valveHTML(vv,true):p?(p.type==="portal"?lyShaftSVG(i,p,seg&&seg.color,state):p.type==="cross"?lyCrossSVG(i,res):lyPipeSVG(p,seg&&seg.color,state)):tips.has(i)?tipHTML(tips.get(i)):ghost?`<span class="old-source-mark" aria-hidden="true">${ghost.id}</span>`:'<span class="cell-dot" aria-hidden="true"></span>';
+  const cls="cell"+(f==="wall"?" wall":"")+(crack?" crack":"")+(isNew||moved?" new-target":"")+(ghost?" old-source":"")+(notch?" notch":"")+(f==="valve"?" valve":"")+(f==="tube"?" tube":"")+(lyAt(l.checkpoints,i)?" checkpoint":"")+(f==="source"?" source":"")+(f==="target"?" target":"")+(selectedCell===i?" selected":"")+(seg?" flowed":"")+(lyErr===i?" ly-err":"");
+  const vv=f==="valve"?lyAt(l.valves,i):null,cpp=lyAt(l.checkpoints,i),tb=f==="tube"?lyTube(i):null,tseg=tb?lySeg(i,res):null;
+  let content=tb?tubeHTML(tb,tseg&&tseg.color):f==="source"?endpointHTML(e,true):f==="target"?endpointHTML(e,false):f==="wall"?(crack?CRACK_SVG:WALL_SVG):vv?valveHTML(vv,true):p?(p.type==="portal"?lyShaftSVG(i,p,seg&&seg.color,state):p.type==="cross"?lyCrossSVG(i,res):lyPipeSVG(p,seg&&seg.color,state)):tips.has(i)?tipHTML(tips.get(i)):ghost?`<span class="old-source-mark" aria-hidden="true">${ghost.id}</span>`:'<span class="cell-dot" aria-hidden="true"></span>';
   if(cpp)content=lyCheckpointHTML(cpp)+content;
-  const aria=(vv?`Ventil ${vv.id}, Durchfluss nach ${DIR_WORD[vv.dir]}`:"")+(cpp?`Messpunkt ${cpp.id}, `:"")+(vv?"":e?(f==="source"?`${moved?"Umgezogene ":""}Quelle ${e.id}, Richtung ${dirLabel(e.out)}`:`${isNew?"Neue ":""}Senke ${e.id}, Eingang ${dirLabel(e.entry)}`):f==="wall"?(crack?"Bruchstelle, verschüttet":"Hindernis"):p?(p.type==="portal"?`Schachtende, Anschluss nach ${DIR_WORD[lyPort(p)]}, führt zu Ebene ${lyZ(p.link)+1}`:(p.type==="cross"?"Kreuzung":`${Engine.PIECES[p.type].label}, ${p.rotation*90} Grad`)):tips.has(i)?`Freies Feld, hier fließt Strom nach ${DIR_WORD[tips.get(i).dir]} weiter`:ghost?`Freies Feld, früherer Ort der Quelle ${ghost.id}`:"Freies Feld");
+  const aria=tb?`Rohrpost ${tb.t.id}, Öffnung nach ${DIR_WORD[tb.end.dir]}, führt zu Ebene ${tb.other.z+1}, Feld ${tb.other.x+1} von links, ${tb.other.y+1} von oben`:((vv?`Ventil ${vv.id}, Durchfluss nach ${DIR_WORD[vv.dir]}`:"")+(cpp?`Messpunkt ${cpp.id}, `:"")+(vv?"":e?(f==="source"?`${moved?"Umgezogene ":""}Quelle ${e.id}, Richtung ${dirLabel(e.out)}`:`${isNew?"Neue ":""}Senke ${e.id}, Eingang ${dirLabel(e.entry)}`):f==="wall"?(crack?"Bruchstelle, verschüttet":"Hindernis"):p?(p.type==="portal"?`Schachtende, Anschluss nach ${DIR_WORD[lyPort(p)]}, führt zu Ebene ${lyZ(p.link)+1}`:(p.type==="cross"?"Kreuzung":`${Engine.PIECES[p.type].label}, ${p.rotation*90} Grad`)):tips.has(i)?`Freies Feld, hier fließt Strom nach ${DIR_WORD[tips.get(i).dir]} weiter`:ghost?`Freies Feld, früherer Ort der Quelle ${ghost.id}`:"Freies Feld"));
   html+=`<button class="${cls}" data-cell="${i}"${e?` style="--endpoint:${e.color}"`:ghost?` style="--endpoint:${ghost.color}"`:cpp?` style="--cp:${cpp.color}"`:vv?` style="--valve:${vv.color}"`:""} aria-label="${aria}">${content}</button>`}
  return html}
 function isoHTML(){const l=currentLevel,L=l.layers,res=lastResult||lyPre,n=l.cols+l.rows,W=340,w=Math.min(68,318*4/(n*(1+.8*(L-1)))),h=w/2,T=Math.max(5,w*.14),H=.8*n*h/2,ox=(W+10-n*w/2)/2+l.rows*w/2,oy=14,total=Math.ceil(n*h/2+(L-1)*H+oy+T+18);
@@ -490,6 +497,8 @@ function isoHTML(){const l=currentLevel,L=l.layers,res=lastResult||lyPre,n=l.col
    if(p.type==="portal")ends+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${w*.2}" ry="${h*.2}" class="ly-iend" style="stroke:${col}"/>`}
   for(const v of l.valves||[]){if(v.z!==z)continue;const c=C(v.x,v.y,z);for(const d of [v.dir,(v.dir+2)%4])stroke(c,P(v.x+ED[d][0],v.y+ED[d][1],z),v.color,lastResult?"flow":"pre",w*.13);
    const tip=P(v.x+.5+(ED[v.dir][0]-.5)*.8,v.y+.5+(ED[v.dir][1]-.5)*.8,z);ends+=`<rect x="${c[0]-w*.14}" y="${c[1]-h*.22}" width="${w*.28}" height="${h*.44}" rx="3" fill="#0b1c30" stroke="${v.color}" stroke-width="2"/><circle cx="${tip[0]}" cy="${tip[1]}" r="${w*.06}" fill="${v.color}"/>`}
+  for(const t of l.tubes||[])for(const e of [t.a,t.b]){if(e.z!==z)continue;const sg=lySeg(lyIdx(e.x,e.y,z),res),col=sg?sg.color:"#cfe0f2",c=C(e.x,e.y,z);stroke(c,P(e.x+ED[e.dir][0],e.y+ED[e.dir][1],z),col,sg?(lastResult?"flow":"pre"):"",w*.13);
+   ends+=`<rect x="${c[0]-w*.2}" y="${c[1]-h*.26}" width="${w*.4}" height="${h*.52}" rx="${h*.2}" fill="#0b1c30" stroke="${col}" stroke-width="2.5"/><text x="${c[0]}" y="${c[1]+3.5}" text-anchor="middle" class="ly-lbl" fill="${col}">${esc(t.id)}</text>`}
   for(const cp of l.checkpoints||[]){if(cp.z!==z)continue;const q=[P(cp.x+.5,cp.y+.12,z),P(cp.x+.88,cp.y+.5,z),P(cp.x+.5,cp.y+.88,z),P(cp.x+.12,cp.y+.5,z)].map(p=>p.join(",")).join(" ");ends+=`<polygon points="${q}" class="ly-icp" style="stroke:${cp.color||"#ffbd59"}"/>`}
   for(const o of [...l.sources.map(o=>[o,1]),...l.targets.map(o=>[o,0])]){const [e,src]=o;if(e.z!==z)continue;const [cx,cy]=C(e.x,e.y,z),d=src?e.out:e.entry;
    stroke([cx,cy],P(e.x+ED[d][0],e.y+ED[d][1],z),e.color,lastResult?"flow":"pre",w*.13);
@@ -500,9 +509,11 @@ function isoHTML(){const l=currentLevel,L=l.layers,res=lastResult||lyPre,n=l.col
   for(let y=0;y<l.rows;y++)for(let x=0;x<l.cols;x++){if(lyFixed(lyIdx(x,y,z))!=="wall")continue;const k=w*.18,a=P(x+.15,y+.15,z),b=P(x+.85,y+.15,z),c=P(x+.85,y+.85,z),d=P(x+.15,y+.85,z),u=p=>[p[0],+(p[1]-k).toFixed(1)];
    s+=`<polygon class="ly-blk s" points="${[d,c,u(c),u(d)].join(" ")}"/><polygon class="ly-blk r" points="${[c,b,u(b),u(c)].join(" ")}"/><polygon class="ly-blk t" points="${[a,b,c,d].map(u).join(" ")}"/>`}
  }
+ // Rohrpost-Verbindungen (seit V2.46.0): gestrichelte Linie zwischen den Stationen
+ for(const t of l.tubes||[]){const a=C(t.a.x,t.a.y,t.a.z),b=C(t.b.x,t.b.y,t.b.z),sg=lySeg(lyIdx(t.a.x,t.a.y,t.a.z),res);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="ly-tube" style="stroke:${sg?sg.color:"#cfe0f2"}"/>`}
  if(lastResult)for(const r of lastResult.routes){const P2=r.path,pts=P2.map(sg=>C(sg.x,sg.y,sg.z));if(pts.length<2)continue;
   // Verzweigte Leitung (Splitter): neuer Teilpfad, wenn ein Feld nicht an das vorige anschließt – Start am Splitter daneben.
-  const adj=(a,b)=>a&&b&&a.kind!=="target"&&((a.z===b.z&&Math.abs(a.x-b.x)+Math.abs(a.y-b.y)===1)||(a.x===b.x&&a.y===b.y&&Math.abs(a.z-b.z)===1));
+  const adj=(a,b)=>a&&b&&a.kind!=="target"&&((a.kind==="tube"&&b.kind==="tube-exit")||(a.z===b.z&&Math.abs(a.x-b.x)+Math.abs(a.y-b.y)===1)||(a.x===b.x&&a.y===b.y&&Math.abs(a.z-b.z)===1));
   let d="M"+pts[0].join(" ");for(let k=1;k<P2.length;k++){if(adj(P2[k-1],P2[k]))d+="L"+pts[k].join(" ");else{const sp=P2.slice(0,k).reverse().find(q=>q.type==="splitter"&&adj(q,P2[k]));d+=sp?"M"+C(sp.x,sp.y,sp.z).join(" ")+"L"+pts[k].join(" "):"M"+pts[k].join(" ")}}
   s+=`<path d="${d}" pathLength="1" class="ly-flow" style="stroke:${r.color};color:${r.color}${saveData.settings.reducedMotion?";animation:none;stroke-dashoffset:0":""}"/>`;
   if(!r.ok){const e=r.errAt!=null?C(...lyPos(r.errAt)):pts[pts.length-1];s+=`<circle cx="${e[0]}" cy="${e[1]}" r="9" class="ly-errdot"/>`}}
@@ -512,7 +523,7 @@ function bindLayers(){document.querySelectorAll("#board .ly-plane,#layerTabs [da
 function updateLayerChrome(){lyPre=lySim();const tabs=$("#layerTabs");if(tabs)tabs.innerHTML=layerTabsHTML();const b=$("#board");if(b){b.classList.toggle("iso",isoView);b.setAttribute("aria-label",isoView?"Spielfeld, 3D-Ansicht":`Spielfeld, Ebene ${layerZ+1}`)}const t=$("#ly3d");if(t){t.classList.toggle("on",isoView);t.setAttribute("aria-pressed",String(isoView))}}
 function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get(index);
  if(f==="wall"&&l.logbook){const [x,y,z]=lyPos(index);if(l.logbook.x===x&&l.logbook.y===y&&l.logbook.z===z){storyLogFind(l.logbook);return}}
- if(f){setFeedback("Feld belegt.",f==="valve"?"Das Ventil ist fest eingebaut. Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung.":"Quelle, Senke und Hindernisse lassen sich nicht ändern.");return}
+ if(f){setFeedback("Feld belegt.",f==="tube"?"Die Rohrpost-Station ist fest eingebaut. Sie nimmt Strom nur durch ihre Öffnung auf und gibt ihn an der Gegenstation wieder aus.":f==="valve"?"Das Ventil ist fest eingebaut. Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung.":"Quelle, Senke und Hindernisse lassen sich nicht ändern.");return}
  const done=(t,x)=>{lastResult=null;lyErr=null;setFeedback(t,x);refreshGame()};
  if(prior){pushHistory();
   if(prior.locked&&selectedType==="erase"){history.pop();setFeedback("Fest eingebaut.",`Das reparierte Teil bleibt an seinem Platz. Antippen dreht ${prior.type==="portal"?"das Schachtende":"es"}.`);return}
@@ -534,7 +545,7 @@ function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get
  done(selectedType==="splitter"?"Splitter eingesetzt.":selectedType==="cross"?"Kreuzung eingesetzt.":"Rohr eingesetzt.",r!==rotation||tip&&saveData.settings.autoConnect?"Am Leitungsende ausgerichtet. Antippen dreht das Rohr.":"Antippen dreht das Rohr.")}
 function runFlowLayers(){const l=currentLevel;lastResult=lySim();tactile(lastResult.ok?"success":"error");flowing=lastResult.ok;lyErr=null;
  isoView=true;refreshGame();clearTimeout(runFlowLayers.t);const ms=saveData.settings.reducedMotion?0:1300;
- if(lastResult.ok){setFeedback("Energiefluss stabil.","Alle Leitungen erreichen ihre Senke – über alle Ebenen.");runFlowLayers.t=setTimeout(()=>{if(currentLevel.faultProto)faultWin();else storyWin()},ms+300)}
+ if(lastResult.ok){setFeedback("Energiefluss stabil.","Alle Leitungen erreichen ihre Senke – über alle Ebenen.");runFlowLayers.t=setTimeout(()=>{if(currentLevel.faultProto)faultWin();else if(currentLevel.tubeProto)tubeWin();else storyWin()},ms+300)}
  else{failedTests++;const bad=lastResult.routes.find(r=>!r.ok);let reason=bad?bad.reason:(lastResult.errors[0]||"Prüfe die Anschlüsse."),z=layerZ;
   if(bad){if(bad.errAt!=null){lyErr=bad.errAt;z=lyZ(bad.errAt)}else{const s=bad.path[bad.path.length-1];z=s.z}}
   setFeedback("Kein gültiger Durchfluss.",`Ebene ${z+1}: ${reason}`);runFlowLayers.t=setTimeout(()=>{if(!isoView||view!=="game"||!LY())return;layerZ=z;isoView=false;lastResult=null;refreshGame()},ms+700)}
@@ -565,6 +576,24 @@ function faultWin(){if(view!=="game"||!LY()||!currentLevel.faultProto)return;con
 function faultHTML(){const items=FaultProto.map((m,i)=>{const st=faultDone[m.id]||0;return `<button class="level-card story-card${st?" done":""}" data-fault="${i}" aria-label="Störfall ${esc(m.title)}"><span class="level-number">T${i+1}</span><span class="level-info"><strong>${esc(m.title)}</strong><small>${m.fault.type==="abnehmer"?"Neuer Abnehmer":"Rohrbruch"} · ${m.layers===1?"1 Etage":`${m.layers} Etagen`} · Ziel ${m.fault.minChanges} Eingriffe${st===2?" · erreicht ✓":""}</small></span><span class="level-status ${st?"complete":""}">${st?"✓":"›"}</span></button>`}).join("");
  return `<section class="page-screen ps">${pageHead("PROTOTYP · AKT II","Tiefenalarm")}<p class="ps-intro">Störfall: Das alte Netz liegt schon auf dem Brett, aber es funktioniert nicht mehr. Repariere es mit möglichst wenigen Eingriffen. Ergebnisse werden nicht gespeichert.</p><div class="gs-card hb-list">${hbItemHTML(FAULT_HB)}</div><div class="gs-card"><div class="level-list">${items}</div></div><div class="bottom-note">PROTOTYP · KEIN SPIELSTAND · ?stoerfall</div></section>`}
 function bindFault(){document.querySelectorAll("[data-fault]").forEach(b=>b.onclick=()=>startFault(Number(b.dataset.fault)))}
+// ===== Prototyp „Rohrpost“ (Akt III „Alte Kanäle“, seit V2.46.0) =====
+// Nur über ?rohrpost erreichbar, ohne Spielstand. Daten: levels/proto-rohrpost.json (aus tools/story-src/rohrpost-proto.json
+// mit tools/tubegen.cjs write). Rohrpost: zwei feste Stationen mit je einer festen Öffnung, neutral, eine Leitung, beide Richtungen.
+const TubeProto=((window.HydraTubeProto||{}).missions)||[];
+const TUBE_HB={k:"tube",t:"Rohrpost",x:"Zwei feste Stationen mit gleicher Kennung (z. B. R1) sind durch ein Rohr verbunden, auch über weite Strecken und zwischen Etagen. Jede Station hat genau eine Öffnung (der Stutzen). Strom, der durch die Öffnung hineinfließt, kommt an der Gegenstation durch deren Öffnung wieder heraus. Jede Farbe darf die Rohrpost benutzen, aber nur eine Leitung je Rohrpost. Nicht jede Rohrpost wird gebraucht."};let tubeDone={};
+function tubeLevel(i){const m=TubeProto[i];
+ return {id:"R-"+m.id,tubeProto:{i,id:m.id},storyLabel:`ROHRPOST · ${i+1}/${TubeProto.length}`,layered:{cols:m.cols,rows:m.rows,layers:m.layers,floors:m.floors},floors:m.floors,title:m.title,description:m.description,hints:m.hints,sector:"Rohrpost",xp:0,
+  cols:m.cols,rows:m.rows,layers:m.layers,sources:m.sources,targets:m.targets,walls:m.walls,tubes:m.tubes,fixed:[],valves:[],checkpoints:[],inventory:{straight:m.inventory.straight||0,elbow:m.inventory.elbow||0,splitter:m.inventory.splitter||0,cross:m.inventory.cross||0,portal:2*(m.inventory.shaft||0)}}}
+function startTube(i){const m=TubeProto[i];if(!m)return;startLayered(tubeLevel(i));
+ openModal(m.title,m.before.text,'<button class="action-btn primary" data-modal-close>Los geht’s</button>');$("#modalKicker").textContent="FUNKSPRUCH · "+m.before.from.toUpperCase();
+ if(i===0)$("#modalExtra").innerHTML=`<div class="story-teach"><b>Neu: Rohrpost</b><p>${TUBE_HB.x}</p></div>`}
+function tubeWin(){if(view!=="game"||!LY()||!currentLevel.tubeProto)return;const {i,id}=currentLevel.tubeProto,m=TubeProto[i];tubeDone[id]=1;const nx=i+1<TubeProto.length?i+1:null;
+ openModal("ROHRPOST ANGESCHLOSSEN",`${m.after.from}: ${m.after.text}`,`<button class="action-btn" id="tubeBack">Zur Übersicht</button>${nx!==null?'<button class="action-btn primary" id="nextLevel">Nächste Übung →</button>':""}`);
+ $("#modalKicker").textContent=currentLevel.storyLabel;$("#modalExtra").innerHTML='<div class="story-pass" aria-label="Bestanden">✓ BESTANDEN</div>';
+ $("#tubeBack").onclick=()=>{closeModal();show("tubes")};const b=$("#nextLevel");if(b)b.onclick=()=>{closeModal();startTube(nx)}}
+function tubeListHTML(){const items=TubeProto.map((m,i)=>{const st=tubeDone[m.id];return `<button class="level-card story-card${st?" done":""}" data-tube="${i}" aria-label="Übung ${esc(m.title)}"><span class="level-number">R${i+1}</span><span class="level-info"><strong>${esc(m.title)}</strong><small>${m.tubes.length===1?"1 Rohrpost":`${m.tubes.length} Rohrposten`} · ${m.layers===1?"1 Etage":`${m.layers} Etagen`} · ${m.cols} × ${m.rows}</small></span><span class="level-status ${st?"complete":""}">${st?"✓":"›"}</span></button>`}).join("");
+ return `<section class="page-screen ps">${pageHead("PROTOTYP · AKT III","Alte Kanäle")}<p class="ps-intro">Rohrpost: feste Fernverbindungen zwischen zwei Stationen. Fünf Übungen zum Ausprobieren der Regeln. Ergebnisse werden nicht gespeichert.</p><div class="gs-card hb-list">${hbItemHTML(TUBE_HB)}</div><div class="gs-card"><div class="level-list">${items}</div></div><div class="bottom-note">PROTOTYP · KEIN SPIELSTAND · ?rohrpost</div></section>`}
+function bindTubes(){document.querySelectorAll("[data-tube]").forEach(b=>b.onclick=()=>startTube(Number(b.dataset.tube)))}
 // ===== Story-Kampagne „Hydra wächst“ (seit V2.26.0, in der App seit V2.36.0) =====
 // Daten: levels/story-NN-*.json (Build → window.HydraStory). Fortschritt seit V2.36.0 im Spielstand unter story
 // (vorher eigener Schlüssel hydra-logic-story-proto, wird beim Laden übernommen, siehe storyMigrate). Werkstatt: Fund eines defekten Teils nach einer Mission
@@ -688,7 +717,7 @@ function startLevel(id){
  history=[];selectedCell=null;selectedType="straight";rotation=0;lastResult=null;flowing=false;hintIndex=0;hintsUsed=0;failedTests=0;show("game");maybeShowIntro();
 }
 function bindGame(){
- $("#exitGame").onclick=()=>{clearTimeout(runFlowLayers.t);storyBoardSave();show(currentLevel&&currentLevel.story?"story":currentLevel&&currentLevel.faultProto?"fault":LY()?"home":"levels")};if(LY())bindLayers()
+ $("#exitGame").onclick=()=>{clearTimeout(runFlowLayers.t);storyBoardSave();show(currentLevel&&currentLevel.story?"story":currentLevel&&currentLevel.faultProto?"fault":currentLevel&&currentLevel.tubeProto?"tubes":LY()?"home":"levels")};if(LY())bindLayers()
  $("#board").querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));
  document.querySelectorAll("[data-piece]").forEach(b=>b.onclick=()=>{const pc=b.dataset.piece;if(LY()&&pc==="portal"){if(selectedType==="portal")shaftUp=!shaftUp;selectedType=pc;selectedCell=null;rotation=0;refreshGame();setFeedback(`Schacht nach ${shaftUp?"oben":"unten"} ${shaftUp?"▲":"▼"}.`,`Erneut antippen: nach ${shaftUp?"unten":"oben"}.`);return}selectedType=pc;selectedCell=null;rotation=0;refreshGame();});
  $("#rotateBtn").onclick=rotateSelection;
@@ -841,6 +870,7 @@ render();
 // der Parameter wird danach aus der Adresse entfernt, damit ein späteres Neuladen (Update) nicht erneut in die Mission springt.
 {let q=null;try{q=new URLSearchParams(location.search).get("level")}catch(e){}if(q!==null){try{const rest=new URLSearchParams(location.search);rest.delete("level");const r=rest.toString();window.history.replaceState(null,"",location.pathname+(r?"?"+r:"")+location.hash)}catch(e){}const id=Number(q);if(Number.isInteger(id)&&Levels.some(l=>l.id===id))startLevel(id);else toast("Mission nicht gefunden",`Es gibt keine Mission „${q.slice(0,12)}“.`)}}
 // Story direkt öffnen: index.html?story (seit V2.26.0; seit V2.36.0 auch über die Story-Karte auf dem Startbildschirm)
+{let q=null;try{q=new URLSearchParams(location.search).get("rohrpost")}catch(e){}if(q!==null&&TubeProto.length){try{window.history.replaceState(null,"",location.pathname+location.hash)}catch(e){}show("tubes")}}
 {let q=null;try{q=new URLSearchParams(location.search).get("stoerfall")}catch(e){}if(q!==null&&FaultProto.length){try{window.history.replaceState(null,"",location.pathname+location.hash)}catch(e){}show("fault")}}
 {let q=null;try{q=new URLSearchParams(location.search).get("story")}catch(e){}if(q!==null&&Story.length){try{window.history.replaceState(null,"",location.pathname+location.hash)}catch(e){}show("story")}}
 // --- Automatische Updates (V2.7.2): version.json gegen den laufenden Build vergleichen und bei Abweichung neu laden.

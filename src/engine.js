@@ -333,6 +333,10 @@
     for (const t of level.targets) fixed.set(at(t.x, t.y, t.z), { kind: "target", data: t });
     for (const w of level.walls || []) fixed.set(at(w.x, w.y, w.z), { kind: "wall" });
     for (const v of level.valves || []) fixed.set(at(v.x, v.y, v.z), { kind: "valve", data: v }); // seit V2.29.0
+    // Rohrpost (seit V2.46.0, Prototyp Akt III): zwei feste Stationen mit je einer festen Öffnung, beliebig weit
+    // auseinander (auch andere Etage); neutral – jede Farbe, aber nur eine Leitung; in beide Richtungen; keine Pflicht.
+    for (const t of level.tubes || []) for (const [e, o] of [["a", "b"], ["b", "a"]])
+      fixed.set(at(t[e].x, t[e].y, t[e].z), { kind: "tube", data: t, end: t[e], other: t[o] });
     const LABEL = { straight: "Gerade", elbow: "Bogen", shaft: "Schacht", splitter: "Splitter", cross: "Kreuzung" };
     const used = { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0 };
     for (const [i, p] of map) {
@@ -369,6 +373,17 @@
             if (v.dir !== out) return fail(`Das Ventil ${v.id} lässt Strom nur in Pfeilrichtung durch.`);
             if (seen.has(i)) return fail("Kreislauf erkannt.");
             seen.add(i); route.path.push({ index: i, x, y, z, kind: "pipe", type: "valve", rotation: (v.dir + 1) % 2, entry, exit: out });
+            continue;
+          }
+          if (f && f.kind === "tube") {
+            if (f.end.dir !== entry) return fail(`Die Rohrpost ${f.data.id} nimmt Strom nur durch ihre Öffnung auf.`);
+            const key = N * layers * 3 + at(f.data.a.x, f.data.a.y, f.data.a.z);
+            if (seen.has(key)) return fail("Kreislauf erkannt.");
+            seen.add(key);
+            if (!claim(key)) return fail(`Die Rohrpost ${f.data.id} ist schon von einer anderen Farbe belegt.`);
+            route.path.push({ index: i, x, y, z, kind: "tube", type: "tube", tube: f.data.id, entry, exit: null });
+            const o = f.other; x = o.x; y = o.y; z = o.z; out = o.dir;
+            route.path.push({ index: at(x, y, z), x, y, z, kind: "tube-exit", type: "tube", tube: f.data.id, entry: null, exit: out });
             continue;
           }
           if (f && f.kind === "target") {

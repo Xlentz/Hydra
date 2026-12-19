@@ -11,7 +11,7 @@ Diese Datei richtet sich an Claude (Claude Code) und an alle, die am Projekt wei
 ## Was ist Hydra-Logic?
 Ein Rohr-Puzzle über gerichtete Energieflüsse. Quellen senden Strom in eine Richtung, der Spieler legt Bauteile aus einem begrenzten Level-Inventar, bis jede Quelle ihre gleichfarbigen Senken erreicht. Reines HTML/CSS/JavaScript, **keine externen Bibliotheken, keine Build-Abhängigkeiten** außer Node.js für Build und Tests.
 
-Stand: **V2.45.0**, 256 Level in 13 Kapiteln und 4 Stufen (Level 26–256 generiert); Story: Akt I (Kapitel 1–6) und Akt II (Kapitel 7–12, abgeschlossen). Weitere Level kommen als Erweiterungen ans Ende einer Stufe (siehe `docs/ROADMAP.md`).
+Stand: **V2.46.0**, 256 Level in 13 Kapiteln und 4 Stufen (Level 26–256 generiert); Story: Akt I (Kapitel 1–6) und Akt II (Kapitel 7–12, abgeschlossen). Weitere Level kommen als Erweiterungen ans Ende einer Stufe (siehe `docs/ROADMAP.md`).
 
 ## Befehle
 | Befehl | Zweck |
@@ -24,6 +24,7 @@ Stand: **V2.45.0**, 256 Level in 13 Kapiteln und 4 Stufen (Level 26–256 generi
 | `npm run test:play` | Browser-Test: jedes Level vom leeren Brett aus per Antippen lösen (Bauteil wählen, Feld antippen, drehen). |
 | `npm run test:story` | Story-Kapitel im Browser per Antippen lösen (Node-Playwright, nicht in der CI; `node tools/story-play.cjs 4 5` nur einzelne Kapitel, `--shots <Ordner>` für Screenshots). |
 | `npm run test:fault` | Prototyp Störfall im Browser per Antippen mit der kleinsten Zahl an Eingriffen lösen (Node-Playwright, nicht in der CI, `--shots <Ordner>`; seit V2.40.0 `node tools/fault-play.cjs --story 7 [--choice isolate]` für Story-Kapitel mit Störfällen). |
+| `node tools/fault-play.cjs --tube` | Prototyp Rohrpost (seit V2.46.0) im Browser per Antippen lösen (`--shots <Ordner>`). |
 | `npm run test:storyaudit` | Darstellungsprüfung aller Story-Missionen im Browser (seit V2.41.2): jede Etage und 3D-Ansicht, Farben und Symbole je Feld, Feldgröße, kein Scrollen, abgeschnittene Beschriftungen; `node tools/story-audit.cjs <Ordner>` zusätzlich mit Screenshots. Vor jeder Veröffentlichung neuer Story-Kapitel ausführen. |
 | `npm run storyqa` | Story-Qualitätsprüfung ohne Durchspielen: Suchaufwand je Mission, Einordnung in die Stufen der Einsätze, eindeutige Lösung; mit `node tools/story-qa.cjs --facts` zusätzlich Hinweise neben den Wegen der Lösung. |
 
@@ -37,6 +38,7 @@ Stand: **V2.45.0**, 256 Level in 13 Kapiteln und 4 Stufen (Level 26–256 generi
 - `levels/tiers.json` – Stufen und Reihenfolge in der Missionsübersicht
 - `levels/story-NN-name.json` – Story-Kapitel (Prototyp seit V2.26.0, Kapitel 2 seit V2.27.0, Kapitel 3 seit V2.28.0, Kapitel 4 seit V2.29.0, Kapitel 5 seit V2.30.0, Kapitel 6 seit V2.31.0, `index.html?story`; seit V2.33.0 = Akt I der Rahmenhandlung `docs/STORY-GESAMTBILD.md` mit `logbook` (versteckter Eintrag hinter einer Wand) und `decision` (Entscheidung, gespeichert unter `choices`); Konzept `docs/STORY-KAMPAGNE.md`, Format in `docs/LEVEL-AUTHORING.md`)
 - `tools/story-src/stoerfall-proto.json` – Prototyp Störfall (Akt II, seit V2.37.0): Specs und Texte; daraus erzeugt `tools/storybuild.cjs` die Datei `levels/proto-stoerfall.json` (Build → `window.HydraFaultProto`, Ansicht `fault`, nur über `index.html?stoerfall`, ohne Spielstand). Felder `prebuilt` (altes Netz, frei veränderbar, zählt zum Inventar), `fault:{type:"bruch"|"abnehmer"|"doppelt"|"verlegt",minChanges}` (seit V2.44.0 „doppelt“ = Bruch + neuer Abnehmer, „verlegt“ = Quelle mit `isMoved` und altem Ort `from`; Spec `turn` erlaubt neue Ausgangsrichtung), Wand mit `crack`, Senke mit `isNew`; Logbuch-Einträge mit `choice` erscheinen nur bei dieser HL-7-Entscheidung
+- `tools/story-src/rohrpost-proto.json` – Prototyp Rohrpost (Akt III, seit V2.46.0): 5 Übungen (Specs, Texte, Hinweise); `node tools/tubegen.cjs write` erzeugt `levels/proto-rohrpost.json` (Build → `window.HydraTubeProto`, Ansicht `tubes`, nur über `index.html?rohrpost`, ohne Spielstand). Level-Feld `tubes:[{id:"R1",a:{x,y,z,dir},b:{x,y,z,dir}}]`: feste Stationen, Strom nur durch die Öffnung `dir` hinein und an der Gegenstation durch deren Öffnung hinaus, beide Richtungen, jede Farbe, aber nur eine Leitung je Rohrpost, keine Pflicht. Logik in `Engine.simulateLayers` und `tools/layersolve.cjs`, Generator `tools/tubegen.cjs` (`show '<spec>' <seed>`, Suche `'<spec>' <von> <bis>`), Test `tests/tube.test.cjs`
 - `sw.js`, `manifest.json`, `assets/` (App-Icons, `hydra-logo.svg`; Quelldateien des Logos in `docs/icon/`)
 
 **Generiert (nie von Hand ändern, `npm run build`):**

@@ -1,0 +1,178 @@
+{
+ "missions": [
+  {
+   "id": "P1",
+   "title": "Erste Kapsel",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 1,
+    "colors": [
+     "A"
+    ],
+    "tubes": 1,
+    "walls": 0.15,
+    "minDist": 3,
+    "seed": 86
+   },
+   "floors": [
+    "Kanal"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Das hier ist eine Rohrpost. Früher hat man damit Kapseln quer durchs Werk geschossen. Zwei Stationen, ein Rohr dazwischen – und jede Station hat genau eine Öffnung."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Der Strom ist durchgeflitzt. Eine Leitung, die zwei weit entfernte Felder verbindet. Damit wird vieles möglich – und vieles schwieriger."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Die Rohrpost bringt den Strom von einer Station zur anderen. Die Station nimmt Strom nur durch ihre Öffnung auf.",
+   "hints": [
+    "Die Rohrpost nimmt Strom nur durch die Öffnung ihrer Station auf und gibt ihn an der anderen Station durch deren Öffnung wieder aus.",
+    "Cyan läuft drei Felder nach Osten, zwei nach Norden, eins nach Westen und dann von oben in die Station. Aus der Station oben links geht es über ein Feld nach Osten zur Senke.",
+    "Vollständig: zwei Geraden nach Osten, Bogen nach Norden, Gerade, Bogen nach Westen, Bogen nach Süden in die Station; oben links eine Gerade zur Senke."
+   ]
+  },
+  {
+   "id": "P2",
+   "title": "Wer nimmt die Post?",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "tubes": 1,
+    "walls": 0.12,
+    "minDist": 3,
+    "seed": 459
+   },
+   "floors": [
+    "Kanal"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Zwei Farben, eine Rohrpost. Durch ein Rohr passt immer nur eine Leitung. Welche Farbe darf fahren?"
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Richtig entschieden. Die Rohrpost ist neutral – sie fragt nicht nach der Farbe, nur danach, wer zuerst kommt."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Die Rohrpost bringt den Strom von einer Station zur anderen. Jede Rohrpost trägt nur eine Leitung.",
+   "hints": [
+    "Nur eine Farbe kann die Rohrpost nehmen. Die andere muss ohne sie auskommen.",
+    "Violett bleibt im Norden und braucht die Rohrpost nicht. Cyan nimmt sie: von der Quelle im Zickzack nach Süden und von Westen in die Station unten rechts.",
+    "Cyan: ein Feld nach Süden, nach Westen, nach Süden und von Westen in die Station. Aus der Station unten links geht es zwei Felder nach Norden und dann nach Westen in die Senke."
+   ]
+  },
+  {
+   "id": "P3",
+   "title": "Zwei Kapseln",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "tubes": 2,
+    "walls": 0.08,
+    "minDist": 3,
+    "seed": 1281
+   },
+   "floors": [
+    "Kanal"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Zwei Rohrposten. Man kann sie hintereinander fahren – die Kapsel steigt um wie in einen anderen Zug."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Umsteigen klappt. Lorentz hat das ganze Werk so verbunden. Kein Wunder, dass niemand die Wege verstanden hat."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Die Rohrpost bringt den Strom von einer Station zur anderen.",
+   "hints": [
+    "Violett braucht beide Rohrposten nacheinander. Cyan kommt ohne aus.",
+    "Violett: ein Feld nach Osten, dann nach Süden bis zum Rand und von Osten in die Station unten links. Sie bringt den Strom gleich neben die zweite Rohrpost.",
+    "Nach der ersten Rohrpost: ein Feld nach Norden, eins nach Osten und von oben in die zweite Station; sie führt zur Senke oben rechts. Cyan: nach Süden, zwei Felder nach Westen, nach Norden und in die Senke."
+   ]
+  },
+  {
+   "id": "P4",
+   "title": "Postweg nach unten",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "tubes": 1,
+    "walls": 0.1,
+    "shafts": true,
+    "minDist": 3,
+    "seed": 360
+   },
+   "floors": [
+    "Unterer Kanal",
+    "Oberer Kanal"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Die Rohrpost führt auch zwischen den Etagen hindurch – nicht nur ein Feld weit wie ein Schacht, sondern quer über das ganze Brett."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Ein Schacht hoch, die Rohrpost wieder runter. So umgeht man jedes Hindernis. Die Station zeigt an, wohin sie führt."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Die Rohrpost bringt den Strom von einer Station zur anderen. Die Rohrpost verbindet zwei Etagen.",
+   "hints": [
+    "Die Rohrpost verbindet die beiden Etagen. Cyan braucht dazu noch einen Schacht, um zu ihrer Station zu kommen.",
+    "Cyan: ein Feld nach Osten, eins nach Süden, zurück nach Westen und durch einen Schacht hinauf. Oben liegt die Station direkt südlich; sie bringt den Strom zurück nach unten an den Nordrand rechts.",
+    "Violett: von der Quelle oben ein Feld nach Westen, zwei nach Norden, nach Osten bis zu einem Schacht und hinunter; unten liegt die Senke direkt westlich."
+   ]
+  },
+  {
+   "id": "P5",
+   "title": "Täuschung",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "tubes": 2,
+    "decoy": 1,
+    "walls": 0.1,
+    "shafts": true,
+    "minDist": 3,
+    "seed": 224
+   },
+   "floors": [
+    "Unterer Kanal",
+    "Oberer Kanal"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Zwei Rohrposten. Aber Vorsicht: Nicht jede Station führt dahin, wo man hinwill. Manche Leitung hat Lorentz absichtlich ins Leere gelegt."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Die falsche Rohrpost liegt noch da, unbenutzt. Lorentz hat sein Werk mit Fallen geschützt. Wovor nur?"
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Die Rohrpost bringt den Strom von einer Station zur anderen. Nicht jede Rohrpost wird gebraucht.",
+   "hints": [
+    "Zwei Rohrposten, aber nur eine wird gebraucht. Prüf, wohin ihre Öffnungen zeigen.",
+    "Violett nimmt die Rohrpost: durch einen Schacht direkt südlich seiner Quelle hinab und von Süden in die Station. Die andere Rohrpost ist eine Falle.",
+    "Cyan steigt direkt östlich der Quelle hinab, läuft unten zwei Felder nach Norden, nach Westen und steigt wieder hinauf; oben liegt die Senke direkt östlich."
+   ]
+  }
+ ]
+}

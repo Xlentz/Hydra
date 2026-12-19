@@ -1,5 +1,5 @@
 // Erzeugt aus den Quelldateien alle abgeleiteten Dateien.
-// Quellen: index.html, styles.css, src/engine.js, src/app.js, levels/pack-*.json, levels/tiers.json, levels/story-*.json, levels/proto-stoerfall.json.
+// Quellen: index.html, styles.css, src/engine.js, src/app.js, levels/pack-*.json, levels/tiers.json, levels/story-*.json, levels/proto-stoerfall.json, levels/proto-rohrpost.json.
 // Abgeleitet: src/levels.js (Level-Bundle), src/build-info.js und version.json (Build-Kennung) sowie die Standalone-HTML.
 //   node tools/build.cjs          -> schreibt Standalone-HTML und Level-JSONs
 //   node tools/build.cjs --check  -> bricht mit Fehler ab, wenn abgeleitete Dateien veraltet sind
@@ -56,8 +56,15 @@ for (const m of faultProto.missions) {
   if (!m.id || !m.title || !m.before || !m.after || !Array.isArray(m.hints) || m.hints.length !== 3 || !Array.isArray(m.prebuilt) || !m.prebuilt.length || !m.fault || !(m.fault.minChanges >= 1))
     throw new Error(`Störfall ${m.id}: title, before, after, drei Hinweise, prebuilt und fault.minChanges sind Pflicht.`);
 }
+// --- Prototyp Rohrpost (seit V2.46.0, Akt III): levels/proto-rohrpost.json -> root.HydraTubeProto (nur über ?rohrpost)
+const tubeProto = fs.existsSync(path.join(root, 'levels', 'proto-rohrpost.json')) ? JSON.parse(read('levels/proto-rohrpost.json')) : { missions: [] };
+for (const m of tubeProto.missions) {
+  if (!m.id || !m.title || !m.before || !m.after || !Array.isArray(m.hints) || m.hints.length !== 3 || !Array.isArray(m.tubes) || !m.tubes.length)
+    throw new Error(`Rohrpost ${m.id}: title, before, after, drei Hinweise und tubes sind Pflicht.`);
+  for (const t of m.tubes) for (const e of [t.a, t.b]) if (!(e.dir >= 0 && e.dir <= 3) || e.z >= m.layers) throw new Error(`Rohrpost ${m.id}: Station von ${t.id} ungültig.`);
+}
 const tiersOut = { openAfter: tierData.openAfter, tiers: tierData.tiers.map(({ key, title, xp, ids }) => ({ key, title, xp, ids })) };
-const levelsJs = '(function(root){\n"use strict";\n// GENERIERT aus levels/*.json durch tools/build.cjs – nicht von Hand bearbeiten.\nconst levels = [\n' + allLevels.map(l => JSON.stringify(l)).join(',\n') + '\n];\nroot.HydraLevels = Object.freeze(levels);\nroot.HydraChapters = Object.freeze(' + JSON.stringify(chapters) + ');\nroot.HydraTiers = Object.freeze(' + JSON.stringify(tiersOut) + ');\nroot.HydraStory = Object.freeze(' + JSON.stringify(story) + ');\nroot.HydraFaultProto = Object.freeze(' + JSON.stringify(faultProto) + ');\n})(typeof window !== "undefined" ? window : globalThis);\n';
+const levelsJs = '(function(root){\n"use strict";\n// GENERIERT aus levels/*.json durch tools/build.cjs – nicht von Hand bearbeiten.\nconst levels = [\n' + allLevels.map(l => JSON.stringify(l)).join(',\n') + '\n];\nroot.HydraLevels = Object.freeze(levels);\nroot.HydraChapters = Object.freeze(' + JSON.stringify(chapters) + ');\nroot.HydraTiers = Object.freeze(' + JSON.stringify(tiersOut) + ');\nroot.HydraStory = Object.freeze(' + JSON.stringify(story) + ');\nroot.HydraFaultProto = Object.freeze(' + JSON.stringify(faultProto) + ');\nroot.HydraTubeProto = Object.freeze(' + JSON.stringify(tubeProto) + ');\n})(typeof window !== "undefined" ? window : globalThis);\n';
 const levelsSource = levelsJs;
 // --- Build-Kennung: Hash über alle ausgelieferten Quellen. Jede Änderung ergibt eine neue Kennung,
 // an der die installierte App erkennt, dass sie neu laden muss (version.json vs. src/build-info.js).

@@ -10,6 +10,8 @@ function solve(L, cap = 50) {
   const tgt = new Map(L.targets.map(t => [K(t.x,t.y,t.z), t]));
   // Ventile und Messpunkte (seit V2.29.0): Ventil = festes Feld (nur Farbe und Richtung), Messpunkt = Pflichtfeld der Farbe
   const valveAt = new Map((L.valves || []).map(v => [K(v.x,v.y,v.z), v])), vUsed = new Set();
+  // Rohrpost (seit V2.46.0): feste Stationen mit fester Öffnung, eine Leitung je Rohrpost, beide Richtungen
+  const tubeAt = new Map(); for (const t of L.tubes || []) { tubeAt.set(K(t.a.x,t.a.y,t.a.z), [t, t.a, t.b]); tubeAt.set(K(t.b.x,t.b.y,t.b.z), [t, t.b, t.a]); } const tUsed = new Set();
   const onColor = (k, id) => { const u = used.get(k); return u === 'X' ? pass.get(k+':0') === id || pass.get(k+':1') === id : !!u && u.endsWith(id); };
   const used = new Map(); const inv = { splitter: 0, cross: 0, ...L.inventory }; const pass = new Map(); const reached = new Set(); const sols = []; let nodes = 0;
   const srcs = L.sources;
@@ -26,6 +28,8 @@ function solve(L, cap = 50) {
       const k = K(nx,ny,z);
       const t = tgt.get(k);
       if (t) { if (t.id === s.id && t.entry === (out+2)%4 && !reached.has(k)) { reached.add(k); const r = done(); reached.delete(k); return r; } return false; }
+      const tb = tubeAt.get(k);
+      if (tb) { const [t, e, o] = tb; if (e.dir !== (out+2)%4 || tUsed.has(t.id)) return false; tUsed.add(t.id); const r = walk(o.x,o.y,o.z,o.dir,done); tUsed.delete(t.id); return r; }
       if (block.has(k)) return false;
       const v = valveAt.get(k);
       if (v) { if (v.id !== s.id || v.dir !== out || vUsed.has(k)) return false; vUsed.add(k); const r = walk(nx,ny,z,out,done); vUsed.delete(k); return r; }
@@ -41,7 +45,7 @@ function solve(L, cap = 50) {
       if (inv.splitter > 0) { const a = out, b = (out+3)%4; inv.splitter--; used.set(k,'P'+((out+3)%4)+s.id);
         // Drehung r: Eingang (3+r)%4 = Richtung, aus der der Strom kommt = (out+2)%4 → r = (out+3)%4
         if (walk(nx,ny,z,a,() => walk(nx,ny,z,b,done))) return true; used.delete(k); inv.splitter++; }
-      if (inv.shaft > 0) for (const dz of [1,-1]) { const z2 = z+dz; if (z2<0||z2>=L.layers) continue; const k2=K(nx,ny,z2); if (block.has(k2)||used.has(k2)||tgt.has(k2)||valveAt.has(k2)) continue;
+      if (inv.shaft > 0) for (const dz of [1,-1]) { const z2 = z+dz; if (z2<0||z2>=L.layers) continue; const k2=K(nx,ny,z2); if (block.has(k2)||used.has(k2)||tgt.has(k2)||valveAt.has(k2)||tubeAt.has(k2)) continue;
         for (let no = 0; no < 4; no++) { inv.shaft--; used.set(k,'H'+((out+2)%4)+s.id); used.set(k2,'H'+no+s.id); if (walk(nx,ny,z2,no,done)) return true; used.delete(k); used.delete(k2); inv.shaft++; } }
       return false;
     }
