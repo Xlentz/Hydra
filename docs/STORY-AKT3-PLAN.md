@@ -64,4 +64,4 @@ Technisch: eigener Feldtyp in `Engine.simulateLayers` (Verbindung beliebiger Fel
 3. Passen Umfang (6 Kapitel, 53 Aufgaben), Mischung und XP?
 4. Finale als einmaliger Störfall „gekappt“ – einverstanden?
 
-Stand: Prototyp Rohrpost mit 5 Übungen seit V2.46.0 (`index.html?rohrpost`), im Spieltest abgenommen (Regeln klar, Station erkennbar, Täuschung macht Spaß). Kapitel 13 „Der Abstieg“ seit V2.47.0 (8 Missionen + Werkstatt „Rohrpostkapsel“, alles Neubau, Logbuch L11).
+Stand: Prototyp Rohrpost mit 5 Übungen seit V2.46.0 (`index.html?rohrpost`), im Spieltest abgenommen (Regeln klar, Station erkennbar, Täuschung macht Spaß). Kapitel 13 „Der Abstieg“ seit V2.47.0 (8 Missionen + Werkstatt „Rohrpostkapsel“, alles Neubau, Logbuch L11). Kapitel 14 „Das Postamt“ seit V2.50.0 (7 Missionen + Werkstatt „Weichenstellwerk“, alles Neubau: zwei bzw. drei Rohrposten je Brett, Farbwahl mit drei Farben, Täuschungsstationen in P2, P6, P7; Logbuch L12 „Sortierplan“). Abweichung vom Plan: noch keine Störfälle in Kapitel 14 – sie kommen wie geplant mit Kapitel 15 „Schleusen“.

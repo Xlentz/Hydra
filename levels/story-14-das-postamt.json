@@ -1,0 +1,1099 @@
+{
+ "chapter": 14,
+ "act": 3,
+ "actTitle": "Alte Kanäle",
+ "actPlan": 6,
+ "title": "Das Postamt",
+ "intro": "Hinter der Talstation liegt ein Saal voller Rohrpoststationen. Lorentz hat hier die Kraft der Tiefe sortiert und verschickt. Finde heraus, welche Leitung welche Kapsel nehmen muss – und welche Stationen ins Leere führen.",
+ "missions": [
+  {
+   "id": "P1",
+   "title": "Zwei Schalter",
+   "floors": [
+    "Schalterhalle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Zwei Schalter, zwei Rohrposten. Jede trägt nur eine Leitung. Diesmal brauchen beide Farben eine Kapsel – die Frage ist nur, welche."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Jede Farbe ihr eigenes Rohr. So hat Lorentz das gemeint: nicht eine Leitung, sondern ein Fahrplan."
+   },
+   "description": "Verbinde beide Quellen mit ihren Senken. Beide Farben brauchen eine Rohrpost – jede eine andere.",
+   "hints": [
+    "Beide Stationen am linken Rand liegen übereinander. Die obere passt zu Cyan, die untere zu Violett.",
+    "Cyan geht von der Quelle nach Osten, hinunter und zurück nach Westen in die obere linke Station. Unten rechts kommt der Strom nach Westen heraus und läuft am unteren Rand zur Senke hinauf. Violett steigt von der Quelle nach Norden, biegt nach Westen in die untere linke Station und kommt oben rechts nach Süden heraus, dann nach Osten und hinauf zur Senke.",
+    "Cyan: ein Feld nach Osten, ein Feld nach Süden, zwei Felder nach Westen, in die erste Rohrpost, drei Felder nach Westen, ein Feld nach Norden in die Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "out": 0
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "entry": 2
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 6,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "dir": 1
+     },
+     "b": {
+      "x": 4,
+      "y": 4,
+      "z": 0,
+      "dir": 3
+     }
+    },
+    {
+     "id": "R2",
+     "a": {
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "dir": 1
+     },
+     "b": {
+      "x": 4,
+      "y": 1,
+      "z": 0,
+      "dir": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "P2",
+   "title": "Falsches Fach",
+   "floors": [
+    "Schalterhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Nicht jede Station hier ist noch angeschlossen. Manche Rohre enden im Fels. Lass dich nicht von einer Öffnung locken, die nirgends hinführt."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Die zweite Rohrpost war tot – zugeschüttet, als oben das Hochhausviertel gebaut wurde. Wer weiß, wie viele noch so enden."
+   },
+   "description": "Verbinde beide Quellen mit ihren Senken. Nicht jede Rohrpost hilft weiter.",
+   "hints": [
+    "Cyan braucht keine Rohrpost. Eine der beiden Rohrposten ist eine Falle.",
+    "Cyan läuft ein Feld nach Osten und dann gerade nach Norden zur Senke. Violett geht nach Osten und hinunter, dann zurück in die linke Station, die von Norden offen ist. Am rechten Rand kommt der Strom nach Süden heraus, läuft ein Stück nach Westen, gerade nach Norden und am oberen Rand nach Osten in die Senke.",
+    "Violett: ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Westen, ein Feld nach Süden, in die erste Rohrpost, ein Feld nach Süden, ein Feld nach Westen, drei Felder nach Norden, ein Feld nach Osten in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "out": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 7,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 4,
+      "y": 2,
+      "z": 0,
+      "dir": 2
+     },
+     "b": {
+      "x": 0,
+      "y": 3,
+      "z": 0,
+      "dir": 0
+     }
+    },
+    {
+     "id": "R2",
+     "a": {
+      "x": 3,
+      "y": 4,
+      "z": 0,
+      "dir": 0
+     },
+     "b": {
+      "x": 1,
+      "y": 3,
+      "z": 0,
+      "dir": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "P3",
+   "title": "Sortierung",
+   "floors": [
+    "Sortiersaal"
+   ],
+   "reward": "switchbox",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Drei Farben, zwei Rohrposten. Eine Leitung muss zu Fuß gehen. Wer den kürzesten Weg hat, bekommt keine Kapsel."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Unter dem Sortiertisch lag ein Stellwerk, mit dem Lorentz die Kapseln umgeleitet hat. Verrostet, aber vollständig. Bring es mir in die Werkstatt."
+   },
+   "description": "Verbinde alle drei Quellen mit ihren Senken. Nur zwei Farben können eine Rohrpost nehmen.",
+   "hints": [
+    "Cyan liegt fast neben seiner Senke und braucht keine Rohrpost. Violett und Orange teilen sich die beiden Rohrposten.",
+    "Cyan geht ein Feld nach Osten und nach Norden. Violett steigt nach Osten und am rechten Teil bis ganz nach oben, dann nach Westen und von Norden in die Station in der Mitte; links kommt sie nach Süden heraus und läuft unten herum zur Senke. Orange geht nach Westen, hinauf, nach Osten und am rechten Rand nach oben in die Station in der Ecke; links oben kommt sie heraus und biegt zur Senke.",
+    "Violett: ein Feld nach Osten, zwei Felder nach Norden, ein Feld nach Westen, ein Feld nach Süden, in die zweite Rohrpost, ein Feld nach Süden, ein Feld nach Westen, ein Feld nach Norden in die Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "C",
+     "color": "#ffbd59",
+     "x": 5,
+     "y": 4,
+     "z": 0,
+     "out": 3
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "C",
+     "color": "#ffbd59",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 10,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 5,
+      "y": 0,
+      "z": 0,
+      "dir": 2
+     },
+     "b": {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "dir": 0
+     }
+    },
+    {
+     "id": "R2",
+     "a": {
+      "x": 3,
+      "y": 1,
+      "z": 0,
+      "dir": 0
+     },
+     "b": {
+      "x": 1,
+      "y": 3,
+      "z": 0,
+      "dir": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "R12",
+   "title": "Weichenstellwerk",
+   "floors": [
+    "Werkbank"
+   ],
+   "kind": "repair",
+   "part": "switchbox",
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Stellwerk hat zwei Prüfrohre. Wenn es noch schaltet, läuft der Strom durch beide nacheinander. Schick ihn auf die Reise."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Es schaltet. Auf der Rückseite steht eingraviert: „Neun Ausgänge, ein Eingang.“ Neun – wie die Köpfe auf dem Tor."
+   },
+   "description": "Werkstatt: Schick die Prüfquelle nacheinander durch beide Rohrposten zur Senke.",
+   "hints": [
+    "Der Strom muss beide Rohrposten benutzen, eine nach der anderen.",
+    "Cyan geht nach Westen und hinauf in die Station oben links. Rechts kommt der Strom nach Süden heraus, läuft nach Westen und von Süden in die zweite Station. Unten links kommt er nach Norden heraus und läuft über die Mitte hinauf und nach Osten zur Senke.",
+    "Cyan: ein Feld nach Westen, ein Feld nach Norden, ein Feld nach Osten, in die zweite Rohrpost, ein Feld nach Süden, ein Feld nach Westen, ein Feld nach Norden, in die erste Rohrpost, ein Feld nach Norden, ein Feld nach Osten, zwei Felder nach Norden, zwei Felder nach Osten in die Senke."
+   ],
+   "cols": 5,
+   "rows": 4,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "out": 3
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 2,
+    "elbow": 7,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 3,
+      "y": 2,
+      "z": 0,
+      "dir": 2
+     },
+     "b": {
+      "x": 1,
+      "y": 3,
+      "z": 0,
+      "dir": 0
+     }
+    },
+    {
+     "id": "R2",
+     "a": {
+      "x": 4,
+      "y": 2,
+      "z": 0,
+      "dir": 2
+     },
+     "b": {
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "dir": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "P4",
+   "title": "Rohrpostkeller",
+   "floors": [
+    "Postkeller",
+    "Schalterhalle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Unter der Schalterhalle liegt ein Keller mit noch mehr Stationen. Beide Farben müssen hinab – und mit der Rohrpost wieder hinauf."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Vell hat schon wieder angerufen. Er will einen Plan, welche Quellen man zuerst abklemmen kann. Ich hab ihm den Fahrplan der Rohrpost geschickt. Mal sehen, ob er ihn lesen kann."
+   },
+   "description": "Verbinde beide Quellen mit ihren Senken. Nutze Schächte und beide Rohrposten.",
+   "hints": [
+    "Jede Farbe nimmt eine eigene Rohrpost. Die Schächte führen zwischen Keller und Schalterhalle.",
+    "Cyan läuft in der Schalterhalle nach Osten und am rechten Rand hinunter in die Station in der Ecke. In der Mitte kommt der Strom nach Süden heraus, biegt nach Westen und Norden zum Schacht und steigt in den Postkeller hinab, dann nach Osten und hinauf in die Senke. Violett läuft im Postkeller am unteren Rand nach Osten in die Station, taucht in der Schalterhalle am linken Rand wieder auf und fällt durch den Schacht direkt zur Senke.",
+    "Cyan: ein Feld nach Osten, drei Felder nach Süden, in die erste Rohrpost, ein Feld nach Süden, ein Feld nach Westen, zwei Felder nach Norden, durch den Schacht eine Etage hinab, zwei Felder nach Osten, ein Feld nach Norden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Zwei Ebenen, zwei Kapselleitungen. Zuordnung: je Farbe eine. Abweichung führt zu Stau."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 1,
+     "z": 1,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "out": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "entry": 2
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 4,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 4,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 2
+   },
+   "valves": [],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 4,
+      "y": 4,
+      "z": 1,
+      "dir": 0
+     },
+     "b": {
+      "x": 2,
+      "y": 2,
+      "z": 1,
+      "dir": 2
+     }
+    },
+    {
+     "id": "R2",
+     "a": {
+      "x": 0,
+      "y": 2,
+      "z": 1,
+      "dir": 0
+     },
+     "b": {
+      "x": 3,
+      "y": 4,
+      "z": 0,
+      "dir": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "P5",
+   "title": "Drei Kapseln, zwei Rohre",
+   "floors": [
+    "Postkeller",
+    "Schalterhalle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Drei Farben wollen in die Schalterhalle, aber es gibt nur zwei Rohrposten. Eine muss den Schacht nehmen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Kapseln fahren wieder. Hörst du das? Hinter den Wänden summt es, als würde das ganze Postamt aufwachen."
+   },
+   "description": "Verbinde alle drei Quellen mit ihren Senken. Nur zwei Farben können eine Rohrpost nehmen.",
+   "hints": [
+    "Violett kommt ohne Rohrpost aus: Sie steigt durch Schächte hinauf.",
+    "Cyan geht ein Feld nach Osten in die Station in der Ecke und kommt in der Mitte nach Norden heraus. Oben herum, an der vierten Spalte hinunter und nach Osten in den Schacht, dann in der Schalterhalle nach Norden zur Senke. Orange steigt gerade nach Norden in die Station direkt darüber und kommt in der Schalterhalle nach Osten heraus, dann nach Norden, Westen und Norden in die Senke. Violett geht nach Norden und Westen in den Schacht und oben nach Westen und Norden zur Senke.",
+    "Cyan: ein Feld nach Osten, in die erste Rohrpost, zwei Felder nach Norden, zwei Felder nach Osten, drei Felder nach Süden, ein Feld nach Osten, durch den Schacht eine Etage hinauf, drei Felder nach Norden in die Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "out": 0
+    },
+    {
+     "id": "C",
+     "color": "#ffbd59",
+     "x": 5,
+     "y": 2,
+     "z": 0,
+     "out": 0
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 5,
+     "y": 0,
+     "z": 1,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 1,
+     "z": 1,
+     "entry": 2
+    },
+    {
+     "id": "C",
+     "color": "#ffbd59",
+     "x": 2,
+     "y": 0,
+     "z": 1,
+     "entry": 2
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 4,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 9,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 2
+   },
+   "valves": [],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 5,
+      "y": 4,
+      "z": 0,
+      "dir": 3
+     },
+     "b": {
+      "x": 2,
+      "y": 2,
+      "z": 0,
+      "dir": 0
+     }
+    },
+    {
+     "id": "R2",
+     "a": {
+      "x": 5,
+      "y": 1,
+      "z": 0,
+      "dir": 2
+     },
+     "b": {
+      "x": 2,
+      "y": 2,
+      "z": 1,
+      "dir": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "P6",
+   "title": "Stille Post",
+   "floors": [
+    "Postkeller",
+    "Schalterhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Eine der beiden Rohrposten hier ist tot. Und im Postkeller ist eine Wand anders gemauert als die übrigen – schau sie dir an, wenn der Strom fließt."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Hinter der Wand lag ein Sortierplan von Lorentz. Er hat jede Station beschriftet – keine einzige mit einem Ziel in der Stadt."
+   },
+   "description": "Verbinde beide Quellen mit ihren Senken. Eine Rohrpost führt ins Leere.",
+   "hints": [
+    "Nur Cyan braucht eine Rohrpost, Violett kommt mit einem Schacht aus. Die zweite Rohrpost ist eine Falle.",
+    "Cyan läuft in der Schalterhalle nach Westen, den ganzen linken Rand hinunter, unten nach Osten und von Norden in die Station in der Ecke. Im Postkeller kommt der Strom oben nach Süden heraus, läuft nach Osten und hinunter in die Senke. Violett geht nach Norden, nach Westen und in den Schacht, oben nach Osten und Norden in die Senke.",
+    "Cyan: zwei Felder nach Westen, vier Felder nach Süden, drei Felder nach Osten, ein Feld nach Norden, ein Feld nach Osten, ein Feld nach Süden, in die zweite Rohrpost, ein Feld nach Süden, zwei Felder nach Osten, zwei Felder nach Süden in die Senke."
+   ],
+   "logbook": {
+    "id": "L12",
+    "x": 0,
+    "y": 2,
+    "z": 0,
+    "title": "Sortierplan",
+    "from": "Dr. Lorentz",
+    "text": "Ausgang eins bis neun: Felder, Mühlen, Pumpwerk, Talsperre. Eingang: die Tiefe. Kein Ausgang führt nach oben. Wenn je eine Stadt hier Strom zieht, dann über ein Rohr, das ich nicht gelegt habe."
+   },
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 0,
+     "z": 1,
+     "out": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "out": 0
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "entry": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 2,
+     "z": 1,
+     "entry": 2
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 8,
+    "elbow": 10,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 1
+   },
+   "valves": [],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 2,
+      "y": 4,
+      "z": 0,
+      "dir": 0
+     },
+     "b": {
+      "x": 4,
+      "y": 3,
+      "z": 0,
+      "dir": 0
+     }
+    },
+    {
+     "id": "R2",
+     "a": {
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "dir": 2
+     },
+     "b": {
+      "x": 4,
+      "y": 4,
+      "z": 1,
+      "dir": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "P7",
+   "title": "Das Postamt",
+   "floors": [
+    "Postkeller",
+    "Schalterhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Hauptschalter. Drei Rohrposten, eine davon tot. Wenn wir hier Strom durchbringen, läuft das ganze Postamt wieder – und wir sehen, wohin Lorentz die Kraft geschickt hat."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Das Postamt läuft. Auf der Leuchttafel blinken neun Ausgänge – alle führen talwärts, zu den Schleusen. Und Vell hat eben eine Anordnung geschickt: Ab morgen werden die Quellen gekappt. Wir müssen schneller sein."
+   },
+   "description": "Verbinde beide Quellen mit ihren Senken. Eine der drei Rohrposten führt ins Leere.",
+   "hints": [
+    "Cyan braucht keine Rohrpost. Violett fährt zweimal Kapsel, eine Rohrpost bleibt unbenutzt.",
+    "Cyan geht in der Schalterhalle nach Westen und Norden, dann die ganze Reihe nach Osten bis zum rechten Rand, durch den Schacht hinab und im Postkeller nach Westen und Norden in die Senke. Violett fällt gleich neben der Quelle durch den Schacht, läuft im Postkeller nach Westen in die Station in der Ecke und kommt oben nach Osten heraus, dann nach Süden und Osten in die nächste Station. In der Schalterhalle taucht sie in der Ecke oben links auf, läuft nach Süden, Osten und die Reihe entlang zum rechten Rand, durch den Schacht hinab und nach Norden zur Senke.",
+    "Violett: ein Feld nach Westen, durch den Schacht eine Etage hinab, zwei Felder nach Westen, in die zweite Rohrpost, ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Osten, in die erste Rohrpost, ein Feld nach Süden, ein Feld nach Osten, ein Feld nach Süden, vier Felder nach Osten, durch den Schacht eine Etage hinab, zwei Felder nach Norden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Hauptschalter. Drei Kapselleitungen, eine ohne Gegenstelle. Empfehlung: zuerst prüfen, welche Station ein Ziel hat."
+     }
+    }
+   },
+   "cols": 6,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 4,
+     "z": 1,
+     "out": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 4,
+     "z": 1,
+     "out": 3
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "entry": 2
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 5,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 9,
+    "elbow": 9,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 3
+   },
+   "valves": [],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 3,
+      "y": 1,
+      "z": 0,
+      "dir": 3
+     },
+     "b": {
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "dir": 2
+     }
+    },
+    {
+     "id": "R2",
+     "a": {
+      "x": 0,
+      "y": 4,
+      "z": 0,
+      "dir": 1
+     },
+     "b": {
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "dir": 1
+     }
+    },
+    {
+     "id": "R3",
+     "a": {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "dir": 1
+     },
+     "b": {
+      "x": 4,
+      "y": 4,
+      "z": 1,
+      "dir": 0
+     }
+    }
+   ]
+  }
+ ]
+}

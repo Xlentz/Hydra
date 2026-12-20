@@ -35,7 +35,7 @@ const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
   const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : TUBE ? `[data-tube="${mi}"]` : `[data-fault="${mi}"]`, BACK = STORY ? '#storyBack' : TUBE ? '#tubeBack' : '#faultBack', LIST = STORY ? '.story-chapter' : TUBE ? '[data-tube]' : '[data-fault]';
   const saveBefore = await pg.evaluate(() => localStorage.getItem('hydra-logic-v2-save'));
   if (shots) await pg.screenshot({ path: path.join(shots, 'uebersicht.png') });
-  let fails = 0;
+  let fails = 0, celebrated = "";
   for (const [mi, m] of proto.missions.entries()) {
     const F = !!m.fault; await pg.click(OPEN(mi)); await pg.waitForSelector('#modalBackdrop.show');
     if (shots && mi === 0) await pg.screenshot({ path: path.join(shots, `${m.id}-funk.png`) });
@@ -87,8 +87,9 @@ const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
     const ok = okStart && (!F || c1 === `${m.fault.minChanges}/${m.fault.minChanges}`) && (STORY ? /ERFÜLLT|ABGESCHLOSSEN/ : TUBE ? /ROHRPOST/ : /BEHOBEN/).test(win) && stars.includes('BESTANDEN') && sh[0] <= sh[1] && (!STORY || goal);
     if (!ok) fails++;
     console.log(`${ok ? 'PASS' : 'FAIL'} ${m.id} ${m.layers}E Start ${c0} (${fb0.slice(0, 26)}…) | nach Reparatur ${c1} | ${win} ${stars} | ${res} | Höhe ${sh.join('/')}`);
-    if (await pg.$(BACK)) { await pg.click(BACK); await pg.waitForSelector(LIST); } else break;
+    if (await pg.$(BACK)) { await pg.click(BACK); await pg.waitForTimeout(300); if (await pg.$('#celBack')) { celebrated = await pg.$eval('#modalTitle', e => e.textContent).catch(() => '?'); await pg.click('#celBack'); } await pg.waitForSelector(LIST); } else break; // V2.50.0: Abschluss-Feier (seit V2.48.0) schließen
   }
+  if (celebrated) console.log('Abschluss-Feier:', celebrated);
   const done = await pg.$$eval(STORY ? `.story-chapter[data-chapter="${STORY - 1}"] .level-status.complete` : TUBE ? '[data-tube] .level-status.complete' : '[data-fault] .level-status.complete', e => e.length);
   const same = saveBefore === await pg.evaluate(() => localStorage.getItem('hydra-logic-v2-save'));
   if ((!STORY && !same) || errs.length || done !== proto.missions.length) fails++;
