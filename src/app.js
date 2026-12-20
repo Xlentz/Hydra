@@ -196,7 +196,7 @@ function homeHTML(){
  </div>
  ${saveData.xp>0?rankCardHTML(rk,"hs-rank","button"):""}
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.52.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.53.0</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -605,7 +605,7 @@ const actOf=ci=>(Story[ci]&&Story[ci].act)||1,actInfo=n=>STORY_ACTS.find(a=>a.ac
 function actComplete(n){const a=actInfo(n);return !!a&&a.cis.length>=(a.plan||a.cis.length)}
 function actDone(n){const a=actInfo(n);return actComplete(n)&&a.cis.every(ci=>Story[ci].missions.every(m=>storyDone(m.id)))}
 let storyActSel=null;
-const STORY_PARTS={"shaft":{name:"Schacht",ch:1},"splitter":{name:"Splitter",ch:2},"cross":{name:"Kreuzung",ch:3},"valve":{name:"Ventil",ch:4},"core":{name:"Steuerkern",ch:5},"seal":{name:"Dichtmanschette",ch:7},"head":{name:"Verteilerkopf",ch:8},"cellar":{name:"Kellerschacht",ch:9},"probe":{name:"Messsonde",ch:10},"ctrl":{name:"Steuerventil",ch:11},"capsule":{name:"Rohrpostkapsel",ch:13},"switchbox":{name:"Weichenstellwerk",ch:14},"lock":{name:"Schleusentor",ch:15},"cabinet":{name:"Archivschrank",ch:16}};
+const STORY_PARTS={"shaft":{name:"Schacht",ch:1},"splitter":{name:"Splitter",ch:2},"cross":{name:"Kreuzung",ch:3},"valve":{name:"Ventil",ch:4},"core":{name:"Steuerkern",ch:5},"seal":{name:"Dichtmanschette",ch:7},"head":{name:"Verteilerkopf",ch:8},"cellar":{name:"Kellerschacht",ch:9},"probe":{name:"Messsonde",ch:10},"ctrl":{name:"Steuerventil",ch:11},"capsule":{name:"Rohrpostkapsel",ch:13},"switchbox":{name:"Weichenstellwerk",ch:14},"lock":{name:"Schleusentor",ch:15},"cabinet":{name:"Archivschrank",ch:16},"pump":{name:"Rückstaupumpe",ch:17}};
 // V2.41.0: Story-Bretter bleiben erhalten (keine Sterne in der Story, daher kein Vorteil beim Wiederholen).
 function storyBoardSave(){if(view!=="game"||!currentLevel||!currentLevel.story||currentLevel.boardDone||!LY())return;
  // aktuellen Spielstand neu einlesen, damit eine zwischenzeitliche Änderung (anderer Tab, Import) nicht überschrieben wird

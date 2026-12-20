@@ -15,13 +15,15 @@ function gen(spec,seed){const R=rng(seed*7919+13),ri=n=>Math.floor(R()*n);const 
  for(const id of spec.colors){const s=free(),t=free();L.sources.push({id,color:COL[id],...s,out:dirIn(s)});L.targets.push({id,color:COL[id],...t,entry:dirIn(t)})}
  for(let i=0;i<spec.tubes;i++){const a=free(),b=free();if(!a||!b)return null;if(Math.abs(a.x-b.x)+Math.abs(a.y-b.y)+Math.abs(a.z-b.z)<(spec.minDist||3))return null;L.tubes.push({id:'R'+(i+1),a:{...a,dir:dirIn(a)},b:{...b,dir:dirIn(b)}})}
  const nw=Math.floor(cols*rows*layers*(spec.walls||0));for(let i=0;i<nw;i++){const w=free();if(w)L.walls.push(w)}
- const big={straight:12,elbow:12,splitter:0,cross:0,shaft:spec.shafts?3:0};
+ // V2.53.0 (Kapitel 17 „Gegenstrom“): spec.splitters = Farben mit zweiter Senke, spec.crosses = Zahl der Kreuzungen; Zufallszahlen nur, wenn verlangt.
+ if(spec.splitters)for(const id of spec.splitters){const t=free();if(!t)return null;L.targets.push({id,color:COL[id],...t,entry:dirIn(t)})}
+ const big={straight:12,elbow:12,splitter:(spec.splitters||[]).length,cross:spec.crosses||0,shaft:spec.shafts?3:0};
  const r=solve({...L,inventory:big},400);if(!r.count)return null;
- const usesTube=sol=>{const res=E.simulateLayers({...L,inventory:big},toPlacements(L,sol,E.portsFor));if(!res.ok)return null;const u=new Set(res.routes.flatMap(rt=>rt.path.filter(q=>q.kind==='tube').map(q=>q.tube)));return u.size===spec.tubes-(spec.decoy||0)?res:null};
+ const usesTube=sol=>{const res=E.simulateLayers({...L,inventory:big},toPlacements(L,sol,E.portsFor));if(!res.ok)return null;const u=new Set(res.routes.flatMap(rt=>rt.path.filter(q=>q.kind==='tube').map(q=>q.tube)));if(u.size!==spec.tubes-(spec.decoy||0))return null;const cs=sol.split(' ').map(e=>e.split(':')[1][0]);if(spec.crosses&&cs.filter(c=>c==='X').length!==spec.crosses)return null;if(spec.splitters&&cs.filter(c=>c==='P').length!==spec.splitters.length)return null;return res};
  const cand=r.sols.map(s=>({s,n:s.split(' ').length,res:usesTube(s)})).filter(c=>c.res).sort((a,b)=>a.n-b.n);if(!cand.length)return null;
  // Ziel: nicht die kürzeste (zu leicht), sondern eine mittlere Lösung
  const pick=cand[Math.min(cand.length-1,ri(Math.min(cand.length,4)))];
- const inv={straight:0,elbow:0,splitter:0,cross:0,shaft:0};for(const e of pick.s.split(' ')){const c=e.split(':')[1][0];if(c==='S')inv.straight++;else if(c==='E')inv.elbow++;else if(c==='H')inv.shaft+=.5}
+ const inv={straight:0,elbow:0,splitter:0,cross:0,shaft:0};for(const e of pick.s.split(' ')){const c=e.split(':')[1][0];if(c==='S')inv.straight++;else if(c==='E')inv.elbow++;else if(c==='H')inv.shaft+=.5;else if(c==='X')inv.cross++;else if(c==='P')inv.splitter++}
  // V2.51.0: Ventile und Messpunkte (Kapitel 15 „Schleusen“) auf dem Lösungsweg; Zufallszahlen nur, wenn die Spec sie verlangt (ältere Seeds bleiben gültig).
  // spec.valves / spec.checkpoints = Anzahl insgesamt; Ventil auf einer Geraden (festes Feld, Richtung = Flussrichtung), Messpunkt auf Gerade oder Bogen.
  if(spec.valves||spec.checkpoints){const steps=pick.res.routes.flatMap(rt=>rt.path.filter(q=>q.kind==='pipe').map(q=>({...q,id:rt.id})));const taken=new Set();

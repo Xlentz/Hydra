@@ -1,0 +1,1351 @@
+{
+ "chapter": 17,
+ "act": 3,
+ "actTitle": "Alte Kanäle",
+ "actPlan": 6,
+ "title": "Gegenstrom",
+ "intro": "Vell hat befohlen, eine Quelle zu kappen. Seine Leute schalten die alten Kanäle auf Gegenstrom: Alles soll rückwärts laufen, bis der Kopf unter dem Archiv verhungert. Lorentz’ letzte Akte warnt genau davor.",
+ "missions": [
+  {
+   "id": "C1",
+   "title": "Gegenläufig",
+   "floors": [
+    "Hauptkanal"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Vells Trupp hat die Pumpen umgepolt. In den Kanälen läuft alles rückwärts, und unsere Leitungen müssen quer durch den Strom."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Beide Leitungen halten. Im Kanal treibt Laub stromauf – so etwas habe ich noch nie gesehen."
+   },
+   "description": "Neubau: Verbinde beide Quellen mit ihren Senken. Die Leitungen kreuzen sich.",
+   "hints": [
+    "Cyan nimmt die Rohrpost, Violett nicht. Beide Leitungen treffen sich an einer Stelle – dort gehört die Kreuzung hin.",
+    "Cyan läuft den linken Rand hinab, macht unten einen Haken nach Osten und Norden in die Station. Oben kommt er nach Osten heraus, macht einen Haken nach Süden und Westen und läuft durch die Kreuzung hinab in die Senke. Violett geht ein Feld nach Norden, nach Westen durch die Kreuzung, dann nach Süden und unten nach Osten in die Senke in der Ecke.",
+    "Cyan: zwei Felder nach Süden, ein Feld nach Osten, ein Feld nach Norden, in die Rohrpost, ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Westen, zwei Felder nach Süden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "out": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "out": 0
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "entry": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 8,
+    "splitter": 0,
+    "cross": 1,
+    "shaft": 0
+   },
+   "valves": [],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 3,
+      "y": 0,
+      "z": 0,
+      "dir": 1
+     },
+     "b": {
+      "x": 1,
+      "y": 3,
+      "z": 0,
+      "dir": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "title": "Zwei Mündungen",
+   "floors": [
+    "Hauptkanal"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Gegenstrom drückt auf die alten Mündungen. Eine Quelle muss zwei Abnehmer versorgen, und einer davon liegt am anderen Ende des Kanals."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Beide Mündungen laufen. Vells Funk ist voller Zahlen: Durchfluss, Druck, ein Zeitplan. Der Schnitt soll in drei Tagen kommen."
+   },
+   "description": "Neubau: Verbinde beide Quellen mit allen Senken ihrer Farbe.",
+   "hints": [
+    "Cyan teilt sich in einem Splitter: Ein Ast endet nah bei der Quelle, der andere fährt Rohrpost zur Senke am anderen Rand. Violett braucht keine Rohrpost.",
+    "Cyan geht ein Feld nach Norden und nach Westen in den Splitter. Ein Ast läuft nach Süden und unten in die Senke in der Ecke, der andere nach Westen und am linken Rand hinauf in die Station in der Ecke. Unten rechts kommt er heraus und läuft ein Feld nach Süden in die Senke. Violett läuft nach Osten an den Rand und ein Feld hinab.",
+    "Cyan: ein Feld nach Norden, zwei Felder nach Westen in den Splitter. Ein Ast: ein Feld nach Westen, zwei Felder nach Norden, in die Rohrpost, ein Feld nach Süden in die Senke; der andere: zwei Felder nach Süden, ein Feld nach Westen in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "out": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "out": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "entry": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "entry": 0
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 4,
+    "splitter": 1,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 4,
+      "y": 3,
+      "z": 0,
+      "dir": 2
+     },
+     "b": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "dir": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "title": "Neuer Zulauf",
+   "floors": [
+    "Hauptkanal"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Die Bauleitung hat einen neuen Zulauf an unser Netz gehängt, ohne zu fragen. Schließ ihn an, bevor er uns den Druck nimmt."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Angeschlossen. Der Zulauf führt nach oben, in die Stadt. Vell zapft das Tal an, während er es abschneiden will."
+   },
+   "description": "Versorge die neue Senke, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Die neue Senke gehört zu Cyan. Das alte Netz bleibt; ein Splitter teilt den Strom, und die Rohrpost bringt ihn zur neuen Senke. Violett bleibt, wie es ist.",
+    "Aus dem letzten Bogen vor der alten Cyan-Senke wird ein Splitter. Der neue Ast geht nach Osten, ein Feld hinauf und wieder nach Osten in die Station in der Ecke. Ihre Gegenstation liefert den Strom direkt neben der neuen Senke ab.",
+    "Cyan nach der Reparatur: ein Feld nach Süden, ein Feld nach Osten, zwei Felder nach Norden, ein Feld nach Osten in den Splitter. Ein Ast: ein Feld nach Osten, ein Feld nach Norden, ein Feld nach Osten, in die Rohrpost, ein Feld nach Westen in die Senke; der andere: ein Feld nach Norden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "out": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "out": 3
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "entry": 1
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "entry": 1,
+     "isNew": true
+    }
+   ],
+   "walls": [
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 1,
+    "elbow": 5,
+    "splitter": 1
+   },
+   "prebuilt": [
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    }
+   ],
+   "fault": {
+    "type": "abnehmer",
+    "minChanges": 3
+   },
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 4,
+      "y": 0,
+      "z": 0,
+      "dir": 3
+     },
+     "b": {
+      "x": 3,
+      "y": 3,
+      "z": 0,
+      "dir": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "title": "Umgeleitet",
+   "floors": [
+    "Hauptkanal"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Jemand hat eine Quelle umgesetzt, mitten in den Gegenstrom. Die alte Leitung liegt noch da – sie muss nur wieder Anschluss finden."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Neben dem alten Platz stand eine Rückstaupumpe, halb ausgebaut. Brandt will sie retten. Bring sie in die Werkstatt."
+   },
+   "description": "Die Quelle ist umgezogen. Schließ das Netz an ihrem neuen Ort an, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Cyan ist umgezogen; sein alter Platz ist gestrichelt markiert. Auf dem Weg dorthin liegt die Leitung von Violett.",
+    "Cyan geht von der neuen Quelle geradeaus nach Norden auf den alten Platz. Wo er die Violett-Leitung kreuzt, wird aus der Geraden eine Kreuzung. Violett und die Rohrposten bleiben, wie sie sind.",
+    "Cyan nach der Reparatur: vier Felder nach Norden, ein Feld nach Westen, ein Feld nach Süden in die Senke."
+   ],
+   "reward": "pump",
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "out": 0,
+     "isMoved": true,
+     "from": {
+      "x": 1,
+      "y": 2,
+      "z": 0
+     }
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "out": 0
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "entry": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "entry": 1
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 10,
+    "cross": 1
+   },
+   "prebuilt": [
+    {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 5,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    }
+   ],
+   "fault": {
+    "type": "verlegt",
+    "minChanges": 2
+   },
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 5,
+      "y": 1,
+      "z": 0,
+      "dir": 0
+     },
+     "b": {
+      "x": 2,
+      "y": 4,
+      "z": 0,
+      "dir": 0
+     }
+    },
+    {
+     "id": "R2",
+     "a": {
+      "x": 0,
+      "y": 4,
+      "z": 0,
+      "dir": 0
+     },
+     "b": {
+      "x": 4,
+      "y": 3,
+      "z": 0,
+      "dir": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "R15",
+   "title": "Rückstaupumpe",
+   "floors": [
+    "Werkbank"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Pumpe hat zwei Ausgänge und einen Rohrpost-Anschluss. Teil den Prüfstrom auf, dann sehen wir, ob sie noch zieht."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Sie zieht. Mit der Pumpe können wir Strom gegen den Gegenstrom schieben. Vell wird das nicht gefallen."
+   },
+   "description": "Werkstatt: Teile die Prüfquelle mit dem Splitter und versorge beide Senken.",
+   "hints": [
+    "Ein Splitter teilt die Prüfquelle: Ein Ast geht direkt in die Senke am linken Rand, der andere fährt Rohrpost.",
+    "Cyan läuft nach Westen und oben herum in den Splitter. Ein Ast geht nach Westen und hinab in die Senke, der andere nach Süden in die Station. Unten rechts kommt er heraus, läuft nach Westen und von unten in die zweite Senke.",
+    "Cyan: zwei Felder nach Westen, ein Feld nach Norden, ein Feld nach Westen in den Splitter. Ein Ast: ein Feld nach Westen, ein Feld nach Süden in die Senke; der andere: zwei Felder nach Süden, in die Rohrpost, zwei Felder nach Westen, ein Feld nach Norden in die Senke."
+   ],
+   "kind": "repair",
+   "part": "pump",
+   "cols": 5,
+   "rows": 4,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "out": 3
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 4,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 4,
+    "splitter": 1,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 1,
+      "y": 2,
+      "z": 0,
+      "dir": 0
+     },
+     "b": {
+      "x": 4,
+      "y": 3,
+      "z": 0,
+      "dir": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "C5",
+   "title": "Kreuzstrom",
+   "floors": [
+    "Hauptkanal"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Im Kreuzkanal treffen zwei Strömungen aufeinander. Wer hier durch will, muss quer hindurch – und zweimal Rohrpost fahren."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Durch. Die Pumpe hält. Auf der anderen Seite stehen Vells Kisten, sauber beschriftet: Sprengschnur."
+   },
+   "description": "Neubau: Verbinde beide Quellen mit allen Senken ihrer Farbe.",
+   "hints": [
+    "Cyan teilt sich gleich hinter der Quelle. Der lange Ast fährt beide Rohrposten nacheinander und kreuzt am Ende die Violett-Leitung.",
+    "Der kurze Ast geht in die Ecke oben links. Der lange läuft am linken Rand hinab, unten ganz nach Osten in die Station in der Ecke, kommt unten links wieder heraus und steigt in die nächste Station. Mitten auf dem Brett kommt er heraus, steigt nach Norden durch die Kreuzung und biegt in die Senke. Violett läuft nach Osten durch die Kreuzung, ein Feld hinab und nach Osten in die Senke.",
+    "Cyan: ein Feld nach Westen in den Splitter. Ein Ast: ein Feld nach Westen, ein Feld nach Norden in die Senke; der andere: drei Felder nach Süden, vier Felder nach Osten, in die erste Rohrpost, zwei Felder nach Norden, in die zweite Rohrpost, zwei Felder nach Norden, ein Feld nach Osten in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Ich habe die Kanalpläne verglichen. Der Gegenstrom ist kein Unfall. Er ist ein Befehl, unterschrieben vor drei Wochen."
+     }
+    }
+   },
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "out": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "out": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "entry": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 5,
+     "y": 3,
+     "z": 0,
+     "entry": 3
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "entry": 2
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 5,
+    "splitter": 1,
+    "cross": 1,
+    "shaft": 0
+   },
+   "valves": [],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 0,
+      "y": 4,
+      "z": 0,
+      "dir": 0
+     },
+     "b": {
+      "x": 5,
+      "y": 4,
+      "z": 0,
+      "dir": 3
+     }
+    },
+    {
+     "id": "R2",
+     "a": {
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "dir": 2
+     },
+     "b": {
+      "x": 3,
+      "y": 3,
+      "z": 0,
+      "dir": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "C6",
+   "title": "Doppelter Rückstau",
+   "floors": [
+    "Hauptkanal"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Doppelter Rückstau: ein Riss im Kanalboden und gleichzeitig ein neuer Abnehmer. Halt beides am Netz."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Gehalten. Aber der Kanal bebt. Irgendetwas unter uns spürt, dass das Wasser falsch herum läuft."
+   },
+   "description": "Repariere den Riss und versorge die neue Senke, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Nur Cyan ist betroffen: Der Riss unterbricht seinen alten Weg, und eine neue Cyan-Senke will Strom. Die Rohrpost bringt ihn hin. Violett bleibt, wie es ist.",
+    "Cyan läuft wie bisher um die Quelle herum nach Osten und biegt nach Süden. Genau dort setzt du einen Splitter: Ein Ast geht hinab und unten nach Westen in die alte Senke. Der andere läuft nach Osten an den Rand und hinab in die Station in der Ecke, die ihn oben neben der neuen Senke abliefert.",
+    "Cyan nach der Reparatur: ein Feld nach Westen, ein Feld nach Norden, zwei Felder nach Osten, ein Feld nach Süden in den Splitter. Ein Ast: ein Feld nach Süden, zwei Felder nach Westen in die Senke; der andere: zwei Felder nach Osten, ein Feld nach Süden, in die Rohrpost, ein Feld nach Osten in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "out": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "entry": 3,
+     "isNew": true
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "entry": 3
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "entry": 1
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "crack": true
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 7,
+    "splitter": 1
+   },
+   "prebuilt": [
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    }
+   ],
+   "fault": {
+    "type": "doppelt",
+    "minChanges": 4
+   },
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 4,
+      "y": 4,
+      "z": 0,
+      "dir": 0
+     },
+     "b": {
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "dir": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "C7",
+   "title": "Gegen die Strömung",
+   "floors": [
+    "Unterkanal",
+    "Hauptkanal"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Im Hauptkanal hat jemand eine Quelle versetzt. Wir müssen gegen die Strömung zu ihr zurück. Und hinter einer Mauer im Unterkanal tickt etwas."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Wieder verbunden. Das Ticken war Lorentz’ alte Messuhr – und daneben lag ein Heft."
+   },
+   "description": "Die Quelle ist umgezogen. Schließ das Netz an ihrem neuen Ort an, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Violett ist umgezogen, im Hauptkanal ein Feld nach Süden. Cyan und die Rohrpost bleiben, wie sie sind.",
+    "Violett geht von der neuen Quelle ein Feld nach Osten und biegt nach Norden in den alten Schacht. Dafür muss das obere Schachtende anders zeigen. Im Unterkanal läuft er wie bisher nach Osten durch die Kreuzung in die Senke.",
+    "Violett nach der Reparatur: ein Feld nach Osten, ein Feld nach Norden, durch den Schacht eine Etage hinab, drei Felder nach Osten in die Senke."
+   ],
+   "logbook": {
+    "id": "L16",
+    "x": 1,
+    "y": 0,
+    "z": 0,
+    "title": "Heft neben der Messuhr",
+    "from": "Dr. Lorentz",
+    "text": "Kehrt man den Strom um, läuft er nicht zurück in die Quelle. Er sucht sich den nächsten Kopf. Wer eine Quelle kappt, öffnet zwei neue. Ich habe es einmal gesehen. Einmal reicht."
+   },
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 3,
+     "z": 1,
+     "out": 1,
+     "isMoved": true,
+     "from": {
+      "x": 0,
+      "y": 2,
+      "z": 1
+     }
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 2,
+     "z": 1,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 2,
+    "elbow": 5,
+    "cross": 1,
+    "shaft": 3
+   },
+   "prebuilt": [
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 1,
+      "y": 2,
+      "z": 1
+     }
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "cross",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 2,
+      "y": 3,
+      "z": 1
+     }
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 4,
+      "y": 3,
+      "z": 1
+     }
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 1,
+      "y": 2,
+      "z": 0
+     }
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 2,
+      "y": 3,
+      "z": 0
+     }
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 4,
+      "y": 3,
+      "z": 0
+     }
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    }
+   ],
+   "fault": {
+    "type": "verlegt",
+    "minChanges": 2
+   },
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "dir": 1
+     },
+     "b": {
+      "x": 4,
+      "y": 1,
+      "z": 1,
+      "dir": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "C8",
+   "title": "Gegenstrom",
+   "floors": [
+    "Unterkanal",
+    "Hauptkanal"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Hauptstrang. Wenn er gegen Vells Pumpen hält, steht der Gegenstrom still, und der Schnitt ist sinnlos. Zwei Kanäle, zwei Rohrposten, ein Splitter."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Der Gegenstrom steht. Einen Moment lang ist es ganz still. Dann meldet sich Vell über Funk: „Dann eben von oben.“ Seine Leute stehen schon am Hauptschieber."
+   },
+   "description": "Neubau: Verbinde beide Quellen mit allen Senken ihrer Farbe, über zwei Etagen.",
+   "hints": [
+    "Cyan fährt beide Rohrposten: erst hinauf in den Hauptkanal, dort in einen Splitter, und mit einem Ast zurück in den Unterkanal. Violett braucht nur einen Schacht.",
+    "Cyan läuft im Unterkanal um die Ecke nach Süden und Osten in die Station in der Mitte. Im Hauptkanal kommt er rechts heraus, geht ein Feld nach Süden und in den Splitter. Ein Ast biegt nach Norden in die Senke, der andere läuft unten ganz nach Westen in die Station in der Ecke. Zurück im Unterkanal kommt er oben links heraus und schlängelt sich nach Osten in die zweite Senke. Violett läuft im Hauptkanal nach Osten und Süden zum Schacht, im Unterkanal nach Osten und um die Ecke in die Senke.",
+    "Cyan: ein Feld nach Westen, zwei Felder nach Süden, zwei Felder nach Osten, in die zweite Rohrpost, ein Feld nach Süden, ein Feld nach Westen in den Splitter. Ein Ast: ein Feld nach Westen, ein Feld nach Norden in die Senke; der andere: ein Feld nach Süden, drei Felder nach Westen, in die erste Rohrpost, ein Feld nach Osten, ein Feld nach Norden, ein Feld nach Osten, ein Feld nach Süden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Vell hat mir den Zugriff auf die Pumpen entzogen. Ich halte sie trotzdem, über einen Weg, den er nicht kennt. Nicht lange."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "out": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "out": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 2,
+     "z": 1,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "entry": 1
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 4,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 8,
+    "elbow": 11,
+    "splitter": 1,
+    "cross": 0,
+    "shaft": 1
+   },
+   "valves": [],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "dir": 1
+     },
+     "b": {
+      "x": 0,
+      "y": 4,
+      "z": 1,
+      "dir": 1
+     }
+    },
+    {
+     "id": "R2",
+     "a": {
+      "x": 4,
+      "y": 2,
+      "z": 1,
+      "dir": 2
+     },
+     "b": {
+      "x": 2,
+      "y": 2,
+      "z": 0,
+      "dir": 3
+     }
+    }
+   ]
+  }
+ ]
+}
