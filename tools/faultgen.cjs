@@ -16,6 +16,7 @@
 //      solange das Inventar reicht) wird berechnet und als Ziel gespeichert.
 // Aufruf: node tools/faultgen.cjs '<spec>' [von bis]   spec = layergen-Spec plus fault:"bruch"|"abnehmer"|"doppelt"|"verlegt"
 const { generate } = require('./layergen.cjs');
+const { gen: tubeGen } = require('./tubegen.cjs'); // V2.51.0: Störfälle mit Rohrpost (spec.tubes > 0, Kapitel 15)
 const { solve, toPlacements } = require('./layersolve.cjs');
 global.window = global.window || global; require('../src/engine.js'); const E = window.HydraEngine;
 
@@ -36,7 +37,7 @@ function minChanges(start, s2, T) {
 function diff(a, b) { let n = 0; for (const k of new Set([...a.keys(), ...b.keys()])) if (sig(a.get(k)) !== sig(b.get(k))) n++; return n; }
 
 function makeFault(spec) {
-  const r = generate(spec); if (!r || r.count !== 1) return null;
+  const r = spec.tubes ? (g => g && { ...g, count: 1 })(tubeGen(spec, spec.seed)) : generate(spec); if (!r || r.count !== 1) return null;
   const L2 = { ...r.level, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0, ...r.level.inventory } };
   const N = L2.cols * L2.rows, idx = o => (o.z * L2.rows + o.y) * L2.cols + o.x;
   const S2 = toPlacements(L2, r.solution, E.portsFor);
@@ -56,7 +57,7 @@ function makeFault(spec) {
         inventory: { ...Tbig, splitter: Math.max(0, L2.inventory.splitter - 1) } } });
   }
   else if (spec.fault === 'verlegt') {
-    const busy = new Set([...L2.walls, ...L2.sources, ...L2.targets, ...(L2.valves || []), ...(L2.checkpoints || [])].map(idx));
+    const busy = new Set([...L2.walls, ...L2.sources, ...L2.targets, ...(L2.valves || []), ...(L2.checkpoints || []), ...(L2.tubes || []).flatMap(t => [t.a, t.b])].map(idx));
     for (const s of L2.sources) for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
       const d = Math.abs(dx) + Math.abs(dy), x = s.x + dx, y = s.y + dy; if (d < 1 || d > 2 || x < 0 || y < 0 || x >= L2.cols || y >= L2.rows) continue;
       const c = { x, y, z: s.z }; if (busy.has(idx(c))) continue;
@@ -90,7 +91,7 @@ function makeFault(spec) {
   const prebuilt = [...best.start].map(([k, p]) => ({ ...pos(k), type: p.type, rotation: p.rotation, ...(p.type === 'shaft' ? { link: pos(p.link) } : {}) }));
   const level = { cols: L2.cols, rows: L2.rows, layers: L2.layers, sources: L2.sources.map(q => best.v.s === q ? { ...q, isMoved: true, from: { x: best.v.o.x, y: best.v.o.y, z: best.v.o.z } } : q), targets: L2.targets.map(t => best.v.t === t ? { ...t, isNew: true } : t),
     walls: L2.walls.map(w => best.v.w === w ? { ...w, crack: true } : w), ...(L2.valves && L2.valves.length ? { valves: L2.valves } : {}), ...(L2.checkpoints && L2.checkpoints.length ? { checkpoints: L2.checkpoints } : {}),
-    inventory: Object.fromEntries(TYPES.filter(t => best.T[t] > 0).map(t => [t, best.T[t]])), prebuilt,
+    ...(L2.tubes && L2.tubes.length ? { tubes: L2.tubes } : {}), inventory: Object.fromEntries(TYPES.filter(t => best.T[t] > 0).map(t => [t, best.T[t]])), prebuilt,
     fault: { type: spec.fault, minChanges: best.m } };
   return { level, minChanges: best.m, startDiff: best.d, nodes: check.nodes, solution: r.solution };
 }

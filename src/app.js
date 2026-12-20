@@ -196,7 +196,7 @@ function homeHTML(){
  </div>
  ${saveData.xp>0?rankCardHTML(rk,"hs-rank","button"):""}
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.50.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.51.0</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -244,7 +244,7 @@ const ICON={
 };
 function starsHTML(n){return [0,1,2].map(i=>`<span class="gs-star ${i<n?"on":""}">${ICON.star}</span>`).join("")}
 function objectiveChipsHTML(l){
- return (l.fault?`<div class="gs-chip fault-chip" id="faultChip" title="Eingriffe / Ziel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3L9 11L15 14L9 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span id="faultCount">${faultChanges()}/${l.fault.minChanges}</span></div>`:"")+l.sources.map(s=>`<div class="gs-chip" style="--pair:${s.color}" title="Quelle ${esc(s.id)} → alle Senken ${esc(s.id)}"><span class="dot"></span><span>${esc(s.id)} → ${esc(s.id)}</span></div>`).join("");
+ return (l.fault?`<div class="gs-chip fault-chip" id="faultChip" title="Eingriffe / Ziel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3L9 11L15 14L9 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span id="faultCount">${faultChanges()}/${l.fault.minChanges}</span></div>`:"")+l.sources.map(s=>`<div class="gs-chip" style="--pair:${s.color}" title="Quelle ${esc(s.id)} → alle Senken ${esc(s.id)}"><span class="dot"></span><span>${esc(s.id)}<i class="to"> → ${esc(s.id)}</i></span></div>`).join("");
 }
 function hintCountLabel(){const n=(currentLevel.hints||[]).length;return `${hintsUsed?Math.min(hintIndex+1,n):0}/${n}`}
 function gameHTML(){
@@ -254,7 +254,7 @@ function gameHTML(){
  return `<section class="game-screen gs">
  <header class="gs-head"><button class="gs-icon-btn" id="exitGame" aria-label="Zurück zur Missionsübersicht">${ICON.back}</button><div class="gs-title"><div class="gs-kicker">${l.storyLabel?esc(l.storyLabel):`${esc(levelLabel(l.id).toUpperCase())} · ${esc(l.sector.toUpperCase())}`}</div><h2${l.title.length>20?' class="long"':""} title="${esc(l.title)}">${esc(l.title)}</h2></div><div class="gs-side"><div class="gs-xp">${saveData.xp.toLocaleString("de-DE")} XP</div>${l.story?`<span class="radio-chip gs-radio" id="gsRadio" aria-label="Funkreserve ${radioInfo().left}">📻 ${radioInfo().left}</span>`:l.storyLabel?"":`<span class="gs-stars" aria-label="${p.stars} von 3 Sternen">${starsHTML(p.stars)}</span>`}</div></header>
  <div class="gs-card gs-bar">
-  <div class="gs-row"><div class="gs-chips">${objectiveChipsHTML(l)}</div><button id="autoConnectBtn" class="gs-pill auto-connect ${auto?"on":""}" aria-pressed="${auto}">Auto ${auto?"an":"aus"}</button><button id="infoBtn" class="gs-pill gs-info" aria-expanded="false" aria-controls="gameDesc" aria-label="Aufgabe anzeigen">${ICON.info}</button></div>
+  <div class="gs-row"><div class="gs-chips${(l.fault?1:0)+l.sources.length>3?" compact":""}">${objectiveChipsHTML(l)}</div><button id="autoConnectBtn" class="gs-pill auto-connect ${auto?"on":""}" aria-pressed="${auto}">Auto ${auto?"an":"aus"}</button><button id="infoBtn" class="gs-pill gs-info" aria-expanded="false" aria-controls="gameDesc" aria-label="Aufgabe anzeigen">${ICON.info}</button></div>
   <div class="gs-desc" id="gameDesc" hidden><p>${esc(l.description)}</p></div>
  </div>
  ${boardPanelHTML()}
@@ -605,7 +605,7 @@ const actOf=ci=>(Story[ci]&&Story[ci].act)||1,actInfo=n=>STORY_ACTS.find(a=>a.ac
 function actComplete(n){const a=actInfo(n);return !!a&&a.cis.length>=(a.plan||a.cis.length)}
 function actDone(n){const a=actInfo(n);return actComplete(n)&&a.cis.every(ci=>Story[ci].missions.every(m=>storyDone(m.id)))}
 let storyActSel=null;
-const STORY_PARTS={"shaft":{name:"Schacht",ch:1},"splitter":{name:"Splitter",ch:2},"cross":{name:"Kreuzung",ch:3},"valve":{name:"Ventil",ch:4},"core":{name:"Steuerkern",ch:5},"seal":{name:"Dichtmanschette",ch:7},"head":{name:"Verteilerkopf",ch:8},"cellar":{name:"Kellerschacht",ch:9},"probe":{name:"Messsonde",ch:10},"ctrl":{name:"Steuerventil",ch:11},"capsule":{name:"Rohrpostkapsel",ch:13},"switchbox":{name:"Weichenstellwerk",ch:14}};
+const STORY_PARTS={"shaft":{name:"Schacht",ch:1},"splitter":{name:"Splitter",ch:2},"cross":{name:"Kreuzung",ch:3},"valve":{name:"Ventil",ch:4},"core":{name:"Steuerkern",ch:5},"seal":{name:"Dichtmanschette",ch:7},"head":{name:"Verteilerkopf",ch:8},"cellar":{name:"Kellerschacht",ch:9},"probe":{name:"Messsonde",ch:10},"ctrl":{name:"Steuerventil",ch:11},"capsule":{name:"Rohrpostkapsel",ch:13},"switchbox":{name:"Weichenstellwerk",ch:14},"lock":{name:"Schleusentor",ch:15}};
 // V2.41.0: Story-Bretter bleiben erhalten (keine Sterne in der Story, daher kein Vorteil beim Wiederholen).
 function storyBoardSave(){if(view!=="game"||!currentLevel||!currentLevel.story||currentLevel.boardDone||!LY())return;
  // aktuellen Spielstand neu einlesen, damit eine zwischenzeitliche Änderung (anderer Tab, Import) nicht überschrieben wird

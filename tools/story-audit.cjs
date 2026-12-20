@@ -1,6 +1,6 @@
 // V2.41.2: Darstellungsprüfung aller Story-Missionen im Browser (390 × 844): jede Etage und die 3D-Ansicht.
 // Prüft je Feld Farbe/Symbol von Quellen, Senken, Messpunkten, Ventilen, Wänden, festen Teilen und altem Netz,
-// Feldgröße ≥ 44 px, kein Scrollen, Etagen-Tasten und Bauteil-Beschriftungen nicht abgeschnitten, 3D-Zeichnung vorhanden.
+// Feldgröße ≥ 44 px, kein Scrollen, Etagen-Tasten, Bauteil-Beschriftungen und (seit V2.51.0) Ziel-Anzeige nicht abgeschnitten, 3D-Zeichnung vorhanden.
 // Aufruf: node tools/story-audit.cjs [Ordner für Screenshots]   (ohne Ordner: keine Screenshots)
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 (async()=>{const O=process.argv[2]||null;if(O)fs.mkdirSync(O,{recursive:true});const shot=async f=>{if(O)await pg.screenshot({path:path.join(O,f)})};
@@ -38,6 +38,7 @@ for(let ci=0;ci<nCh;ci++){const ms=await pg.evaluate(ci=>HydraStory[ci].missions
     if(cells.length!==N)out.push(`Felderzahl ${cells.length} statt ${N}`);if(sz<44)out.push('Feld '+sz.toFixed(1)+' px');
     if(document.documentElement.scrollHeight>window.innerHeight+1)out.push('scrollt '+document.documentElement.scrollHeight);
     [...document.querySelectorAll('[data-piece] .gs-tile-label, [data-piece] span')].forEach(e=>{if(e.scrollWidth>e.clientWidth+1)out.push('Beschriftung abgeschnitten: '+e.textContent.trim())});
+    const cc=document.querySelector('.gs-chips');if(cc){const lc=[...cc.children].pop();if(lc&&lc.getBoundingClientRect().right>cc.getBoundingClientRect().right+0.5)out.push('Ziel-Anzeige abgeschnitten');} // V2.51.0
     const lab=[...document.querySelectorAll('#layerTabs .ly-tab b')];if(lab.some(b=>b.scrollWidth>b.clientWidth+1))out.push('Etagen-Taste abgeschnitten');
     return out},[L,z]);
    r.forEach(x=>issues.push(`${id} Etage ${z+1}: ${x}`));

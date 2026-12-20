@@ -1,0 +1,363 @@
+{
+  "chapter": 15,
+  "act": 3,
+  "actTitle": "Alte Kanäle",
+  "actPlan": 6,
+  "title": "Schleusen",
+  "intro": "Die Leuchttafel des Postamts zeigt talwärts – zu den Schleusen von Dr. Lorentz. Hier regeln Ventile und Messpunkte, welche Kraft wohin darf. Und Vells Trupps sind schon vor dir da: Wo sie gearbeitet haben, ist das alte Netz gestört.",
+  "missions": [
+    {
+      "id": "W1",
+      "title": "Schleusenwärter",
+      "spec": {
+        "cols": 5,
+        "rows": 5,
+        "layers": 1,
+        "colors": [
+          "A",
+          "B"
+        ],
+        "tubes": 1,
+        "valves": 1,
+        "walls": 0.06,
+        "minDist": 3,
+        "seed": 14
+      },
+      "floors": [
+        "Schleusengang"
+      ],
+      "before": {
+        "from": "Mira Okafor",
+        "text": "Die erste Schleuse. Lorentz hat Ventile in die Kanäle gesetzt – nur eine Farbe darf hindurch, und nur in eine Richtung. Und eine Rohrpost liegt gleich daneben."
+      },
+      "after": {
+        "from": "Werkmeister Brandt",
+        "text": "Ventil und Kapsel in einer Leitung. Lorentz hat nichts dem Zufall überlassen: Jede Farbe hatte ihren Fahrplan."
+      },
+      "description": "Verbinde beide Quellen mit ihren Senken. Violett muss durch die Rohrpost und durch sein Ventil.",
+      "hints": [
+        "Nur Violett braucht die Rohrpost. Das Ventil am rechten Rand lässt Violett nur nach Norden durch.",
+        "Violett fällt von der Quelle direkt in die Station darunter und kommt rechts unten nach Norden heraus. Er steigt durch das Ventil bis an den oberen Rand, biegt nach Westen und läuft hinunter in die Senke. Cyan geht nach Osten, eine Reihe tiefer nach Westen und von Süden in die Senke."
+      ]
+    },
+    {
+      "id": "W2",
+      "title": "Zählwerk",
+      "spec": {
+        "cols": 6,
+        "rows": 5,
+        "layers": 1,
+        "colors": [
+          "A",
+          "B"
+        ],
+        "tubes": 2,
+        "checkpoints": 2,
+        "walls": 0.06,
+        "minDist": 3,
+        "seed": 3386
+      },
+      "floors": [
+        "Schleusengang"
+      ],
+      "before": {
+        "from": "Werkmeister Brandt",
+        "text": "Lorentz hat an jeder Schleuse gezählt, was durchfließt. Die Rauten sind seine Zählwerke. Jede Leitung muss über ihr eigenes."
+      },
+      "after": {
+        "from": "Mira Okafor",
+        "text": "Die Zählwerke laufen wieder. Die letzte Ablesung vor uns ist dreißig Jahre alt – und ab da steht überall dieselbe Zahl: null."
+      },
+      "description": "Verbinde beide Quellen mit ihren Senken. Jede Farbe nimmt eine Rohrpost und läuft über ihren Messpunkt.",
+      "hints": [
+        "Jede Farbe nimmt eine andere Rohrpost. Cyans Messpunkt liegt direkt neben der Senke, Violetts mitten im Brett.",
+        "Cyan geht nach Süden, Westen und von Süden in die obere Station. Links kommt der Strom nach Norden heraus, steigt hinauf, biegt nach Osten, über den Messpunkt und von Osten in die Senke. Violett geht nach Westen und Norden, macht einen Haken über seinen Messpunkt und kommt von Osten in die Station in der Mitte. Am unteren Rand taucht er wieder auf und läuft nach Norden und Osten zur Senke."
+      ]
+    },
+    {
+      "id": "W3",
+      "title": "Leck im Kanal",
+      "spec": {
+        "cols": 5,
+        "rows": 5,
+        "layers": 1,
+        "colors": [
+          "A",
+          "B"
+        ],
+        "tubes": 1,
+        "walls": 0.06,
+        "minDist": 3,
+        "fault": "bruch",
+        "seed": 35
+      },
+      "floors": [
+        "Schleusengang"
+      ],
+      "before": {
+        "from": "Mira Okafor",
+        "text": "Vells Trupp hat hier gebohrt. Eine Wand ist gerissen und liegt mitten im alten Netz. Repariere es mit so wenigen Handgriffen wie möglich."
+      },
+      "after": {
+        "from": "Werkmeister Brandt",
+        "text": "Dicht. Die Bohrlöcher führen alle in dieselbe Richtung – zur großen Schleuse. Vell sucht etwas."
+      },
+      "description": "Repariere das alte Netz um den Riss herum, mit möglichst wenigen Eingriffen.",
+      "hints": [
+        "Nur Violett ist vom Riss betroffen. Cyan und die Rohrpost bleiben, wie sie sind.",
+        "Violett kommt aus der unteren Station nach Süden heraus und muss unter dem Riss hindurch: am unteren Rand zwei Felder nach Westen, eins nach Norden, dann nach Westen und von Norden in die Senke."
+      ]
+    },
+    {
+      "id": "W4",
+      "title": "Umgeleitet",
+      "spec": {
+        "cols": 6,
+        "rows": 5,
+        "layers": 1,
+        "colors": [
+          "A",
+          "B"
+        ],
+        "tubes": 2,
+        "valves": 1,
+        "walls": 0.06,
+        "minDist": 4,
+        "fault": "verlegt",
+        "seed": 852
+      },
+      "floors": [
+        "Schleusengang"
+      ],
+      "reward": "lock",
+      "before": {
+        "from": "Mira Okafor",
+        "text": "Eine Quelle ist umgezogen – Vell hat sie näher an seinen Bohrschacht verlegen lassen. Das alte Netz endet jetzt im Leeren."
+      },
+      "after": {
+        "from": "Werkmeister Brandt",
+        "text": "Hinter der alten Quelle lag das Steuerteil eines Schleusentors. Vells Leute haben es einfach liegen lassen. Bring es mir."
+      },
+      "description": "Schließ die umgezogene Quelle wieder an, mit möglichst wenigen Eingriffen.",
+      "hints": [
+        "Der alte Platz der Quelle ist gestrichelt markiert. Nur Cyan muss sich ändern, Violett mit Ventil und Rohrposten bleibt.",
+        "Cyan geht von der neuen Quelle ein Feld nach Osten auf den alten Platz, biegt nach Süden und läuft zurück nach Westen in die Senke. Die übrigen Teile des alten Cyan-Wegs kommen weg."
+      ],
+      "variants": {
+        "restart": {
+          "before": {
+            "from": "Leitrechner HL-7",
+            "text": "Quelle verlegt, Abweichung zwei Felder. Das Ventil auf dem Weg bleibt bestehen. Empfehlung: nur den Anfang der Leitung anpassen."
+          }
+        }
+      }
+    },
+    {
+      "id": "R13",
+      "title": "Schleusentor",
+      "spec": {
+        "cols": 5,
+        "rows": 4,
+        "layers": 1,
+        "colors": [
+          "A"
+        ],
+        "tubes": 1,
+        "valves": 1,
+        "walls": 0.08,
+        "minDist": 3,
+        "seed": 12
+      },
+      "floors": [
+        "Werkbank"
+      ],
+      "kind": "repair",
+      "part": "lock",
+      "before": {
+        "from": "Werkmeister Brandt",
+        "text": "Das Steuerteil eines Schleusentors. Ein Ventil, eine Prüfkapsel. Wenn der Strom beides schafft, öffnet sich das Tor wieder."
+      },
+      "after": {
+        "from": "Werkmeister Brandt",
+        "text": "Das Tor schaltet. Innen klebt ein Zettel von Lorentz: „Nie gleichzeitig öffnen. Sonst wacht sie auf.“"
+      },
+      "description": "Werkstatt: Schick die Prüfquelle durch das Ventil und die Rohrpost zur Senke.",
+      "hints": [
+        "Der Strom muss erst durch das Ventil und dann durch die Rohrpost.",
+        "Cyan läuft nach Osten durch das Ventil, biegt nach Norden und von Osten in die Station. Rechts kommt er nach Westen heraus, läuft zur Mitte, biegt nach Norden und Osten in die Senke."
+      ]
+    },
+    {
+      "id": "W5",
+      "title": "Zwei Kammern",
+      "spec": {
+        "cols": 5,
+        "rows": 5,
+        "layers": 2,
+        "colors": [
+          "A",
+          "B"
+        ],
+        "tubes": 2,
+        "valves": 1,
+        "checkpoints": 1,
+        "shafts": true,
+        "minDist": 3,
+        "seed": 193
+      },
+      "floors": [
+        "Unterwasser",
+        "Oberwasser"
+      ],
+      "before": {
+        "from": "Werkmeister Brandt",
+        "text": "Eine echte Schleuse: zwei Kammern übereinander, Unterwasser und Oberwasser. Und im Unterwasser ist eine Wand frisch verputzt. Wer verputzt in einem stillgelegten Kanal?"
+      },
+      "after": {
+        "from": "Mira Okafor",
+        "text": "Hinter dem Putz lag eine Kassette mit Lorentz’ Betriebsbuch. Lies sie, wenn du kurz Luft hast."
+      },
+      "description": "Verbinde beide Quellen mit ihren Senken. Cyan muss durch Ventil und Messpunkt.",
+      "hints": [
+        "Beide Farben brauchen eine Rohrpost, Violett zusätzlich einen Schacht. Cyan läuft durch das Ventil im Unterwasser und über den Messpunkt im Oberwasser.",
+        "Cyan läuft im Unterwasser einmal außen herum: nach Westen, den linken Rand hinab, unten durch das Ventil nach Osten, rechts hinauf und von Osten in die Station. Im Oberwasser kommt er oben nach Süden heraus, läuft über den Messpunkt und von Süden in die Senke. Violett steigt gleich neben der Quelle durch den Schacht, geht oben nach Westen und Süden in die Station in der Ecke und kommt in der Mitte nach Süden heraus, dann im Zickzack zur Senke."
+      ],
+      "logbook": {
+        "id": "L13",
+        "x": 1,
+        "y": 1,
+        "z": 0,
+        "title": "Betriebsbuch der Schleusen",
+        "from": "Dr. Lorentz",
+        "text": "Schleuse drei geöffnet, Druck stabil. Sie atmet ruhiger, wenn das Wasser fließt. Ich schließe nie zwei Tore zugleich – das letzte Mal hat der Boden gezittert, bis in die Stadt hinauf."
+      }
+    },
+    {
+      "id": "W6",
+      "title": "Schleusenbruch",
+      "spec": {
+        "cols": 6,
+        "rows": 6,
+        "layers": 1,
+        "colors": [
+          "A",
+          "B",
+          "C"
+        ],
+        "tubes": 2,
+        "valves": 1,
+        "walls": 0.05,
+        "minDist": 4,
+        "fault": "bruch",
+        "seed": 915
+      },
+      "floors": [
+        "Schleusenkammer"
+      ],
+      "before": {
+        "from": "Mira Okafor",
+        "text": "Drei Farben, zwei Rohrposten, ein Riss. Vells Bohrer hat die Kammerwand durchschlagen. Finde heraus, wen es trifft."
+      },
+      "after": {
+        "from": "Werkmeister Brandt",
+        "text": "Die Kammer hält. Aber ich habe die Bohrkerne gesehen, die Vells Leute abtransportieren. Das ist kein Gestein. Das ist Metall."
+      },
+      "description": "Repariere das alte Netz um den Riss herum, mit möglichst wenigen Eingriffen.",
+      "hints": [
+        "Nur Violett ist vom Riss betroffen. Cyan und Orange bleiben, wie sie sind.",
+        "Violett kommt am linken Rand aus der Station nach Osten und läuft geradeaus bis ein Feld vor den rechten Rand. Erst dort biegt er nach Süden, am Riss vorbei, und mit einem Haken nach Osten und Süden in die Senke."
+      ]
+    },
+    {
+      "id": "W7",
+      "title": "Wanderschleuse",
+      "spec": {
+        "cols": 6,
+        "rows": 6,
+        "layers": 1,
+        "colors": [
+          "A",
+          "B",
+          "C"
+        ],
+        "tubes": 2,
+        "valves": 1,
+        "checkpoints": 1,
+        "walls": 0.05,
+        "minDist": 4,
+        "fault": "verlegt",
+        "turn": true,
+        "seed": 571
+      },
+      "floors": [
+        "Schleusenkammer"
+      ],
+      "before": {
+        "from": "Werkmeister Brandt",
+        "text": "Noch eine verlegte Quelle, diesmal gedreht. Ventil und Zählwerk der anderen Farben stehen mitten im Raum. Lorentz’ Kanäle verzeihen keine Abkürzungen."
+      },
+      "after": {
+        "from": "Mira Okafor",
+        "text": "Angeschlossen. Vell hat gerade die Sperrung der großen Schleuse angeordnet. Wenn wir jetzt nicht hindurchkommen, kommen wir nie mehr hindurch."
+      },
+      "description": "Schließ die umgezogene Quelle wieder an, mit möglichst wenigen Eingriffen.",
+      "hints": [
+        "Violett ist umgezogen und zeigt jetzt nach Westen; sein alter Platz ist gestrichelt markiert. Cyan und Orange bleiben, wie sie sind.",
+        "Violett läuft von der neuen Quelle nach Westen, biegt über den alten Platz nach Osten und macht einen Haken nach Süden und Osten in die Station unten. Oben links kommt der Strom wieder heraus und läuft nach Osten und hinunter zur Senke."
+      ],
+      "variants": {
+        "restart": {
+          "before": {
+            "from": "Leitrechner HL-7",
+            "text": "Quelle Violett verlegt und gedreht. Ventil und Messpunkt der anderen Leitungen unverändert. Zwei Eingriffe genügen."
+          }
+        }
+      }
+    },
+    {
+      "id": "W8",
+      "title": "Die große Schleuse",
+      "spec": {
+        "cols": 6,
+        "rows": 5,
+        "layers": 2,
+        "colors": [
+          "A",
+          "B"
+        ],
+        "tubes": 2,
+        "valves": 1,
+        "checkpoints": 1,
+        "walls": 0.06,
+        "shafts": true,
+        "minDist": 3,
+        "seed": 40019
+      },
+      "floors": [
+        "Unterwasser",
+        "Oberwasser"
+      ],
+      "before": {
+        "from": "Mira Okafor",
+        "text": "Die große Schleuse. Zwei Kammern, zwei Rohrposten, Ventil und Zählwerk. Wenn hier Strom fließt, öffnet sich der Weg ins Archiv – bevor Vell sie versiegelt."
+      },
+      "after": {
+        "from": "Werkmeister Brandt",
+        "text": "Sie ist offen. Hinter dem Tor liegt eine Halle voller Schränke – das Archiv. Und unter uns, ganz leise: ein Atmen. Lorentz hatte recht. Nie gleichzeitig öffnen."
+      },
+      "description": "Verbinde beide Quellen mit ihren Senken, durch Ventil und Messpunkt.",
+      "hints": [
+        "Cyan wechselt über zwei Schächte die Kammer und läuft im Unterwasser durch Ventil und Messpunkt. Violett fährt beide Rohrposten direkt hintereinander.",
+        "Cyan läuft im Oberwasser nach Süden, unten nach Westen und fällt in der Ecke durch den Schacht. Im Unterwasser steigt er am linken Rand durch das Ventil, läuft oben nach Osten, biegt über den Messpunkt eine Reihe tiefer nach Osten und steigt in der Ecke oben rechts wieder hinauf, dann ein Feld nach Westen in die Senke. Violett geht nach Norden, Osten und in die Station südlich davon, kommt im Oberwasser heraus und fährt sofort in die nächste Station. Im Unterwasser taucht er in der Mitte auf, läuft ein Feld nach Süden, steigt westlich davon durch den Schacht und läuft oben nach Süden, Westen und in die Senke."
+      ],
+      "variants": {
+        "restart": {
+          "before": {
+            "from": "Leitrechner HL-7",
+            "text": "Große Schleuse, zwei Kammern. Meine Messung zeigt Bewegung unter dem Boden. Ich empfehle, schnell zu arbeiten."
+          }
+        }
+      }
+    }
+  ]
+}

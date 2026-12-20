@@ -22,12 +22,20 @@ function gen(spec,seed){const R=rng(seed*7919+13),ri=n=>Math.floor(R()*n);const 
  // Ziel: nicht die kürzeste (zu leicht), sondern eine mittlere Lösung
  const pick=cand[Math.min(cand.length-1,ri(Math.min(cand.length,4)))];
  const inv={straight:0,elbow:0,splitter:0,cross:0,shaft:0};for(const e of pick.s.split(' ')){const c=e.split(':')[1][0];if(c==='S')inv.straight++;else if(c==='E')inv.elbow++;else if(c==='H')inv.shaft+=.5}
+ // V2.51.0: Ventile und Messpunkte (Kapitel 15 „Schleusen“) auf dem Lösungsweg; Zufallszahlen nur, wenn die Spec sie verlangt (ältere Seeds bleiben gültig).
+ // spec.valves / spec.checkpoints = Anzahl insgesamt; Ventil auf einer Geraden (festes Feld, Richtung = Flussrichtung), Messpunkt auf Gerade oder Bogen.
+ if(spec.valves||spec.checkpoints){const steps=pick.res.routes.flatMap(rt=>rt.path.filter(q=>q.kind==='pipe').map(q=>({...q,id:rt.id})));const taken=new Set();
+  for(const [key,n] of [['valves',spec.valves||0],['checkpoints',spec.checkpoints||0]])for(let i=0;i<n;i++){
+   const cand=steps.filter(q=>!taken.has(q.index)&&(key==='valves'?q.type==='straight':q.type==='straight'||q.type==='elbow'));if(!cand.length)return null;
+   const q=cand[ri(cand.length)];taken.add(q.index);const o={id:q.id,color:COL[q.id],x:q.x,y:q.y,z:q.z};
+   if(key==='valves'){L.valves.push({...o,dir:q.exit});inv.straight--;pick.s=pick.s.split(' ').filter(e=>+e.split(':')[0]!==q.index).join(' ')}else L.checkpoints.push(o)}}
  const mine=new Set(pick.s.split(' ').map(e=>+e.split(':')[0]));
  let L2={...L,inventory:inv};
+ const srt=x=>x.split(' ').sort().join(' ');
  for(let t=0;t<40;t++){const q=solve(L2,50);if(q.count===1)break;if(!q.count)return null;
-  const other=q.sols.find(x=>x!==pick.s);if(!other)break;const cells=other.split(' ').map(e=>+e.split(':')[0]).filter(k=>!mine.has(k));if(!cells.length)return null;
+  const other=q.sols.find(x=>srt(x)!==srt(pick.s));if(!other)break;const cells=other.split(' ').map(e=>+e.split(':')[0]).filter(k=>!mine.has(k));if(!cells.length)return null;
   const k=cells[ri(cells.length)],z=Math.floor(k/(cols*rows)),y=Math.floor(k%(cols*rows)/cols),x=k%cols;L2={...L2,walls:[...L2.walls,{x,y,z}]}}
- const q=solve(L2,5);if(q.count!==1||q.sols[0]!==pick.s)return null;
+ const q=solve(L2,5);if(q.count!==1||srt(q.sols[0])!==srt(pick.s))return null;pick.s=q.sols[0];
  // Ohne Rohrpost darf es keine Lösung geben (die Rohrpost ist Pflicht im Prototyp), außer spec.optional
  if(!spec.optional){const q0=solve({...L2,tubes:[]},2);if(q0.count)return null}
  const used=new Set(pick.res.routes.flatMap(rt=>rt.path.map(p=>Math.floor(p.index/(cols*rows)))));if(used.size<layers)return null;
