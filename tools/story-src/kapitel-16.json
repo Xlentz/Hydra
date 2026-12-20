@@ -1,0 +1,393 @@
+{
+  "chapter": 16,
+  "act": 3,
+  "actTitle": "Alte Kanäle",
+  "actPlan": 6,
+  "title": "Das Archiv",
+  "intro": "Hinter der großen Schleuse liegt das Archiv von Dr. Lorentz: drei Stockwerke voller Akten, verbunden durch Rohrposten. Hier steht, wozu das Werk gebaut wurde. Vell will es versiegeln, bevor jemand es liest.",
+  "missions": [
+    {
+      "id": "M1",
+      "title": "Lesesaal",
+      "spec": {
+        "cols": 5,
+        "rows": 5,
+        "layers": 2,
+        "colors": [
+          "A",
+          "B"
+        ],
+        "tubes": 1,
+        "checkpoints": 1,
+        "walls": 0.05,
+        "shafts": true,
+        "minDist": 3,
+        "seed": 79
+      },
+      "floors": [
+        "Magazin",
+        "Lesesaal"
+      ],
+      "before": {
+        "from": "Mira Okafor",
+        "text": "Hinter der großen Schleuse liegt das Archiv: Regale bis unter die Decke, und zwischen den Stockwerken laufen Rohrposten. Lorentz hat hier alles aufgeschrieben – wir müssen nur das Licht wieder anbekommen."
+      },
+      "after": {
+        "from": "Werkmeister Brandt",
+        "text": "Licht im Lesesaal. Auf den Pulten liegen noch aufgeschlagene Bücher. Als hätte jemand mitten im Satz aufgehört."
+      },
+      "description": "Verbinde beide Quellen mit ihren Senken. Eine Leitung muss über ihren Messpunkt.",
+      "hints": [
+        "Cyan nimmt die Rohrpost und läuft im Lesesaal über seinen Messpunkt. Violett braucht nur einen Schacht.",
+        "Cyan läuft im Lesesaal geradeaus nach Norden bis an den oberen Rand, dann ganz nach Westen und den linken Rand hinab über den Messpunkt in die Station in der Ecke. Im Magazin kommt er links nach Osten heraus, läuft zwei Felder, biegt nach Norden und Osten in die Senke. Violett fällt direkt unter der Quelle durch den Schacht und läuft im Magazin nach Süden in die Senke."
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "Drei Stockwerke Papier",
+      "spec": {
+        "cols": 4,
+        "rows": 4,
+        "layers": 3,
+        "colors": [
+          "A",
+          "B"
+        ],
+        "tubes": 2,
+        "valves": 1,
+        "walls": 0.04,
+        "shafts": true,
+        "minDist": 3,
+        "seed": 195
+      },
+      "floors": [
+        "Depot",
+        "Magazin",
+        "Lesesaal"
+      ],
+      "before": {
+        "from": "Werkmeister Brandt",
+        "text": "Das Archiv hat drei Stockwerke: Depot, Magazin, Lesesaal. Die Regale stehen eng – du hast wenig Platz, aber viele Wege nach oben und unten."
+      },
+      "after": {
+        "from": "Mira Okafor",
+        "text": "Alle drei Stockwerke haben Strom. In den Regalen stehen Ordner mit Jahreszahlen – die ältesten sind älter als die Stadt."
+      },
+      "description": "Verbinde beide Quellen mit ihren Senken, über drei Stockwerke.",
+      "hints": [
+        "Cyan fährt beide Rohrposten und kommt dabei durch das Ventil im Lesesaal. Violett braucht nur zwei Schächte.",
+        "Cyan geht im Magazin nach Osten, Süden und von Osten in die Station unten. Im Lesesaal kommt er oben rechts nach Westen heraus, läuft durch das Ventil und biegt nach Süden in die nächste Station. Wieder im Magazin taucht er unten links auf, geht ein Feld nach Osten und fällt durch den Schacht ins Depot, dann nach Norden und Westen in die Senke. Violett läuft im Depot nach Norden und nach Westen, steigt am linken Rand ins Magazin, ein Feld nach Norden und noch eine Etage hinauf, dann nach Süden in die Senke."
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Wasserschaden",
+      "spec": {
+        "cols": 5,
+        "rows": 4,
+        "layers": 2,
+        "colors": [
+          "A",
+          "B"
+        ],
+        "tubes": 1,
+        "walls": 0.05,
+        "shafts": true,
+        "minDist": 3,
+        "fault": "bruch",
+        "seed": 26
+      },
+      "floors": [
+        "Magazin",
+        "Lesesaal"
+      ],
+      "before": {
+        "from": "Mira Okafor",
+        "text": "Vells Bohrungen haben Wasser ins Archiv gedrückt. Eine Wand ist gerissen, das alte Netz unterbrochen. Und eine Mauer im Magazin klingt hohl, wenn man dagegen klopft."
+      },
+      "after": {
+        "from": "Werkmeister Brandt",
+        "text": "Hinter der hohlen Mauer lag ein Bauplan. Kein Plan der Stadt – ein Plan des Tals, wie es vorher war."
+      },
+      "description": "Repariere das alte Netz um den Riss herum, mit möglichst wenigen Eingriffen.",
+      "hints": [
+        "Nur Cyan ist vom Riss betroffen. Violett und die Rohrpost bleiben, wie sie sind.",
+        "Cyan kommt im Lesesaal aus dem Schacht und muss den Riss umgehen: Statt nach Westen geht er erst ein Feld nach Norden, dann nach Westen und wieder nach Norden und biegt nach Osten in die Senke. Dafür muss auch das obere Schachtende anders zeigen."
+      ],
+      "logbook": {
+        "id": "L14",
+        "x": 3,
+        "y": 3,
+        "z": 0,
+        "title": "Bauplan des Tals",
+        "from": "Dr. Lorentz",
+        "text": "Das Werk liefert, was das Tal braucht: Wasser für die Felder, Kraft für die Mühlen, Wärme im Winter. Nicht mehr. Neun Ausgänge, neun Köpfe, jeder trinkt nur seinen Teil. Wer mehr zieht, weckt sie."
+      }
+    },
+    {
+      "id": "M4",
+      "title": "Eingestürztes Regal",
+      "spec": {
+        "cols": 5,
+        "rows": 5,
+        "layers": 3,
+        "colors": [
+          "A",
+          "B"
+        ],
+        "shafts": [
+          1,
+          2
+        ],
+        "checkpoints": [
+          1,
+          1
+        ],
+        "len": [
+          5,
+          8
+        ],
+        "fault": "bruch",
+        "seed": 2,
+        "tries": 60
+      },
+      "floors": [
+        "Depot",
+        "Magazin",
+        "Lesesaal"
+      ],
+      "before": {
+        "from": "Werkmeister Brandt",
+        "text": "Ein Regal ist durch zwei Stockwerke gebrochen und hat eine Wand mitgerissen. Repariere das Netz um den Schaden herum – und lass die Messpunkte nicht aus."
+      },
+      "after": {
+        "from": "Mira Okafor",
+        "text": "Unter dem Regal lag ein Archivschrank, noch verschlossen. Brandt meint, er bekommt ihn auf. Bring ihn in die Werkstatt."
+      },
+      "description": "Repariere das alte Netz um den Riss herum, mit möglichst wenigen Eingriffen.",
+      "hints": [
+        "Nur Cyan ist vom Riss betroffen. Violett bleibt, wie es ist.",
+        "Cyan fällt aus dem Magazin durch den Schacht in die Ecke des Depots. Dort muss er den Riss umgehen: erst ein Feld nach Süden, dann die ganze Reihe nach Osten und über den Messpunkt hinab in die Senke. Dafür muss auch das untere Schachtende anders zeigen."
+      ],
+      "reward": "cabinet"
+    },
+    {
+      "id": "R14",
+      "title": "Archivschrank",
+      "spec": {
+        "cols": 5,
+        "rows": 4,
+        "layers": 1,
+        "colors": [
+          "A"
+        ],
+        "tubes": 1,
+        "checkpoints": 1,
+        "walls": 0.08,
+        "minDist": 3,
+        "seed": 15
+      },
+      "floors": [
+        "Werkbank"
+      ],
+      "before": {
+        "from": "Werkmeister Brandt",
+        "text": "Der Schrank hat ein elektrisches Schloss. Eine Rohrpost, ein Prüfpunkt. Wenn der Strom beides schafft, springt er auf."
+      },
+      "after": {
+        "from": "Werkmeister Brandt",
+        "text": "Offen. Drin liegen Messprotokolle, sauber abgeheftet. Lorentz hat jeden Tag dasselbe gemessen: wie tief die Kraft unter dem Tal atmet."
+      },
+      "description": "Werkstatt: Schick die Prüfquelle über den Messpunkt und durch die Rohrpost zur Senke.",
+      "hints": [
+        "Der Strom muss erst durch die Rohrpost und dann über den Messpunkt.",
+        "Cyan geht nach Süden und Westen in die Station unten links. Rechts kommt er nach Westen heraus, läuft über den Messpunkt, biegt nach Norden, läuft oben nach Westen, macht einen Haken nach Süden und Westen und geht von Süden in die Senke."
+      ],
+      "kind": "repair",
+      "part": "cabinet"
+    },
+    {
+      "id": "M5",
+      "title": "Karteikarten",
+      "spec": {
+        "cols": 4,
+        "rows": 4,
+        "layers": 3,
+        "colors": [
+          "A",
+          "B"
+        ],
+        "tubes": 2,
+        "valves": 1,
+        "walls": 0.04,
+        "shafts": true,
+        "minDist": 3,
+        "seed": 317
+      },
+      "floors": [
+        "Depot",
+        "Magazin",
+        "Lesesaal"
+      ],
+      "before": {
+        "from": "Mira Okafor",
+        "text": "Die Kartei verbindet jeden Ordner mit einem Ort im Tal. Wenn wir sie zum Laufen bringen, wissen wir, wofür das Werk gebaut wurde."
+      },
+      "after": {
+        "from": "Mira Okafor",
+        "text": "Die Kartei läuft. Jeder Ort, den sie nennt, liegt heute unter der Stadt: Felder, Mühlen, ein Pumpwerk. Das Werk sollte das Tal versorgen – nicht eine Stadt darüber."
+      },
+      "description": "Verbinde beide Quellen mit ihren Senken, über drei Stockwerke.",
+      "hints": [
+        "Jede Farbe nimmt eine Rohrpost. Cyan muss vorher durch das Ventil im Magazin, Violett durch einen Schacht.",
+        "Cyan läuft im Magazin die oberste Reihe nach Osten, den rechten Rand hinab, ein Feld zurück und durch das Ventil nach Norden zum Schacht. Im Lesesaal geht er nach Süden in die Station am unteren Rand und kommt im Depot oben links heraus, dann im Zickzack nach Süden in die Senke. Violett fällt gleich südlich der Quelle ins Depot, geht nach Westen in die Station in der Ecke, kommt im Lesesaal oben links heraus und läuft nach Osten und Süden in die Senke."
+      ],
+      "variants": {
+        "restart": {
+          "before": {
+            "from": "Leitrechner HL-7",
+            "text": "Die Kartei ist ein Rechenwerk wie ich. Älter. Sie antwortet nicht auf meine Anfragen – nur auf Strom."
+          }
+        }
+      }
+    },
+    {
+      "id": "M6",
+      "title": "Verstellte Quelle",
+      "spec": {
+        "cols": 5,
+        "rows": 5,
+        "layers": 3,
+        "colors": [
+          "A",
+          "B"
+        ],
+        "shafts": [
+          1,
+          2
+        ],
+        "valves": [
+          1,
+          1
+        ],
+        "len": [
+          5,
+          8
+        ],
+        "fault": "verlegt",
+        "turn": true,
+        "seed": 3,
+        "tries": 60
+      },
+      "floors": [
+        "Depot",
+        "Magazin",
+        "Lesesaal"
+      ],
+      "before": {
+        "from": "Werkmeister Brandt",
+        "text": "Vells Leute waren hier und haben eine Quelle versetzt. Als wollten sie das Archiv aus dem Netz nehmen, bevor wir es lesen."
+      },
+      "after": {
+        "from": "Mira Okafor",
+        "text": "Wieder angeschlossen. Vell hat das Archiv als „baufällig“ melden lassen. Morgen soll es versiegelt werden."
+      },
+      "description": "Schließ die umgezogene Quelle wieder an, mit möglichst wenigen Eingriffen.",
+      "hints": [
+        "Cyan ist umgezogen; sein alter Platz ist gestrichelt markiert. Violett bleibt, wie es ist.",
+        "Cyan geht von der neuen Quelle ein Feld nach Norden und biegt nach Osten auf den alten Platz. Von dort läuft das alte Netz weiter: hinauf zum Schacht, im Depot durch das Ventil nach Westen und wieder herauf zur Senke."
+      ]
+    },
+    {
+      "id": "M7",
+      "title": "Doppelte Buchführung",
+      "spec": {
+        "cols": 5,
+        "rows": 4,
+        "layers": 2,
+        "colors": [
+          "A",
+          "B"
+        ],
+        "tubes": 1,
+        "walls": 0.05,
+        "shafts": true,
+        "minDist": 3,
+        "fault": "bruch",
+        "seed": 485
+      },
+      "floors": [
+        "Magazin",
+        "Lesesaal"
+      ],
+      "before": {
+        "from": "Mira Okafor",
+        "text": "Noch ein Riss, diesmal genau unter dem Lesesaal. Die Bauleitung hat hier Messgeräte aufgestellt – keines davon zeigt etwas an."
+      },
+      "after": {
+        "from": "Werkmeister Brandt",
+        "text": "Repariert. Brandt hat eines der Messgeräte aufgeschraubt: innen kein Sensor, nur ein Schloss. Das Archiv hält – noch."
+      },
+      "description": "Repariere das alte Netz um den Riss herum, mit möglichst wenigen Eingriffen.",
+      "hints": [
+        "Nur Violett ist vom Riss betroffen. Cyan bleibt, wie es ist.",
+        "Violett kommt im Magazin aus der Station nach Süden und steigt durch den Schacht in den Lesesaal. Dort muss er unter dem Riss vorbei: ein Feld nach Westen, nach Norden zum zweiten Schacht und zurück ins Magazin, dann nach Süden in die Senke. Dafür müssen beide Schachtenden im Lesesaal anders zeigen."
+      ],
+      "logbook": {
+        "id": "L15",
+        "x": 2,
+        "y": 2,
+        "z": 0,
+        "choice": "isolate",
+        "title": "Zweiter Speicherauszug HL-7",
+        "from": "Leitrechner HL-7 (isoliert)",
+        "text": "Zweiter Auszug. Die Kartei nennt neun Ausgänge, alle ins Tal. Die Bauleitung hat einen zehnten gelegt, nach oben, in die Stadt. Er steht in keinem Plan. Ich habe ihn trotzdem gezählt."
+      }
+    },
+    {
+      "id": "M8",
+      "title": "Das Archiv",
+      "spec": {
+        "cols": 4,
+        "rows": 4,
+        "layers": 3,
+        "colors": [
+          "A",
+          "B"
+        ],
+        "tubes": 2,
+        "valves": 1,
+        "walls": 0.04,
+        "shafts": true,
+        "minDist": 3,
+        "seed": 79
+      },
+      "floors": [
+        "Depot",
+        "Magazin",
+        "Lesesaal"
+      ],
+      "before": {
+        "from": "Werkmeister Brandt",
+        "text": "Der Hauptschalter des Archivs. Drei Stockwerke, zwei Rohrposten, ein Ventil. Wenn er läuft, lesen wir Lorentz’ letzte Akte – bevor Vell das Archiv versiegelt."
+      },
+      "after": {
+        "from": "Mira Okafor",
+        "text": "Die letzte Akte ist offen. Lorentz schreibt, wie man eine Quelle kappt – und warum man es nie tun darf. Und Vell hat eben angeordnet, genau das zu tun."
+      },
+      "description": "Verbinde beide Quellen mit ihren Senken, über drei Stockwerke.",
+      "hints": [
+        "Cyan fährt die Rohrpost vom Lesesaal ins Depot und steigt dann über zwei Schächte zur Senke, durch das Ventil im Magazin. Violett nimmt die andere Rohrpost.",
+        "Cyan läuft im Lesesaal nach Norden, oben nach Westen und den linken Rand hinab in die Station in der Ecke. Im Depot kommt er oben links heraus, läuft den linken Rand hinab und steigt in der Ecke ins Magazin, dort durch das Ventil wieder ganz nach oben, ein Feld nach Osten durch den Schacht hinab und nach Osten in die Senke. Violett fällt gleich südlich der Quelle ins Magazin, geht nach Westen in die Station, kommt im Depot unten heraus und schlängelt sich nach Norden und Osten in die Senke."
+      ],
+      "variants": {
+        "restart": {
+          "before": {
+            "from": "Leitrechner HL-7",
+            "text": "Hauptschalter des Archivs. Vell hat die Versiegelung für morgen angesetzt. Ich habe den Befehl verzögert. Eine Nacht. Mehr kann ich nicht."
+          }
+        }
+      }
+    }
+  ]
+}

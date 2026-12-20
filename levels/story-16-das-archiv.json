@@ -1,0 +1,1589 @@
+{
+ "chapter": 16,
+ "act": 3,
+ "actTitle": "Alte Kanäle",
+ "actPlan": 6,
+ "title": "Das Archiv",
+ "intro": "Hinter der großen Schleuse liegt das Archiv von Dr. Lorentz: drei Stockwerke voller Akten, verbunden durch Rohrposten. Hier steht, wozu das Werk gebaut wurde. Vell will es versiegeln, bevor jemand es liest.",
+ "missions": [
+  {
+   "id": "M1",
+   "title": "Lesesaal",
+   "floors": [
+    "Magazin",
+    "Lesesaal"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Hinter der großen Schleuse liegt das Archiv: Regale bis unter die Decke, und zwischen den Stockwerken laufen Rohrposten. Lorentz hat hier alles aufgeschrieben – wir müssen nur das Licht wieder anbekommen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Licht im Lesesaal. Auf den Pulten liegen noch aufgeschlagene Bücher. Als hätte jemand mitten im Satz aufgehört."
+   },
+   "description": "Verbinde beide Quellen mit ihren Senken. Eine Leitung muss über ihren Messpunkt.",
+   "hints": [
+    "Cyan nimmt die Rohrpost und läuft im Lesesaal über seinen Messpunkt. Violett braucht nur einen Schacht.",
+    "Cyan läuft im Lesesaal geradeaus nach Norden bis an den oberen Rand, dann ganz nach Westen und den linken Rand hinab über den Messpunkt in die Station in der Ecke. Im Magazin kommt er links nach Osten heraus, läuft zwei Felder, biegt nach Norden und Osten in die Senke. Violett fällt direkt unter der Quelle durch den Schacht und läuft im Magazin nach Süden in die Senke.",
+    "Cyan: vier Felder nach Norden, drei Felder nach Westen, vier Felder nach Süden, in die Rohrpost, zwei Felder nach Osten, ein Feld nach Norden, ein Feld nach Osten in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 4,
+     "z": 1,
+     "out": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 0,
+     "z": 1,
+     "out": 2
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "entry": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 10,
+    "elbow": 4,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 1
+   },
+   "valves": [],
+   "checkpoints": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 3,
+     "z": 1
+    }
+   ],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 0,
+      "y": 4,
+      "z": 1,
+      "dir": 0
+     },
+     "b": {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "dir": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "M2",
+   "title": "Drei Stockwerke Papier",
+   "floors": [
+    "Depot",
+    "Magazin",
+    "Lesesaal"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Archiv hat drei Stockwerke: Depot, Magazin, Lesesaal. Die Regale stehen eng – du hast wenig Platz, aber viele Wege nach oben und unten."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Alle drei Stockwerke haben Strom. In den Regalen stehen Ordner mit Jahreszahlen – die ältesten sind älter als die Stadt."
+   },
+   "description": "Verbinde beide Quellen mit ihren Senken, über drei Stockwerke.",
+   "hints": [
+    "Cyan fährt beide Rohrposten und kommt dabei durch das Ventil im Lesesaal. Violett braucht nur zwei Schächte.",
+    "Cyan geht im Magazin nach Osten, Süden und von Osten in die Station unten. Im Lesesaal kommt er oben rechts nach Westen heraus, läuft durch das Ventil und biegt nach Süden in die nächste Station. Wieder im Magazin taucht er unten links auf, geht ein Feld nach Osten und fällt durch den Schacht ins Depot, dann nach Norden und Westen in die Senke. Violett läuft im Depot nach Norden und nach Westen, steigt am linken Rand ins Magazin, ein Feld nach Norden und noch eine Etage hinauf, dann nach Süden in die Senke.",
+    "Cyan: ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Westen, in die zweite Rohrpost, zwei Felder nach Westen, ein Feld nach Süden, in die erste Rohrpost, ein Feld nach Osten, durch den Schacht eine Etage hinab, ein Feld nach Norden, ein Feld nach Westen in die Senke."
+   ],
+   "cols": 4,
+   "rows": 4,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 2,
+     "z": 1,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "out": 0
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "entry": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 1,
+     "z": 2,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 1,
+    "elbow": 5,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 3
+   },
+   "valves": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 0,
+     "z": 2,
+     "dir": 3
+    }
+   ],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 0,
+      "y": 3,
+      "z": 1,
+      "dir": 1
+     },
+     "b": {
+      "x": 1,
+      "y": 1,
+      "z": 2,
+      "dir": 0
+     }
+    },
+    {
+     "id": "R2",
+     "a": {
+      "x": 2,
+      "y": 3,
+      "z": 1,
+      "dir": 1
+     },
+     "b": {
+      "x": 3,
+      "y": 0,
+      "z": 2,
+      "dir": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "M3",
+   "title": "Wasserschaden",
+   "floors": [
+    "Magazin",
+    "Lesesaal"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Vells Bohrungen haben Wasser ins Archiv gedrückt. Eine Wand ist gerissen, das alte Netz unterbrochen. Und eine Mauer im Magazin klingt hohl, wenn man dagegen klopft."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Hinter der hohlen Mauer lag ein Bauplan. Kein Plan der Stadt – ein Plan des Tals, wie es vorher war."
+   },
+   "description": "Repariere das alte Netz um den Riss herum, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Nur Cyan ist vom Riss betroffen. Violett und die Rohrpost bleiben, wie sie sind.",
+    "Cyan kommt im Lesesaal aus dem Schacht und muss den Riss umgehen: Statt nach Westen geht er erst ein Feld nach Norden, dann nach Westen und wieder nach Norden und biegt nach Osten in die Senke. Dafür muss auch das obere Schachtende anders zeigen.",
+    "Cyan nach der Reparatur: zwei Felder nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Norden, ein Feld nach Westen, ein Feld nach Norden, ein Feld nach Osten in die Senke."
+   ],
+   "logbook": {
+    "id": "L14",
+    "x": 3,
+    "y": 3,
+    "z": 0,
+    "title": "Bauplan des Tals",
+    "from": "Dr. Lorentz",
+    "text": "Das Werk liefert, was das Tal braucht: Wasser für die Felder, Kraft für die Mühlen, Wärme im Winter. Nicht mehr. Neun Ausgänge, neun Köpfe, jeder trinkt nur seinen Teil. Wer mehr zieht, weckt sie."
+   },
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "out": 0
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 1,
+     "z": 1,
+     "entry": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 0,
+     "z": 1,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "crack": true
+    }
+   ],
+   "inventory": {
+    "straight": 2,
+    "elbow": 6,
+    "shaft": 1
+   },
+   "prebuilt": [
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 2,
+      "y": 3,
+      "z": 1
+     }
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 2,
+      "y": 3,
+      "z": 0
+     }
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    }
+   ],
+   "fault": {
+    "type": "bruch",
+    "minChanges": 3
+   },
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "dir": 1
+     },
+     "b": {
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "dir": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "M4",
+   "title": "Eingestürztes Regal",
+   "floors": [
+    "Depot",
+    "Magazin",
+    "Lesesaal"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Ein Regal ist durch zwei Stockwerke gebrochen und hat eine Wand mitgerissen. Repariere das Netz um den Schaden herum – und lass die Messpunkte nicht aus."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Unter dem Regal lag ein Archivschrank, noch verschlossen. Brandt meint, er bekommt ihn auf. Bring ihn in die Werkstatt."
+   },
+   "description": "Repariere das alte Netz um den Riss herum, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Nur Cyan ist vom Riss betroffen. Violett bleibt, wie es ist.",
+    "Cyan fällt aus dem Magazin durch den Schacht in die Ecke des Depots. Dort muss er den Riss umgehen: erst ein Feld nach Süden, dann die ganze Reihe nach Osten und über den Messpunkt hinab in die Senke. Dafür muss auch das untere Schachtende anders zeigen.",
+    "Cyan nach der Reparatur: ein Feld nach Westen, durch den Schacht eine Etage hinab, ein Feld nach Süden, vier Felder nach Osten, zwei Felder nach Süden in die Senke."
+   ],
+   "reward": "cabinet",
+   "cols": 5,
+   "rows": 5,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 0,
+     "z": 1,
+     "out": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 1,
+     "z": 2,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 2,
+     "z": 1,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "crack": true
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 2
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 2
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 6,
+    "shaft": 2
+   },
+   "prebuilt": [
+    {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 0,
+      "y": 0,
+      "z": 1
+     }
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 2,
+      "y": 1,
+      "z": 2
+     }
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 2,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 2,
+      "y": 1,
+      "z": 1
+     }
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    }
+   ],
+   "fault": {
+    "type": "bruch",
+    "minChanges": 3
+   },
+   "checkpoints": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 3,
+     "z": 1,
+     "color": "#b28aff"
+    }
+   ]
+  },
+  {
+   "id": "R14",
+   "title": "Archivschrank",
+   "floors": [
+    "Werkbank"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Schrank hat ein elektrisches Schloss. Eine Rohrpost, ein Prüfpunkt. Wenn der Strom beides schafft, springt er auf."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Offen. Drin liegen Messprotokolle, sauber abgeheftet. Lorentz hat jeden Tag dasselbe gemessen: wie tief die Kraft unter dem Tal atmet."
+   },
+   "description": "Werkstatt: Schick die Prüfquelle über den Messpunkt und durch die Rohrpost zur Senke.",
+   "hints": [
+    "Der Strom muss erst durch die Rohrpost und dann über den Messpunkt.",
+    "Cyan geht nach Süden und Westen in die Station unten links. Rechts kommt er nach Westen heraus, läuft über den Messpunkt, biegt nach Norden, läuft oben nach Westen, macht einen Haken nach Süden und Westen und geht von Süden in die Senke.",
+    "Cyan: ein Feld nach Süden, ein Feld nach Westen, in die Rohrpost, ein Feld nach Westen, ein Feld nach Norden, zwei Felder nach Westen, ein Feld nach Süden, ein Feld nach Westen, ein Feld nach Norden in die Senke."
+   ],
+   "kind": "repair",
+   "part": "cabinet",
+   "cols": 5,
+   "rows": 4,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "out": 2
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "entry": 2
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 1,
+    "elbow": 6,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "checkpoints": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 4,
+      "y": 1,
+      "z": 0,
+      "dir": 3
+     },
+     "b": {
+      "x": 0,
+      "y": 3,
+      "z": 0,
+      "dir": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "M5",
+   "title": "Karteikarten",
+   "floors": [
+    "Depot",
+    "Magazin",
+    "Lesesaal"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Die Kartei verbindet jeden Ordner mit einem Ort im Tal. Wenn wir sie zum Laufen bringen, wissen wir, wofür das Werk gebaut wurde."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Die Kartei läuft. Jeder Ort, den sie nennt, liegt heute unter der Stadt: Felder, Mühlen, ein Pumpwerk. Das Werk sollte das Tal versorgen – nicht eine Stadt darüber."
+   },
+   "description": "Verbinde beide Quellen mit ihren Senken, über drei Stockwerke.",
+   "hints": [
+    "Jede Farbe nimmt eine Rohrpost. Cyan muss vorher durch das Ventil im Magazin, Violett durch einen Schacht.",
+    "Cyan läuft im Magazin die oberste Reihe nach Osten, den rechten Rand hinab, ein Feld zurück und durch das Ventil nach Norden zum Schacht. Im Lesesaal geht er nach Süden in die Station am unteren Rand und kommt im Depot oben links heraus, dann im Zickzack nach Süden in die Senke. Violett fällt gleich südlich der Quelle ins Depot, geht nach Westen in die Station in der Ecke, kommt im Lesesaal oben links heraus und läuft nach Osten und Süden in die Senke.",
+    "Cyan: drei Felder nach Osten, drei Felder nach Süden, ein Feld nach Westen, zwei Felder nach Norden, durch den Schacht eine Etage hinauf, zwei Felder nach Süden, in die erste Rohrpost, ein Feld nach Süden, ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Westen in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Die Kartei ist ein Rechenwerk wie ich. Älter. Sie antwortet nicht auf meine Anfragen – nur auf Strom."
+     }
+    }
+   },
+   "cols": 4,
+   "rows": 4,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "out": 2
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "entry": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 2,
+     "z": 2,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 2
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 2
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 7,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 2
+   },
+   "valves": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 2,
+     "z": 1,
+     "dir": 0
+    }
+   ],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "dir": 2
+     },
+     "b": {
+      "x": 2,
+      "y": 3,
+      "z": 2,
+      "dir": 0
+     }
+    },
+    {
+     "id": "R2",
+     "a": {
+      "x": 0,
+      "y": 0,
+      "z": 2,
+      "dir": 1
+     },
+     "b": {
+      "x": 0,
+      "y": 3,
+      "z": 0,
+      "dir": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "M6",
+   "title": "Verstellte Quelle",
+   "floors": [
+    "Depot",
+    "Magazin",
+    "Lesesaal"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Vells Leute waren hier und haben eine Quelle versetzt. Als wollten sie das Archiv aus dem Netz nehmen, bevor wir es lesen."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Wieder angeschlossen. Vell hat das Archiv als „baufällig“ melden lassen. Morgen soll es versiegelt werden."
+   },
+   "description": "Schließ die umgezogene Quelle wieder an, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Cyan ist umgezogen; sein alter Platz ist gestrichelt markiert. Violett bleibt, wie es ist.",
+    "Cyan geht von der neuen Quelle ein Feld nach Norden und biegt nach Osten auf den alten Platz. Von dort läuft das alte Netz weiter: hinauf zum Schacht, im Depot durch das Ventil nach Westen und wieder herauf zur Senke.",
+    "Cyan nach der Reparatur: ein Feld nach Norden, ein Feld nach Osten, ein Feld nach Norden, durch den Schacht eine Etage hinab, drei Felder nach Westen, durch den Schacht eine Etage hinauf, ein Feld nach Süden, ein Feld nach Osten in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "out": 0,
+     "color": "#19e5ff",
+     "isMoved": true,
+     "from": {
+      "x": 4,
+      "y": 1,
+      "z": 1
+     }
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 3,
+     "z": 2,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 1,
+     "z": 1,
+     "entry": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 2,
+     "z": 2,
+     "entry": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 2,
+    "elbow": 5,
+    "shaft": 4
+   },
+   "prebuilt": [
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 1,
+      "y": 0,
+      "z": 1
+     }
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 1,
+      "y": 0,
+      "z": 0
+     }
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 4,
+      "y": 0,
+      "z": 0
+     }
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 0,
+      "y": 4,
+      "z": 2
+     }
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 1,
+      "y": 4,
+      "z": 2
+     }
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 4,
+      "y": 0,
+      "z": 1
+     }
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 2,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 2,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "z": 2,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 0,
+      "y": 4,
+      "z": 1
+     }
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "z": 2,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 1,
+      "y": 4,
+      "z": 1
+     }
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 2,
+     "type": "elbow",
+     "rotation": 3
+    }
+   ],
+   "fault": {
+    "type": "verlegt",
+    "minChanges": 2
+   },
+   "valves": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "dir": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 4,
+     "z": 2,
+     "dir": 1,
+     "color": "#b28aff"
+    }
+   ]
+  },
+  {
+   "id": "M7",
+   "title": "Doppelte Buchführung",
+   "floors": [
+    "Magazin",
+    "Lesesaal"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Noch ein Riss, diesmal genau unter dem Lesesaal. Die Bauleitung hat hier Messgeräte aufgestellt – keines davon zeigt etwas an."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Repariert. Brandt hat eines der Messgeräte aufgeschraubt: innen kein Sensor, nur ein Schloss. Das Archiv hält – noch."
+   },
+   "description": "Repariere das alte Netz um den Riss herum, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Nur Violett ist vom Riss betroffen. Cyan bleibt, wie es ist.",
+    "Violett kommt im Magazin aus der Station nach Süden und steigt durch den Schacht in den Lesesaal. Dort muss er unter dem Riss vorbei: ein Feld nach Westen, nach Norden zum zweiten Schacht und zurück ins Magazin, dann nach Süden in die Senke. Dafür müssen beide Schachtenden im Lesesaal anders zeigen.",
+    "Violett nach der Reparatur: ein Feld nach Westen, ein Feld nach Süden, ein Feld nach Westen, in die Rohrpost, ein Feld nach Süden, durch den Schacht eine Etage hinauf, ein Feld nach Westen, ein Feld nach Norden, durch den Schacht eine Etage hinab, ein Feld nach Süden in die Senke."
+   ],
+   "logbook": {
+    "id": "L15",
+    "x": 2,
+    "y": 2,
+    "z": 0,
+    "choice": "isolate",
+    "title": "Zweiter Speicherauszug HL-7",
+    "from": "Leitrechner HL-7 (isoliert)",
+    "text": "Zweiter Auszug. Die Kartei nennt neun Ausgänge, alle ins Tal. Die Bauleitung hat einen zehnten gelegt, nach oben, in die Stadt. Er steht in keinem Plan. Ich habe ihn trotzdem gezählt."
+   },
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 2,
+     "z": 1,
+     "out": 3
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 0,
+     "z": 1,
+     "entry": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "crack": true
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 5,
+    "shaft": 3
+   },
+   "prebuilt": [
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 0,
+      "y": 2,
+      "z": 1
+     }
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 1,
+      "y": 3,
+      "z": 1
+     }
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 1,
+      "y": 0,
+      "z": 1
+     }
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 1,
+      "y": 0,
+      "z": 0
+     }
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 0,
+      "y": 2,
+      "z": 0
+     }
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 1,
+      "y": 3,
+      "z": 0
+     }
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    }
+   ],
+   "fault": {
+    "type": "bruch",
+    "minChanges": 3
+   },
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 1,
+      "y": 2,
+      "z": 0,
+      "dir": 2
+     },
+     "b": {
+      "x": 2,
+      "y": 3,
+      "z": 1,
+      "dir": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "M8",
+   "title": "Das Archiv",
+   "floors": [
+    "Depot",
+    "Magazin",
+    "Lesesaal"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Hauptschalter des Archivs. Drei Stockwerke, zwei Rohrposten, ein Ventil. Wenn er läuft, lesen wir Lorentz’ letzte Akte – bevor Vell das Archiv versiegelt."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Die letzte Akte ist offen. Lorentz schreibt, wie man eine Quelle kappt – und warum man es nie tun darf. Und Vell hat eben angeordnet, genau das zu tun."
+   },
+   "description": "Verbinde beide Quellen mit ihren Senken, über drei Stockwerke.",
+   "hints": [
+    "Cyan fährt die Rohrpost vom Lesesaal ins Depot und steigt dann über zwei Schächte zur Senke, durch das Ventil im Magazin. Violett nimmt die andere Rohrpost.",
+    "Cyan läuft im Lesesaal nach Norden, oben nach Westen und den linken Rand hinab in die Station in der Ecke. Im Depot kommt er oben links heraus, läuft den linken Rand hinab und steigt in der Ecke ins Magazin, dort durch das Ventil wieder ganz nach oben, ein Feld nach Osten durch den Schacht hinab und nach Osten in die Senke. Violett fällt gleich südlich der Quelle ins Magazin, geht nach Westen in die Station, kommt im Depot unten heraus und schlängelt sich nach Norden und Osten in die Senke.",
+    "Cyan: drei Felder nach Norden, zwei Felder nach Westen, drei Felder nach Süden, in die erste Rohrpost, drei Felder nach Süden, durch den Schacht eine Etage hinauf, drei Felder nach Norden, ein Feld nach Osten, durch den Schacht eine Etage hinab, ein Feld nach Osten in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Hauptschalter des Archivs. Vell hat die Versiegelung für morgen angesetzt. Ich habe den Befehl verzögert. Eine Nacht. Mehr kann ich nicht."
+     }
+    }
+   },
+   "cols": 4,
+   "rows": 4,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 3,
+     "z": 2,
+     "out": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 0,
+     "z": 2,
+     "out": 2
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "entry": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 1,
+     "z": 2
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 2
+    }
+   ],
+   "inventory": {
+    "straight": 8,
+    "elbow": 8,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 3
+   },
+   "valves": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "dir": 0
+    }
+   ],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 0,
+      "y": 3,
+      "z": 2,
+      "dir": 0
+     },
+     "b": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "dir": 2
+     }
+    },
+    {
+     "id": "R2",
+     "a": {
+      "x": 2,
+      "y": 1,
+      "z": 1,
+      "dir": 1
+     },
+     "b": {
+      "x": 2,
+      "y": 3,
+      "z": 0,
+      "dir": 3
+     }
+    }
+   ]
+  }
+ ]
+}
