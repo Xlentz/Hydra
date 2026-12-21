@@ -456,7 +456,7 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
 @keyframes newTarget{0%,100%{box-shadow:0 0 6px color-mix(in srgb,var(--endpoint),transparent 70%)}50%{box-shadow:0 0 18px var(--endpoint),inset 0 0 10px color-mix(in srgb,var(--endpoint),transparent 60%)}}
 .reduce-motion .cell.new-target{animation:none;box-shadow:0 0 14px var(--endpoint)}
 /* Früherer Ort einer umgezogenen Quelle (V2.44.0) */
-.cell.old-source{border:2px dashed var(--endpoint)}
+.cell.old-source,.gs .board .cell.old-source{border:2px dashed var(--endpoint)} /* V2.54.0: im Spielbildschirm überschrieb .gs .board .cell den Rand */
 .old-source-mark{font-weight:700;font-size:13px;line-height:1;color:var(--endpoint);opacity:.55}
 .gs-chip.fault-chip{--pair:#ffd57a;gap:4px;font-variant-numeric:tabular-nums}
 .gs-chip.fault-chip svg{width:14px;height:14px;color:#ffd57a;flex:0 0 auto}

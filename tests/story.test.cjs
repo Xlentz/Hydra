@@ -74,3 +74,9 @@ assert.ok(E.simulateLayers(g1.level, toPlacements(g1.level, g1.solution, E.ports
   assert.ok(logs.length >= 4, 'Logbuch: mindestens vier Einträge in Akt I');
   assert.strictEqual(dec.length, 1, 'genau eine Entscheidung'); assert.strictEqual(dec[0].decision.options.length, 2, 'Entscheidung: zwei Möglichkeiten'); }
 console.log(`PASS V2.36.0: Story – ${files.length} Kapitel, ${missions} Missionen (je genau eine Lösung) und ${repairs} Werkstatt-Reparaturen; Generator für Ebenen-Level geprüft.`);
+{ // V2.54.0: kein Brett doppelt (Kapitel 16 M6 hatte dasselbe Brett wie Kapitel 12 Z3, Spec und Seed waren gleich)
+  const seen = new Map();
+  for (const f of files) for (const m of JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'levels', f), 'utf8')).missions) {
+    const k = JSON.stringify([m.cols, m.rows, m.layers, m.sources, m.targets, m.walls, m.tubes || null]);
+    assert.ok(!seen.has(k), `${f} ${m.id}: gleiches Brett wie ${seen.get(k)}`); seen.set(k, `${f} ${m.id}`); }
+  console.log(`PASS V2.54.0: alle ${seen.size} Story-Bretter verschieden.`); }

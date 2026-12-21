@@ -952,240 +952,250 @@
    },
    "description": "Schließ die umgezogene Quelle wieder an, mit möglichst wenigen Eingriffen.",
    "hints": [
-    "Cyan ist umgezogen; sein alter Platz ist gestrichelt markiert. Violett bleibt, wie es ist.",
-    "Cyan geht von der neuen Quelle ein Feld nach Norden und biegt nach Osten auf den alten Platz. Von dort läuft das alte Netz weiter: hinauf zum Schacht, im Depot durch das Ventil nach Westen und wieder herauf zur Senke.",
-    "Cyan nach der Reparatur: ein Feld nach Norden, ein Feld nach Osten, ein Feld nach Norden, durch den Schacht eine Etage hinab, drei Felder nach Westen, durch den Schacht eine Etage hinauf, ein Feld nach Süden, ein Feld nach Osten in die Senke."
+    "Cyan ist umgezogen, im Lesesaal zwei Felder nach Süden; sein alter Platz ist gestrichelt markiert. Violett und die Rohrpost bleiben, wie sie sind.",
+    "Cyan geht von der neuen Quelle geradeaus nach Norden bis auf den alten Platz und biegt dort nach Osten ins alte Netz: durch den Schacht hinab ins Magazin, mit der Rohrpost ins Depot und am Rand entlang in die Senke.",
+    "Cyan nach der Reparatur: zwei Felder nach Norden, zwei Felder nach Osten, ein Feld nach Süden, durch den Schacht eine Etage hinab, ein Feld nach Süden, in die Rohrpost, ein Feld nach Norden, drei Felder nach Westen, drei Felder nach Süden, ein Feld nach Osten in die Senke."
    ],
-   "cols": 5,
-   "rows": 5,
+   "cols": 4,
+   "rows": 4,
    "layers": 3,
    "sources": [
     {
      "id": "A",
-     "x": 3,
-     "y": 2,
-     "z": 1,
-     "out": 0,
      "color": "#19e5ff",
+     "x": 1,
+     "y": 3,
+     "z": 2,
+     "out": 0,
      "isMoved": true,
      "from": {
-      "x": 4,
+      "x": 1,
       "y": 1,
-      "z": 1
+      "z": 2
      }
     },
     {
      "id": "B",
+     "color": "#b28aff",
      "x": 1,
-     "y": 3,
-     "z": 2,
-     "out": 3,
-     "color": "#b28aff"
+     "y": 1,
+     "z": 1,
+     "out": 3
     }
    ],
    "targets": [
     {
      "id": "A",
-     "x": 2,
-     "y": 1,
-     "z": 1,
-     "entry": 3,
-     "color": "#19e5ff"
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "entry": 3
     },
     {
      "id": "B",
-     "x": 3,
+     "color": "#b28aff",
+     "x": 0,
      "y": 2,
-     "z": 2,
-     "entry": 2,
-     "color": "#b28aff"
+     "z": 1,
+     "entry": 2
     }
    ],
    "walls": [
     {
-     "x": 3,
-     "y": 3,
-     "z": 1
-    },
-    {
-     "x": 4,
-     "y": 1,
-     "z": 0
-    },
-    {
-     "x": 2,
+     "x": 1,
      "y": 0,
+     "z": 2
+    },
+    {
+     "x": 3,
+     "y": 1,
      "z": 1
     },
     {
      "x": 0,
-     "y": 3,
+     "y": 0,
      "z": 1
     },
     {
-     "x": 1,
-     "y": 1,
-     "z": 0
-    }
-   ],
-   "inventory": {
-    "straight": 2,
-    "elbow": 5,
-    "shaft": 4
-   },
-   "prebuilt": [
-    {
-     "x": 1,
-     "y": 0,
-     "z": 0,
-     "type": "shaft",
-     "rotation": 0,
-     "link": {
-      "x": 1,
-      "y": 0,
-      "z": 1
-     }
-    },
-    {
-     "x": 1,
-     "y": 0,
-     "z": 1,
-     "type": "shaft",
-     "rotation": 1,
-     "link": {
-      "x": 1,
-      "y": 0,
-      "z": 0
-     }
-    },
-    {
-     "x": 4,
-     "y": 0,
-     "z": 1,
-     "type": "shaft",
-     "rotation": 1,
-     "link": {
-      "x": 4,
-      "y": 0,
-      "z": 0
-     }
+     "x": 2,
+     "y": 2,
+     "z": 2
     },
     {
      "x": 2,
+     "y": 2,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 7,
+    "elbow": 5,
+    "shaft": 3
+   },
+   "prebuilt": [
+    {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 1,
      "y": 0,
      "z": 0,
      "type": "straight",
      "rotation": 0
     },
     {
-     "x": 1,
-     "y": 1,
-     "z": 1,
-     "type": "elbow",
-     "rotation": 0
-    },
-    {
      "x": 0,
-     "y": 4,
+     "y": 1,
      "z": 1,
      "type": "shaft",
      "rotation": 0,
      "link": {
       "x": 0,
-      "y": 4,
+      "y": 1,
       "z": 2
      }
     },
     {
-     "x": 1,
-     "y": 4,
+     "x": 3,
+     "y": 2,
      "z": 1,
      "type": "shaft",
-     "rotation": 2,
+     "rotation": 1,
      "link": {
-      "x": 1,
-      "y": 4,
+      "x": 3,
+      "y": 2,
       "z": 2
      }
     },
     {
-     "x": 4,
+     "x": 0,
+     "y": 3,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 0,
+      "y": 3,
+      "z": 2
+     }
+    },
+    {
+     "x": 2,
      "y": 0,
      "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 2,
      "type": "shaft",
-     "rotation": 2,
+     "rotation": 1,
      "link": {
-      "x": 4,
-      "y": 0,
+      "x": 0,
+      "y": 1,
+      "z": 1
+     }
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 2,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 2,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 2,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 2,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 3,
+      "y": 2,
       "z": 1
      }
     },
     {
      "x": 0,
      "y": 3,
-     "z": 2,
-     "type": "elbow",
-     "rotation": 1
-    },
-    {
-     "x": 3,
-     "y": 3,
-     "z": 2,
-     "type": "straight",
-     "rotation": 1
-    },
-    {
-     "x": 0,
-     "y": 4,
      "z": 2,
      "type": "shaft",
      "rotation": 3,
      "link": {
       "x": 0,
-      "y": 4,
+      "y": 3,
       "z": 1
      }
     },
     {
-     "x": 1,
-     "y": 4,
-     "z": 2,
-     "type": "shaft",
-     "rotation": 0,
-     "link": {
-      "x": 1,
-      "y": 4,
-      "z": 1
-     }
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
     },
     {
-     "x": 3,
-     "y": 4,
-     "z": 2,
-     "type": "elbow",
-     "rotation": 3
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
     }
    ],
    "fault": {
     "type": "verlegt",
     "minChanges": 2
    },
-   "valves": [
+   "tubes": [
     {
-     "id": "A",
-     "x": 3,
-     "y": 0,
-     "z": 0,
-     "dir": 3,
-     "color": "#19e5ff"
-    },
-    {
-     "id": "B",
-     "x": 2,
-     "y": 4,
-     "z": 2,
-     "dir": 1,
-     "color": "#b28aff"
+     "id": "R1",
+     "a": {
+      "x": 3,
+      "y": 1,
+      "z": 0,
+      "dir": 0
+     },
+     "b": {
+      "x": 3,
+      "y": 3,
+      "z": 1,
+      "dir": 0
+     }
     }
    ]
   },

@@ -9,12 +9,16 @@
 //        verlegt  – (seit V2.44.0, „Wandernde Quellen“) eine Quelle ist umgezogen; in L1 stand sie auf einem nahen freien
 //                   Feld (höchstens zwei Schritte entfernt, gleiche Etage, gleiche Richtung; mit spec.turn auch gedreht).
 //                   Der alte Ort bleibt frei.
+//        gekappt  – (seit V2.54.0, Finale Akt III) eine Quelle wurde gekappt, zwei neue sind aufgebrochen: L2 hat die Quellen
+//                   spec.cut[0] und spec.cut[1] (z. B. "A" und "C") mit je einer Senke; in L1 stand dort, wo heute nichts ist,
+//                   eine einzige Quelle der Farbe cut[0], die beide Senken versorgte (die Senke von cut[1] trug damals cut[0]).
+//                   Der alte Ort liegt höchstens drei Schritte von beiden neuen Quellen entfernt, auf der Etage einer von ihnen.
 //   3. Unter den Lösungen von L1 wird das alte Netz N1 gewählt, das S2 am nächsten liegt (aber mindestens 2 Eingriffe
 //      braucht). Startbrett = N1 ohne das Teil an der Bruchstelle.
 //   4. Inventar T je Bauteil = max(Startbrett, S2); mit T muss L2 weiterhin genau eine Lösung haben.
 //   5. Kleinste Zahl an Eingriffen (Felder, die sich gegenüber dem Start ändern; liegen gebliebene Teile sind erlaubt,
 //      solange das Inventar reicht) wird berechnet und als Ziel gespeichert.
-// Aufruf: node tools/faultgen.cjs '<spec>' [von bis]   spec = layergen-Spec plus fault:"bruch"|"abnehmer"|"doppelt"|"verlegt"
+// Aufruf: node tools/faultgen.cjs '<spec>' [von bis]   spec = layergen-Spec plus fault:"bruch"|"abnehmer"|"doppelt"|"verlegt"|"gekappt" (mit cut:["A","C"])
 const { generate } = require('./layergen.cjs');
 const { gen: tubeGen } = require('./tubegen.cjs'); // V2.51.0: Störfälle mit Rohrpost (spec.tubes > 0, Kapitel 15)
 const { solve, toPlacements } = require('./layersolve.cjs');
@@ -67,6 +71,20 @@ function makeFault(spec) {
         variants.push({ s, o, L1: { ...L2, sources: L2.sources.map(q => q === s ? o : q), inventory: Tbig } }); }
     }
   }
+  else if (spec.fault === 'gekappt') {
+    const [ida, idc] = spec.cut, sa = L2.sources.find(q => q.id === ida), sc = L2.sources.find(q => q.id === idc);
+    if (!sa || !sc || L2.targets.filter(t => t.id === idc).length !== 1) return null;
+    const busy = new Set([...L2.walls, ...L2.sources, ...L2.targets, ...(L2.valves || []), ...(L2.checkpoints || []), ...(L2.tubes || []).flatMap(t => [t.a, t.b])].map(idx));
+    const md = (o, q) => Math.abs(o.x - q.x) + Math.abs(o.y - q.y) + (o.z === q.z ? 0 : 9);
+    const old = L2.targets.find(t => t.id === idc), retag = { ...old, id: ida, color: sa.color };
+    for (const z of new Set([sa.z, sc.z])) for (let y = 0; y < L2.rows; y++) for (let x = 0; x < L2.cols; x++) {
+      const c = { x, y, z }; if (busy.has(idx(c)) || md(c, sa) > 3 || md(c, sc) > 3) continue;
+      for (let out = 0; out < 4; out++) { const nx = x + [0, 1, 0, -1][out], ny = y + [-1, 0, 1, 0][out];
+        if (nx < 0 || ny < 0 || nx >= L2.cols || ny >= L2.rows || busy.has(idx({ x: nx, y: ny, z }))) continue; const o = { ...sa, x, y, z, out };
+        variants.push({ cut: o, L1: { ...L2, sources: [o, ...L2.sources.filter(q => q !== sa && q !== sc)], targets: L2.targets.map(t => t === old ? retag : t),
+          inventory: { ...Tbig, splitter: L2.inventory.splitter + 1 } } }); }
+    }
+  }
   let best = null;
   for (const v of variants) {
     const s1 = solve(v.L1, 400);
@@ -75,6 +93,7 @@ function makeFault(spec) {
       if (v.w) { const k = idx(v.w); const p = N1.get(k); if (!p || p.type === 'shaft') continue; }
       if (v.t && N1.has(idx(v.t))) continue; // V2.43.0: die neue Senke darf nicht auf dem alten Netz liegen
       if (v.s && N1.has(idx(v.s))) continue; // verlegt: der neue Quellort darf nicht auf dem alten Netz liegen
+      if (v.cut && L2.sources.some(q => N1.has(idx(q)))) continue; // gekappt: die neuen Quellen dürfen nicht auf dem alten Netz liegen
       const start = new Map(N1); if (v.w) start.delete(idx(v.w));
       if (E.simulateLayers(L2, start).ok) continue; // Start darf nicht schon eine Lösung sein
       const d = diff(start, S2);
@@ -89,7 +108,8 @@ function makeFault(spec) {
   if (check.count !== 1) return null;
   const pos = k => { const z = Math.floor(k / N), r0 = k % N; return { x: r0 % L2.cols, y: Math.floor(r0 / L2.cols), z }; };
   const prebuilt = [...best.start].map(([k, p]) => ({ ...pos(k), type: p.type, rotation: p.rotation, ...(p.type === 'shaft' ? { link: pos(p.link) } : {}) }));
-  const level = { cols: L2.cols, rows: L2.rows, layers: L2.layers, sources: L2.sources.map(q => best.v.s === q ? { ...q, isMoved: true, from: { x: best.v.o.x, y: best.v.o.y, z: best.v.o.z } } : q), targets: L2.targets.map(t => best.v.t === t ? { ...t, isNew: true } : t),
+  const level = { cols: L2.cols, rows: L2.rows, layers: L2.layers, sources: L2.sources.map(q => best.v.s === q ? { ...q, isMoved: true, from: { x: best.v.o.x, y: best.v.o.y, z: best.v.o.z } }
+      : best.v.cut && spec.cut.includes(q.id) ? { ...q, isMoved: true, from: { x: best.v.cut.x, y: best.v.cut.y, z: best.v.cut.z } } : q), targets: L2.targets.map(t => best.v.t === t ? { ...t, isNew: true } : t),
     walls: L2.walls.map(w => best.v.w === w ? { ...w, crack: true } : w), ...(L2.valves && L2.valves.length ? { valves: L2.valves } : {}), ...(L2.checkpoints && L2.checkpoints.length ? { checkpoints: L2.checkpoints } : {}),
     ...(L2.tubes && L2.tubes.length ? { tubes: L2.tubes } : {}), inventory: Object.fromEntries(TYPES.filter(t => best.T[t] > 0).map(t => [t, best.T[t]])), prebuilt,
     fault: { type: spec.fault, minChanges: best.m } };

@@ -255,29 +255,20 @@
       "id": "M6",
       "title": "Verstellte Quelle",
       "spec": {
-        "cols": 5,
-        "rows": 5,
+        "cols": 4,
+        "rows": 4,
         "layers": 3,
         "colors": [
           "A",
           "B"
         ],
-        "shafts": [
-          1,
-          2
-        ],
-        "valves": [
-          1,
-          1
-        ],
-        "len": [
-          5,
-          8
-        ],
+        "tubes": 1,
+        "walls": 0.04,
+        "shafts": true,
+        "minDist": 3,
         "fault": "verlegt",
         "turn": true,
-        "seed": 3,
-        "tries": 60
+        "seed": 16
       },
       "floors": [
         "Depot",
@@ -294,8 +285,8 @@
       },
       "description": "Schließ die umgezogene Quelle wieder an, mit möglichst wenigen Eingriffen.",
       "hints": [
-        "Cyan ist umgezogen; sein alter Platz ist gestrichelt markiert. Violett bleibt, wie es ist.",
-        "Cyan geht von der neuen Quelle ein Feld nach Norden und biegt nach Osten auf den alten Platz. Von dort läuft das alte Netz weiter: hinauf zum Schacht, im Depot durch das Ventil nach Westen und wieder herauf zur Senke."
+        "Cyan ist umgezogen, im Lesesaal zwei Felder nach Süden; sein alter Platz ist gestrichelt markiert. Violett und die Rohrpost bleiben, wie sie sind.",
+        "Cyan geht von der neuen Quelle geradeaus nach Norden bis auf den alten Platz und biegt dort nach Osten ins alte Netz: durch den Schacht hinab ins Magazin, mit der Rohrpost ins Depot und am Rand entlang in die Senke."
       ]
     },
     {

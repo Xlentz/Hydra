@@ -1,0 +1,267 @@
+{
+  "chapter": 18,
+  "act": 3,
+  "actTitle": "Alte Kanäle",
+  "actPlan": 6,
+  "title": "Gekappt",
+  "intro": "Vell lässt den Hauptschieber von oben schließen. Fällt er, ist die Quelle unter dem Archiv gekappt – und Lorentz hat aufgeschrieben, was dann geschieht. Halt das Netz, so lange es geht. Das Finale von Akt III.",
+  "outro": "Die Quelle ist gekappt, und zwei neue sind aufgebrochen, genau wie Lorentz es beschrieben hat. Unter dem Torhaus hebt sich der zweite Kopf. Und oben wächst die Stadt weiter – jeder neue Turm zieht Kraft aus der Tiefe.",
+  "missions": [
+    {
+      "id": "E1",
+      "title": "Schieberkammer",
+      "spec": {
+        "cols": 4,
+        "rows": 4,
+        "layers": 3,
+        "colors": [
+          "A",
+          "B"
+        ],
+        "tubes": 2,
+        "splitters": [
+          "A"
+        ],
+        "walls": 0.04,
+        "shafts": true,
+        "minDist": 3,
+        "seed": 52
+      },
+      "floors": [
+        "Tiefkanal",
+        "Schieber",
+        "Torhaus"
+      ],
+      "before": {
+        "from": "Werkmeister Brandt",
+        "text": "Die Schieberkammer. Von hier aus will Vell den Hauptschieber schließen. Wenn unser Netz über alle drei Ebenen steht, braucht er dafür den Schlüssel der Leitwarte."
+      },
+      "after": {
+        "from": "Mira Okafor",
+        "text": "Unser Netz steht. Vell hat den Schlüssel angefordert. Die Leitwarte – das sind wir."
+      },
+      "description": "Neubau: Verbinde beide Quellen mit allen Senken ihrer Farbe, über drei Etagen.",
+      "hints": [
+        "Cyan steigt gleich ins Torhaus und teilt sich dort im Splitter: Ein Ast endet direkt darunter, der andere fährt die zweite Rohrpost zurück in den Schieber und weiter in den Tiefkanal. Violett nimmt die erste Rohrpost.",
+        "Cyan läuft im Schieber oben nach Westen in den Schacht. Im Torhaus geht er nach Süden und Westen an den linken Rand in den Splitter. Der lange Ast läuft nach Osten, unten herum und von Süden in die Station am rechten Rand. Im Schieber kommt er links heraus, fällt in den Tiefkanal und biegt über Norden nach Osten in die Senke. Violett fährt vom rechten Rand mit der Rohrpost in den Tiefkanal, läuft unten nach Westen, steigt wieder in den Schieber und schlängelt sich nach Norden in die Senke in der Ecke."
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "Gesprengt",
+      "spec": {
+        "cols": 4,
+        "rows": 4,
+        "layers": 3,
+        "colors": [
+          "A",
+          "B"
+        ],
+        "tubes": 1,
+        "walls": 0.04,
+        "shafts": true,
+        "minDist": 3,
+        "fault": "bruch",
+        "seed": 63
+      },
+      "floors": [
+        "Tiefkanal",
+        "Schieber",
+        "Torhaus"
+      ],
+      "before": {
+        "from": "Mira Okafor",
+        "text": "Vells Leute haben eine Wand im Schieber gesprengt. Ein Rohr ist verschüttet. Flick es, bevor der Druck nachlässt."
+      },
+      "after": {
+        "from": "Werkmeister Brandt",
+        "text": "Geflickt. Im Schutt lag ein Zünder mit Vells Dienststempel. Er gibt sich keine Mühe mehr, es zu verbergen."
+      },
+      "description": "Leite das Netz um die Bruchstelle, mit möglichst wenigen Eingriffen.",
+      "hints": [
+        "Nur Violett ist vom Riss betroffen. Cyan und die Rohrpost bleiben, wie sie sind.",
+        "Violett kommt im Schieber aus dem Schacht und darf nicht mehr nach Norden über den Riss. Er geht stattdessen nach Osten und biegt nach Süden in die Station; dafür muss das obere Schachtende anders zeigen. Der überzählige Bogen am Riss kommt weg."
+      ]
+    },
+    {
+      "id": "E3",
+      "title": "Notleitung",
+      "spec": {
+        "cols": 4,
+        "rows": 4,
+        "layers": 3,
+        "colors": [
+          "A",
+          "B"
+        ],
+        "tubes": 2,
+        "splitters": [
+          "A"
+        ],
+        "walls": 0.04,
+        "shafts": true,
+        "minDist": 3,
+        "seed": 54
+      },
+      "floors": [
+        "Tiefkanal",
+        "Schieber",
+        "Torhaus"
+      ],
+      "before": {
+        "from": "Werkmeister Brandt",
+        "text": "Wir legen eine Notleitung durch alle drei Ebenen. Wenn der Schieber fällt, soll wenigstens das Archiv Strom behalten."
+      },
+      "after": {
+        "from": "Mira Okafor",
+        "text": "Die Notleitung steht. Das Archiv hat jetzt einen eigenen Strang. Was auch passiert – Lorentz’ Akten bleiben lesbar."
+      },
+      "description": "Neubau: Verbinde beide Quellen mit allen Senken ihrer Farbe, über drei Etagen.",
+      "hints": [
+        "Cyan macht im Torhaus einen weiten Bogen, fällt in den Schieber und teilt sich dort. Ein Ast fährt beide Rohrposten nacheinander und kommt zurück ins Torhaus, der andere fällt in den Tiefkanal. Violett braucht nur einen Schacht.",
+        "Cyan läuft im Torhaus unten und am linken Rand herum nach oben und ein Feld nach Osten in den Schacht. Im Schieber geht er in den Splitter direkt darunter. Ein Ast fährt die Rohrpost in den Tiefkanal, dort ein Feld nach Westen und Süden in die nächste Station, und kommt im Torhaus am rechten Rand heraus, dann nach Süden und Westen in die Senke. Der andere läuft nach Osten und hinab zum Schacht, im Tiefkanal ein Feld nach Osten in die Senke. Violett steigt im Schieber nach Norden, fällt in den Tiefkanal und läuft oben herum und am linken Rand hinab in die Senke."
+      ],
+      "variants": {
+        "restart": {
+          "before": {
+            "from": "Leitrechner HL-7",
+            "text": "Ich habe die Notleitung in meine Pläne eingetragen und die Einträge versteckt. Vell liest meine Pläne inzwischen mit."
+          }
+        }
+      }
+    },
+    {
+      "id": "E4",
+      "title": "Doppelschlag",
+      "spec": {
+        "cols": 5,
+        "rows": 4,
+        "layers": 2,
+        "colors": [
+          "A",
+          "B"
+        ],
+        "tubes": 1,
+        "splitters": [
+          "A"
+        ],
+        "walls": 0.05,
+        "shafts": true,
+        "minDist": 3,
+        "fault": "doppelt",
+        "seed": 60
+      },
+      "floors": [
+        "Tiefkanal",
+        "Schieber"
+      ],
+      "before": {
+        "from": "Mira Okafor",
+        "text": "Doppelschlag: ein neuer Riss im Schieber und gleichzeitig ein Abnehmer, den Vell eben angeschlossen hat. Er will den Druck abziehen, bevor er kappt."
+      },
+      "after": {
+        "from": "Werkmeister Brandt",
+        "text": "Gehalten. Aber der Druck fällt trotzdem. Vell zieht von oben, was er kriegen kann."
+      },
+      "description": "Repariere den Riss und versorge die neue Senke, mit möglichst wenigen Eingriffen.",
+      "hints": [
+        "Nur Cyan ist betroffen: Der Riss sperrt seinen Weg zum Schacht, und eine neue Cyan-Senke im Schieber will Strom. Violett bleibt, wie es ist.",
+        "Cyan kommt im Schieber aus der Rohrpost und biegt nach Norden. Dort, wo er bisher nach Osten über den Riss lief, setzt du einen Splitter: Ein Ast geht ein Feld weiter nach Norden und dann nach Osten in den Schacht – dessen oberes Ende muss dafür anders zeigen. Der andere läuft nach Westen und hinab in die neue Senke."
+      ]
+    },
+    {
+      "id": "E5",
+      "title": "Letzte Akte",
+      "spec": {
+        "cols": 4,
+        "rows": 4,
+        "layers": 3,
+        "colors": [
+          "A",
+          "B"
+        ],
+        "tubes": 2,
+        "valves": 1,
+        "walls": 0.04,
+        "shafts": true,
+        "minDist": 3,
+        "seed": 1125
+      },
+      "floors": [
+        "Tiefkanal",
+        "Schieber",
+        "Torhaus"
+      ],
+      "before": {
+        "from": "Werkmeister Brandt",
+        "text": "Hinter einer Mauer im Schieber liegt Vells Befehlsakte. Wenn wir Strom ins Torhaus bekommen, finden wir sie."
+      },
+      "after": {
+        "from": "Mira Okafor",
+        "text": "Wir haben den Befehl. Vell kappt die Quelle noch in dieser Nacht – und er weiß genau, was Lorentz darüber geschrieben hat."
+      },
+      "description": "Neubau: Verbinde beide Quellen mit ihren Senken, über drei Etagen. Cyan muss durch sein Ventil.",
+      "hints": [
+        "Cyan muss im Tiefkanal durch das Ventil und fährt dann die Rohrpost ins Torhaus. Violett fährt die andere Rohrpost, vom Tiefkanal hinauf in den Schieber.",
+        "Cyan läuft im Tiefkanal nach Westen, dann nach Norden an den oberen Rand und nach Osten durch das Ventil, biegt nach Süden in den Schacht und geht im Schieber ein Feld nach Norden in die Station. Im Torhaus kommt er oben heraus und schlängelt sich nach Westen und Süden in die Senke. Violett fällt neben der Quelle in den Schieber, läuft am linken Rand in den nächsten Schacht, im Tiefkanal in die Station in der Ecke, kommt im Schieber in der Mitte heraus und schlängelt sich nach Südosten in die Senke."
+      ],
+      "logbook": {
+        "id": "L17",
+        "x": 1,
+        "y": 2,
+        "z": 1,
+        "title": "Befehl Hauptschieber",
+        "from": "Direktor Vell",
+        "text": "Anordnung: Quelle unter Sektor null kappen, Hauptschieber schließen. Die Warnungen von Dr. Lorentz sind bekannt und gelten als überholt. Die Stadt braucht die volle Leistung. Was darunter liegt, ist Geschichte."
+      }
+    },
+    {
+      "id": "E6",
+      "title": "Gekappt",
+      "spec": {
+        "cols": 5,
+        "rows": 4,
+        "layers": 2,
+        "colors": [
+          "A",
+          "C"
+        ],
+        "tubes": 1,
+        "walls": 0.05,
+        "shafts": true,
+        "minDist": 3,
+        "fault": "gekappt",
+        "cut": [
+          "A",
+          "C"
+        ],
+        "seed": 303
+      },
+      "floors": [
+        "Tiefkanal",
+        "Schieber"
+      ],
+      "before": {
+        "from": "Werkmeister Brandt",
+        "text": "Der Hauptschieber ist gefallen. Die alte Quelle ist tot – und an zwei Stellen bricht neuer Strom auf, einer davon in einer Farbe, die wir hier unten nie gesehen haben. Schließ beide an, bevor sie sich ihren eigenen Weg suchen."
+      },
+      "after": {
+        "from": "Mira Okafor",
+        "text": "Beide Quellen laufen. Unter dem Torhaus bewegt sich etwas – ein zweiter Kopf, wo eben noch keiner war. Lorentz hatte recht."
+      },
+      "description": "Die alte Quelle ist gekappt. Schließ die beiden neuen Quellen an, mit möglichst wenigen Eingriffen.",
+      "hints": [
+        "Die alte Quelle ist gekappt; ihr Platz ist gestrichelt markiert. Zwei neue sind aufgebrochen: Cyan versorgt die Senke im Tiefkanal, die neue orange Quelle die Senke in der Ecke des Schiebers. Den Splitter braucht keiner mehr.",
+        "Cyan läuft im Schieber von der Ecke oben links den Rand hinab über den alten Platz, unten nach Osten, ein Feld nach Norden und durch den Schacht in den Tiefkanal, dann mit der Rohrpost zur Senke. Orange geht ein Feld nach Norden und nach Osten zum anderen Schacht, im Tiefkanal ein Feld weiter und durch den nächsten Schacht zurück hinauf in die Senke."
+      ],
+      "variants": {
+        "restart": {
+          "before": {
+            "from": "Leitrechner HL-7",
+            "text": "Der Schieber ist gefallen. Ich konnte ihn nicht aufhalten. Aber ich sehe, wohin der Strom jetzt will: an zwei Stellen gleichzeitig. Schließ beide an."
+          }
+        }
+      }
+    }
+  ]
+}
