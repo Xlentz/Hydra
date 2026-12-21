@@ -105,7 +105,7 @@ Neu durch die neun Akte ist nur die Lage der zweiten Entscheidung.
 | **A „Unter dem Felsen“** | versiegeln | Wie in der Sage: Der Kopf wird unter der Leitwarte eingeschlossen. Die Stadt ist sicher, wächst aber nicht weiter. |
 | **B „Gezähmt“** | HL-7 neu gestartet und anschließen | Leitwarte und HL-7 steuern gemeinsam, das Werk versorgt das Tal, die Stadt wächst im Einklang mit ihm. |
 | **C „Allein am Pult“** | HL-7 isoliert und anschließen | Die Leitwarte hält das Werk allein, knapp. Die Stadt wächst, jede Schicht bleibt ein Kampf. |
-| **Geheim „Der achte Rechner“** | alle Logbuch-Einträge gefunden | Zusätzlicher Epilog, unabhängig vom Ende. |
+| **Geheim „Der achte Rechner“** | alle Logbuch-Einträge des gewählten HL-7-Wegs gefunden (Entscheidung 21.12.2026) | Zusätzlicher Epilog, unabhängig vom Ende. |
 
 - **Sterne:** Seit V2.38.0 (Entscheidung 17.12.2026) gibt es in der Story keine Sterne mehr, nur „bestanden“. Wonach die Abschlusskarte der Stadt heller leuchtet, ist neu zu entscheiden (Vorschlag: gefundene Logbuch-Einträge und erreichte Störfall-Ziele).
 - **Wiederspielbarkeit:** Nach dem ersten Abschluss lassen sich beide Entscheidungen in der Story-Übersicht ändern, und

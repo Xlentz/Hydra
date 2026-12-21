@@ -1,4 +1,4 @@
-# Roadmap und offene Punkte (Stand V2.39.1)
+# Roadmap und offene Punkte (Stand V2.54.1)
 
 ## Empfohlene Reihenfolge
 1. ~~**Abnahme Level 21–150**~~ Stand 14.12.2026: Projektinhaber hat 140 Missionen gelöst (Einfach 46/46, Mittel 40/40, Schwer 51/65, Experte 3/49), keine besonderen Auffälligkeiten. Rückmeldungen zu einzelnen Leveln weiterhin willkommen.
@@ -7,12 +7,23 @@
 
 Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Schaltwerke (61–80), 6 Portalnetz (81–100), 7 Lastverteilung (101–120), 8 Leitwarte (121–140), 9 Hochspannung (141–150). Keine vom Spieler gesetzten Portale (Entscheidung vom 09.12.2026).
 
+## Story (Stand 21.12.2026)
+- **Akt I–III veröffentlicht** (Kapitel 1–18, 154 Aufgaben, V2.31.0–V2.54.0). Rahmenhandlung `docs/STORY-GESAMTBILD.md`,
+  Pläne `docs/STORY-AKT2-PLAN.md` und `docs/STORY-AKT3-PLAN.md`.
+- **Audit V2.54.0 (21.12.2026):** `docs/STORY-AUDIT-V2.54.md` – kein Fehler in der App; Prüfwerkzeuge `story-play` und
+  `fault-play` korrigiert; 14 Text-Abweichungen in V2.54.1 behoben; Logbuch-Test `npm run test:logbook` neu.
+- **Entschieden 21.12.2026 (Freigabe „K“ zu den Vorschlägen im Audit):** keine eigene Stufe „Hyper“ (Kapitel 6 spricht von
+  der höchsten Schwierigkeit der Story); ab Akt IV steigt die Schwierigkeit wieder; Kurzerklärung „Neu: Gekappt“;
+  geheimes Ende zählt die Logbuch-Einträge des gewählten HL-7-Wegs.
+- **Offen:** Wonach die Abschlusskarte der Stadt leuchtet (erst für Akt IX nötig). Kapitelplan Akt IV „Zwei Köpfe“
+  (Mechanik „Nachwachsen“) zur Freigabe.
+
 ## Weitere offene Punkte
 - **Startbildschirm, Dienstgrade, Story ohne Sterne (V2.38.0, Rückmeldung 17.12.2026):** Story oben und abgesetzt, nächste Mission und Systemstatus in einer Karte, 12 Dienstgrade mit XP und Meilensteinen statt fünf Rängen, Story und Störfall ohne Sterne. **Offen:** Abnahme auf dem iPhone; Namen und Schwellen der Dienstgrade; Abschlusskarte der Stadt leuchtet künftig nicht nach Sternen, sondern z. B. nach Logbuch-Funden und erreichten Störfall-Zielen (anzupassen in `docs/STORY-GESAMTBILD.md`, sobald entschieden). Der Story-Fortschritt aus Safari liegt nicht in der installierten App (getrennter Speicher unter iOS); übertragen nur per Export/Import.
 - **Dienstgrade „Energie“ und Funkreserve (V2.39.0, Entscheidung 17.12.2026 „A, Funkreserve“):** Startbildschirm und Schwellen abgenommen (V2.38.0). Neue Namen Funke … Hydrakraft. Story-Hinweise 2–3 kosten einmalig je 1 Funkspruch (Start 3, +1 je Logbuch-Fund, Werkstatt, Störfall-Ziel). Dienstgrad-Namen abgenommen (17.12.2026). V2.39.1: Reserve sichtbar (Story-Übersicht, Startbildschirm, Spielkopf) und einmalige Erklärung, weil sie vorher nicht zu sehen war. Auf dem iPhone abgenommen (17.12.2026: Erklärung einmalig, Karte sichtbar und Zahl stimmt, Anzeige auf Startbildschirm und in der Mission). Offen: Knappheit beim Spielen (bisher kein Funkspruch gebraucht).
 - **Rückmeldung Störfall (17.12.2026):** verständlich, macht Spaß.
 - **Akt II, Etappe 1 (V2.40.0, 17.12.2026):** Akt-Gerüst (Akt-Auswahl, Freischaltung nach Akt I + Entscheidung 1, Rückblick, Varianten je HL-7-Entscheidung) und Kapitel 7 „Risse im Sockel“ (9 Missionen: 5 Störfälle, 3 Neubau, Werkstatt Dichtmanschette). Störfall-Ziel in der Story = +1 Funkspruch, HL-7 neu gestartet = +2. Offen: Spieltest auf dem iPhone; nächste Etappe Kapitel 8–9 (neuer Abnehmer, Keller 1) nach `docs/STORY-AKT2-PLAN.md`.
-- **Prototyp Störfall (V2.37.0, Nachtarbeit 16./17.12.2026):** Mechanik für Akt II „Tiefenalarm“ unter `index.html?stoerfall`, 5 Missionen T1–T5 (Rohrbruch, neuer Abnehmer; Ziel 2–3 Eingriffe), ohne Spielstand. **Offen, Entscheidung Projektinhaber:** (1) Macht das Reparieren mit wenigen Eingriffen Spaß, ist der Zähler „0/2“ verständlich? (2) Sternregel „Ziel überschritten = −1 Stern“ so übernehmen? (3) Welche Störfall-Arten zusätzlich (z. B. Ventil eingebaut, Quelle wandert, zwei Störfälle zugleich)? (4) Danach Akt II als Story-Kapitel 7 ff. mit etwa 55 Missionen.
+- **Prototyp Störfall (V2.37.0, Nachtarbeit 16./17.12.2026):** Mechanik für Akt II „Tiefenalarm“ unter `index.html?stoerfall`, 5 Missionen T1–T5 (Rohrbruch, neuer Abnehmer; Ziel 2–3 Eingriffe), ohne Spielstand. Entschieden (17.12.2026): Mechanik und Zähler verständlich; Story ohne Sterne (V2.38.0); weitere Arten „Doppelschaden“ und „Wandernde Quellen“ in Akt II umgesetzt.
 - **Rückmeldung Stichproben (10.12.2026, Zoomen behoben in V2.9.2):** Die gespielten Versuche in Level 26, 45, 85, 105, 125 scheiterten an Regeln, nicht an Fehlern der Level (alle 150 Level sind per Antippen lösbar, `test:play`). Häufige Stolpersteine: Portal gibt in Eintrittsrichtung aus; Splitter/Weiche verzweigen nur geradeaus und nach links; Senken müssen von der Seite ihres Einlasses erreicht werden; Quelle und Senke sehen sich ähnlich. In V2.10.0 umgesetzt: Fluss-Vorschau (Pfeil vor jedem offenen Leitungsende), Pfeile an Quell- und Senkenstutzen, klarere Fehlermeldungen. V2.11.0: 14 Einführungslevel, Schwierigkeit neu eingestuft und innerhalb der Gruppen sortiert. V2.11.1: Splitter und Weiche zeigen Eingang und beide Ausgänge mit Pfeilen (Rückmeldung Level 21). Entschieden (11.12.2026): Splitter/Weiche werden **nicht** spiegelbar. Aufbau auf Stufen umgestellt (V2.12.0). Schritt 2 erledigt in V2.13.0: 24 neue Level (151–174, Mittel 29–40 und Schwer 54–65). Stichproben auf dem iPhone (12.12.2026): keine Fehler gefunden. Teilen-Menü auf dem iPhone bestätigt (13.12.2026). V2.15.1 auf dem iPhone bestätigt (13.12.2026): Kopfzeile lesbar, verlassene Mission beginnt leer, Experte 41 gelöst. Hintergrund: In Kapitel 7–9 folgte auf die Einführung sofort „Experte“ – bei Bedarf weitere Brückenlevel (Mittel/Schwer) einsetzen.
 - ~~**Feldgröße auf dem iPhone**~~ erledigt in V2.18.0 (kompakter Spielbildschirm): 8 × 8-Felder in der installierten App nachgestellt 44,5 px (vorher etwa 34 px). Auf dem iPhone abgenommen (13.12.2026).
 - **Feldgröße:** 9-spaltige Level (19, 20) haben bei 390 px Breite etwa 39 px große Felder (< 44 px). Neue Level möglichst mit höchstens 8 Spalten.

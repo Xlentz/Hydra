@@ -313,11 +313,11 @@
       ],
       "before": {
         "from": "Mira Okafor",
-        "text": "Noch ein Riss, diesmal genau unter dem Lesesaal. Die Bauleitung hat hier Messgeräte aufgestellt – keines davon zeigt etwas an."
+        "text": "Noch ein Riss, diesmal mitten im Lesesaal. Die Bauleitung hat hier Messgeräte aufgestellt – keines davon zeigt etwas an."
       },
       "after": {
         "from": "Werkmeister Brandt",
-        "text": "Repariert. Brandt hat eines der Messgeräte aufgeschraubt: innen kein Sensor, nur ein Schloss. Das Archiv hält – noch."
+        "text": "Repariert. Ich habe eines der Messgeräte aufgeschraubt: innen kein Sensor, nur ein Schloss. Das Archiv hält – noch."
       },
       "description": "Repariere das alte Netz um den Riss herum, mit möglichst wenigen Eingriffen.",
       "hints": [

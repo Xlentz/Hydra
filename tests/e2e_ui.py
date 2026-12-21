@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.54.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.54.1_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -276,7 +276,7 @@ with sync_playwright() as p:
     # V2.23.0: Handbuch und Kurzerklärung bei neuen Bauteilen
     pg.click('.topbrand [data-nav="handbook"]');pg.wait_for_selector('.hb-list')
     hb=pg.eval_on_selector_all('.hb-list .hb-item b','e=>e.map(x=>x.textContent)')
-    check('Handbuch über die Kopfzeile: alle Bauteile und Regeln',all(k in hb for k in ['Gerade','Bogen','Splitter','Kreuzung','Portal','Messpunkt','Ventil','Ebenen','Schacht']) and pg.eval_on_selector_all('.hb-item svg','e=>e.length')==len(hb),hb)
+    check('Handbuch über die Kopfzeile: alle Bauteile und Regeln',all(k in hb for k in ['Gerade','Bogen','Splitter','Kreuzung','Portal','Messpunkt','Ventil','Etagen','Schacht']) and pg.eval_on_selector_all('.hb-item svg','e=>e.length')==len(hb),hb)
     pg.click('.ps-head .back-btn');pg.wait_for_selector('.home-screen')
     pg.click('[data-nav="settings"]');pg.wait_for_selector('.ps-head')
     check('Handbuch in den Einstellungen verlinkt',pg.is_visible('.settings-group [data-nav="handbook"]'))
@@ -470,7 +470,7 @@ with sync_playwright() as p:
     _free=pg.eval_on_selector_all('#board [data-cell][aria-label^="Freies Feld"]','e=>e.map(b=>+b.dataset.cell)')
     pg.click(f'[data-cell="{_free[0]}"]');pg.wait_for_timeout(100)
     _fb=pg.inner_text('#gameFeedback')
-    check('Schacht nach unten: führt von Etage 2 zu Etage 1','nach unten zu Ebene 1' in _fb,_fb)
+    check('Schacht nach unten: führt von Etage 2 zu Etage 1','nach unten zu Etage 1' in _fb,_fb)
     pg.click('[data-piece="erase"]');pg.click(f'[data-cell="{_free[0]}"]');pg.wait_for_timeout(80)
     pg.click('[data-piece="portal"]');pg.click('[data-piece="portal"]');_d3=pg.text_content('[data-shaft-dir]')
     pg.click(f'[data-cell="{_free[0]}"]');pg.wait_for_timeout(100);_fb=pg.inner_text('#gameFeedback')

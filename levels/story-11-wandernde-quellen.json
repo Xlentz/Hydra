@@ -258,7 +258,7 @@
    ],
    "before": {
     "from": "Mira Okafor",
-    "text": "Eine Quelle ist gewandert, zwischen Kreuzung und Ventil. Wer auch immer sie verschiebt, achtet auf die Ventile."
+    "text": "Eine Quelle ist gewandert, ganz in die Nähe eines Ventils. Wer auch immer sie verschiebt, achtet auf die Ventile."
    },
    "after": {
     "from": "Werkmeister Brandt",
@@ -609,7 +609,7 @@
     "restart": {
      "before": {
       "from": "Leitrechner HL-7",
-      "text": "Quelle gewandert, Messpunkte unverändert. In der Wand neben der Quelle registriere ich einen alten Datenträger von HL-1."
+      "text": "Quelle gewandert, Messpunkte unverändert. In einer Wand der unteren Etage registriere ich einen alten Datenträger von HL-1."
      }
     },
     "isolate": {

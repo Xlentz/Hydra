@@ -43,7 +43,7 @@ for(let ci=0;ci<nCh;ci++){const ms=await pg.evaluate(ci=>HydraStory[ci].missions
     return out},[L,z]);
    r.forEach(x=>issues.push(`${id} Etage ${z+1}: ${x}`));
   }
-  if(layers>1){await pg.click('[aria-label="3D-Ansicht aller Ebenen"]');await pg.waitForTimeout(500);await shot(`${String(ci+1)}-${String(mi+1).padStart(2,'0')}-${id}-3d.png`);
+  if(layers>1){await pg.click('[aria-label^="3D-Ansicht aller"]');await pg.waitForTimeout(500);await shot(`${String(ci+1)}-${String(mi+1).padStart(2,'0')}-${id}-3d.png`);
    const r3=await pg.evaluate(()=>{const s=document.querySelector('#board svg, .iso svg, svg.iso');return s?'':'keine 3D-Zeichnung'});if(r3)issues.push(id+' 3D: '+r3)}
   await pg.click('#exitGame');await pg.waitForSelector('.story-chapter');
   process.stdout.write(id+' ');

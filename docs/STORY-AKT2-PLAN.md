@@ -43,7 +43,7 @@ verständlich, macht Spaß), Funkreserve V2.39.x. Noch nichts davon ist umgesetz
 1. Akt-Gerüst + Kapitel 7 (eigene Version, Spieltest).
 2. Kapitel 8–9, dann 10–11, dann Finale 12 – jeweils mit Spieltest.
 
-## Offene Fragen an den Projektinhaber
+## Fragen an den Projektinhaber (entschieden 17.12.2026: alle vier wie vorgeschlagen, Freigabe „K“; umgesetzt in V2.40.0–V2.45.0)
 1. Passt die Mischung 2/3 Störfall, 1/3 Neubau?
 2. Passen die neuen Störfall-Arten „Doppelschaden“ und „Wandernde Quellen“?
 3. Soll Entscheidung 1 neben den Texten auch den kleinen spielerischen Ausgleich haben (2 Funksprüche bzw. ein

@@ -574,7 +574,7 @@
    ],
    "before": {
     "from": "Mira Okafor",
-    "text": "Ein Gang, der in keinem Plan steht. Zwei Leitungen müssen hindurch, und ein Ventil bestimmt die Richtung."
+    "text": "Ein Gang, der in keinem Plan steht. Zwei Leitungen müssen hindurch, und Ventile bestimmen die Richtung."
    },
    "after": {
     "from": "Mira Okafor",
@@ -1188,7 +1188,7 @@
    },
    "after": {
     "from": "Mira Okafor",
-    "text": "Das Gerät ist angeschlossen. HL-2 meldet: Es zeichnet die Schwingungen aus der Tiefe auf. Vell weiß, dass da unten etwas ist."
+    "text": "Das Gerät ist angeschlossen. Brandt hat nachgesehen: Es zeichnet die Schwingungen aus der Tiefe auf. Vell weiß, dass da unten etwas ist."
    },
    "description": "Versorge die neue Senke zusätzlich, mit möglichst wenigen Eingriffen.",
    "hints": [

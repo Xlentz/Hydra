@@ -394,7 +394,7 @@
    "title": "Riss am Verteiler",
    "before": {
     "from": "Mira Okafor",
-    "text": "Wieder ein Stoß. Diesmal hat es eine Leitung mit Verteiler erwischt. Flick sie, ohne das Ganze neu zu legen."
+    "text": "Wieder ein Stoß. Diesmal hat es Violett erwischt, Cyan mit seinem Verteiler läuft noch. Flick die Leitung, ohne das Ganze neu zu legen."
    },
    "after": {
     "from": "Mira Okafor",
@@ -569,7 +569,7 @@
    "title": "Zwei Netze, ein Neuer",
    "before": {
     "from": "Direktor Vell · Bauleitung",
-    "text": "Der Block an der Südseite braucht einen weiteren Anschluss. Bis heute Abend."
+    "text": "Der Block an der Westseite braucht einen weiteren Anschluss. Bis heute Abend."
    },
    "after": {
     "from": "Mira Okafor",
@@ -834,7 +834,7 @@
   },
   {
    "id": "N7",
-   "title": "Lastspitze",
+   "title": "Spitzenlast",
    "before": {
     "from": "Mira Okafor",
     "text": "Noch ein Abnehmer, mitten in der Lastspitze. Das alte Netz über zwei Etagen läuft – erweitere es, ohne es umzubauen."

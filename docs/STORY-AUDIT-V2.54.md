@@ -29,7 +29,7 @@ Geprüft in Chromium (Playwright, 390 × 844). **Nicht geprüft:** echtes iPhone
 3. Lücke: Logbuch-Einträge ab Akt II waren nur in den Daten geprüft (liegt auf einer Wand), nicht im Browser.
    Einmalig nachgeholt (alle OK); ein fester Test fehlt weiterhin.
 
-## 3. Text-Abweichungen (nicht korrigiert, Vorschlag zur Freigabe)
+## 3. Text-Abweichungen (behoben in V2.54.1, Freigabe 21.12.2026)
 | # | Mission | Problem | Gewicht |
 |---|---|---|---|
 | 1 | E6 (Finale Akt III) | „eine Farbe, die wir hier unten nie gesehen haben“ – Orange gab es in Akt III schon in P3, P5, W6, W7 | hoch |
@@ -54,7 +54,7 @@ Geprüft in Chromium (Playwright, 390 × 844). **Nicht geprüft:** echtes iPhone
 - Einschränkung: Bei Störfällen misst der Wert die Neulösung, nicht die Aufgabe „mit wenigen Eingriffen“;
   Etagen und Rohrpost machen es für Menschen vermutlich schwerer, als der Wert zeigt. Ein Spieltest fehlt.
 
-## 5. Offene Entscheidungen
+## 5. Entscheidungen (21.12.2026: Vorschläge 1, 3, 4, 5 freigegeben; 2 bleibt offen bis Akt IX)
 1. „Hyper“ als eigene Stufe in der Missionsübersicht (offen seit 16.12.2026, `STORY-KAMPAGNE.md` Frage 5).
 2. Wonach leuchtet die Abschlusskarte der Stadt, seit die Story keine Sterne hat (`STORY-GESAMTBILD.md`)? Erst für Akt IX nötig.
 3. Störfall „gekappt“: eigene Kurzerklärung oder nur Funkspruch und Hinweise?
@@ -65,3 +65,13 @@ Geprüft in Chromium (Playwright, 390 × 844). **Nicht geprüft:** echtes iPhone
 - `docs/ROADMAP.md` steht auf V2.39.1 und nennt bereits entschiedene Punkte als offen (z. B. Störfall-Prototyp).
 - `docs/STORY-AKT2-PLAN.md`: „Offene Fragen“ sind beantwortet (Freigabe „K“), aber nicht als entschieden markiert.
 - `docs/STORY-QUALITAET.md` behandelt nur Akt I (Stand V2.35.1).
+
+## 7. Umsetzung in V2.54.1
+- Texte: E6 nennt Orange als Farbe der dritten Phase; U8/D4 ohne HL-2 (Brandt); M7 in der ersten Person; W4 „ein Feld“,
+  „Ventil der anderen Leitung“; M7 „mitten im Lesesaal“; U4 „Ventile“; N4 „Violett erwischt, Cyan mit Verteiler läuft“;
+  V4 „Wand der unteren Etage“; V3 „in die Nähe eines Ventils“; N5 „Westseite“; P7 „bald“ statt „ab morgen“;
+  Titel N7 „Spitzenlast“, E3 „Notstrang“, C4 „Umgesetzt“; Kapitel 6 „höchste Schwierigkeit der Story“.
+- Oberfläche: durchgehend „Etage“ statt „Ebene“ (Tasten, Ansagen, Handbuch) – damit passt auch R1 („Etage 2“).
+- Kurzerklärung „Neu: Gekappt“ beim ersten Störfall dieser Art (E6).
+- Neuer Browser-Test `npm run test:logbook`.
+- Bretter, Lösungen, IDs und Spielstand unverändert.

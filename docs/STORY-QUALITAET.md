@@ -1,5 +1,7 @@
 # Story Akt I – Qualitätsprüfung ohne Durchspielen (16.12.2026, Stand V2.35.1)
 
+> Hinweis (21.12.2026): Dieser Bericht behandelt nur Akt I. Den Stand über Akt I–III enthält `docs/STORY-AUDIT-V2.54.md`.
+
 Anlass: Der Projektinhaber möchte die Story erst als Gesamtergebnis erleben und nicht vorab jedes Kapitel spielen.
 Diese Prüfung ordnet Akt I deshalb mit automatischen Tests ein. Sie ersetzt keinen Spieltest: Gemessen wird, was
 sich messen lässt (Rechenaufwand, Übereinstimmung von Text und Lösung, Darstellung, Robustheit), nicht Spaß oder

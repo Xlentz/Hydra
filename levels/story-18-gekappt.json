@@ -493,7 +493,7 @@
   },
   {
    "id": "E3",
-   "title": "Notleitung",
+   "title": "Notstrang",
    "floors": [
     "Tiefkanal",
     "Schieber",
@@ -1042,7 +1042,7 @@
    ],
    "before": {
     "from": "Werkmeister Brandt",
-    "text": "Der Hauptschieber ist gefallen. Die alte Quelle ist tot – und an zwei Stellen bricht neuer Strom auf, einer davon in einer Farbe, die wir hier unten nie gesehen haben. Schließ beide an, bevor sie sich ihren eigenen Weg suchen."
+    "text": "Der Hauptschieber ist gefallen. Die alte Quelle ist tot – und an zwei Stellen bricht neuer Strom auf, einer davon in Orange, der Farbe der dritten Phase. Schließ beide an, bevor sie sich ihren eigenen Weg suchen."
    },
    "after": {
     "from": "Mira Okafor",

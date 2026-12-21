@@ -147,7 +147,7 @@
         "restart": {
           "before": {
             "from": "Leitrechner HL-7",
-            "text": "Quelle verlegt, Abweichung zwei Felder. Das Ventil auf dem Weg bleibt bestehen. Empfehlung: nur den Anfang der Leitung anpassen."
+            "text": "Quelle verlegt, Abweichung ein Feld. Das Ventil der anderen Leitung bleibt bestehen. Empfehlung: nur den Anfang der Leitung anpassen."
           }
         }
       }

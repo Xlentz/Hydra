@@ -11,7 +11,7 @@ Diese Datei richtet sich an Claude (Claude Code) und an alle, die am Projekt wei
 ## Was ist Hydra-Logic?
 Ein Rohr-Puzzle über gerichtete Energieflüsse. Quellen senden Strom in eine Richtung, der Spieler legt Bauteile aus einem begrenzten Level-Inventar, bis jede Quelle ihre gleichfarbigen Senken erreicht. Reines HTML/CSS/JavaScript, **keine externen Bibliotheken, keine Build-Abhängigkeiten** außer Node.js für Build und Tests.
 
-Stand: **V2.54.0**, 256 Level in 13 Kapiteln und 4 Stufen (Level 26–256 generiert); Story: Akt I (Kapitel 1–6), Akt II (Kapitel 7–12, abgeschlossen) und Akt III „Alte Kanäle“ (Kapitel 13–18, abgeschlossen; seit V2.47.0 Kapitel 13 mit Rohrpost, seit V2.50.0 Kapitel 14 „Das Postamt“ mit mehreren Rohrposten und Täuschungsstationen, seit V2.51.0 Kapitel 15 „Schleusen“ mit Ventilen, Messpunkten und ersten Störfällen in den Kanälen, seit V2.52.0 Kapitel 16 „Das Archiv“ über bis zu drei Etagen, seit V2.53.0 Kapitel 17 „Gegenstrom“ mit Rohrpost, Kreuzung, Splitter und verlegten Quellen, seit V2.54.0 Kapitel 18 „Gekappt“ als Finale mit Abschlusstext – Akt III abgeschlossen; Plan `docs/STORY-AKT3-PLAN.md`). Weitere Level kommen als Erweiterungen ans Ende einer Stufe (siehe `docs/ROADMAP.md`).
+Stand: **V2.54.1**, 256 Level in 13 Kapiteln und 4 Stufen (Level 26–256 generiert); Story: Akt I (Kapitel 1–6), Akt II (Kapitel 7–12, abgeschlossen) und Akt III „Alte Kanäle“ (Kapitel 13–18, abgeschlossen; seit V2.47.0 Kapitel 13 mit Rohrpost, seit V2.50.0 Kapitel 14 „Das Postamt“ mit mehreren Rohrposten und Täuschungsstationen, seit V2.51.0 Kapitel 15 „Schleusen“ mit Ventilen, Messpunkten und ersten Störfällen in den Kanälen, seit V2.52.0 Kapitel 16 „Das Archiv“ über bis zu drei Etagen, seit V2.53.0 Kapitel 17 „Gegenstrom“ mit Rohrpost, Kreuzung, Splitter und verlegten Quellen, seit V2.54.0 Kapitel 18 „Gekappt“ als Finale mit Abschlusstext – Akt III abgeschlossen; Plan `docs/STORY-AKT3-PLAN.md`). Weitere Level kommen als Erweiterungen ans Ende einer Stufe (siehe `docs/ROADMAP.md`).
 
 ## Befehle
 | Befehl | Zweck |
@@ -23,6 +23,7 @@ Stand: **V2.54.0**, 256 Level in 13 Kapiteln und 4 Stufen (Level 26–256 generi
 | `npm run test:update` | Update-Ablauf der installierten App über lokalen Webserver mit Service Worker. |
 | `npm run test:play` | Browser-Test: jedes Level vom leeren Brett aus per Antippen lösen (Bauteil wählen, Feld antippen, drehen). |
 | `npm run test:story` | Story-Kapitel im Browser per Antippen lösen (Node-Playwright, nicht in der CI; `node tools/story-play.cjs 4 5` nur einzelne Kapitel, `--shots <Ordner>` für Screenshots). |
+| `npm run test:logbook` | Logbuch-Einträge ab Akt II im Browser antippen, je HL-7-Entscheidung; Einträge mit `choice` nur bei dieser Entscheidung (seit V2.54.1, nicht in der CI). |
 | `npm run test:fault` | Prototyp Störfall im Browser per Antippen mit der kleinsten Zahl an Eingriffen lösen (Node-Playwright, nicht in der CI, `--shots <Ordner>`; seit V2.40.0 `node tools/fault-play.cjs --story 7 [--choice isolate]` für Story-Kapitel mit Störfällen). |
 | `node tools/fault-play.cjs --tube` | Prototyp Rohrpost (seit V2.46.0) im Browser per Antippen lösen (`--shots <Ordner>`). |
 | `node tools/celebrate-play.cjs <Ordner>` | Abschluss-Feier (seit V2.48.0) für Kapitel 1, Kapitel 13 und das Ende von Akt I und II im Browser prüfen, mit Screenshots. |

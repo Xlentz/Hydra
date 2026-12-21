@@ -77,7 +77,7 @@ das Energienetz, während Stockwerk um Stockwerk neue Bezirke entstehen. Jedes K
 Entschieden am 16.12.2026: Frage 3 – ja, Splitter, Kreuzung und Ventil werden in der Story per Werkstatt neu
 eingeführt (wie im Prototyp). Frage 2 (16.12.2026): Werkstatt bleibt ein kleines Rätsel.
 Fragen 1 und 4 sind durch die Abnahme der Rahmenhandlung entschieden (`docs/STORY-GESAMTBILD.md`: Figuren
-wie vorgeschlagen plus Vell und Lorentz, 9 Akte mit etwa 500 Missionen). Offen: Frage 5 (Hyper als eigene Stufe).
+wie vorgeschlagen plus Vell und Lorentz, 9 Akte mit etwa 500 Missionen). Frage 5 (21.12.2026): keine eigene Stufe „Hyper“; die Story-Finale sind die schwersten Aufgaben der Story.
 
 Gesamtbild über Akt I hinaus (drei Akte, Wendung, Enden, Easter Eggs): Entwurf in `docs/STORY-GESAMTBILD.md`.
 
@@ -104,7 +104,7 @@ getrenntem Fortschritt.
 - V2.31.0: Kapitel 6 „Rechenzentrum“ (Finale, Stufe „Hyper“: 4 × 4 bis 5 × 5, zwei bis vier Etagen, bis zu drei
   Farben, alle Mechaniken; keine Werkstatt). Damit ist der Kapitelplan vollständig als Prototyp spielbar
   (6 Kapitel, 40 Missionen, 5 Werkstatt-Aufgaben).
-  Einbindung in die App: umgesetzt in V2.36.0. Offen: Hyper-Missionen zusätzlich als Stufe in der Missionsübersicht
+  Einbindung in die App: umgesetzt in V2.36.0. Entschieden (21.12.2026): keine Stufe „Hyper“ in der Missionsübersicht
   (Abschnitt 6, Frage 5).
 - V2.32.0: Kapitel 4–6 aufgefüllt (Brückenbezirk +3, Turmkrone +1, Rechenzentrum +2; jeweils vor der Abschlussmission
   des Kapitels): 46 Missionen und 5 Werkstatt-Aufgaben. Quellen der Kapitel 2–6 jetzt im Repository
