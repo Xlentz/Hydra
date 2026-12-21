@@ -86,6 +86,8 @@ function repairSolution(m) {
           const end = await pg.$eval('#modalKicker', e => e.textContent); const dok = n === 2 && end.includes('ENDE VON AKT I'); if (!dok) fails++;
           console.log(`${dok ? 'PASS' : 'FAIL'} ${m.id} Entscheidung: ${n} Möglichkeiten, ${end}`); await pg.click('#storyBack');
         }
+        await pg.waitForTimeout(300); // V2.54.1: Abschluss-Feier (seit V2.48.0) schließen, sonst wartet das Werkzeug vergeblich auf die Übersicht
+        if (await pg.$('#celBack')) { console.log('Abschluss-Feier: ' + await pg.$eval('#modalTitle', e => e.textContent).catch(() => '?')); await pg.click('#celBack'); }
         await pg.waitForSelector('.story-chapter');
       } else break;
     }

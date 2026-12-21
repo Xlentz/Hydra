@@ -90,7 +90,9 @@ const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
     if (await pg.$(BACK)) { await pg.click(BACK); await pg.waitForTimeout(300); if (await pg.$('#celBack')) { celebrated = await pg.$eval('#modalTitle', e => e.textContent).catch(() => '?'); await pg.click('#celBack'); } await pg.waitForSelector(LIST); } else break; // V2.50.0: Abschluss-Feier (seit V2.48.0) schließen
   }
   if (celebrated) console.log('Abschluss-Feier:', celebrated);
-  const done = await pg.$$eval(STORY ? `.story-chapter[data-chapter="${STORY - 1}"] .level-status.complete` : TUBE ? '[data-tube] .level-status.complete' : '[data-fault] .level-status.complete', e => e.length);
+  let done = await pg.$$eval(STORY ? `.story-chapter[data-chapter="${STORY - 1}"] .level-status.complete` : TUBE ? '[data-tube] .level-status.complete' : '[data-fault] .level-status.complete', e => e.length);
+  // V2.54.1: Nach dem letzten Kapitel eines Akts zeigt die Übersicht den nächsten Akt; dann zählt der Spielstand
+  if (STORY && !(await pg.$(`.story-chapter[data-chapter="${STORY - 1}"]`))) done = await pg.evaluate(ids => { const d = JSON.parse(localStorage.getItem('hydra-logic-v2-save')).story.done; return ids.filter(i => d[i]).length; }, proto.missions.map(m => m.id));
   const same = saveBefore === await pg.evaluate(() => localStorage.getItem('hydra-logic-v2-save'));
   if ((!STORY && !same) || errs.length || done !== proto.missions.length) fails++;
   if (STORY) console.log('Spielstand Story:', await pg.evaluate(() => JSON.stringify(JSON.parse(localStorage.getItem('hydra-logic-v2-save')).story.done)));
