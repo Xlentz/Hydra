@@ -1,4 +1,4 @@
-# Akt IV „Zwei Köpfe“ – Kapitelplan (Entwurf zur Freigabe, 22.12.2026)
+# Akt IV „Zwei Köpfe“ – Kapitelplan (freigegeben am 22.12.2026)
 
 Grundlage: `docs/STORY-GESAMTBILD.md` (Akt IV, Kopf 3, Wendung W3), Erfahrungen aus Akt II und III, Entscheidung vom
 21.12.2026: ab Akt IV steigt die Schwierigkeit wieder.
@@ -62,8 +62,10 @@ Handbuch-Eintrag, Prüfungen in `storybuild`, `story-play`/`fault-play`, `story-
 - **Bedienung:** Der Phasenwechsel braucht Platz in der Kopfzeile (Phase und Eingriffsziel). Ziel: kein Scrollen bei
   390 × 844 und in der installierten App (seit V2.54.1 auch bei 390 × 780 geprüft).
 
-## Entscheidungen des Projektinhabers (offen)
+## Entscheidungen des Projektinhabers (22.12.2026: alle vier Punkte wie vorgeschlagen freigegeben)
 1. Bauteile: Nachschub je Phase (Vorschlag) oder ein festes Inventar für die ganze Mission?
 2. Vorschau: nur „Phase 1/2“ (Vorschlag) oder der Ort der nächsten Quelle vorab gestrichelt sichtbar?
 3. Ab Phase 2 Eingriffsziel wie beim Störfall (Vorschlag) oder freier Umbau ohne Wertung?
 4. Zuerst Prototyp mit 5 Übungen, dann Kapitel; passen Umfang, Schwierigkeitskurve und XP?
+
+Stand: Prototyp Nachwachsen mit 5 Übungen seit V2.55.0 (`index.html?phasen`), Spieltest ausstehend.

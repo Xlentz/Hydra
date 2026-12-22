@@ -1,0 +1,70 @@
+{
+ "missions": [
+  {
+   "id": "N1", "title": "Erster Trieb",
+   "spec": {"cols":5,"rows":5,"layers":1,"colors":["A","B"],"shafts":[0,0],"len":[4,7],"grow":[["B"]],"tries":60,"seed":2},
+   "before": {"from": "Mira Okafor", "text": "Seit dem Kappen ist es zu ruhig im Netz. Schließ Cyan an – und behalte das Brett im Auge, wenn der Strom fließt."},
+   "growText": ["Da ist sie: eine neue Quelle, genau dort, wo vorher nichts war. Dein Netz steht noch. Schließ auch Violett an."],
+   "after": {"from": "Werkmeister Brandt", "text": "Für jede Quelle, die wir zum Laufen bringen, bricht anderswo eine auf. Gewöhn dich dran."},
+   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach.",
+   "hints": [
+    "Erst Cyan: Die Quelle zeigt nach Osten, die Senke liegt eine Reihe tiefer. Zwei Geraden, dann zwei Bögen.",
+    "Die neue Quelle braucht nur Nachschub, das Netz von Cyan bleibt, wie es ist.",
+    "Violett: von der Quelle zwei Felder gerade nach Süden, in der Ecke nach Westen und ein Feld weiter in die Senke."
+   ]
+  },
+  {
+   "id": "N2", "title": "Platz machen",
+   "spec": {"cols":5,"rows":5,"layers":1,"colors":["A","B"],"shafts":[0,0],"len":[4,7],"grow":[["B"]],"rebuild":2,"tries":60,"seed":37},
+   "before": {"from": "Mira Okafor", "text": "Wieder eine einzelne Leitung. Leg sie sauber – aber denk daran, was beim letzten Mal passiert ist."},
+   "growText": ["Neue Quelle im Westen. Der Nachschub besteht nur aus Bögen. Für Violett fehlen Geraden – die stecken in deinem Netz."],
+   "after": {"from": "Werkmeister Brandt", "text": "Man baut nicht nur an, man baut um. Das alte Netz ist kein Denkmal."},
+   "description": "Verbinde jede Quelle mit ihrer Senke. Nachgewachsene Quellen bringen Nachschub mit, aber nicht immer die passenden Teile.",
+   "hints": [
+    "Cyan: von der Quelle nach Westen, in der Ecke nach Süden in die Senke.",
+    "Nach dem Nachwachsen: Biege Cyan ein Feld früher nach Süden und gleich wieder nach Westen. So werden zwei Geraden frei.",
+    "Violett: von der Quelle zwei Felder nach Osten, dann nach Norden und in der Ecke nach Osten in die Senke."
+   ]
+  },
+  {
+   "id": "N3", "title": "Zwei für einen",
+   "spec": {"cols":5,"rows":5,"layers":1,"colors":["A","B","C"],"shafts":[0,0],"len":[4,6],"grow":[["B","C"]],"rebuild":1,"tries":60,"seed":4},
+   "before": {"from": "Mira Okafor", "text": "Cyan läuft auf einem Umweg. Bring es trotzdem erst einmal zum Laufen."},
+   "growText": ["Zwei auf einmal: Violett und Orange sind aufgebrochen. Der Umweg von Cyan steht Orange im Weg."],
+   "after": {"from": "Werkmeister Brandt", "text": "Eine gekappt, zwei nachgewachsen. Genau wie in der alten Sage. Das gefällt mir nicht."},
+   "description": "Verbinde jede Quelle mit ihrer Senke. Diesmal wachsen zwei Quellen auf einmal nach.",
+   "hints": [
+    "Cyan schlängelt sich zuerst: nach Osten, eine Schleife nach Süden und zurück nach Norden, dann am Ostrand hinunter in die Senke.",
+    "Nach dem Nachwachsen läuft Cyan die ganze obere Reihe gerade durch. Orange nimmt den Platz der alten Schleife.",
+    "Violett: von der Quelle nach Osten, sofort nach Süden und am unteren Rand nach Osten in die Senke. Orange: nach Norden, nach Osten, zwei Felder nach Süden und nach Osten in die Senke."
+   ]
+  },
+  {
+   "id": "N4", "title": "Nachwuchs im Keller",
+   "spec": {"cols":5,"rows":4,"layers":2,"colors":["A","B"],"shafts":[1,2],"len":[5,8],"grow":[["B"]],"rebuild":1,"tries":60,"seed":122},
+   "floors": ["Keller", "Erdgeschoss"],
+   "before": {"from": "Mira Okafor", "text": "Cyan liegt im Keller und muss ins Erdgeschoss. Ein Schacht reicht."},
+   "growText": ["Im Keller ist eine zweite Quelle aufgebrochen, ihre Senke liegt oben. Für Violett fehlt eine Gerade – dein Schacht steht ein Feld zu weit östlich."],
+   "after": {"from": "Werkmeister Brandt", "text": "Unten wächst es, oben merkt man es. So wird das ab jetzt laufen."},
+   "description": "Verbinde jede Quelle mit ihrer Senke, über beide Etagen. Ist das Netz geschlossen, wächst eine neue Quelle nach.",
+   "hints": [
+    "Cyan: im Keller nach Osten bis an den Rand, dort mit dem Schacht hinauf und oben nach Süden, in der Ecke nach Westen in die Senke.",
+    "Nach dem Nachwachsen steigt Cyan ein Feld früher hinauf und läuft oben das letzte Feld nach Osten.",
+    "Violett: im Keller nach Westen, nach Norden, nach Westen und mit einem Schacht hinauf; oben ein Feld nach Norden und nach Osten in die Senke."
+   ]
+  },
+  {
+   "id": "N5", "title": "Wachstumsschub",
+   "spec": {"cols":6,"rows":5,"layers":1,"colors":["A","B","C"],"shafts":[0,0],"len":[4,7],"grow":[["B"],["C"]],"rebuild":1,"tries":60,"seed":136},
+   "before": {"from": "Mira Okafor", "text": "Drei Phasen sind angekündigt. Bau so, dass du umbauen kannst."},
+   "growText": ["Violett ist aufgebrochen. Der Nachschub besteht nur aus Bögen, und Violett braucht Geraden.", "Jetzt auch Orange – und diesmal kommen Geraden mit. Cyan darf wieder den kurzen Weg nehmen."],
+   "after": {"from": "Werkmeister Brandt", "text": "Drei Quellen in einer Schicht. Wenn das im Takt der Baustellen so weitergeht, brauchen wir mehr als Rohre."},
+   "description": "Verbinde jede Quelle mit ihrer Senke. Diese Mission hat drei Phasen.",
+   "hints": [
+    "Cyan: von der Quelle drei Felder nach Norden, dann nach Osten bis zur Ecke und nach Süden in die Senke.",
+    "Phase zwei: Cyan weicht mit Bögen nach Westen aus und gibt zwei Geraden an Violett ab. Violett: nach Süden, nach Westen, dann gerade nach Norden in die Senke.",
+    "Phase drei: Cyan läuft wieder gerade nach Norden. Orange: nach Süden, nach Westen, nach Norden und in der Ecke nach Westen in die Senke."
+   ]
+  }
+ ]
+}

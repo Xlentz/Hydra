@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.54.1_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.55.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -319,6 +319,16 @@ with sync_playwright() as p:
     check('Störfall: Drehen zählt als Eingriff, Neustart stellt das alte Netz wieder her',c1=='1/2' and c2=='0/2' and pg.evaluate("document.querySelectorAll('.cell.wall.crack').length")==1,[c1,c2])
     pg.click('#exitGame');pg.wait_for_selector('[data-fault]')
     check('Störfall: Zurück führt zur Übersicht, Spielstand unverändert, keine Fehler',pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")==before and not errs,errs)
+    # V2.55.0: Prototyp Nachwachsen (?phasen) – Übersicht, Erklärung, Phase 1 ohne Eingriffszähler, kein Spielstand
+    pg.goto(URL+'?phasen');pg.wait_for_selector('[data-phase]')
+    check('?phasen: Übersicht mit 5 Übungen',pg.eval_on_selector_all('[data-phase]','e=>e.length')==5 and 'Zwei Köpfe' in pg.inner_text('.ps-head'))
+    pg.click('[data-phase="0"]');pg.wait_for_selector('#modalBackdrop.show')
+    check('Nachwachsen: Erklärung „Neu: Nachwachsen“ beim ersten Start','NEU: NACHWACHSEN' in pg.inner_text('#modalExtra').upper(),pg.inner_text('#modalExtra'))
+    pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200)
+    ph=pg.evaluate("[document.querySelector('.gs-kicker').textContent,!!document.querySelector('#faultChip'),document.querySelectorAll('.gs-chip-src, .gs-route').length,document.documentElement.scrollHeight,innerHeight]")
+    check('Nachwachsen: Phase 1/2, kein Eingriffszähler, kein Scrollen','PHASE 1/2' in ph[0] and not ph[1] and ph[3]<=ph[4],ph)
+    pg.click('#exitGame');pg.wait_for_selector('[data-phase]')
+    check('Nachwachsen: Zurück führt zur Übersicht, Spielstand unverändert, keine Fehler',pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")==before and not errs,errs)
     # V2.36.0: Story im Spielstand – Startbildschirm-Karte, Übernahme des Prototyp-Fortschritts, XP
     pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:700,levels:{1:{completed:true,stars:3,bestPieces:3}},settings:{}}));localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:{S1:3,S2:2,XX:3},hint:{layers:1}}))")
     pg.goto(URL);pg.wait_for_selector('.hs-story')

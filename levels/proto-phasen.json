@@ -1,0 +1,503 @@
+{
+ "missions": [
+  {
+   "id": "N1",
+   "title": "Erster Trieb",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Seit dem Kappen ist es zu ruhig im Netz. Schließ Cyan an – und behalte das Brett im Auge, wenn der Strom fließt."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Für jede Quelle, die wir zum Laufen bringen, bricht anderswo eine auf. Gewöhn dich dran."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach.",
+   "hints": [
+    "Erst Cyan: Die Quelle zeigt nach Osten, die Senke liegt eine Reihe tiefer. Zwei Geraden, dann zwei Bögen.",
+    "Die neue Quelle braucht nur Nachschub, das Netz von Cyan bleibt, wie es ist.",
+    "Violett: von der Quelle zwei Felder gerade nach Süden, in der Ecke nach Westen und ein Feld weiter in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "out": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "entry": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 2,
+      "elbow": 2
+     }
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 5,
+      "elbow": 3
+     },
+     "minChanges": 4,
+     "rebuild": 0,
+     "text": "Da ist sie: eine neue Quelle, genau dort, wo vorher nichts war. Dein Netz steht noch. Schließ auch Violett an."
+    }
+   ]
+  },
+  {
+   "id": "N2",
+   "title": "Platz machen",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Wieder eine einzelne Leitung. Leg sie sauber – aber denk daran, was beim letzten Mal passiert ist."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Man baut nicht nur an, man baut um. Das alte Netz ist kein Denkmal."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Nachgewachsene Quellen bringen Nachschub mit, aber nicht immer die passenden Teile.",
+   "hints": [
+    "Cyan: von der Quelle nach Westen, in der Ecke nach Süden in die Senke.",
+    "Nach dem Nachwachsen: Biege Cyan ein Feld früher nach Süden und gleich wieder nach Westen. So werden zwei Geraden frei.",
+    "Violett: von der Quelle zwei Felder nach Osten, dann nach Norden und in der Ecke nach Osten in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "out": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "out": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 3,
+      "elbow": 1
+     }
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 3,
+      "elbow": 5
+     },
+     "minChanges": 8,
+     "rebuild": 3,
+     "text": "Neue Quelle im Westen. Der Nachschub besteht nur aus Bögen. Für Violett fehlen Geraden – die stecken in deinem Netz."
+    }
+   ]
+  },
+  {
+   "id": "N3",
+   "title": "Zwei für einen",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Cyan läuft auf einem Umweg. Bring es trotzdem erst einmal zum Laufen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Eine gekappt, zwei nachgewachsen. Genau wie in der alten Sage. Das gefällt mir nicht."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Diesmal wachsen zwei Quellen auf einmal nach.",
+   "hints": [
+    "Cyan schlängelt sich zuerst: nach Osten, eine Schleife nach Süden und zurück nach Norden, dann am Ostrand hinunter in die Senke.",
+    "Nach dem Nachwachsen läuft Cyan die ganze obere Reihe gerade durch. Orange nimmt den Platz der alten Schleife.",
+    "Violett: von der Quelle nach Osten, sofort nach Süden und am unteren Rand nach Osten in die Senke. Orange: nach Norden, nach Osten, zwei Felder nach Süden und nach Osten in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "out": 1,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "out": 0,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "entry": 3,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "entry": 3,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 2,
+      "elbow": 5
+     }
+    },
+    {
+     "ids": [
+      "B",
+      "C"
+     ],
+     "inventory": {
+      "straight": 8,
+      "elbow": 6
+     },
+     "minChanges": 11,
+     "rebuild": 4,
+     "text": "Zwei auf einmal: Violett und Orange sind aufgebrochen. Der Umweg von Cyan steht Orange im Weg."
+    }
+   ]
+  },
+  {
+   "id": "N4",
+   "title": "Nachwuchs im Keller",
+   "floors": [
+    "Keller",
+    "Erdgeschoss"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Cyan liegt im Keller und muss ins Erdgeschoss. Ein Schacht reicht."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Unten wächst es, oben merkt man es. So wird das ab jetzt laufen."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke, über beide Etagen. Ist das Netz geschlossen, wächst eine neue Quelle nach.",
+   "hints": [
+    "Cyan: im Keller nach Osten bis an den Rand, dort mit dem Schacht hinauf und oben nach Süden, in der Ecke nach Westen in die Senke.",
+    "Nach dem Nachwachsen steigt Cyan ein Feld früher hinauf und läuft oben das letzte Feld nach Osten.",
+    "Violett: im Keller nach Westen, nach Norden, nach Westen und mit einem Schacht hinauf; oben ein Feld nach Norden und nach Osten in die Senke."
+   ],
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 0,
+     "z": 1,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 1,
+      "shaft": 1
+     }
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 5,
+      "shaft": 2
+     },
+     "minChanges": 10,
+     "rebuild": 3,
+     "text": "Im Keller ist eine zweite Quelle aufgebrochen, ihre Senke liegt oben. Für Violett fehlt eine Gerade – dein Schacht steht ein Feld zu weit östlich."
+    }
+   ]
+  },
+  {
+   "id": "N5",
+   "title": "Wachstumsschub",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Drei Phasen sind angekündigt. Bau so, dass du umbauen kannst."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Drei Quellen in einer Schicht. Wenn das im Takt der Baustellen so weitergeht, brauchen wir mehr als Rohre."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Diese Mission hat drei Phasen.",
+   "hints": [
+    "Cyan: von der Quelle drei Felder nach Norden, dann nach Osten bis zur Ecke und nach Süden in die Senke.",
+    "Phase zwei: Cyan weicht mit Bögen nach Westen aus und gibt zwei Geraden an Violett ab. Violett: nach Süden, nach Westen, dann gerade nach Norden in die Senke.",
+    "Phase drei: Cyan läuft wieder gerade nach Norden. Orange: nach Süden, nach Westen, nach Norden und in der Ecke nach Westen in die Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "out": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "out": 2,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 5,
+     "y": 3,
+     "z": 0,
+     "out": 2,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "entry": 2,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "entry": 1,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [],
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 2
+     }
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 8
+     },
+     "minChanges": 8,
+     "rebuild": 2,
+     "text": "Violett ist aufgebrochen. Der Nachschub besteht nur aus Bögen, und Violett braucht Geraden."
+    },
+    {
+     "ids": [
+      "C"
+     ],
+     "inventory": {
+      "straight": 7,
+      "elbow": 8
+     },
+     "minChanges": 7,
+     "rebuild": 4,
+     "text": "Jetzt auch Orange – und diesmal kommen Geraden mit. Cyan darf wieder den kurzen Weg nehmen."
+    }
+   ]
+  }
+ ]
+}

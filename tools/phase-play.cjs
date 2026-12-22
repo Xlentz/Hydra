@@ -1,0 +1,98 @@
+// Löst die Übungen des Prototyps „Nachwachsen“ (?phasen, seit V2.55.0) im Browser per Antippen, Phase für Phase, ab Phase 2
+// mit der kleinsten Zahl an Eingriffen (Entwicklerwerkzeug wie tools/fault-play.cjs, nicht in der CI).
+// Aufruf: node tools/phase-play.cjs [--shots <Ordner>]
+// Prüft je Phase: Fluss-Test vor dem Bauen schlägt fehl, Eingriffszähler ab Phase 2 beginnt bei 0 und zeigt nach dem Umbau genau
+// das Ziel, nachgewachsene Quellen pulsieren, Nachschub-Anzeige, nach der letzten Phase „bestanden“ mit allen Zielen erreicht;
+// kein Scrollen bei 390 × 844, keine Konsolenfehler, Spielstand unverändert.
+'use strict';
+const fs = require('fs'), path = require('path');
+global.window = global; require('../src/engine.js'); const E = window.HydraEngine;
+const { solve, toPlacements } = require('./layersolve.cjs');
+const { sig } = require('./faultgen.cjs');
+const { chromium } = require('playwright');
+const ROOT = path.join(__dirname, '..'), DW = ['Norden', 'Osten', 'Süden', 'Westen'], TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
+const proto = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels', 'proto-phasen.json'), 'utf8'));
+
+(async () => {
+  const args = process.argv.slice(2), si = args.indexOf('--shots'), shots = si >= 0 ? args[si + 1] : null;
+  if (shots) fs.mkdirSync(shots, { recursive: true });
+  const br = await chromium.launch({ executablePath: fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined });
+  const ctx = await br.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage();
+  const errs = []; pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  await pg.addInitScript(() => { window.HYDRA_NO_INTRO = true; });
+  await pg.goto('file://' + path.join(ROOT, 'index.html') + '?phasen'); await pg.waitForSelector('[data-phase]');
+  const saveBefore = await pg.evaluate(() => localStorage.getItem('hydra-logic-v2-save'));
+  if (shots) await pg.screenshot({ path: path.join(shots, 'uebersicht.png') });
+  let fails = 0;
+  for (const [mi, m] of proto.missions.entries()) {
+    await pg.click(`[data-phase="${mi}"]`); await pg.waitForSelector('#modalBackdrop.show');
+    if (shots) await pg.screenshot({ path: path.join(shots, `${m.id}-p1-funk.png`) });
+    await pg.click('#modalBackdrop [data-modal-close]'); await pg.waitForTimeout(150);
+    const N = m.cols * m.rows;
+    const shaftUpTool = async () => { if (!await pg.$('[data-piece="portal"].active')) await pg.click('[data-piece="portal"]'); if ((await pg.textContent('[data-shaft-dir]')) !== '▲') await pg.click('[data-piece="portal"]'); };
+    const layer = async z => { if (await pg.$('#layerTabs [data-layer]')) { await pg.click(`#layerTabs [data-layer="${z}"]`); await pg.waitForTimeout(30); } };
+    const label = i => pg.$eval(`[data-cell="${i}"]`, e => e.getAttribute('aria-label'));
+    const turnTo = async (i, w) => { for (let k = 0; k < 5; k++) { if ((' ' + await label(i)).includes(' ' + w)) return; await pg.click(`[data-cell="${i}"]`); await pg.waitForTimeout(30); } throw new Error(`${m.id}: Drehung ${i} ${w} / ${await label(i)}`); };
+    let start = new Map(), ok = true;
+    for (const [p, ph] of m.phases.entries()) {
+      const ids = m.phases.slice(0, p + 1).flatMap(q => q.ids);
+      const L = { ...m, sources: m.sources.filter(o => ids.includes(o.id)), targets: m.targets.filter(o => ids.includes(o.id)), inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0, ...ph.inventory } };
+      const r = solve(L, 3); if (r.count !== 1) throw new Error(`${m.id} Phase ${p + 1}: ${r.count} Lösungen`);
+      const S = toPlacements(L, r.sols[0], E.portsFor);
+      await layer(0);
+      const kicker = await pg.$eval('.gs-kicker', e => e.textContent);
+      const c0 = p ? await pg.$eval('#faultCount', e => e.textContent) : '–';
+      const pulse = p ? await pg.$$eval('#board .cell.new-target', e => e.length) : 0;
+      if (p === 1 && mi === 0) { // „Neu starten“ in Phase 2 setzt auf den Beginn der Phase zurück, das Netz bleibt
+        const k0 = [...start.keys()][0]; await layer(Math.floor(k0 / N)); await pg.click(`[data-cell="${k0}"]`); await pg.waitForTimeout(60);
+        const c1x = await pg.$eval('#faultCount', e => e.textContent); await pg.click('#resetBtn'); await pg.waitForTimeout(150);
+        const ttl = await pg.$eval('#modalTitle', e => e.textContent).catch(() => ''); await pg.click('#modalActions .primary').catch(() => {}); await pg.waitForTimeout(150);
+        const c2x = await pg.$eval('#faultCount', e => e.textContent), net = await pg.$$eval('#board [data-cell]', e => e.filter(b => /Grad/.test(b.getAttribute('aria-label'))).length);
+        const rOk = c1x === `1/${ph.minChanges}` && ttl === 'Phase neu beginnen' && c2x === `0/${ph.minChanges}` && net === start.size; if (!rOk) ok = false;
+        console.log(`  ${rOk ? 'ok ' : 'FEHLER'} ${m.id} Neu starten in Phase 2: ${c1x} → „${ttl}“ → ${c2x}, Netz ${net}/${start.size} Felder`); await layer(0); }
+      await pg.click('#testBtn'); await pg.waitForTimeout(400); const fb0 = await pg.$eval('#gameFeedback', e => e.textContent);
+      await pg.waitForSelector('#board [data-cell]', { timeout: 5000 }); await pg.waitForTimeout(200);
+      // Umbau: wie beim Störfall; liegen gebliebene Teile nur entfernen, wenn das Inventar es verlangt
+      const erase = new Set();
+      for (const [k, q] of start) if (S.has(k) && sig(S.get(k)) !== sig(q)) { erase.add(k); if (q.type === 'shaft') erase.add(q.link); }
+      const keep = Object.fromEntries(TYPES.map(t => [t, 0])), need = Object.fromEntries(TYPES.map(t => [t, 0]));
+      for (const q of S.values()) need[q.type] += q.type === 'shaft' ? 0.5 : 1;
+      const left = [...start].filter(([k]) => !S.has(k));
+      for (const [, q] of left) keep[q.type] += q.type === 'shaft' ? 0.5 : 1;
+      for (const t of TYPES) { let over = need[t] + keep[t] - L.inventory[t]; for (const [k, q] of left) if (over > 0 && q.type === t && !erase.has(k)) { erase.add(k); if (t === 'shaft') erase.add(q.link); over -= 1; } }
+      if (erase.size) { await pg.click('[data-piece="erase"]'); for (const k of erase) { await layer(Math.floor(k / N)); if (!(await label(k)).startsWith('Freies')) { await pg.click(`[data-cell="${k}"]`); await pg.waitForTimeout(30); } } }
+      for (const [i, q] of S) {
+        const present = start.has(i) && !erase.has(i);
+        if (q.type === 'shaft') { const z = Math.floor(i / N), zl = Math.floor(q.link / N); if (z > zl) continue;
+          await layer(z); if (!present) { await shaftUpTool(); await pg.click(`[data-cell="${i}"]`); await pg.waitForTimeout(40); }
+          await turnTo(i, 'Anschluss nach ' + DW[(1 + q.rotation) % 4]); const o = S.get(q.link); await layer(zl); await turnTo(q.link, 'Anschluss nach ' + DW[(1 + o.rotation) % 4]); }
+        else { await layer(Math.floor(i / N)); if (!present) { await pg.click(`[data-piece="${q.type}"]`); await pg.click(`[data-cell="${i}"]`); await pg.waitForTimeout(40); }
+          if (q.type === 'straight') { const l = await label(i); if (!l.includes(`${q.rotation * 90} Grad`) && !l.includes(`${((q.rotation + 2) % 4) * 90} Grad`)) await turnTo(i, `${q.rotation * 90} Grad`); }
+          else if (q.type !== 'cross') await turnTo(i, `${q.rotation * 90} Grad`); }
+      }
+      await layer(0); const c1 = p ? await pg.$eval('#faultCount', e => e.textContent) : '–';
+      const sh = await pg.evaluate(() => [document.documentElement.scrollHeight, innerHeight]);
+      if (shots) await pg.screenshot({ path: path.join(shots, `${m.id}-p${p + 1}-gebaut.png`) });
+      await pg.click('#testBtn'); await pg.waitForSelector('#modalBackdrop.show', { timeout: 6000 }).catch(() => {}); await pg.waitForTimeout(200);
+      const title = await pg.$eval('#modalTitle', e => e.textContent).catch(() => ''), extra = await pg.$eval('#modalExtra', e => e.textContent).catch(() => '');
+      if (shots) await pg.screenshot({ path: path.join(shots, `${m.id}-p${p + 1}-ende.png`) });
+      const last = p === m.phases.length - 1, nx = m.phases[p + 1];
+      const pOk = kicker.includes(`PHASE ${p + 1}/${m.phases.length}`) && /Kein gültiger/.test(fb0) && sh[0] <= sh[1]
+        && (!p || (c0 === `0/${ph.minChanges}` && c1 === `${ph.minChanges}/${ph.minChanges}` && pulse >= ph.ids.length))
+        && (last ? /ALLE QUELLEN VERSORGT/.test(title) && extra.includes('BESTANDEN') && !extra.includes('überschritten') : /Nachgewachsen/i.test(title) && extra.includes('Nachschub') && extra.includes(`höchstens ${nx.minChanges}`));
+      if (!pOk) ok = false;
+      console.log(`  ${pOk ? 'ok ' : 'FEHLER'} ${m.id} Phase ${p + 1}/${m.phases.length}: Start ${c0}, pulsierend ${pulse}, nach Bau ${c1} → ${title} | ${extra.replace(/\s+/g, ' ').slice(0, 110)} | Höhe ${sh.join('/')}`);
+      start = S;
+      if (!last) { await pg.click('#modalBackdrop [data-modal-close]'); await pg.waitForTimeout(200); }
+    }
+    if (!ok) fails++;
+    console.log(`${ok ? 'PASS' : 'FAIL'} ${m.id} „${m.title}“ (${m.phases.length} Phasen, ${m.layers} Etage${m.layers > 1 ? 'n' : ''})`);
+    await pg.click('#phaseBack'); await pg.waitForSelector('[data-phase]');
+  }
+  const done = await pg.$$eval('[data-phase] .level-status.complete', e => e.length);
+  const same = saveBefore === await pg.evaluate(() => localStorage.getItem('hydra-logic-v2-save'));
+  if (!same || errs.length || done !== proto.missions.length) fails++;
+  console.log(`Übersicht: ${done}/${proto.missions.length} erledigt; Spielstand unverändert: ${same}; Konsolenfehler: ${errs.length ? errs.join(' | ') : 'keine'}`);
+  await br.close();
+  console.log(fails ? `FEHLER: ${fails}` : 'ALLE PHASEN-ÜBUNGEN GELÖST'); process.exit(fails ? 1 : 0);
+})();

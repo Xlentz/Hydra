@@ -1,4 +1,4 @@
-# Roadmap und offene Punkte (Stand V2.54.1)
+# Roadmap und offene Punkte (Stand V2.55.0)
 
 ## Empfohlene Reihenfolge
 1. ~~**Abnahme Level 21–150**~~ Stand 14.12.2026: Projektinhaber hat 140 Missionen gelöst (Einfach 46/46, Mittel 40/40, Schwer 51/65, Experte 3/49), keine besonderen Auffälligkeiten. Rückmeldungen zu einzelnen Leveln weiterhin willkommen.
@@ -7,7 +7,7 @@
 
 Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Schaltwerke (61–80), 6 Portalnetz (81–100), 7 Lastverteilung (101–120), 8 Leitwarte (121–140), 9 Hochspannung (141–150). Keine vom Spieler gesetzten Portale (Entscheidung vom 09.12.2026).
 
-## Story (Stand 21.12.2026)
+## Story (Stand 22.12.2026)
 - **Akt I–III veröffentlicht** (Kapitel 1–18, 154 Aufgaben, V2.31.0–V2.54.0). Rahmenhandlung `docs/STORY-GESAMTBILD.md`,
   Pläne `docs/STORY-AKT2-PLAN.md` und `docs/STORY-AKT3-PLAN.md`.
 - **Audit V2.54.0 (21.12.2026):** `docs/STORY-AUDIT-V2.54.md` – kein Fehler in der App; Prüfwerkzeuge `story-play` und
@@ -15,8 +15,10 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 - **Entschieden 21.12.2026 (Freigabe „K“ zu den Vorschlägen im Audit):** keine eigene Stufe „Hyper“ (Kapitel 6 spricht von
   der höchsten Schwierigkeit der Story); ab Akt IV steigt die Schwierigkeit wieder; Kurzerklärung „Neu: Gekappt“;
   geheimes Ende zählt die Logbuch-Einträge des gewählten HL-7-Wegs.
-- **Offen:** Wonach die Abschlusskarte der Stadt leuchtet (erst für Akt IX nötig). Kapitelplan Akt IV „Zwei Köpfe“
-  (Mechanik „Nachwachsen“) zur Freigabe.
+- **V2.54.1 auf dem iPhone abgenommen (22.12.2026):** Feldgröße nach Wechsel aus 3D korrekt, Begriff „Etage“.
+- **Akt IV „Zwei Köpfe“:** Kapitelplan `docs/STORY-AKT4-PLAN.md` am 22.12.2026 freigegeben (Nachschub je Phase, Vorschau nur
+  „Phase 1/2“, Eingriffsziel ab Phase 2, zuerst Prototyp). Prototyp Nachwachsen seit V2.55.0 (`?phasen`), Spieltest ausstehend.
+- **Offen:** Wonach die Abschlusskarte der Stadt leuchtet (erst für Akt IX nötig).
 
 ## Weitere offene Punkte
 - **Startbildschirm, Dienstgrade, Story ohne Sterne (V2.38.0, Rückmeldung 17.12.2026):** Story oben und abgesetzt, nächste Mission und Systemstatus in einer Karte, 12 Dienstgrade mit XP und Meilensteinen statt fünf Rängen, Story und Störfall ohne Sterne. **Offen:** Abnahme auf dem iPhone; Namen und Schwellen der Dienstgrade; Abschlusskarte der Stadt leuchtet künftig nicht nach Sternen, sondern z. B. nach Logbuch-Funden und erreichten Störfall-Zielen (anzupassen in `docs/STORY-GESAMTBILD.md`, sobald entschieden). Der Story-Fortschritt aus Safari liegt nicht in der installierten App (getrennter Speicher unter iOS); übertragen nur per Export/Import.

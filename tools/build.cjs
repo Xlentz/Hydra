@@ -63,8 +63,15 @@ for (const m of tubeProto.missions) {
     throw new Error(`Rohrpost ${m.id}: title, before, after, drei Hinweise und tubes sind Pflicht.`);
   for (const t of m.tubes) for (const e of [t.a, t.b]) if (!(e.dir >= 0 && e.dir <= 3) || e.z >= m.layers) throw new Error(`Rohrpost ${m.id}: Station von ${t.id} ungültig.`);
 }
+// --- Prototyp Nachwachsen (seit V2.55.0, Akt IV): levels/proto-phasen.json -> root.HydraPhaseProto (nur über ?phasen)
+const phaseProto = fs.existsSync(path.join(root, 'levels', 'proto-phasen.json')) ? JSON.parse(read('levels/proto-phasen.json')) : { missions: [] };
+for (const m of phaseProto.missions) {
+  if (!m.id || !m.title || !m.before || !m.after || !Array.isArray(m.hints) || m.hints.length !== 3 || !Array.isArray(m.phases) || m.phases.length < 2)
+    throw new Error(`Phasen ${m.id}: title, before, after, drei Hinweise und mindestens zwei Phasen sind Pflicht.`);
+  m.phases.forEach((p, k) => { if (!p.ids || !p.ids.length || !p.inventory || (k && (!(p.minChanges >= 1) || !p.text))) throw new Error(`Phasen ${m.id}: Phase ${k + 1} unvollständig.`); });
+}
 const tiersOut = { openAfter: tierData.openAfter, tiers: tierData.tiers.map(({ key, title, xp, ids }) => ({ key, title, xp, ids })) };
-const levelsJs = '(function(root){\n"use strict";\n// GENERIERT aus levels/*.json durch tools/build.cjs – nicht von Hand bearbeiten.\nconst levels = [\n' + allLevels.map(l => JSON.stringify(l)).join(',\n') + '\n];\nroot.HydraLevels = Object.freeze(levels);\nroot.HydraChapters = Object.freeze(' + JSON.stringify(chapters) + ');\nroot.HydraTiers = Object.freeze(' + JSON.stringify(tiersOut) + ');\nroot.HydraStory = Object.freeze(' + JSON.stringify(story) + ');\nroot.HydraFaultProto = Object.freeze(' + JSON.stringify(faultProto) + ');\nroot.HydraTubeProto = Object.freeze(' + JSON.stringify(tubeProto) + ');\n})(typeof window !== "undefined" ? window : globalThis);\n';
+const levelsJs = '(function(root){\n"use strict";\n// GENERIERT aus levels/*.json durch tools/build.cjs – nicht von Hand bearbeiten.\nconst levels = [\n' + allLevels.map(l => JSON.stringify(l)).join(',\n') + '\n];\nroot.HydraLevels = Object.freeze(levels);\nroot.HydraChapters = Object.freeze(' + JSON.stringify(chapters) + ');\nroot.HydraTiers = Object.freeze(' + JSON.stringify(tiersOut) + ');\nroot.HydraStory = Object.freeze(' + JSON.stringify(story) + ');\nroot.HydraFaultProto = Object.freeze(' + JSON.stringify(faultProto) + ');\nroot.HydraTubeProto = Object.freeze(' + JSON.stringify(tubeProto) + ');\nroot.HydraPhaseProto = Object.freeze(' + JSON.stringify(phaseProto) + ');\n})(typeof window !== "undefined" ? window : globalThis);\n';
 const levelsSource = levelsJs;
 // --- Build-Kennung: Hash über alle ausgelieferten Quellen. Jede Änderung ergibt eine neue Kennung,
 // an der die installierte App erkennt, dass sie neu laden muss (version.json vs. src/build-info.js).
