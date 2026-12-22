@@ -1,0 +1,1242 @@
+{
+ "chapter": 21,
+ "act": 4,
+ "title": "Zwei für einen",
+ "intro": "Jetzt nimmt die Hydra ihre Regel wörtlich: Ist dein Netz geschlossen, brechen zwei Quellen auf einmal auf. Gib her, was die alte Leitung entbehren kann – und achte darauf, was zur selben Zeit oben geschieht.",
+ "recap": "Bisher: Turm 7 ist am Netz, und mit seinem Licht hat unten der Boden gezittert. Vells Bauzeitenplan sieht zwei weitere Türme vor. Lorentz' Notiz steht noch im Raum: Jeder Kopf, der fällt, kommt doppelt wieder.",
+ "missions": [
+  {
+   "id": "J1",
+   "title": "Doppelt",
+   "floors": [
+    "Baufeld"
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Meine Wachstumskurve zeigt zwei Spitzen zur selben Zeit. Ein Messfehler ist unwahrscheinlich. Leg Cyan, ich zähle mit."
+     }
+    }
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Lorentz schreibt: Schlag einen Kopf ab, und zwei wachsen nach. Ich hielt das für ein Bild. Leg Cyan – aber rechne mit mehr als einem Besucher."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Zwei auf einen Schlag. Es war also kein Bild, es war eine Messung."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wachsen zwei neue Quellen auf einmal nach; baue dann mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan besteht nur aus Bögen: hinauf und nach Westen, dann in Wellen nach Süden – erst nach links, dann zurück nach rechts und zuletzt von Osten in die Senke.",
+    "Nach dem Nachwachsen gibt es genug Geraden. Lass Cyan nach der oberen Kehre gerade nach Süden laufen, dann werden vier Bögen frei: je zwei für Violett und Orange.",
+    "Violett am Ende: vier Felder nach Norden, ein Feld nach Osten in die Senke. Orange am Ende: ein Feld nach Osten, drei Felder nach Norden, ein Feld nach Osten in die Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "out": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "out": 0,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "out": 1,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "entry": 3,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "entry": 3,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 7,
+    "elbow": 7
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "elbow": 7
+     }
+    },
+    {
+     "ids": [
+      "B",
+      "C"
+     ],
+     "inventory": {
+      "straight": 7,
+      "elbow": 7
+     },
+     "minChanges": 11,
+     "rebuild": 4,
+     "text": "Violett und Orange sind im selben Moment aufgebrochen, links und rechts von dir. Beide brauchen Bögen, und die stecken alle in Cyan."
+    }
+   ]
+  },
+  {
+   "id": "J2",
+   "title": "Zangengriff",
+   "floors": [
+    "Baufeld"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Ein langer Strang außen herum, das ist schnell gelegt. Schnell gelegt heißt hier leider auch: schnell im Weg."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Drei Stränge, und keiner klemmt. Meine Finger schon."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wachsen zwei neue Quellen auf einmal nach; baue dann mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan: von der Quelle gerade nach Süden bis in die unterste Reihe, nach Westen und von unten in die Senke.",
+    "Kürz bei Cyan die untere Ecke mit einer Treppe ab: eine Reihe früher nach Westen, ein Feld nach Süden, weiter nach Westen. Orange läuft links neben Cyan hinunter, Violett außen am linken Rand herum.",
+    "Violett am Ende: ein Feld nach Norden, ein Feld nach Westen, zwei Felder nach Norden, zwei Felder nach Osten, ein Feld nach Norden in die Senke. Orange am Ende: ein Feld nach Westen, drei Felder nach Süden, zwei Felder nach Westen in die Senke."
+   ],
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "out": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 5,
+     "z": 0,
+     "out": 0,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "out": 3,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "entry": 2,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "entry": 1,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 7,
+    "elbow": 10
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 2
+     }
+    },
+    {
+     "ids": [
+      "B",
+      "C"
+     ],
+     "inventory": {
+      "straight": 7,
+      "elbow": 10
+     },
+     "minChanges": 15,
+     "rebuild": 3,
+     "text": "Oben Orange, unten Violett – sie nehmen Cyan in die Zange. Gib unten zwei Geraden her und kürz die Ecke ab."
+    }
+   ]
+  },
+  {
+   "id": "J3",
+   "title": "Vier Abnehmer",
+   "floors": [
+    "Verteilerfeld"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Zwei Kräne, ein Splitter. Und wenn wieder zwei Quellen kommen, brauchen wir jeden Bogen, den du hier verbaust."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Fünf Abnehmer an drei Quellen. In Vells Antrag standen zwei."
+   },
+   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wachsen zwei neue Quellen auf einmal nach; baue dann mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan macht gleich hinter der Quelle einen Buckel aus Bögen nach oben und wieder herunter. Danach teilt der Splitter in der untersten Reihe: ein Ast geht nach Norden, der andere um die rechte Ecke.",
+    "Der Splitter von Cyan bleibt stehen. Ersetz den Buckel davor durch Geraden. Violett teilt sich in seiner Reihe, Orange läuft direkt über Cyan nach Westen bis an den Rand.",
+    "Violett am Ende: drei Felder nach Westen in den Splitter. Ein Ast: ein Feld nach Westen, ein Feld nach Norden in die Senke; der andere: zwei Felder nach Süden in die Senke. Orange am Ende: ein Feld nach Süden, drei Felder nach Westen, zwei Felder nach Norden in die Senke."
+   ],
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 5,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 5,
+     "y": 1,
+     "z": 0,
+     "out": 3,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "out": 2,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 5,
+     "y": 4,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "A",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#b28aff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "entry": 2,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 9,
+    "elbow": 5,
+    "splitter": 2
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 1,
+      "elbow": 5,
+      "splitter": 1
+     }
+    },
+    {
+     "ids": [
+      "B",
+      "C"
+     ],
+     "inventory": {
+      "straight": 9,
+      "elbow": 5,
+      "splitter": 2
+     },
+     "minChanges": 12,
+     "rebuild": 4,
+     "text": "Von rechts kommt Violett mit zwei Abnehmern, aus der Mitte Orange. Cyan muss unten gerade werden und seine Bögen hergeben."
+    }
+   ]
+  },
+  {
+   "id": "J4",
+   "title": "Zwei Stockwerke",
+   "floors": [
+    "Keller",
+    "Rohbau"
+   ],
+   "reward": "twin",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Cyan bleibt im Keller. Der Rohbau darüber ist leer. Was glaubst du, wie lange noch?"
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Im Rohbau stand ein Doppelanschluss, noch in Ölpapier. Lorentz' Handschrift: für den Fall, dass beide zugleich kommen."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wachsen zwei neue Quellen auf einmal nach; baue dann mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan läuft außen herum: hinauf, die obere Reihe ganz nach Westen und am linken Rand hinunter in die Senke.",
+    "Für Orange fehlen Geraden. Lass Cyan schon ein Feld vor der linken Ecke nach Süden biegen und über eine Treppe an den Rand gehen. Violett steigt im Rohbau als Treppe aus Bögen auf.",
+    "Violett am Ende: ein Feld nach Norden, ein Feld nach Osten, ein Feld nach Norden, ein Feld nach Osten, ein Feld nach Norden in die Senke. Orange am Ende: ein Feld nach Süden, drei Felder nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Norden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "out": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 3,
+     "z": 1,
+     "out": 0,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "out": 2,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 0,
+     "z": 1,
+     "entry": 2,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 4,
+     "y": 2,
+     "z": 1,
+     "entry": 2,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 9,
+    "shaft": 1
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 5,
+      "elbow": 2
+     }
+    },
+    {
+     "ids": [
+      "B",
+      "C"
+     ],
+     "inventory": {
+      "straight": 5,
+      "elbow": 9,
+      "shaft": 1
+     },
+     "minChanges": 13,
+     "rebuild": 3,
+     "text": "Eine Quelle im Keller, eine im Rohbau, beide zugleich. Violett bleibt oben, Orange muss hinauf – und beide brauchen Bauteile."
+    }
+   ]
+  },
+  {
+   "id": "R18",
+   "title": "Doppelanschluss",
+   "floors": [
+    "Werkbank"
+   ],
+   "kind": "repair",
+   "part": "twin",
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Doppelanschluss nimmt zwei neue Leitungen auf einmal auf. Sagt Lorentz. Häng erst die eine Prüfquelle dran."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Zwei Anschlüsse, ein Handgriff. Der Mann hat nicht gegen die Hydra gebaut. Er hat für sie gebaut."
+   },
+   "description": "Werkstatt: Verbinde die Prüfquelle mit der Senke. Wachsen zwei weitere nach, streck die erste Leitung und schließ alle drei an.",
+   "hints": [
+    "Cyan ist eine Schlange aus Bögen: hinunter und nach Westen, dann zurück nach Osten und zuletzt von Osten in die Senke.",
+    "Lass Cyan am rechten Rand gerade hinunterlaufen. Violett geht links außen herum, Orange direkt unter seiner Quelle nach Westen.",
+    "Violett am Ende: zwei Felder nach Süden, zwei Felder nach Osten in die Senke. Orange am Ende: ein Feld nach Süden, zwei Felder nach Westen, ein Feld nach Norden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 4,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "out": 2,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "entry": 3,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 5,
+    "elbow": 5
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "elbow": 5
+     }
+    },
+    {
+     "ids": [
+      "B",
+      "C"
+     ],
+     "inventory": {
+      "straight": 5,
+      "elbow": 5
+     },
+     "minChanges": 8,
+     "rebuild": 4,
+     "text": "Beide Prüfquellen laufen. Cyan hat zu viele Bögen – streck es, dann reicht es für alle drei."
+    }
+   ]
+  },
+  {
+   "id": "J5",
+   "title": "Kreuzfeuer",
+   "floors": [
+    "Querstraße"
+   ],
+   "variants": {
+    "isolate": {
+     "after": {
+      "from": "Werkmeister Brandt",
+      "text": "Drei Leitungen, zwei Kreuzungen, und alles von Hand gerechnet. Am selben Tag hat Vell oben zwei Baugruben ausheben lassen. Zwei."
+     }
+    }
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Keine Geraden im Lager, nur Bögen und zwei Kreuzungen. Nimm die Kreuzungen als Geraden – vorerst."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Drei Leitungen, zwei Kreuzungen, kein Kurzschluss. Am selben Tag hat Vell oben zwei Baugruben ausheben lassen. Zwei."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wachsen zwei neue Quellen auf einmal nach; baue dann mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan läuft hinter der Quelle durch beide Kreuzungen nach Osten und steigt dann über eine Treppe aus Bögen zur Senke.",
+    "Eine Kreuzung bleibt direkt hinter der Quelle von Cyan, dort steigt Violett hindurch. Die andere kommt direkt hinter die Quelle von Orange. Cyan läuft jetzt gerade bis an den rechten Rand und dort hinauf.",
+    "Violett am Ende: zwei Felder nach Westen, zwei Felder nach Norden, ein Feld nach Westen, zwei Felder nach Norden in die Senke. Orange am Ende: vier Felder nach Osten, ein Feld nach Norden, ein Feld nach Osten, ein Feld nach Norden, ein Feld nach Westen in die Senke."
+   ],
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 5,
+     "z": 0,
+     "out": 3,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "out": 1,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 5,
+     "y": 2,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "entry": 2,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "entry": 1,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 8,
+    "cross": 2
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "elbow": 3,
+      "cross": 2
+     }
+    },
+    {
+     "ids": [
+      "B",
+      "C"
+     ],
+     "inventory": {
+      "straight": 6,
+      "elbow": 8,
+      "cross": 2
+     },
+     "minChanges": 16,
+     "rebuild": 4,
+     "text": "Violett von unten, Orange von links, und beide müssen quer. Jetzt werden die Kreuzungen als Kreuzungen gebraucht."
+    }
+   ]
+  },
+  {
+   "id": "J6",
+   "title": "Fahrstuhl",
+   "floors": [
+    "Keller",
+    "Rohbau"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Cyan fährt einmal hinauf in den Rohbau. Ein Schacht, drei Geraden, fertig. Schöne Arbeit für einen Vormittag."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Drei Schächte, drei Farben, alle in Bewegung. Aus dem Vormittag ist ein Tag geworden."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wachsen zwei neue Quellen auf einmal nach; baue dann mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan: am linken Rand gerade hinunter, in der Ecke per Schacht in den Rohbau und dort nach Osten in die Senke.",
+    "Schick Cyan ein Feld früher durch den Schacht nach oben; im Rohbau führt ein Bogen um die Ecke zur Senke. Orange fällt neben seiner Quelle in den Keller, Violett steigt am rechten Rand auf.",
+    "Violett am Ende: ein Feld nach Norden, zwei Felder nach Osten, ein Feld nach Süden, durch den Schacht eine Etage hinauf, ein Feld nach Süden in die Senke. Orange am Ende: ein Feld nach Westen, ein Feld nach Süden, durch den Schacht eine Etage hinab, ein Feld nach Süden, zwei Felder nach Westen in die Senke."
+   ],
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "out": 0,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 4,
+     "y": 0,
+     "z": 1,
+     "out": 3,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 3,
+     "z": 1,
+     "entry": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 2,
+     "z": 1,
+     "entry": 0,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "entry": 1,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 5,
+    "shaft": 3
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 3,
+      "shaft": 1
+     }
+    },
+    {
+     "ids": [
+      "B",
+      "C"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 5,
+      "shaft": 3
+     },
+     "minChanges": 14,
+     "rebuild": 3,
+     "text": "Orange will aus dem Rohbau hinunter, Violett aus dem Keller hinauf. Zwei Schächte kommen dazu, aber die Geraden sind knapp."
+    }
+   ]
+  },
+  {
+   "id": "J7",
+   "title": "Kurze Leitung",
+   "floors": [
+    "Baufeld"
+   ],
+   "variants": {
+    "restart": {
+     "after": {
+      "from": "Leitrechner HL-7",
+      "text": "Abgleich beendet. Jede dieser Quellen ist aufgebrochen, als oben ein Fundament gegossen wurde. Abweichung: unter einer Minute. Das ist kein Zufall."
+     }
+    }
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Drei Geraden, mehr braucht Cyan nicht. Wenn es hier so einfach aussieht, werde ich inzwischen nervös."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Ich habe die Zeiten verglichen. Jede dieser Quellen ist aufgebrochen, als oben ein Fundament gegossen wurde. Auf die Minute."
+   },
+   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wachsen zwei neue Quellen auf einmal nach; baue dann mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan läuft am rechten Rand gerade hinauf in die Senke.",
+    "Bögen gibt es genug, Geraden nicht. Lass Cyan gleich hinter der Quelle nach Westen ausweichen und über dem nächsten Feld zurück an den Rand kommen. Violett teilt sich unter seinem ersten Bogen, Orange macht oben eine Schleife um die Wand.",
+    "Violett am Ende: ein Feld nach Osten, ein Feld nach Süden in den Splitter. Ein Ast: ein Feld nach Süden, ein Feld nach Osten in die Senke; der andere: zwei Felder nach Osten, ein Feld nach Süden in die Senke. Orange am Ende: zwei Felder nach Westen, zwei Felder nach Norden, zwei Felder nach Osten in die Senke."
+   ],
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 5,
+     "y": 5,
+     "z": 0,
+     "out": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "out": 1,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "out": 3,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 5,
+     "y": 1,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 5,
+     "z": 0,
+     "entry": 3,
+     "color": "#b28aff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 5,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "entry": 3,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 9,
+    "splitter": 1
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 3
+     }
+    },
+    {
+     "ids": [
+      "B",
+      "C"
+     ],
+     "inventory": {
+      "straight": 5,
+      "elbow": 9,
+      "splitter": 1
+     },
+     "minChanges": 14,
+     "rebuild": 2,
+     "text": "Violett mit zwei Abnehmern und Orange, beide hungrig nach Geraden. Cyan muss einen Umweg aus Bögen nehmen, damit es reicht."
+    }
+   ]
+  },
+  {
+   "id": "J8",
+   "title": "Fundamente",
+   "floors": [
+    "Fundament"
+   ],
+   "logbook": {
+    "id": "L20",
+    "x": 1,
+    "y": 2,
+    "z": 0,
+    "title": "Lastrechnung",
+    "from": "Dr. Lorentz",
+    "text": "Mit jedem Turm steigt der Verbrauch, und mit dem Verbrauch der Druck in der Tiefe. Ein Turm, ein Kopf. Ich habe es dem Bauamt vorgelegt. Man hat mir für die Mühe gedankt."
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Hier wurden die Fundamente von Turm 8 und Turm 9 geplant. Leg Cyan um den Pfeiler – und sieh dir den Pfeiler genau an."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Lorentz hat es ausgerechnet, lange vor uns. Nicht das Kappen allein lässt sie wachsen. Es ist die Last von oben."
+   },
+   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wachsen zwei neue Quellen auf einmal nach; baue dann mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan geht nach Westen an den Rand, hinauf bis in die Ecke, die obere Reihe nach Osten und hinunter in die Senke.",
+    "Kürz bei Cyan die obere linke Ecke mit einer Treppe ab, das spart Geraden. Orange kommt am rechten Rand herunter und teilt sich in der Mitte; Violett läuft unten entlang und schickt einen Ast hinauf.",
+    "Violett am Ende: zwei Felder nach Osten in den Splitter. Ein Ast: drei Felder nach Osten in die Senke; der andere: zwei Felder nach Norden, ein Feld nach Osten in die Senke. Orange am Ende: zwei Felder nach Süden, ein Feld nach Westen in den Splitter. Ein Ast: zwei Felder nach Westen, ein Feld nach Norden in die Senke; der andere: zwei Felder nach Süden, ein Feld nach Osten in die Senke."
+   ],
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "out": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 5,
+     "z": 0,
+     "out": 1,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 5,
+     "y": 5,
+     "z": 0,
+     "entry": 3,
+     "color": "#b28aff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "entry": 3,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "entry": 2,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "C",
+     "x": 5,
+     "y": 4,
+     "z": 0,
+     "entry": 3,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 9,
+    "elbow": 9,
+    "splitter": 2
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 3
+     }
+    },
+    {
+     "ids": [
+      "B",
+      "C"
+     ],
+     "inventory": {
+      "straight": 9,
+      "elbow": 9,
+      "splitter": 2
+     },
+     "minChanges": 17,
+     "rebuild": 3,
+     "text": "Zwei Quellen, vier Abnehmer. Beide neuen Farben brauchen einen Splitter, und Cyan muss an der oberen Ecke ausweichen."
+    }
+   ]
+  },
+  {
+   "id": "J9",
+   "title": "Zwei für einen",
+   "floors": [
+    "Baufeld Nord"
+   ],
+   "variants": {
+    "isolate": {
+     "after": {
+      "from": "Werkmeister Brandt",
+      "text": "Zwei Türme oben, zwei Köpfe unten, in derselben Sekunde. HL-7 hätte es uns früher gesagt. Wir flicken unten, was oben gebaut wird – die Hydra wächst mit der Stadt."
+     }
+    }
+   },
+   "before": {
+    "from": "Direktor Vell",
+    "text": "Heute gehen Turm 8 und Turm 9 gemeinsam ans Netz. Zwei Türme an einem Tag! Die Leitwarte sorgt für einen ruhigen Ablauf."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Zwei Türme oben, zwei Köpfe unten, in derselben Sekunde. Wir haben die ganze Zeit unten repariert, was oben gebaut wird. Die Hydra wächst nicht gegen die Stadt. Sie wächst mit ihr."
+   },
+   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wachsen zwei neue Quellen auf einmal nach; baue dann mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan läuft die obere Reihe nach Westen. Kurz vor der Ecke teilt der Splitter: geradeaus zur einen Senke, nach Süden zur anderen.",
+    "Schieb den Splitter von Cyan ein Feld näher an die Quelle; der untere Ast kommt über zwei Bögen zur Senke. Violett steigt gleich auf und teilt sich, Orange biegt unten an den rechten Rand und teilt sich auf halber Höhe.",
+    "Violett am Ende: ein Feld nach Osten, ein Feld nach Norden in den Splitter. Ein Ast: zwei Felder nach Norden in die Senke; der andere: zwei Felder nach Westen, ein Feld nach Norden in die Senke. Orange am Ende: ein Feld nach Süden, ein Feld nach Osten, zwei Felder nach Norden in den Splitter. Ein Ast: drei Felder nach Norden in die Senke; der andere: zwei Felder nach Westen, ein Feld nach Norden in die Senke."
+   ],
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "out": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 5,
+     "z": 0,
+     "out": 1,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "out": 2,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "A",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "entry": 2,
+     "color": "#b28aff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "entry": 2,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "C",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "entry": 2,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 8,
+    "elbow": 7,
+    "splitter": 3
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 3,
+      "splitter": 1
+     }
+    },
+    {
+     "ids": [
+      "B",
+      "C"
+     ],
+     "inventory": {
+      "straight": 8,
+      "elbow": 7,
+      "splitter": 3
+     },
+     "minChanges": 17,
+     "rebuild": 3,
+     "text": "Zwei Türme, zwei Quellen. Jede hat zwei Abnehmer: Du brauchst drei Splitter und jede Gerade, die Cyan entbehren kann."
+    }
+   ]
+  }
+ ]
+}

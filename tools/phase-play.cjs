@@ -51,7 +51,8 @@ const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : `[data-phase="$
       await layer(0);
       const kicker = await pg.$eval('.gs-kicker', e => e.textContent);
       const c0 = p ? await pg.$eval('#faultCount', e => e.textContent) : '–';
-      const pulse = p ? await pg.$$eval('#board .cell.new-target', e => e.length) : 0;
+      let pulse = 0; if (p) { for (let z = 0; z < m.layers; z++) { await layer(z); pulse += await pg.$$eval('#board .cell.new-target', e => e.length); } await layer(0); } // V2.58.0: alle Etagen
+      const pulseWant = p ? [...m.sources, ...m.targets].filter(o => ph.ids.includes(o.id)).length : 0;
       if (p === 1 && mi === 0) { // „Neu starten“ in Phase 2 setzt auf den Beginn der Phase zurück, das Netz bleibt
         const k0 = [...start.keys()][0]; await layer(Math.floor(k0 / N)); await pg.click(`[data-cell="${k0}"]`); await pg.waitForTimeout(60);
         const c1x = await pg.$eval('#faultCount', e => e.textContent);
@@ -93,7 +94,7 @@ const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : `[data-phase="$
       if (shots) await pg.screenshot({ path: path.join(shots, `${m.id}-p${p + 1}-ende.png`) });
       const last = p === m.phases.length - 1, nx = m.phases[p + 1];
       const pOk = kicker.includes(`PHASE ${p + 1}/${m.phases.length}`) && /Kein gültiger/.test(fb0) && sh[0] <= sh[1]
-        && (!p || (c0 === `0/${ph.minChanges}` && c1 === `${ph.minChanges}/${ph.minChanges}` && pulse >= ph.ids.length))
+        && (!p || (c0 === `0/${ph.minChanges}` && c1 === `${ph.minChanges}/${ph.minChanges}` && pulse === pulseWant))
         && (last ? /ALLE QUELLEN VERSORGT|MISSION ERFÜLLT|REPARATUR ABGESCHLOSSEN/.test(title) && extra.includes('BESTANDEN') && !extra.includes('überschritten') : /Nachgewachsen/i.test(title) && extra.includes('Nachschub') && extra.includes(`höchstens ${nx.minChanges}`));
       if (!pOk) ok = false;
       console.log(`  ${pOk ? 'ok ' : 'FEHLER'} ${m.id} Phase ${p + 1}/${m.phases.length}: Start ${c0}, pulsierend ${pulse}, nach Bau ${c1} → ${title} | ${extra.replace(/\s+/g, ' ').slice(0, 110)} | Höhe ${sh.join('/')}`);

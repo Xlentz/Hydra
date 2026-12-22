@@ -8,7 +8,8 @@ const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:39
 const errs=[];pg.on('pageerror',e=>errs.push(e.message));const R='file://'+path.join(__dirname,'..','index.html');
 await pg.goto(R);await pg.waitForSelector('.home-screen');
 const nCh=await pg.evaluate(()=>HydraStory.length);const issues=[];
-for(let ci=0;ci<nCh;ci++){const ms=await pg.evaluate(ci=>HydraStory[ci].missions.length,ci);
+const [si,sn]=(process.env.AUDIT_SHARD||'0/1').split('/').map(Number); // V2.58.0: AUDIT_SHARD=0/3 … 2/3 teilt die Prüfung auf parallele Läufe auf
+for(let ci=0;ci<nCh;ci++){if(ci%sn!==si)continue;const ms=await pg.evaluate(ci=>HydraStory[ci].missions.length,ci);
  for(let mi=0;mi<ms;mi++){
   await pg.evaluate(([ci,mi])=>{const done={};HydraStory.forEach((c,i)=>c.missions.forEach((m,j)=>{if(i<ci||(i===ci&&j<mi))done[m.id]=1}));
    localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{},story:{done,choices:{hl7:'restart'},hint:{layers:1,radio:1}}}))},[ci,mi]);

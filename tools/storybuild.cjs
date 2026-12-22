@@ -61,8 +61,8 @@ function build(n) {
       if ((m.growText || []).length !== g.level.phases.length - 1) throw new Error(`Kapitel ${n} ${m.id}: growText braucht einen Text je nachwachsender Phase`);
       lv = { ...g.level, inventory: g.level.phases[g.level.phases.length - 1].inventory, phases: g.level.phases.map((p, k) => k ? { ...p, text: m.growText[k - 1] } : p) };
       const res = E.simulateLayers(lv, g.nets[g.nets.length - 1]); if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt das Netz der letzten Phase ab`);
-      usedZ = res.routes; const gid = lv.phases[lv.phases.length - 1].ids[0], rt = res.routes.find(x => x.id === gid) || res.routes[0];
-      h3 = ({ A: 'Cyan', B: 'Violett', C: 'Orange' })[rt.id] + ' am Ende: ' + describe(lv, rt).replace(/\.$/, '') + '.';
+      usedZ = res.routes; const gids = lv.phases[lv.phases.length - 1].ids; // V2.58.0: wachsen zwei Farben zugleich nach, beschreibt der Hinweis beide
+      h3 = gids.map(id => ({ A: 'Cyan', B: 'Violett', C: 'Orange' })[id] + ' am Ende: ' + describe(lv, res.routes.find(x => x.id === id)).replace(/\.$/, '') + '.').join(' ');
     } else if (m.spec && m.spec.fault) { // Störfall (seit V2.37.0, Prototyp): Startbrett mit altem Netz, Ziel = kleinste Zahl an Eingriffen
       const f = makeFault(m.spec); if (!f) throw new Error(`${n} ${m.id}: Seed liefert keinen Störfall`);
       lv = f.level; const res = E.simulateLayers(lv, toPlacements(lv, f.solution, E.portsFor));
