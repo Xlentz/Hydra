@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.55.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.56.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -329,6 +329,16 @@ with sync_playwright() as p:
     check('Nachwachsen: Phase 1/2, kein Eingriffszähler, kein Scrollen','PHASE 1/2' in ph[0] and not ph[1] and ph[3]<=ph[4],ph)
     pg.click('#exitGame');pg.wait_for_selector('[data-phase]')
     check('Nachwachsen: Zurück führt zur Übersicht, Spielstand unverändert, keine Fehler',pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")==before and not errs,errs)
+    # V2.56.0: Story-Mission mit Phasen – Wiedereinstieg mitten in Phase 2 (story.phases), Zähler und Kopfzeile
+    pg.evaluate("(()=>{const done={};for(const ch of HydraStory.filter(c=>c.chapter<19))for(const m of ch.missions)done[m.id]=1;localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{},story:{done,choices:{hl7:'restart'},phases:{T1:{p:1,start:[[0,'elbow',1],[1,'straight',1]],r:[0]}}}}))})()")
+    pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
+    pg.click('[data-story="18:0"]');pg.wait_for_selector('#modalBackdrop.show')
+    ph2=pg.evaluate("[document.querySelector('#modalTitle').textContent,document.querySelector('#modalKicker').textContent,document.querySelector('#modalExtra').textContent]")
+    pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200)
+    ph3=pg.evaluate("[document.querySelector('.gs-kicker').textContent,(document.querySelector('#faultCount')||{}).textContent,document.querySelectorAll('#board .cell.new-target').length,document.documentElement.scrollHeight,innerHeight]")
+    check('Story-Phasen: Wiedereinstieg in Phase 2 mit „Nachgewachsen“, Nachschub, Ziel, Zähler 0/9, neue Quelle pulsiert, kein Scrollen',ph2[0]=='Nachgewachsen' and 'PHASE 2/2' in ph2[1] and 'Nachschub' in ph2[2] and 'PHASE 2/2' in ph3[0] and ph3[1]=='0/9' and ph3[2]>=2 and ph3[3]<=ph3[4],[ph2,ph3])
+    pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
+    check('Story-Phasen: Phasen-Zustand bleibt nach dem Verlassen gespeichert, keine Fehler',pg.evaluate("JSON.parse(localStorage.getItem('hydra-logic-v2-save')).story.phases.T1.p")==1 and not errs,errs)
     # V2.36.0: Story im Spielstand – Startbildschirm-Karte, Übernahme des Prototyp-Fortschritts, XP
     pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:700,levels:{1:{completed:true,stars:3,bestPieces:3}},settings:{}}));localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:{S1:3,S2:2,XX:3},hint:{layers:1}}))")
     pg.goto(URL);pg.wait_for_selector('.hs-story')

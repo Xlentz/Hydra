@@ -69,3 +69,4 @@ Handbuch-Eintrag, Prüfungen in `storybuild`, `story-play`/`fault-play`, `story-
 4. Zuerst Prototyp mit 5 Übungen, dann Kapitel; passen Umfang, Schwierigkeitskurve und XP?
 
 Stand: Prototyp Nachwachsen mit 5 Übungen seit V2.55.0 (`index.html?phasen`), Spieltest 22.12.2026: Phasenwechsel verständlich, Umbauen macht Spaß, Eingriffsziele angemessen.
+Stand V2.56.0: Kapitel 19 „Nachwuchs“ (8 Missionen + Werkstatt „Reserveverteiler“, alle mit 2 Phasen) umgesetzt; Einordnung nach Suchaufwand der letzten Phase: T1–T2 Einfach, T3–T8 Mittel, Werkstatt Einfach; Eingriffsziele 8–11.

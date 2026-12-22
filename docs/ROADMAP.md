@@ -1,4 +1,4 @@
-# Roadmap und offene Punkte (Stand V2.55.0)
+# Roadmap und offene Punkte (Stand V2.56.0)
 
 ## Empfohlene Reihenfolge
 1. ~~**Abnahme Level 21–150**~~ Stand 14.12.2026: Projektinhaber hat 140 Missionen gelöst (Einfach 46/46, Mittel 40/40, Schwer 51/65, Experte 3/49), keine besonderen Auffälligkeiten. Rückmeldungen zu einzelnen Leveln weiterhin willkommen.
@@ -18,6 +18,7 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 - **V2.54.1 auf dem iPhone abgenommen (22.12.2026):** Feldgröße nach Wechsel aus 3D korrekt, Begriff „Etage“.
 - **Akt IV „Zwei Köpfe“:** Kapitelplan `docs/STORY-AKT4-PLAN.md` am 22.12.2026 freigegeben (Nachschub je Phase, Vorschau nur
   „Phase 1/2“, Eingriffsziel ab Phase 2, zuerst Prototyp). Prototyp Nachwachsen seit V2.55.0 (`?phasen`); Spieltest 22.12.2026: verständlich, Umbauen macht Spaß, Ziele angemessen.
+  Kapitel 19 „Nachwuchs“ seit V2.56.0 (Spieltest ausstehend); weiter mit Kapitel 20 „Baustelle“ (Splitter, Kreuzung).
 - **Offen:** Wonach die Abschlusskarte der Stadt leuchtet (erst für Akt IX nötig).
 
 ## Weitere offene Punkte

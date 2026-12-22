@@ -88,3 +88,14 @@ Eine Mission hat `id` (eindeutig, z. B. `S4`), `title`, `description`, `hints` (
   (`{type:"shaft", x, y, z, rotation, link:{x,y,z}}`). Anschluss eines Schachtendes = Osten + `rotation`.
 - Entwurf mit `tools/layergen.cjs` (Generator) und `tools/layersolve.cjs` (Lösungszähler); Ziel genau eine Lösung,
   das Inventar entspricht genau der Lösung. `tests/story.test.cjs` prüft das.
+
+### Missionen in Phasen (Nachwachsen, seit V2.56.0)
+- In `tools/story-src/kapitel-N.json` bekommt die Mission eine layergen-Spec mit `grow` (z. B. `[["B"]]`, `[["C"]]`,
+  `[["B"],["C"]]`) und optional `rebuild` (mindestens so viele Felder des alten Netzes müssen sich ändern). Zusätzlich
+  `growText`: ein Funkspruch je nachwachsender Phase (erscheint im Fenster „Nachgewachsen“ mit Nachschub und Ziel).
+- Seeds mit `node tools/phasegen.cjs '<spec>' von bis` suchen; Lagepläne je Phase zum Schreiben der Hinweise erzeugt man
+  am besten mit einem kleinen Skript über `makePhases` (Rückgabe `nets`).
+- Hinweise: Hinweis 1 beschreibt Phase 1, Hinweis 2 den Umbau nach dem Nachwachsen, Hinweis 3 erzeugt der Builder (Weg der
+  zuletzt nachgewachsenen Farbe am Ende). Missions-IDs dürfen in keinem anderen Kapitel vorkommen.
+- Werkstatt mit Phasen ist erlaubt (`kind: "repair"`, `part`, ohne festes Teil).
+

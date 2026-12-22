@@ -21,7 +21,7 @@ const ms = Story.flatMap(c => c.missions.map(m => ({ ...m, chapter: c.chapter })
 
 // XP-Tabelle: Kapitel 1–2 100, 3–4 200, 5 400, 6 800, Werkstatt 100; Summe Akt I
 { const { storyMissionXp, storyXp } = run({});
-  for (const m of ms) assert.equal(storyMissionXp(m), m.kind === 'repair' ? 100 : { 1: 100, 2: 100, 3: 200, 4: 200, 5: 400, 6: 800, 7: 200, 8: 200, 9: 300, 10: 300, 11: 400, 12: 800, 13: 400, 14: 400, 15: 500, 16: 500, 17: 600, 18: 1000 }[m.chapter], `XP ${m.id}`);
+  for (const m of ms) assert.equal(storyMissionXp(m), m.kind === 'repair' ? 100 : { 1: 100, 2: 100, 3: 200, 4: 200, 5: 400, 6: 800, 7: 200, 8: 200, 9: 300, 10: 300, 11: 400, 12: 800, 13: 400, 14: 400, 15: 500, 16: 500, 17: 600, 18: 1000, 19: 700, 20: 700, 21: 800, 22: 800, 23: 900, 24: 1500 }[m.chapter], `XP ${m.id}`);
   const all = { done: Object.fromEntries(ms.map(m => [m.id, 3])) };
   assert.equal(storyXp(all), ms.reduce((s, m) => s + storyMissionXp(m), 0));
   console.log(`PASS V2.36.0: XP je Story-Mission nach Kapitel, Akt I zusammen ${storyXp(all)} XP.`); }
@@ -90,3 +90,12 @@ const ms = Story.flatMap(c => c.missions.map(m => ({ ...m, chapter: c.chapter })
   assert.deepEqual(storyClean({ done: {} }), { done: {} }, 'ohne boards bleibt der Spielstand wie bisher');
   console.log('PASS V2.41.0: Story-Bretter werden bereinigt; alte Spielstände ohne boards unverändert.'); }
 
+
+// V2.56.0: Phasen-Missionen (story.phases[id] = {p, start, r}) werden bereinigt und erhalten; Funkreserve zählt erreichte Phasen-Ziele
+{ const { storyClean, radioInfo } = run({});
+  const c = storyClean({ done: {}, phases: { T1: { p: 1, start: [[3, 'elbow', 1], [7, 'portal', 2, 32], [5, 'weiche', 0]], r: [0, 'x'] }, T2: { p: 5, start: [] }, S1: { p: 1, start: [] }, XX: { p: 1, start: [] }, T3: { p: 1 } } });
+  assert.deepEqual(c.phases, { T1: { p: 1, start: [[3, 'elbow', 1], [7, 'portal', 2, 32]], r: [0] } }, 'nur Missionen mit Phasen, gültige Phase und Einträge');
+  assert.deepEqual(storyClean({ done: {}, phases: [1] }), { done: {} });
+  assert.deepEqual(storyClean({ done: {} }), { done: {} }, 'ohne phases bleibt der Spielstand wie bisher');
+  assert.equal(radioInfo({ done: { T1: 2 } }).left - radioInfo({ done: { T1: 1 } }).left, 1, 'erreichtes Phasen-Ziel gibt einen Funkspruch');
+  console.log('PASS V2.56.0: Phasen-Zustand der Story wird bereinigt; alte Spielstände ohne phases unverändert.'); }

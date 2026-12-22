@@ -9,6 +9,7 @@ const fs = require('fs'), path = require('path');
 global.window = global; require('../src/engine.js'); const E = window.HydraEngine;
 const { generate } = require('./layergen.cjs'); const { toPlacements } = require('./layersolve.cjs');
 const { makeFault } = require('./faultgen.cjs');
+const { makePhases } = require('./phasegen.cjs'); // V2.56.0: Nachwachsen (Akt IV, spec.grow)
 const { gen: tubeGen } = require('./tubegen.cjs'); // V2.47.0: Missionen mit Rohrpost (spec.tubes > 0)
 const SRC = path.join(__dirname, 'story-src'), LV = path.join(__dirname, '..', 'levels');
 const NUM = ['', 'ein Feld', 'zwei Felder', 'drei Felder', 'vier Felder', 'fünf Felder', 'sechs Felder', 'sieben Felder', 'acht Felder'];
@@ -55,7 +56,14 @@ function build(n) {
   const out = { chapter: T.chapter || n, ...(T.act ? { act: T.act } : {}), ...(T.actTitle ? { actTitle: T.actTitle, actPlan: T.actPlan } : {}), title: T.title, intro: T.intro, ...(T.recap ? { recap: T.recap } : {}), ...(T.outro ? { outro: T.outro } : {}), missions: [] };
   for (const m of T.missions) {
     let lv, h3, usedZ = null;
-    if (m.spec && m.spec.fault) { // Störfall (seit V2.37.0, Prototyp): Startbrett mit altem Netz, Ziel = kleinste Zahl an Eingriffen
+    if (m.spec && m.spec.grow) { // V2.56.0: Nachwachsen (Akt IV) – Phasen, Generator tools/phasegen.cjs
+      const g = makePhases(m.spec); if (!g) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert keine Phasen-Mission`);
+      if ((m.growText || []).length !== g.level.phases.length - 1) throw new Error(`Kapitel ${n} ${m.id}: growText braucht einen Text je nachwachsender Phase`);
+      lv = { ...g.level, inventory: g.level.phases[g.level.phases.length - 1].inventory, phases: g.level.phases.map((p, k) => k ? { ...p, text: m.growText[k - 1] } : p) };
+      const res = E.simulateLayers(lv, g.nets[g.nets.length - 1]); if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt das Netz der letzten Phase ab`);
+      usedZ = res.routes; const gid = lv.phases[lv.phases.length - 1].ids[0], rt = res.routes.find(x => x.id === gid) || res.routes[0];
+      h3 = ({ A: 'Cyan', B: 'Violett', C: 'Orange' })[rt.id] + ' am Ende: ' + describe(lv, rt).replace(/\.$/, '') + '.';
+    } else if (m.spec && m.spec.fault) { // Störfall (seit V2.37.0, Prototyp): Startbrett mit altem Netz, Ziel = kleinste Zahl an Eingriffen
       const f = makeFault(m.spec); if (!f) throw new Error(`${n} ${m.id}: Seed liefert keinen Störfall`);
       lv = f.level; const res = E.simulateLayers(lv, toPlacements(lv, f.solution, E.portsFor));
       if (!res.ok) throw new Error(`${n} ${m.id}: Engine lehnt die Reparatur ab`);
@@ -80,14 +88,14 @@ function build(n) {
       usedZ = res.routes;
       h3 = 'Cyan: ' + describe(lv, res.routes.find(x => x.id === 'A')).replace(/\.$/, '') + '.';
     } else lv = m.level;
-    const { spec, level, hint3, ...rest } = m; const hints = [...m.hints];
+    const { spec, level, hint3, growText, ...rest } = m; const hints = [...m.hints];
     if (hints.length === 2) hints.push(hint3 || h3);
     if (usedZ && lv.layers > 1) { const per = lv.cols * lv.rows, zs = new Set(usedZ.flatMap(r => r.path.map(q => Math.floor(q.index / per))));
       for (let z = 0; z < lv.layers; z++) if (!zs.has(z)) throw new Error(`Kapitel ${n} ${m.id}: Etage ${z + 1} bleibt in der Lösung leer`); } // V2.43.0
     if (m.floors && m.floors.length !== lv.layers) throw new Error(`Kapitel ${n} ${m.id}: floors braucht einen Namen je Etage`); // V2.43.0: Etagen-Namen (z. B. Keller 1)
     if (hints.some(h => /\d/.test(h))) throw new Error(`Kapitel ${n} ${m.id}: Ziffer in einem Hinweis: ${hints.find(h => /\d/.test(h))}`);
     out.missions.push({ ...rest, hints, cols: lv.cols, rows: lv.rows, layers: lv.layers, sources: lv.sources, targets: lv.targets, walls: lv.walls, inventory: lv.inventory,
-      ...(lv.fixed ? { fixed: lv.fixed } : {}), ...(lv.prebuilt ? { prebuilt: lv.prebuilt, fault: lv.fault } : {}), ...(lv.valves ? { valves: lv.valves } : {}), ...(lv.checkpoints && lv.checkpoints.length ? { checkpoints: lv.checkpoints } : {}), ...(lv.tubes && lv.tubes.length ? { tubes: lv.tubes } : {}) });
+      ...(lv.fixed ? { fixed: lv.fixed } : {}), ...(lv.prebuilt ? { prebuilt: lv.prebuilt, fault: lv.fault } : {}), ...(lv.valves ? { valves: lv.valves } : {}), ...(lv.checkpoints && lv.checkpoints.length ? { checkpoints: lv.checkpoints } : {}), ...(lv.tubes && lv.tubes.length ? { tubes: lv.tubes } : {}), ...(lv.phases ? { phases: lv.phases } : {}) });
   }
   return out;
 }

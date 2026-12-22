@@ -1,6 +1,8 @@
 // Löst die Übungen des Prototyps „Nachwachsen“ (?phasen, seit V2.55.0) im Browser per Antippen, Phase für Phase, ab Phase 2
 // mit der kleinsten Zahl an Eingriffen (Entwicklerwerkzeug wie tools/fault-play.cjs, nicht in der CI).
 // Aufruf: node tools/phase-play.cjs [--shots <Ordner>]
+//         node tools/phase-play.cjs --story <Kapitel> [--choice restart|isolate] [--shots <Ordner>]   (seit V2.56.0: Story-Kapitel mit
+//         Phasen; Kapitel davor gelten als gelöst; prüft zusätzlich Verlassen und Wiederbetreten mitten in Phase 2)
 // Prüft je Phase: Fluss-Test vor dem Bauen schlägt fehl, Eingriffszähler ab Phase 2 beginnt bei 0 und zeigt nach dem Umbau genau
 // das Ziel, nachgewachsene Quellen pulsieren, Nachschub-Anzeige, nach der letzten Phase „bestanden“ mit allen Zielen erreicht;
 // kein Scrollen bei 390 × 844, keine Konsolenfehler, Spielstand unverändert.
@@ -11,7 +13,10 @@ const { solve, toPlacements } = require('./layersolve.cjs');
 const { sig } = require('./faultgen.cjs');
 const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..'), DW = ['Norden', 'Osten', 'Süden', 'Westen'], TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
-const proto = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels', 'proto-phasen.json'), 'utf8'));
+const argv = process.argv.slice(2), sti = argv.indexOf('--story'), STORY = sti >= 0 ? +argv[sti + 1] : 0, chi = argv.indexOf('--choice'), CHOICE = chi >= 0 ? argv[chi + 1] : 'restart';
+const storyFile = STORY ? fs.readdirSync(path.join(ROOT, 'levels')).find(f => f.startsWith(`story-${String(STORY).padStart(2, '0')}-`)) : null;
+const proto = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels', STORY ? storyFile : 'proto-phasen.json'), 'utf8'));
+const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : `[data-phase="${mi}"]`, LIST = STORY ? '.story-chapter' : '[data-phase]';
 
 (async () => {
   const args = process.argv.slice(2), si = args.indexOf('--shots'), shots = si >= 0 ? args[si + 1] : null;
@@ -20,12 +25,16 @@ const proto = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels', 'proto-phasen
   const ctx = await br.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage();
   const errs = []; pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await pg.addInitScript(() => { window.HYDRA_NO_INTRO = true; });
-  await pg.goto('file://' + path.join(ROOT, 'index.html') + '?phasen'); await pg.waitForSelector('[data-phase]');
+  if (STORY) { await pg.goto('file://' + path.join(ROOT, 'index.html')); await pg.waitForTimeout(300);
+    await pg.evaluate(([n, c]) => { const done = {}; for (const ch of window.HydraStory.filter(x => x.chapter < n)) for (const m of ch.missions) done[m.id] = 1;
+      localStorage.setItem('hydra-logic-v2-save', JSON.stringify({ version: 2, xp: 0, levels: {}, settings: {}, story: { done, choices: { hl7: c } } })); }, [STORY, CHOICE]);
+    await pg.goto('file://' + path.join(ROOT, 'index.html') + '?story'); await pg.waitForSelector('.story-chapter'); }
+  else { await pg.goto('file://' + path.join(ROOT, 'index.html') + '?phasen'); await pg.waitForSelector('[data-phase]'); }
   const saveBefore = await pg.evaluate(() => localStorage.getItem('hydra-logic-v2-save'));
   if (shots) await pg.screenshot({ path: path.join(shots, 'uebersicht.png') });
-  let fails = 0;
+  let fails = 0, celebrated = '';
   for (const [mi, m] of proto.missions.entries()) {
-    await pg.click(`[data-phase="${mi}"]`); await pg.waitForSelector('#modalBackdrop.show');
+    await pg.click(OPEN(mi)); await pg.waitForSelector('#modalBackdrop.show');
     if (shots) await pg.screenshot({ path: path.join(shots, `${m.id}-p1-funk.png`) });
     await pg.click('#modalBackdrop [data-modal-close]'); await pg.waitForTimeout(150);
     const N = m.cols * m.rows;
@@ -45,7 +54,13 @@ const proto = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels', 'proto-phasen
       const pulse = p ? await pg.$$eval('#board .cell.new-target', e => e.length) : 0;
       if (p === 1 && mi === 0) { // „Neu starten“ in Phase 2 setzt auf den Beginn der Phase zurück, das Netz bleibt
         const k0 = [...start.keys()][0]; await layer(Math.floor(k0 / N)); await pg.click(`[data-cell="${k0}"]`); await pg.waitForTimeout(60);
-        const c1x = await pg.$eval('#faultCount', e => e.textContent); await pg.click('#resetBtn'); await pg.waitForTimeout(150);
+        const c1x = await pg.$eval('#faultCount', e => e.textContent);
+        if (STORY) { // Verlassen und Wiederbetreten: Phase, Netz und Eingriffe bleiben erhalten
+          await pg.click('#exitGame'); await pg.waitForSelector(LIST); await pg.click(OPEN(mi)); await pg.waitForSelector('#modalBackdrop.show');
+          const kx = await pg.$eval('#modalKicker', e => e.textContent), tx = await pg.$eval('#modalTitle', e => e.textContent); await pg.click('#modalBackdrop [data-modal-close]'); await pg.waitForTimeout(200);
+          const cx = await pg.$eval('#faultCount', e => e.textContent), kk = await pg.$eval('.gs-kicker', e => e.textContent), rOk2 = kx.startsWith('PHASE 2/') && tx === 'Nachgewachsen' && cx === c1x && kk.includes('PHASE 2/');
+          if (!rOk2) ok = false; console.log(`  ${rOk2 ? 'ok ' : 'FEHLER'} ${m.id} Wiederbetreten in Phase 2: „${tx}“ (${kx}), Zähler ${cx}, Kopf ${kk.trim()}`); await layer(Math.floor(k0 / N)); }
+        await pg.click('#resetBtn'); await pg.waitForTimeout(150);
         const ttl = await pg.$eval('#modalTitle', e => e.textContent).catch(() => ''); await pg.click('#modalActions .primary').catch(() => {}); await pg.waitForTimeout(150);
         const c2x = await pg.$eval('#faultCount', e => e.textContent), net = await pg.$$eval('#board [data-cell]', e => e.filter(b => /Grad/.test(b.getAttribute('aria-label'))).length);
         const rOk = c1x === `1/${ph.minChanges}` && ttl === 'Phase neu beginnen' && c2x === `0/${ph.minChanges}` && net === start.size; if (!rOk) ok = false;
@@ -79,7 +94,7 @@ const proto = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels', 'proto-phasen
       const last = p === m.phases.length - 1, nx = m.phases[p + 1];
       const pOk = kicker.includes(`PHASE ${p + 1}/${m.phases.length}`) && /Kein gültiger/.test(fb0) && sh[0] <= sh[1]
         && (!p || (c0 === `0/${ph.minChanges}` && c1 === `${ph.minChanges}/${ph.minChanges}` && pulse >= ph.ids.length))
-        && (last ? /ALLE QUELLEN VERSORGT/.test(title) && extra.includes('BESTANDEN') && !extra.includes('überschritten') : /Nachgewachsen/i.test(title) && extra.includes('Nachschub') && extra.includes(`höchstens ${nx.minChanges}`));
+        && (last ? /ALLE QUELLEN VERSORGT|MISSION ERFÜLLT|REPARATUR ABGESCHLOSSEN/.test(title) && extra.includes('BESTANDEN') && !extra.includes('überschritten') : /Nachgewachsen/i.test(title) && extra.includes('Nachschub') && extra.includes(`höchstens ${nx.minChanges}`));
       if (!pOk) ok = false;
       console.log(`  ${pOk ? 'ok ' : 'FEHLER'} ${m.id} Phase ${p + 1}/${m.phases.length}: Start ${c0}, pulsierend ${pulse}, nach Bau ${c1} → ${title} | ${extra.replace(/\s+/g, ' ').slice(0, 110)} | Höhe ${sh.join('/')}`);
       start = S;
@@ -87,12 +102,15 @@ const proto = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels', 'proto-phasen
     }
     if (!ok) fails++;
     console.log(`${ok ? 'PASS' : 'FAIL'} ${m.id} „${m.title}“ (${m.phases.length} Phasen, ${m.layers} Etage${m.layers > 1 ? 'n' : ''})`);
-    await pg.click('#phaseBack'); await pg.waitForSelector('[data-phase]');
+    if (STORY) { await pg.click('#storyBack'); await pg.waitForTimeout(300); if (await pg.$('#celBack')) { celebrated = await pg.$eval('#modalTitle', e => e.textContent).catch(() => '?'); await pg.click('#celBack'); } await pg.waitForSelector(LIST); }
+    else { await pg.click('#phaseBack'); await pg.waitForSelector('[data-phase]'); }
   }
-  const done = await pg.$$eval('[data-phase] .level-status.complete', e => e.length);
-  const same = saveBefore === await pg.evaluate(() => localStorage.getItem('hydra-logic-v2-save'));
+  const done = STORY ? await pg.evaluate(ids => { const s = JSON.parse(localStorage.getItem('hydra-logic-v2-save')).story; return ids.filter(i => s.done[i] === 2).length + (s.phases ? 100 : 0); }, proto.missions.map(m => m.id))
+    : await pg.$$eval('[data-phase] .level-status.complete', e => e.length);
+  const same = STORY ? true : saveBefore === await pg.evaluate(() => localStorage.getItem('hydra-logic-v2-save'));
+  if (celebrated) console.log('Abschluss-Feier:', celebrated);
   if (!same || errs.length || done !== proto.missions.length) fails++;
-  console.log(`Übersicht: ${done}/${proto.missions.length} erledigt; Spielstand unverändert: ${same}; Konsolenfehler: ${errs.length ? errs.join(' | ') : 'keine'}`);
+  console.log(`Übersicht: ${done}/${proto.missions.length} erledigt${STORY ? ' (Story: Ziel erreicht, keine offene Phase)' : ''}; Spielstand unverändert: ${same}; Konsolenfehler: ${errs.length ? errs.join(' | ') : 'keine'}`);
   await br.close();
   console.log(fails ? `FEHLER: ${fails}` : 'ALLE PHASEN-ÜBUNGEN GELÖST'); process.exit(fails ? 1 : 0);
 })();

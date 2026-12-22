@@ -7,10 +7,12 @@ global.window = global; require('../src/engine.js'); const E = window.HydraEngin
 const { solve, toPlacements } = require('../tools/layersolve.cjs');
 const { minChanges } = require('../tools/faultgen.cjs');
 const proto = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'levels', 'proto-phasen.json'), 'utf8'));
+// V2.56.0: auch die Story-Missionen mit Phasen
+const storyPh = fs.readdirSync(path.join(__dirname, '..', 'levels')).filter(f => /^story-\d\d/.test(f)).flatMap(f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'levels', f), 'utf8')).missions).filter(m => m.phases);
 const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
 let fails = 0; const check = (ok, msg) => { console.log((ok ? 'PASS: ' : 'FAIL: ') + msg); if (!ok) fails++; };
 check(proto.missions.length === 5, 'fünf Übungen');
-for (const m of proto.missions) {
+for (const m of [...proto.missions, ...storyPh]) {
   const K = o => (o.z * m.rows + o.y) * m.cols + o.x; let prev = null, prevInv = null, ok = true, why = '';
   for (const [p, ph] of m.phases.entries()) {
     const ids = m.phases.slice(0, p + 1).flatMap(q => q.ids), inv = Object.fromEntries(TYPES.map(t => [t, ph.inventory[t] || 0]));
@@ -31,4 +33,4 @@ for (const m of proto.missions) {
   check(ok && m.hints.length === 3 && m.hints.every(h => !/\d/.test(h)), `${m.id} „${m.title}“: ${m.phases.length} Phasen eindeutig, Ziele stimmen, drei Hinweise ohne Ziffern${why ? ' – ' + why : ''}`);
 }
 if (fails) { console.log(`FEHLER: ${fails}`); process.exit(1); }
-console.log('PASS V2.55.0: Prototyp Nachwachsen – alle Phasen eindeutig, Ziele und Nachschub stimmig.');
+console.log(`PASS V2.55.0/V2.56.0: Nachwachsen – Prototyp und ${storyPh.length} Story-Missionen: alle Phasen eindeutig, Ziele und Nachschub stimmig.`);

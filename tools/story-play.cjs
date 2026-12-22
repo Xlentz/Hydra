@@ -40,6 +40,7 @@ function repairSolution(m) {
   let fails = 0;
   for (const [ci, ch] of chapters.entries()) {
     if (want.length && !want.includes(ch.chapter)) continue;
+    if (ch.missions.some(m => m.phases)) { console.log(`== Kapitel ${ch.chapter} „${ch.title}“: Missionen mit Phasen – Durchlauf mit node tools/phase-play.cjs --story ${ch.chapter}`); continue; } // V2.56.0
     const ctx = await br.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage();
     const errs = []; pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
     const done = Object.fromEntries(chapters.slice(0, ci).flatMap(c => c.missions.map(m => [m.id, 3])));

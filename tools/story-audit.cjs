@@ -19,7 +19,7 @@ for(let ci=0;ci<nCh;ci++){const ms=await pg.evaluate(ci=>HydraStory[ci].missions
   const id=await pg.evaluate(([ci,mi])=>HydraStory[ci].missions[mi].id,[ci,mi]);
   if(!await pg.$(sel)||await pg.$eval(sel,e=>e.disabled)){issues.push(id+': Mission nicht öffenbar');continue}
   await pg.click(sel);await pg.waitForSelector('#modalBackdrop.show');await pg.click('#modalBackdrop [data-modal-close]');await pg.waitForTimeout(250);
-  const L=await pg.evaluate(([ci,mi])=>{const m=HydraStory[ci].missions[mi];return m.level||m},[ci,mi]);
+  const L=await pg.evaluate(([ci,mi])=>{const m=HydraStory[ci].missions[mi],d=m.level||m;if(!m.phases)return d;const ids=m.phases[0].ids;return {...d,sources:d.sources.filter(o=>ids.includes(o.id)),targets:d.targets.filter(o=>ids.includes(o.id))}},[ci,mi]); // V2.56.0: Phasen-Missionen zeigen zu Beginn nur die Quellen der ersten Phase
   const layers=L.layers||1;
   for(let z=layers-1;z>=0;z--){
    if(layers>1){await pg.click(`#layerTabs [data-layer="${z}"]`);await pg.waitForTimeout(200)}
@@ -39,6 +39,7 @@ for(let ci=0;ci<nCh;ci++){const ms=await pg.evaluate(ci=>HydraStory[ci].missions
     if(document.documentElement.scrollHeight>window.innerHeight+1)out.push('scrollt '+document.documentElement.scrollHeight);
     [...document.querySelectorAll('[data-piece] .gs-tile-label, [data-piece] span')].forEach(e=>{if(e.scrollWidth>e.clientWidth+1)out.push('Beschriftung abgeschnitten: '+e.textContent.trim())});
     const cc=document.querySelector('.gs-chips');if(cc){const lc=[...cc.children].pop();if(lc&&lc.getBoundingClientRect().right>cc.getBoundingClientRect().right+0.5)out.push('Ziel-Anzeige abgeschnitten');} // V2.51.0
+    const kk=document.querySelector('.gs-kicker');if(kk&&kk.scrollWidth>kk.clientWidth+1)out.push('Kopfzeile abgeschnitten: '+kk.textContent); // V2.56.0
     const lab=[...document.querySelectorAll('#layerTabs .ly-tab b')];if(lab.some(b=>b.scrollWidth>b.clientWidth+1))out.push('Etagen-Taste abgeschnitten');
     return out},[L,z]);
    r.forEach(x=>issues.push(`${id} Etage ${z+1}: ${x}`));

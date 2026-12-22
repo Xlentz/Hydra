@@ -6,16 +6,18 @@ const { generate } = require('../tools/layergen.cjs');
 const files = fs.readdirSync(path.join(__dirname, '..', 'levels')).filter(f => /^story-\d+.*\.json$/.test(f)).sort();
 assert.ok(files.length >= 1, 'mindestens ein Story-Kapitel');
 let missions = 0, repairs = 0;
+const ids = new Set(); // V2.56.0: Missions-IDs über alle Kapitel eindeutig (vorher je Kapitel)
 for (const f of files) {
   const c = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'levels', f), 'utf8'));
-  const ids = new Set();
   c.missions.forEach((m, mi) => {
     const tag = `${f} ${m.id}`;
     assert.ok(!ids.has(m.id), `${tag}: id eindeutig`); ids.add(m.id);
     assert.ok(m.title && m.description && m.before && m.before.from && m.before.text && m.after && m.after.text, `${tag}: Texte vollständig`);
     assert.ok(m.hints.length === 3 && m.hints.every(h => !/\d/.test(h)), `${tag}: drei Hinweise ohne Koordinaten`);
     assert.ok(m.cols <= 8 && m.rows <= 8 && m.layers >= 1 && m.layers <= 4, `${tag}: Größe im Rahmen`);
-    if (m.kind === 'repair' && m.fault) { // V2.40.0: Werkstatt als Störfall (Dichtmanschette): kein fest eingebautes Teil
+    if (m.kind === 'repair' && m.phases) { // V2.56.0: Werkstatt mit Phasen (Reserveverteiler): kein fest eingebautes Teil, Phasen prüft tests/phase.test.cjs
+      repairs++; assert.ok(m.part && c.missions.slice(0, mi).some(x => x.reward === m.part), `${tag}: Teil wurde vorher gefunden`);
+    } else if (m.kind === 'repair' && m.fault) { // V2.40.0: Werkstatt als Störfall (Dichtmanschette): kein fest eingebautes Teil
       repairs++; assert.ok(m.part && c.missions.slice(0, mi).some(x => x.reward === m.part), `${tag}: Teil wurde vorher gefunden`);
     } else if (m.kind === 'repair' && (m.tubes || []).length) { // V2.47.0: Werkstatt Rohrpostkapsel – die Rohrpost ist das geprüfte Teil
       repairs++; assert.ok(m.part && c.missions.slice(0, mi).some(x => x.reward === m.part), `${tag}: Teil wurde vorher gefunden`);
@@ -56,7 +58,7 @@ for (const f of files) {
     assert.ok(E.simulateLayers(L, pm).ok, `${tag}: Engine bestätigt die Lösung`);
     const used = { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0 };
     for (const p of pm.values()) used[p.type] += p.type === 'shaft' ? 0.5 : 1;
-    if (m.fault) { // Störfall (V2.40.0): Inventar = altes Netz; die Lösung braucht höchstens so viele Teile
+    if (m.fault || m.phases) { // Störfall (V2.40.0): Inventar = altes Netz; Phasen (V2.56.0): Bestand der letzten Phase – die Lösung braucht höchstens so viele Teile
       for (const k of Object.keys(used)) assert.ok(used[k] <= L.inventory[k], `${tag}: Lösung passt ins Inventar (${k})`);
     } else assert.deepStrictEqual(used, L.inventory, `${tag}: Inventar entspricht genau der Lösung`);
   });

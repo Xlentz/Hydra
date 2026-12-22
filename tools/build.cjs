@@ -35,12 +35,12 @@ if (tierSeen.size !== allLevels.length) throw new Error('levels/tiers.json nennt
 // --- Story-Kapitel (levels/story-NN-*.json, seit V2.26.0 Prototyp): Ebenen-Missionen mit Texten -> root.HydraStory
 const storyFiles = fs.readdirSync(path.join(root, 'levels')).filter(f => /^story-\d+.*\.json$/.test(f)).sort();
 const story = storyFiles.map(f => JSON.parse(read('levels/' + f)));
-const logIds = new Set();
+const logIds = new Set(), storyIds = new Set(); // V2.56.0: Missions-IDs über alle Kapitel eindeutig
 story.forEach((c, i) => {
   if ((c.act || 1) < (i ? (story[i - 1].act || 1) : 1)) throw new Error(`Story ${storyFiles[i]}: act darf nicht kleiner werden.`);
   if (c.chapter !== i + 1 || !c.title || !Array.isArray(c.missions) || !c.missions.length) throw new Error(`Story ${storyFiles[i]}: chapter (lückenlos ab 1), title und missions sind Pflicht.`);
-  const ids = new Set();
-  for (const m of c.missions) { if (!m.id || ids.has(m.id)) throw new Error(`Story ${storyFiles[i]}: Mission ohne oder mit doppelter id.`); ids.add(m.id);
+  const ids = storyIds;
+  for (const m of c.missions) { if (!m.id || ids.has(m.id)) throw new Error(`Story ${storyFiles[i]}: Mission ohne id oder id ${m.id} schon vergeben (auch in anderen Kapiteln).`); ids.add(m.id);
     if (!m.title || !m.before || !m.after || !Array.isArray(m.hints) || m.hints.length !== 3) throw new Error(`Story ${storyFiles[i]}, ${m.id}: title, before, after und drei Hinweise sind Pflicht.`);
     // seit V2.33.0: Logbuch-Eintrag hinter einer Wand der Mission, Entscheidung mit zwei Möglichkeiten
     if (m.logbook) { const g = m.logbook; if (g.choice && !['restart', 'isolate'].includes(g.choice)) throw new Error(`Story: Logbuch ${g.id} mit unbekannter Entscheidung`); if (!g.id || logIds.has(g.id) || !g.title || !g.from || !g.text || !(m.walls || []).some(w => w.x === g.x && w.y === g.y && w.z === g.z)) throw new Error(`Story ${storyFiles[i]}, ${m.id}: logbook braucht eindeutige id, title, from, text und eine Wand der Mission als Ort.`); logIds.add(g.id); }

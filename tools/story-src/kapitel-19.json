@@ -1,0 +1,492 @@
+{
+ "chapter": 19,
+ "act": 4,
+ "actTitle": "Zwei Köpfe",
+ "actPlan": 6,
+ "title": "Nachwuchs",
+ "recap": "Bisher: Vell hat die Quelle unter dem Archiv kappen lassen. Zwei neue sind aufgebrochen, genau wie Lorentz es beschrieben hat, und unter dem Torhaus hat sich der zweite Kopf gehoben. Oben wächst die Stadt weiter.",
+ "intro": "Seit dem Kappen brechen Quellen nach, mitten in fertigen Netzen. Ist eine Phase geschlossen, wächst etwas nach – lerne, dein Netz umzubauen, statt es neu zu legen.",
+ "missions": [
+  {
+   "id": "T1",
+   "title": "Austrieb",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "grow": [
+     [
+      "B"
+     ]
+    ],
+    "rebuild": 2,
+    "tries": 60,
+    "seed": 123
+   },
+   "floors": [
+    "Baugrube"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Seit dem Kappen ist das Netz unruhig. Leg Cyan durch die Baugrube – und schau genau hin, was passiert, wenn der Strom fließt."
+   },
+   "growText": [
+    "Da: Unten rechts ist eine neue Quelle aufgebrochen. Dein Netz steht noch, aber für Violett fehlen Geraden. Hol sie dir aus Cyan."
+   ],
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Kaum steht eine Leitung, bricht daneben die nächste Quelle auf. Lorentz hatte recht. Wir bauen nicht mehr neu – wir bauen um."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dein Netz dann mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan: von der Quelle gerade nach Norden bis in die obere Ecke, die obere Reihe entlang nach Osten, ein Feld nach Süden und nach Osten in die Senke.",
+    "Nach dem Nachwachsen fehlen Violett Geraden. Lass Cyan schon eine Reihe tiefer nach Osten abbiegen und gleich wieder nach Norden – so werden zwei Geraden frei."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Ich messe Druck unter der Baugrube, wo keine Leitung liegt. Leg Cyan. Ich zeichne auf, was danach geschieht."
+     }
+    }
+   }
+  },
+  {
+   "id": "T2",
+   "title": "Dritter Strang",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     4,
+     7
+    ],
+    "grow": [
+     [
+      "C"
+     ]
+    ],
+    "rebuild": 1,
+    "tries": 60,
+    "seed": 233
+   },
+   "floors": [
+    "Baugrube"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Zwei Leitungen, eine Baugrube. Leg beide sauber hin. Ich wette, es bleibt nicht bei zwei."
+   },
+   "growText": [
+    "Orange ist unten aufgebrochen. Der Nachschub bringt Geraden, aber keinen einzigen Bogen. Irgendwo in deinem Netz stecken zwei zu viel."
+   ],
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Wette gewonnen, Wette verloren. Drei Leitungen, und keine davon liegt noch so, wie du sie zuerst gelegt hast."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Nach dem Nachwachsen gibt es nur Geraden als Nachschub.",
+   "hints": [
+    "Cyan schlängelt sich treppenartig nach Südosten und kommt von unten in ihre Senke. Violett läuft oben nach Osten, macht kurz vor dem Rand einen Haken und geht am rechten Rand hinunter.",
+    "Nach dem Nachwachsen fehlen Bögen. Violett braucht ihren Haken nicht: Lass sie bis in die obere rechte Ecke laufen und dann gerade hinunter."
+   ]
+  },
+  {
+   "id": "T3",
+   "title": "Schleife",
+   "spec": {
+    "cols": 6,
+    "rows": 6,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     7,
+     11
+    ],
+    "grow": [
+     [
+      "B"
+     ]
+    ],
+    "rebuild": 3,
+    "tries": 60,
+    "seed": 575
+   },
+   "floors": [
+    "Baufeld"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Ein neues Baufeld am Rand der Stadt. Cyan muss einmal quer hindurch. Lass dir Platz für das, was nachkommt."
+   },
+   "growText": [
+    "Violett unten links. Der Nachschub besteht nur aus Geraden – und Cyan hat sich die Bögen genommen."
+   ],
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Vell hat das Baufeld heute Morgen freigegeben. Die Quelle kam am Nachmittag. Zufall, sagt er."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach.",
+   "hints": [
+    "Cyan läuft oben ein Stück nach Westen, dann hinunter und in einer Schleife nach Westen bis an die linke Kante. Dort geht es nach Norden in die Senke.",
+    "Nach dem Nachwachsen gibt es nur Geraden als Nachschub. Cyans Schleife frisst Bögen – zieh sie zu einer geraden Linie."
+   ]
+  },
+  {
+   "id": "T4",
+   "title": "Über die Straße",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     5,
+     8
+    ],
+    "grow": [
+     [
+      "B"
+     ]
+    ],
+    "rebuild": 2,
+    "tries": 60,
+    "seed": 328
+   },
+   "floors": [
+    "Baugrube",
+    "Straße"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Baugrube liegt unter der Straße. Cyan bleibt unten. Oben rollt der Verkehr – vorerst."
+   },
+   "growText": [
+    "Violett ist oben auf der Straße aufgebrochen und muss hinunter. Es gibt nur einen Bogen Nachschub, dafür Schächte. Ein Schacht kann auch eine Ecke ersetzen."
+   ],
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Cyan ist über die Straße gesprungen, um Violett Platz zu machen. Wenn die Stadt so weiterwächst, springen wir bald über ganze Viertel."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke, über zwei Etagen. Nach dem Nachwachsen helfen Schächte.",
+   "hints": [
+    "Cyan bleibt unten in der Baugrube: von der Quelle nach Norden bis in die Ecke und oben nach Osten in die Senke.",
+    "Nach dem Nachwachsen braucht Violett die Bögen. Cyan kommt ohne aus: Statt in der Ecke abzubiegen, springt sie mit zwei Schächten über die Straße ein Feld nach Osten."
+   ],
+   "reward": "spare",
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Zwei Ebenen, eine Leitung. Meine Prognose: Auf der Straße entsteht in Kürze Bedarf. Plane Reserve ein."
+     }
+    }
+   }
+  },
+  {
+   "id": "R16",
+   "title": "Reserveverteiler",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     3,
+     6
+    ],
+    "grow": [
+     [
+      "B"
+     ]
+    ],
+    "rebuild": 1,
+    "tries": 60,
+    "seed": 20
+   },
+   "floors": [
+    "Werkbank"
+   ],
+   "kind": "repair",
+   "part": "spare",
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Den Reserveverteiler hab ich unter der Straße gefunden. Er soll eine zweite Leitung aufnehmen, wenn eine nachwächst. Probier es auf der Werkbank aus."
+   },
+   "growText": [
+    "Die zweite Prüfquelle läuft. Cyan muss zur Seite rücken – und der Verteiler zeigt, ob er beide hält."
+   ],
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Er hält beide. Lorentz hat ihn gebaut, als hätte er gewusst, dass die Quellen nachwachsen. Vermutlich wusste er es."
+   },
+   "description": "Werkstatt: Verbinde die Prüfquelle mit der Senke. Wächst eine zweite nach, rück die erste mit wenigen Eingriffen zur Seite.",
+   "hints": [
+    "Cyan ist eine Treppe aus Bögen: nach Westen, nach Norden, nach Osten, wieder nach Norden und nach Osten, dann hinunter in die Senke.",
+    "Nach dem Nachwachsen braucht Violett die Bögen. Lass Cyan an der linken Kante gerade hinaufgehen und dann gerade nach Osten."
+   ]
+  },
+  {
+   "id": "T5",
+   "title": "Zweiter Bauabschnitt",
+   "spec": {
+    "cols": 6,
+    "rows": 6,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     5,
+     9
+    ],
+    "grow": [
+     [
+      "C"
+     ]
+    ],
+    "rebuild": 2,
+    "tries": 60,
+    "seed": 72
+   },
+   "floors": [
+    "Baufeld"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Der zweite Bauabschnitt. Zwei Leitungen, viel Platz. Zu viel Platz, wenn du mich fragst."
+   },
+   "growText": [
+    "Orange, ganz unten. Es gibt Bögen im Überfluss, aber kaum Geraden. Cyan hat drei davon verbaut."
+   ],
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Drei Farben auf einem Baufeld. Oben gießen sie schon das Fundament für den nächsten Turm."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Nach dem Nachwachsen fehlen Geraden.",
+   "hints": [
+    "Cyan geht zuerst nach Westen, in der Ecke oben nach Osten und biegt nach drei Feldern nach Süden zur Senke. Violett windet sich von unten links nach Norden und von oben in ihre Senke.",
+    "Nach dem Nachwachsen fehlen Geraden, Bögen gibt es genug. Cyan kann statt der Ecke eine kleine Treppe nehmen."
+   ],
+   "variants": {
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Ohne HL-7 zähle ich die Quellen selbst. Drei, seit gestern. Vor einer Woche war es eine. Leg die ersten beiden."
+     }
+    }
+   }
+  },
+  {
+   "id": "T6",
+   "title": "Baugenehmigung",
+   "spec": {
+    "cols": 6,
+    "rows": 6,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     7,
+     11
+    ],
+    "grow": [
+     [
+      "B"
+     ]
+    ],
+    "rebuild": 3,
+    "tries": 60,
+    "seed": 135
+   },
+   "floors": [
+    "Baufeld"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Das Bauamt hat hier einen Schaukasten in die Wand gesetzt. Leg Cyan, dann sehen wir uns an, was darin hängt."
+   },
+   "growText": [
+    "Violett, oben links. Ihr Weg braucht vier Geraden – zwei davon liegen gerade in Cyan."
+   ],
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Jede Quelle bricht dort auf, wo das Bauamt einen Turm genehmigt hat. Die Genehmigung kommt immer zuerst."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach.",
+   "hints": [
+    "Cyan geht ein Feld nach Osten, dann an der rechten Kante ganz hinauf und oben über einen kleinen Haken von Norden in die Senke.",
+    "Nach dem Nachwachsen fehlen Geraden. Cyan kann gleich hinter der Quelle nach Norden abbiegen und mit einer Stufe an die rechte Kante wechseln."
+   ],
+   "logbook": {
+    "id": "L18",
+    "x": 3,
+    "y": 2,
+    "z": 0,
+    "title": "Baugenehmigung Turm 7",
+    "from": "Bauamt der Stadt",
+    "text": "Genehmigt: Turm 7, Baufeld Ost. Energiebedarf: wird aus der Tiefe gedeckt. Bedenken der Leitwarte: zur Kenntnis genommen. Gezeichnet: Vell."
+   }
+  },
+  {
+   "id": "T7",
+   "title": "Rohbau",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     6,
+     9
+    ],
+    "grow": [
+     [
+      "B"
+     ]
+    ],
+    "rebuild": 2,
+    "tries": 60,
+    "seed": 23
+   },
+   "floors": [
+    "Fundament",
+    "Rohbau"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Rohbau steht auf einem alten Fundament. Cyan muss einmal hinunter und wieder hinauf. Die Wände dort unten sind älter als die Stadt."
+   },
+   "growText": [
+    "Violett, unten im Fundament. Sie braucht beide Geraden, die du hast. Cyan kommt die zwei Felder vor dem Schacht auch ohne aus."
+   ],
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Im Fundament hat jemand Zahlen in den Beton geritzt. Die Höhen der neuen Türme – in Metern, sauber untereinander."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke, über zwei Etagen.",
+   "hints": [
+    "Cyan geht im Rohbau zwei Felder nach Norden, taucht durch einen Schacht ins Fundament, geht dort ein Feld nach Norden und steigt wieder hinauf. Oben liegt die Senke gleich links daneben.",
+    "Nach dem Nachwachsen braucht Violett beide Geraden. Cyan schafft die zwei Felder vor dem Schacht auch mit vier Bögen – als kleine Schleife nach Osten."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Der Rohbau steht auf einer Struktur, die ich nicht kartieren kann. Cyan kommt durch. Was danach kommt, kann ich nicht vorhersagen – zum ersten Mal."
+     }
+    }
+   }
+  },
+  {
+   "id": "T8",
+   "title": "Nachwuchs",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     6,
+     9
+    ],
+    "grow": [
+     [
+      "B"
+     ]
+    ],
+    "rebuild": 2,
+    "tries": 60,
+    "seed": 101
+   },
+   "floors": [
+    "Fundament",
+    "Rohbau"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der letzte Bauabschnitt vor dem Turm. Cyan bleibt im Fundament. Wenn hier etwas nachwächst, dann kommt es von oben."
+   },
+   "growText": [
+    "Violett ist oben im Rohbau aufgebrochen und will hinunter. Es fehlt ein Bogen. Cyan kann ihre Ecke über den Rohbau nehmen – mit zwei Schächten."
+   ],
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Der Turm ist genehmigt, und unter dem Fundament wächst etwas mit. Lorentz hat es aufgeschrieben: Jeder Kopf, der fällt, kommt doppelt wieder. Wir sollten herausfinden, was die Köpfe füttert."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke, über zwei Etagen. Das Finale von Kapitel 19.",
+   "hints": [
+    "Cyan bleibt im Fundament: von der Quelle nach Osten an die Kante, dort hinunter und unten nach Westen in die Senke.",
+    "Nach dem Nachwachsen fehlt ein Bogen. Cyan kann die Ecke hinter der Quelle über den Rohbau nehmen – mit zwei Schächten."
+   ]
+  }
+ ]
+}
