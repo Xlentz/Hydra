@@ -203,7 +203,7 @@ function homeHTML(){
  </div>
  ${saveData.xp>0?rankCardHTML(rk,"hs-rank","button"):""}
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.59.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.60.0</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -607,7 +607,7 @@ function bindTubes(){document.querySelectorAll("[data-tube]").forEach(b=>b.oncli
 // Das gebaute Netz bleibt stehen (wie das alte Netz beim Störfall), jede Phase bringt Nachschub mit (phases[k].inventory = Bestand
 // insgesamt). Ab Phase 2 zählt jedes geänderte Feld als Eingriff, Ziel phases[k].minChanges; „Neu starten“ setzt auf den Beginn der Phase zurück.
 const PhaseProto=((window.HydraPhaseProto||{}).missions)||[];
-const PHASE_HB={k:"phase",t:"Nachwachsen",x:"Manche Missionen haben mehrere Phasen. Ist das Netz einer Phase geschlossen, bricht eine neue Quelle auf (sie pulsiert), manchmal auch zwei. Dein Netz bleibt stehen, und du bekommst Nachschub an Bauteilen. Baue es so um, dass alle Quellen ihre Senken erreichen. Ab der zweiten Phase ist jedes Feld, das du änderst, ein Eingriff. „Neu starten“ setzt auf den Beginn der Phase zurück."};let phaseDone={};
+const PHASE_HB={k:"phase",t:"Nachwachsen",x:"Manche Missionen haben mehrere Phasen. Ist das Netz einer Phase geschlossen, bricht eine neue Quelle auf (sie pulsiert), manchmal auch zwei. Dein Netz bleibt stehen, ungenutzte Teile gehen ins Lager zurück, und du bekommst Nachschub an Bauteilen. Baue es so um, dass alle Quellen ihre Senken erreichen. Ab der zweiten Phase ist jedes Feld, das du änderst, ein Eingriff. „Neu starten“ setzt auf den Beginn der Phase zurück."};let phaseDone={};
 const PIECE_NAMES={straight:["Gerade","Geraden"],elbow:["Bogen","Bögen"],splitter:["Splitter","Splitter"],cross:["Kreuzung","Kreuzungen"],shaft:["Schacht","Schächte"]};
 function phaseNachschub(m,p){const a=p?m.phases[p-1].inventory:{},b=m.phases[p].inventory;return Object.keys(PIECE_NAMES).map(t=>{const d=(b[t]||0)-(a[t]||0);return d>0?`+${d} ${PIECE_NAMES[t][d===1?0:1]}`:""}).filter(Boolean).join(", ")||"keiner"}
 function phaseLevel(i,p,keep){const m=PhaseProto[i],ph=m.phases[p],ids=m.phases.slice(0,p+1).flatMap(q=>q.ids),fresh=p?ph.ids:[];
@@ -626,10 +626,13 @@ function startPhase(i,p,keep){const m=PhaseProto[i];if(!m)return;if(!p)phaseResu
  else phaseGrowModal(m,p)}
 function phaseLater(){return !!(currentLevel&&((currentLevel.phaseProto&&currentLevel.phaseProto.p)||(currentLevel.storyPhase&&currentLevel.storyPhase.p)))}
 function phaseGrowModal(m,p){const ph=m.phases[p];openModal("Nachgewachsen",ph.text,'<button class="action-btn primary" data-modal-close>Weiter bauen</button>');$("#modalKicker").textContent=`PHASE ${p+1}/${m.phases.length} · ${ph.ids.length>1?"ZWEI NEUE QUELLEN":"NEUE QUELLE"}`;
- $("#modalExtra").innerHTML=`<div class="story-teach"><b>Nachschub: ${phaseNachschub(m,p)} · Ziel: höchstens ${ph.minChanges} Eingriffe</b><p>Die neue${ph.ids.length>1?"n Quellen pulsieren":" Quelle pulsiert"}. Dein Netz bleibt stehen; jedes Feld, das du änderst, ist ein Eingriff.</p></div>`}
+ $("#modalExtra").innerHTML=`<div class="story-teach"><b>Nachschub: ${phaseNachschub(m,p)} · Ziel: höchstens ${ph.minChanges} Eingriffe</b><p>Die neue${ph.ids.length>1?"n Quellen pulsieren":" Quelle pulsiert"}. Dein Netz bleibt stehen, ungenutzte Teile sind zurück im Lager; jedes Feld, das du änderst, ist ein Eingriff.</p></div>`}
+// V2.60.0: Beim Nachwachsen bleibt nur das stromführende Netz stehen; ungenutzte Teile gehen ins Lager zurück. Sonst würde ein nach Phase 2
+// liegen gebliebenes Teil in Phase 3 fehlen und deren Eingriffsziel unerreichbar machen (Ziele rechnen mit dem reinen Netz).
+function phaseNet(){const on=new Set(lySim().routes.flatMap(r=>r.path.map(q=>q.index)));return new Map([...placements].filter(([k,p])=>on.has(k)||(p.link!=null&&on.has(p.link))))}
 function phaseWin(){if(view!=="game"||!LY()||!currentLevel.phaseProto)return;const {i,id,p}=currentLevel.phaseProto,m=PhaseProto[i];
  if(p)phaseResults[p]=faultChanges();
- if(p+1<m.phases.length){const keep=new Map(placements);startPhase(i,p+1,keep);return}
+ if(p+1<m.phases.length){const keep=phaseNet();startPhase(i,p+1,keep);return}
  const ok=m.phases.every((ph,k)=>!k||phaseResults[k]<=ph.minChanges);phaseDone[id]=Math.max(phaseDone[id]||0,ok?2:1);const nx=i+1<PhaseProto.length?i+1:null;
  openModal("ALLE QUELLEN VERSORGT",`${m.after.from}: ${m.after.text}`,`<button class="action-btn" id="phaseBack">Zur Übersicht</button>${nx!==null?'<button class="action-btn primary" id="nextLevel">Nächste Übung →</button>':""}`);
  $("#modalKicker").textContent=currentLevel.storyLabel;
@@ -649,7 +652,7 @@ const actOf=ci=>(Story[ci]&&Story[ci].act)||1,actInfo=n=>STORY_ACTS.find(a=>a.ac
 function actComplete(n){const a=actInfo(n);return !!a&&a.cis.length>=(a.plan||a.cis.length)}
 function actDone(n){const a=actInfo(n);return actComplete(n)&&a.cis.every(ci=>Story[ci].missions.every(m=>storyDone(m.id)))}
 let storyActSel=null;
-const STORY_PARTS={"shaft":{name:"Schacht",ch:1},"splitter":{name:"Splitter",ch:2},"cross":{name:"Kreuzung",ch:3},"valve":{name:"Ventil",ch:4},"core":{name:"Steuerkern",ch:5},"seal":{name:"Dichtmanschette",ch:7},"head":{name:"Verteilerkopf",ch:8},"cellar":{name:"Kellerschacht",ch:9},"probe":{name:"Messsonde",ch:10},"ctrl":{name:"Steuerventil",ch:11},"capsule":{name:"Rohrpostkapsel",ch:13},"switchbox":{name:"Weichenstellwerk",ch:14},"lock":{name:"Schleusentor",ch:15},"cabinet":{name:"Archivschrank",ch:16},"pump":{name:"Rückstaupumpe",ch:17},"spare":{name:"Reserveverteiler",ch:19},"site":{name:"Baustromkasten",ch:20},"twin":{name:"Doppelanschluss",ch:21},"plans":{name:"Planschrank",ch:22}};
+const STORY_PARTS={"shaft":{name:"Schacht",ch:1},"splitter":{name:"Splitter",ch:2},"cross":{name:"Kreuzung",ch:3},"valve":{name:"Ventil",ch:4},"core":{name:"Steuerkern",ch:5},"seal":{name:"Dichtmanschette",ch:7},"head":{name:"Verteilerkopf",ch:8},"cellar":{name:"Kellerschacht",ch:9},"probe":{name:"Messsonde",ch:10},"ctrl":{name:"Steuerventil",ch:11},"capsule":{name:"Rohrpostkapsel",ch:13},"switchbox":{name:"Weichenstellwerk",ch:14},"lock":{name:"Schleusentor",ch:15},"cabinet":{name:"Archivschrank",ch:16},"pump":{name:"Rückstaupumpe",ch:17},"spare":{name:"Reserveverteiler",ch:19},"site":{name:"Baustromkasten",ch:20},"twin":{name:"Doppelanschluss",ch:21},"plans":{name:"Planschrank",ch:22},"genset":{name:"Notaggregat",ch:23}};
 // V2.41.0: Story-Bretter bleiben erhalten (keine Sterne in der Story, daher kein Vorteil beim Wiederholen).
 function storyBoardSave(){if(view!=="game"||!currentLevel||!currentLevel.story||currentLevel.boardDone||!LY())return;
  // aktuellen Spielstand neu einlesen, damit eine zwischenzeitliche Änderung (anderer Tab, Import) nicht überschrieben wird
@@ -776,7 +779,7 @@ function storyFirstPhase(ci,mi){for(let c=0;c<Story.length;c++)for(let i=0;i<Sto
 function storyFirstFault(ci,mi,type){for(let c=0;c<Story.length;c++)for(let i=0;i<Story[c].missions.length;i++){const f=Story[c].missions[i].fault;if(f&&(!type||f.type===type))return c===ci&&i===mi}return false} // V2.54.1: optional erste Mission einer Störfall-Art (Kurzerklärung „Neu: Gekappt“)
 function storyWin(){if(view!=="game"||!LY()||!currentLevel.story)return;const {ci,mi,id}=currentLevel.story,m=Story[ci].missions[mi];
  const sp=currentLevel.storyPhase,pr=sp?[...(storyPhaseState(m).r||[])]:null;if(sp&&sp.p)pr[sp.p]=faultChanges();
- if(sp&&sp.p+1<sp.n){const s=storyLoad();s.phases=s.phases||{};s.phases[id]={p:sp.p+1,start:boardArr(placements),r:pr.map(x=>x==null?0:x)};if(s.boards){delete s.boards[id];if(!Object.keys(s.boards).length)delete s.boards}
+ if(sp&&sp.p+1<sp.n){const s=storyLoad();s.phases=s.phases||{};s.phases[id]={p:sp.p+1,start:boardArr(phaseNet()),r:pr.map(x=>x==null?0:x)};if(s.boards){delete s.boards[id];if(!Object.keys(s.boards).length)delete s.boards}
   currentLevel.boardDone=true;storySave(s);storyBegin(ci,mi);phaseGrowModal(m,sp.p+1);return} // V2.56.0: nächste Phase, Netz bleibt stehen
  const phOk=sp?m.phases.every((ph,k)=>!k||pr[k]<=ph.minChanges):false;
  const chWas=Story[ci].missions.every(x=>storyDone(x.id)),gradeWas=rankInfo(Number(saveData.xp)||0).grade; // V2.48.0: Abschluss-Feier

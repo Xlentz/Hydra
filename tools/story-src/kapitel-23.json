@@ -1,0 +1,547 @@
+{
+ "chapter": 23,
+ "act": 4,
+ "title": "Wachstumsschub",
+ "recap": "Bisher: Im Tresor des Bauamts lag der Plan für Turm 10. Er steht auf dem größten Hohlraum der Stadt, und darin schläft etwas. Vell will es nicht verschließen, sondern anzapfen.",
+ "intro": "Turm 10 wächst, und die Hydra wächst mit: Jetzt brechen in einer Mission zwei Quellen nacheinander auf. Manchmal war deine erste Lösung doch die beste. Dazwischen reißen die Bauarbeiten Löcher in das alte Netz.",
+ "missions": [
+  {
+   "id": "I1",
+   "title": "Dreischritt",
+   "spec": {
+    "cols": 6,
+    "rows": 6,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     5,
+     10
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "grow": [
+     [
+      "B"
+     ],
+     [
+      "C"
+     ]
+    ],
+    "rebuild": 1,
+    "tries": 60,
+    "seed": 3468
+   },
+   "floors": [
+    "Baugrube"
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Turm 10 wächst täglich um ein Stockwerk. Ich messe zwei Druckspitzen, eine nach der anderen. Rechne nicht mit einer neuen Quelle. Rechne mit zweien."
+     }
+    }
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Turm 10 wächst jeden Tag um ein Stockwerk. Und jedes Stockwerk rüttelt unten etwas wach. Rechne diesmal nicht mit einer neuen Quelle, sondern mit zweien – nacheinander."
+   },
+   "growText": [
+    "Violett ist aufgebrochen, und eine Gerade fehlt. Setz den Splitter von Cyan früher, dann wird eine frei.",
+    "Kaum steht Violett, kommt Orange. Jetzt fehlt ein Bogen statt einer Geraden. Vielleicht lag Cyan am Anfang doch richtig."
+   ],
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Erst umbauen, dann zurückbauen. Die Hydra lernt schneller, als wir Beton gießen."
+   },
+   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan läuft unten nach Osten in die Ecke und steigt am Rand auf. Dort teilt ein Splitter: Ein Ast geht nach Westen in die untere Senke, der andere weiter hinauf und dann in die obere.",
+    "Für Violett rückt der Cyan-Splitter in die untere Reihe, ein Feld hinter die Quelle; Violett teilt sich gleich unter seinem ersten Bogen. Für Orange kommt Cyan zurück in seine erste Lage. Orange macht einen Bogen untenherum zum linken Rand."
+   ]
+  },
+  {
+   "id": "I2",
+   "title": "Nebenwirkung",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     5,
+     10
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "fault": "doppelt",
+    "tries": 30,
+    "seed": 2883
+   },
+   "floors": [
+    "Baugrube"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Rammen haben eine Leitung zerdrückt, und Vells Leute haben im selben Moment einen neuen Abnehmer angeklemmt. Kein Neubau, Chef. Flicken."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Geflickt. Jeder Rammstoß oben ist unten ein Riss. Vell weiß das. Er nennt es Nebenwirkung."
+   },
+   "description": "Repariere den Riss und versorge die neue Senke, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Zwei Baustellen: Cyan kommt am rechten Rand nicht mehr durch den Riss, und Violett hat links oben eine neue Senke. Orange bleibt, wie es ist.",
+    "Cyan steigt links neben dem Riss ein Feld weiter auf und biegt erst darüber zum rechten Rand ab. Bei Violett wird aus dem Bogen vor dem alten Weg nach unten ein Splitter; der neue Ast geht nach Westen und hinauf in die neue Senke."
+   ]
+  },
+  {
+   "id": "I3",
+   "title": "Baustrom",
+   "spec": {
+    "cols": 6,
+    "rows": 6,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     6,
+     11
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "posts": [
+     "B"
+    ],
+    "handover": false,
+    "grow": [
+     [
+      "B"
+     ],
+     [
+      "C"
+     ]
+    ],
+    "reroute": true,
+    "rebuild": 3,
+    "tries": 20,
+    "fit": 10,
+    "maxWalls": 3,
+    "minPieces": 5,
+    "seed": 39099
+   },
+   "floors": [
+    "Baugrube"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Bautrupp hat eine alte Rohrpost freigelegt. Lass sie erst einmal in Ruhe. Bei zwei Wachstumsschüben brauchen wir sie noch."
+   },
+   "growText": [
+    "Violett bricht unten auf, und seine Senke liegt hinter der Rohrpost. Es fehlen Geraden – Cyan kann seinen Splitter verschieben.",
+    "Orange kommt vom linken Rand und will zu zwei Senken. Geraden gibt es jetzt reichlich, aber Bögen fehlen."
+   ],
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Alle drei laufen. Der Baustrom für Turm 10 kommt übrigens aus genau diesem Netz. Wir füttern den Turm, und der Turm füttert sie."
+   },
+   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan läuft nach Westen, biegt nach Süden und teilt sich dort: Ein Ast geht nach Osten und hinab in die rechte Senke, der andere hinab und von links in die andere.",
+    "Für Violett rückt der Cyan-Splitter direkt neben die Quelle. Violett geht unten nach Osten und von unten in die Rohrpost. Für Orange legst du Cyan wieder wie am Anfang; Orange fällt am linken Rand und teilt sich in zwei Reihen nach Osten."
+   ]
+  },
+  {
+   "id": "I4",
+   "title": "Tiefgarage",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     0,
+     2
+    ],
+    "len": [
+     5,
+     9
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "grow": [
+     [
+      "B"
+     ],
+     [
+      "C"
+     ]
+    ],
+    "rebuild": 2,
+    "tries": 20,
+    "fit": 10,
+    "maxWalls": 4,
+    "minPieces": 4,
+    "seed": 361
+   },
+   "floors": [
+    "Tiefgarage",
+    "Baugrube"
+   ],
+   "reward": "genset",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Unter Turm 10 entsteht eine Tiefgarage. Cyan läuft dort einmal außen herum. Merk dir den Weg, er wird dir gleich zu glatt sein."
+   },
+   "growText": [
+    "In der Baugrube ist Violett aufgebrochen. Der Nachschub bringt nur Bögen und einen Splitter, Violett braucht aber eine Gerade. Knick Cyan.",
+    "Orange steckt ganz unten in der Ecke und muss nach oben. Diesmal bekommst du Geraden, aber zu wenige Bögen."
+   ],
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Hinter der Rampe stand ein Notaggregat, noch in Folie. Damit läuft die Leitwarte weiter, falls Vell uns den Strom nimmt. Ab in die Werkstatt."
+   },
+   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan läuft in der Tiefgarage nach Westen, am linken Rand hinauf, oben zurück nach Osten und von oben in seine Senke.",
+    "Für Violett macht Cyan am linken Rand eine Stufe nach rechts, dann wird eine Gerade frei; Violett teilt sich in der Baugrube nach einem kurzen Bogen. Für Orange wird Cyan wieder glatt. Orange steigt am rechten Rand durch den Schacht und läuft oben nach Westen."
+   ]
+  },
+  {
+   "id": "R20",
+   "title": "Notaggregat",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     3,
+     6
+    ],
+    "grow": [
+     [
+      "B"
+     ],
+     [
+      "C"
+     ]
+    ],
+    "rebuild": 1,
+    "tries": 60,
+    "seed": 24638
+   },
+   "floors": [
+    "Werkbank"
+   ],
+   "kind": "repair",
+   "part": "genset",
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Drei Zylinder, drei Kreise. Das Aggregat zündet einen nach dem anderen. Fang mit Cyan an."
+   },
+   "growText": [
+    "Der zweite Kreis ist wach und braucht eine Gerade. Bögen hast du genug – lass Cyan einen Schlenker machen.",
+    "Der dritte Kreis! Jetzt fehlen Bögen. Zieh Cyan wieder gerade."
+   ],
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Hör dir das an! Läuft wie am ersten Tag. Wenn oben alles ausgeht, haben wir unten noch Licht."
+   },
+   "description": "Werkstatt: Verbinde die Prüfquelle mit der Senke. Zweimal zündet ein weiterer Kreis; baue jedes Mal mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan steigt gerade bis in die obere Reihe und biegt nach Osten in die Senke.",
+    "Für Violett macht Cyan einen Schlenker nach rechts und wieder zurück; Violett läuft in einem Bogen nach Westen. Für Orange streckst du Cyan wieder. Orange steigt auf und läuft oben am Rand zu seiner Senke."
+   ]
+  },
+  {
+   "id": "I5",
+   "title": "Umgepolt",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     0,
+     2
+    ],
+    "len": [
+     5,
+     9
+    ],
+    "fault": "gekappt",
+    "cut": [
+     "A",
+     "C"
+    ],
+    "tries": 30,
+    "seed": 8
+   },
+   "floors": [
+    "Tiefgarage",
+    "Baugrube"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Vell hat unter Turm 10 eine Quelle kappen lassen. Er hat Lorentz’ Notizen also doch nicht gelesen. Oder er hat sie zu gut gelesen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Eine weg, zwei da. Und beide liefern mehr als die alte. Genau das wollte er."
+   },
+   "description": "Die alte Quelle ist gekappt. Schließ die beiden neuen Quellen an, mit möglichst wenigen Eingriffen.",
+   "hints": [
+    "Die alte Quelle in der Baugrube ist gekappt; ihr Platz ist gestrichelt markiert. Cyan versorgt weiter die Senke in der Ecke der Tiefgarage, Orange die Senke in der Baugrube. Violett bleibt, wie es ist.",
+    "Cyan steigt neben dem alten Platz auf und geht in der Ecke durch einen neuen Schacht hinunter; dort trifft es auf seine alte Leitung. Bei Orange wird aus dem Splitter ein Bogen zum Schacht am rechten Rand. Der alte Schacht in der oberen Reihe und die Leitung dorthin kommen weg."
+   ]
+  },
+  {
+   "id": "I6",
+   "title": "Schwerlast",
+   "spec": {
+    "cols": 6,
+    "rows": 6,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     6,
+     11
+    ],
+    "crosses": [
+     0,
+     1
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "grow": [
+     [
+      "B"
+     ],
+     [
+      "C"
+     ]
+    ],
+    "reroute": true,
+    "rebuild": 3,
+    "tries": 20,
+    "fit": 10,
+    "maxWalls": 3,
+    "minPieces": 5,
+    "seed": 14126
+   },
+   "floors": [
+    "Baugrube"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Heute kommen die schweren Kräne. Leg Cyan sauber durch die Grube – und lass gedanklich Platz für alles, was der Lärm aufweckt."
+   },
+   "growText": [
+    "Violett bricht mitten in der Grube auf und will zu zwei Senken am linken Rand. Cyan muss ihm eine Gerade abtreten.",
+    "Orange liegt unter Cyan und muss nach oben. Der Nachschub bringt dafür eine Kreuzung mit."
+   ],
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Die Kräne stehen, das Netz auch. Zwanzig Stockwerke sind es jetzt. Unten zittert der Boden, auch wenn niemand arbeitet."
+   },
+   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan läuft oben nach Osten, fällt in der Mitte hinab und biegt in der Reihe seiner Senke nach Osten ab.",
+    "Für Violett macht Cyan auf dem Weg nach unten eine Treppenstufe; Violett läuft nach Westen, fällt am Rand und teilt sich dort. Für Orange wird Cyan wieder gerade, und vor seiner Senke sitzt die Kreuzung: Orange steigt hindurch und geht am rechten Rand ganz hinauf."
+   ]
+  },
+  {
+   "id": "I7",
+   "title": "Schichtwechsel",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     0,
+     2
+    ],
+    "len": [
+     5,
+     9
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "posts": [
+     "C"
+    ],
+    "grow": [
+     [
+      "B"
+     ],
+     [
+      "C"
+     ]
+    ],
+    "reroute": true,
+    "rebuild": 2,
+    "tries": 20,
+    "fit": 10,
+    "maxWalls": 4,
+    "minPieces": 4,
+    "seed": 750
+   },
+   "floors": [
+    "Tiefgarage",
+    "Baugrube"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Nachtschicht. Oben gießen sie Beton, unten hängen wir an einer Rohrpost. Bau Cyan ruhig verspielt, Geraden gibt es sowieso keine."
+   },
+   "growText": [
+    "Violett kommt aus der Baugrube und will hinunter in die Tiefgarage. Es braucht Bögen. Cyan hat links eine Schleife zu viel.",
+    "Orange steht direkt neben der Rohrpost, aber Violett versperrt den Weg mit seinem Schacht. Rück ihn zur Seite."
+   ],
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Alle Leitungen stehen. Turm 10 ist jetzt höher als die Leitwarte. Vell kann uns von oben zusehen."
+   },
+   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan biegt neben seiner Quelle nach Norden und teilt sich. Ein Ast geht hinauf und nach Osten, der andere macht unten eine Schleife und kommt von rechts in die Senke am linken Rand.",
+    "Für Violett streckst du Cyan nach Westen; Violett steigt oben am rechten Rand auf und geht durch einen Schacht hinunter. Für Orange rückt dieser Schacht in die Ecke. Orange nimmt die Rohrpost und kommt am linken Rand durch einen eigenen Schacht nach unten."
+   ]
+  },
+  {
+   "id": "I8",
+   "title": "Wachstumsschub",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     5,
+     9
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "grow": [
+     [
+      "B"
+     ],
+     [
+      "C"
+     ]
+    ],
+    "reroute": true,
+    "rebuild": 2,
+    "tries": 20,
+    "fit": 10,
+    "maxWalls": 4,
+    "minPieces": 4,
+    "seed": 3437
+   },
+   "floors": [
+    "Tiefgarage",
+    "Baugrube"
+   ],
+   "variants": {
+    "isolate": {
+     "after": {
+      "from": "Werkmeister Brandt",
+      "text": "Drei Schübe in einer Nacht. Der Boden unter Turm 10 hebt sich, Fingerbreit um Fingerbreit. HL-7 hätte jetzt eine Zahl dafür. Ich habe nur ein Wort: Es wacht auf."
+     }
+    }
+   },
+   "before": {
+    "from": "Direktor Vell",
+    "text": "In drei Tagen geht Turm 10 ans Netz. Bis dahin will ich keine Störung sehen. Was unter der Baustelle passiert, geht Sie nichts an."
+   },
+   "growText": [
+    "Violett drängt in der Baugrube nach oben und muss dann hinunter. Es braucht Bögen und einen Schacht. Cyan kann sich in der Tiefgarage teilen statt in der Baugrube.",
+    "Orange braucht in der Baugrube die ganze obere Reihe. Violett muss eine Reihe früher hinunter."
+   ],
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Drei Schübe in einer Nacht. Der Boden unter Turm 10 hebt sich, Fingerbreit um Fingerbreit. Das ist kein Druck mehr. Das ist eine Bewegung."
+   },
+   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan geht in der Tiefgarage nach unten, nach Osten und durch einen Schacht hinauf. In der Baugrube teilt es sich: Ein Ast geht rechts herum in die Senke, der andere durch einen zweiten Schacht zurück nach unten.",
+    "Für Violett bleibt Cyan länger in der Tiefgarage und teilt sich dort; nur ein Ast steigt am rechten Rand auf. Violett steigt in der Baugrube auf und geht dann hinunter. Für Orange sitzt der Violett-Schacht eine Reihe tiefer. Orange steigt am rechten Rand auf und läuft oben ganz nach Westen."
+   ]
+  }
+ ]
+}

@@ -78,6 +78,7 @@ function makePhases(spec) {
   const P = idsAt.length, nets = new Array(P); nets[P - 1] = SF;
   const big = Object.fromEntries(TYPES.map(t => [t, LF.inventory[t] + (t === 'straight' || t === 'elbow' ? 3 : t === 'shaft' ? 1 : 0)]));
   const minRebuild = spec.rebuild || 0;
+  if (spec.fit) return fitPhases(LF, SF, idsAt, big, spec);
   for (let k = P - 2; k >= 0; k--) {
     const Lk = sub(LF, idsAt[k]), later = [...LF.sources, ...LF.targets].filter(o => !idsAt[k].includes(o.id)).map(idx);
     let best = null;
@@ -103,6 +104,9 @@ function makePhases(spec) {
     phases.push({ ids: spec.grow[k - 1], inventory: { ...T }, minChanges: m, rebuild: rebuildOf(nets[k - 1], nets[k]) });
   }
   const used = new Set([...SF.keys()].map(k => Math.floor(k / N))); if (used.size < LF.layers) return null;
+  return finish(LF, nets, idsAt, phases, nodes);
+}
+function finish(LF, nets, idsAt, phases, nodes) {
   const clean = inv => Object.fromEntries(TYPES.filter(t => inv[t] > 0).map(t => [t, inv[t]]));
   const level = { cols: LF.cols, rows: LF.rows, layers: LF.layers, sources: LF.sources, targets: LF.targets, walls: LF.walls,
     ...(LF.valves && LF.valves.length ? { valves: LF.valves } : {}), ...(LF.checkpoints && LF.checkpoints.length ? { checkpoints: LF.checkpoints } : {}), ...(LF.tubes && LF.tubes.length ? { tubes: LF.tubes } : {}),
@@ -111,6 +115,60 @@ function makePhases(spec) {
   const tubeUse = (LF.tubes || []).length ? nets.map((n, k) => E.simulateLayers({ ...sub(LF, idsAt[k]), inventory: phases[k].inventory }, n).routes.map(rt => rt.id + ':' + ([...new Set(rt.path.filter(q => q.kind === 'tube').map(q => q.tube))].join('+') || '-')).join(' ')) : null;
   return { level, nets, nodes, tubeUse };
 }
+
+// spec.reroute (V2.60.0): Vorgängernetze entstehen, indem genau eine Farbe um die übrigen herum neu verlegt wird – auch über drei Etagen schnell.
+function reroutes(LF, ids, net, later) {
+  const pos = c => ({ x: c % LF.cols, y: Math.floor(c / LF.cols) % LF.rows, z: Math.floor(c / (LF.cols * LF.rows)) }), idx = o => (o.z * LF.rows + o.y) * LF.cols + o.x;
+  const any = { straight: 99, elbow: 99, splitter: 99, cross: 99, shaft: 99 }, routes = E.simulateLayers({ ...sub(LF, ids), inventory: any }, net).routes, out = [];
+  const own = new Map(routes.map(r => [r.id, new Map(r.path.filter(q => net.has(q.index)).map(q => [q.index, net.get(q.index)]))])), post = new Map(routes.map(r => [r.id, r.path.filter(q => q.kind === 'tube').map(q => q.tube)]));
+  for (const id of ids) {
+    const rest = new Map(), gone = []; for (const o of ids) if (o !== id) { for (const [c, p] of own.get(o)) rest.set(c, p); gone.push(...post.get(o)); }
+    const c = count(own.get(id)), tubes = (LF.tubes || []).filter(t => !gone.includes(t.id)), dead = (LF.tubes || []).filter(t => gone.includes(t.id)).flatMap(t => [t.a, t.b]);
+    const L = { ...sub(LF, [id]), tubes, walls: [...LF.walls, ...dead, ...[...rest.keys(), ...later].map(pos), ...[...LF.sources, ...LF.targets].filter(o => o.id !== id && !later.includes(idx(o)))],
+      inventory: { ...c, straight: c.straight + 3, elbow: c.elbow + 4, shaft: c.shaft + 1 } };
+    for (const q of solve(L, 600).sols) out.push(new Map([...rest, ...toPlacements(L, q, E.portsFor)]));
+  }
+  return out;
+}
+
+// V2.60.0 (Kapitel 23, drei Phasen über mehrere Etagen): spec.fit = Zahl der geprüften Ketten. Statt nur das nächstliegende Vorgängernetz
+// zu nehmen, werden mehrere Ketten N_1..N_P geprüft; ist eine Phase mehrdeutig, kommt ein Hindernis auf ein Feld, das nur die fremde
+// Lösung benutzt (höchstens spec.maxWalls zusätzlich). Genommen wird die Kette mit dem größten Suchaufwand der letzten Phase.
+function fitPhases(LF, SF, idsAt, big, spec) {
+  const P = idsAt.length, idx = o => (o.z * LF.rows + o.y) * LF.cols + o.x, N = LF.cols * LF.rows;
+  if (new Set([...SF.keys()].map(k => Math.floor(k / N))).size < LF.layers) return null;
+  let chains = [[SF]];
+  for (let k = P - 2; k >= 0; k--) {
+    const Lk = sub(LF, idsAt[k]), later = [...LF.sources, ...LF.targets].filter(o => !idsAt[k].includes(o.id)).map(idx);
+    const all = spec.reroute ? null : solve({ ...Lk, inventory: big }, 400).sols.map(q => toPlacements(Lk, q, E.portsFor)).filter(n => !later.some(c => n.has(c)));
+    const next = [];
+    for (const ch of chains) { const cand = [];
+      for (const n of all || reroutes(LF, idsAt[k], ch[0], later)) { const rb = rebuildOf(n, ch[0]); if (rb < (spec.rebuild || 0) || (spec.minPieces && n.size < spec.minPieces)) continue;
+        if (spec.handover && k === P - 2 && !handsOver(LF, idsAt[k], n, idsAt[k + 1], ch[0])) continue;
+        const T = count(n), c = count(ch[0]); cand.push([minChanges(n, ch[0], Object.fromEntries(TYPES.map(t => [t, Math.max(T[t], c[t])]))), n]); }
+      cand.sort((a, b) => a[0] - b[0]); for (const [m, n] of cand.slice(0, spec.fit)) next.push([m, [n, ...ch]]); }
+    chains = next.sort((a, b) => a[0] - b[0]).slice(0, spec.fit * 2).map(x => x[1]); if (!chains.length) return null;
+  }
+  let best = null;
+  for (const nets of chains) {
+    // nie auf Felder des Netzes, auf Quellen und Senken (auch spätere), Ventile, Messpunkte oder Stationen bauen
+    const L = { ...LF, walls: [...LF.walls] }, keep = new Set([...nets.flatMap(n => [...n.keys()]), ...[...LF.sources, ...LF.targets, ...(LF.valves || []), ...(LF.checkpoints || []), ...(LF.tubes || []).flatMap(t => [t.a, t.b])].map(idx)]), T = []; let cur = count(nets[0]), ok = true, nodes = 0;
+    for (let k = 0; k < P; k++) { const c = count(nets[k]); cur = Object.fromEntries(TYPES.map(t => [t, Math.max(cur[t], c[t])])); T.push(cur); }
+    for (let k = 0; k < P && ok; k++) for (;;) {
+      const Lk = { ...sub(L, idsAt[k]), inventory: T[k] }, q = solve(Lk, 2); if (k === P - 1) nodes = q.nodes; if (q.count === 1) break;
+      const same = m => m.size === nets[k].size && [...m].every(([c, p]) => sig(nets[k].get(c)) === sig(p));
+      const alt = q.sols.map(x => toPlacements(Lk, x, E.portsFor)).find(m => !same(m)), cell = alt && [...alt.keys()].find(c => !keep.has(c));
+      if (cell === undefined || L.walls.length - LF.walls.length >= (spec.maxWalls || 4)) { ok = false; break; }
+      L.walls.push({ x: cell % L.cols, y: Math.floor(cell % N / L.cols), z: Math.floor(cell / N) });
+    }
+    if (!ok || (best && nodes <= best.nodes)) continue;
+    const phases = nets.map((n, k) => k ? { ids: spec.grow[k - 1], inventory: { ...T[k] }, minChanges: minChanges(nets[k - 1], n, T[k]), rebuild: rebuildOf(nets[k - 1], n) } : { ids: idsAt[0], inventory: { ...T[0] } });
+    if (phases.slice(1).some(p => p.minChanges < 1)) continue;
+    best = { L, nets, phases, nodes };
+  }
+  return best && finish(best.L, best.nets, idsAt, best.phases, best.nodes);
+}
+
 module.exports = { makePhases };
 
 const H = path.join(__dirname, '..') + path.sep;

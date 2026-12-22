@@ -2,7 +2,7 @@
 // mit der kleinsten Zahl an Eingriffen (Entwicklerwerkzeug wie tools/fault-play.cjs, nicht in der CI).
 // Aufruf: node tools/phase-play.cjs [--shots <Ordner>]
 //         node tools/phase-play.cjs --story <Kapitel> [--choice restart|isolate] [--shots <Ordner>]   (seit V2.56.0: Story-Kapitel mit
-//         Phasen; Kapitel davor gelten als gelöst; prüft zusätzlich Verlassen und Wiederbetreten mitten in Phase 2)
+//         Phasen, seit V2.60.0 auch gemischt mit Störfällen und Neubauten; Kapitel davor gelten als gelöst; prüft zusätzlich Verlassen und Wiederbetreten mitten in Phase 2)
 // Prüft je Phase: Fluss-Test vor dem Bauen schlägt fehl, Eingriffszähler ab Phase 2 beginnt bei 0 und zeigt nach dem Umbau genau
 // das Ziel, nachgewachsene Quellen pulsieren, Nachschub-Anzeige, nach der letzten Phase „bestanden“ mit allen Zielen erreicht;
 // kein Scrollen bei 390 × 844, keine Konsolenfehler, Spielstand unverändert.
@@ -42,15 +42,17 @@ const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : `[data-phase="$
     const layer = async z => { if (await pg.$('#layerTabs [data-layer]')) { await pg.click(`#layerTabs [data-layer="${z}"]`); await pg.waitForTimeout(30); } };
     const label = i => pg.$eval(`[data-cell="${i}"]`, e => e.getAttribute('aria-label'));
     const turnTo = async (i, w) => { for (let k = 0; k < 5; k++) { if ((' ' + await label(i)).includes(' ' + w)) return; await pg.click(`[data-cell="${i}"]`); await pg.waitForTimeout(30); } throw new Error(`${m.id}: Drehung ${i} ${w} / ${await label(i)}`); };
-    let start = new Map(), ok = true;
-    for (const [p, ph] of m.phases.entries()) {
-      const ids = m.phases.slice(0, p + 1).flatMap(q => q.ids);
+    // V2.60.0: gemischte Kapitel – ein Störfall läuft wie eine einzelne Phase mit altem Netz und Eingriffsziel
+    const F = m.fault ? 1 : 0, at = o => (o.z * m.rows + o.y) * m.cols + o.x, phasesOf = F ? [{ ids: [...new Set(m.sources.map(s => s.id))], inventory: m.inventory, minChanges: m.fault.minChanges }] : m.phases || [{ ids: m.sources.map(s => s.id), inventory: m.inventory }];
+    let start = new Map(F ? m.prebuilt.map(o => [at(o), { type: o.type, rotation: o.rotation || 0, ...(o.link ? { link: at(o.link) } : {}) }]) : []), ok = true;
+    for (const [p, ph] of phasesOf.entries()) {
+      const ids = phasesOf.slice(0, p + 1).flatMap(q => q.ids);
       const L = { ...m, sources: m.sources.filter(o => ids.includes(o.id)), targets: m.targets.filter(o => ids.includes(o.id)), inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0, ...ph.inventory } };
       const r = solve(L, 3); if (r.count !== 1) throw new Error(`${m.id} Phase ${p + 1}: ${r.count} Lösungen`);
       const S = toPlacements(L, r.sols[0], E.portsFor);
       await layer(0);
       const kicker = await pg.$eval('.gs-kicker', e => e.textContent);
-      const c0 = p ? await pg.$eval('#faultCount', e => e.textContent) : '–';
+      const c0 = p || F ? await pg.$eval('#faultCount', e => e.textContent) : '–';
       let pulse = 0; if (p) { for (let z = 0; z < m.layers; z++) { await layer(z); pulse += await pg.$$eval('#board .cell.new-target', e => e.length); } await layer(0); } // V2.58.0: alle Etagen
       const pulseWant = p ? [...m.sources, ...m.targets].filter(o => ph.ids.includes(o.id)).length : 0;
       if (p === 1 && mi === 0) { // „Neu starten“ in Phase 2 setzt auf den Beginn der Phase zurück, das Netz bleibt
@@ -86,23 +88,23 @@ const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : `[data-phase="$
           if (q.type === 'straight') { const l = await label(i); if (!l.includes(`${q.rotation * 90} Grad`) && !l.includes(`${((q.rotation + 2) % 4) * 90} Grad`)) await turnTo(i, `${q.rotation * 90} Grad`); }
           else if (q.type !== 'cross') await turnTo(i, `${q.rotation * 90} Grad`); }
       }
-      await layer(0); const c1 = p ? await pg.$eval('#faultCount', e => e.textContent) : '–';
+      await layer(0); const c1 = p || F ? await pg.$eval('#faultCount', e => e.textContent) : '–';
       const sh = await pg.evaluate(() => [document.documentElement.scrollHeight, innerHeight]);
       if (shots) await pg.screenshot({ path: path.join(shots, `${m.id}-p${p + 1}-gebaut.png`) });
       await pg.click('#testBtn'); await pg.waitForSelector('#modalBackdrop.show', { timeout: 6000 }).catch(() => {}); await pg.waitForTimeout(200);
       const title = await pg.$eval('#modalTitle', e => e.textContent).catch(() => ''), extra = await pg.$eval('#modalExtra', e => e.textContent).catch(() => '');
       if (shots) await pg.screenshot({ path: path.join(shots, `${m.id}-p${p + 1}-ende.png`) });
-      const last = p === m.phases.length - 1, nx = m.phases[p + 1];
-      const pOk = kicker.includes(`PHASE ${p + 1}/${m.phases.length}`) && /Kein gültiger/.test(fb0) && sh[0] <= sh[1]
-        && (!p || (c0 === `0/${ph.minChanges}` && c1 === `${ph.minChanges}/${ph.minChanges}` && pulse === pulseWant))
+      const last = p === phasesOf.length - 1, nx = phasesOf[p + 1];
+      const pOk = (!m.phases || kicker.includes(`PHASE ${p + 1}/${phasesOf.length}`)) && /Kein gültiger/.test(fb0) && sh[0] <= sh[1]
+        && (!(p || F) || (c0 === `0/${ph.minChanges}` && c1 === `${ph.minChanges}/${ph.minChanges}` && (F || pulse === pulseWant)))
         && (last ? /ALLE QUELLEN VERSORGT|MISSION ERFÜLLT|REPARATUR ABGESCHLOSSEN/.test(title) && extra.includes('BESTANDEN') && !extra.includes('überschritten') : /Nachgewachsen/i.test(title) && extra.includes('Nachschub') && extra.includes(`höchstens ${nx.minChanges}`));
       if (!pOk) ok = false;
-      console.log(`  ${pOk ? 'ok ' : 'FEHLER'} ${m.id} Phase ${p + 1}/${m.phases.length}: Start ${c0}, pulsierend ${pulse}, nach Bau ${c1} → ${title} | ${extra.replace(/\s+/g, ' ').slice(0, 110)} | Höhe ${sh.join('/')}`);
+      console.log(`  ${pOk ? 'ok ' : 'FEHLER'} ${m.id} ${F ? 'Störfall' : m.phases ? 'Phase' : 'Neubau'} ${p + 1}/${phasesOf.length}: Start ${c0}, pulsierend ${pulse}, nach Bau ${c1} → ${title} | ${extra.replace(/\s+/g, ' ').slice(0, 110)} | Höhe ${sh.join('/')}`);
       start = S;
       if (!last) { await pg.click('#modalBackdrop [data-modal-close]'); await pg.waitForTimeout(200); }
     }
     if (!ok) fails++;
-    console.log(`${ok ? 'PASS' : 'FAIL'} ${m.id} „${m.title}“ (${m.phases.length} Phasen, ${m.layers} Etage${m.layers > 1 ? 'n' : ''})`);
+    console.log(`${ok ? 'PASS' : 'FAIL'} ${m.id} „${m.title}“ (${F ? 'Störfall' : m.phases ? phasesOf.length + ' Phasen' : 'Neubau'}, ${m.layers} Etage${m.layers > 1 ? 'n' : ''})`);
     if (STORY) { await pg.click('#storyBack'); await pg.waitForTimeout(300); if (await pg.$('#celBack')) { celebrated = await pg.$eval('#modalTitle', e => e.textContent).catch(() => '?'); await pg.click('#celBack'); } await pg.waitForSelector(LIST); }
     else { await pg.click('#phaseBack'); await pg.waitForSelector('[data-phase]'); }
   }
