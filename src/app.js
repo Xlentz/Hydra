@@ -518,8 +518,8 @@ function isoHTML(){const l=currentLevel,L=l.layers,res=lastResult||lyPre,n=l.col
   s+=`<path d="${d}" pathLength="1" class="ly-flow" style="stroke:${r.color};color:${r.color}${saveData.settings.reducedMotion?";animation:none;stroke-dashoffset:0":""}"/>`;
   if(!r.ok){const e=r.errAt!=null?C(...lyPos(r.errAt)):pts[pts.length-1];s+=`<circle cx="${e[0]}" cy="${e[1]}" r="9" class="ly-errdot"/>`}}
  return s+"</svg>"}
-function bindLayers(){document.querySelectorAll("#board .ly-plane,#layerTabs [data-layer]").forEach(b=>b.onclick=()=>{layerZ=Number(b.dataset.layer);isoView=false;storyTaught();refreshGame()});
- const t=$("#ly3d");if(t)t.onclick=()=>{isoView=!isoView;refreshGame()}}
+function bindLayers(){document.querySelectorAll("#board .ly-plane,#layerTabs [data-layer]").forEach(b=>b.onclick=()=>{layerZ=Number(b.dataset.layer);isoView=false;storyTaught();refreshGame();fitBoard()}); /* V2.54.1: Größe nach Wechsel aus 3D neu berechnen */
+ const t=$("#ly3d");if(t)t.onclick=()=>{isoView=!isoView;refreshGame();fitBoard()}}
 function updateLayerChrome(){lyPre=lySim();const tabs=$("#layerTabs");if(tabs)tabs.innerHTML=layerTabsHTML();const b=$("#board");if(b){b.classList.toggle("iso",isoView);b.setAttribute("aria-label",isoView?"Spielfeld, 3D-Ansicht":`Spielfeld, Etage ${layerZ+1}`)}const t=$("#ly3d");if(t){t.classList.toggle("on",isoView);t.setAttribute("aria-pressed",String(isoView))}}
 function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get(index);
  if(f==="wall"&&l.logbook){const [x,y,z]=lyPos(index);if(l.logbook.x===x&&l.logbook.y===y&&l.logbook.z===z){storyLogFind(l.logbook);return}}
