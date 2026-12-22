@@ -1,0 +1,1063 @@
+{
+ "chapter": 20,
+ "act": 4,
+ "title": "Baustelle",
+ "intro": "Im Hochhausviertel wird gebaut, und die Baustellen ziehen Strom, wo vorher keiner war. Was nachwächst, will sich teilen oder quer durch dein Netz – Splitter und Kreuzung helfen beim Umbau.",
+ "recap": "Bisher: Seit dem Kappen wachsen Quellen nach, mitten in fertigen Netzen. Du hast gelernt umzubauen, statt neu zu legen, und Lorentz' Notiz warnt: Jeder Kopf, der fällt, kommt doppelt wieder. Oben hat Vell Turm 7 genehmigt.",
+ "missions": [
+  {
+   "id": "F1",
+   "title": "Baustrom",
+   "floors": [
+    "Baufeld"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Turm 7 braucht Baustrom, an zwei Stellen zugleich. Teil Cyan mit einem Splitter – und lass Platz, hier wächst bestimmt noch was."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Beide Abnehmer laufen, und Violett auch. Die Baustelle zieht mehr, als im Antrag stand."
+   },
+   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan: von der Quelle nach Osten bis in die untere rechte Ecke und nach Norden. Direkt unter der rechten Senke teilt der Splitter: ein Ast geht hinauf, der andere nach Westen, über zwei Bögen nach Norden zur linken Senke.",
+    "Nach dem Nachwachsen braucht Violett Bögen. Setz den Splitter von Cyan schon in die untere Reihe: Von dort führen zwei gerade Äste nach Norden zu beiden Senken.",
+    "Violett am Ende: ein Feld nach Westen, zwei Felder nach Süden, ein Feld nach Osten, zwei Felder nach Süden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Turm 7 meldet zwei Abnehmer. Ich rechne mit einem dritten, sobald Strom fließt. Teil Cyan – und plan mit Reserve."
+     }
+    }
+   },
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 5,
+     "y": 2,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "A",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 5,
+    "splitter": 1
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 2,
+      "elbow": 3,
+      "splitter": 1
+     }
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 5,
+      "elbow": 5,
+      "splitter": 1
+     },
+     "minChanges": 8,
+     "rebuild": 3,
+     "text": "Oben links ist eine neue Quelle aufgebrochen, Violett will hinunter. Es braucht die Bögen – rück den Splitter von Cyan nach vorn."
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "title": "Querverkehr",
+   "floors": [
+    "Querstraße"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Unter der Querstraße liegt nur eine Leitung. Noch. Leg Cyan zur Senke."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Zwei Leitungen, ein Feld, kein Kurzschluss. Die Kreuzung hält – und Violett läuft genau unter der neuen Baustraße."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan schlängelt sich: von der Quelle nach Osten, dann in einer Treppe aus Bögen nach Süden, zuletzt von Osten in die Senke.",
+    "Violett will gerade quer durch die Mitte. Lass Cyan an seiner ersten Biegung gerade nach Süden laufen und setz die Kreuzung dorthin, wo beide Farben sich treffen.",
+    "Violett am Ende: vier Felder nach Osten, ein Feld nach Norden, ein Feld nach Osten in die Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "out": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 5,
+     "y": 1,
+     "z": 0,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 6,
+    "cross": 1
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 1,
+      "elbow": 6
+     }
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 6,
+      "cross": 1
+     },
+     "minChanges": 5,
+     "rebuild": 3,
+     "text": "Links ist Violett aufgebrochen und will quer durch die Mitte nach Osten. Eine Kreuzung ist im Nachschub – setz sie dorthin, wo sich beide treffen."
+    }
+   ]
+  },
+  {
+   "id": "F3",
+   "title": "Zwei Abzweige",
+   "floors": [
+    "Baufeld"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Zwei Baukräne am Nordrand, ein Strang. Teil Cyan auf."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Vier Abnehmer, zwei Splitter. Vell hat schon den nächsten Kran bestellt."
+   },
+   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan steigt am rechten Rand auf. Ein Feld unter der Ecke teilt der Splitter: ein Ast nach Westen zur unteren Senke, der andere um die Ecke und die obere Reihe entlang zur oberen.",
+    "Violett braucht seinen Splitter mitten in seiner Reihe. Schieb den Splitter von Cyan in die obere Reihe: Ein Ast läuft weiter nach Westen, der andere biegt hinunter zur unteren Senke.",
+    "Violett am Ende: zwei Felder nach Westen in den Splitter. Ein Ast: ein Feld nach Westen, ein Feld nach Norden, ein Feld nach Westen in die Senke; der andere: zwei Felder nach Süden, ein Feld nach Osten in die Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 5,
+     "y": 4,
+     "z": 0,
+     "out": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "A",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "entry": 1,
+     "color": "#b28aff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 6,
+    "elbow": 5,
+    "splitter": 2
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 5,
+      "elbow": 1,
+      "splitter": 1
+     }
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 6,
+      "elbow": 5,
+      "splitter": 2
+     },
+     "minChanges": 9,
+     "rebuild": 3,
+     "text": "Mitten im Baufeld ist Violett aufgebrochen – mit zwei Abnehmern. Es braucht einen eigenen Splitter, und Cyan muss Platz machen."
+    }
+   ]
+  },
+  {
+   "id": "F4",
+   "title": "Kranplatz",
+   "floors": [
+    "Kranplatz"
+   ],
+   "reward": "site",
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Auf dem Kranplatz gibt es keine Geraden mehr, nur Bögen, einen Splitter und eine Kreuzung. Eine Kreuzung leitet auch geradeaus – nutz das."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Unter dem Kran lag ein alter Baustromkasten mit Lorentz' Plakette. Ich nehm ihn mit in die Werkstatt."
+   },
+   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan teilt sich gleich hinter der Quelle. Ein Ast steigt über eine Treppe aus Bögen zur oberen Senke, der andere läuft nach Osten durch die Kreuzung – sie ersetzt hier eine Gerade – und biegt zweimal zur unteren Senke.",
+    "Violett muss senkrecht durch Cyans Weg. Tausch Splitter und Kreuzung: Die Kreuzung kommt direkt hinter die Quelle, der Splitter ein Feld weiter nach Osten, und sein oberer Ast geht gerade hinauf.",
+    "Violett am Ende: zwei Felder nach Süden, ein Feld nach Osten, zwei Felder nach Süden, ein Feld nach Westen in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "after": {
+      "from": "Leitrechner HL-7",
+      "text": "Unter dem Kran liegt ein Baustromkasten, Baujahr vor der Stadt. Lorentz hat ihn markiert. Ich empfehle: mitnehmen."
+     }
+    }
+   },
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "A",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "entry": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 2,
+    "elbow": 7,
+    "splitter": 1,
+    "cross": 1
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "elbow": 6,
+      "splitter": 1,
+      "cross": 1
+     }
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 2,
+      "elbow": 7,
+      "splitter": 1,
+      "cross": 1
+     },
+     "minChanges": 7,
+     "rebuild": 4,
+     "text": "Von oben kommt Violett und muss senkrecht durch Cyans Weg. Tausch Splitter und Kreuzung, dann passt beides."
+    }
+   ]
+  },
+  {
+   "id": "R17",
+   "title": "Baustromkasten",
+   "floors": [
+    "Werkbank"
+   ],
+   "kind": "repair",
+   "part": "site",
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Baustromkasten hat einen Splitter eingebaut. Schließ erst die Prüfquelle an, dann schauen wir, ob er eine zweite verteilt."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Er verteilt sauber. Lorentz hat für Baustellen gebaut, die es damals noch gar nicht gab."
+   },
+   "description": "Werkstatt: Verbinde die Prüfquelle mit der Senke. Wächst eine zweite nach, schließ sie mit dem Splitter an beide Senken an.",
+   "hints": [
+    "Cyan läuft die obere Reihe nach Westen und biegt in der Ecke hinunter in die Senke.",
+    "Cyan bleibt, wie es ist. Violett biegt sofort nach Süden; darunter teilt der Splitter: ein Ast nach Osten und hinauf, der andere hinunter und nach Osten.",
+    "Violett am Ende: ein Feld nach Westen, ein Feld nach Süden in den Splitter. Ein Ast: ein Feld nach Süden, ein Feld nach Osten in die Senke; der andere: zwei Felder nach Osten, ein Feld nach Norden in die Senke."
+   ],
+   "cols": 4,
+   "rows": 4,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "out": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "entry": 3,
+     "color": "#b28aff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "entry": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 3,
+    "elbow": 4,
+    "splitter": 1
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 2,
+      "elbow": 1
+     }
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 3,
+      "elbow": 4,
+      "splitter": 1
+     },
+     "minChanges": 5,
+     "rebuild": 0,
+     "text": "Die zweite Prüfquelle läuft, mit zwei Abnehmern. Cyan darf bleiben, wie es ist – Violett teilt sich darunter."
+    }
+   ]
+  },
+  {
+   "id": "F5",
+   "title": "Gerüst",
+   "floors": [
+    "Baugrube",
+    "Gerüst"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "In der Baugrube ist es noch ruhig, Cyan braucht nur ein paar Teile. Über uns steht schon das Gerüst. Ich trau der Ruhe nicht."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Zwei Leitungen, zwei Etagen, eine Kreuzung auf dem Gerüst. Ein einziger Nachwuchs, und alles war anders."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan: ein Bogen unter der Quelle, dann nach Osten durch die Kreuzung in die Senke.",
+    "Violett kommt vom Gerüst und muss quer über Cyans Weg. Schick Cyan per Schacht hinauf aufs Gerüst, dort durch die Kreuzung nach Osten und per Schacht wieder hinunter; unten erreicht es die Senke von Süden über zwei Bögen.",
+    "Violett am Ende: vier Felder nach Süden, durch den Schacht eine Etage hinab, ein Feld nach Osten, ein Feld nach Norden in die Senke."
+   ],
+   "variants": {
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Ohne HL-7 sehen wir nicht, was auf dem Gerüst passiert. Leg Cyan in der Baugrube und halt die Augen offen."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 0,
+     "z": 1,
+     "out": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "entry": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "entry": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 2,
+    "elbow": 4,
+    "cross": 1,
+    "shaft": 3
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "elbow": 1,
+      "cross": 1
+     }
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 2,
+      "elbow": 4,
+      "cross": 1,
+      "shaft": 3
+     },
+     "minChanges": 13,
+     "rebuild": 2,
+     "text": "Auf dem Gerüst ist Violett aufgebrochen und will hinunter in die Baugrube – quer über Cyans Weg. Jetzt braucht es Schächte und die Kreuzung oben."
+    }
+   ]
+  },
+  {
+   "id": "F6",
+   "title": "Drei Gewerke",
+   "floors": [
+    "Baufeld"
+   ],
+   "logbook": {
+    "id": "L19",
+    "x": 2,
+    "y": 1,
+    "z": 0,
+    "title": "Bauzeitenplan",
+    "from": "Direktor Vell",
+    "text": "Turm 7 bis Frühjahr, Turm 8 bis Sommer, Turm 9 bis Herbst. Energie: unbegrenzt verfügbar, solange unten nachwächst. Nicht an die Leitwarte weitergeben."
+   },
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Drei Gewerke, ein Baufeld: Cyan von oben, Violett von links, und die Leitungen kreuzen sich. Halt das Netz sauber."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Drei Farben, zwei Kreuzungen. Und in der Wand steckte ein Bauzeitenplan – drei Türme, ein Jahr. Vell baut schneller, als unten Platz ist."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan läuft von oben gerade hinunter durch die Kreuzung und rechts um die Ecke zur Senke unten. Violett windet sich als Welle nach Osten und kreuzt Cyan quer.",
+    "Für Orange wird Violett gerade: Es läuft nach dem ersten Bogen die Reihe direkt nach Osten durch beide Kreuzungen. Orange steigt von unten durch die zweite Kreuzung hinauf.",
+    "Orange am Ende: zwei Felder nach Norden, ein Feld nach Osten, drei Felder nach Norden in die Senke."
+   ],
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "out": 0,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 2,
+     "y": 5,
+     "z": 0,
+     "out": 0,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 5,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 5,
+     "y": 1,
+     "z": 0,
+     "entry": 2,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 9,
+    "cross": 2
+   },
+   "phases": [
+    {
+     "ids": [
+      "A",
+      "B"
+     ],
+     "inventory": {
+      "straight": 3,
+      "elbow": 9,
+      "cross": 1
+     }
+    },
+    {
+     "ids": [
+      "C"
+     ],
+     "inventory": {
+      "straight": 6,
+      "elbow": 9,
+      "cross": 2
+     },
+     "minChanges": 5,
+     "rebuild": 3,
+     "text": "Unten ist Orange aufgebrochen und will nach oben durch beide Netze. Die Welle von Violett muss gerade werden, dann passt eine zweite Kreuzung."
+    }
+   ]
+  },
+  {
+   "id": "F7",
+   "title": "Aufstockung",
+   "floors": [
+    "Baufeld",
+    "Aufbau"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Der Aufbau über dem Baufeld ist noch leer. Leg Cyan unten – oben kommt sicher noch was dazu."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Netz geht jetzt durchs Stockwerk über uns. So wächst die Stadt: nach oben, und unten wächst es mit."
+   },
+   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan: von der Quelle hinauf, oben die Reihe nach Osten und in der Ecke hinunter in die Senke.",
+    "Violett muss über die Mitte hinweg: per Schacht hinauf in den Aufbau, ein Feld nach Osten und wieder hinunter, darunter teilt der Splitter. Auch Cyan nimmt oben eine Abkürzung: an der Ecke hinauf, ein Feld nach Osten und wieder hinunter.",
+    "Violett am Ende: zwei Felder nach Norden, durch den Schacht eine Etage hinauf, ein Feld nach Osten, durch den Schacht eine Etage hinab, ein Feld nach Süden in den Splitter. Ein Ast: zwei Felder nach Süden in die Senke; der andere: ein Feld nach Osten, ein Feld nach Süden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Der Aufbau ist leer, aber ich messe darunter Druck. Leg Cyan im Baufeld. Ich halte die Schächte bereit."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "out": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "out": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 2,
+    "splitter": 1,
+    "shaft": 4
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 3,
+      "elbow": 2
+     }
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 2,
+      "splitter": 1,
+      "shaft": 4
+     },
+     "minChanges": 12,
+     "rebuild": 2,
+     "text": "Mitten im Baufeld ist Violett aufgebrochen, mit zwei Abnehmern. Unten ist kein Platz mehr: Beide Farben müssen über den Aufbau ausweichen."
+    }
+   ]
+  },
+  {
+   "id": "F8",
+   "title": "Baustelle",
+   "floors": [
+    "Baugrube",
+    "Turm"
+   ],
+   "before": {
+    "from": "Direktor Vell",
+    "text": "Turm 7 geht heute ans Netz. Ein Strang, eine Senke, ganz oben. Kein Grund für Aufregung."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Turm 7 läuft. Und unten in der Baugrube hat der Boden gezittert, genau in dem Moment, als oben das Licht anging. Was auch immer da unten wächst – es frisst mit."
+   },
+   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan: von der Quelle nach Norden, oben rechts um die Ecke und am rechten Rand gerade hinunter in die Senke.",
+    "Violett braucht Bögen und oben Platz für einen Schacht. Führ Cyan gleich hinter der Quelle per Schacht hinunter in die Baugrube, mit einem Bogen nach Osten und per Schacht wieder hinauf an den rechten Rand. Violett teilt sich unten, ein Ast steigt per Schacht in den Turm.",
+    "Violett am Ende: ein Feld nach Süden, ein Feld nach Westen in den Splitter. Ein Ast: ein Feld nach Westen, durch den Schacht eine Etage hinauf, ein Feld nach Süden in die Senke; der andere: ein Feld nach Süden, zwei Felder nach Osten in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 1,
+     "z": 1,
+     "out": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "out": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 4,
+     "z": 1,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 4,
+     "z": 1,
+     "entry": 0,
+     "color": "#b28aff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 4,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 3,
+    "splitter": 1,
+    "shaft": 3
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 3,
+      "elbow": 2
+     }
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 3,
+      "elbow": 3,
+      "splitter": 1,
+      "shaft": 3
+     },
+     "minChanges": 12,
+     "rebuild": 3,
+     "text": "Unter dem Turm ist Violett aufgebrochen, mit einem Abnehmer unten und einem oben im Turm. Cyan muss in die Baugrube ausweichen und Bögen abgeben."
+    }
+   ]
+  }
+ ]
+}
