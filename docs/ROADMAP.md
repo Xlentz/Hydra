@@ -17,7 +17,7 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
   geheimes Ende zählt die Logbuch-Einträge des gewählten HL-7-Wegs.
 - **V2.54.1 auf dem iPhone abgenommen (22.12.2026):** Feldgröße nach Wechsel aus 3D korrekt, Begriff „Etage“.
 - **Akt IV „Zwei Köpfe“:** Kapitelplan `docs/STORY-AKT4-PLAN.md` am 22.12.2026 freigegeben (Nachschub je Phase, Vorschau nur
-  „Phase 1/2“, Eingriffsziel ab Phase 2, zuerst Prototyp). Prototyp Nachwachsen seit V2.55.0 (`?phasen`), Spieltest ausstehend.
+  „Phase 1/2“, Eingriffsziel ab Phase 2, zuerst Prototyp). Prototyp Nachwachsen seit V2.55.0 (`?phasen`); Spieltest 22.12.2026: verständlich, Umbauen macht Spaß, Ziele angemessen.
 - **Offen:** Wonach die Abschlusskarte der Stadt leuchtet (erst für Akt IX nötig).
 
 ## Weitere offene Punkte

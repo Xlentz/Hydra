@@ -68,4 +68,4 @@ Handbuch-Eintrag, Prüfungen in `storybuild`, `story-play`/`fault-play`, `story-
 3. Ab Phase 2 Eingriffsziel wie beim Störfall (Vorschlag) oder freier Umbau ohne Wertung?
 4. Zuerst Prototyp mit 5 Übungen, dann Kapitel; passen Umfang, Schwierigkeitskurve und XP?
 
-Stand: Prototyp Nachwachsen mit 5 Übungen seit V2.55.0 (`index.html?phasen`), Spieltest ausstehend.
+Stand: Prototyp Nachwachsen mit 5 Übungen seit V2.55.0 (`index.html?phasen`), Spieltest 22.12.2026: Phasenwechsel verständlich, Umbauen macht Spaß, Eingriffsziele angemessen.
