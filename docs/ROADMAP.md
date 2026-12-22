@@ -1,4 +1,4 @@
-# Roadmap und offene Punkte (Stand V2.60.0)
+# Roadmap und offene Punkte (Stand V2.61.0)
 
 ## Empfohlene Reihenfolge
 1. ~~**Abnahme Level 21–150**~~ Stand 14.12.2026: Projektinhaber hat 140 Missionen gelöst (Einfach 46/46, Mittel 40/40, Schwer 51/65, Experte 3/49), keine besonderen Auffälligkeiten. Rückmeldungen zu einzelnen Leveln weiterhin willkommen.
@@ -18,7 +18,7 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 - **V2.54.1 auf dem iPhone abgenommen (22.12.2026):** Feldgröße nach Wechsel aus 3D korrekt, Begriff „Etage“.
 - **Akt IV „Zwei Köpfe“:** Kapitelplan `docs/STORY-AKT4-PLAN.md` am 22.12.2026 freigegeben (Nachschub je Phase, Vorschau nur
   „Phase 1/2“, Eingriffsziel ab Phase 2, zuerst Prototyp). Prototyp Nachwachsen seit V2.55.0 (`?phasen`); Spieltest 22.12.2026: verständlich, Umbauen macht Spaß, Ziele angemessen.
-  Kapitel 19 „Nachwuchs“ seit V2.56.0, Kapitel 20 „Baustelle“ seit V2.57.0, Kapitel 21 „Zwei für einen“ seit V2.58.0, Kapitel 22 „Das Bauamt“ seit V2.59.0, Kapitel 23 „Wachstumsschub“ (drei Phasen, gemischt mit Störfällen) seit V2.60.0 (Spieltests ausstehend); weiter mit Kapitel 24 „Zwei Köpfe“ (Finale).
+  Kapitel 19 „Nachwuchs“ seit V2.56.0, Kapitel 20 „Baustelle“ seit V2.57.0, Kapitel 21 „Zwei für einen“ seit V2.58.0, Kapitel 22 „Das Bauamt“ seit V2.59.0, Kapitel 23 „Wachstumsschub“ (drei Phasen, gemischt mit Störfällen) seit V2.60.0, Kapitel 24 „Zwei Köpfe“ (Finale) seit V2.61.0 – Akt IV abgeschlossen (Spieltests ausstehend); weiter mit dem Kapitelplan für Akt V „Die Talsperre“ (Freigabe nötig).
 - **Offen:** Wonach die Abschlusskarte der Stadt leuchtet (erst für Akt IX nötig).
 
 ## Weitere offene Punkte

@@ -1,0 +1,408 @@
+{
+ "chapter": 24,
+ "act": 4,
+ "title": "Zwei Köpfe",
+ "recap": "Bisher: Turm 10 ist in wenigen Wochen hochgewachsen, und jeder Schub hat unten neue Quellen geweckt. Vell hat eine davon kappen lassen und zwei bekommen. Unter der Baustelle hebt sich der Boden.",
+ "intro": "Die Nacht, in der Turm 10 ans Netz geht. Unter der Baugrube liegt das Fundament, und darunter ein Hohlraum, den niemand gegraben hat. Es sind die schwersten Missionen bisher: bis zu drei Etagen, und jedes Mal wachsen zwei Quellen nach.",
+ "outro": "Turm 10 leuchtet über der Stadt, und unter ihm liegt der dritte Kopf wach. Er lässt sich nicht kappen, nur füttern. Vell hat verstanden, wie viel die Tiefe liefern kann – und schaut jetzt ans Ende des Tals, wo die alte Talsperre das Wasser hält.",
+ "missions": [
+  {
+   "id": "O1",
+   "title": "Countdown",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     0,
+     2
+    ],
+    "len": [
+     5,
+     9
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "posts": [
+     "C"
+    ],
+    "grow": [
+     [
+      "B"
+     ],
+     [
+      "C"
+     ]
+    ],
+    "reroute": true,
+    "rebuild": 2,
+    "tries": 20,
+    "fit": 10,
+    "maxWalls": 4,
+    "minPieces": 4,
+    "seed": 1068
+   },
+   "floors": [
+    "Fundament",
+    "Baugrube"
+   ],
+   "before": {
+    "from": "Direktor Vell",
+    "text": "Heute Nacht geht Turm 10 ans Netz. Ich erwarte ein stabiles Fundament und keine Vorträge über Legenden."
+   },
+   "growText": [
+    "Violett ist über Cyan aufgebrochen. Geraden und Bögen sind knapp, Schächte nicht. Vielleicht nimmt Cyan ein Stück Weg durch die Baugrube.",
+    "Orange will zur Rohrpost. Der Nachschub besteht nur aus Schächten. Such dir in Violett den Bogen, der dir fehlt."
+   ],
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Das Fundament hält. Noch. Unter der Bodenplatte klopft etwas, und es klopft im Takt."
+   },
+   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan geht hinab in die Ecke und läuft unten nach Osten. In der Mitte teilt es sich: Ein Ast geht hinauf, der andere weiter zum rechten Rand.",
+    "Für Violett geht Cyan in der Ecke durch einen Schacht hinauf und gleich daneben wieder hinunter. Violett läuft nach Osten und teilt sich in der Mitte. Für Orange taucht der rechte Ast von Violett kurz ins Fundament ab und am Rand wieder auf. Orange geht links hinunter und nimmt die Rohrpost."
+   ]
+  },
+  {
+   "id": "O2",
+   "title": "Bodenplatte",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     5,
+     9
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "grow": [
+     [
+      "B"
+     ],
+     [
+      "C"
+     ]
+    ],
+    "reroute": true,
+    "rebuild": 2,
+    "tries": 20,
+    "fit": 10,
+    "maxWalls": 8,
+    "minPieces": 3,
+    "seed": 232
+   },
+   "floors": [
+    "Hohlraum",
+    "Fundament",
+    "Baugrube"
+   ],
+   "variants": {
+    "restart": {
+     "after": {
+      "from": "Leitrechner HL-7",
+      "text": "Drei Leitungen, drei Etagen. Die unterste steht in keinem Plan. Ich messe dort eine Temperatur von siebenunddreißig Grad. Beton hat keine Körpertemperatur."
+     }
+    }
+   },
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Ich habe die Bodenplatte aufbohren lassen. Darunter ist nichts. Kein Fels, kein Sand. Nur Luft, und die ist warm."
+   },
+   "growText": [
+    "Violett will ganz nach oben in die Baugrube und sich dort teilen. Dafür fehlen Geraden. Cyan hat unten im Hohlraum welche.",
+    "Orange bricht im Fundament auf, und sein direkter Weg ist versperrt. Er führt durch den Hohlraum. Bögen gibt es keine dazu."
+   ],
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Drei Leitungen, drei Etagen. Und die unterste ist keine Etage, Chef. Das ist ein Raum, den niemand gegraben hat."
+   },
+   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan geht durch den Schacht in den Hohlraum hinunter, steigt dort am rechten Rand auf und läuft nach Westen zur Senke.",
+    "Für Violett steigt Cyan im Hohlraum treppenartig auf; Violett geht in die Baugrube und teilt sich dort nach Westen und Süden. Für Orange biegt Cyan gleich am Schacht nach Westen ab und steigt in der nächsten Spalte auf. Orange taucht in der linken Ecke ab, kommt zwei Felder weiter östlich wieder hoch und läuft zurück zur Senke."
+   ]
+  },
+  {
+   "id": "O3",
+   "title": "Zündung",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     5,
+     9
+    ],
+    "grow": [
+     [
+      "B"
+     ],
+     [
+      "C"
+     ]
+    ],
+    "reroute": true,
+    "rebuild": 2,
+    "tries": 20,
+    "fit": 10,
+    "maxWalls": 8,
+    "minPieces": 3,
+    "seed": 140
+   },
+   "floors": [
+    "Hohlraum",
+    "Fundament",
+    "Baugrube"
+   ],
+   "before": {
+    "from": "Direktor Vell",
+    "text": "Countdown läuft. Schalten Sie die Leitungen frei. Alles, was nachwächst, wird angeschlossen. Haben Sie mich verstanden? Alles."
+   },
+   "growText": [
+    "Violett steigt in die Baugrube und braucht dort die ganze Reihe. Es fehlt eine Gerade. Cyan kann dafür eine Stufe machen.",
+    "Orange muss aus der Baugrube bis in den Hohlraum, durch beide Etagen. Dafür brauchst du Bögen. Cyan hat jetzt einen zu viel."
+   ],
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Turm 10 leuchtet. Die ganze Stadt schaut nach oben. Wir sind die Einzigen, die nach unten schauen."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan geht im Hohlraum nach unten und durch den Schacht ins Fundament. Dort steigt es auf, läuft nach Westen und dann links hinauf in die Senke.",
+    "Für Violett verlässt Cyan den Schacht nach Westen und steigt eine Spalte früher auf; Violett geht hinauf, läuft nach Osten und am Rand hinab. Für Orange liegt Cyan wieder wie am Anfang. Orange macht oben einen Bogen nach links und geht dort hinunter, im Fundament ein Feld nach Osten und durch den nächsten Schacht in den Hohlraum."
+   ]
+  },
+  {
+   "id": "O4",
+   "title": "Blackout",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     5,
+     9
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "grow": [
+     [
+      "B"
+     ],
+     [
+      "C"
+     ]
+    ],
+    "reroute": true,
+    "rebuild": 2,
+    "tries": 20,
+    "fit": 10,
+    "maxWalls": 8,
+    "minPieces": 3,
+    "seed": 75
+   },
+   "floors": [
+    "Hohlraum",
+    "Fundament",
+    "Baugrube"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Zehn Sekunden Licht, dann war die halbe Stadt dunkel. Der Turm zieht mehr, als wir haben. Es gibt hier fast nur noch Bögen."
+   },
+   "growText": [
+    "Violett will aus dem Fundament hinunter in den Hohlraum. Es braucht Bögen, und Cyan hat eine ganze Schlange davon.",
+    "Orange kommt aus der Baugrube und muss bis ganz nach unten, außen herum. Geraden sind da. Violett hat zwei Bögen zu viel."
+   ],
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Notaggregat hat uns gerettet. Die Leitwarte läuft, die Krankenhäuser laufen. Der Turm auch. Vell hat ihn nicht abgeschaltet."
+   },
+   "description": "Verbinde jede Quelle mit ihrer Senke. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan geht durch den Schacht ins Fundament, steigt auf und schlängelt sich über Bögen nach Westen in seine Senke.",
+    "Für Violett streckst du Cyan in seiner Reihe; Violett geht in den Hohlraum hinunter und schlängelt sich dort zur Senke. Für Orange wird auch Violett gerader und läuft oben und links außen. Orange geht in der Baugrube nach unten links, dann im Fundament ein Feld nach Osten und im Hohlraum an der unteren Reihe entlang zum rechten Rand."
+   ]
+  },
+  {
+   "id": "O5",
+   "title": "Grundlast",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     5,
+     9
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "grow": [
+     [
+      "B"
+     ],
+     [
+      "C"
+     ]
+    ],
+    "reroute": true,
+    "rebuild": 2,
+    "tries": 20,
+    "fit": 10,
+    "maxWalls": 8,
+    "minPieces": 3,
+    "seed": 3144
+   },
+   "floors": [
+    "Hohlraum",
+    "Fundament",
+    "Baugrube"
+   ],
+   "before": {
+    "from": "Direktor Vell",
+    "text": "Der Turm bleibt am Netz. Verstehen Sie es denn nicht? Je mehr wir ziehen, desto mehr kommt. Das ist keine Störung. Das ist Grundlast."
+   },
+   "growText": [
+    "Violett bricht im Hohlraum auf und will zu zwei Senken im Fundament. Eine Gerade fehlt. Der rechte Ast von Cyan kann eine Reihe früher aufsteigen.",
+    "Orange will in der Baugrube bleiben, aber eine Wand steht im Weg. Der Umweg führt genau durch das Feld, das Cyan gerade besetzt hat."
+   ],
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Der Hohlraum ist nicht leer. Er war es nie. Der ganze Boden hat sich gerade gedreht. Chef … das war ein Auge."
+   },
+   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan steigt im Hohlraum am rechten Rand auf und teilt sich dort: Ein Ast läuft nach Westen und hinauf zur Senke, der andere weiter bis in die Ecke und durch den Schacht ins Fundament.",
+    "Für Violett sitzt der Cyan-Schacht eine Reihe tiefer; Violett geht in der linken Ecke hinauf und teilt sich im Fundament. Für Orange rückt der Schacht wieder in die Ecke. Orange taucht am rechten Rand ins Fundament ab, kommt hinter der Wand wieder hoch und läuft oben herum zu seiner Senke."
+   ]
+  },
+  {
+   "id": "O6",
+   "title": "Zwei Köpfe",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     5,
+     9
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "grow": [
+     [
+      "B"
+     ],
+     [
+      "C"
+     ]
+    ],
+    "reroute": true,
+    "rebuild": 2,
+    "tries": 20,
+    "fit": 10,
+    "maxWalls": 8,
+    "minPieces": 3,
+    "seed": 6058
+   },
+   "floors": [
+    "Hohlraum",
+    "Fundament",
+    "Baugrube"
+   ],
+   "variants": {
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Er ist wach. Der dritte Kopf, direkt unter Turm 10. Ich würde ihn am liebsten ausbrennen. Aber kappen macht zwei daraus. Also festhalten: jede Quelle an ihren Platz, jede, die nachkommt, auch."
+     }
+    },
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Er ist wach. Der dritte Kopf, direkt unter Turm 10. Kappen verdoppelt ihn, das ist belegt. Empfehlung: festhalten. Jede Quelle an ihren Platz, jede, die nachkommt, auch. Ich bleibe auf Leitung."
+     }
+    }
+   },
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Er ist wach. Der dritte Kopf, direkt unter Turm 10. Kappen dürfen wir nicht, das wissen wir jetzt. Also halten wir ihn fest: jede Quelle an ihren Platz, jede, die nachkommt, auch."
+   },
+   "growText": [
+    "Violett bricht im Fundament auf und will hinunter in den Hohlraum. Der Nachschub besteht fast nur aus Geraden. Cyan kann sich oben anders teilen.",
+    "Noch eine Quelle, tief unten im Hohlraum. Orange teilt sich und braucht Bögen, und davon hast du jetzt genug. Leg Cyan wieder so, wie es war."
+   ],
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Er hält still. Nicht, weil wir ihn besiegt haben. Weil er satt ist. Vell hat schon angerufen: Der Turm braucht mehr, und er weiß auch, woher. Aus dem Tal. Aus dem Wasser."
+   },
+   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
+   "hints": [
+    "Cyan geht nach Westen und durch den Schacht in die Baugrube. Dort läuft es nach Osten und teilt sich gleich im ersten Feld: Ein Ast geht hinauf und rechts herum in die obere Senke, der andere weiter zum rechten Rand.",
+    "Für Violett teilt sich Cyan in der Baugrube ein Feld später und spart so zwei Bögen; Violett steigt auf, läuft nach Osten und geht am rechten Rand hinunter. Für Orange wird Cyan zurückgebaut. Orange biegt in der Ecke nach unten und teilt sich dort: Ein Ast geht nach Osten, der andere hinab und durch den Schacht hinauf ins Fundament."
+   ]
+  }
+ ]
+}

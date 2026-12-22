@@ -105,7 +105,7 @@ const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : `[data-phase="$
     }
     if (!ok) fails++;
     console.log(`${ok ? 'PASS' : 'FAIL'} ${m.id} „${m.title}“ (${F ? 'Störfall' : m.phases ? phasesOf.length + ' Phasen' : 'Neubau'}, ${m.layers} Etage${m.layers > 1 ? 'n' : ''})`);
-    if (STORY) { await pg.click('#storyBack'); await pg.waitForTimeout(300); if (await pg.$('#celBack')) { celebrated = await pg.$eval('#modalTitle', e => e.textContent).catch(() => '?'); await pg.click('#celBack'); } await pg.waitForSelector(LIST); }
+    if (STORY) { await pg.click('#storyBack'); await pg.waitForTimeout(300); if (await pg.$('#celBack')) { celebrated = await pg.$eval('#modalTitle', e => e.textContent).catch(() => '?'); if (shots) { await pg.waitForTimeout(2300); await pg.screenshot({ path: path.join(shots, 'feier.png') }); } await pg.click('#celBack'); if (shots) { await pg.waitForTimeout(400); await pg.screenshot({ path: path.join(shots, 'uebersicht.png'), fullPage: true }); } } await pg.waitForSelector(LIST); }
     else { await pg.click('#phaseBack'); await pg.waitForSelector('[data-phase]'); }
   }
   const done = STORY ? await pg.evaluate(ids => { const s = JSON.parse(localStorage.getItem('hydra-logic-v2-save')).story; return ids.filter(i => s.done[i] === 2).length + (s.phases ? 100 : 0); }, proto.missions.map(m => m.id))
