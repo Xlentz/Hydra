@@ -1,0 +1,69 @@
+# Akt IV „Zwei Köpfe“ – Kapitelplan (Entwurf zur Freigabe, 22.12.2026)
+
+Grundlage: `docs/STORY-GESAMTBILD.md` (Akt IV, Kopf 3, Wendung W3), Erfahrungen aus Akt II und III, Entscheidung vom
+21.12.2026: ab Akt IV steigt die Schwierigkeit wieder.
+
+## Rahmen
+- **Ort:** Keller und Hochhausviertel zugleich. Etagen-Namen z. B. „Keller 2“, „Sockel“, „Baustelle“, „Turm“.
+  Höchstens 3 Etagen gleichzeitig (4 Etagen hat der Generator in Akt III nicht zuverlässig gefüllt).
+- **Handlung:** Nach dem Kappen am Ende von Akt III wachsen die Quellen nach. Die Leitwarte lernt die Hydra-Regel:
+  Jeder Eingriff zieht neue Quellen nach sich. Mitte des Akts (Wendung W3): Die Köpfe wachsen im Takt der
+  Bauprojekte; jeder neue Turm oben nährt einen Kopf unten. Vell treibt die Baustellen voran. Ende: Kopf 3 zeigt
+  sich unter der größten Baustelle der Stadt.
+- **Freischaltung:** nach dem Finale von Akt III (E6).
+
+## Neue Mechanik: Nachwachsen (Missionen in Phasen)
+Eine Mission hat 2 oder 3 Phasen. Ist das Netz einer Phase geschlossen, „wächst“ eine neue Quelle mit ihrer Senke
+nach (Farbe, die bisher fehlte, oder eine zweite Quelle einer vorhandenen Farbe). Das gebaute Netz bleibt stehen und
+wird für die nächste Phase angepasst.
+
+| Regel | Vorschlag | Begründung |
+|---|---|---|
+| Ablauf | Phase lösen → kurze Einblendung „Nachgewachsen“ → neue Quelle und Senke erscheinen, Netz bleibt | Kern der Hydra-Regel |
+| Bauteile | **Nachschub je Phase:** jede Phase bringt ihre eigenen Teile dazu (Anzeige „+2 Bogen“) | fair: man kann sich in Phase 1 nicht „verbauen“ |
+| Vorschau | **„Phase 1/2“ sichtbar, Ort der neuen Quelle nicht** | Überraschung ist der Reiz; Ankündigung verhindert Frust |
+| Phase 2 und 3 | Netz darf frei umgebaut werden; **Eingriffsziel** wie beim Störfall (Ziel ✓ / überschritten, keine Pflicht) | nutzt die erprobte Störfall-Wertung |
+| Eindeutigkeit | jede Phase hat genau eine Lösung (Phase 1 als normales Rätsel, ab Phase 2 kleinste Reparatur eindeutig) | wie bisher in der Story |
+| Rückgängig | „Phase neu beginnen“ setzt auf den Stand zu Beginn der Phase zurück | kein Neustart der ganzen Mission nötig |
+| Spielstand | gespeichertes Brett bekommt die Phasen-Nummer; Bereinigung beim Laden, Test | Regel 1: Spielstände nie brechen |
+
+Technisch: Erzeugung über den Störfall-Generator (`faultgen`): Das Brett der letzten Phase wird erzeugt, die früheren
+Phasen sind dasselbe Brett ohne die nachgewachsenen Quellen; das Netz der Vorphase ist das „alte Netz“ der nächsten.
+Neu sind Phasenfeld in den Story-Daten, Phasenwechsel in der Oberfläche, Kurzerklärung „Neu: Nachwachsen“,
+Handbuch-Eintrag, Prüfungen in `storybuild`, `story-play`/`fault-play`, `story-audit` und `e2e_ui`.
+
+## Vorgehen
+1. **Prototyp** mit 5 Übungen über `index.html?phasen` (ohne Spielstand), wie bei Störfall und Rohrpost. Dein
+   Spieltest entscheidet über die Regeln oben.
+2. Danach Kapitel 19–24 in Etappen, jeweils mit automatischen Tests und Veröffentlichung nach deiner Zustimmung.
+
+## Kapitel (6 Kapitel, 48 Missionen + 5 Werkstatt = 53 Aufgaben)
+| Kap. | Titel | Missionen | Schwerpunkt | Werkstatt |
+|---|---|---|---|---|
+| 19 | Nachwuchs | 8 | Einführung Phasen: 2 Phasen, 1–2 Etagen, eine neue Quelle | Reserveverteiler |
+| 20 | Baustelle | 8 | Phasen im Hochhausviertel, mit Splitter und Kreuzung | Baustrom |
+| 21 | Zwei für einen | 9 | Hydra-Regel wörtlich: eine Phase bringt **zwei** neue Quellen; Wendung W3 am Kapitelende | Doppelanschluss |
+| 22 | Das Bauamt | 9 | Phasen mit Rohrpost und Ventilen; Schwerpunkt Logbuch (Vells Baupläne) | Planschrank |
+| 23 | Wachstumsschub | 8 | 3 Phasen, gemischt mit Störfällen | Notaggregat |
+| 24 | Zwei Köpfe (Finale) | 6 | schwerste Missionen von Akt I–IV, 3 Etagen, 3 Phasen; Kopf 3 unter der größten Baustelle | – |
+
+- **Schwierigkeit:** steigt wieder an; Kapitel 19 beginnt bei Mittel, ab Kapitel 21 Schwer, Finale Experte. Ich
+  messe wie bisher den Suchaufwand des Lösers und die Eingriffsziele und berichte die Einordnung je Kapitel.
+- **Logbuch:** 6 Einträge (Bauamt, Vell, Dr. Lorentz, HL-2), einer davon nur bei „HL-7 isoliert“.
+- **Entscheidung 1 wirkt weiter:** HL-7 kommentiert die Phasen („Wachstumskurve“), bei „isoliert“ übernimmt Brandt.
+- **XP-Vorschlag:** Kapitel 19–20 je 700, 21–22 je 800, 23 je 900, 24 je 1.500, Werkstatt 100; zusammen etwa
+  43.000 XP. Der Dienstgrad „Kraftwerk“ (145.000 XP) bleibt an Akt V gebunden.
+
+## Risiken
+- **Rechenzeit:** Drei Phasen über drei Etagen vervielfachen die Suche. Gegenmittel: Phasen bauen auf demselben
+  Brett auf, die späte Phase wird zuerst erzeugt; notfalls drei Phasen nur auf zwei Etagen.
+- **Verständlichkeit:** Dass das alte Netz stehen bleibt und umgebaut werden darf, muss sofort klar sein. Der
+  Prototyp prüft das, bevor 53 Aufgaben darauf aufbauen.
+- **Bedienung:** Der Phasenwechsel braucht Platz in der Kopfzeile (Phase und Eingriffsziel). Ziel: kein Scrollen bei
+  390 × 844 und in der installierten App (seit V2.54.1 auch bei 390 × 780 geprüft).
+
+## Entscheidungen des Projektinhabers (offen)
+1. Bauteile: Nachschub je Phase (Vorschlag) oder ein festes Inventar für die ganze Mission?
+2. Vorschau: nur „Phase 1/2“ (Vorschlag) oder der Ort der nächsten Quelle vorab gestrichelt sichtbar?
+3. Ab Phase 2 Eingriffsziel wie beim Störfall (Vorschlag) oder freier Umbau ohne Wertung?
+4. Zuerst Prototyp mit 5 Übungen, dann Kapitel; passen Umfang, Schwierigkeitskurve und XP?
