@@ -45,4 +45,9 @@ for (const m of proto.missions) {
   assert.strictEqual(sig({ type: 'straight', rotation: 0 }), sig({ type: 'straight', rotation: 2 }));
   assert.notStrictEqual(sig({ type: 'straight', rotation: 1 }), sig({ type: 'splitter', rotation: 1 }), 'Splitter und Gerade unterscheidbar');
 }
+// V2.59.0: Wird ein Schachtende überbaut, verschwindet auch das andere Ende – beide Felder zählen (Ziel sonst unerreichbar)
+{ const T = { straight: 1, elbow: 0, splitter: 0, cross: 0, shaft: 1 }, sh = link => ({ type: 'shaft', rotation: 0, link }), st = { type: 'straight', rotation: 0 };
+  const start = new Map([[0, sh(9)], [9, sh(0)]]);
+  assert.strictEqual(minChanges(start, new Map([[0, st]]), T), 2, 'überbautes Schachtende: zwei Eingriffe');
+  assert.strictEqual(minChanges(start, new Map([[1, st]]), T), 1, 'Schacht daneben bleibt liegen: ein Eingriff'); }
 console.log(`PASS V2.37.0/V2.40.0: ${protoCount} Prototyp- und ${storyFaults.length} Story-Störfälle mit gültigem Startbrett, eindeutiger Reparatur und kleinster Eingriffzahl.`);

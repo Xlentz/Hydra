@@ -33,7 +33,10 @@ function count(map) { const c = Object.fromEntries(TYPES.map(t => [t, 0])); for 
 function minChanges(start, s2, T) {
   let n = 0; const keep = Object.fromEntries(TYPES.map(t => [t, 0]));
   for (const [k, p] of s2) if (sig(start.get(k)) !== sig(p)) n++;
-  for (const [k, p] of start) if (!s2.has(k)) keep[p.type] += p.type === 'shaft' ? 0.5 : 1;
+  for (const [k, p] of start) if (!s2.has(k)) {
+    // V2.59.0: Wird ein Schachtende überbaut, verschwindet das andere Ende mit – das zählt als Eingriff und bleibt nicht liegen
+    if (p.type === 'shaft' && s2.has(p.link) && sig(s2.get(p.link)) !== sig(start.get(p.link))) n++;
+    else keep[p.type] += p.type === 'shaft' ? 0.5 : 1; }
   const need = count(s2);
   for (const t of TYPES) { const over = need[t] + keep[t] - T[t]; if (over > 0) n += t === 'shaft' ? over * 2 : over; }
   return n;
