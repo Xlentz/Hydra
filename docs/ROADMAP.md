@@ -2,7 +2,7 @@
 
 **Offen seit V2.62.0:** Auto-Ausrichtung in der Story neu, Abnahme auf dem iPhone ausstehend. Vorschlag: `suggestLayer` auch für die
 Einsätze nutzen (gemessen in Flussrichtung 80,2 % → 99,6 % der Teile ohne Nachdrehen richtig), Entscheidung ausstehend.
-Gesamt-Audit (Einsätze, Story, App) vorgeschlagen, Entscheidung ausstehend.
+V2.62.0 veröffentlicht am 23.12.2026. Gesamt-Audit: Plan `docs/AUDIT-PLAN.md` liegt zur Prüfung vor, noch nicht begonnen.
 
 ## Empfohlene Reihenfolge
 1. ~~**Abnahme Level 21–150**~~ Stand 14.12.2026: Projektinhaber hat 140 Missionen gelöst (Einfach 46/46, Mittel 40/40, Schwer 51/65, Experte 3/49), keine besonderen Auffälligkeiten. Rückmeldungen zu einzelnen Leveln weiterhin willkommen.
