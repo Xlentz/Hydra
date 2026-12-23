@@ -2,6 +2,7 @@
 // (seit V2.37.0, Entwicklerwerkzeug wie tools/story-play.cjs, nicht in der CI).
 // Aufruf: node tools/fault-play.cjs [--shots <Ordner>]
 //         node tools/fault-play.cjs --tube [--shots <Ordner>]   (seit V2.46.0: Übungen des Prototyps Rohrpost, ?rohrpost)
+//         node tools/fault-play.cjs --trafo [--shots <Ordner>]  (seit V2.67.0: Übungen des Prototyps Umspanner, ?umspanner)
 //         node tools/fault-play.cjs --story <Kapitel> [--choice restart|isolate] [--shots <Ordner>]   (seit V2.40.0: Story-Kapitel
 //         mit Störfällen und Neubau; vorherige Kapitel gelten als gelöst, Entscheidung 1 wie angegeben)
 // Prüft je Mission: Startbrett zeigt 0 Eingriffe und besteht den Fluss-Test nicht; nach der Reparatur zeigt der Zähler
@@ -13,9 +14,9 @@ const { solve, toPlacements } = require('./layersolve.cjs');
 const { sig } = require('./faultgen.cjs');
 const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..'), DW = ['Norden', 'Osten', 'Süden', 'Westen'];
-const argv = process.argv.slice(2), sti = argv.indexOf('--story'), STORY = sti >= 0 ? +argv[sti + 1] : 0, chi = argv.indexOf('--choice'), CHOICE = chi >= 0 ? argv[chi + 1] : 'restart', TUBE = argv.includes('--tube');
+const argv = process.argv.slice(2), sti = argv.indexOf('--story'), STORY = sti >= 0 ? +argv[sti + 1] : 0, chi = argv.indexOf('--choice'), CHOICE = chi >= 0 ? argv[chi + 1] : 'restart', MODE = argv.includes('--tube') ? { file: 'proto-rohrpost.json', url: 'rohrpost', sel: 'data-tube', back: '#tubeBack', win: /ROHRPOST/ } : argv.includes('--trafo') ? { file: 'proto-umspanner.json', url: 'umspanner', sel: 'data-trafo', back: '#trafoBack', win: /UMSPANNER/ } : { file: 'proto-stoerfall.json', url: 'stoerfall', sel: 'data-fault', back: '#faultBack', win: /BEHOBEN/ };
 const storyFile = STORY ? fs.readdirSync(path.join(ROOT, 'levels')).find(f => f.startsWith(`story-${String(STORY).padStart(2, '0')}-`)) : null;
-const proto = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels', STORY ? storyFile : TUBE ? 'proto-rohrpost.json' : 'proto-stoerfall.json'), 'utf8'));
+const proto = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels', STORY ? storyFile : MODE.file), 'utf8'));
 const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
 
 (async () => {
@@ -30,9 +31,8 @@ const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
     await pg.evaluate(([n, c]) => { const done = {}; for (const ch of window.HydraStory.slice(0, n - 1)) for (const m of ch.missions) done[m.id] = 1;
       localStorage.setItem('hydra-logic-v2-save', JSON.stringify({ version: 2, xp: 0, levels: {}, settings: {}, story: { done, choices: { hl7: c } } })); }, [STORY, CHOICE]);
     await pg.goto('file://' + path.join(ROOT, 'index.html') + '?story'); await pg.waitForSelector('.story-chapter');
-  } else if (TUBE) { await pg.goto('file://' + path.join(ROOT, 'index.html') + '?rohrpost'); await pg.waitForSelector('[data-tube]'); }
-  else { await pg.goto('file://' + path.join(ROOT, 'index.html') + '?stoerfall'); await pg.waitForSelector('[data-fault]'); }
-  const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : TUBE ? `[data-tube="${mi}"]` : `[data-fault="${mi}"]`, BACK = STORY ? '#storyBack' : TUBE ? '#tubeBack' : '#faultBack', LIST = STORY ? '.story-chapter' : TUBE ? '[data-tube]' : '[data-fault]';
+  } else { await pg.goto('file://' + path.join(ROOT, 'index.html') + '?' + MODE.url); await pg.waitForSelector(`[${MODE.sel}]`); }
+  const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : `[${MODE.sel}="${mi}"]`, BACK = STORY ? '#storyBack' : MODE.back, LIST = STORY ? '.story-chapter' : `[${MODE.sel}]`;
   const saveBefore = await pg.evaluate(() => localStorage.getItem('hydra-logic-v2-save'));
   if (shots) await pg.screenshot({ path: path.join(shots, 'uebersicht.png') });
   let fails = 0, celebrated = "";
@@ -84,13 +84,13 @@ const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
     const res = await pg.$eval('#modalExtra .fault-result', e => e.textContent).catch(() => '');
     if (shots) await pg.screenshot({ path: path.join(shots, `${m.id}-sieg.png`) });
     const goal = F ? await pg.$eval('#modalExtra', e => e.textContent.includes('Funkspruch')).catch(() => false) : true;
-    const ok = okStart && (!F || c1 === `${m.fault.minChanges}/${m.fault.minChanges}`) && (STORY ? /ERFÜLLT|ABGESCHLOSSEN/ : TUBE ? /ROHRPOST/ : /BEHOBEN/).test(win) && stars.includes('BESTANDEN') && sh[0] <= sh[1] && (!STORY || goal);
+    const ok = okStart && (!F || c1 === `${m.fault.minChanges}/${m.fault.minChanges}`) && (STORY ? /ERFÜLLT|ABGESCHLOSSEN/ : MODE.win).test(win) && stars.includes('BESTANDEN') && sh[0] <= sh[1] && (!STORY || goal);
     if (!ok) fails++;
     console.log(`${ok ? 'PASS' : 'FAIL'} ${m.id} ${m.layers}E Start ${c0} (${fb0.slice(0, 26)}…) | nach Reparatur ${c1} | ${win} ${stars} | ${res} | Höhe ${sh.join('/')}`);
     if (await pg.$(BACK)) { await pg.click(BACK); await pg.waitForTimeout(300); if (await pg.$('#celBack')) { celebrated = await pg.$eval('#modalTitle', e => e.textContent).catch(() => '?'); await pg.click('#celBack'); } await pg.waitForSelector(LIST); } else break; // V2.50.0: Abschluss-Feier (seit V2.48.0) schließen
   }
   if (celebrated) console.log('Abschluss-Feier:', celebrated);
-  let done = await pg.$$eval(STORY ? `.story-chapter[data-chapter="${STORY - 1}"] .level-status.complete` : TUBE ? '[data-tube] .level-status.complete' : '[data-fault] .level-status.complete', e => e.length);
+  let done = await pg.$$eval(STORY ? `.story-chapter[data-chapter="${STORY - 1}"] .level-status.complete` : `[${MODE.sel}] .level-status.complete`, e => e.length);
   // V2.54.1: Nach dem letzten Kapitel eines Akts zeigt die Übersicht den nächsten Akt; dann zählt der Spielstand
   if (STORY && !(await pg.$(`.story-chapter[data-chapter="${STORY - 1}"]`))) done = await pg.evaluate(ids => { const d = JSON.parse(localStorage.getItem('hydra-logic-v2-save')).story.done; return ids.filter(i => d[i]).length; }, proto.missions.map(m => m.id));
   const same = saveBefore === await pg.evaluate(() => localStorage.getItem('hydra-logic-v2-save'));

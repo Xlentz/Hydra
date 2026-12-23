@@ -1,4 +1,4 @@
-# Hydra-Logic V2.66.0
+# Hydra-Logic V2.67.0
 
 Rohr-Puzzle über gerichtete Energieflüsse, 256 Level in vier Stufen, iPhone-optimiert, als installierbare PWA und als Einzeldatei lauffähig, ohne externe Bibliotheken.
 

@@ -393,7 +393,7 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 .ly-tabs.many:not(.four) .ly-mini svg{width:30px;height:30px}
 .ly-tabs.many:not(.four) .ly-txt b{font-size:11px;letter-spacing:.05em;white-space:nowrap}
 .ly-lbl{font-size:11px;font-weight:900}
-.ly-name{font-size:10px;font-family:var(--font-mono);letter-spacing:.15em;fill:#79f3ff}
+.ly-name{pointer-events:none;paint-order:stroke;stroke:#06101f;stroke-width:3px;font-size:10px;font-family:var(--font-mono);letter-spacing:.15em;fill:#79f3ff}
 .ly-flow{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:lyflow 1.3s ease-in-out forwards;filter:drop-shadow(0 0 5px currentColor)}
 @keyframes lyflow{to{stroke-dashoffset:0}}
 .ly-errdot{fill:none;stroke:var(--red);stroke-width:3;animation:lyblink .5s step-end 1.3s 6 both}
@@ -573,3 +573,11 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
 @media(max-width:370px){.ly-tabs.four .ly-txt b{font-size:10px;letter-spacing:0}.ly-tabs.many:not(.four) .ly-txt b{font-size:10px;letter-spacing:0}.ly-tabs:not(.many) .ly-tab{gap:7px;padding:5px 7px}}
 .story-teach p+.story-reward{margin-top:8px}
 @media(min-width:371px) and (max-width:389px){.hs .brandname{font-size:16.5px;letter-spacing:.06em}.hs-brand .gs-kicker{font-size:10px;letter-spacing:.04em}.hs .topbrand{gap:9px}.gs-bar .gs-chips{gap:4px}.gs-bar .gs-chip{padding:0 5px}.ly-tabs.four .ly-txt b{font-size:10.5px;letter-spacing:0}}
+/* Umspanner und Werksstrom (seit V2.67.0, Prototyp Akt V) */
+.cell.trafo{background:#0a1626}
+.trafo-svg{width:100%;height:100%;display:block}
+.trafo-svg.on{filter:drop-shadow(0 0 4px var(--c))}
+.trafo-lbl{font-size:32px;font-weight:900;paint-order:stroke;stroke:#0b1c30;stroke-width:7px}
+.ly-pipe2.raw .ly-core,.ly-shaft.raw .ly-core{stroke-dasharray:13 6}
+.gs-chip b.raw{color:#c8ff3d}
+.ly-flow.raw{animation-duration:.75s}.ly-flow.late{animation-duration:.6s;animation-delay:.7s}

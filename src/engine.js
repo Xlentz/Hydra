@@ -277,6 +277,9 @@
     // auseinander (auch andere Etage); neutral – jede Farbe, aber nur eine Leitung; in beide Richtungen; keine Pflicht.
     for (const t of level.tubes || []) for (const [e, o] of [["a", "b"], ["b", "a"]])
       fixed.set(at(t[e].x, t[e].y, t[e].z), { kind: "tube", data: t, end: t[e], other: t[o] });
+    // Umspanner (seit V2.67.0, Prototyp Akt V): festes Feld mit Eingang (in) und Ausgang (out); nimmt nur Werksstrom (Quelle mit raw, Kennung W),
+    // eine Leitung, und gibt ihn in der Netzfarbe seiner Kennung wieder aus. Die Farbe hängt bei Werksleitungen am Abschnitt (id/color je Pfadteil).
+    for (const t of level.trafos || []) fixed.set(at(t.x, t.y, t.z), { kind: "trafo", data: t });
     // Feste Portale (seit V2.64.0, für die Einsätze über flat): Strom tritt am Partner in Eintrittsrichtung wieder aus.
     for (const p of level.fixedPortals || []) { const q = level.fixedPortals.find(o => o !== p && o.pairId === p.pairId); if (q) fixed.set(at(p.x, p.y, p.z), { kind: "portal", other: q }); }
     const LABEL = { straight: "Gerade", elbow: "Bogen", shaft: "Schacht", splitter: "Splitter", cross: "Kreuzung" };
@@ -294,12 +297,15 @@
     for (const type of Object.keys(used)) if (used[type] > ((level.inventory || {})[type] || 0))
       errors.push(`Bauteil-Limit überschritten: ${LABEL[type]} (${used[type]}/${(level.inventory || {})[type] || 0}).`);
     const owner = new Map();
-    for (const source of level.sources) {
+    for (const [si, source] of level.sources.entries()) {
+      const line = source.raw ? `W${si}` : source.id; // mehrere Werksquellen haben dieselbe Kennung, aber getrennte Leitungen
       const route = { id: source.id, color: source.color, ok: false, reason: "", path: [], open: [], errAt: null };
       const reached = new Set();
-      const claim = i => { if (owner.has(i) && owner.get(i) !== source.id) return false; owner.set(i, source.id); return true; };
+      const claim = i => { if (owner.has(i) && owner.get(i) !== line) return false; owner.set(i, line); return true; };
       // Ein Ast der Leitung (Splitter starten zwei Äste). Rückgabe: Fehlertext oder "" bei Erfolg.
-      const walk = (x, y, z, out, seen) => {
+      // cur = Strom an dieser Stelle; ändert sich nur bei Werksleitungen im Umspanner
+      const walk = (x, y, z, out, seen, cur) => {
+        const tag = source.raw ? g => Object.assign(g, { id: cur.id, color: cur.color }) : g => g;
         for (let step = 0; step < N * layers * 2; step++) {
           const px = x, py = y, pz = z;
           x += DELTA[out].x; y += DELTA[out].y;
@@ -311,10 +317,21 @@
           // Ventil (seit V2.29.0 auf Etagen): festes Feld, nur Leitung seiner Kennung, nur in Pfeilrichtung, Pflicht
           if (f && f.kind === "valve") {
             const v = f.data;
-            if (v.id !== source.id) return fail(`Das Ventil ${v.id} sperrt Leitung ${source.id}, es ist nur für ${v.id}.`);
+            if (v.id !== cur.id) return fail(`Das Ventil ${v.id} sperrt Leitung ${cur.id}, es ist nur für ${v.id}.`);
             if (v.dir !== out) return fail(`Das Ventil ${v.id} lässt Strom nur in Pfeilrichtung durch.`);
             if (seen.has(i)) return fail("Kreislauf erkannt.");
-            seen.add(i); route.path.push({ index: i, x, y, z, kind: "pipe", type: "valve", rotation: (v.dir + 1) % 2, entry, exit: out });
+            seen.add(i); route.path.push(tag({ index: i, x, y, z, kind: "pipe", type: "valve", rotation: (v.dir + 1) % 2, entry, exit: out }));
+            continue;
+          }
+          if (f && f.kind === "trafo") {
+            const t = f.data;
+            if (!cur.raw) return fail("Der Umspanner nimmt nur Werksstrom (W).");
+            if (t.in !== entry) return fail("Umspanner: Strom muss durch den Eingang hinein.");
+            if (seen.has(i)) return fail("Kreislauf erkannt.");
+            seen.add(i);
+            if (!claim(i)) return fail("Der Umspanner ist schon belegt.");
+            cur = { id: t.id, color: t.color, raw: false }; out = t.out;
+            route.path.push(tag({ index: i, x, y, z, kind: "trafo", type: "trafo", entry, exit: out }));
             continue;
           }
           if (f && f.kind === "tube") {
@@ -323,9 +340,9 @@
             if (seen.has(key)) return fail("Kreislauf erkannt.");
             seen.add(key);
             if (!claim(key)) return fail(`Die Rohrpost ${f.data.id} ist schon belegt.`);
-            route.path.push({ index: i, x, y, z, kind: "tube", type: "tube", tube: f.data.id, entry, exit: null });
+            route.path.push(tag({ index: i, x, y, z, kind: "tube", type: "tube", tube: f.data.id, entry, exit: null }));
             const o = f.other; x = o.x; y = o.y; z = o.z; out = o.dir;
-            route.path.push({ index: at(x, y, z), x, y, z, kind: "tube-exit", type: "tube", tube: f.data.id, entry: null, exit: out });
+            route.path.push(tag({ index: at(x, y, z), x, y, z, kind: "tube-exit", type: "tube", tube: f.data.id, entry: null, exit: out }));
             continue;
           }
           if (f && f.kind === "portal") {
@@ -335,54 +352,55 @@
             x = o.x; y = o.y; z = o.z; continue;
           }
           if (f && f.kind === "target") {
-            const t = f.data; route.path.push({ index: i, x, y, z, kind: "target", entry, exit: null });
-            if (t.id !== source.id) return fail("Der Fluss erreicht die falsche Senke.");
+            const t = f.data; route.path.push(tag({ index: i, x, y, z, kind: "target", entry, exit: null }));
+            if (cur.raw) return fail("Senken nehmen keinen Werksstrom, erst umspannen.");
+            if (t.id !== cur.id) return fail("Der Fluss erreicht die falsche Senke.");
             if (t.entry !== entry) return fail("Falsche Seite – die Senke nimmt Strom nur am Stutzen.");
             reached.add(i); return "";
           }
           const p = map.get(i);
-          if (!p) { route.open.push({ x, y, z, dir: out, from: at(px, py, pz) }); if (route.errAt === null) route.errAt = i; return "Leitung unterbrochen – am Pfeil geht es weiter."; }
+          if (!p) { route.open.push(tag({ x, y, z, dir: out, from: at(px, py, pz) })); if (route.errAt === null) route.errAt = i; return "Leitung unterbrochen – am Pfeil geht es weiter."; }
           // Kreuzung (seit V2.28.0 auf Etagen): zwei getrennte Durchgänge Nord–Süd und West–Ost, je eine Leitung
           const key = p.type === "cross" ? N * layers * (1 + out % 2) + i : i;
           if (seen.has(key)) return fail("Kreislauf erkannt.");
           seen.add(key);
           if (!claim(key)) return fail("Zwei Farben dürfen sich kein Rohr teilen.");
-          if (p.type === "cross") { route.path.push({ index: i, x, y, z, kind: "pipe", type: "cross", rotation: 0, axis: out % 2, entry, exit: out }); continue; }
+          if (p.type === "cross") { route.path.push(tag({ index: i, x, y, z, kind: "pipe", type: "cross", rotation: 0, axis: out % 2, entry, exit: out })); continue; }
           if (p.type === "shaft") {
             if (shaftPort(p) !== entry) return fail("Der Schacht zeigt nicht zur Leitung – drehe ihn.");
             const m = map.get(p.link);
             if (!m) return fail("Der Schacht hat kein Gegenstück.");
-            route.path.push({ index: i, x, y, z, kind: "shaft", type: "shaft", entry, exit: null, link: p.link });
+            route.path.push(tag({ index: i, x, y, z, kind: "shaft", type: "shaft", entry, exit: null, link: p.link }));
             const mi = p.link; z = Math.floor(mi / N); out = shaftPort(m);
             if (seen.has(mi)) return fail("Kreislauf erkannt.");
             seen.add(mi);
             if (!claim(mi)) return fail("Zwei Farben dürfen sich kein Rohr teilen.");
-            route.path.push({ index: mi, x, y, z, kind: "shaft-exit", type: "shaft", entry: null, exit: out, link: i });
+            route.path.push(tag({ index: mi, x, y, z, kind: "shaft-exit", type: "shaft", entry: null, exit: out, link: i }));
             continue;
           }
           if (p.type === "splitter") {
             const sd = splitterDirections(p);
             if (sd.input !== entry) return fail("Splitter falsch gedreht – hier ist nicht sein Eingang.");
-            route.path.push({ index: i, x, y, z, kind: "pipe", type: "splitter", rotation: p.rotation, entry, exit: sd.outputs[0], outputs: sd.outputs });
-            const r1 = walk(x, y, z, sd.outputs[0], seen), r2 = walk(x, y, z, sd.outputs[1], seen);
+            route.path.push(tag({ index: i, x, y, z, kind: "pipe", type: "splitter", rotation: p.rotation, entry, exit: sd.outputs[0], outputs: sd.outputs }));
+            const r1 = walk(x, y, z, sd.outputs[0], seen, cur), r2 = walk(x, y, z, sd.outputs[1], seen, cur);
             return forkReason(r1 || r2);
           }
           const ports = portsFor(p);
           if (!ports.includes(entry)) return fail("Ein Bauteil zeigt nicht zur Leitung – drehe es.");
           out = ports.find(d => d !== entry);
-          route.path.push({ index: i, x, y, z, kind: "pipe", type: p.type, rotation: p.rotation, entry, exit: out });
+          route.path.push(tag({ index: i, x, y, z, kind: "pipe", type: p.type, rotation: p.rotation, entry, exit: out }));
         }
         return "Kreislauf erkannt.";
       };
-      route.path.push({ index: at(source.x, source.y, source.z), x: source.x, y: source.y, z: source.z, kind: "source", entry: null, exit: source.out });
-      const reason = walk(source.x, source.y, source.z, source.out, new Set([at(source.x, source.y, source.z)]));
+      route.path.push({ index: at(source.x, source.y, source.z), x: source.x, y: source.y, z: source.z, kind: "source", entry: null, exit: source.out, ...(source.raw ? { id: source.id, color: source.color } : {}) });
+      const reason = walk(source.x, source.y, source.z, source.out, new Set([at(source.x, source.y, source.z)]), { id: source.id, color: source.color, raw: !!source.raw });
       route.reason = reason;
-      if (!reason) {
+      if (!reason && !source.raw) {
         const missing = level.targets.filter(t => t.id === source.id && !reached.has(at(t.x, t.y, t.z)));
         if (missing.length) route.reason = `Nicht alle Senken von ${source.id} versorgt – ${missing.length} ${missing.length === 1 ? "fehlt" : "fehlen"}.`;
       }
       // Messpunkte und Ventile (seit V2.29.0 auf Etagen): jede(s) dieser Farbe muss auf dem Weg liegen
-      if (!route.reason) {
+      if (!route.reason && !source.raw) {
         const on = new Set(route.path.map(g => g.index));
         const cp = (level.checkpoints || []).filter(c => c.id === source.id && !on.has(at(c.x, c.y, c.z)));
         const vv = (level.valves || []).filter(v => v.id === source.id && !on.has(at(v.x, v.y, v.z)));
@@ -392,6 +410,14 @@
       }
       route.ok = !route.reason;
       routes.push(route);
+    }
+    // Werksleitungen gemeinsam prüfen: Welche von ihnen eine Senke, einen Messpunkt oder ein Ventil versorgt, ist frei.
+    const raw = routes.filter((r, i) => level.sources[i].raw);
+    if (raw.length && raw.every(r => r.ok)) {
+      const ids = new Set(["W", ...(level.trafos || []).map(t => t.id)]), on = new Set(raw.flatMap(r => r.path.map(g => g.id + ":" + g.index)));
+      const miss = list => (list || []).find(o => ids.has(o.id) && !on.has(o.id + ":" + at(o.x, o.y, o.z)));
+      const t = miss(level.targets), c = miss(level.checkpoints), v = miss(level.valves), o = t || c || v, last = raw[raw.length - 1];
+      if (o) Object.assign(last, { ok: false, errAt: at(o.x, o.y, o.z), reason: t ? `Senke ${o.id} bekommt noch keinen Strom.` : c ? `Strom ${o.id} muss durch seinen Messpunkt laufen.` : `Strom ${o.id} muss durch sein Ventil laufen.` });
     }
     const ok = !errors.length && routes.every(r => r.ok);
     return { ok, errors, routes };
@@ -410,13 +436,14 @@
     for (const o of level.targets) fixed.set(key(o), { kind: "target", o });
     for (const o of level.valves || []) fixed.set(key(o), { kind: "valve", o });
     for (const t of level.tubes || []) for (const e of [t.a, t.b]) fixed.set(key(e), { kind: "tube", o: e });
+    for (const o of level.trafos || []) fixed.set(key(o), { kind: "trafo", o });
     for (const p of level.fixedPortals || []) fixed.set(key(p), { kind: "portal", o: level.fixedPortals.find(q => q !== p && q.pairId === p.pairId) || p });
     const step = (i, d) => { const [x, y, z] = pos(i), nx = x + DELTA[d].x, ny = y + DELTA[d].y; return nx < 0 || ny < 0 || nx >= cols || ny >= rows ? -1 : at(nx, ny, z); };
     const analyse = () => { // offene Enden je Feld und Farbe der stromführenden Teile
       const tips = new Map(), color = new Map(), reached = new Set();
       for (const r of simulateLayers(level, map).routes) {
-        for (const o of r.open) { const k = at(o.x, o.y, o.z); if (!fixed.has(k) && !tips.has(k)) tips.set(k, { dir: o.dir, id: r.id, from: o.from }); }
-        for (const g of r.path) { if (g.kind === "target") reached.add(g.index); else if (!color.has(g.index)) color.set(g.index, r.id); }
+        for (const o of r.open) { const k = at(o.x, o.y, o.z); if (!fixed.has(k) && !tips.has(k)) tips.set(k, { dir: o.dir, id: o.id || r.id, from: o.from }); }
+        for (const g of r.path) { if (g.kind === "target") reached.add(g.index); else if (!color.has(g.index)) color.set(g.index, g.id || r.id); }
       }
       return { tips, color, reached };
     };
@@ -442,6 +469,10 @@
         if (f.kind === "source") return f.o.out === OPP(d) && !foreign(f.o) && role !== "out" ? 10 : -8;
         if (f.kind === "target") return f.o.entry === OPP(d) && !foreign(f.o) && role !== "in" && !A.reached.has(n) ? 10 : -8;
         if (f.kind === "valve") return foreign(f.o) || f.o.dir % 2 !== d % 2 || (role === "out" && f.o.dir !== d) || (role === "in" && f.o.dir === d) ? -8 : 10;
+        if (f.kind === "trafo") { // Eingang nur für Werksstrom, Ausgang nur für die Zielfarbe
+          if (f.o.in === OPP(d)) return (!id || id === "W") && role !== "in" && !A.color.has(n) ? 10 : -8;
+          return f.o.out === OPP(d) && (!id || id === f.o.id) && role !== "out" ? 10 : -8;
+        }
         if (f.kind === "portal") { // schon genutzt oder am Partner geht es nicht weiter: Sackgasse
           if (A.color.has(n)) return -8;
           const m = step(key(f.o), role === "in" ? OPP(d) : d), g = m < 0 ? null : fixed.get(m); return m < 0 || (g && (g.kind === "wall" || g.kind === "source")) ? -8 : 6;
@@ -455,7 +486,8 @@
     // Kleiner Zuschlag, wenn die Seite einer noch offenen Senke derselben Farbe auf dieser Etage näher kommt (nur bei Gleichstand wirksam)
     const pull = (i, d, id) => {
       const [x, y, z] = pos(i); let best = 0;
-      for (const t of level.targets) if (id && t.id === id && t.z === z && !A.reached.has(key(t))) {
+      const goals = id === "W" ? (level.trafos || []).filter(t => !A.color.has(key(t))).map(t => ({ ...t, entry: t.in })) : level.targets.filter(t => t.id === id && !A.reached.has(key(t)));
+      for (const t of goals) if (id && t.z === z) {
         const gx = t.x + DELTA[t.entry].x - x, gy = t.y + DELTA[t.entry].y - y; best = Math.max(best, gx * DELTA[d].x + gy * DELTA[d].y > 0 ? 1 : 0); }
       return best;
     };

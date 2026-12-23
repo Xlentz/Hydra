@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.66.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.67.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -329,6 +329,17 @@ with sync_playwright() as p:
     check('Störfall: Drehen zählt als Eingriff, Neustart stellt das alte Netz wieder her',c1=='1/2' and c2=='0/2' and pg.evaluate("document.querySelectorAll('.cell.wall.crack').length")==1,[c1,c2])
     pg.click('#exitGame');pg.wait_for_selector('[data-fault]')
     check('Störfall: Zurück führt zur Übersicht, Spielstand unverändert, keine Fehler',pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")==before and not errs,errs)
+    # V2.67.0: Prototyp Umspanner (?umspanner) – Übersicht, Erklärung, Ziele W → Farbe, gesperrter Umspanner, kein Spielstand
+    vor=pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")
+    pg.goto(URL+'?umspanner');pg.wait_for_selector('[data-trafo]')
+    check('?umspanner: Übersicht mit 5 Übungen',pg.eval_on_selector_all('[data-trafo]','e=>e.length')==5 and 'Die Talsperre' in pg.inner_text('.ps-head'))
+    pg.click('[data-trafo="0"]');pg.wait_for_selector('#modalBackdrop.show')
+    check('Umspanner: Kurzerklärung in der ersten Übung','Neu: Umspanner'.lower() in pg.inner_text('#modalExtra').lower())
+    pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(300)
+    pg.click('.cell.trafo')
+    check('Umspanner: fest eingebaut, Ziel W → A, kein Scrollen','nur Werksstrom' in pg.inner_text('#gameFeedback') and 'W' in pg.inner_text('.gs-chip') and pg.evaluate("document.documentElement.scrollHeight<=innerHeight"),pg.inner_text('#gameFeedback'))
+    pg.click('#exitGame');pg.wait_for_selector('[data-trafo]')
+    check('Umspanner: Zurück zur Übersicht, Spielstand unverändert',pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")==vor)
     # V2.55.0: Prototyp Nachwachsen (?phasen) – Übersicht, Erklärung, Phase 1 ohne Eingriffszähler, kein Spielstand
     pg.goto(URL+'?phasen');pg.wait_for_selector('[data-phase]')
     check('?phasen: Übersicht mit 5 Übungen',pg.eval_on_selector_all('[data-phase]','e=>e.length')==5 and 'Zwei Köpfe' in pg.inner_text('.ps-head'))

@@ -1,6 +1,6 @@
 // V2.41.2: Darstellungsprüfung aller Story-Missionen im Browser (390 × 844): jede Etage und die 3D-Ansicht.
 // Prüft je Feld Farbe/Symbol von Quellen, Senken, Messpunkten, Ventilen, Wänden, festen Teilen und altem Netz,
-// Feldgröße ≥ 44 px, kein Scrollen, Etagen-Tasten, Bauteil-Beschriftungen und (seit V2.51.0) Ziel-Anzeige nicht abgeschnitten, 3D-Zeichnung vorhanden.
+// Feldgröße ≥ 44 px, kein Scrollen, Etagen-Tasten, Bauteil-Beschriftungen und (seit V2.51.0) Ziel-Anzeige nicht abgeschnitten, 3D-Zeichnung vorhanden, Etagen-Namen dort (seit V2.67.0) nicht abgeschnitten.
 // Aufruf: node tools/story-audit.cjs [Ordner für Screenshots]   (ohne Ordner: keine Screenshots)
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 (async()=>{const O=process.argv[2]||null;if(O)fs.mkdirSync(O,{recursive:true});const shot=async f=>{if(O)await pg.screenshot({path:path.join(O,f)})};
@@ -46,7 +46,7 @@ for(let ci=0;ci<nCh;ci++){if(ci%sn!==si)continue;const ms=await pg.evaluate(ci=>
    r.forEach(x=>issues.push(`${id} Etage ${z+1}: ${x}`));
   }
   if(layers>1){await pg.click('[aria-label^="3D-Ansicht aller"]');await pg.waitForTimeout(500);await shot(`${String(ci+1)}-${String(mi+1).padStart(2,'0')}-${id}-3d.png`);
-   const r3=await pg.evaluate(()=>{const s=document.querySelector('#board svg, .iso svg, svg.iso');return s?'':'keine 3D-Zeichnung'});if(r3)issues.push(id+' 3D: '+r3)}
+   const r3=await pg.evaluate(()=>{const s=document.querySelector('#board svg, .iso svg, svg.iso');if(!s)return 'keine 3D-Zeichnung';const n=[...s.querySelectorAll('.ly-name')].filter(t=>{const r=t.getBoundingClientRect(),b=t.closest('.board-panel').getBoundingClientRect();return r.left<b.left+2||r.right>b.right-2}).map(t=>t.textContent);return n.length?'Etagen-Name abgeschnitten: '+n.join(', '):''});if(r3)issues.push(id+' 3D: '+r3)}
   await pg.click('#exitGame');await pg.waitForSelector('.story-chapter');
   process.stdout.write(id+' ');
  }}

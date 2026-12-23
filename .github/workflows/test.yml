@@ -134,6 +134,7 @@ jobs:
             befehle: |
               for k in 7 8 9 10 11 12 15 16 17 18; do node tools/fault-play.cjs --story $k; done
               node tools/fault-play.cjs --tube
+              node tools/fault-play.cjs --trafo
               npm run test:fault
           - gruppe: Phasen Kapitel 19–24 und Logbuch
             befehle: |

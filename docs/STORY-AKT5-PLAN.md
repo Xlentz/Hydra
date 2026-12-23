@@ -1,6 +1,7 @@
-# Akt V „Die Talsperre“ – Kapitelplan (Entwurf zur Freigabe, 23.12.2026)
+# Akt V „Die Talsperre“ – Kapitelplan (freigegeben am 23.12.2026)
 
-Status: **nicht freigegeben, nichts umgesetzt.** Grundlage: `docs/STORY-GESAMTBILD.md` (Akt V, Kopf 4), Abschlusstext von Akt IV,
+Status: **freigegeben am 23.12.2026, alle vier Punkte wie vorgeschlagen.** Prototyp „Umspanner“ seit V2.67.0 (`index.html?umspanner`),
+Kapitel 25–30 folgen nach dem Spieltest. Grundlage: `docs/STORY-GESAMTBILD.md` (Akt V, Kopf 4), Abschlusstext von Akt IV,
 offene Fäden aus `docs/AUDIT-V2.62.md`.
 
 ## Rahmen
@@ -79,7 +80,7 @@ längere Suche. **Nicht untersucht:** Störfälle, Phasen und Rohrpost zusammen 
 - **Generator:** siehe Machbarkeit. Reicht es nicht, bleiben Splitter mit Umspanner auf einer Etage, und das Finale nutzt überwiegend zwei Etagen.
 - **Lesbarkeit:** vierte Leitungsfarbe plus ein neues Feldsymbol, besonders in der 3D-Ansicht.
 
-## Offene Entscheidungen
+## Entscheidungen (alle am 23.12.2026 mit Ja beantwortet)
 1. Passen die Regeln des Umspanners, vor allem „nur Werksstrom“ und „Splitter davor erlaubt“?
 2. Passt die Handlung: gleich starke Seiten, Bruch am Ende, aber noch keine Entscheidung für dich?
 3. Passen Umfang (53 Aufgaben), Schwierigkeit und XP?

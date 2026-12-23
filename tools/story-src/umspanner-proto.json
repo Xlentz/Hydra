@@ -1,0 +1,195 @@
+{
+ "missions": [
+  {
+   "id": "U1",
+   "title": "Werksstrom",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 1,
+    "net": [],
+    "raw": [
+     [
+      "A"
+     ]
+    ],
+    "walls": 0.1,
+    "seed": 46
+   },
+   "floors": [
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Die grüne Quelle da liefert Werksstrom, direkt aus der Tiefe. Damit brennt dir jede Senke durch. Er muss erst durch den Umspanner, dann ist er brav."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Er hat umgeschaltet. Zum ersten Mal läuft etwas in der Stadt mit der Kraft der Tiefe – und nichts ist explodiert."
+   },
+   "description": "Führe den Werksstrom durch den Umspanner und von dort als Cyan zur Senke. Strom geht nur durch den Eingang hinein und nur durch den Ausgang heraus.",
+   "hints": [
+    "Die Senke nimmt keinen Werksstrom. Er muss zuerst durch den Umspanner, und dort durch den Eingang.",
+    "Der Eingang des Umspanners liegt rechts. Führe den Werksstrom oben herum und von rechts hinein. Aus dem Ausgang geht es als Cyan nach unten und in Stufen zur Senke.",
+    "Vollständig: Bogen nach Norden, Bogen nach Westen, Gerade in den Umspanner. Danach Gerade nach Süden, Bogen nach Osten, Bogen nach Süden und Bogen nach Osten in die Senke."
+   ]
+  },
+  {
+   "id": "U2",
+   "title": "Zwei Arten Strom",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     "B"
+    ],
+    "raw": [
+     [
+      "A"
+     ]
+    ],
+    "walls": 0.08,
+    "seed": 77217
+   },
+   "floors": [
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Violett kommt ganz normal aus dem Netz. Cyan gibt es hier nur über den Umspanner. Beide Leitungen müssen aneinander vorbei."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Netzstrom und Werksstrom in einem Raum. Lorentz hätte die Hände über dem Kopf zusammengeschlagen. Oder gelächelt."
+   },
+   "description": "Versorge beide Senken. Violett hat eine normale Quelle, Cyan entsteht erst im Umspanner. Der Umspanner nimmt nur Werksstrom.",
+   "hints": [
+    "Violett kommt aus einer normalen Quelle und braucht keinen Umspanner. Nur der Werksstrom muss umgespannt werden.",
+    "Der Umspanner steht unten links, sein Eingang zeigt nach oben. Der Werksstrom läuft durch die mittlere Reihe nach Westen, Violett bleibt darüber und macht einen kleinen Umweg am oberen Rand.",
+    "Vollständig: Werksstrom mit Bogen nach Norden, Bogen nach Westen, zwei Geraden, Bogen nach Süden, Bogen nach Westen und Bogen nach Süden in den Umspanner, danach zwei Geraden zur Senke. Violett mit Bogen nach Norden, Westen, Süden und Westen, einer Geraden und einem Bogen nach Süden."
+   ]
+  },
+  {
+   "id": "U3",
+   "title": "Eine Quelle, zwei Farben",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "net": [],
+    "raw": [
+     [
+      "A",
+      "B"
+     ]
+    ],
+    "walls": 0.08,
+    "seed": 2712
+   },
+   "floors": [
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Eine einzige Werksquelle, aber zwei Umspanner. Wenn wir den Strom vorher teilen, versorgt sie zwei Farben auf einmal."
+   },
+   "after": {
+    "from": "Direktor Vell",
+    "text": "Eine Quelle, zwei Netze? Hervorragend. Und wie viele Farben schafft sie, wenn man sie lässt?"
+   },
+   "description": "Teile den Werksstrom mit dem Splitter und führe jeden Ast durch einen eigenen Umspanner. Jeder Umspanner nimmt nur eine Leitung auf.",
+   "hints": [
+    "Eine einzige Werksquelle muss beide Farben versorgen. Teile den Werksstrom, bevor er umgespannt wird.",
+    "Der Splitter sitzt direkt hinter der Quelle. Ein Ast führt rechts hinauf zum Umspanner für Cyan, der andere links davon hinauf zum Umspanner für Violett. Violett muss danach außen herum: links hinab, unten entlang und rechts wieder hinauf.",
+    "Vollständig: Splitter direkt hinter der Quelle. Rechter Ast mit Bogen nach Norden, Gerade und Bogen nach Osten in den Umspanner. Linker Ast mit Gerade nach Norden und Bogen nach Westen in den Umspanner. Violett mit Bogen nach Westen, Bogen nach Süden, zwei Geraden, Bogen nach Osten, vier Geraden, Bogen nach Norden, Gerade und Bogen nach Westen."
+   ]
+  },
+  {
+   "id": "U4",
+   "title": "Davor und danach",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     "C"
+    ],
+    "raw": [
+     [
+      "A"
+     ]
+    ],
+    "walls": 0.06,
+    "marks": [
+     [
+      "checkpoint",
+      "W"
+     ],
+     [
+      "valve",
+      "A"
+     ]
+    ],
+    "seed": 4593
+   },
+   "floors": [
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Achte auf die Buchstaben. Der Messpunkt W will Werksstrom sehen, das Ventil A nur Cyan. Dieselbe Leitung – aber nicht dieselbe Stelle."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Saubere Messung davor, saubere Farbe danach. So muss Lorentz das hier betrieben haben."
+   },
+   "description": "Der Messpunkt W liegt vor dem Umspanner, das Ventil A dahinter. Dieselbe Leitung muss durch beide. Orange hat eine normale Quelle.",
+   "hints": [
+    "Der Messpunkt W verlangt Werksstrom, er liegt also vor dem Umspanner. Das Ventil A lässt nur Cyan durch, es liegt also dahinter.",
+    "Der Werksstrom nimmt den Messpunkt auf dem Weg nach Westen mit, läuft dann unter dem Umspanner durch und kommt von links in seinen Eingang. Cyan steigt danach in Stufen nach rechts oben und läuft am oberen Rand nach Westen durch das Ventil.",
+    "Vollständig: Werksstrom mit Bogen nach Westen, Süden und Westen, Gerade über den Messpunkt, Bogen nach Süden, Bogen nach Westen, Gerade, Bogen nach Norden und Bogen nach Osten in den Umspanner. Cyan mit Bogen nach Osten, Gerade, Bogen nach Norden, Gerade und Bogen nach Westen ins Ventil. Orange mit Gerade nach Westen und Bogen nach Süden."
+   ]
+  },
+  {
+   "id": "U5",
+   "title": "Der falsche Umspanner",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 2,
+    "net": [],
+    "raw": [
+     [
+      "A"
+     ],
+     [
+      "B"
+     ]
+    ],
+    "decoy": 1,
+    "walls": 0.1,
+    "shafts": true,
+    "seed": 201282
+   },
+   "floors": [
+    "Grundablass",
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Drei Umspanner, zwei Quellen. Einer davon ist nur Ersatz, den hat seit Jahren keiner mehr angefasst. Welcher, musst du selbst herausfinden."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Beide Farben stehen. Hast du das gespürt? Als der Strom floss, ist im Stausee das Wasser zurückgewichen."
+   },
+   "description": "Zwei Werksquellen, zwei Farben, zwei Etagen. Nicht jeder Umspanner wird gebraucht. Welche Quelle welche Farbe versorgt, entscheidest du.",
+   "hints": [
+    "Drei Umspanner, aber nur zwei Werksquellen: Einer bleibt unbenutzt. Die Quelle am oberen Rand steht schon direkt vor dem richtigen.",
+    "Der Umspanner oben rechts im Grundablass ist die Täuschung. Die Quelle am linken Rand muss hinauf in die Turbinenhalle, dort zum Umspanner für Violett am oberen Rand und durch den zweiten Schacht wieder hinab.",
+    "Vollständig: Cyan mit Bogen nach Osten, Bogen nach Süden, Gerade, Bogen nach Osten und zwei Geraden. Die linke Quelle steigt im Schacht nach oben und verlässt ihn nach Osten: Bogen nach Norden, Bogen nach Osten, zwei Geraden, Bogen nach Norden, Gerade und Bogen nach Westen in den Umspanner. Violett mit Bogen nach Westen, Schacht nach unten mit Anschluss nach Süden und Bogen nach Osten."
+   ]
+  }
+ ]
+}

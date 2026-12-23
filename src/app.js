@@ -112,7 +112,11 @@ document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});
 document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 // Spielbrett an die tatsächlich verfügbare Höhe anpassen (iPhone: Notch, Home-Leiste, Safari-Leisten).
 // Ist die Seite höher als das Fenster, wird das Brett so weit verkleinert, dass nichts scrollt (höchstens auf 60 %).
-function fitBoard(){const b=$("#board");if(!b||view!=="game")return;b.style.maxWidth="";b.style.marginInline="";
+function fitBoard(){fitBoardSize();fitNames()}
+// V2.67.0: Etagen-Namen der 3D-Ansicht stehen links neben der Platte und so weit hereingerückt, dass sie nicht abgeschnitten werden
+function fitNames(){const p=$("#board .ly-iso");if(!p)return;const k=p.getBoundingClientRect().width/p.viewBox.baseVal.width,min=(p.closest(".board-panel")||p).getBoundingClientRect().left+8;if(!(k>0))return;
+ p.querySelectorAll(".ly-name").forEach(t=>{t.removeAttribute("dx");const d=min-t.getBoundingClientRect().left;if(d>0)t.setAttribute("dx",(d/k).toFixed(1))})}
+function fitBoardSize(){const b=$("#board");if(!b||view!=="game")return;b.style.maxWidth="";b.style.marginInline="";
  const fb=$("#gameFeedback"),fbMax=fb?Math.ceil(parseFloat(getComputedStyle(fb).lineHeight)*2+20):0 /* Meldung höchstens 2 Zeilen (V2.18.0) */,fbNow=fb?fb.getBoundingClientRect().height:0;
  // Unterkante des Inhalts statt scrollHeight (V2.15.0): Ohne Überlauf ist scrollHeight = Fensterhöhe, der freie Raum darunter
  // wurde dann nicht angerechnet und kleine Bretter schrumpften unnötig.
@@ -138,6 +142,7 @@ function render(){
  else if(view==="fault")root.innerHTML=faultHTML();
  else if(view==="tubes")root.innerHTML=tubeListHTML();
  else if(view==="phases")root.innerHTML=phaseListHTML();
+ else if(view==="trafos")root.innerHTML=trafoListHTML();
  bindCommon();
  fitHead();if(view==="game"){bindGame();fitBoard();}
  if(view==="settings")bindSettings();
@@ -145,6 +150,7 @@ function render(){
  if(view==="fault")bindFault();
  if(view==="tubes")bindTubes();
  if(view==="phases")bindPhases();
+ if(view==="trafos")bindTrafos();
 }
 // Startbildschirm im Stil „Technische Leitwarte“ (V2.17.0): nächste Mission, Systemstatus je Stufe, Rang.
 // Handbuch (V2.23.0): alle Bauteile, Felder und Regeln an einer Stelle. Dieselben Einträge erscheinen als Kurzerklärung,
@@ -165,6 +171,7 @@ const HB_ICON={
  controls:`<svg viewBox="0 0 48 48" fill="none" stroke="#d7e8f7" stroke-width="3" stroke-linecap="round"><rect x="8" y="8" width="32" height="32" rx="7"/><path d="M30 18a8 8 0 1 0 2 8M32 12v6h-6"/></svg>`,
  layers:`<svg viewBox="0 0 48 48" fill="none" stroke-linejoin="round"><path d="M24 30L44 38L24 46L4 38Z" fill="#0d1e33" stroke="#3b6d96" stroke-width="2"/><path d="M24 17L44 25L24 33L4 25Z" fill="#0d1e33" stroke="#3b6d96" stroke-width="2"/><path d="M24 3L44 11L24 19L4 11Z" fill="#0d1e33" stroke="${HB_C}" stroke-width="2.5"/></svg>`,
  shaft:`<svg viewBox="0 0 48 48" fill="none"><path d="M24 24H46" stroke="#04101e" stroke-width="13"/><path d="M24 24H46" stroke="${HB_C}" stroke-width="7"/><circle cx="20" cy="24" r="14" fill="#06101f" stroke="${HB_C}" stroke-width="4"/><path d="M20 14l7 9H13z" fill="${HB_C}"/><text x="20" y="35" text-anchor="middle" font-size="9" font-weight="900" fill="${HB_C}">E2</text></svg>`,
+ trafo:`<svg viewBox="0 0 48 48" fill="none" stroke-width="3"><path d="M2 24H8" stroke="#c8ff3d" stroke-dasharray="3 2"/><circle cx="18" cy="24" r="10" stroke="#c8ff3d"/><circle cx="30" cy="24" r="10" stroke="#19e5ff"/><path d="M40 24H46" stroke="#19e5ff"/></svg>`,
  tube:`<svg viewBox="0 0 48 48" fill="none"><rect x="3" y="27" width="16" height="16" rx="6" stroke="#cfe0f2" stroke-width="2.5"/><rect x="29" y="5" width="16" height="16" rx="6" stroke="#cfe0f2" stroke-width="2.5"/><path d="M11 27C11 14 24 30 37 21" stroke="#cfe0f2" stroke-width="2.5" stroke-dasharray="4 3"/></svg>`,
 phase:`<svg viewBox="0 0 48 48" fill="none"><path d="M14 34V18M14 18H34" stroke="${HB_C}" stroke-width="5"/><circle cx="14" cy="36" r="8" fill="#06101f" stroke="${HB_C}" stroke-width="3.5"/><circle cx="36" cy="12" r="8" fill="#06101f" stroke="${HB_V}" stroke-width="3.5" stroke-dasharray="4 3"/><path d="M36 24v12M30 30h12" stroke="${HB_V}" stroke-width="3.5" stroke-linecap="round"/></svg>`,
 fault:`<svg viewBox="0 0 48 48" fill="none"><rect x="4" y="4" width="40" height="40" rx="6" fill="#33465f" stroke="#ff7a59" stroke-width="2"/><path d="M27 4L20 18L28 24L18 44" stroke="#ff7a59" stroke-width="3" stroke-linejoin="round"/></svg>`,
@@ -266,8 +273,10 @@ const ICON={
  star:'<svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>'
 };
 function starsHTML(n){return [0,1,2].map(i=>`<span class="gs-star ${i<n?"on":""}">${ICON.star}</span>`).join("")}
+// Werksstrom (V2.67.0): je Zielfarbe eines Umspanners ein Eintrag „W → A“
+function rawChips(l){return [...new Set(l.targets.map(t=>t.id))].filter(id=>l.trafos.some(t=>t.id===id)).map(id=>`<div class="gs-chip" style="--pair:${l.targets.find(t=>t.id===id).color}" title="Werksstrom → Umspanner ${esc(id)} → Senke ${esc(id)}"><span class="dot"></span><span><b class="raw">W</b><i class="to"> → ${esc(id)}</i></span></div>`)}
 function objectiveChipsHTML(l){
- return (l.fault?`<div class="gs-chip fault-chip" id="faultChip" title="Eingriffe / Ziel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3L9 11L15 14L9 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span id="faultCount">${faultChanges()}/${l.fault.minChanges}</span></div>`:"")+l.sources.map(s=>`<div class="gs-chip" style="--pair:${s.color}" title="Quelle ${esc(s.id)} → alle Senken ${esc(s.id)}"><span class="dot"></span><span>${esc(s.id)}<i class="to"> → ${esc(s.id)}</i></span></div>`).join("");
+ return (l.fault?`<div class="gs-chip fault-chip" id="faultChip" title="Eingriffe / Ziel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3L9 11L15 14L9 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span id="faultCount">${faultChanges()}/${l.fault.minChanges}</span></div>`:"")+(l.trafos&&l.trafos.length?rawChips(l):[]).join("")+l.sources.filter(s=>!s.raw).map(s=>`<div class="gs-chip" style="--pair:${s.color}" title="Quelle ${esc(s.id)} → alle Senken ${esc(s.id)}"><span class="dot"></span><span>${esc(s.id)}<i class="to"> → ${esc(s.id)}</i></span></div>`).join("");
 }
 function hintCountLabel(){const n=(currentLevel.hints||[]).length;return `${hintsUsed?Math.min(hintIndex+1,n):0}/${n}`}
 function gameHTML(){
@@ -438,28 +447,32 @@ const lyZ=i=>Math.floor(i/lyN());
 const lyPos=i=>{const l=currentLevel,r=i%lyN();return [r%l.cols,Math.floor(r/l.cols),lyZ(i)]};
 const lyIdx=(x,y,z)=>(z*currentLevel.rows+y)*currentLevel.cols+x;
 const lyName=z=>{const l=LY(),L=l.layers;if(l.floors&&l.floors[z])return l.floors[z].toUpperCase();return z===L-1?"OBEN":z===0?"UNTEN":L===3?"MITTE":`MITTE ${z}`};
-function lyFixed(i){const l=currentLevel,[x,y,z]=lyPos(i),m=o=>o.x===x&&o.y===y&&o.z===z;return l.sources.find(m)?"source":l.targets.find(m)?"target":l.walls.find(m)?"wall":(l.valves||[]).find(m)?"valve":lyTube(i)?"tube":null}
+function lyFixed(i){const l=currentLevel,[x,y,z]=lyPos(i),m=o=>o.x===x&&o.y===y&&o.z===z;return l.sources.find(m)?"source":l.targets.find(m)?"target":l.walls.find(m)?"wall":(l.valves||[]).find(m)?"valve":lyTube(i)?"tube":(l.trafos||[]).find(m)?"trafo":null}
 // Rohrpost (seit V2.46.0, Prototyp Akt III): Station auf Feld i → {t,end,other} oder null
 function lyTube(i){const l=currentLevel;if(!l||!l.tubes)return null;const [x,y,z]=lyPos(i);for(const t of l.tubes)for(const [e,o] of [[t.a,t.b],[t.b,t.a]])if(e.x===x&&e.y===y&&e.z===z)return {t,end:e,other:o};return null}
 function tubeHTML(st,col){const c=col||"#cfe0f2",r=((st.end.dir+3)%4)*90,o=st.other,far=o.z>st.end.z?"▲":o.z<st.end.z?"▼":""; // V2.47.0: Pfeil statt Etagennummer (Etagen-Namen wie „Kanal 1“ zählen von oben)
  return `<svg class="tube-svg" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${r} 50 50)"><rect x="60" y="38" width="40" height="24" rx="4" fill="${c}"/></g><rect x="16" y="16" width="68" height="68" rx="22" fill="#0b1c30" stroke="${c}" stroke-width="6" stroke-dasharray="${col?"none":"10 6"}"/><text x="50" y="${far?54:61}" text-anchor="middle" font-size="${far?24:30}" font-weight="800" fill="${c}">${esc(st.t.id)}</text>${far?`<text x="50" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="${c}" opacity=".9">${far}</text>`:""}</svg>`}
+// Umspanner (seit V2.67.0, Prototyp Akt V): Eingang in der Farbe des Werksstroms, Ausgang in der Zielfarbe, Pfeile in Flussrichtung
+const RAW="#c8ff3d";
+function trafoHTML(t,on){const rot=d=>((d+3)%4)*90,o=(d,k)=>[[0,-k],[k,0],[0,k],[-k,0]][d],a=o(t.in,11),b=o(t.out,11);
+ return `<svg class="trafo-svg${on?" on":""}" viewBox="0 0 100 100" aria-hidden="true" style="--c:${t.color}"><g transform="rotate(${rot(t.in)} 50 50)"><rect x="62" y="38" width="38" height="24" fill="${RAW}"/><path d="M96 41L82 50L96 59Z" fill="#06121f"/></g><g transform="rotate(${rot(t.out)} 50 50)"><rect x="62" y="38" width="38" height="24" fill="${t.color}"/><path d="M82 41L96 50L82 59Z" fill="#06121f"/></g><rect x="17" y="17" width="66" height="66" rx="10" fill="#0b1c30" stroke="#cfe0f2" stroke-width="4"/><circle cx="${50+a[0]}" cy="${50+a[1]}" r="18" fill="none" stroke="${RAW}" stroke-width="4" opacity=".5"/><circle cx="${50+b[0]}" cy="${50+b[1]}" r="18" fill="none" stroke="${t.color}" stroke-width="4" opacity=".5"/><text x="50" y="61" text-anchor="middle" class="trafo-lbl" fill="${t.color}">${esc(t.id)}</text></svg>`}
 // Messpunkt und Ventil auf Etagen (V2.29.0)
 function lyAt(list,i){const [x,y,z]=lyPos(i);return (list||[]).find(o=>o.x===x&&o.y===y&&o.z===z)}
-function lyCheckpointHTML(cp){const i=lyIdx(cp.x,cp.y,cp.z),hit=!!(lastResult&&lastResult.routes.some(r=>r.id===cp.id&&r.path.some(g=>g.index===i)));
+function lyCheckpointHTML(cp){const i=lyIdx(cp.x,cp.y,cp.z),hit=!!(lastResult&&lastResult.routes.some(r=>r.path.some(g=>g.index===i&&(g.id||r.id)===cp.id)));
  return `<svg class="cp-mark${hit?" hit":""}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6L94 50L50 94L6 50Z"/><text x="50" y="84" text-anchor="middle">${esc(cp.id)}</text></svg>`}
 const lyPort=p=>(1+(p.rotation||0))%4; // Anschluss eines Schachtendes: Osten + Drehung
 function lySim(){const l=currentLevel,m=new Map();for(const [i,p] of placements)m.set(i,p.type==="portal"?{type:"shaft",rotation:p.rotation,link:p.link}:p);
  const fx=t=>(l.fixed||[]).filter(f=>f.type===t).length;
  return Engine.simulateLayers({...l,inventory:{straight:l.inventory.straight,elbow:l.inventory.elbow,splitter:(l.inventory.splitter||0)+fx("splitter"),cross:(l.inventory.cross||0)+fx("cross"),shaft:l.inventory.portal/2+fx("shaft")/2}},m)}
-function lySeg(i,res){if(!res)return null;for(const r of res.routes)for(const s of r.path)if(s.index===i)return {...s,color:r.color,routeOk:r.ok};return null}
+function lySeg(i,res){if(!res)return null;for(const r of res.routes)for(const s of r.path)if(s.index===i)return {...s,color:s.color||r.color,routeOk:r.ok};return null} // s.color nur bei Werksleitungen (V2.67.0)
 // Kreuzung (V2.28.0): Abschnitt je Durchgang (Achse 0 = Nord–Süd, 1 = West–Ost)
-function lyCrossSeg(i,res,axis){if(!res)return null;for(const r of res.routes)for(const s of r.path)if(s.index===i&&s.axis===axis)return {...s,color:r.color,routeOk:r.ok};return null}
+function lyCrossSeg(i,res,axis){if(!res)return null;for(const r of res.routes)for(const s of r.path)if(s.index===i&&s.axis===axis)return {...s,color:s.color||r.color,routeOk:r.ok};return null}
 function lyCrossSVG(i,res){const part=(axis,d)=>{const g=lyCrossSeg(i,res,axis),st=g?(lastResult?(lastResult.ok||g.routeOk?"flow":"pre"):"pre"):"";
   return `<g class="ly-pipe2${st?" "+st:""}" style="--c:${g?g.color:"#7f9bbd"}"><path d="${d}" class="ly-hull"/><path d="${d}" class="ly-core"/></g>`};
  return `<svg class="pipe-svg ly-cross" viewBox="0 0 100 100" aria-hidden="true">${part(0,"M50 0V100")}<circle cx="50" cy="50" r="17" class="ly-bridge"/>${part(1,"M0 50H100")}</svg>`}
 // Vorschau: offene Leitungsenden → Pfeil auf dem nächsten freien Feld derselben Ebene.
 function lyTips(res){const tips=new Map();if(!res)return tips;
- for(const r of res.routes)for(const o of r.open||[]){const i=lyIdx(o.x,o.y,o.z);if(lyFixed(i)||placements.has(i)||tips.has(i))continue;tips.set(i,{dir:o.dir,color:r.color})}
+ for(const r of res.routes)for(const o of r.open||[]){const i=lyIdx(o.x,o.y,o.z);if(lyFixed(i)||placements.has(i)||tips.has(i))continue;tips.set(i,{dir:o.dir,color:o.color||r.color})}
  return tips}
 function toolLabel(type){return LY()&&type==="portal"?"Schacht":Engine.PIECES[type].label}
 function countText(type){const inv=currentLevel.inventory[type]||0,left=inventoryRemaining(type);return LY()&&type==="portal"?`${left/2}/${inv/2}`:`${left}/${inv}`}
@@ -476,8 +489,9 @@ function layerTabsHTML(){const L=LY();let h="";for(let z=L.layers-1;z>=0;z--){co
 function layerMiniSVG(z){const l=currentLevel,c=9,g=1.5,res=lastResult||lyPre;let s=`<svg viewBox="0 0 ${l.cols*(c+g)} ${l.rows*(c+g)}" aria-hidden="true">`;
  for(let y=0;y<l.rows;y++)for(let x=0;x<l.cols;x++){const i=lyIdx(x,y,z),px=x*(c+g),py=y*(c+g),f=lyFixed(i),e=f==="source"||f==="target"?[...l.sources,...l.targets].find(o=>o.x===x&&o.y===y&&o.z===z):null,p=placements.get(i),seg=p?lySeg(i,res):null;
   s+=`<rect x="${px}" y="${py}" width="${c}" height="${c}" rx="2" fill="${f==="wall"?"#2a3d57":"#0b1828"}" stroke="#1f3654" stroke-width=".6"/>`;
-  const cp=lyAt(l.checkpoints,i),vv=f==="valve"?lyAt(l.valves,i):null; // V2.41.2: Messpunkt (Raute) und Ventil (Quadrat) in ihrer Farbe
+  const cp=lyAt(l.checkpoints,i),vv=f==="valve"?lyAt(l.valves,i):null,tf=f==="trafo"?lyAt(l.trafos,i):null; // V2.41.2: Messpunkt (Raute) und Ventil (Quadrat) in ihrer Farbe
   if(e)s+=`<circle cx="${px+c/2}" cy="${py+c/2}" r="3.4" fill="${e.color}"/>`;
+  else if(tf)s+=`<circle cx="${px+3.3}" cy="${py+c/2}" r="2.4" fill="none" stroke="${RAW}" stroke-width="1.2"/><circle cx="${px+5.7}" cy="${py+c/2}" r="2.4" fill="none" stroke="${tf.color}" stroke-width="1.2"/>`;
   else if(vv)s+=`<rect x="${px+2}" y="${py+2}" width="${c-4}" height="${c-4}" rx="1" fill="none" stroke="${vv.color}" stroke-width="1.4"/>`;
   else if(cp&&!p)s+=`<path d="M${px+c/2} ${py+1.2}L${px+c-1.2} ${py+c/2}L${px+c/2} ${py+c-1.2}L${px+1.2} ${py+c/2}Z" fill="none" stroke="${cp.color}" stroke-width="1.2"/>`;
   else if(p)s+=p.type==="portal"?`<rect x="${px+1.5}" y="${py+1.5}" width="${c-3}" height="${c-3}" rx="1.5" fill="none" stroke="${seg?seg.color:"#a9bdd7"}" stroke-width="1.4"/>`:`<rect x="${px+2.5}" y="${py+2.5}" width="${c-5}" height="${c-5}" rx="1" fill="${seg?seg.color:"#6f88a5"}"/>`}
@@ -485,27 +499,27 @@ function layerMiniSVG(z){const l=currentLevel,c=9,g=1.5,res=lastResult||lyPre;le
 const LY_EDGE=[[50,0],[100,50],[50,100],[0,50]];
 // Rohr im Ebenen-Brett: dunkle Hülle + farbiger Kern. state: "flow" (Fluss-Test bestanden), "pre" (verbunden, Vorschau) oder leer.
 function lyPipeSVG(p,color,state){const d=p.type==="straight"?"M0 50H100":p.type==="splitter"?"M0 50H100M50 50V0":"M50 0V29Q50 50 71 50H100";
- return `<svg class="pipe-svg ly-pipe2${state?" "+state:""}" viewBox="0 0 100 100" aria-hidden="true" style="--c:${color||"#7f9bbd"}"><g transform="rotate(${(p.rotation||0)*90} 50 50)"><path d="${d}" class="ly-hull"/><path d="${d}" class="ly-core"/></g>${p.type==="splitter"?forkArrows(p):""}</svg>`}
+ return `<svg class="pipe-svg ly-pipe2${state?" "+state:""}${color===RAW?" raw":""}" viewBox="0 0 100 100" aria-hidden="true" style="--c:${color||"#7f9bbd"}"><g transform="rotate(${(p.rotation||0)*90} 50 50)"><path d="${d}" class="ly-hull"/><path d="${d}" class="ly-core"/></g>${p.type==="splitter"?forkArrows(p):""}</svg>`}
 function lyShaftSVG(i,p,color,state){const z=lyZ(i),zm=lyZ(p.link),up=zm>z,d=lyPort(p),col=color||"#a9bdd7";
- return `<svg class="pipe-svg ly-shaft${state?" "+state:""}" viewBox="0 0 100 100" aria-hidden="true" style="--c:${col}"><path d="M50 50L${LY_EDGE[d][0]} ${LY_EDGE[d][1]}" class="ly-hull"/><path d="M50 50L${LY_EDGE[d][0]} ${LY_EDGE[d][1]}" class="ly-core"/><circle cx="50" cy="50" r="27" class="ly-tube"/><circle cx="50" cy="50" r="17" class="ly-tube-in"/><path d="${up?"M50 37l11 15H39z":"M50 63l11-15H39z"}" fill="${col}"/><text x="50" y="${up?71:44}" text-anchor="middle" class="ly-tube-lbl" fill="${col}">E${zm+1}</text></svg>`}
+ return `<svg class="pipe-svg ly-shaft${state?" "+state:""}${color===RAW?" raw":""}" viewBox="0 0 100 100" aria-hidden="true" style="--c:${col}"><path d="M50 50L${LY_EDGE[d][0]} ${LY_EDGE[d][1]}" class="ly-hull"/><path d="M50 50L${LY_EDGE[d][0]} ${LY_EDGE[d][1]}" class="ly-core"/><circle cx="50" cy="50" r="27" class="ly-tube"/><circle cx="50" cy="50" r="17" class="ly-tube-in"/><path d="${up?"M50 37l11 15H39z":"M50 63l11-15H39z"}" fill="${col}"/><text x="50" y="${up?71:44}" text-anchor="middle" class="ly-tube-lbl" fill="${col}">E${zm+1}</text></svg>`}
 function lyBoardHTML(){const l=currentLevel,res=lastResult||lyPre,tips=lyTips(lyPre);let html="";
  for(let y=0;y<l.rows;y++)for(let x=0;x<l.cols;x++){const i=lyIdx(x,y,layerZ),f=lyFixed(i),e=f==="source"?l.sources.find(o=>o.x===x&&o.y===y&&o.z===layerZ):f==="target"?l.targets.find(o=>o.x===x&&o.y===y&&o.z===layerZ):null,p=placements.get(i),seg=p?lySeg(i,res):null;
   const state=seg?(lastResult?(lastResult.ok?"flow":seg.routeOk?"flow":"pre"):"pre"):"";
   const notch=f==="wall"&&l.logbook&&l.logbook.x===x&&l.logbook.y===y&&l.logbook.z===layerZ;
   const crack=f==="wall"&&(l.walls||[]).some(w=>w.crack&&w.x===x&&w.y===y&&w.z===layerZ),isNew=f==="target"&&e&&e.isNew;
   const moved=f==="source"&&e&&e.isMoved,ghost=!f&&!p&&(l.sources||[]).find(o=>o.from&&o.from.x===x&&o.from.y===y&&o.from.z===layerZ); // V2.44.0: umgezogene Quelle und ihr alter Ort
-  const cls="cell"+(f==="wall"?" wall":"")+(crack?" crack":"")+(isNew||moved?" new-target":"")+(ghost?" old-source":"")+(notch?" notch":"")+(f==="valve"?" valve":"")+(f==="tube"?" tube":"")+(lyAt(l.checkpoints,i)?" checkpoint":"")+(f==="source"?" source":"")+(f==="target"?" target":"")+(selectedCell===i?" selected":"")+(seg?" flowed":"")+(lyErr===i?" ly-err":"");
-  const vv=f==="valve"?lyAt(l.valves,i):null,cpp=lyAt(l.checkpoints,i),tb=f==="tube"?lyTube(i):null,tseg=tb?lySeg(i,res):null;
-  let content=tb?tubeHTML(tb,tseg&&tseg.color):f==="source"?endpointHTML(e,true):f==="target"?endpointHTML(e,false):f==="wall"?(crack?CRACK_SVG:WALL_SVG):vv?valveHTML(vv,true):p?(p.type==="portal"?lyShaftSVG(i,p,seg&&seg.color,state):p.type==="cross"?lyCrossSVG(i,res):lyPipeSVG(p,seg&&seg.color,state)):ghost?`<span class="old-source-mark" aria-hidden="true">${ghost.id}</span>`:tips.has(i)?tipHTML(tips.get(i)):'<span class="cell-dot" aria-hidden="true"></span>';
+  const cls="cell"+(f==="wall"?" wall":"")+(crack?" crack":"")+(isNew||moved?" new-target":"")+(ghost?" old-source":"")+(notch?" notch":"")+(f==="valve"?" valve":"")+(f==="tube"?" tube":"")+(f==="trafo"?" trafo":"")+(lyAt(l.checkpoints,i)?" checkpoint":"")+(f==="source"?" source":"")+(f==="target"?" target":"")+(selectedCell===i?" selected":"")+(seg?" flowed":"")+(lyErr===i?" ly-err":"");
+  const vv=f==="valve"?lyAt(l.valves,i):null,cpp=lyAt(l.checkpoints,i),tb=f==="tube"?lyTube(i):null,tseg=tb?lySeg(i,res):null,tf=f==="trafo"?lyAt(l.trafos,i):null;
+  let content=tf?trafoHTML(tf,!!lySeg(i,res)):tb?tubeHTML(tb,tseg&&tseg.color):f==="source"?endpointHTML(e,true):f==="target"?endpointHTML(e,false):f==="wall"?(crack?CRACK_SVG:WALL_SVG):vv?valveHTML(vv,true):p?(p.type==="portal"?lyShaftSVG(i,p,seg&&seg.color,state):p.type==="cross"?lyCrossSVG(i,res):lyPipeSVG(p,seg&&seg.color,state)):ghost?`<span class="old-source-mark" aria-hidden="true">${ghost.id}</span>`:tips.has(i)?tipHTML(tips.get(i)):'<span class="cell-dot" aria-hidden="true"></span>';
   if(cpp)content=lyCheckpointHTML(cpp)+content;
-  const aria=tb?`Rohrpost ${tb.t.id}, Öffnung nach ${DIR_WORD[tb.end.dir]}, führt ${tb.other.z===tb.end.z?"auf derselben Etage":(tb.other.z>tb.end.z?"hinauf":"hinab")+" nach "+lyName(tb.other.z)}, Feld ${tb.other.x+1} von links, ${tb.other.y+1} von oben`:((vv?`Ventil ${vv.id}, Durchfluss nach ${DIR_WORD[vv.dir]}`:"")+(cpp?`Messpunkt ${cpp.id}, `:"")+(vv?"":e?(f==="source"?`${moved?(l.fault&&(l.fault.type==="gekappt"||l.fault.type==="phase")?"Neue ":"Umgezogene "):""}Quelle ${e.id}, Richtung ${dirLabel(e.out)}`:`${isNew?"Neue ":""}Senke ${e.id}, Eingang ${dirLabel(e.entry)}`):f==="wall"?(crack?"Bruchstelle, verschüttet":"Hindernis"):p?(p.type==="portal"?`Schachtende, Anschluss nach ${DIR_WORD[lyPort(p)]}, führt zu Etage ${lyZ(p.link)+1}`:(p.type==="cross"?"Kreuzung":`${Engine.PIECES[p.type].label}, ${p.rotation*90} Grad`)):tips.has(i)?`Freies Feld, hier fließt Strom nach ${DIR_WORD[tips.get(i).dir]} weiter`:ghost?`Freies Feld, früherer Ort der ${l.fault&&l.fault.type==="gekappt"?"gekappten ":""}Quelle ${ghost.id}`:"Freies Feld"));
+  const aria=tf?`Umspanner ${tf.id}, Eingang im ${DIR_WORD[tf.in]}, Ausgang im ${DIR_WORD[tf.out]}, nimmt nur Werksstrom`:tb?`Rohrpost ${tb.t.id}, Öffnung nach ${DIR_WORD[tb.end.dir]}, führt ${tb.other.z===tb.end.z?"auf derselben Etage":(tb.other.z>tb.end.z?"hinauf":"hinab")+" nach "+lyName(tb.other.z)}, Feld ${tb.other.x+1} von links, ${tb.other.y+1} von oben`:((vv?`Ventil ${vv.id}, Durchfluss nach ${DIR_WORD[vv.dir]}`:"")+(cpp?`Messpunkt ${cpp.id}, `:"")+(vv?"":e?(f==="source"?`${moved?(l.fault&&(l.fault.type==="gekappt"||l.fault.type==="phase")?"Neue ":"Umgezogene "):""}Quelle ${e.id}, Richtung ${dirLabel(e.out)}`:`${isNew?"Neue ":""}Senke ${e.id}, Eingang ${dirLabel(e.entry)}`):f==="wall"?(crack?"Bruchstelle, verschüttet":"Hindernis"):p?(p.type==="portal"?`Schachtende, Anschluss nach ${DIR_WORD[lyPort(p)]}, führt zu Etage ${lyZ(p.link)+1}`:(p.type==="cross"?"Kreuzung":`${Engine.PIECES[p.type].label}, ${p.rotation*90} Grad`)):tips.has(i)?`Freies Feld, hier fließt Strom nach ${DIR_WORD[tips.get(i).dir]} weiter`:ghost?`Freies Feld, früherer Ort der ${l.fault&&l.fault.type==="gekappt"?"gekappten ":""}Quelle ${ghost.id}`:"Freies Feld"));
   html+=`<button class="${cls}" data-cell="${i}"${e?` style="--endpoint:${e.color}"`:ghost?` style="--endpoint:${ghost.color}"`:cpp?` style="--cp:${cpp.color}"`:vv?` style="--valve:${vv.color}"`:""} aria-label="${aria}">${content}</button>`}
  return html}
 function isoHTML(){const l=currentLevel,L=l.layers,res=lastResult||lyPre,n=l.cols+l.rows,W=340,w=Math.min(68,318*4/(n*(1+.8*(L-1)))),h=w/2,T=Math.max(5,w*.14),H=.8*n*h/2,ox=(W+10-n*w/2)/2+l.rows*w/2,oy=14,total=Math.ceil(n*h/2+(L-1)*H+oy+T+18);
  const P=(x,y,z)=>[ox+(x-y)*w/2,oy+(x+y)*h/2+(L-1-z)*H].map(v=>+v.toFixed(1)),C=(x,y,z)=>P(x+.5,y+.5,z),ED=[[.5,0],[1,.5],[.5,1],[0,.5]];
  let hull="",core="";const stroke=(a,b,col,st,k)=>{hull+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="ly-ihull" style="stroke-width:${k*1.8}"/>`;core+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="ly-icore${st?" "+st:""}" style="stroke:${col};stroke-width:${k}"/>`;return ""};
  let s=`<svg class="ly-iso" viewBox="0 0 ${W+10} ${total}" role="img" aria-label="3D-Ansicht aller Etagen. Tippe auf eine Etage, um sie zu bearbeiten.">`;
- for(let z=0;z<L;z++){
+ let names="";for(let z=0;z<L;z++){
   // Schächte von der Ebene darunter herauf (vor der Platte gezeichnet, damit die Platte sie teilweise verdeckt)
   if(z>0)for(const [i,p] of placements){if(p.type!=="portal"||lyZ(i)!==z-1||lyZ(p.link)!==z)continue;const [x,y]=lyPos(i),a=C(x,y,z-1),b=C(x,y,z),seg=lySeg(i,res)||lySeg(p.link,res),col=seg?seg.color:"#8aa3c2";
    s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="ly-riser-hull" style="stroke-width:${w*.36}"/><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="ly-riser" style="stroke:${col};stroke-width:${w*.16}"/>`}
@@ -522,11 +536,13 @@ function isoHTML(){const l=currentLevel,L=l.layers,res=lastResult||lyPre,n=l.col
    const tip=P(v.x+.5+(ED[v.dir][0]-.5)*.8,v.y+.5+(ED[v.dir][1]-.5)*.8,z);ends+=`<rect x="${c[0]-w*.14}" y="${c[1]-h*.22}" width="${w*.28}" height="${h*.44}" rx="3" fill="#0b1c30" stroke="${v.color}" stroke-width="2"/><circle cx="${tip[0]}" cy="${tip[1]}" r="${w*.06}" fill="${v.color}"/>`}
   for(const t of l.tubes||[])for(const e of [t.a,t.b]){if(e.z!==z)continue;const sg=lySeg(lyIdx(e.x,e.y,z),res),col=sg?sg.color:"#cfe0f2",c=C(e.x,e.y,z);stroke(c,P(e.x+ED[e.dir][0],e.y+ED[e.dir][1],z),col,sg?(lastResult?"flow":"pre"):"",w*.13);
    ends+=`<rect x="${c[0]-w*.2}" y="${c[1]-h*.26}" width="${w*.4}" height="${h*.52}" rx="${h*.2}" fill="#0b1c30" stroke="${col}" stroke-width="2.5"/><text x="${c[0]}" y="${c[1]+3.5}" text-anchor="middle" class="ly-lbl" fill="${col}">${esc(t.id)}</text>`}
+  for(const t of l.trafos||[]){if(t.z!==z)continue;const c=C(t.x,t.y,z),on=lySeg(lyIdx(t.x,t.y,z),res),st=on?(lastResult?"flow":"pre"):"";for(const [d,k] of [[t.in,RAW],[t.out,t.color]])stroke(c,P(t.x+ED[d][0],t.y+ED[d][1],z),k,st,w*.13);
+   ends+=`<rect x="${c[0]-w*.24}" y="${c[1]-h*.34}" width="${w*.48}" height="${h*.68}" rx="4" fill="#0b1c30" stroke="#cfe0f2" stroke-width="2"/><text x="${c[0]}" y="${c[1]+3.8}" text-anchor="middle" class="ly-lbl" fill="${t.color}">⇝${esc(t.id)}</text>`}
   for(const cp of l.checkpoints||[]){if(cp.z!==z)continue;const q=[P(cp.x+.5,cp.y+.12,z),P(cp.x+.88,cp.y+.5,z),P(cp.x+.5,cp.y+.88,z),P(cp.x+.12,cp.y+.5,z)].map(p=>p.join(",")).join(" ");ends+=`<polygon points="${q}" class="ly-icp" style="stroke:${cp.color||"#ffbd59"}"/>`}
   for(const o of [...l.sources.map(o=>[o,1]),...l.targets.map(o=>[o,0])]){const [e,src]=o;if(e.z!==z)continue;const [cx,cy]=C(e.x,e.y,z),d=src?e.out:e.entry;
    stroke([cx,cy],P(e.x+ED[d][0],e.y+ED[d][1],z),e.color,lastResult?"flow":"pre",w*.13);
    ends+=`<ellipse cx="${cx}" cy="${cy}" rx="${w*.26}" ry="${h*.3}" fill="${src?e.color:"#06101f"}" stroke="${e.color}" stroke-width="2.5"/><text x="${cx}" y="${cy+3.5}" text-anchor="middle" class="ly-lbl" fill="${src?"#06101f":e.color}">${esc(e.id)}</text>`}
-  s+=hull+core+ends;const [lx,ly]=P(0,l.rows,z);s+=`<text x="${lx-2}" y="${ly-h*1.2}" text-anchor="end" class="ly-name">${lyName(z)}</text>`;
+  s+=hull+core+ends;const [lx,ly]=P(0,l.rows,z);if(L>1)names+=`<text x="${lx-2}" y="${ly-h*1.2}" text-anchor="end" class="ly-name">${lyName(z)}</text>`; // V2.67.0: zuletzt gezeichnet, damit nichts sie verdeckt; bei einer Etage kein Name
   s+="</g>";
   // Wände als Blöcke
   for(let y=0;y<l.rows;y++)for(let x=0;x<l.cols;x++){if(lyFixed(lyIdx(x,y,z))!=="wall")continue;const k=w*.18,a=P(x+.15,y+.15,z),b=P(x+.85,y+.15,z),c=P(x+.85,y+.85,z),d=P(x+.15,y+.85,z),u=p=>[p[0],+(p[1]-k).toFixed(1)];
@@ -537,10 +553,14 @@ function isoHTML(){const l=currentLevel,L=l.layers,res=lastResult||lyPre,n=l.col
  if(lastResult)for(const r of lastResult.routes){const P2=r.path,pts=P2.map(sg=>C(sg.x,sg.y,sg.z));if(pts.length<2)continue;
   // Verzweigte Leitung (Splitter): neuer Teilpfad, wenn ein Feld nicht an das vorige anschließt – Start am Splitter daneben.
   const adj=(a,b)=>a&&b&&a.kind!=="target"&&((a.kind==="tube"&&b.kind==="tube-exit")||(a.z===b.z&&Math.abs(a.x-b.x)+Math.abs(a.y-b.y)===1)||(a.x===b.x&&a.y===b.y&&Math.abs(a.z-b.z)===1));
+  // Werksleitungen (V2.67.0): neuer Teilpfad in der Zielfarbe ab dem Umspanner und je Ast nach einem Splitter
+  if(P2.some(q=>q.color)){const parts=[];let cur=null;P2.forEach((q,k)=>{const xy=pts[k].join(" ");if(k&&adj(P2[k-1],q)&&cur)cur.d+="L"+xy;else{const sp=P2.slice(0,k).reverse().find(o=>o.type==="splitter"&&adj(o,q));cur={d:sp?"M"+C(sp.x,sp.y,sp.z).join(" ")+"L"+xy:"M"+xy,c:sp?sp.color:q.color};parts.push(cur)}if(q.kind==="trafo"){cur={d:"M"+xy,c:q.color};parts.push(cur)}});
+   for(const p of parts)s+=`<path d="${p.d}" pathLength="1" class="ly-flow${p.c===RAW?" raw":" late"}" style="stroke:${p.c};color:${p.c}${saveData.settings.reducedMotion?";animation:none;stroke-dashoffset:0":""}"/>`;
+   if(!r.ok){const e=r.errAt!=null?C(...lyPos(r.errAt)):pts[pts.length-1];s+=`<circle cx="${e[0]}" cy="${e[1]}" r="9" class="ly-errdot"/>`}continue}
   let d="M"+pts[0].join(" ");for(let k=1;k<P2.length;k++){if(adj(P2[k-1],P2[k]))d+="L"+pts[k].join(" ");else{const sp=P2.slice(0,k).reverse().find(q=>q.type==="splitter"&&adj(q,P2[k]));d+=sp?"M"+C(sp.x,sp.y,sp.z).join(" ")+"L"+pts[k].join(" "):"M"+pts[k].join(" ")}}
   s+=`<path d="${d}" pathLength="1" class="ly-flow" style="stroke:${r.color};color:${r.color}${saveData.settings.reducedMotion?";animation:none;stroke-dashoffset:0":""}"/>`;
   if(!r.ok){const e=r.errAt!=null?C(...lyPos(r.errAt)):pts[pts.length-1];s+=`<circle cx="${e[0]}" cy="${e[1]}" r="9" class="ly-errdot"/>`}}
- return s+"</svg>"}
+ return s+names+"</svg>"}
 function bindLayers(){document.querySelectorAll("#board .ly-plane,#layerTabs [data-layer]").forEach(b=>b.onclick=()=>{layerZ=Number(b.dataset.layer);isoView=false;storyTaught();refreshGame();fitBoard()}); /* V2.54.1: Größe nach Wechsel aus 3D neu berechnen */
  const t=$("#ly3d");if(t)t.onclick=()=>{isoView=!isoView;refreshGame();fitBoard()}}
 function updateLayerChrome(){lyPre=lySim();const tabs=$("#layerTabs");if(tabs)tabs.innerHTML=layerTabsHTML();const b=$("#board");if(b){b.classList.toggle("iso",isoView);b.setAttribute("aria-label",isoView?"Spielfeld, 3D-Ansicht":`Spielfeld, Etage ${layerZ+1}`)}const t=$("#ly3d");if(t){t.classList.toggle("on",isoView);t.setAttribute("aria-pressed",String(isoView))}}
@@ -555,7 +575,7 @@ function lySuggest(index,type,link){if(!saveData.settings.autoConnect)return nul
  if(s.turned)placements.get(s.turned.index).rotation=s.turned.rotation;return s}
 function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get(index);
  if(f==="wall"&&l.logbook){const [x,y,z]=lyPos(index);if(l.logbook.x===x&&l.logbook.y===y&&l.logbook.z===z){storyLogFind(l.logbook);return}}
- if(f){setFeedback("Feld belegt.",f==="tube"?"Die Rohrpost ist fest eingebaut. Strom fließt nur durch ihre Öffnungen.":f==="valve"?"Das Ventil lässt nur seine Farbe durch, und nur in Pfeilrichtung.":"Quelle, Senke und Hindernisse lassen sich nicht ändern.");return}
+ if(f){setFeedback("Feld belegt.",f==="trafo"?"Der Umspanner ist fest eingebaut. Er nimmt nur Werksstrom (W).":f==="tube"?"Die Rohrpost ist fest eingebaut. Strom fließt nur durch ihre Öffnungen.":f==="valve"?"Das Ventil lässt nur seine Farbe durch, und nur in Pfeilrichtung.":"Quelle, Senke und Hindernisse lassen sich nicht ändern.");return}
  const done=(t,x)=>{lastResult=null;lyErr=null;setFeedback(t,x);refreshGame()};
  if(prior){pushHistory();lyGuessed=null;
   if(prior.locked&&selectedType==="erase"){history.pop();setFeedback("Fest eingebaut.",`Das reparierte Teil bleibt an seinem Platz. Antippen dreht ${prior.type==="portal"?"das Schachtende":"es"}.`);return}
@@ -577,7 +597,7 @@ function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get
  done(selectedType==="splitter"?"Splitter eingesetzt.":selectedType==="cross"?"Kreuzung eingesetzt.":"Rohr eingesetzt.",selectedType==="cross"?"Zwei getrennte Durchgänge, drehen ist nicht nötig.":auto&&auto.turned?"Passend ausgerichtet, das Teil davor hat sich mitgedreht. Antippen dreht das Rohr.":auto&&auto.aligned?"Passend zu den Nachbarn ausgerichtet. Antippen dreht das Rohr.":"Antippen dreht das Rohr.")}
 function runFlowLayers(){const l=currentLevel;lastResult=lySim();tactile(lastResult.ok?"success":"error");flowing=lastResult.ok;lyErr=null;
  isoView=true;refreshGame();clearTimeout(runFlowLayers.t);const ms=saveData.settings.reducedMotion?0:1300;
- if(lastResult.ok){setFeedback("Energiefluss stabil.","Alle Leitungen erreichen ihre Senke – über alle Etagen.");winLater(ms+300,()=>{if(currentLevel.phaseProto)phaseWin();else if(currentLevel.faultProto)faultWin();else if(currentLevel.tubeProto)tubeWin();else storyWin()})}
+ if(lastResult.ok){setFeedback("Energiefluss stabil.","Alle Leitungen erreichen ihre Senke – über alle Etagen.");winLater(ms+300,()=>{if(currentLevel.phaseProto)phaseWin();else if(currentLevel.faultProto)faultWin();else if(currentLevel.tubeProto)tubeWin();else if(currentLevel.trafoProto)trafoWin();else storyWin()})}
  else{failedTests++;const bad=lastResult.routes.find(r=>!r.ok);let reason=bad?bad.reason:(lastResult.errors[0]||"Prüfe die Anschlüsse."),z=layerZ;
   if(bad){if(bad.errAt!=null){lyErr=bad.errAt;z=lyZ(bad.errAt)}else{const s=bad.path[bad.path.length-1];z=s.z}}
   setFeedback("Kein gültiger Durchfluss.",`Etage ${z+1}: ${reason}`);runFlowLayers.t=setTimeout(()=>{if(!isoView||view!=="game"||!LY())return;layerZ=z;isoView=false;lastResult=null;refreshGame()},ms+700)}
@@ -626,6 +646,24 @@ function tubeWin(){if(view!=="game"||!LY()||!currentLevel.tubeProto)return;const
 function tubeListHTML(){const items=TubeProto.map((m,i)=>{const st=tubeDone[m.id];return `<button class="level-card story-card${st?" done":""}" data-tube="${i}" aria-label="Übung ${esc(m.title)}"><span class="level-number">R${i+1}</span><span class="level-info"><strong>${esc(m.title)}</strong><small>${m.tubes.length===1?"1 Rohrpost":`${m.tubes.length} Rohrposten`} · ${m.layers===1?"1 Etage":`${m.layers} Etagen`} · ${m.cols} × ${m.rows}</small></span><span class="level-status ${st?"complete":""}">${st?"✓":"›"}</span></button>`}).join("");
  return `<section class="page-screen ps">${pageHead("PROTOTYP · AKT III","Alte Kanäle")}<p class="ps-intro">Rohrpost: feste Fernverbindungen zwischen zwei Stationen. Fünf Übungen zum Ausprobieren der Regeln. Ergebnisse werden nicht gespeichert.</p><div class="gs-card hb-list">${hbItemHTML(TUBE_HB)}</div><div class="gs-card"><div class="level-list">${items}</div></div><div class="bottom-note">PROTOTYP · KEIN SPIELSTAND · ?rohrpost</div></section>`}
 function bindTubes(){document.querySelectorAll("[data-tube]").forEach(b=>b.onclick=()=>startTube(Number(b.dataset.tube)))}
+// ===== Prototyp „Umspanner“ (Akt V „Die Talsperre“, seit V2.67.0) =====
+// Nur über ?umspanner erreichbar, ohne Spielstand. Daten: levels/proto-umspanner.json (aus tools/story-src/umspanner-proto.json mit
+// tools/trafogen.cjs write). Werksquelle (raw, Kennung W) → Umspanner (fest, Eingang/Ausgang) → Strom in der Farbe seiner Kennung.
+const TrafoProto=((window.HydraTrafoProto||{}).missions)||[];
+const TRAFO_HB={k:"trafo",t:"Umspanner",x:"Eine Werksquelle (W) liefert Werksstrom. Keine Senke nimmt ihn an. Erst ein Umspanner macht daraus Netzstrom in der Farbe, die auf ihm steht. Der Umspanner ist fest eingebaut: Strom fließt durch den grünen Eingang hinein und durch den farbigen Ausgang hinaus. Er nimmt nur Werksstrom und nur eine Leitung. Ein Splitter davor versorgt zwei Umspanner aus einer Quelle. Messpunkte und Ventile gelten für den Strom, der an ihrer Stelle fließt. Nicht jeder Umspanner wird gebraucht."};let trafoDone={};
+function trafoLevel(i){const m=TrafoProto[i];
+ return {id:"UM-"+m.id,trafoProto:{i,id:m.id},storyLabel:`UMSPANNER · ${i+1}/${TrafoProto.length}`,layered:{cols:m.cols,rows:m.rows,layers:m.layers,floors:m.floors},floors:m.floors,title:m.title,description:m.description,hints:m.hints,sector:"Umspanner",xp:0,
+  cols:m.cols,rows:m.rows,layers:m.layers,sources:m.sources,targets:m.targets,walls:m.walls,trafos:m.trafos,fixed:[],valves:m.valves||[],checkpoints:m.checkpoints||[],inventory:{straight:m.inventory.straight||0,elbow:m.inventory.elbow||0,splitter:m.inventory.splitter||0,cross:m.inventory.cross||0,portal:2*(m.inventory.shaft||0)}}}
+function startTrafo(i){const m=TrafoProto[i];if(!m)return;startLayered(trafoLevel(i));
+ openModal(m.title,m.before.text,'<button class="action-btn primary" data-modal-close>Los geht’s</button>');$("#modalKicker").textContent="FUNKSPRUCH · "+m.before.from.toUpperCase();
+ if(i===0)$("#modalExtra").innerHTML='<div class="story-teach"><b>Neu: Umspanner</b><p>Die Werksquelle (W) liefert Werksstrom, den keine Senke annimmt. Führe ihn durch den grünen Eingang in den Umspanner. Heraus kommt Strom in der Farbe, die auf dem Umspanner steht.</p></div>'}
+function trafoWin(){if(view!=="game"||!LY()||!currentLevel.trafoProto)return;const {i,id}=currentLevel.trafoProto,m=TrafoProto[i];trafoDone[id]=1;const nx=i+1<TrafoProto.length?i+1:null;
+ openModal("UMSPANNER AM NETZ",`${m.after.from}: ${m.after.text}`,`<button class="action-btn" id="trafoBack">Zur Übersicht</button>${nx!==null?'<button class="action-btn primary" id="nextLevel">Nächste Übung →</button>':""}`);
+ $("#modalKicker").textContent=currentLevel.storyLabel;$("#modalExtra").innerHTML='<div class="story-pass" aria-label="Bestanden">✓ BESTANDEN</div>';
+ $("#trafoBack").onclick=()=>{closeModal();show("trafos")};const b=$("#nextLevel");if(b)b.onclick=()=>{closeModal();startTrafo(nx)}}
+function trafoListHTML(){const items=TrafoProto.map((m,i)=>{const st=trafoDone[m.id];return `<button class="level-card story-card${st?" done":""}" data-trafo="${i}" aria-label="Übung ${esc(m.title)}"><span class="level-number">U${i+1}</span><span class="level-info"><strong>${esc(m.title)}</strong><small>${m.trafos.length} Umspanner · ${m.layers===1?"1 Etage":`${m.layers} Etagen`} · ${m.cols} × ${m.rows}</small></span><span class="level-status ${st?"complete":""}">${st?"✓":"›"}</span></button>`}).join("");
+ return `<section class="page-screen ps">${pageHead("PROTOTYP · AKT V","Die Talsperre")}<p class="ps-intro">Umspanner: Aus Werksstrom wird Netzstrom. Fünf Übungen zum Ausprobieren der Regeln. Ergebnisse werden nicht gespeichert.</p><div class="gs-card hb-list">${hbItemHTML(TRAFO_HB)}</div><div class="gs-card"><div class="level-list">${items}</div></div><div class="bottom-note">PROTOTYP · KEIN SPIELSTAND · ?umspanner</div></section>`}
+function bindTrafos(){document.querySelectorAll("[data-trafo]").forEach(b=>b.onclick=()=>startTrafo(Number(b.dataset.trafo)))}
 // ===== Prototyp „Nachwachsen“ (Akt IV „Zwei Köpfe“, seit V2.55.0) =====
 // Nur über ?phasen erreichbar, ohne Spielstand. Daten: levels/proto-phasen.json (aus tools/story-src/phasen-proto.json mit
 // tools/phasegen.cjs write). Mission in Phasen: Ist das Netz einer Phase geschlossen, wachsen neue Quellen (mit Senken) nach.
@@ -848,7 +886,7 @@ function startLevel(id){
  history=[];selectedCell=null;selectedType="straight";rotation=0;lastResult=null;flowing=false;hintIndex=0;hintsUsed=0;failedTests=0;lyErr=null;show("game");maybeShowIntro();
 }
 function bindGame(){
- $("#exitGame").onclick=()=>{if(winNow())return;clearTimeout(runFlowLayers.t);storyBoardSave();show(currentLevel&&currentLevel.story?"story":currentLevel&&currentLevel.faultProto?"fault":currentLevel&&currentLevel.tubeProto?"tubes":currentLevel&&currentLevel.phaseProto?"phases":LY()?"home":"levels")};if(LY())bindLayers()
+ $("#exitGame").onclick=()=>{if(winNow())return;clearTimeout(runFlowLayers.t);storyBoardSave();show(currentLevel&&currentLevel.story?"story":currentLevel&&currentLevel.faultProto?"fault":currentLevel&&currentLevel.tubeProto?"tubes":currentLevel&&currentLevel.trafoProto?"trafos":currentLevel&&currentLevel.phaseProto?"phases":LY()?"home":"levels")};if(LY())bindLayers()
  $("#board").querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));
  document.querySelectorAll("[data-piece]").forEach(b=>b.onclick=()=>{const pc=b.dataset.piece;if(LY()&&pc==="portal"){if(selectedType==="portal")shaftUp=!shaftUp;selectedType=pc;selectedCell=null;rotation=0;refreshGame();setFeedback(`Schacht nach ${shaftUp?"oben":"unten"} ${shaftUp?"▲":"▼"}.`,`Erneut antippen: nach ${shaftUp?"unten":"oben"}.`);return}selectedType=pc;selectedCell=null;rotation=0;refreshGame();});
  $("#rotateBtn").onclick=rotateSelection;
@@ -860,7 +898,7 @@ function bindGame(){
  $("#infoBtn").onclick=toggleInfo;
  $("#modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")dismissModal()};
 }
-function refreshGame(){const old=$("#board");if(!old)return;if(LY())updateLayerChrome();old.innerHTML=boardHTML();if(LY())bindLayers();old.querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));document.querySelectorAll("[data-piece]").forEach(b=>{b.classList.toggle("active",b.dataset.piece===selectedType);const isErase=b.dataset.piece==="erase";const left=isErase?null:inventoryRemaining(b.dataset.piece);b.disabled=isErase?false:left===0;const count=b.querySelector("[data-count]");if(count)count.textContent=countText(b.dataset.piece);});const inv=$("#inventorySummary");if(inv)inv.textContent=inventorySummary();document.querySelectorAll("[data-shaft-dir]").forEach(e=>e.textContent=shaftUp?"▲":"▼");const sel=$("#selectedLabel");if(sel)sel.textContent=selectedType==="erase"?"Entfernen":toolLabel(selectedType);$("#rotationLabel").textContent=(rotation*90)+"°";const autoBtn=$("#autoConnectBtn");if(autoBtn){autoBtn.textContent=`Auto ${saveData.settings.autoConnect?"an":"aus"}`;autoBtn.classList.toggle("on",!!saveData.settings.autoConnect);autoBtn.setAttribute("aria-pressed",String(!!saveData.settings.autoConnect));}faultChipUpdate();refreshFlowState()}
+function refreshGame(){const old=$("#board");if(!old)return;if(LY())updateLayerChrome();old.innerHTML=boardHTML();if(LY()){bindLayers();fitNames()}old.querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));document.querySelectorAll("[data-piece]").forEach(b=>{b.classList.toggle("active",b.dataset.piece===selectedType);const isErase=b.dataset.piece==="erase";const left=isErase?null:inventoryRemaining(b.dataset.piece);b.disabled=isErase?false:left===0;const count=b.querySelector("[data-count]");if(count)count.textContent=countText(b.dataset.piece);});const inv=$("#inventorySummary");if(inv)inv.textContent=inventorySummary();document.querySelectorAll("[data-shaft-dir]").forEach(e=>e.textContent=shaftUp?"▲":"▼");const sel=$("#selectedLabel");if(sel)sel.textContent=selectedType==="erase"?"Entfernen":toolLabel(selectedType);$("#rotationLabel").textContent=(rotation*90)+"°";const autoBtn=$("#autoConnectBtn");if(autoBtn){autoBtn.textContent=`Auto ${saveData.settings.autoConnect?"an":"aus"}`;autoBtn.classList.toggle("on",!!saveData.settings.autoConnect);autoBtn.setAttribute("aria-pressed",String(!!saveData.settings.autoConnect));}faultChipUpdate();refreshFlowState()}
 function tapCell(index){
  if(LY())return lyTap(index);
  const x=index%currentLevel.cols,y=Math.floor(index/currentLevel.cols);
@@ -1015,6 +1053,7 @@ render();
 {let q=null;try{q=new URLSearchParams(location.search).get("level")}catch(e){}if(q!==null){try{const rest=new URLSearchParams(location.search);rest.delete("level");const r=rest.toString();window.history.replaceState(null,"",location.pathname+(r?"?"+r:"")+location.hash)}catch(e){}const id=Number(q);if(Number.isInteger(id)&&Levels.some(l=>l.id===id))startLevel(id);else toast("Mission nicht gefunden",`Es gibt keine Mission „${q.slice(0,12)}“.`)}}
 // Story direkt öffnen: index.html?story (seit V2.26.0; seit V2.36.0 auch über die Story-Karte auf dem Startbildschirm)
 {let q=null;try{q=new URLSearchParams(location.search).get("rohrpost")}catch(e){}if(q!==null&&TubeProto.length){try{window.history.replaceState(null,"",location.pathname+location.hash)}catch(e){}show("tubes")}}
+{let q=null;try{q=new URLSearchParams(location.search).get("umspanner")}catch(e){}if(q!==null&&TrafoProto.length){try{window.history.replaceState(null,"",location.pathname+location.hash)}catch(e){}show("trafos")}}
 {let q=null;try{q=new URLSearchParams(location.search).get("phasen")}catch(e){}if(q!==null&&PhaseProto.length){try{window.history.replaceState(null,"",location.pathname+location.hash)}catch(e){}show("phases")}}
 {let q=null;try{q=new URLSearchParams(location.search).get("stoerfall")}catch(e){}if(q!==null&&FaultProto.length){try{window.history.replaceState(null,"",location.pathname+location.hash)}catch(e){}show("fault")}}
 {let q=null;try{q=new URLSearchParams(location.search).get("story")}catch(e){}if(q!==null&&Story.length){try{window.history.replaceState(null,"",location.pathname+location.hash)}catch(e){}show("story")}}

@@ -1,10 +1,11 @@
-# Roadmap und offene Punkte (Stand V2.66.0)
+# Roadmap und offene Punkte (Stand V2.67.0)
 
 - **Gesamt-Audit:** Plan `docs/AUDIT-PLAN.md` (freigegeben am 23.12.2026), Ergebnisse und Abschlussbericht `docs/AUDIT-V2.62.md`. Etappe 1
   V2.63.0, Etappe 2 V2.64.0 (veröffentlicht am 23.12.2026), Etappe 3 V2.65.0, Etappe 4 V2.66.0. Die sechs Fragen aus Etappe 3 sind wie
   vorgeschlagen entschieden und umgesetzt.
 - **Rückmeldung vom iPhone steht aus:** neues „Auto“ (Story V2.62.0, Einsätze V2.64.0), Fehlerstelle, Rückfrage vor dem Hinweis, Aufgabe als Fenster.
-- **Als Nächstes:** Akt V „Die Talsperre“, Kapitelplan `docs/STORY-AKT5-PLAN.md` liegt zur Freigabe vor (23.12.2026).
+- **Als Nächstes:** Akt V „Die Talsperre“, Kapitelplan `docs/STORY-AKT5-PLAN.md` freigegeben (23.12.2026).
+  Prototyp „Umspanner“ mit 5 Übungen seit V2.67.0 (`?umspanner`), Spieltest auf dem iPhone ausstehend. Danach Kapitel 25 „Am Ende des Tals“.
 
 ## Empfohlene Reihenfolge
 1. ~~**Abnahme Level 21–150**~~ Stand 14.12.2026: Projektinhaber hat 140 Missionen gelöst (Einfach 46/46, Mittel 40/40, Schwer 51/65, Experte 3/49), keine besonderen Auffälligkeiten. Rückmeldungen zu einzelnen Leveln weiterhin willkommen.
