@@ -1,0 +1,86 @@
+# Akt V „Die Talsperre“ – Kapitelplan (Entwurf zur Freigabe, 23.12.2026)
+
+Status: **nicht freigegeben, nichts umgesetzt.** Grundlage: `docs/STORY-GESAMTBILD.md` (Akt V, Kopf 4), Abschlusstext von Akt IV,
+offene Fäden aus `docs/AUDIT-V2.62.md`.
+
+## Rahmen
+- **Ort:** die alte Talsperre am Ende des Tals. Etagen-Namen z. B. „Grundablass“, „Turbinenhalle“, „Dammkrone“; höchstens drei Etagen.
+- **Handlung:** Turm 10 braucht mehr Energie, Vell will sie aus der Talsperre holen. Dort steht ein Umspannwerk von Dr. Lorentz: Es macht
+  die Energie des Werks erstmals nutzbar. Das funktioniert, und genau das ist gefährlich. **Mira** sieht darin den Weg, mit dem Werk zu
+  leben (anschließen). **Brandt** sieht, dass jeder Anschluss einen Kopf füttert (versiegeln). Am Ende hebt sich Kopf 4 im Stausee, und
+  die beiden zerstreiten sich.
+- **Noch keine Entscheidung für den Spieler:** Entscheidung 2 bleibt am Ende von Akt VIII. Akt V stellt beide Seiten gleich stark dar.
+- **Nicht vorwegnehmen:** Warum HL-1 bis HL-6 abgeschaltet wurden, erzählt erst Akt VI (Wendung W4).
+- **Aufgenommene Fäden:** der Ausgang „Talsperre“ (L12) und eine Spur zum Verbleib von Dr. Lorentz, ohne ihn aufzulösen.
+- **Freischaltung:** nach dem Finale von Akt IV.
+
+## Neue Mechanik: Umspanner
+Eine neue Art Quelle, die **Werksquelle (W)**, sendet Werksstrom in einer eigenen vierten Farbe. Keine Senke nimmt ihn an. Er muss erst durch
+einen Umspanner und kommt dort als Cyan, Violett oder Orange wieder heraus.
+
+| Regel | Vorschlag | Begründung |
+|---|---|---|
+| Lage | festes Feld auf dem Brett, nicht verschiebbar | wie Ventil und Rohrpost |
+| Richtung | ein Eingang, ein Ausgang, fest vorgegeben, auch über Eck | gut ablesbar, Rätsel über den Weg |
+| Was hineindarf | nur Werksstrom, eine Leitung je Umspanner | eine Netzfarbe wechselt nie die Farbe; die Grundregel der Einsätze bleibt sonst erhalten |
+| Zielfarbe | steht auf dem Umspanner (A, B oder C) | mehrere Umspanner machen die Zuordnung zum Rätsel |
+| Pflicht | nur, wenn eine Senke ihn braucht; in schweren Missionen gibt es überzählige | wie die Täuschungen der Rohrpost |
+| Splitter | darf vor dem Umspanner stehen: **eine Werksquelle versorgt zwei Farben** | neue Denkaufgabe, die es bisher nicht gibt |
+| Ventil, Messpunkt | gelten für die Farbe, die an dieser Stelle fließt | Reihenfolge „vor oder nach dem Umspanner“ zählt |
+| Herkunft einer Farbe | je Farbe entweder normale Quelle oder Umspanner, nie beides | Zusammenführen ist die Mechanik von Akt VI (Sammler) |
+
+Die Farbe des Werksstroms muss sich von den drei Leitungsfarben, den Portalen und der Fehlermarkierung unterscheiden; dazu kommt immer der
+Buchstabe W. Den Farbton lege ich im Prototyp als Screenshot vor. Einsätze sind nicht betroffen.
+
+## Machbarkeit (Wegwerf-Versuch vom 23.12.2026, nicht Teil des Projekts)
+Löser und Zufallsgenerator probeweise um den Umspanner erweitert, je 50 Sekunden Suche, nur eindeutig lösbare Bretter gezählt:
+
+| Brett | gefunden | Suchaufwand Mitte / Höchstwert |
+|---|---|---|
+| 1 Etage 6 × 5, Werksquelle und normale Quelle | 2.989 | 352 / 8.763 |
+| 1 Etage 6 × 5, zwei Werksquellen | 741 | 337 / 6.483 |
+| 1 Etage 6 × 5, Splitter vor zwei Umspannern | 100 | 2.974 / 55.829 |
+| 2 Etagen 5 × 4, Werksquelle und normale Quelle | 50 | 6.953 / 217.996 |
+| 2 Etagen 5 × 4, zwei Werksquellen, eine Täuschung | 43 | 7.675 / 78.938 |
+| 3 Etagen 4 × 4, zwei Werksquellen | 2 | 119.375 (nur zwei Bretter) |
+| 2 Etagen 5 × 4, Splitter und dritte Farbe | 0 | – |
+
+**Schlussfolgerung:** Eine und zwei Etagen sind gut machbar. Drei Etagen und Splitter über zwei Etagen brauchen einen gezielteren Generator oder
+längere Suche. **Nicht untersucht:** Störfälle, Phasen und Rohrpost zusammen mit dem Umspanner. Der Versuch lief ohne die Spiellogik der App.
+
+## Kapitel (6 Kapitel, 48 Missionen + 5 Werkstatt = 53 Aufgaben)
+| Kap. | Titel | Missionen | Schwerpunkt | Werkstatt |
+|---|---|---|---|---|
+| 25 | Am Ende des Tals | 8 | Einführung: eine Werksquelle, ein Umspanner, 1–2 Etagen | Trafospule |
+| 26 | Das Umspannwerk | 8 | mehrere Umspanner, Zuordnung, Splitter davor, Täuschungen | Schaltfeld |
+| 27 | Hochwasser | 9 | Störfälle an der Staumauer, Ventile und Messpunkte vor und nach dem Umspanner | Schütztafel |
+| 28 | Probelauf | 9 | Nachwachsen: Vell schließt Turm 10 an, Phase für Phase brechen Werksquellen auf | Turbinenlager |
+| 29 | Zwei Meinungen | 8 | Aufträge abwechselnd von Mira (Werksstrom nutzen) und Brandt (ohne ihn auskommen), mit Rohrpost | Handrad |
+| 30 | Die Talsperre (Finale) | 6 | bis zu drei Etagen und drei Phasen; Kopf 4 im Stausee, Bruch zwischen Mira und Brandt | – |
+
+- **Schwierigkeit:** Kapitel 25 beginnt trotz der Regel „steigend“ bewusst bei Einfach bis Mittel, weil eine Grundregel neu ist. Ab Kapitel 27
+  Schwer, Finale Experte. In Akt IV wurde das geplante Niveau nur teilweise erreicht; ich berichte die Messwerte wieder je Kapitel.
+- **Logbuch:** 6 Einträge (L24–L29; Dr. Lorentz, HL-3, Vell), einer davon nur bei „HL-7 isoliert“.
+- **Entscheidung 1 wirkt weiter:** HL-7 liest die Messwerte der Umspanner vor; bei „isoliert“ übernimmt Brandt.
+- **XP-Vorschlag:** Kapitel 25–26 je 900, 27–28 je 1.000, 29 je 1.100, 30 je 1.800, Werkstatt 100; zusammen 52.500. Die Story allein kommt damit
+  von 99.000 auf 151.500 XP, der Dienstgrad „Kraftwerk“ (145.000 XP und Akt V) ist also ohne Einsätze erreichbar.
+- **Gesamtumfang:** Bleibt es bei 53 Aufgaben je Akt, endet die Story bei 472 statt rund 500 Aufgaben. Mein Vorschlag: dabei bleiben.
+
+## Technik
+- Spiellogik, Löser, Generatoren (`tubegen`, `faultgen`, `phasegen`), „Auto“, 3D-Ansicht, Fluss-Animation, Handbuch und Kurzerklärung
+  „Neu: Umspanner“. Die Farbe gehört künftig zum Leitungsabschnitt statt zur Quelle; das ist der größte Eingriff.
+- **Absicherung:** Alle bisherigen Bretter müssen nach dem Umbau dieselbe Lösung und dieselbe Lösungszahl haben; dazu der Vergleich von Spiel und
+  Löser auf Zufallsbrettern wie im Audit.
+- **Kennungen:** Für die Missions-IDs sind fast alle Einzelbuchstaben vergeben; ab Akt V zweistellige Kürzel. Bestehende IDs bleiben.
+- **Spielstand:** voraussichtlich keine neuen Felder.
+
+## Risiken
+- **Verständlichkeit:** 24 Kapitel lang galt „gleiche Farbe zu gleicher Farbe“. Ob der Bruch einleuchtet, kann nur dein Spieltest zeigen.
+- **Generator:** siehe Machbarkeit. Reicht es nicht, bleiben Splitter mit Umspanner auf einer Etage, und das Finale nutzt überwiegend zwei Etagen.
+- **Lesbarkeit:** vierte Leitungsfarbe plus ein neues Feldsymbol, besonders in der 3D-Ansicht.
+
+## Offene Entscheidungen
+1. Passen die Regeln des Umspanners, vor allem „nur Werksstrom“ und „Splitter davor erlaubt“?
+2. Passt die Handlung: gleich starke Seiten, Bruch am Ende, aber noch keine Entscheidung für dich?
+3. Passen Umfang (53 Aufgaben), Schwierigkeit und XP?
+4. Zuerst ein Prototyp mit 5 Übungen über `index.html?umspanner` (ohne Spielstand), dann die Kapitel?
