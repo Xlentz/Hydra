@@ -932,7 +932,7 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
           if (f && f.kind === "trafo") {
             const t = f.data;
             if (!cur.raw) return fail("Der Umspanner nimmt nur Werksstrom (W).");
-            if (t.in !== entry) return fail("Umspanner: Strom muss durch den Eingang hinein.");
+            if (t.in !== entry) return fail("Hier ist nicht der Eingang des Umspanners.");
             if (seen.has(i)) return fail("Kreislauf erkannt.");
             seen.add(i);
             if (!claim(i)) return fail("Der Umspanner ist schon belegt.");
@@ -1411,7 +1411,7 @@ root.HydraPhaseProto = Object.freeze({"missions":[{"id":"N1","title":"Erster Tri
 </script>
 <script>
 // GENERIERT durch tools/build.cjs – nicht von Hand bearbeiten.
-(function(root){root.HydraBuild=Object.freeze({"version":"2.67.0","build":"91fc635cce"});})(typeof window !== "undefined" ? window : globalThis);
+(function(root){root.HydraBuild=Object.freeze({"version":"2.67.0","build":"fa71d7bde6"});})(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
 (function(){

@@ -326,7 +326,7 @@
           if (f && f.kind === "trafo") {
             const t = f.data;
             if (!cur.raw) return fail("Der Umspanner nimmt nur Werksstrom (W).");
-            if (t.in !== entry) return fail("Umspanner: Strom muss durch den Eingang hinein.");
+            if (t.in !== entry) return fail("Hier ist nicht der Eingang des Umspanners.");
             if (seen.has(i)) return fail("Kreislauf erkannt.");
             seen.add(i);
             if (!claim(i)) return fail("Der Umspanner ist schon belegt.");
