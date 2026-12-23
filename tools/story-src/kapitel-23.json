@@ -67,7 +67,7 @@
    "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
    "hints": [
     "Cyan läuft unten nach Osten in die Ecke und steigt am Rand auf. Dort teilt ein Splitter: Ein Ast geht nach Westen in die untere Senke, der andere weiter hinauf und dann in die obere.",
-    "Für Violett rückt der Cyan-Splitter in die untere Reihe, ein Feld hinter die Quelle; Violett teilt sich gleich unter seinem ersten Bogen. Für Orange kommt Cyan zurück in seine erste Lage. Orange macht einen Bogen untenherum zum linken Rand."
+    "Für Violett rückt der Cyan-Splitter in die untere Reihe, direkt hinter die Quelle; Violett teilt sich gleich unter seinem ersten Bogen. Für Orange kommt Cyan zurück in seine erste Lage. Orange macht einen Bogen untenherum zum linken Rand."
    ]
   },
   {
@@ -117,7 +117,7 @@
   },
   {
    "id": "I3",
-   "title": "Baustrom",
+   "title": "Freigelegt",
    "spec": {
     "cols": 6,
     "rows": 6,
@@ -395,7 +395,7 @@
     "text": "Heute kommen die schweren Kräne. Leg Cyan sauber durch die Grube – und lass gedanklich Platz für alles, was der Lärm aufweckt."
    },
    "growText": [
-    "Violett bricht mitten in der Grube auf und will zu zwei Senken am linken Rand. Cyan muss ihm eine Gerade abtreten.",
+    "Violett bricht mitten in der Grube auf und will zu zwei Senken auf der linken Seite. Cyan muss ihm eine Gerade abtreten.",
     "Orange liegt unter Cyan und muss nach oben. Der Nachschub bringt dafür eine Kreuzung mit."
    ],
    "after": {
@@ -461,7 +461,7 @@
    },
    "growText": [
     "Violett kommt aus der Baugrube und will hinunter in die Tiefgarage. Es braucht Bögen. Cyan hat links eine Schleife zu viel.",
-    "Orange steht direkt neben der Rohrpost, aber Violett versperrt den Weg mit seinem Schacht. Rück ihn zur Seite."
+    "Orange steht schräg über der Rohrpost, aber Violett versperrt den Weg mit seinem Schacht. Rück ihn zur Seite."
    ],
    "after": {
     "from": "Mira Okafor",

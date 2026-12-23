@@ -493,7 +493,7 @@
    "description": "Verbinde jede Quelle mit ihrer Senke. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
    "hints": [
     "Cyan geht durch den Schacht ins Fundament, steigt auf und schlängelt sich über Bögen nach Westen in seine Senke.",
-    "Für Violett streckst du Cyan in seiner Reihe; Violett geht in den Hohlraum hinunter und schlängelt sich dort zur Senke. Für Orange wird auch Violett gerader und läuft oben und links außen. Orange geht in der Baugrube nach unten links, dann im Fundament ein Feld nach Osten und im Hohlraum an der unteren Reihe entlang zum rechten Rand.",
+    "Für Violett streckst du Cyan in seiner Reihe; Violett geht in den Hohlraum hinunter und schlängelt sich dort zur Senke. Für Orange wird auch Violett gerader: Es läuft oben ein Feld weiter und fällt dann gerade hinunter. Orange geht in der Baugrube nach unten links, dann im Fundament ein Feld nach Osten und im Hohlraum an der unteren Reihe entlang zum rechten Rand.",
     "Orange am Ende: ein Feld nach Osten, zwei Felder nach Süden, ein Feld nach Westen, durch den Schacht eine Etage hinab, ein Feld nach Osten, durch den Schacht eine Etage hinab, zwei Felder nach Osten, zwei Felder nach Norden in die Senke."
    ],
    "cols": 4,

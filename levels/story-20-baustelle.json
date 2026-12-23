@@ -565,7 +565,7 @@
    "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
    "hints": [
     "Cyan: ein Bogen unter der Quelle, dann nach Osten durch die Kreuzung in die Senke.",
-    "Violett kommt vom Gerüst und muss quer über Cyans Weg. Schick Cyan per Schacht hinauf aufs Gerüst, dort durch die Kreuzung nach Osten und per Schacht wieder hinunter; unten erreicht es die Senke von Süden über zwei Bögen.",
+    "Violett kommt vom Gerüst und muss quer über Cyans Weg. Schick Cyan per Schacht hinauf aufs Gerüst, dort durch die Kreuzung nach Osten und per Schacht wieder hinunter; unten führen zwei Bögen ein Feld nach oben und in die Senke.",
     "Violett am Ende: vier Felder nach Süden, durch den Schacht eine Etage hinab, ein Feld nach Osten, ein Feld nach Norden in die Senke."
    ],
    "variants": {
@@ -818,7 +818,7 @@
      },
      "minChanges": 5,
      "rebuild": 3,
-     "text": "Unten ist Orange aufgebrochen und will nach oben durch beide Netze. Die Welle von Violett muss gerade werden, dann passt eine zweite Kreuzung."
+     "text": "Unten ist Orange aufgebrochen und will nach oben, quer durch Violett. Dessen Welle muss gerade werden, dann passt eine zweite Kreuzung."
     }
    ]
   },

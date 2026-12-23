@@ -30,7 +30,7 @@
    "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
    "hints": [
     "Cyan läuft unten nach Osten in die Ecke und steigt am Rand auf. Dort teilt ein Splitter: Ein Ast geht nach Westen in die untere Senke, der andere weiter hinauf und dann in die obere.",
-    "Für Violett rückt der Cyan-Splitter in die untere Reihe, ein Feld hinter die Quelle; Violett teilt sich gleich unter seinem ersten Bogen. Für Orange kommt Cyan zurück in seine erste Lage. Orange macht einen Bogen untenherum zum linken Rand.",
+    "Für Violett rückt der Cyan-Splitter in die untere Reihe, direkt hinter die Quelle; Violett teilt sich gleich unter seinem ersten Bogen. Für Orange kommt Cyan zurück in seine erste Lage. Orange macht einen Bogen untenherum zum linken Rand.",
     "Orange am Ende: ein Feld nach Osten, zwei Felder nach Süden, zwei Felder nach Westen, ein Feld nach Norden in die Senke."
    ],
    "cols": 6,
@@ -368,7 +368,7 @@
   },
   {
    "id": "I3",
-   "title": "Baustrom",
+   "title": "Freigelegt",
    "floors": [
     "Baugrube"
    ],
@@ -1211,7 +1211,7 @@
      },
      "minChanges": 10,
      "rebuild": 3,
-     "text": "Violett bricht mitten in der Grube auf und will zu zwei Senken am linken Rand. Cyan muss ihm eine Gerade abtreten."
+     "text": "Violett bricht mitten in der Grube auf und will zu zwei Senken auf der linken Seite. Cyan muss ihm eine Gerade abtreten."
     },
     {
      "ids": [
@@ -1384,7 +1384,7 @@
      },
      "minChanges": 7,
      "rebuild": 3,
-     "text": "Orange steht direkt neben der Rohrpost, aber Violett versperrt den Weg mit seinem Schacht. Rück ihn zur Seite."
+     "text": "Orange steht schräg über der Rohrpost, aber Violett versperrt den Weg mit seinem Schacht. Rück ihn zur Seite."
     }
    ]
   },

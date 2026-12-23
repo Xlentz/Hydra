@@ -366,7 +366,7 @@
     "text": "Violett teilt sich, Cyan reist mit der Rohrpost. Der übliche Amtsweg: einmal durchs ganze Haus, um nebenan anzukommen."
    },
    "growText": [
-    "Orange beansprucht die Rohrpost. Cyan steht direkt neben seiner Senke und muss trotzdem einen anderen Weg finden."
+    "Orange beansprucht die Rohrpost. Cyan steht schräg unter seiner Senke und muss trotzdem einen anderen Weg finden."
    ],
    "after": {
     "from": "Mira Okafor",

@@ -30,7 +30,7 @@
    "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wachsen zwei neue Quellen auf einmal nach; baue dann mit wenigen Eingriffen um.",
    "hints": [
     "Cyan besteht nur aus Bögen: hinauf und nach Westen, dann in Wellen nach Süden – erst nach links, dann zurück nach rechts und zuletzt von Osten in die Senke.",
-    "Nach dem Nachwachsen gibt es genug Geraden. Lass Cyan nach der oberen Kehre gerade nach Süden laufen, dann werden vier Bögen frei: je zwei für Violett und Orange.",
+    "Nach dem Nachwachsen gibt es genug Geraden. Lass Cyan nach der oberen Kehre gerade nach Süden laufen, dann werden vier Bögen frei. Violett braucht einen davon, Orange zwei.",
     "Violett am Ende: vier Felder nach Norden, ein Feld nach Osten in die Senke. Orange am Ende: ein Feld nach Osten, drei Felder nach Norden, ein Feld nach Osten in die Senke."
    ],
    "cols": 6,
