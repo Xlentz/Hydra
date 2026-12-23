@@ -115,7 +115,10 @@ with sync_playwright() as p:
     # Rückgängig und Neustart werden gleich gespeichert, Texte beim Störfall
     def t8():
         m = D['first']; pg = app(save()); mission(pg, m); free = pg.eval_on_selector_all('#board [data-cell]', "e=>e.filter(b=>b.getAttribute('aria-label').startsWith('Freies')).map(b=>b.dataset.cell).slice(0,2)")
-        for c in free: J(pg, f'[data-cell="{c}"]'); pg.wait_for_timeout(30)
+        for c in free: J(pg, f'[data-cell="{c}"]')
+        # Gesetzte Teile speichert die App über setTimeout(0): darauf warten statt fest 30 ms (V2.68.0, WebKit-Lauf auf GitHub war langsamer)
+        try: pg.wait_for_function("([k,id])=>(((JSON.parse(localStorage.getItem(k)||'{}').story||{}).boards||{})[id]||[]).length===2", arg=[KEY, m['id']], timeout=3000)
+        except Exception: pass  # dann meldet die Prüfung unten den Stand
         n0 = len(get(pg)['story']['boards'][m['id']]); J(pg, '#undoBtn'); n1 = len(get(pg)['story']['boards'][m['id']]); J(pg, '#resetBtn'); J(pg, '#confirmYes')
         check('Rückgängig und Neustart sind sofort gespeichert', (n0, n1) == (2, 1) and 'boards' not in get(pg)['story'], (n0, n1, get(pg)['story'].get('boards')))
     run(t8)

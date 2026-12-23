@@ -18,3 +18,8 @@ TA5 7.607, TA6 6.480, TA7 12.855, TA8 41.294 (Mittel, Grenze zu Schwer rund 45.0
 
 - Hinweise beider Stufen gegen die Lagepläne der Lösungen gelesen; der dritte Hinweis wird aus dem Lösungsweg erzeugt.
 - Screenshots angesehen: Story-Karte mit Akt V, Kurzerklärung, alle neun Aufgaben mit Lösung, drei Missionen in 3D.
+- **WebKit-Lauf auf GitHub für `6384fc1` rot**, eine Prüfung in `e2e_robust.py` („Rückgängig und Neustart sind sofort gespeichert“, `(1, 1, None)`).
+  Ursache im Test: Gesetzte Teile speichert die App über `setTimeout(0)`, der Test wartete fest 30 ms und las zu früh. Mit verspätetem zweitem
+  Timer in Chromium nachgestellt (gleicher Wert). Der Test wartet jetzt auf den gespeicherten Stand; ohne Speichern beim Rückgängig schlägt er
+  weiterhin an. Die App ist unverändert. Beim Schließen oder Wechsel in den Hintergrund speichert sie ohnehin sofort. Der nächste
+  WebKit-Lauf (`76ecbba`, gleicher App-Stand, alter Test) war grün.
