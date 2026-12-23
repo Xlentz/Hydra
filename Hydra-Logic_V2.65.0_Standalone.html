@@ -582,6 +582,12 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
 .map-label{position:absolute;top:100%;margin-top:-6px;white-space:nowrap;font:700 10px/1.2 ui-monospace,"SFMono-Regular",Menlo,monospace;letter-spacing:.08em;color:#f4f8ff;text-shadow:0 0 3px #020817,0 0 6px #020817,0 1px 2px #020817}
 .map-spot.open .map-label{color:#e3d4ff}
 @keyframes mapPulse{50%{box-shadow:0 0 0 8px rgba(178,138,255,.15),0 0 22px #b28aff}}
+/* V2.65.0 (Audit Etappe 3): 371–389 px breite iPhones (375 px): Schriftzug, Ziele und Etagen-Namen passten nicht ganz */
+.ly-tabs.four .ly-txt b{letter-spacing:.02em}
+.ly-tabs:not(.many):not(.four) .ly-txt b{font-size:12px;letter-spacing:.03em;white-space:nowrap}
+@media(max-width:370px){.ly-tabs.four .ly-txt b{font-size:10px;letter-spacing:0}.ly-tabs.many:not(.four) .ly-txt b{font-size:10px;letter-spacing:0}.ly-tabs:not(.many) .ly-tab{gap:7px;padding:5px 7px}}
+.story-teach p+.story-reward{margin-top:8px}
+@media(min-width:371px) and (max-width:389px){.hs .brandname{font-size:16.5px;letter-spacing:.06em}.hs-brand .gs-kicker{font-size:10px;letter-spacing:.04em}.hs .topbrand{gap:9px}.gs-bar .gs-chips{gap:4px}.gs-bar .gs-chip{padding:0 5px}.ly-tabs.four .ly-txt b{font-size:10.5px;letter-spacing:0}}
 
 </style>
 </head>
@@ -1364,7 +1370,7 @@ root.HydraPhaseProto = Object.freeze({"missions":[{"id":"N1","title":"Erster Tri
 </script>
 <script>
 // GENERIERT durch tools/build.cjs – nicht von Hand bearbeiten.
-(function(root){root.HydraBuild=Object.freeze({"version":"2.65.0","build":"4a7a07ad56"});})(typeof window !== "undefined" ? window : globalThis);
+(function(root){root.HydraBuild=Object.freeze({"version":"2.65.0","build":"58e1501b29"});})(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
 (function(){

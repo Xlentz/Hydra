@@ -557,7 +557,16 @@ with sync_playwright() as p:
     p4.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{},story:{done:Object.fromEntries(HydraStory.filter(c=>c.chapter<7).flatMap(c=>c.missions.map(m=>[m.id,1]))),choices:{hl7:'restart'},hint:{radio:1,layers:1}}}))")
     p4.goto(URL+'?story');p4.click('.story-next');p4.wait_for_selector('.story-teach');p4.wait_for_timeout(400)
     gap=p4.evaluate("document.querySelector('#modalActions').getBoundingClientRect().top-document.querySelector('.story-teach').getBoundingClientRect().bottom")
-    check('Dialog: Abstand zwischen Erklärkasten und Knopf',gap>=8,gap);ctx4.close()
+    check('Dialog: Abstand zwischen Erklärkasten und Knopf',gap>=8,gap)
+    p4.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:242000,levels:{},settings:{unlockAll:true},story:{done:Object.fromEntries(HydraStory.flatMap(c=>c.missions.map(m=>[m.id,1]))),choices:{hl7:'restart'},hint:{radio:1,layers:1}}}))")
+    bad=[]
+    for w in (390,375,360):
+        p4.set_viewport_size({'width':w,'height':812});p4.goto(URL);p4.wait_for_selector('.home-screen')
+        bad+=p4.evaluate("w=>{const g=document.createRange();g.selectNodeContents(document.querySelector('.brandname'));const a=g.getBoundingClientRect().right,b=document.querySelector('.topbrand button').getBoundingClientRect().left;return a>b-2?[w+' Schriftzug '+a+'/'+b]:[]}",w)
+        p4.goto(URL+'?story');p4.wait_for_selector('.story-chapter')
+        bad+=p4.evaluate('''w=>{const out=[];HydraStory.forEach((c,ci)=>c.missions.forEach((m,mi)=>{const q='[data-story="'+ci+':'+mi+'"]';if(!document.querySelector(q))document.querySelector('.story-act[data-act="'+(c.act||1)+'"]').click();document.querySelector(q).click();for(let i=0;i<3;i++)document.querySelector('#modalBackdrop.show [data-modal-close]')?.click();
+          const z=document.querySelector('.gs-chips');if(z.scrollWidth>z.clientWidth)out.push(w+' '+m.id+' Ziele');for(const t of document.querySelectorAll('.ly-tab')){const g=document.createRange();g.selectNodeContents(t.querySelector('.ly-txt b'));const x=g.getBoundingClientRect(),y=t.getBoundingClientRect();if(x.left<y.left+2||x.right>y.right-2)out.push(w+' '+m.id+' '+t.textContent)}document.querySelector('#exitGame').click()}));return out}''',w)
+    check('Schriftzug, Ziele und Etagen-Namen passen bei 390, 375 und 360 px (alle Story-Aufgaben)',not bad,bad[:8]);ctx4.close()
     check('Keine Konsolenfehler',not errs,errs)
     b.close()
 print('FEHLER:',fails) if fails else print('ALLE E2E-CHECKS BESTANDEN')

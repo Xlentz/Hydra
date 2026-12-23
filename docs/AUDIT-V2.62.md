@@ -94,3 +94,50 @@ Kreuzung sind im Limit-Test nicht enthalten, weil die Prüfbretter sie nicht ver
 
 Gleiche Titel gibt es noch dreimal zwischen Einsätzen und Story („Getrennte Netze“, „Gegenläufig“, „Kaskade“). Das stört nicht, weil
 beide Bereiche getrennt sind; unverändert gelassen.
+
+## Etappe 3: Handlung, Schwierigkeit und Darstellung (V2.65.0)
+
+### Funde
+| Nr. | Stufe | Fund | Korrektur |
+|---|---|---|---|
+| H1 | 3 Mittel | Lange Titel und Kopfzeilen im Spielbildschirm mit „…“ abgeschnitten, z. B. „Die große Umleitung“ bei 390 px | Schrift wird passend verkleinert (`fitHead`) |
+| H2 | 3 Mittel | Dr. Thea Lorentz in fünf Texten (A1, P6, W2, R16, R18) als Mann bezeichnet, in U7 als Frau | überall „sie“ |
+| H3 | 3 Mittel | 375 px Breite: Schriftzug „HYDRALOGIC“ lief unter den Knopf, Ziele in „Der Riss“ angeschnitten, „SEKTOR NULL“ ragte über die Etagen-Taste | Abstände und Schrift für 371–389 px angepasst |
+| H4 | 4 Gering | Kapitel 11 (Einleitung, V1): „Seit Vells Geräte schweigen“ widersprach D9, dort verstummt die Tiefe | Texte korrigiert |
+| H5 | 4 Gering | B5: Cyan „steigt“ von oben bis ins Erdgeschoss; Q9: falscher Bezug „es“ | Texte korrigiert |
+| H6 | 4 Gering | Fußzeile des Startbildschirms zeigte fest „V2.63.0“ | zeigt die Version des Builds |
+| H7 | 4 Gering | Erklärkasten und Balken der Funkreserve stießen im Dialog an den Knopf | Abstand ergänzt |
+| H8 | 4 Gering | „Auto“ und „Aufgabe anzeigen“ nur 40 px hoch tippbar | Tippfläche 46 px |
+| H9 | 4 Gering | „SCHALTERHALLE“ u. a. reichten bis an den Rand der Etagen-Taste | Schrift angepasst |
+
+### Geprüft
+| Prüfung | Umfang | Ergebnis |
+|---|---|---|
+| C2 Handlung | alle Texte von Akt I–IV am Stück gelesen | Funde H2, H4, H5; Fragen unten |
+| C2 HL-7 | per Programm: spricht nie, wenn isoliert; Basistexte ab Kapitel 7 nennen HL-7 nicht | kein Fehler |
+| D1 Bildschirmgrößen | 256 Einsätze und 207 Story-Aufgaben (jede Etage, 3D) in 375 × 667, 390 × 664, 390 × 844, 430 × 932 | kein Scrollen im Spiel; Felder siehe unten |
+| D2 Notch und Home-Leiste | nachgestellt für 375 × 812 und 390 × 844, dazu alle Dialoge | nichts verdeckt |
+| D3 Etagen-Namen, Ziele, Schriftzug | alle Story-Aufgaben bei 360, 375, 390, 430 px | Funde H3, H9, danach alles passend |
+| D4 Kontrast | Texte auf zehn Bildschirmen, gemessen am Bild | mehrere graue Kleintexte unter 4,5 : 1, siehe Fragen |
+| D5 Screenshots | Bildschirme und Dialoge bei 390 und 375 px angesehen | Funde H3, H6, H7 |
+| E6 Tempo | Prozessor sechsfach gebremst (Median) | Start 0,37 s, Tippen 34 ms, „Fluss testen“ 42 ms, Missionsliste 143 ms |
+
+Feldgröße: ab 390 × 844 mindestens 44 px, außer Level 19 und 20 (9 Spalten, 39 px). Bei 375 px Breite haben die 8-spaltigen Bretter
+knapp 42 px, bei niedrigen Fenstern (375 × 667, Safari mit Leisten) schrumpfen sie auf 33–41 px, damit nichts scrollt.
+
+### Schwierigkeit
+- **Einsätze** (Kennzahl, Median je Zehnerblock): Einfach 2,0 → 3,0, Mittel 5,1–6,4, Schwer 6,6 → 7,2, Experte 8,2 → 8,6. Innerhalb von
+  Mittel fällt sie gegen Ende leicht ab. Einziger deutlicher Ausreißer nach oben: Einfach 33 „Zwei Teilungen, drei Farben“ (5,6 statt etwa 3,6).
+- **Story** (Suchaufwand des Lösers): Akt I steigt bis Experte, Akt II beginnt wieder bei Einfach und endet mit Experte, Akt III bleibt meist
+  Einfach bis Schwer, Akt IV steigt von Mittel bis Experte. Kapitel 15 springt von Einfach (Mission 6, 7) auf Experte (Mission 8).
+  Bei Störfällen misst der Wert das Neulösen, nicht das Reparieren.
+
+### Fragen an den Projektinhaber
+1. **Zählung der Köpfe:** „zwei Köpfe unten“ (J9) und „brachen unten zwei Köpfe auf“ (Kapitel 22) passen nicht zum Ende von Akt IV, wo erst
+   der dritte Kopf erscheint. Vorschlag: dort von zwei Quellen sprechen.
+2. **„Chef“** als Anrede (I2, O2, O5) kommt sonst nirgends vor, und Mira ist selbst Schichtleitung. Vorschlag: streichen.
+3. **I5** „Er hat Lorentz’ Notizen also doch nicht gelesen“ widerspricht E5 und L17, wo Vell die Warnungen kennt. Vorschlag: umformulieren.
+4. **Graue Kleintexte aufhellen** (Dienstgrade, Logbuch, Fußzeilen)? Vorschlag: ja, auf mindestens 4,5 : 1.
+5. **Offene Aufgabenbeschreibung (ⓘ):** Das Spiel scrollt dann, z. B. Level 250 um 121 px (390 × 844) und 161 px (375 × 812). Das Brett zu verkleinern ergäbe 26-px-Felder. Vorschlag: als
+   Fenster über dem Brett zeigen.
+6. **Einfach 33** eine Stufe höher einordnen oder so lassen? Vorschlag: so lassen, die Reihenfolge veröffentlichter Level bleibt stabil.
