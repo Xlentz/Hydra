@@ -11,7 +11,7 @@ def check(name, cond, info=''):
     if not cond:
         print('FAIL ' + name + (' | ' + str(info) if info != '' else '')); fails.append(name)
 with sync_playwright() as p:
-    b = p.chromium.launch()
+    b = getattr(p,os.environ.get('BROWSER','chromium')).launch()
     ctx = b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=1, is_mobile=True, has_touch=True)
     ctx.add_init_script('window.HYDRA_NO_INTRO=true')
     pg = ctx.new_page()

@@ -36,7 +36,7 @@ class Site(http.server.SimpleHTTPRequestHandler):
 stop = threading.Event()
 
 with sync_playwright() as p:
-    b = p.chromium.launch(); errs = []
+    b = getattr(p,os.environ.get('BROWSER','chromium')).launch(); errs = []
     def save(story=None, **o):
         return {'version': 2, 'xp': 0, 'levels': {}, 'settings': {'reducedMotion': False, 'sound': False, 'autoConnect': True, 'unlockAll': True},
                 'story': {'done': {}, 'hint': {'layers': 1, 'radio': 1}, 'choices': {'hl7': 'restart'}, **(story or {})}, **o}

@@ -307,6 +307,7 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 .modal-card h3{font-family:var(--font-display);font-size:22px;font-weight:700;color:#f4f8ff}
 .modal-card p{font-size:14px;color:#c9d8ea}
 .modal-actions{gap:10px}
+#modalExtra:not(:empty){margin-bottom:14px} /* V2.65.0: Kästen und Balken stießen an den Knopf */
 .modal-actions .action-btn{min-height:48px;border-radius:14px;border:1px solid #2a4260;background:#0d1d31;color:#dbe7f5;font-family:var(--font-display);font-size:15px;font-weight:600;box-shadow:none}
 .modal-actions .action-btn.primary{border-color:#5ff0ff;background:linear-gradient(180deg,#17b7d6,#0d7d9c);color:#031019;font-weight:700;box-shadow:0 0 18px rgba(25,229,255,.28)}
 .ps .ps-head .back-btn{width:44px;height:44px;border-radius:12px;border:1px solid #2a4260;background:#0d1d31;font-size:inherit;box-shadow:none}
@@ -319,6 +320,7 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 .gs-bar .gs-chips{flex:1;min-width:0;flex-wrap:nowrap;overflow:hidden;gap:6px}
 .gs-bar .gs-chip{flex:none;white-space:nowrap;padding:0 8px;min-height:36px}
 .gs-bar .gs-pill{flex:none;min-height:40px}
+.gs-bar .gs-pill{position:relative}.gs-bar .gs-pill::before{content:"";position:absolute;inset:-3px 0} /* V2.65.0: Tippfläche ≥ 44 px */
 .gs-bar .gs-info{width:44px;padding:0;justify-content:center}
 .gs-bar .gs-info svg{width:18px;height:18px}
 .gs-bar .gs-desc{border:1px solid #1f3654;background:#0b1829;border-radius:12px;padding:10px 12px}

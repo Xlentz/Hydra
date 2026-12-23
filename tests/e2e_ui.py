@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.64.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.65.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -9,7 +9,7 @@ def check(name,cond,info=''):
     print(('PASS ' if cond else 'FAIL ')+name+(' | '+str(info) if info!='' else ''))
     if not cond:fails.append(name)
 with sync_playwright() as p:
-    b=p.chromium.launch();ctx=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,is_mobile=True,has_touch=True,accept_downloads=True);ctx.add_init_script('window.HYDRA_NO_INTRO=true');pg=ctx.new_page()
+    b=getattr(p,os.environ.get('BROWSER','chromium')).launch();ctx=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,is_mobile=True,has_touch=True,accept_downloads=True);ctx.add_init_script('window.HYDRA_NO_INTRO=true');pg=ctx.new_page()
     pg.on('pageerror',lambda e:errs.append(str(e)[:200]));pg.on('console',lambda m:errs.append(m.text[:200]) if m.type=='error' else None)
     pg.goto(URL);pg.wait_for_selector('.home-screen')
     pg.evaluate("document.querySelector('[data-nav=levels]').click()");pg.wait_for_selector('.level-list')
@@ -543,6 +543,21 @@ with sync_playwright() as p:
     pg.goto(URL);pg.wait_for_selector('.home-screen');pg.click('[data-nav=settings]');pg.wait_for_selector('#storyResetSettings')
     check('Einstellungen: Story separat zurücksetzbar',pg.is_visible('#storyResetSettings') and 'Einsätze' in pg.inner_text('#resetAll'))
     pg.goto(URL);pg.wait_for_selector('.home-screen')
+    # V2.65.0: Fußzeile nennt die echte Version, Titel werden nicht mit „…“ abgeschnitten, Kästen im Dialog stoßen nicht an den Knopf
+    check('Startbildschirm: Fußzeile zeigt die aktuelle Version',pg.evaluate("document.querySelector('.home-foot').textContent.includes('V'+HydraBuild.version)"),pg.evaluate("document.querySelector('.home-foot').textContent"))
+    ctx4=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True);ctx4.add_init_script('window.HYDRA_NO_INTRO=true');p4=ctx4.new_page();p4.goto(URL)
+    p4.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:123456,levels:{},settings:{unlockAll:true}}))")
+    cut=[]
+    for w in (390,375):
+        p4.set_viewport_size({'width':w,'height':844})
+        for n in (9,14,18,20,126,226,231):
+            p4.goto(URL+f'?level={n}');p4.wait_for_selector('.game-screen')
+            cut+=p4.evaluate("([w,n])=>[...document.querySelectorAll('.gs-title h2,.gs-title .gs-kicker')].filter(e=>e.scrollWidth>e.clientWidth).map(e=>w+'/'+n+' '+e.textContent)",[w,n])
+    check('Kopfzeile: lange Titel vollständig bei 390 und 375 px',not cut,cut)
+    p4.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{},story:{done:Object.fromEntries(HydraStory.filter(c=>c.chapter<7).flatMap(c=>c.missions.map(m=>[m.id,1]))),choices:{hl7:'restart'},hint:{radio:1,layers:1}}}))")
+    p4.goto(URL+'?story');p4.click('.story-next');p4.wait_for_selector('.story-teach');p4.wait_for_timeout(400)
+    gap=p4.evaluate("document.querySelector('#modalActions').getBoundingClientRect().top-document.querySelector('.story-teach').getBoundingClientRect().bottom")
+    check('Dialog: Abstand zwischen Erklärkasten und Knopf',gap>=8,gap);ctx4.close()
     check('Keine Konsolenfehler',not errs,errs)
     b.close()
 print('FEHLER:',fails) if fails else print('ALLE E2E-CHECKS BESTANDEN')

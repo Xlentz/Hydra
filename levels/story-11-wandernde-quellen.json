@@ -4,7 +4,7 @@
  "actTitle": "Tiefenalarm",
  "actPlan": 6,
  "title": "Wandernde Quellen",
- "intro": "Seit Vells Geräte schweigen, wandern die Quellen in Keller 2. Eine Quelle steht plötzlich ein Stück weiter, ihr altes Netz endet ins Leere. Schließ sie an ihrem neuen Ort an – mit so wenigen Eingriffen wie möglich.",
+ "intro": "Seit die Tiefe schweigt, wandern die Quellen in Keller 2. Eine Quelle steht plötzlich ein Stück weiter, ihr altes Netz endet ins Leere. Schließ sie an ihrem neuen Ort an – mit so wenigen Eingriffen wie möglich.",
  "missions": [
   {
    "id": "V1",
@@ -14,7 +14,7 @@
    ],
    "before": {
     "from": "Mira Okafor",
-    "text": "Keller 2. Seit die Geräte still sind, passiert etwas Seltsames: Die Quellen wandern. Heute Nacht ist eine ein Stück zur Seite gerückt. Der gestrichelte Rahmen zeigt, wo sie vorher stand."
+    "text": "Keller 2. Seit es in der Tiefe still ist, passiert etwas Seltsames: Die Quellen wandern. Heute Nacht ist eine ein Stück zur Seite gerückt. Der gestrichelte Rahmen zeigt, wo sie vorher stand."
    },
    "after": {
     "from": "Werkmeister Brandt",

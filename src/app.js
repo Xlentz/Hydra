@@ -120,7 +120,10 @@ function fitBoard(){const b=$("#board");if(!b||view!=="game")return;b.style.maxW
  const over=bottom-window.innerHeight+Math.max(0,fbMax-fbNow);if(over<=0)return;
  const cols=Number(getComputedStyle(b).getPropertyValue("--cols"))||1,rows=Math.ceil(b.querySelectorAll("[data-cell]").length/cols)||1;
  const w=b.getBoundingClientRect().width,nw=Math.max(w*.6,w-(over+2)*cols/rows);b.style.maxWidth=Math.floor(nw)+"px";b.style.marginInline="auto";}
-window.addEventListener("resize",()=>{clearTimeout(fitBoard.t);fitBoard.t=setTimeout(fitBoard,80)});
+// V2.65.0: Titel und Kopfzeile so weit verkleinern, dass nichts mit „…“ abgeschnitten wird (vorher 66 von 463 Titeln bei 390 px).
+function fitHead(){for(const [q,min] of [[".gs-title .gs-kicker",9.5],[".gs-title h2",12]]){const e=$(q);if(!e)continue;e.style.fontSize="";e.style.letterSpacing="";
+ let f=parseFloat(getComputedStyle(e).fontSize);const over=()=>e.scrollWidth>e.clientWidth;if(over())e.style.letterSpacing="0";while(over()&&f>min){f-=.5;e.style.fontSize=f+"px"}}}
+window.addEventListener("resize",()=>{clearTimeout(fitBoard.t);fitBoard.t=setTimeout(()=>{fitHead();fitBoard()},80)});
 function render(){
  document.body.dataset.view=view;
  const root=$("#app");
@@ -135,7 +138,7 @@ function render(){
  else if(view==="tubes")root.innerHTML=tubeListHTML();
  else if(view==="phases")root.innerHTML=phaseListHTML();
  bindCommon();
- if(view==="game"){bindGame();fitBoard();}
+ fitHead();if(view==="game"){bindGame();fitBoard();}
  if(view==="settings")bindSettings();
  if(view==="story")bindStory();
  if(view==="fault")bindFault();
@@ -215,7 +218,7 @@ function homeHTML(){
  </div>
  ${saveData.xp>0?rankCardHTML(rk,"hs-rank","button"):""}
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.63.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V${(window.HydraBuild||{version:"dev"}).version}</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
