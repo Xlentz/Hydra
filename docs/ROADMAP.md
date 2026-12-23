@@ -1,4 +1,4 @@
-# Roadmap und offene Punkte (Stand V2.68.0)
+# Roadmap und offene Punkte (Stand V2.69.0)
 
 - **Gesamt-Audit:** Plan `docs/AUDIT-PLAN.md` (freigegeben am 23.12.2026), Ergebnisse und Abschlussbericht `docs/AUDIT-V2.62.md`. Etappe 1
   V2.63.0, Etappe 2 V2.64.0 (veröffentlicht am 23.12.2026), Etappe 3 V2.65.0, Etappe 4 V2.66.0. Die sechs Fragen aus Etappe 3 sind wie
