@@ -1398,7 +1398,7 @@ root.HydraPhaseProto = Object.freeze({"missions":[{"id":"N1","title":"Erster Tri
 </script>
 <script>
 // GENERIERT durch tools/build.cjs – nicht von Hand bearbeiten.
-(function(root){root.HydraBuild=Object.freeze({"version":"2.63.0","build":"3ecdcef79b"});})(typeof window !== "undefined" ? window : globalThis);
+(function(root){root.HydraBuild=Object.freeze({"version":"2.63.0","build":"617567ad9c"});})(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
 (function(){
@@ -2363,13 +2363,15 @@ function refreshFlowState(){
  else{$("#flowState").textContent=lastResult?"● FLUSS UNTERBROCHEN":"● BEREIT";$("#flowState").classList.remove("success");}
 }
 function setFeedback(a,b){const el=$("#gameFeedback");if(el)el.innerHTML=`<b>${esc(a)}</b> ${esc(b)}`}
-function showHint(){const shownAt=Date.now(),hints=currentLevel.hints||[];hintIndex=Math.min(hintIndex,hints.length-1);hintsUsed=1;const hc=$("#hintCount");if(hc)hc.textContent=hintCountLabel();
+// V2.63.0: lastBuy – ein Doppeltipp direkt nach einem Kauf kauft keinen zweiten Hinweis
+let lastBuy=0;
+function showHint(){const hints=currentLevel.hints||[];hintIndex=Math.min(hintIndex,hints.length-1);hintsUsed=1;const hc=$("#hintCount");if(hc)hc.textContent=hintCountLabel();
  const st=currentLevel.story,sv=st?storyLoad():null,paid=st?Math.max(1,(sv.hints||{})[st.id]||1):hints.length,ri=st?radioInfo(sv):null,more=hintIndex<hints.length-1,free=hintIndex+1<paid;
  let btn="";if(more)btn=free||!st?'<button class="action-btn primary" id="nextHint">Nächster Hinweis →</button>':ri.left>0?`<button class="action-btn primary radio-buy" id="nextHint" aria-label="Hinweis ${hintIndex+2} für 1 Funkspruch">Hinweis ${hintIndex+2} · 📻 1</button>`:"";
  openModal(`HINWEIS ${hintIndex+1} / ${hints.length}`,hints[hintIndex],`<button class="action-btn" data-modal-close>Schließen</button>${btn}`);
  const ex=$("#modalExtra");if(!st)ex.textContent=currentLevel.storyLabel?"Im Prototyp kosten Hinweise nichts.":"Hinweise senken die Sternewertung um einen Stern.";
  else ex.innerHTML=(hintIndex>0?`<div class="hint-prev">${hints.slice(0,hintIndex).map((h,i)=>`<p><b>Hinweis ${i+1}:</b> ${esc(h)}</p>`).join("")}</div>`:"")+`<span class="radio-info"><b class="radio-left">📻 Funkreserve: ${ri.left}</b><br>${more&&!free&&!ri.left?"<span class=\"radio-empty\">Mira: „Die Leitung ist belegt. Neue Funksprüche gibt es für Logbuch-Funde, Werkstatt-Aufträge und erreichte Eingriffsziele.“</span>":(more&&!free&&ri.left===1?"<span class=\"radio-empty\">Achtung: dein letzter Funkspruch.</span>":(more&&free?"Bereits bezahlt – kostet nichts mehr.":hintIndex>0&&!more?"Alle Hinweise dieser Mission sind freigeschaltet und bleiben es.":"Hinweis 1 ist frei, jeder weitere kostet einmalig 1 Funkspruch. Sparsam einsetzen."))}</span>`;
- $("#nextHint")?.addEventListener("click",()=>{if(st&&!free){if(Date.now()-shownAt<500)return; /* V2.63.0: Doppeltipp kauft keinen zweiten Hinweis */const s2=storyLoad();if(radioInfo(s2).left<1)return;s2.hints=s2.hints||{};s2.hints[st.id]=Math.max(s2.hints[st.id]||1,hintIndex+2);storySave(s2);const gr=$("#gsRadio");if(gr){const n=radioInfo(s2).left;gr.textContent="📻 "+n;gr.setAttribute("aria-label","Funkreserve "+n)}}hintIndex=Math.min(hintIndex+1,hints.length-1);showHint()})}
+ $("#nextHint")?.addEventListener("click",()=>{if(st&&!free){if(Date.now()-lastBuy<500)return;const s2=storyLoad();if(radioInfo(s2).left<1)return;lastBuy=Date.now();s2.hints=s2.hints||{};s2.hints[st.id]=Math.max(s2.hints[st.id]||1,hintIndex+2);storySave(s2);const gr=$("#gsRadio");if(gr){const n=radioInfo(s2).left;gr.textContent="📻 "+n;gr.setAttribute("aria-label","Funkreserve "+n)}}hintIndex=Math.min(hintIndex+1,hints.length-1);showHint()})}
 // V2.7.4: Der Dialog existiert nur im Spielbildschirm-HTML; in anderen Ansichten (z. B. Einstellungen) wird er bei Bedarf angelegt.
 function ensureModal(){if($("#modalBackdrop"))return;$("#app").insertAdjacentHTML("beforeend",modalHTML());$("#modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")dismissModal()}}
 // V2.63.0: modalEnd = Aktion, wenn der Dialog durch Tippen daneben oder Escape geschlossen wird (Feier und Entscheidung gehen sonst verloren)

@@ -93,9 +93,22 @@ with sync_playwright() as p:
 
     # Doppeltipp auf den Hinweis-Kauf
     def t7():
-        m = D['first']; pg = app(save()); mission(pg, m); J(pg, '#hintBtn'); J(pg, '#nextHint'); a = get(pg)['story'].get('hints'); pg.wait_for_timeout(600); J(pg, '#nextHint'); J(pg, '#nextHint')
-        check('Doppeltipp kauft genau einen Hinweis', a is None and get(pg)['story'].get('hints') == {m['id']: 2}, (a, get(pg)['story'].get('hints')))
+        m = D['first']; pg = app(save()); mission(pg, m); J(pg, '#hintBtn'); J(pg, '#nextHint'); J(pg, '#nextHint'); a = get(pg)['story'].get('hints')
+        pg.wait_for_timeout(600); J(pg, '#nextHint'); c = get(pg)['story'].get('hints')
+        check('Doppeltipp kauft genau einen Hinweis, der nächste geht danach', a == {m['id']: 2} and c == {m['id']: 3}, (a, c))
     run(t7)
+
+    # Sterne-Regel der Einsätze: 3 Fehlversuche sind frei, der vierte kostet einen Stern
+    def t_sterne():
+        r = {}
+        for n in (3, 4):
+            pg = app(save()); J(pg, '[data-nav=levels]'); J(pg, '[data-level="1"]')
+            for _ in range(n): J(pg, '#testBtn')
+            J(pg, '[data-piece=straight]')
+            for i in (11, 12, 13): J(pg, f'[data-cell="{i}"]')
+            J(pg, '#testBtn'); r[n] = get(pg)['levels']['1']['stars']
+        check('Sterne: 3 Fehlversuche frei, der vierte kostet einen Stern', r == {3: 3, 4: 2}, r)
+    run(t_sterne)
 
     # Rückgängig und Neustart werden gleich gespeichert, Texte beim Störfall
     def t8():

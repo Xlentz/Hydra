@@ -40,7 +40,21 @@ Alle Funde wurden in V2.62.0 nachgestellt. „Test“ = `tests/e2e_robust.py`; d
 | E5 Engine gegen Löser | 6.454 lösbare Zufallsbretter mit allen Bauteilen | keine Abweichung |
 
 ### F1 Blinde Flecken der Tests
-Läuft noch (absichtliche Fehler in einer Wegwerf-Kopie).
+Elf absichtliche Fehler in einer Wegwerf-Kopie, geprüft mit `npm test`:
+
+| Absichtlicher Fehler | Erkannt durch |
+|---|---|
+| Ventil lässt jede Richtung zu | `layers.test` |
+| Ventil lässt jede Farbe zu | `layers.test` |
+| Senke von jeder Seite | `story.test` |
+| Rohrpost von jeder Seite | `tube.test` |
+| Zwei Farben teilen ein Rohr | `tube.test` |
+| Story-XP Kapitel 24 falsch | `story-save.test` |
+| Werkstatt gibt keinen Funkspruch | `story-save.test` |
+| **Bauteil-Limit auf Etagen aus** | **nicht erkannt** → Prüfung in `tests/layers.test.cjs` ergänzt |
+| **Sterne-Regel erst ab 5 Fehlversuchen** | **nicht erkannt** → Prüfung in `tests/e2e_robust.py` ergänzt |
+MUT10
+MUT11
 
 ### Fragen an den Projektinhaber
 1. **Fehlerstelle in den Einsätzen markieren?** Die Story markiert nach einem fehlgeschlagenen Test das Feld, an dem es hakt, die Einsätze nicht.

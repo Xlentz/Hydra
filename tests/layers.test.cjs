@@ -5,6 +5,11 @@ global.window = global; require('../src/engine.js'); const E = window.HydraEngin
 const L = protoLevels();
 assert.strictEqual(L.length, 4, 'vier Prototyp-Level');
 assert.ok(L.some(l => l.layers === 3), 'ein Level mit drei Ebenen');
+// V2.63.0: Bauteil-Limit auf Etagen – fehlt ein Teil im Bestand, meldet die Engine es bei jedem Bauteil
+L.forEach((l, i) => { const sol = solve({ ...l, inventory: { straight: 0, elbow: 0, shaft: 0, ...l.inventory } }).sols[0];
+  for (const t of Object.keys(l.inventory).filter(k => l.inventory[k] > 0)) {
+    const r = E.simulateLayers({ ...l, inventory: { ...l.inventory, [t]: l.inventory[t] - 1 } }, toPlacements(l, sol, E.portsFor));
+    assert.ok(!r.ok && /Bauteil-Limit/.test(r.errors.join()), `Ebenen ${i + 1}: Limit für ${t}`); } });
 L.forEach((l, i) => {
   const r = solve({ ...l, inventory: { straight: 0, elbow: 0, shaft: 0, ...l.inventory } });
   assert.strictEqual(r.count, 1, `Ebenen ${i + 1}: genau eine Lösung (gefunden ${r.count})`);
