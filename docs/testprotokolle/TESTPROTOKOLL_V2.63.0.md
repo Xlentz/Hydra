@@ -6,7 +6,7 @@ Umgebung: Linux-Container, Node 22, Chromium (Playwright), Viewport 390 × 844. 
 |---|---|
 | `npm test` (neu: Bauteil-Limit auf Etagen, Bereinigung der Level-Einträge beim Laden) | grün |
 | `tests/e2e_robust.py` (neu, 20 Prüfungen); die Prüfungen zu den Funden schlagen mit V2.62.0 fehl | 20 PASS, 0 FAIL |
-| `tests/e2e_ui.py`, App und Einzeldatei | Wiederholung nach der letzten Änderung läuft |
+| `tests/e2e_ui.py`, App und Einzeldatei | je 166 PASS, 0 FAIL |
 | `tests/e2e_update.py` | 15 PASS |
 | Story-Kapitel 1–24 per Antippen (`story-play` 1–6, 13, 14; `fault-play` 7–12, 15–18; `phase-play` 19–24) | alle gelöst, 0 FAIL |
 | Prototypen Störfall, Rohrpost, Nachwachsen | je 5/5 |

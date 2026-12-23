@@ -11,7 +11,7 @@ def check(name, cond, info=''):
 
 work = tempfile.mkdtemp(prefix='hydra-update-')
 site = os.path.join(work, 'site')
-shutil.copytree(ROOT, site, ignore=shutil.ignore_patterns('tests', 'docs', '__pycache__', '*.zip'))
+shutil.copytree(ROOT, site, ignore=shutil.ignore_patterns('.git', 'tests', 'docs', '__pycache__', '*.zip'))
 
 def rebuild(marker):
     # Simuliert eine neue Veröffentlichung: sichtbare Änderung im CSS, dann Build (neue Build-Kennung).
