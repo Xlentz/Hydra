@@ -53,8 +53,11 @@ Elf absichtliche Fehler in einer Wegwerf-Kopie, geprüft mit `npm test`:
 | Werkstatt gibt keinen Funkspruch | `story-save.test` |
 | **Bauteil-Limit auf Etagen aus** | **nicht erkannt** → Prüfung in `tests/layers.test.cjs` ergänzt |
 | **Sterne-Regel erst ab 5 Fehlversuchen** | **nicht erkannt** → Prüfung in `tests/e2e_robust.py` ergänzt |
-MUT10
-MUT11
+| Story-Bretter werden beim Laden verworfen | `story-save.test` |
+| **Störfall-Ziel um 1 zu großzügig** | **nicht erkannt** → Prüfung in `tests/e2e_robust.py` ergänzt |
+
+Die drei Lücken waren blinde Flecken der Tests, keine Fehler der App. Die neuen Prüfungen schlagen mit dem jeweiligen Fehler an. Splitter und
+Kreuzung sind im Limit-Test nicht enthalten, weil die Prüfbretter sie nicht verwenden.
 
 ### Fragen an den Projektinhaber
 1. **Fehlerstelle in den Einsätzen markieren?** Die Story markiert nach einem fehlgeschlagenen Test das Feld, an dem es hakt, die Einsätze nicht.

@@ -19,7 +19,9 @@ const sol=(m,p)=>{const ph=m.phases,ids=ph?ph.slice(0,p+1).flatMap(q=>q.ids):m.s
 const all=HydraStory.flatMap((c,ci)=>c.missions.map((m,mi)=>({m,ci,mi}))),before=id=>{const d={};for(const x of all){if(x.m.id===id)break;d[x.m.id]=1}return d};
 const pick=(x,ps=[0])=>({id:x.m.id,sel:x.ci+':'+x.mi,act:HydraStory[x.ci].act||1,done:before(x.m.id),sol:ps.map(p=>sol(x.m,p))});
 const c0=HydraStory[0].missions,three=all.find(x=>x.m.phases&&x.m.phases.length===3&&x.m.layers===1),fl=all.find(x=>x.m.fault);
-console.log(JSON.stringify({first:pick(all[0]),chap:pick(all[c0.length-1]),dec:pick(all.find(x=>x.m.decision)),three:pick(three,[0,1,2]),fault:pick(fl)}));
+// Störfall: ungenutzte alte Teile bleiben liegen, denn auch Entfernen zählt als Eingriff
+const F=pick(fl),old=new Map(fl.m.prebuilt.map(p=>[(p.z*fl.m.rows+p.y)*fl.m.cols+p.x,[p.type,p.rotation]]));for(const [k,t,r] of F.sol[0])old.set(k,[t,r]);F.sol[0]=[...old].map(([k,a])=>[k,...a]);
+console.log(JSON.stringify({first:pick(all[0]),chap:pick(all[c0.length-1]),dec:pick(all.find(x=>x.m.decision)),three:pick(three,[0,1,2]),fault:F}));
 """
 D = json.loads(subprocess.run(['node', '-e', NODE], cwd=ROOT, check=True, capture_output=True, text=True).stdout)
 URL = 'file://' + os.path.join(ROOT, 'index.html')
@@ -124,6 +126,15 @@ with sync_playwright() as p:
         m = D['fault']; pg = app(save({'done': m['done']})); mission(pg, m); J(pg, '#resetBtn'); t1 = pg.inner_text('#modalBody'); J(pg, '#confirmYes')
         check('Störfall: Neustart spricht vom alten Netz', 'alte Netz' in t1 and 'Altes Netz' in pg.inner_text('#gameFeedback'), t1)
     run(t10)
+
+    # Eingriffsziel: genau erreicht = Funkspruch (done 2), um einen Eingriff verfehlt = nur bestanden (done 1)
+    def t_ziel():
+        m = D['fault']; r = {}
+        for less in (0, 1):
+            pg = app(board(m)); pg.evaluate("([id,n])=>{for(const c of HydraStory)for(const q of c.missions)if(q.id===id)q.fault.minChanges-=n}", [m['id'], less])
+            mission(pg, m); J(pg, '#testBtn'); pg.wait_for_timeout(1900); r[less] = get(pg)['story']['done'].get(m['id'])
+        check('Störfall: Eingriffsziel gilt genau, ein Eingriff mehr verfehlt es', r == {0: 2, 1: 1}, r)
+    run(t_ziel)
 
     # Beschädigte Spielstände
     def t11():
