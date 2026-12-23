@@ -72,7 +72,7 @@ Kreuzung sind im Limit-Test nicht enthalten, weil die Prüfbretter sie nicht ver
 |---|---|---|---|
 | G1 | 3 Mittel | „Auto“ in den Einsätzen richtete nur zu offenen Rohrenden aus: 77,3 % der Teile richtig in Flussrichtung, 68,5 % rückwärts | Logik der Story, erweitert um feste Portale: 99,8 % und 88,9 % |
 | G2 | 3 Mittel | 14 Hinweise der Einsätze passten nicht genau zum Brett (Level 7, 162, 165, 175, 192, 194, 200, 207, 212, 219, 225, 228, 230, 243), z. B. „Messpunkt in der Ecke“, obwohl er am Rand liegt | Texte korrigiert |
-| G3 | 3 Mittel | 9 Texte in Akt IV ungenau (F5, F6, J1, Q5, I1, I6, I7, O4), z. B. „durch beide Netze“, obwohl nur Violett gekreuzt wird | Texte korrigiert |
+| G3 | 3 Mittel | 8 Texte in Akt IV ungenau (F5, F6, J1, Q5, I1, I6, I7, O4), z. B. „durch beide Netze“, obwohl nur Violett gekreuzt wird | Texte korrigiert |
 | G4 | 4 Gering | Titel „Baustrom“ in Akt IV zweimal (F1, I3) | I3 heißt „Freigelegt“ |
 | G5 | 4 Gering | Rote Fehlermarkierung blieb nach „Rückgängig“ und „Neu starten“ stehen (Story) | wird gelöscht |
 | G6 | 4 Gering | Falsch gedrehter Splitter: allgemeine Meldung in den Einsätzen, genaue in der Story | überall die genaue |
