@@ -127,9 +127,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - gruppe: Neubau Kapitel 1–6, 13, 14
+          - gruppe: Neubau Kapitel 1–6, 13, 14, 25
             befehle: |
-              node tools/story-play.cjs 1 2 3 4 5 6 13 14
+              node tools/story-play.cjs 1 2 3 4 5 6 13 14 25
           - gruppe: Störfälle und Rohrpost Kapitel 7–12, 15–18
             befehle: |
               for k in 7 8 9 10 11 12 15 16 17 18; do node tools/fault-play.cjs --story $k; done

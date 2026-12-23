@@ -1,0 +1,956 @@
+{
+ "chapter": 25,
+ "act": 5,
+ "actTitle": "Die Talsperre",
+ "actPlan": 6,
+ "title": "Am Ende des Tals",
+ "intro": "Am Ende des Tals hält eine alte Staumauer das Wasser. In ihr stehen Umspanner von Dr. Lorentz: Sie machen aus der Kraft des Werks Strom, den die Stadt nutzen kann. Lerne, mit ihnen umzugehen.",
+ "recap": "Bisher: Turm 10 steht auf dem dritten Kopf. Ihn zu kappen hätte ihn verdoppelt, also haltet ihr ihn fest. Direktor Vell will noch mehr Energie und sucht sie jetzt im Tal.",
+ "missions": [
+  {
+   "id": "TA1",
+   "title": "Stille Turbinen",
+   "floors": [
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Die alte Talsperre. Seit Jahrzehnten dreht hier nichts mehr, und trotzdem steht eine Quelle unter Strom. Das ist Kraft direkt aus dem Werk. Unsere Leitungen halten das aus, unsere Senken nicht."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Werksstrom hinein, Cyan heraus. Lorentz’ Kasten läuft, als hätte sie ihn gestern abgeschlossen. Das gefällt mir nicht."
+   },
+   "description": "Führe den Werksstrom in den Umspanner und von dort als Cyan weiter zur Senke.",
+   "hints": [
+    "Die Senke nimmt nur Cyan an, und Cyan entsteht erst hinter dem Umspanner. Hinein geht es nur durch den grünen Eingang.",
+    "Der Werksstrom steigt am linken Rand bis ganz nach oben und läuft an der oberen Kante nach Osten in den Umspanner. Cyan kommt nach Süden heraus und geht unter dem Hindernis hindurch zurück nach Westen zur Senke.",
+    "Werksstrom: vier Felder nach Norden, vier Felder nach Osten, in den Umspanner, als Cyan weiter, ein Feld nach Süden, ein Feld nach Westen, ein Feld nach Süden, zwei Felder nach Westen, ein Feld nach Norden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Standort: Talsperre. Aktive Quelle erkannt, Stromart unbekannt. Nicht im Stadtnetz verwendbar. Daneben steht ein Bauteil von Dr. Lorentz, Bezeichnung: Umspanner."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "out": 0,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "entry": 2
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 7,
+    "elbow": 5,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "in": 3,
+     "out": 2
+    }
+   ]
+  },
+  {
+   "id": "TA2",
+   "title": "Zwei Netze",
+   "floors": [
+    "Schaltwarte"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Neben dem Werksstrom läuft hier noch ganz normaler Netzstrom. Halte die beiden auseinander. In den Umspanner gehört nur, was aus dem Werk kommt."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Beide Netze laufen nebeneinander, und nichts vermischt sich. Stell dir vor, was das für die Stadt bedeuten könnte."
+   },
+   "description": "Bring Violett direkt zu ihrer Senke und den Werksstrom über den Umspanner zur Senke von Cyan.",
+   "hints": [
+    "Violett kommt aus einer normalen Quelle und braucht den Umspanner nicht. Nur der Werksstrom muss hindurch.",
+    "Der Werksstrom läuft weit nach Norden bis an die obere Kante, dann nach Westen und von Norden in den Umspanner. Cyan weicht dahinter nach Osten aus. Violett macht einen Bogen und erreicht ihre Senke von Süden.",
+    "Werksstrom: drei Felder nach Norden, zwei Felder nach Westen, ein Feld nach Süden, in den Umspanner, als Cyan weiter, ein Feld nach Süden, ein Feld nach Osten, zwei Felder nach Süden in die Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "out": 0
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "out": 0,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 5,
+     "y": 0,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 8,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "in": 0,
+     "out": 2
+    }
+   ]
+  },
+  {
+   "id": "TA3",
+   "title": "Unter der Staumauer",
+   "floors": [
+    "Grundablass",
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Unter der Turbinenhalle liegt der Grundablass, dort kam früher das Wasser durch. Die Werksquelle sitzt unten, der Umspanner steht oben. Lorentz hat beides mit Schächten verbunden."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Läuft. Aber im Umspanner ist eine Spule durchgeschmort, so viel Kraft kam da an. Die nehme ich mit in die Werkstatt."
+   },
+   "description": "Führe den Werksstrom hinauf in den Umspanner und Cyan wieder hinab zur Senke.",
+   "hints": [
+    "Quelle und Senke liegen beide im Grundablass, der Umspanner steht in der Turbinenhalle. Du brauchst also einen Schacht hinauf und einen hinab.",
+    "Der Werksstrom steigt am oberen Rand in die Turbinenhalle, läuft dort nach Osten und am rechten Rand hinunter in den Umspanner. Cyan geht in Stufen zurück nach Nordwesten und kommt direkt nördlich der Senke wieder in den Grundablass.",
+    "Werksstrom: ein Feld nach Westen, zwei Felder nach Norden, durch den Schacht eine Etage hinauf, zwei Felder nach Osten, drei Felder nach Süden, in den Umspanner, als Cyan weiter, ein Feld nach Westen, ein Feld nach Norden, ein Feld nach Westen, ein Feld nach Norden, ein Feld nach Westen, durch den Schacht eine Etage hinab, ein Feld nach Süden in die Senke."
+   ],
+   "reward": "coil",
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "out": 3,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 6,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 2
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 3,
+     "z": 1,
+     "in": 0,
+     "out": 3
+    }
+   ]
+  },
+  {
+   "id": "R21",
+   "title": "Trafospule",
+   "floors": [
+    "Werkbank"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Die durchgeschmorte Spule, frisch gewickelt. Ich hab sie in einen Prüfumspanner gesetzt. Schick Werksstrom hindurch, dann sehen wir, was herauskommt."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Sauberes Cyan, die Spule hält. Unter dem alten Lack stand etwas von Lorentz: „Nur für das Tal.“ Deutlicher kann man es nicht schreiben."
+   },
+   "description": "Werkstatt: Führe den Werksstrom durch den Prüfumspanner zur Senke.",
+   "hints": [
+    "Auch auf der Werkbank gilt: hinein nur durch den grünen Eingang.",
+    "Der Werksstrom läuft am linken Rand hinunter und von Westen in den Umspanner. Cyan geht außen herum: am rechten Rand hinauf, an der oberen Kante zurück nach Westen und in der Mitte hinunter zur Senke.",
+    "Werksstrom: drei Felder nach Süden, ein Feld nach Osten, in den Umspanner, als Cyan weiter, zwei Felder nach Osten, drei Felder nach Norden, zwei Felder nach Westen, zwei Felder nach Süden, ein Feld nach Osten in die Senke."
+   ],
+   "kind": "repair",
+   "part": "coil",
+   "cols": 4,
+   "rows": 4,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 7,
+    "elbow": 5,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "in": 3,
+     "out": 1
+    }
+   ]
+  },
+  {
+   "id": "TA4",
+   "title": "Messstelle",
+   "floors": [
+    "Schaltwarte"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Lorentz hat eine Messstelle vor den Umspanner gesetzt. Der Werksstrom muss darüber laufen, bevor er gewandelt wird. Sie wollte immer wissen, wie viel da kommt."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Der Zeiger steht am Anschlag, dabei zieht hier niemand Strom außer uns. So viel Kraft, und sie liegt einfach nur da."
+   },
+   "description": "Führe den Werksstrom über den Messpunkt in den Umspanner und Orange weiter zur Senke. Cyan läuft für sich.",
+   "hints": [
+    "Der Messpunkt gehört zum Werksstrom. Er liegt also auf dem Weg vor dem Umspanner, nicht dahinter. Cyan braucht keinen Umspanner.",
+    "Der Werksstrom läuft an der oberen Kante weit nach Osten, dann hinunter und nach Westen über den Messpunkt. So kommt er von Norden in den Umspanner. Orange geht unten herum und erreicht die Senke von Süden.",
+    "Werksstrom: vier Felder nach Osten, zwei Felder nach Süden, drei Felder nach Westen, ein Feld nach Süden, in den Umspanner, als Orange weiter, ein Feld nach Osten, zwei Felder nach Süden, ein Feld nach Osten, ein Feld nach Norden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Messstelle erkannt, Zuordnung: Werksstrom. Führe ihn darüber, bevor er gewandelt wird. Ich lese den Wert mit und melde mich, wenn er steigt."
+     }
+    }
+   },
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "out": 0
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 1,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "entry": 3
+    },
+    {
+     "id": "C",
+     "color": "#ffbd59",
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "entry": 2
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 4,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 10,
+    "elbow": 7,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "checkpoints": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 2,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "trafos": [
+    {
+     "id": "C",
+     "color": "#ffbd59",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "in": 0,
+     "out": 1
+    }
+   ]
+  },
+  {
+   "id": "TA5",
+   "title": "Grundablass",
+   "floors": [
+    "Grundablass",
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Umspanner hier unten liefert Violett. In der Turbinenhalle darüber läuft noch eine alte Leitung in Orange. Und in der Wand gleich südlich der Werksquelle steckt etwas."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Violett aus Werksstrom. Weißt du, wie viele Häuser man damit durch den Winter bringt? Brandt sagt, ich soll aufhören zu rechnen."
+   },
+   "description": "Spanne den Werksstrom im Grundablass um und bring Violett hinauf zu ihrer Senke. Orange bleibt oben.",
+   "hints": [
+    "Der Werksstrom wird im Grundablass umgespannt, die Senke von Violett liegt aber in der Turbinenhalle. Orange bleibt die ganze Zeit in der Turbinenhalle.",
+    "Der Werksstrom geht am linken Rand nach Süden, dann nach Osten und macht rechts eine Kehre in den Umspanner. Violett steigt gleich dahinter durch einen Schacht auf und läuft nach Osten zur Senke. Orange geht in der Turbinenhalle einmal außen herum.",
+    "Werksstrom: ein Feld nach Westen, zwei Felder nach Süden, drei Felder nach Osten, ein Feld nach Süden, ein Feld nach Westen, in den Umspanner, als Violett weiter, ein Feld nach Westen, durch den Schacht eine Etage hinauf, zwei Felder nach Osten in die Senke."
+   ],
+   "logbook": {
+    "id": "L24",
+    "x": 1,
+    "y": 2,
+    "z": 0,
+    "title": "Zettel am Umspanner",
+    "from": "Dr. Lorentz",
+    "text": "Der Umspanner macht aus der Kraft der Tiefe Strom, den jede Leitung versteht. Er ist für die Pumpen da, zwei Wochen im Jahr, wenn das Wasser steigt. Er könnte viel mehr. Das ist das Gefährliche an ihm."
+   },
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "C",
+     "color": "#ffbd59",
+     "x": 3,
+     "y": 3,
+     "z": 1,
+     "out": 1
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "out": 3,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "C",
+     "color": "#ffbd59",
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "entry": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 4,
+     "z": 1,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 9,
+    "elbow": 10,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 1
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "in": 1,
+     "out": 3
+    }
+   ]
+  },
+  {
+   "id": "TA6",
+   "title": "Dammkrone",
+   "floors": [
+    "Dammkrone"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Auf der Dammkrone treffen sich drei Leitungen. Zwei gehören der Stadt, eine dem Werk. Brandt würde die dritte am liebsten zumauern. Ich will erst wissen, was sie kann."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Jetzt wissen wir, was sie kann: alles. Genau deshalb würde ich sie zumauern."
+   },
+   "description": "Verbinde alle drei Leitungen. Nur der Werksstrom geht durch den Umspanner.",
+   "hints": [
+    "Violett und Orange sind normale Leitungen. Suche zuerst den Weg des Werksstroms: Er muss von Norden in den Umspanner.",
+    "Der Werksstrom macht einen kleinen Bogen nach Norden und fällt in den Umspanner. Cyan läuft darunter eine Stufe nach Osten zur Senke. Orange läuft nördlich an ihrer Senke vorbei und erreicht sie von Westen. Violett zieht noch weiter nördlich quer über die ganze Breite.",
+    "Werksstrom: ein Feld nach Osten, ein Feld nach Norden, ein Feld nach Osten, ein Feld nach Süden, in den Umspanner, als Cyan weiter, ein Feld nach Süden, ein Feld nach Osten, ein Feld nach Süden in die Senke."
+   ],
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 2
+    },
+    {
+     "id": "C",
+     "color": "#ffbd59",
+     "x": 5,
+     "y": 3,
+     "z": 0,
+     "out": 0
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "out": 1,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "C",
+     "color": "#ffbd59",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "entry": 3
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 5,
+     "z": 0,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 5,
+     "y": 5,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 10,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "in": 0,
+     "out": 2
+    }
+   ]
+  },
+  {
+   "id": "TA7",
+   "title": "Wasserstand",
+   "floors": [
+    "Grundablass",
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Wir haben den Umspanner eine Stunde laufen lassen, nur zur Probe. Jetzt steht Wasser im Grundablass, wo vorher keines war. Alle Schieber sind zu. Der See hat sich bewegt."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Es kann ein Riss sein. Alte Mauern haben Risse. Es muss nichts bedeuten."
+   },
+   "description": "Führe den Werksstrom hinauf in den Umspanner. Violett muss aus der Turbinenhalle hinab in den Grundablass.",
+   "hints": [
+    "Der Werksstrom beginnt im Grundablass, der Umspanner steht in der Turbinenhalle. Violett geht den umgekehrten Weg, von der Turbinenhalle hinab.",
+    "Der Werksstrom läuft am linken Rand nach Norden, an der oberen Kante nach Osten und durch einen Schacht hinauf, dann ein Stück zurück nach Westen in den Umspanner. Cyan läuft wie eine Treppe nach Südosten und biegt zuletzt nach Westen zur Senke. Violett folgt dem rechten Rand nach Norden und fällt neben ihrer Senke hinab.",
+    "Werksstrom: ein Feld nach Westen, drei Felder nach Norden, zwei Felder nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Westen, in den Umspanner, als Cyan weiter, ein Feld nach Süden, ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Westen in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Probelauf ausgewertet: Umspanner eine Stunde in Betrieb. Im selben Zeitraum ist Wasser in den Grundablass gelaufen. Alle Schieber waren geschlossen. Ursache: nicht in meinem Modell."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 3,
+     "z": 1,
+     "out": 0
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "out": 3,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "entry": 3
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 3,
+     "z": 1,
+     "entry": 1
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 8,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 2
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 0,
+     "z": 1,
+     "in": 1,
+     "out": 2
+    }
+   ]
+  },
+  {
+   "id": "TA8",
+   "title": "Am Ende des Tals",
+   "floors": [
+    "Grundablass",
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Direktor Vell",
+    "text": "Ich habe Ihre Messwerte gelesen. Kraft ohne Ende, und Sie melden mir Wasser im Keller? Schließen Sie die letzte Leitung. Danach reden wir über das, was dahinter liegt."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Die Leitung steht. Und hinter der letzten Wand ist noch eine Halle: Umspanner, Reihe um Reihe, alle abgeschlossen. Lorentz hat hier ein ganzes Umspannwerk gebaut – und dann den Schlüssel umgedreht."
+   },
+   "description": "Verbinde beide Leitungen. Violett kommt nur auf einem Umweg zu ihrer Senke.",
+   "hints": [
+    "Violett verlässt den Umspanner nach Osten, ihre Senke liegt aber im Westen. Der Umweg führt durch die Turbinenhalle.",
+    "Der Werksstrom weicht nach Westen aus, läuft nach Norden und kommt von Süden in den Umspanner. Violett steigt rechts in die Turbinenhalle, folgt dort der oberen Kante bis ganz nach Westen und fällt wieder hinab. Orange bleibt in der Turbinenhalle und läuft in Stufen darunter nach Westen.",
+    "Werksstrom: ein Feld nach Westen, zwei Felder nach Norden, ein Feld nach Osten, ein Feld nach Norden, in den Umspanner, als Violett weiter, ein Feld nach Osten, durch den Schacht eine Etage hinauf, vier Felder nach Westen, durch den Schacht eine Etage hinab, ein Feld nach Osten in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "C",
+     "color": "#ffbd59",
+     "x": 4,
+     "y": 2,
+     "z": 1,
+     "out": 3
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "out": 3,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "C",
+     "color": "#ffbd59",
+     "x": 0,
+     "y": 1,
+     "z": 1,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 8,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 2
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "in": 2,
+     "out": 1
+    }
+   ]
+  }
+ ]
+}

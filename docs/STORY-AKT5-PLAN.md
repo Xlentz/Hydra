@@ -1,7 +1,7 @@
 # Akt V „Die Talsperre“ – Kapitelplan (freigegeben am 23.12.2026)
 
 Status: **freigegeben am 23.12.2026, alle vier Punkte wie vorgeschlagen.** Prototyp „Umspanner“ seit V2.67.0 (`index.html?umspanner`),
-Kapitel 25–30 folgen nach dem Spieltest. Grundlage: `docs/STORY-GESAMTBILD.md` (Akt V, Kopf 4), Abschlusstext von Akt IV,
+auf dem iPhone abgenommen am 23.12.2026. Kapitel 25 seit V2.68.0, Kapitel 26–30 folgen. Grundlage: `docs/STORY-GESAMTBILD.md` (Akt V, Kopf 4), Abschlusstext von Akt IV,
 offene Fäden aus `docs/AUDIT-V2.62.md`.
 
 ## Rahmen
@@ -85,3 +85,8 @@ längere Suche. **Nicht untersucht:** Störfälle, Phasen und Rohrpost zusammen 
 2. Passt die Handlung: gleich starke Seiten, Bruch am Ende, aber noch keine Entscheidung für dich?
 3. Passen Umfang (53 Aufgaben), Schwierigkeit und XP?
 4. Zuerst ein Prototyp mit 5 Übungen über `index.html?umspanner` (ohne Spielstand), dann die Kapitel?
+
+## Stand der Umsetzung
+Stand V2.68.0: Kapitel 25 „Am Ende des Tals“ (8 Missionen + Werkstatt „Trafospule“, Logbuch L24 „Zettel am Umspanner“) umgesetzt. Einordnung
+TA1 und Werkstatt Einfach, TA2–TA8 Mittel (Suchaufwand 1.324–41.294). Offene Fäden: Halle voller Umspanner hinter der letzten Wand
+(Kapitel 26), Wasser im Grundablass bei geschlossenen Schiebern (Kopf 4), „Nur für das Tal“ auf der Spule.

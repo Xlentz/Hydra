@@ -11,8 +11,10 @@ const { generate } = require('./layergen.cjs'); const { toPlacements } = require
 const { makeFault } = require('./faultgen.cjs');
 const { makePhases } = require('./phasegen.cjs'); // V2.56.0: Nachwachsen (Akt IV, spec.grow)
 const { gen: tubeGen } = require('./tubegen.cjs'); // V2.47.0: Missionen mit Rohrpost (spec.tubes > 0)
+const { gen: trafoGen } = require('./trafogen.cjs'); // V2.68.0: Missionen mit Umspanner (Akt V, spec.raw)
 const SRC = path.join(__dirname, 'story-src'), LV = path.join(__dirname, '..', 'levels');
 const NUM = ['', 'ein Feld', 'zwei Felder', 'drei Felder', 'vier Felder', 'fünf Felder', 'sechs Felder', 'sieben Felder', 'acht Felder'];
+const COLW = { A: 'Cyan', B: 'Violett', C: 'Orange' };
 const DIRW = ['Norden', 'Osten', 'Süden', 'Westen'], DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
 
 // Weg einer Farbe als Baum: von der Quelle über Rohre, Schächte und Splitter bis zu den Senken.
@@ -24,6 +26,7 @@ function describe(L, route) {
     const parts = []; let cur = p, guard = 0;
     while (cur && guard++ < 200) {
       if (cur.kind === 'target') { parts.push({ t: 'end' }); break; }
+      if (cur.kind === 'trafo') parts.push({ t: 'trafo', id: cur.id }); // V2.68.0
       if (cur.kind === 'tube') { parts.push({ t: 'tube', id: cur.tube }); cur = route.path.find(q => q.kind === 'tube-exit' && q.tube === cur.tube); if (!cur) break; const d = cur.exit; parts.push({ t: 'm', d, n: 1 }); cur = next(cur, d); continue; }
       if (cur.kind === 'shaft') { const ex = byIdx.get(cur.link); parts.push({ t: ex.z > cur.z ? 'up' : 'down' }); cur = ex; continue; }
       if (cur.type === 'splitter' && cur.outputs) { parts.push({ t: 'split', branches: cur.outputs.map(d => { const w = walk(next(cur, d), seen);
@@ -42,6 +45,7 @@ function describe(L, route) {
       else if (s.t === 'up') out.push('durch den Schacht eine Etage hinauf');
       else if (s.t === 'down') out.push('durch den Schacht eine Etage hinab');
       else if (s.t === 'tube') out.push((L.tubes || []).length > 1 ? `in die ${['erste', 'zweite', 'dritte', 'vierte'][+s.id.slice(1) - 1]} Rohrpost` : 'in die Rohrpost');
+      else if (s.t === 'trafo') out.push(`in den Umspanner, als ${COLW[s.id]} weiter`);
       else if (s.t === 'end') end = ' in die Senke';
       else if (s.t === 'split') { end = ` in den Splitter. Ein Ast: ${text(s.branches[0]) || 'direkt in die Senke'}; der andere: ${text(s.branches[1]) || 'direkt in die Senke'}`; }
     }
@@ -81,6 +85,12 @@ function build(n) {
       usedZ = res.routes;
       const rt = res.routes.find(x => x.path.some(q => q.kind === 'tube')) || res.routes[0];
       h3 = ({ A: 'Cyan', B: 'Violett', C: 'Orange' })[rt.id] + ': ' + describe(lv, rt).replace(/\.$/, '') + '.';
+    } else if (m.spec && m.spec.raw) { // V2.68.0: Umspanner (Akt V), Generator tools/trafogen.cjs; Hinweis drei beschreibt die Werksleitungen
+      const r = trafoGen(m.spec, m.spec.seed); if (!r) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein Umspanner-Level`);
+      lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));
+      if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt die Solver-Lösung ab`);
+      usedZ = res.routes;
+      h3 = res.routes.filter((x, i) => lv.sources[i].raw).map(x => 'Werksstrom: ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
     } else if (m.spec) {
       const r = generate(m.spec); if (!r || r.count !== 1) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein eindeutiges Level`);
       lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));
@@ -95,7 +105,7 @@ function build(n) {
     if (m.floors && m.floors.length !== lv.layers) throw new Error(`Kapitel ${n} ${m.id}: floors braucht einen Namen je Etage`); // V2.43.0: Etagen-Namen (z. B. Keller 1)
     if (hints.some(h => /\d/.test(h))) throw new Error(`Kapitel ${n} ${m.id}: Ziffer in einem Hinweis: ${hints.find(h => /\d/.test(h))}`);
     out.missions.push({ ...rest, hints, cols: lv.cols, rows: lv.rows, layers: lv.layers, sources: lv.sources, targets: lv.targets, walls: lv.walls, inventory: lv.inventory,
-      ...(lv.fixed ? { fixed: lv.fixed } : {}), ...(lv.prebuilt ? { prebuilt: lv.prebuilt, fault: lv.fault } : {}), ...(lv.valves ? { valves: lv.valves } : {}), ...(lv.checkpoints && lv.checkpoints.length ? { checkpoints: lv.checkpoints } : {}), ...(lv.tubes && lv.tubes.length ? { tubes: lv.tubes } : {}), ...(lv.phases ? { phases: lv.phases } : {}) });
+      ...(lv.fixed ? { fixed: lv.fixed } : {}), ...(lv.prebuilt ? { prebuilt: lv.prebuilt, fault: lv.fault } : {}), ...(lv.valves ? { valves: lv.valves } : {}), ...(lv.checkpoints && lv.checkpoints.length ? { checkpoints: lv.checkpoints } : {}), ...(lv.tubes && lv.tubes.length ? { tubes: lv.tubes } : {}), ...(lv.trafos && lv.trafos.length ? { trafos: lv.trafos } : {}), ...(lv.phases ? { phases: lv.phases } : {}) });
   }
   return out;
 }
