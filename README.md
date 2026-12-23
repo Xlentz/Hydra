@@ -1,4 +1,4 @@
-# Hydra-Logic V2.65.0
+# Hydra-Logic V2.66.0
 
 Rohr-Puzzle über gerichtete Energieflüsse, 256 Level in vier Stufen, iPhone-optimiert, als installierbare PWA und als Einzeldatei lauffähig, ohne externe Bibliotheken.
 
@@ -13,7 +13,7 @@ Rohr-Puzzle über gerichtete Energieflüsse, 256 Level in vier Stufen, iPhone-op
 
 ## Starten
 - `index.html` im Browser öffnen oder über einen lokalen/gehosteten Webserver ausliefern (dann ist der Service Worker aktiv und die App offline spielbar).
-- `Hydra-Logic_V2.65.0_Standalone.html` ist eine einzelne Datei mit allem eingebettet.
+- `Hydra-Logic_V2.66.0_Standalone.html` ist eine einzelne Datei mit allem eingebettet.
 
 ## Veröffentlichen (Online-Version und installierte App)
 Die Online-Version wird über **GitHub Pages aus dem Branch `main`** ausgeliefert (Workflow „pages build and deployment“ in GitHub Actions).
@@ -34,7 +34,7 @@ Die Online-Version wird über **GitHub Pages aus dem Branch `main`** ausgeliefer
 - Neue Level: siehe `docs/LEVEL-AUTHORING.md`.
 - `npm test` führt alle Node-Tests aus und prüft, dass die abgeleiteten Dateien aktuell sind.
 - Optional: `npm run test:e2e` (Playwright) spielt die App im emulierten iPhone-Viewport durch; `npm run test:update` prüft automatische Updates.
-- GitHub Actions führt bei jedem Push `npm test` aus (`.github/workflows/test.yml`).
+- GitHub Actions (`.github/workflows/test.yml`) führt bei jedem Push `npm test`, die Browser-Tests mit Chromium und WebKit und das Durchspielen der Story aus.
 
 ## Sternewertung (seit V2.5.1)
 3 Sterne: ohne Hinweis und mit höchstens 3 Fehlversuchen gelöst. Ein genutzter Hinweis oder mehr als 3 Fehlversuche kostet je einen Stern (Minimum 1). Das Feld `par` in den Leveldaten ist nur noch die Teilezahl der Referenzlösung.

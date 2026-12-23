@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--bg:#050d20;--surface:#0c1d36;--surface2:#112b49;--edge:#2e5e80;--cyan:#19e5ff;--violet:#b28aff;--gold:#ffc95b;--green:#47f0a2;--red:#ff667f;--white:#f4f8ff;--muted:#a9bdd7;--dim:#6f88a5}
+:root{color-scheme:dark;--bg:#050d20;--surface:#0c1d36;--surface2:#112b49;--edge:#2e5e80;--cyan:#19e5ff;--violet:#b28aff;--gold:#ffc95b;--green:#47f0a2;--red:#ff667f;--white:#f4f8ff;--muted:#a9bdd7;--dim:#8aa1bb}
 *{box-sizing:border-box}html{min-height:100%;background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Kein Zoom per Doppeltipp: gilt für die ganze App (Buttons, Lücken zwischen Feldern), Scrollen bleibt möglich. */
 *{touch-action:manipulation}
@@ -261,7 +261,7 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 .ps .level-group>summary::after{margin-left:0;color:#7fa3c4}
 .ps-tier-title{display:flex;flex-direction:column;gap:1px;line-height:1.2}
 .ps-tier-title b{font-family:var(--font-display);font-size:16px;color:#f4f8ff}
-.ps-tier-title small{font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;color:#7f9bb8}
+.ps-tier-title small{font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;color:#94adc8}
 .ps .level-group>summary .ps-tier-count{font-family:var(--font-mono);font-size:12px;color:#9fb6cf;opacity:1}
 .ps .level-list{gap:6px}
 .ps .level-sub{margin:10px 4px 2px;font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;color:#7fdcf0}
@@ -273,7 +273,7 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 .ps .level-card.done .level-number{border-color:#1f6f55;color:#7ff3c2}
 .ps .level-info{gap:2px}
 .ps .level-info strong{font-family:var(--font-display);font-size:15px;font-weight:600;color:#eaf2fb}
-.ps .level-info small{font-family:var(--font-mono);font-size:10px;letter-spacing:.04em;color:#7f9bb8}
+.ps .level-info small{font-family:var(--font-mono);font-size:10px;letter-spacing:.04em;color:#94adc8}
 .ps .level-stars{font-size:11px;filter:none;color:#ffd57a}
 .ps .level-stars i{color:#2e4560}
 .ps .level-status{font-size:18px;color:#7fa3c4}
@@ -301,7 +301,7 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 .ps .wide-btn{min-height:46px;border-radius:12px;border:1px solid #2a4260;background:#0d1d31;color:#dbe7f5;font-size:14px;font-weight:600}
 .ps .wide-btn.danger{border-color:#6a2c3d;background:#24121c;color:#ff9daf}
 .ps .share-url{font-family:var(--font-mono);font-size:11px;color:#7f9bb8}
-.ps .bottom-note{padding:8px 5px 0;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;line-height:1.5;color:#5f7a96}
+.ps .bottom-note{padding:8px 5px 0;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;line-height:1.5;color:#8aa1bb}
 .modal-card{border:1px solid #2a4260;background:linear-gradient(180deg,#0f2139,#0a172a);box-shadow:0 20px 60px #000c}
 .modal-kicker{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.12em;color:#7fdcf0}
 .modal-card h3{font-family:var(--font-display);font-size:22px;font-weight:700;color:#f4f8ff}
@@ -323,7 +323,8 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 .gs-bar .gs-pill{position:relative}.gs-bar .gs-pill::before{content:"";position:absolute;inset:-3px 0} /* V2.65.0: Tippfläche ≥ 44 px */
 .gs-bar .gs-info{width:44px;padding:0;justify-content:center}
 .gs-bar .gs-info svg{width:18px;height:18px}
-.gs-bar .gs-desc{border:1px solid #1f3654;background:#0b1829;border-radius:12px;padding:10px 12px}
+.gs .gs-card.gs-bar{position:relative}
+.gs-bar .gs-desc{position:absolute;z-index:6;left:0;right:0;top:calc(100% + 8px);border:1px solid #19e5ff;background:#0b1829;border-radius:14px;padding:12px 14px;box-shadow:0 14px 40px #000d} /* seit V2.66.0 als Fenster über dem Brett, nichts verschiebt sich */
 .gs .game-feedback.gs-msg{-webkit-line-clamp:2;max-height:calc(2.8em + 20px);min-height:0;padding:0 12px;border:0;border-block:10px solid #0b1829;box-shadow:0 0 0 1px #1f3654}
 /* overflow:hidden schneidet an der Innenkante des Rahmens: der obere/untere Abstand ist deshalb Rahmen statt Innenabstand,
    sonst schaut eine dritte Zeile im unteren Innenabstand hervor. */
@@ -367,7 +368,7 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 .ly-tab{display:flex;align-items:center;gap:10px;min-height:52px;padding:5px 10px;border-radius:12px;background:#0b1828;border:1px solid #1f3654;color:#a9bdd7;text-align:left}
 .ly-tab.on{border-color:#19e5ff;box-shadow:0 0 0 1px #19e5ff inset,0 0 14px rgba(25,229,255,.22);color:#f4f8ff}
 .ly-mini svg{display:block;width:42px;height:42px}
-.ly-txt b{display:block;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.12em}.ly-txt small{font-size:11px;color:#6f88a5}
+.ly-txt b{display:block;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.12em}.ly-txt small{font-size:11px;color:#94adc8}
 .board.iso{display:block}
 .ly-iso{display:block;width:100%;height:auto;overflow:visible}
 .ly-plane{cursor:pointer;opacity:.55;transition:opacity .2s}.ly-plane.on{opacity:1}
@@ -411,11 +412,11 @@ body[data-view="game"] #app{padding-bottom:calc(8px + env(safe-area-inset-bottom
 .ws-note{margin:0 0 10px;color:#a9bdd7;font-size:13px;line-height:1.4}
 .ws-list{display:grid;gap:8px}
 .ws-part{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:12px;background:#0b1828;border:1px solid #1f3654}
-.ws-part b{display:block;color:#f4f8ff;font-size:14px}.ws-part small{color:#6f88a5;font-size:12px}
-.ws-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:#06101f;border:1px solid #2e5e80;color:#6f88a5;font-weight:900}
+.ws-part b{display:block;color:#f4f8ff;font-size:14px}.ws-part small{color:#94adc8;font-size:12px}
+.ws-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:#06101f;border:1px solid #2e5e80;color:#94adc8;font-weight:900}
 .ws-part.found{border-color:#ffbd59}.ws-part.found .ws-icon{color:#ffbd59;border-color:#ffbd59}
 .ws-part.repaired{border-color:#2e8a6a}.ws-part.repaired .ws-icon{color:#06101f;background:#46e0a6;border-color:#46e0a6}
-.ws-part.none{opacity:.6}
+.ws-part.none{opacity:.85}
 .ps-reset{width:100%;min-height:44px;margin:0 0 12px}
 .story-next{margin:0 0 12px}
 .story-stars{display:flex;gap:6px;justify-content:center;margin:4px 0 8px}
@@ -481,8 +482,8 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
 .hs-grade-next{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;color:#8fa8c3}
 .hs-grade-next .ok{color:#7be0a6}
 .grade-list{gap:4px}
-.grade-row{display:grid;grid-template-columns:26px 1fr;column-gap:8px;align-items:baseline;padding:6px 4px;border-radius:8px;color:#6f86a2}
-.grade-row small{grid-column:2;font-size:11.5px;color:#5d7a99}
+.grade-row{display:grid;grid-template-columns:26px 1fr;column-gap:8px;align-items:baseline;padding:6px 4px;border-radius:8px;color:#8aa1bb}
+.grade-row small{grid-column:2;font-size:11.5px;color:#94adc8}
 .grade-row .grade-no{font-family:var(--font-mono);font-size:12px;text-align:center}
 .grade-row.done{color:#d7e8f7}.grade-row.done .grade-no{color:#ffd57a}
 .grade-row.cur{background:#ffd57a14;border:1px solid #ffd57a40}

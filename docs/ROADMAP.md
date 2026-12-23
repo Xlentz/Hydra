@@ -1,8 +1,10 @@
-# Roadmap und offene Punkte (Stand V2.62.0)
+# Roadmap und offene Punkte (Stand V2.66.0)
 
-**Offen seit V2.62.0:** Auto-Ausrichtung in der Story neu, Abnahme auf dem iPhone ausstehend. Vorschlag: `suggestLayer` auch für die
-Einsätze nutzen (gemessen in Flussrichtung 80,2 % → 99,6 % der Teile ohne Nachdrehen richtig); entschieden am 23.12.2026: ja, umgesetzt in V2.64.0.
-V2.62.0 veröffentlicht am 23.12.2026. Gesamt-Audit: Plan `docs/AUDIT-PLAN.md` freigegeben am 23.12.2026, Etappe 1 (Bedienung und Technik) abgeschlossen mit V2.63.0, Ergebnisse in `docs/AUDIT-V2.62.md`; Etappe 2 (Inhalte, neues „Auto“, Fehlerstelle und Rückfrage vor dem ersten Hinweis in den Einsätzen) umgesetzt mit V2.64.0 (veröffentlicht am 23.12.2026); Etappe 3 (Handlung, Schwierigkeit, Darstellung, WebKit) umgesetzt mit V2.65.0, sechs Fragen offen; als Nächstes Etappe 4 (Dokumentation, Abschlussbericht).
+- **Gesamt-Audit:** Plan `docs/AUDIT-PLAN.md` (freigegeben am 23.12.2026), Ergebnisse und Abschlussbericht `docs/AUDIT-V2.62.md`. Etappe 1
+  V2.63.0, Etappe 2 V2.64.0 (veröffentlicht am 23.12.2026), Etappe 3 V2.65.0, Etappe 4 V2.66.0. Die sechs Fragen aus Etappe 3 sind wie
+  vorgeschlagen entschieden und umgesetzt.
+- **Rückmeldung vom iPhone steht aus:** neues „Auto“ (Story V2.62.0, Einsätze V2.64.0), Fehlerstelle, Rückfrage vor dem Hinweis, Aufgabe als Fenster.
+- **Als Nächstes:** Kapitelplan für Akt V zur Freigabe.
 
 ## Empfohlene Reihenfolge
 1. ~~**Abnahme Level 21–150**~~ Stand 14.12.2026: Projektinhaber hat 140 Missionen gelöst (Einfach 46/46, Mittel 40/40, Schwer 51/65, Experte 3/49), keine besonderen Auffälligkeiten. Rückmeldungen zu einzelnen Leveln weiterhin willkommen.
@@ -11,9 +13,9 @@ V2.62.0 veröffentlicht am 23.12.2026. Gesamt-Audit: Plan `docs/AUDIT-PLAN.md` f
 
 Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Schaltwerke (61–80), 6 Portalnetz (81–100), 7 Lastverteilung (101–120), 8 Leitwarte (121–140), 9 Hochspannung (141–150). Keine vom Spieler gesetzten Portale (Entscheidung vom 09.12.2026).
 
-## Story (Stand 22.12.2026)
-- **Akt I–III veröffentlicht** (Kapitel 1–18, 154 Aufgaben, V2.31.0–V2.54.0). Rahmenhandlung `docs/STORY-GESAMTBILD.md`,
-  Pläne `docs/STORY-AKT2-PLAN.md` und `docs/STORY-AKT3-PLAN.md`.
+## Story (Stand 23.12.2026)
+- **Akt I–IV veröffentlicht** (Kapitel 1–24, 207 Aufgaben, V2.31.0–V2.61.0). Rahmenhandlung `docs/STORY-GESAMTBILD.md`,
+  Pläne `docs/STORY-AKT2-PLAN.md`, `docs/STORY-AKT3-PLAN.md`, `docs/STORY-AKT4-PLAN.md`.
 - **Audit V2.54.0 (21.12.2026):** `docs/STORY-AUDIT-V2.54.md` – kein Fehler in der App; Prüfwerkzeuge `story-play` und
   `fault-play` korrigiert; 14 Text-Abweichungen in V2.54.1 behoben; Logbuch-Test `npm run test:logbook` neu.
 - **Entschieden 21.12.2026 (Freigabe „K“ zu den Vorschlägen im Audit):** keine eigene Stufe „Hyper“ (Kapitel 6 spricht von
@@ -49,10 +51,10 @@ Kapitelplan (V2.9.0): 3 Verzweigungen (21–40), 4 Fernleitungen (41–60), 5 Sc
 
 ## Nicht geprüft (bekannte Testlücken)
 - Installationsanleitung (V2.16.0): auf dem iPhone bestätigt (13.12.2026); Android-Ablauf nicht auf einem Gerät nachvollzogen
-- Echtes iPhone mit Safari/WebKit als installierte PWA (alle Browser-Tests liefen in Chromium mit iPhone-Emulation)
+- Echtes iPhone mit Safari als installierte PWA (Browser-Tests laufen in Chromium, seit V2.65.0 zusätzlich in WebKit, dem Browserkern von Safari)
 - Cache-Verhalten des tatsächlichen Webhosters
 - Haptik und Sound
-- Sichere Bereiche (Notch, Home-Leiste): In der Chromium-Emulation sind `env(safe-area-inset-*)` 0. Auf dem iPhone kommen oben und unten Abstände hinzu; ob der Spielbildschirm dort bei großen Brettern scrollt, ist nur auf dem Gerät prüfbar.
+- Sichere Bereiche (Notch, Home-Leiste): seit V2.65.0 in Chromium nachgestellt (390 × 844 und 375 × 812), auf dem Gerät nur stichprobenartig vom Projektinhaber gesehen.
 
 ## Erledigt (Auszug)
 - V2.5.1–2.5.3: Audit-Korrekturen (Level 10 ohne Splitter lösbar, Import-Datenverlust, wirkungslose Sterne, Hinweise, XP-Kurve, Portale)

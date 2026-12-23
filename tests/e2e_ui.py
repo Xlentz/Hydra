@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.65.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.66.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -170,6 +170,10 @@ with sync_playwright() as p:
     e0=len(errs);pg.click('#infoBtn');i1=[pg.evaluate("document.querySelector('#gameDesc').hidden"),pg.get_attribute('#infoBtn','aria-label')]
     pg.click('#infoBtn');i2=[pg.evaluate("document.querySelector('#gameDesc').hidden"),pg.get_attribute('#infoBtn','aria-label')]
     check('Aufgabe-Knopf klappt auf und zu, ohne Fehler',i1==[False,'Aufgabe ausblenden'] and i2==[True,'Aufgabe anzeigen'] and len(errs)==e0,(i1,i2,errs[e0:]))
+    # V2.66.0: Aufgabe liegt als Fenster über dem Brett: nichts verschiebt sich, kein Scrollen; Tippen aufs Brett schließt nur
+    box="(()=>{const r=document.querySelector('.cell').getBoundingClientRect();return [Math.round(r.top),Math.round(r.width),document.documentElement.scrollHeight-innerHeight,document.querySelectorAll('.cell.filled,.cell .pipe-metal').length]})()"
+    b0=pg.evaluate(box);pg.click('#infoBtn');b1=pg.evaluate(box);pg.click('[data-cell="63"]');b2=pg.evaluate(box);zu=pg.evaluate("document.querySelector('#gameDesc').hidden")
+    check('Aufgabe als Fenster: Brett bleibt stehen, Tippen daneben schließt ohne Bauteil',b0==b1==b2 and b1[2]<=0 and zu,(b0,b1,b2,zu))
     pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{reducedMotion:true,sound:false,autoConnect:true,unlockAll:false}}))")
     pg.goto(URL+'?level=14');pg.wait_for_selector('.home-screen')
     check('Gesperrte Mission bleibt gesperrt',pg.evaluate("document.body.dataset.view")=='home' and 'gesperrt' in pg.inner_text('#toast'),pg.inner_text('#toast'))

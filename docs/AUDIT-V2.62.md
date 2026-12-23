@@ -141,3 +141,34 @@ knapp 42 px, bei niedrigen Fenstern (375 × 667, Safari mit Leisten) schrumpfen 
 5. **Offene Aufgabenbeschreibung (ⓘ):** Das Spiel scrollt dann, z. B. Level 250 um 121 px (390 × 844) und 161 px (375 × 812). Das Brett zu verkleinern ergäbe 26-px-Felder. Vorschlag: als
    Fenster über dem Brett zeigen.
 6. **Einfach 33** eine Stufe höher einordnen oder so lassen? Vorschlag: so lassen, die Reihenfolge veröffentlichter Level bleibt stabil.
+
+→ Alle sechs am 23.12.2026 mit „K“ wie vorgeschlagen entschieden, umgesetzt in V2.66.0 (Punkt 6: bleibt so).
+
+## Etappe 4: Restkorrekturen, Testlauf, Dokumentation (V2.66.0)
+
+| Punkt | Ergebnis |
+|---|---|
+| Frage 1 | J9 (beide Fassungen) und Rückblick Kapitel 22: „zwei neue Quellen“ statt „zwei Köpfe“. Lorentz’ Satz „Ein Turm, ein Kopf“ (L20) bleibt als ihre Rechnung stehen |
+| Frage 2 | „Chef“ in I2, O2 und O5 gestrichen |
+| Frage 3 | I5: Vell kennt die Warnung; die Auflösung gibt weiterhin Brandt nach der Mission |
+| Frage 4 | graue Kleintexte (Dienstgrade, Logbuch, Missionsliste, Fußzeilen, Etagen-Tasten) aufgehellt, gemessen mindestens 4,5 : 1; ausgenommen gesperrte Einträge, leere Sterne und Beschriftungen auf der Karte |
+| Frage 5 | Aufgabe (ⓘ) liegt als Fenster über dem Brett; nichts verschiebt sich, Tippen daneben schließt sie, ohne ein Teil zu setzen. Alle 256 Einsätze bei 390 × 844 und 375 × 667 ohne Scrollen |
+| F3 Testlauf | Story-Kapitel 1–24, Prototypen, Logbuch, Darstellungs- und Qualitätsprüfung laufen jetzt bei jedem Push auf GitHub (Job `story-tests`, vier Gruppen), vorher nur von Hand |
+| F4 Dokumentation | README, CLAUDE.md, ROADMAP und Handbuch im Spiel abgeglichen; Handbuch nennt jetzt die markierte Fehlerstelle |
+
+## Abschluss
+**Umfang:** 256 Einsätze, 207 Story-Aufgaben, alle Bildschirme, Spielstand, Offline- und Update-Ablauf, Prüfwerkzeuge.
+
+**Ergebnis:** Alle Einsätze und Story-Aufgaben sind lösbar. Spiel und Löser arbeiten nach denselben Regeln. Die Funde aller Etappen stehen
+in den Tabellen oben und sind behoben oder als Entscheidung festgehalten.
+
+**Grenzen:** Geprüft wurde in Chromium und WebKit, nicht auf einem echten iPhone. Haptik, Ton und Spielgefühl sowie die gefühlte Schwierigkeit
+kann nur ein Spieltest zeigen. Der Suchaufwand des Lösers ist dafür nur ein Anhaltspunkt.
+
+**Bewusst so gelassen:**
+- Level 19 und 20 (9 Spalten) haben bei 390 px Breite 39-px-Felder; bei 375 px Breite liegen auch 8-spaltige Bretter knapp unter 44 px.
+- „Einfach 33“ ist schwerer als seine Nachbarn; die Reihenfolge veröffentlichter Level bleibt stabil.
+- Kapitel 15 springt am Ende von Einfach auf Experte.
+
+**Offene Fäden der Handlung für Akt V und später:** Verbleib von Dr. Lorentz, Handschrift des Zettels L3, zehnter Ausgang (L15),
+Vorgänger von HL-7, Talsperre.

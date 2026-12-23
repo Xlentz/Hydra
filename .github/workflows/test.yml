@@ -117,3 +117,42 @@ jobs:
           name: webkit-test-logs
           path: webkit-*.log
           if-no-files-found: ignore
+
+  # Story durchspielen (seit V2.66.0, Audit F3): vorher nur von Hand gestartet. Vier Gruppen parallel.
+  story-tests:
+    name: Story durchspielen (${{ matrix.gruppe }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - gruppe: Neubau Kapitel 1–6, 13, 14
+            befehle: |
+              node tools/story-play.cjs 1 2 3 4 5 6 13 14
+          - gruppe: Störfälle und Rohrpost Kapitel 7–12, 15–18
+            befehle: |
+              for k in 7 8 9 10 11 12 15 16 17 18; do node tools/fault-play.cjs --story $k; done
+              node tools/fault-play.cjs --tube
+              npm run test:fault
+          - gruppe: Phasen Kapitel 19–24 und Logbuch
+            befehle: |
+              for k in 19 20 21 22 23 24; do node tools/phase-play.cjs --story $k; done
+              node tools/phase-play.cjs
+              npm run test:logbook
+          - gruppe: Darstellung und Qualität
+            befehle: |
+              node tools/story-audit.cjs
+              node tools/story-qa.cjs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright und Chromium installieren
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Durchspielen
+        run: ${{ matrix.befehle }}
+        shell: bash -eo pipefail {0}

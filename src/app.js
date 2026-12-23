@@ -172,7 +172,7 @@ fault:`<svg viewBox="0 0 48 48" fill="none"><rect x="4" y="4" width="40" height=
 };
 const HB=[
  {k:"goal",t:"Ziel",x:"Jede Quelle sendet Strom in Pfeilrichtung. Lege Rohre, bis jede Quelle alle Senken ihrer Farbe erreicht. Der Strom muss durch den Stutzen in die Senke fließen."},
- {k:"controls",t:"Bedienung",x:"Bauteil unten wählen, freies Feld antippen. Ein gesetztes Rohr erneut antippen dreht es um 90°. „Entfernen“ räumt ein Feld, „Auto an“ richtet neue Teile passend zur Leitung aus; der zuletzt gesetzte Bogen dreht sich mit, wenn du daneben weiterbaust. „Fluss testen“ prüft das Netz. ⓘ zeigt die Aufgabe vollständig."},
+ {k:"controls",t:"Bedienung",x:"Bauteil unten wählen, freies Feld antippen. Ein gesetztes Rohr erneut antippen dreht es um 90°. „Entfernen“ räumt ein Feld, „Auto an“ richtet neue Teile passend zur Leitung aus; der zuletzt gesetzte Bogen dreht sich mit, wenn du daneben weiterbaust. „Fluss testen“ prüft das Netz; klappt es nicht, ist das Feld markiert, an dem es hakt. ⓘ zeigt die Aufgabe vollständig."},
  {k:"straight",t:"Gerade",x:"Leitet den Strom geradeaus weiter."},
  {k:"elbow",t:"Bogen",x:"Lenkt den Strom um 90° ab. Jeder Bogen ist eine Richtungsänderung – zähle die Bögen im Inventar."},
  {k:"splitter",t:"Splitter",x:"Teilt den Strom: geradeaus und – in Flussrichtung gesehen – nach links. Beide Abzweige brauchen eine eigene Senke. Die Pfeile auf dem Bauteil zeigen Eingang und Ausgänge."},
@@ -287,6 +287,9 @@ function gameHTML(){
  </section>${modalHTML()}`;
 }
 function toggleInfo(){const d=$("#gameDesc"),b=$("#infoBtn");if(!d||!b)return;const open=d.hidden;d.hidden=!open;b.setAttribute("aria-expanded",String(open));b.setAttribute("aria-label",open?"Aufgabe ausblenden":"Aufgabe anzeigen")}
+// V2.66.0: Die Aufgabe liegt über dem Brett; Tippen daneben oder Escape schließt sie, ohne ein Teil zu setzen.
+document.addEventListener("click",e=>{const d=$("#gameDesc");if(!d||d.hidden||e.target.closest("#infoBtn"))return;if(!e.target.closest("button:not([data-cell])")){e.preventDefault();e.stopPropagation()}toggleInfo()},true);
+document.addEventListener("keydown",e=>{const d=$("#gameDesc");if(e.key==="Escape"&&d&&!d.hidden)toggleInfo()});
 
 function pieceIcon(type){
  if(type==="cross")return `<svg viewBox="0 0 48 36" aria-hidden="true"><path d="M4 18H17M31 18H44"/><path d="M24 3V33"/><path d="M17 12V24M31 12V24" stroke-width="2"/></svg>`;

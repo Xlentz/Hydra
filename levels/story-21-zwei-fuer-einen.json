@@ -1098,7 +1098,7 @@
     "isolate": {
      "after": {
       "from": "Werkmeister Brandt",
-      "text": "Zwei Türme oben, zwei Köpfe unten, in derselben Sekunde. HL-7 hätte es uns früher gesagt. Wir flicken unten, was oben gebaut wird – die Hydra wächst mit der Stadt."
+      "text": "Zwei Türme oben, zwei neue Quellen unten, in derselben Sekunde. HL-7 hätte es uns früher gesagt. Wir flicken unten, was oben gebaut wird – die Hydra wächst mit der Stadt."
      }
     }
    },
@@ -1108,7 +1108,7 @@
    },
    "after": {
     "from": "Mira Okafor",
-    "text": "Zwei Türme oben, zwei Köpfe unten, in derselben Sekunde. Wir haben die ganze Zeit unten repariert, was oben gebaut wird. Die Hydra wächst nicht gegen die Stadt. Sie wächst mit ihr."
+    "text": "Zwei Türme oben, zwei neue Quellen unten, in derselben Sekunde. Wir haben die ganze Zeit unten repariert, was oben gebaut wird. Die Hydra wächst nicht gegen die Stadt. Sie wächst mit ihr."
    },
    "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wachsen zwei neue Quellen auf einmal nach; baue dann mit wenigen Eingriffen um.",
    "hints": [
