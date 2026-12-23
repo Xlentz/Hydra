@@ -37,6 +37,12 @@ with sync_playwright() as p:
                 if rot(i) == s['rotation']: break
                 pg.click('#rotateBtn')
             check(f"Level {lv['id']}: Teil {s['type']} an Feld {i} ausgerichtet", rot(i) == s['rotation'], rot(i))
+        # V2.64.0: Ein zuletzt gesetzter Bogen kann sich beim nächsten Teil mitdrehen („Auto“) – vor dem Test nachsehen
+        for s in lv['solution']:
+            i = s['y'] * lv['cols'] + s['x']
+            for _ in range(4):
+                if rot(i) == s['rotation']: break
+                pg.click(f'[data-cell="{i}"]')
         pg.click('#testBtn')
         try:
             pg.wait_for_selector('#modalBackdrop.show', timeout=3000); title = pg.inner_text('#modalTitle')

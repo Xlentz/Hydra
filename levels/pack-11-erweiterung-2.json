@@ -37,7 +37,7 @@
       "xp": 100,
       "hints": [
         "Zähle die Bögen im Inventar: Jeder Bogen ist eine Richtungsänderung, und alle werden gebraucht.",
-        "Die Senke liegt hinter der Quelle. Der Weg führt erst ganz nach links an den Rand und dann am Rand hinauf.",
+        "Die Senke nimmt Strom nur von links auf. Der Weg führt erst ganz nach links an den Rand und dann am Rand hinauf.",
         "Weg von Cyan: 3× Westen, 2× Norden, 1× Osten, zur Senke."
       ],
       "solution": [
@@ -2461,7 +2461,7 @@
       "xp": 800,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
-        "Cyan springt nach unten und läuft nach Osten in den Splitter; sein gerader Ausgang nimmt das zweite Portal an den linken Rand. Violett teilt sich in der unteren Reihe, beide Ausgänge laufen zum rechten Rand. Orange braucht nur einen Haken nach Westen.",
+        "Cyan springt nach unten und läuft nach Osten in den Splitter; sein gerader Ausgang nimmt das zweite Portal an den linken Rand. Violett teilt sich eine Reihe über dem unteren Rand, beide Ausgänge laufen zum rechten Rand. Orange braucht nur einen Haken nach Westen.",
         "Weg von Cyan: 1× Norden, durch das Portal, 2× Norden, 1× Osten, Splitter – geradeaus: 1× Osten, durch das Portal, 1× Osten, 2× Norden, zur Senke; Abzweig: 2× Norden, 3× Westen, 1× Süden, zur Senke."
       ],
       "solution": [
@@ -2954,7 +2954,7 @@
       "xp": 800,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Ein festes Portal gibt den Strom am Partnerportal in derselben Richtung wieder aus, in der er eingetreten ist. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
-        "Cyan springt zweimal nach Süden und kommt von Osten in den Splitter. Geradeaus geht es links herum nach oben, der Abzweig führt in einem kleinen Haken zurück unter die Quelle. Violett umrundet oben rechts einen Block.",
+        "Cyan springt zweimal nach Süden und kommt von Osten in den Splitter. Geradeaus geht es links herum nach oben, der Abzweig führt am unteren Rand in einem kleinen Haken zur unteren Senke. Violett umrundet oben rechts einen Block.",
         "Weg von Cyan: 1× Süden, durch das Portal, 2× Süden, durch das Portal, 1× Süden, 2× Westen, Splitter – geradeaus: 1× Westen, 2× Norden, 3× Osten, 2× Norden, zur Senke; Abzweig: 2× Süden, 2× Westen, 1× Norden, 1× Osten, zur Senke."
       ],
       "solution": [
@@ -4476,7 +4476,7 @@
       "xp": 800,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
-        "Cyan steigt am rechten Rand auf und teilt sich in der obersten Reihe: geradeaus geht es nach Westen und am linken Bereich hinunter, der Abzweig führt nach Süden und um die Sperre nach rechts. Violett teilt sich direkt neben seiner Quelle am unteren Rand. Orange läuft im Haken durch die Mitte.",
+        "Cyan steigt am rechten Rand auf und teilt sich in der obersten Reihe: geradeaus geht es nach Westen und im linken Bereich hinunter, der Abzweig führt nach Süden und um die Sperre nach rechts. Violett teilt sich direkt neben seiner Quelle am unteren Rand. Orange läuft im Haken durch die Mitte.",
         "Weg von Cyan: 1× Norden, 2× Westen, Splitter – geradeaus: 4× Westen, 3× Süden, zur Senke; Abzweig: 3× Süden, 2× Osten, 1× Süden, zur Senke."
       ],
       "solution": [

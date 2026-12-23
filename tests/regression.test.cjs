@@ -33,7 +33,7 @@ assert.doesNotThrow(() => { const r = E.simulate({ cols: 3, rows: 3, inventory: 
 for (const [id, type, at, feeder] of [[8, 'splitter', [2, 2], [1, 2]], [10, 'splitter', [2, 3], [1, 3]]]) {
   const l = lvl(id), m = map(l, [S(...feeder)]);
   for (let pref = 0; pref < 4; pref++) {
-    const s = E.suggestPlacement(l, m, E.indexOf(at[0], at[1], l.cols), type, pref);
+    const s = E.suggestLayer(E.flat(l), m, E.indexOf(at[0], at[1], l.cols), type, pref);
     assert.equal(E.splitterDirections({ rotation: s.rotation }).input, 3, `${type} Vorgabe ${pref}: Eingang muss nach Westen zeigen`);
   }
 }

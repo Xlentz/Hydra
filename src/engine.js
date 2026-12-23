@@ -189,7 +189,7 @@
           const piece=placeMap.get(idx);
           if(!piece||!PIECES[piece.type])return {ok:false,reason:"Leitung unterbrochen – am Pfeil geht es weiter.",path:localPath};
           const entry=OPP(out),ports=portsFor(piece);
-          if(!ports.includes(entry))return {ok:false,reason:"Ein Bauteil zeigt nicht zur Leitung – drehe es.",path:localPath};
+          if(!ports.includes(entry))return {ok:false,reason:piece.type==="splitter"?"Splitter falsch gedreht – hier ist nicht sein Eingang.":"Ein Bauteil zeigt nicht zur Leitung – drehe es.",path:localPath};
           if(piece.type==="portal"){
             const mate=portalMate.get(idx);
             if(mate===undefined)return {ok:false,reason:"Das Portal hat kein gültiges Gegenstück.",path:localPath};
@@ -251,69 +251,6 @@
     return {ok:errors.length===0&&routes.every(r=>r.ok),errors,routes,usedPipes:occupied.size,inventoryUsed,inventory:level.inventory};
   }
 
-  // Find the best orientation for a newly placed pipe by matching ports
-  // that already face the empty cell from adjacent sources, sinks or pipes.
-  function suggestPlacement(level, placements, cellIndex, type, preferredRotation = 0) {
-    if (!level || !PIECES[type] || !Number.isInteger(cellIndex) ||
-        cellIndex < 0 || cellIndex >= level.cols * level.rows) {
-      return { valid:false, snapped:false, rotation:mod4(preferredRotation), matches:0, required:[] };
-    }
-    const map = placements instanceof Map ? placements : new Map(
-      Object.entries(placements || {}).map(([k,v]) => [Number(k),v])
-    );
-    const x = cellIndex % level.cols, y = Math.floor(cellIndex / level.cols);
-    const fixed = new Map();
-    for (const source of level.sources || []) fixed.set(indexOf(source.x,source.y,level.cols), {kind:"source", ports:[source.out]});
-    for (const target of level.targets || []) fixed.set(indexOf(target.x,target.y,level.cols), {kind:"target", ports:[target.entry]});
-    for (const wall of level.walls || []) fixed.set(indexOf(wall.x,wall.y,level.cols), {kind:"wall", ports:[]});
-    for (const v of level.valves || []) fixed.set(indexOf(v.x,v.y,level.cols), {kind:"valve", ports:[v.dir, OPP(v.dir)]});
-
-    const required = [];
-    for (let direction=0; direction<4; direction++) {
-      const nx=x+DELTA[direction].x, ny=y+DELTA[direction].y;
-      if (nx<0 || ny<0 || nx>=level.cols || ny>=level.rows) continue;
-      const ni=indexOf(nx,ny,level.cols);
-      let neighbor=fixed.get(ni);
-      if (!neighbor) {
-        const placed=map.get(ni);
-        if (placed && PIECES[placed.type]) neighbor={kind:"pipe",ports:portsFor(placed)};
-      }
-      if (!neighbor || neighbor.kind==="wall") continue;
-      // The adjacent object must have an open connector pointing into this cell.
-      if (neighbor.ports.includes(OPP(direction))) required.push(direction);
-    }
-
-    const candidates=[];
-    const seen=new Set();
-    for(let r=0;r<4;r++) {
-      const candidatePorts=portsFor({type,rotation:r});
-      const signature=[...candidatePorts].sort((a,b)=>a-b).join(",");
-      if(seen.has(signature)) continue;
-      seen.add(signature);
-      const matches=required.filter(d=>candidatePorts.includes(d));
-      candidates.push({rotation:r,ports:candidatePorts,matches:matches.length});
-    }
-    const best=Math.max(0,...candidates.map(c=>c.matches));
-    const winners=candidates.filter(c=>c.matches===best);
-    const preferred=mod4(preferredRotation);
-    // V2.5.1: Beim Splitter zählt die Rolle der Anschlüsse. Der Eingang (W) muss zu einem Nachbarn zeigen.
-    let pool=winners;
-    if(type==="splitter"&&required.length){
-      const withInput=winners.filter(c=>required.includes(mod4(DIR.W+c.rotation)));
-      if(withInput.length) pool=withInput;
-    }
-    const chosen=pool.find(c=>c.rotation===preferred) || pool[0];
-    return {
-      valid:true,
-      snapped:best>0,
-      rotation:chosen ? chosen.rotation : preferred,
-      matches:best,
-      required:required.slice(),
-      matched:chosen ? required.filter(d=>chosen.ports.includes(d)) : [],
-      unmatched:chosen ? required.filter(d=>!chosen.ports.includes(d)) : []
-    };
-  }
-
   function solutionMap(level) {
     return new Map((level.solution || []).map(p => [
       indexOf(p.x,p.y,level.cols), { ...p, type:p.type, rotation:mod4(p.rotation||0) }
@@ -340,6 +277,8 @@
     // auseinander (auch andere Etage); neutral – jede Farbe, aber nur eine Leitung; in beide Richtungen; keine Pflicht.
     for (const t of level.tubes || []) for (const [e, o] of [["a", "b"], ["b", "a"]])
       fixed.set(at(t[e].x, t[e].y, t[e].z), { kind: "tube", data: t, end: t[e], other: t[o] });
+    // Feste Portale (seit V2.64.0, für die Einsätze über flat): Strom tritt am Partner in Eintrittsrichtung wieder aus.
+    for (const p of level.fixedPortals || []) { const q = level.fixedPortals.find(o => o !== p && o.pairId === p.pairId); if (q) fixed.set(at(p.x, p.y, p.z), { kind: "portal", other: q }); }
     const LABEL = { straight: "Gerade", elbow: "Bogen", shaft: "Schacht", splitter: "Splitter", cross: "Kreuzung" };
     const used = { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0 };
     for (const [i, p] of map) {
@@ -388,6 +327,12 @@
             const o = f.other; x = o.x; y = o.y; z = o.z; out = o.dir;
             route.path.push({ index: at(x, y, z), x, y, z, kind: "tube-exit", type: "tube", tube: f.data.id, entry: null, exit: out });
             continue;
+          }
+          if (f && f.kind === "portal") {
+            const o = f.other, m = at(o.x, o.y, o.z); if (seen.has(i) || seen.has(m)) return fail("Portal-Schleife erkannt.");
+            seen.add(i); seen.add(m); if (!claim(i) || !claim(m)) return fail("Zwei Farben dürfen sich kein Portal teilen.");
+            route.path.push({ index: i, x, y, z, kind: "portal", type: "portal", entry, exit: out }, { index: m, x: o.x, y: o.y, z: o.z, kind: "portal-exit", type: "portal", entry: null, exit: out });
+            x = o.x; y = o.y; z = o.z; continue;
           }
           if (f && f.kind === "target") {
             const t = f.data; route.path.push({ index: i, x, y, z, kind: "target", entry, exit: null });
@@ -465,6 +410,7 @@
     for (const o of level.targets) fixed.set(key(o), { kind: "target", o });
     for (const o of level.valves || []) fixed.set(key(o), { kind: "valve", o });
     for (const t of level.tubes || []) for (const e of [t.a, t.b]) fixed.set(key(e), { kind: "tube", o: e });
+    for (const p of level.fixedPortals || []) fixed.set(key(p), { kind: "portal", o: level.fixedPortals.find(q => q !== p && q.pairId === p.pairId) || p });
     const step = (i, d) => { const [x, y, z] = pos(i), nx = x + DELTA[d].x, ny = y + DELTA[d].y; return nx < 0 || ny < 0 || nx >= cols || ny >= rows ? -1 : at(nx, ny, z); };
     const analyse = () => { // offene Enden je Feld und Farbe der stromführenden Teile
       const tips = new Map(), color = new Map(), reached = new Set();
@@ -496,6 +442,10 @@
         if (f.kind === "source") return f.o.out === OPP(d) && !foreign(f.o) && role !== "out" ? 10 : -8;
         if (f.kind === "target") return f.o.entry === OPP(d) && !foreign(f.o) && role !== "in" && !A.reached.has(n) ? 10 : -8;
         if (f.kind === "valve") return foreign(f.o) || f.o.dir % 2 !== d % 2 || (role === "out" && f.o.dir !== d) || (role === "in" && f.o.dir === d) ? -8 : 10;
+        if (f.kind === "portal") { // schon genutzt oder am Partner geht es nicht weiter: Sackgasse
+          if (A.color.has(n)) return -8;
+          const m = step(key(f.o), role === "in" ? OPP(d) : d), g = m < 0 ? null : fixed.get(m); return m < 0 || (g && (g.kind === "wall" || g.kind === "source")) ? -8 : 6;
+        }
         return f.o.dir === OPP(d) ? 6 : -8;
       }
       const p = map.get(n); if (!p) return 0;
@@ -531,5 +481,19 @@
     return { rotation: best.rotation, aligned: best.hit, open: !!tip && type === "elbow" && !best.out, turned };
   }
 
-  root.HydraEngine = Object.freeze({ DIR, OPP, PIECES, portsFor, splitterDirections, indexOf, validateLevel, simulate, suggestPlacement, solutionMap, withFixed, simulateLayers, shaftPort, suggestLayer });
+  // V2.64.0: Einsätze (eine Ebene, ohne z) für die Logik der Etagen-Bretter aufbereiten
+  function flat(level) {
+    const z = o => ({ ...o, z: 0 }), r = { ...level, layers: 1 };
+    for (const k of ["sources", "targets", "walls", "valves", "checkpoints", "fixedPortals"]) r[k] = (level[k] || []).map(z);
+    return r;
+  }
+  // V2.64.0: Feld, an dem es nach einem fehlgeschlagenen Test hakt (Einsätze); -1 = kein Fehler gefunden
+  function faultCell(level, placements) {
+    const L = flat(level), res = simulateLayers(L, placements), bad = res.routes.find(r => !r.ok); if (!bad) return -1;
+    if (bad.errAt !== null) return bad.errAt;
+    const on = new Set(bad.path.map(g => g.index)), miss = /^Nicht alle Senken/.test(bad.reason) && level.targets.find(t => t.id === bad.id && !on.has(indexOf(t.x, t.y, level.cols)));
+    return miss ? indexOf(miss.x, miss.y, level.cols) : bad.path[bad.path.length - 1].index;
+  }
+
+  root.HydraEngine = Object.freeze({ DIR, OPP, PIECES, portsFor, splitterDirections, indexOf, validateLevel, simulate, solutionMap, withFixed, simulateLayers, shaftPort, suggestLayer, flat, faultCell });
 })(typeof window !== "undefined" ? window : globalThis);

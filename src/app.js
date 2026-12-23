@@ -168,7 +168,7 @@ fault:`<svg viewBox="0 0 48 48" fill="none"><rect x="4" y="4" width="40" height=
 };
 const HB=[
  {k:"goal",t:"Ziel",x:"Jede Quelle sendet Strom in Pfeilrichtung. Lege Rohre, bis jede Quelle alle Senken ihrer Farbe erreicht. Der Strom muss durch den Stutzen in die Senke fließen."},
- {k:"controls",t:"Bedienung",x:"Bauteil unten wählen, freies Feld antippen. Ein gesetztes Rohr erneut antippen dreht es um 90°. „Entfernen“ räumt ein Feld, „Auto an“ richtet neue Teile zu ihren Nachbarn aus; in der Story dreht sich der zuletzt gesetzte Bogen mit, wenn du daneben weiterbaust. „Fluss testen“ prüft das Netz. ⓘ zeigt die Aufgabe vollständig."},
+ {k:"controls",t:"Bedienung",x:"Bauteil unten wählen, freies Feld antippen. Ein gesetztes Rohr erneut antippen dreht es um 90°. „Entfernen“ räumt ein Feld, „Auto an“ richtet neue Teile passend zur Leitung aus; der zuletzt gesetzte Bogen dreht sich mit, wenn du daneben weiterbaust. „Fluss testen“ prüft das Netz. ⓘ zeigt die Aufgabe vollständig."},
  {k:"straight",t:"Gerade",x:"Leitet den Strom geradeaus weiter."},
  {k:"elbow",t:"Bogen",x:"Lenkt den Strom um 90° ab. Jeder Bogen ist eine Richtungsänderung – zähle die Bögen im Inventar."},
  {k:"splitter",t:"Splitter",x:"Teilt den Strom: geradeaus und – in Flussrichtung gesehen – nach links. Beide Abzweige brauchen eine eigene Senke. Die Pfeile auf dem Bauteil zeigen Eingang und Ausgänge."},
@@ -319,7 +319,7 @@ function boardHTML(){
  const valveAt=new Map((l.valves||[]).map(v=>[Engine.indexOf(v.x,v.y,l.cols),{...v,color:(l.sources.find(s=>s.id===v.id)||{}).color||"#ffffff"}]));
  for(let y=0;y<l.rows;y++)for(let x=0;x<l.cols;x++){const i=Engine.indexOf(x,y,l.cols),s=sourceAt.get(i),t=targetAt.get(i),piece=placements.get(i)||fixedPortalAt.get(i),wall=wallSet.has(i),route=routeSegment(i);
    const cp=cpAt.get(i),valve=valveAt.get(i);
-   let cls="cell"+(cp?" checkpoint":"")+(valve?" valve":"")+(wall?" wall":"")+(s?" source":"")+(t?" target":"")+(piece&&piece.fixed?" fixed-portal":"")+(selectedCell===i?" selected":"")+(route?" flowed":"")+"";
+   let cls="cell"+(cp?" checkpoint":"")+(valve?" valve":"")+(wall?" wall":"")+(s?" source":"")+(t?" target":"")+(piece&&piece.fixed?" fixed-portal":"")+(selectedCell===i?" selected":"")+(route?" flowed":"")+(lyErr===i?" ly-err":"");
    let content=s?endpointHTML(s,true):t?endpointHTML(t,false):wall?WALL_SVG:valve?valveHTML(valve,route):piece?pipeHTML(piece,route,i):tips.has(i)?tipHTML(tips.get(i)):'<span class="cell-dot" aria-hidden="true"></span>';
    if(cp)content=checkpointHTML(cp,route)+content;
    html+=`<button class="${cls}" data-cell="${i}"${s||t?` style="--endpoint:${(s||t).color}"`:cp?` style="--cp:${cp.color}"`:valve?` style="--valve:${valve.color}"`:""} aria-label="${cp?`Messpunkt ${cp.id}, `:""}${valve?`Ventil ${valve.id}, Durchfluss nur nach ${DIR_WORD[valve.dir]}`:s?`Quelle ${s.id}, Richtung ${dirLabel(s.out)}`:t?`Senke ${t.label||t.id}, Eingang ${dirLabel(t.entry)}`:wall?"Hindernis":piece?`${Engine.PIECES[piece.type].label}, ${piece.rotation*90} Grad${piece.type==="portal"?`, ${piece.fixed?"festes ":""}Portal ${pairLabel(piece.pairId)}`:""}`:tips.has(i)?`Freies Feld, hier fließt Strom nach ${["Norden","Osten","Süden","Westen"][tips.get(i).dir]} weiter`:"Freies Feld"}">${content}</button>`;
@@ -537,14 +537,14 @@ function isoHTML(){const l=currentLevel,L=l.layers,res=lastResult||lyPre,n=l.col
 function bindLayers(){document.querySelectorAll("#board .ly-plane,#layerTabs [data-layer]").forEach(b=>b.onclick=()=>{layerZ=Number(b.dataset.layer);isoView=false;storyTaught();refreshGame();fitBoard()}); /* V2.54.1: Größe nach Wechsel aus 3D neu berechnen */
  const t=$("#ly3d");if(t)t.onclick=()=>{isoView=!isoView;refreshGame();fitBoard()}}
 function updateLayerChrome(){lyPre=lySim();const tabs=$("#layerTabs");if(tabs)tabs.innerHTML=layerTabsHTML();const b=$("#board");if(b){b.classList.toggle("iso",isoView);b.setAttribute("aria-label",isoView?"Spielfeld, 3D-Ansicht":`Spielfeld, Etage ${layerZ+1}`)}const t=$("#ly3d");if(t){t.classList.toggle("on",isoView);t.setAttribute("aria-pressed",String(isoView))}}
-// V2.62.0: Auto-Ausrichtung auf Etagen-Brettern (Engine.suggestLayer). lyGuessed = zuletzt gesetztes Teil mit nur geratenem
+// V2.62.0: Auto-Ausrichtung auf Etagen-Brettern (Engine.suggestLayer), seit V2.64.0 auch in den Einsätzen. lyGuessed = zuletzt gesetztes Teil mit nur geratenem
 // Ausgang; es dreht sich mit, wenn das nächste Teil daneben gesetzt wird. Gilt nur für dieses eine Teil und nur unverändert.
 let lyGuessed=null;
 function lyGuess(auto,cell){lyGuessed=auto&&auto.open?{map:placements,cell,rotation:placements.get(cell).rotation}:null}
 function lySuggest(index,type,link){if(!saveData.settings.autoConnect)return null;
  const g=lyGuessed&&lyGuessed.map===placements&&placements.has(lyGuessed.cell)?new Map([[lyGuessed.cell,lyGuessed.rotation]]):null,m=new Map();
  for(const [i,p] of placements)m.set(i,p.type==="portal"?{type:"shaft",rotation:p.rotation,link:p.link}:p);
- const s=Engine.suggestLayer(currentLevel,m,index,type,rotation,{link,guessed:g});
+ const s=Engine.suggestLayer(LY()?currentLevel:Engine.flat(currentLevel),m,index,type,rotation,{link,guessed:g});
  if(s.turned)placements.get(s.turned.index).rotation=s.turned.rotation;return s}
 function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get(index);
  if(f==="wall"&&l.logbook){const [x,y,z]=lyPos(index);if(l.logbook.x===x&&l.logbook.y===y&&l.logbook.z===z){storyLogFind(l.logbook);return}}
@@ -838,7 +838,7 @@ function startLevel(id){
  // Jede Mission beginnt mit leerem Brett (V2.15.1); früher gespeicherte Bretter werden dabei entfernt.
  placements=new Map();
  const p=saveData.levels[id];if(p&&("board" in p||"switchVerifiedBranches" in p)){delete p.board;delete p.switchVerifiedBranches;persist()}
- history=[];selectedCell=null;selectedType="straight";rotation=0;lastResult=null;flowing=false;hintIndex=0;hintsUsed=0;failedTests=0;show("game");maybeShowIntro();
+ history=[];selectedCell=null;selectedType="straight";rotation=0;lastResult=null;flowing=false;hintIndex=0;hintsUsed=0;failedTests=0;lyErr=null;show("game");maybeShowIntro();
 }
 function bindGame(){
  $("#exitGame").onclick=()=>{if(winNow())return;clearTimeout(runFlowLayers.t);storyBoardSave();show(currentLevel&&currentLevel.story?"story":currentLevel&&currentLevel.faultProto?"fault":currentLevel&&currentLevel.tubeProto?"tubes":currentLevel&&currentLevel.phaseProto?"phases":LY()?"home":"levels")};if(LY())bindLayers()
@@ -847,9 +847,9 @@ function bindGame(){
  $("#rotateBtn").onclick=rotateSelection;
  $("#autoConnectBtn").onclick=toggleAutoConnect;
  $("#undoBtn").onclick=undo;
- $("#resetBtn").onclick=()=>confirmModal(phaseLater()?"Phase neu beginnen":"Mission neu starten",phaseLater()?"Zurück zum Netz zu Beginn dieser Phase?":currentLevel.fault?"Alle Änderungen verwerfen? Das alte Netz liegt danach wieder wie zu Beginn.":"Alle von dir gesetzten Teile entfernen?",()=>{placements=LY()?lyInitPlacements():new Map();history=[];selectedCell=null;lastResult=null;refreshGame();storyBoardSave();if(currentLevel.fault)setFeedback("Altes Netz wiederhergestellt.","Alle Änderungen sind verworfen.");else setFeedback("Raster zurückgesetzt.","Setze die Leitungen neu.")});
+ $("#resetBtn").onclick=()=>confirmModal(phaseLater()?"Phase neu beginnen":"Mission neu starten",phaseLater()?"Zurück zum Netz zu Beginn dieser Phase?":currentLevel.fault?"Alle Änderungen verwerfen? Das alte Netz liegt danach wieder wie zu Beginn.":"Alle von dir gesetzten Teile entfernen?",()=>{placements=LY()?lyInitPlacements():new Map();history=[];selectedCell=null;lastResult=null;lyErr=null;refreshGame();storyBoardSave();if(currentLevel.fault)setFeedback("Altes Netz wiederhergestellt.","Alle Änderungen sind verworfen.");else setFeedback("Raster zurückgesetzt.","Setze die Leitungen neu.")});
  $("#testBtn").onclick=runFlow;
- $("#hintBtn").onclick=showHint;
+ $("#hintBtn").onclick=askHint;
  $("#infoBtn").onclick=toggleInfo;
  $("#modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")dismissModal()};
 }
@@ -861,21 +861,19 @@ function tapCell(index){
  if(isFixed){setFeedback("Feld belegt.","Quelle, Senke, Hindernisse, feste Portale und Ventile lassen sich nicht ändern.");return}
  const prior=placements.get(index);
  if(prior&&prior.type==="portal"&&selectedType==="portal"){repairPortal(index);return}
- if(prior){pushHistory();tactile(selectedType==="erase"?"tap":"rotate");if(selectedType==="erase"){placements.delete(index);selectedCell=null;setFeedback("Rohr entfernt.","Das Feld ist wieder frei.");}else{prior.rotation=(prior.rotation+1)%4;selectedCell=index;rotation=prior.rotation;setFeedback("Rohr gedreht.",`Neue Ausrichtung: ${rotation*90}°.`);}lastResult=null;refreshGame();return}
+ if(prior){pushHistory();tactile(selectedType==="erase"?"tap":"rotate");if(selectedType==="erase"){placements.delete(index);selectedCell=null;setFeedback("Rohr entfernt.","Das Feld ist wieder frei.");}else{prior.rotation=(prior.rotation+1)%4;selectedCell=index;rotation=prior.rotation;setFeedback("Rohr gedreht.",`Neue Ausrichtung: ${rotation*90}°.`);}lastResult=null;lyErr=null;refreshGame();return}
  if(selectedType==="erase"){setFeedback("Kein Rohr vorhanden.","Wähle ein belegtes Feld zum Entfernen.");return}
  if(inventoryRemaining(selectedType)<=0){setFeedback("Bauteil-Limit erreicht.",`Alle ${currentLevel.inventory[selectedType]||0} ${({straight:"Geraden",elbow:"Bögen",splitter:"Splitter",cross:"Kreuzungen",portal:"Portale"})[selectedType]||Engine.PIECES[selectedType].label} sind verbaut. Entferne zuerst ein Teil dieser Art.`);return}
- let placedRotation=rotation, snap=null;
- if(saveData.settings.autoConnect){
-  snap=Engine.suggestPlacement(currentLevel,Engine.withFixed(currentLevel,placements),index,selectedType,rotation);
-  if(snap.valid&&snap.snapped)placedRotation=snap.rotation;
- }
- pushHistory();tactile("place");placements.set(index,{type:selectedType,rotation:placedRotation,...(selectedType==="portal"?{pairId:nextPairId()}:{})});selectedCell=index;rotation=placedRotation;lastResult=null;
- if(snap?.snapped&&selectedType!=="portal"){
-  const directions=snap.matched.map(d=>DIRNAME[d]).join(" + ");
-  setFeedback("Rohr ausgerichtet.",`Anschluss nach ${directions}. Antippen dreht das Rohr.`);
- }else{
-  setFeedback(selectedType==="portal"?portalFeedback(index)[0]:"Rohr eingesetzt.",selectedType==="portal"?portalFeedback(index)[1]:saveData.settings.autoConnect?"Kein offenes Rohrende daneben. Antippen dreht das Rohr.":"Automatische Ausrichtung ist ausgeschaltet.");
- }
+ const isPortal=selectedType==="portal",auto=!!saveData.settings.autoConnect;
+ pushHistory();tactile("place");lyErr=null;
+ // V2.64.0: dieselbe Ausrichtung wie in der Story (berücksichtigt Flussrichtung, Hindernisse, Farben und den Weg zur Senke)
+ const snap=isPortal?null:lySuggest(index,selectedType),r=snap&&snap.aligned?snap.rotation:rotation;
+ placements.set(index,{type:selectedType,rotation:r,...(isPortal?{pairId:nextPairId()}:{})});selectedCell=index;rotation=r;lastResult=null;lyGuess(snap,index);
+ if(isPortal)setFeedback(...portalFeedback(index));
+ else if(selectedType==="cross")setFeedback("Kreuzung eingesetzt.","Zwei getrennte Durchgänge, drehen ist nicht nötig.");
+ else if(snap&&snap.turned)setFeedback("Rohr ausgerichtet.","Das Teil davor hat sich passend mitgedreht.");
+ else if(snap&&snap.aligned)setFeedback("Rohr ausgerichtet.","Passend zu den Nachbarn. Antippen dreht das Rohr.");
+ else setFeedback("Rohr eingesetzt.",auto?"Kein offenes Rohrende daneben. Antippen dreht das Rohr.":"Automatische Ausrichtung ist ausgeschaltet.");
  refreshGame();
 }
 function isUnlocked(id){if(saveData.settings.unlockAll||levelProgress(id).completed)return true;const p=tierPos[id];return !!p&&tierOpen(p.ti)&&p.i<=tierDone(p.ti)}
@@ -929,7 +927,7 @@ function toggleAutoConnect(){
  setFeedback(saveData.settings.autoConnect?"Auto-Ausrichtung aktiviert.":"Auto-Ausrichtung deaktiviert.",saveData.settings.autoConnect?"Neue Rohre richten ihre Anschlüsse an benachbarten Rohrenden aus.":"Neue Rohre behalten die manuell gewählte Drehung.");
 }
 function rotateSelection(){tactile("rotate");if(selectedCell!==null&&placements.has(selectedCell)){pushHistory();const p=placements.get(selectedCell);p.rotation=(p.rotation+1)%4;rotation=p.rotation;lastResult=null;setFeedback("Rohr gedreht.",`Ausrichtung ${rotation*90}°.`);refreshGame();}else{rotation=(rotation+1)%4;$("#rotationLabel").textContent=rotation*90+"°";setFeedback("Ausrichtung geändert.","Gilt für das nächste eingesetzte Rohr.")}}
-function undo(){const s=history.pop();if(!s){setFeedback("Nichts rückgängig.","Es gibt keine vorherige Aktion.");return}placements=new Map(s.placements);selectedCell=s.selectedCell;rotation=s.rotation;selectedType=s.selectedType;lastResult=null;refreshGame();storyBoardSave();setFeedback("Aktion zurückgenommen.","Vorheriger Zustand wiederhergestellt.")}
+function undo(){const s=history.pop();if(!s){setFeedback("Nichts rückgängig.","Es gibt keine vorherige Aktion.");return}placements=new Map(s.placements);selectedCell=s.selectedCell;rotation=s.rotation;selectedType=s.selectedType;lastResult=null;lyErr=null;refreshGame();storyBoardSave();setFeedback("Aktion zurückgenommen.","Vorheriger Zustand wiederhergestellt.")}
 // V2.63.0: Abschluss nach der Fluss-Animation. Gilt nur, solange das geprüfte Netz unverändert ist (sonst übernähme die nächste Phase ein
 // geändertes Netz); wer in der Wartezeit „Zurück“ tippt, bekommt den Abschluss sofort (winNow), statt ihn zu verlieren.
 let winWait=null;
@@ -940,6 +938,8 @@ function runFlow(){
  lastResult=Engine.simulate(currentLevel,placements);
  tactile(lastResult.ok?"success":"error");
  flowing=lastResult.ok;
+ // V2.64.0: Fehlerstelle wie in der Story auf dem Brett markieren
+ lyErr=lastResult.ok?null:Engine.faultCell(currentLevel,Engine.withFixed(currentLevel,placements));
  refreshGame();
  if(lastResult.ok){
   const count=placements.size,stars=starRating(),pr=levelProgress(currentLevel.id),first=!pr.completed,previousStars=pr.stars;
@@ -962,6 +962,10 @@ function refreshFlowState(){
 function setFeedback(a,b){const el=$("#gameFeedback");if(el)el.innerHTML=`<b>${esc(a)}</b> ${esc(b)}`}
 // V2.63.0: lastBuy – ein Doppeltipp direkt nach einem Kauf kauft keinen zweiten Hinweis
 let lastBuy=0;
+// V2.64.0: In den Einsätzen kostet der erste Hinweis einen Stern – vorher nachfragen (nicht, wenn die 3 Sterne schon gesichert sind)
+function askHint(){const free=currentLevel.story||currentLevel.storyLabel||hintsUsed>0||levelProgress(currentLevel.id).stars>=3;if(free)return showHint();
+ const max=failedTests>3?1:2;
+ openModal("Hinweis anzeigen?",`Danach ${max===1?"ist noch 1 Stern":"sind höchstens 2 Sterne"} möglich. Weitere Hinweise kosten nichts mehr. Beim nächsten Öffnen der Mission sind wieder 3 Sterne möglich.`,'<button class="action-btn" data-modal-close>Abbrechen</button><button class="action-btn primary" id="hintYes">Hinweis zeigen</button>');$("#hintYes").onclick=showHint}
 function showHint(){const hints=currentLevel.hints||[];hintIndex=Math.min(hintIndex,hints.length-1);hintsUsed=1;const hc=$("#hintCount");if(hc)hc.textContent=hintCountLabel();
  const st=currentLevel.story,sv=st?storyLoad():null,paid=st?Math.max(1,(sv.hints||{})[st.id]||1):hints.length,ri=st?radioInfo(sv):null,more=hintIndex<hints.length-1,free=hintIndex+1<paid;
  let btn="";if(more)btn=free||!st?'<button class="action-btn primary" id="nextHint">Nächster Hinweis →</button>':ri.left>0?`<button class="action-btn primary radio-buy" id="nextHint" aria-label="Hinweis ${hintIndex+2} für 1 Funkspruch">Hinweis ${hintIndex+2} · 📻 1</button>`:"";

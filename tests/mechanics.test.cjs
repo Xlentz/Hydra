@@ -55,7 +55,7 @@ assert.equal(E.validateLevel({ ...vl, valves: [{ x: 2, y: 0, id: 'Z', dir: 1 }] 
 assert.equal(E.validateLevel({ ...vl, valves: [{ x: 0, y: 0, id: 'A', dir: 1 }] }).valid, false, 'Ventil auf belegtem Feld');
 assert.equal(E.validateLevel({ ...vl, valves: [{ x: 2, y: 0, id: 'A', dir: 5 }] }).valid, false, 'Ventil ohne gültige Richtung');
 assert.equal(E.simulate(vl, at(vl, [[1, 0, 'straight'], [2, 0, 'straight'], [3, 0, 'straight']])).ok, false, 'Ventilfeld nicht bebaubar');
-assert.equal(E.suggestPlacement(vl, new Map(), E.indexOf(3, 0, 5), 'straight', 1).rotation, 0, 'Auto-Ausrichtung am Ventil');
+assert.equal(E.suggestLayer(E.flat(vl), new Map(), E.indexOf(3, 0, 5), 'straight', 1).rotation % 2, 0, 'Auto-Ausrichtung am Ventil');
 const { enumerate } = require('../tools/solver.cjs');
 assert.equal(enumerate(vl, { verify: true }).count, 1, 'Solver: Ventil in Pfeilrichtung');
 assert.equal(enumerate({ ...vl, valves: [{ x: 2, y: 0, id: 'A', dir: 3 }], inventory: { straight: 2 } }, { verify: true }).count, 0, 'Solver: Ventil gegen die Richtung');

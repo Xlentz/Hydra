@@ -40,17 +40,18 @@ assert.equal(E.simulate(L[0], unknownPiece).ok, false, 'removed module must be r
 
 // Smart placement: straight, elbow and splitter keep their automatic alignment.
 const snapLevel = { cols: 4, rows: 3, inventory: { straight: 3, elbow: 2, splitter: 1, portal: 2 }, sources: [{ x: 0, y: 1, id: 'A', color: '#19e5ff', out: 1 }], targets: [{ x: 3, y: 1, id: 'A', color: '#19e5ff', entry: 3 }], walls: [] };
-const straightSnap = E.suggestPlacement(snapLevel, new Map(), idx(snapLevel, 1, 1), 'straight', 1);
-assert.equal(straightSnap.snapped, true);
-assert.equal(straightSnap.rotation, 0);
+const snap = (l, ...a) => E.suggestLayer(E.flat(l), ...a); // V2.64.0: dieselbe Logik wie in der Story
+const straightSnap = snap(snapLevel, new Map(), idx(snapLevel, 1, 1), 'straight', 1);
+assert.equal(straightSnap.aligned, true);
+assert.equal(straightSnap.rotation % 2, 0);
 const elbowSnapLevel = { cols: 3, rows: 3, inventory: { straight: 2, elbow: 2, splitter: 1, portal: 2 }, sources: [{ x: 1, y: 0, id: 'A', color: '#19e5ff', out: 2 }], targets: [{ x: 2, y: 1, id: 'A', color: '#19e5ff', entry: 3 }], walls: [] };
-const elbowSnap = E.suggestPlacement(elbowSnapLevel, new Map(), idx(elbowSnapLevel, 1, 1), 'elbow', 2);
-assert.equal(elbowSnap.snapped, true);
+const elbowSnap = snap(elbowSnapLevel, new Map(), idx(elbowSnapLevel, 1, 1), 'elbow', 2);
+assert.equal(elbowSnap.aligned, true);
 assert.equal(elbowSnap.rotation, 0);
 // Splitter: Eingang (W der Grunddrehung) zeigt zur Leitung, die von Westen kommt.
 const splitSnapLevel = { cols: 4, rows: 3, inventory: { straight: 1, splitter: 1 }, sources: [{ x: 0, y: 1, id: 'A', color: '#19e5ff', out: 1 }], targets: [{ x: 3, y: 1, id: 'A', color: '#19e5ff', entry: 3 }], walls: [] };
-const splitSnap = E.suggestPlacement(splitSnapLevel, new Map([[idx(splitSnapLevel, 1, 1), { type: 'straight', rotation: 0 }]]), idx(splitSnapLevel, 2, 1), 'splitter', 1);
-assert.equal(splitSnap.snapped, true);
+const splitSnap = snap(splitSnapLevel, new Map([[idx(splitSnapLevel, 1, 1), { type: 'straight', rotation: 0 }]]), idx(splitSnapLevel, 2, 1), 'splitter', 1);
+assert.equal(splitSnap.aligned, true);
 assert.equal(splitSnap.rotation, 0);
 console.log('PASS Auto-Ausrichtung: Gerade, Bogen und Splitter.');
 

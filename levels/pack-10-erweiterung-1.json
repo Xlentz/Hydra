@@ -1854,7 +1854,7 @@
       "xp": 200,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
-        "Orange und Violett haben kurze Wege unten links – lege sie zuerst. Cyans Splitter liegt direkt hinter der Quelle, der Abzweig führt nach Norden.",
+        "Orange und Violett haben kurze Wege unten links – lege sie zuerst. Cyans Splitter liegt kurz hinter der Quelle, der Abzweig führt nach Norden.",
         "Weg von Cyan: 2× Osten, Splitter – geradeaus: 3× Osten, 2× Norden, zur Senke; Abzweig: 2× Norden, 2× Osten, zur Senke."
       ],
       "solution": [
@@ -2428,7 +2428,7 @@
       "xp": 400,
       "hints": [
         "Ein Splitter teilt den Strom geradeaus und – in Flussrichtung gesehen – nach links. Jeder Abzweig braucht eine eigene Senke. Setze zuerst die Farbe mit dem kürzesten Weg und lass den anderen Leitungen Platz.",
-        "Beide Splitter liegen direkt vor ihrer Quelle und teilen nach Westen und Süden. Cyans südlicher Abzweig muss am linken Rand um die Sperre herum.",
+        "Beide Splitter liegen mit einem Feld Abstand vor ihrer Quelle und teilen nach Westen und Süden. Cyans südlicher Abzweig muss am linken Rand um die Sperre herum.",
         "Weg von Cyan: 2× Westen, Splitter – geradeaus: 1× Westen, 1× Norden, 2× Osten, zur Senke; Abzweig: 3× Süden, 1× Westen, 2× Süden, 1× Osten, zur Senke."
       ],
       "solution": [

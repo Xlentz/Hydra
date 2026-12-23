@@ -33,12 +33,18 @@ with sync_playwright() as p:
         except Exception:return None
     def close():
         if pg.is_visible('#modalBackdrop.show'):pg.click('#modalBackdrop [data-modal-close]')
-    # L1: Sieg, 3 Sterne ohne Hinweis
-    open_level(1);piece('straight')
+    # L1: Rückfrage vor dem ersten Hinweis (V2.64.0) abgebrochen, dann Sieg mit 3 Sternen
+    open_level(1);pg.click('#hintBtn');check('Erster Hinweis: Rückfrage nennt die Sterne, Hinweis noch nicht gezählt','2 Sterne' in pg.inner_text('#modalBody') and pg.is_visible('#hintYes') and pg.inner_text('#hintCount').startswith('0/'),pg.inner_text('#modalBody'));close()
+    piece('straight')
     for i in (11,12,13):cell(i)
     pg.click('#testBtn');m=modal();check('L1 Sieg mit 3 Sternen',m and '3 von 3 Sternen' in m,m);close();pg.click('#exitGame')
+    # V2.64.0: Fehlerstelle nach fehlgeschlagenem Test markiert, nach der nächsten Aktion wieder weg
+    open_level(1);piece('straight');cell(11);cell(13);pg.click('#testBtn')
+    check('Fehlgeschlagener Test markiert die Lücke',pg.evaluate("[...document.querySelectorAll('.cell.ly-err')].map(e=>e.dataset.cell).join()")=='12' and 'unterbrochen' in pg.inner_text('#gameFeedback'),pg.inner_text('#gameFeedback'))
+    cell(12);check('Markierung verschwindet beim Weiterbauen',not pg.query_selector('.cell.ly-err'))
+    pg.click('#undoBtn');pg.click('#testBtn');pg.click('#undoBtn');check('Markierung verschwindet beim Rückgängig',not pg.query_selector('.cell.ly-err'));pg.click('#exitGame')
     # L1 mit Hinweis: 2 Sterne
-    fresh(1);pg.click('#hintBtn');check('Hinweis-Dialog nennt Sternewertung','Sternewertung' in pg.inner_text('#modalExtra'));close()
+    fresh(1);pg.click('#hintBtn');check('3 Sterne gesichert: keine Rückfrage',not pg.is_visible('#hintYes'));check('Hinweis-Dialog nennt Sternewertung','Sternewertung' in pg.inner_text('#modalExtra'));close()
     piece('straight')
     for i in (11,12,13):cell(i)
     pg.click('#testBtn');m=modal();check('L1 mit Hinweis = 2 Sterne',m and '2 von 3 Sternen' in m,m);close();pg.click('#exitGame')
