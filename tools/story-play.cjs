@@ -56,7 +56,7 @@ function repairSolution(m) {
       const label = i => pg.$eval(`[data-cell="${i}"]`, e => e.getAttribute('aria-label'));
       const turnTo = async (i, w) => { for (let k = 0; k < 5; k++) { if ((' ' + await label(i)).includes(' ' + w)) return; await pg.click(`[data-cell="${i}"]`); await pg.waitForTimeout(30); } throw new Error(`${m.id}: Drehung ${i} ${w} / ${await label(i)}`); };
       let pm;
-      if (m.kind === 'repair') pm = repairSolution(m);
+      if (m.kind === 'repair' && (m.fixed || []).length) pm = repairSolution(m); // V2.63.0: Werkstatt ohne fest eingebautes Teil (Kapitel 14) löst der Löser, sonst rechnet die Suche endlos
       else { const L = { ...m, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0, ...m.inventory } }; const r = solve(L); if (r.count !== 1) throw new Error(`${m.id}: ${r.count} Lösungen`); pm = toPlacements(L, r.sols[0], E.portsFor); }
       for (const [i, p] of pm) {
         if (p.type === 'shaft') { const z = Math.floor(i / N), zl = Math.floor(p.link / N); if (z > zl) continue;

@@ -616,6 +616,9 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
     return { input: mod4(DIR.W + r), outputs: [mod4(DIR.E + r), mod4(DIR.N + r)] };
   }
 
+  // V2.63.0: kurze Meldungen (höchstens zwei Zeilen); Fehler hinter einem Splitter ohne langen Vorsatz
+  const forkReason = t => /unterbrochen/.test(t) ? "Ein Splitter-Abzweig ist offen – der Pfeil zeigt, wo es weitergeht." : t;
+
   function indexOf(x, y, cols) { return y * cols + x; }
 
   function validateLevel(level) {
@@ -760,7 +763,7 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
           if(fixed?.kind==="source")return {ok:false,reason:"Der Fluss trifft auf eine andere Quelle.",path:localPath};
           if(fixed?.kind==="valve"){
             const v=fixed.data,entry=OPP(out);
-            if(v.id!==source.id)return {ok:false,reason:`Das Ventil ${v.id} sperrt die Leitung ${source.id} – es lässt nur Leitung ${v.id} durch.`,path:localPath};
+            if(v.id!==source.id)return {ok:false,reason:`Das Ventil ${v.id} sperrt Leitung ${source.id}, es ist nur für ${v.id}.`,path:localPath};
             if(v.dir!==out)return {ok:false,reason:`Das Ventil ${v.id} lässt Strom nur in Pfeilrichtung durch.`,path:localPath};
             localPath.push({x,y,index:idx,kind:"pipe",type:"valve",rotation:(v.dir+1)%2,entry,exit:out,id:source.id,color:source.color});
             continue;
@@ -769,7 +772,7 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
             const t=fixed.data,entry=OPP(out);localPath.push({x,y,index:idx,kind:"target",entry,exit:null,id:t.id,color:source.color});
             if(t.id!==source.id)return {ok:false,reason:"Der Fluss erreicht die falsche Senke.",path:localPath};
             if(t.color!==source.color)return {ok:false,reason:"Die Farbe passt nicht zur Senke.",path:localPath};
-            if(t.entry!==entry)return {ok:false,reason:"Falsche Seite – der Strom muss durch den Stutzen in die Senke fließen.",path:localPath};
+            if(t.entry!==entry)return {ok:false,reason:"Falsche Seite – in die Senke geht es nur durch den Stutzen.",path:localPath};
             return {ok:true,path:localPath};
           }
           const piece=placeMap.get(idx);
@@ -789,12 +792,12 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
           }
           if(piece.type==="splitter"){
             const rotated=splitterDirections(piece);
-            if(entry!==rotated.input)return {ok:false,reason:"Splitter falsch gedreht – er teilt nur geradeaus und nach links (in Flussrichtung).",path:localPath};
+            if(entry!==rotated.input)return {ok:false,reason:"Splitter falsch gedreht – der Strom muss in seinen Eingang.",path:localPath};
             const splitSeg={x,y,index:idx,kind:"pipe",type:"splitter",rotation:mod4(piece.rotation||0),entry,exit:rotated.outputs[0],outputs:rotated.outputs,id:source.id,color:source.color};
             localPath.push(splitSeg);
             const results=rotated.outputs.map((branchOut,n)=>walk(x,y,branchOut,new Set(seen),[],n));
             const failed=results.find(r=>!r.ok);
-            if(failed)return {ok:false,reason:`Splitter-Abzweig nicht vollständig: ${failed.reason}`,path:localPath.concat(...results.map(r=>r.path)),branches:results};
+            if(failed)return {ok:false,reason:forkReason(failed.reason),path:localPath.concat(...results.map(r=>r.path)),branches:results};
             return {ok:true,path:localPath.concat(...results.map(r=>r.path)),branches:results};
           }
           if(piece.type==="cross"){
@@ -816,7 +819,7 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
       if(route.ok){
         const reached=new Set(route.path.filter(seg=>seg.kind==="target").map(seg=>seg.index));
         const missing=level.targets.filter(t=>t.id===source.id&&!reached.has(indexOf(t.x,t.y,cols)));
-        if(missing.length){route.ok=false;route.reason=`Nicht alle Senken von Quelle ${source.id} werden versorgt: ${missing.map(t=>t.label||`Senke ${t.id}`).join(", ")}.`}
+        if(missing.length){route.ok=false;route.reason=`Nicht alle Senken von ${source.id} sind versorgt: ${missing.length>2?`${missing.length} fehlen`:missing.map(t=>t.label||`Senke ${t.id}`).join(", ")}.`}
       }
       // V2.19.0: Jeder Messpunkt dieser Farbe muss auf dem Weg liegen.
       if(route.ok&&Array.isArray(level.checkpoints)){
@@ -958,7 +961,7 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
           // Ventil (seit V2.29.0 auf Etagen): festes Feld, nur Leitung seiner Kennung, nur in Pfeilrichtung, Pflicht
           if (f && f.kind === "valve") {
             const v = f.data;
-            if (v.id !== source.id) return fail(`Das Ventil ${v.id} sperrt die Leitung ${source.id} – es lässt nur Leitung ${v.id} durch.`);
+            if (v.id !== source.id) return fail(`Das Ventil ${v.id} sperrt Leitung ${source.id}, es ist nur für ${v.id}.`);
             if (v.dir !== out) return fail(`Das Ventil ${v.id} lässt Strom nur in Pfeilrichtung durch.`);
             if (seen.has(i)) return fail("Kreislauf erkannt.");
             seen.add(i); route.path.push({ index: i, x, y, z, kind: "pipe", type: "valve", rotation: (v.dir + 1) % 2, entry, exit: out });
@@ -978,7 +981,7 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
           if (f && f.kind === "target") {
             const t = f.data; route.path.push({ index: i, x, y, z, kind: "target", entry, exit: null });
             if (t.id !== source.id) return fail("Der Fluss erreicht die falsche Senke.");
-            if (t.entry !== entry) return fail("Falsche Seite – der Strom muss durch den Stutzen in die Senke fließen.");
+            if (t.entry !== entry) return fail("Falsche Seite – in die Senke geht es nur durch den Stutzen.");
             reached.add(i); return "";
           }
           const p = map.get(i);
@@ -1003,10 +1006,10 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
           }
           if (p.type === "splitter") {
             const sd = splitterDirections(p);
-            if (sd.input !== entry) return fail("Splitter falsch gedreht – er teilt nur geradeaus und nach links (in Flussrichtung).");
+            if (sd.input !== entry) return fail("Splitter falsch gedreht – der Strom muss in seinen Eingang.");
             route.path.push({ index: i, x, y, z, kind: "pipe", type: "splitter", rotation: p.rotation, entry, exit: sd.outputs[0], outputs: sd.outputs });
             const r1 = walk(x, y, z, sd.outputs[0], seen), r2 = walk(x, y, z, sd.outputs[1], seen);
-            return r1 || r2 ? "Splitter-Abzweig nicht vollständig: " + (r1 || r2) : "";
+            return forkReason(r1 || r2);
           }
           const ports = portsFor(p);
           if (!ports.includes(entry)) return fail("Ein Bauteil zeigt nicht zur Leitung – drehe es.");
@@ -1020,7 +1023,7 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
       route.reason = reason;
       if (!reason) {
         const missing = level.targets.filter(t => t.id === source.id && !reached.has(at(t.x, t.y, t.z)));
-        if (missing.length) route.reason = `Nicht alle Senken von Quelle ${source.id} werden versorgt.`;
+        if (missing.length) route.reason = `Nicht alle Senken von ${source.id} sind versorgt.`;
       }
       // Messpunkte und Ventile (seit V2.29.0 auf Etagen): jede(s) dieser Farbe muss auf dem Weg liegen
       if (!route.reason) {
@@ -1395,7 +1398,7 @@ root.HydraPhaseProto = Object.freeze({"missions":[{"id":"N1","title":"Erster Tri
 </script>
 <script>
 // GENERIERT durch tools/build.cjs – nicht von Hand bearbeiten.
-(function(root){root.HydraBuild=Object.freeze({"version":"2.62.0","build":"11ee35f92b"});})(typeof window !== "undefined" ? window : globalThis);
+(function(root){root.HydraBuild=Object.freeze({"version":"2.63.0","build":"3ecdcef79b"});})(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
 (function(){
@@ -1406,8 +1409,16 @@ const DIRNAME=["Norden","Osten","Süden","Westen"];
 const SAVE_KEY="hydra-logic-v2-save";
 const cloneData=value=>JSON.parse(JSON.stringify(value));
 const defaultSave={version:2,xp:0,levels:{},settings:{reducedMotion:false,sound:false,autoConnect:true,unlockAll:false}};
+let saveBroken=false,lastRaw=null;
 let saveData=loadSave(),view="home",currentLevel=null,placements=new Map(),history=[],selectedCell=null,selectedType="straight",rotation=0,lastResult=null,flowing=false,hintIndex=0,hintsUsed=0,failedTests=0,lastFocus=null;
-function loadSave(){let d=null;try{const v=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(v&&v.version===2){for(const k in v.levels||{}){const it=v.levels[k];if(it&&typeof it==="object"){delete it.board;delete it.switchVerifiedBranches}}d={...defaultSave,...v,settings:{...defaultSave.settings,...v.settings}};}}catch(e){}
+// V2.63.0: Werte beim Laden prüfen (ein beschädigter Eintrag darf den Start nicht verhindern). Ein nicht lesbarer Stand wird vor dem
+// Überschreiben unter eigenem Schlüssel gesichert (saveBroken → Meldung beim Start).
+
+function xpClean(x){return Number.isFinite(x)&&x>=0?Math.min(Math.floor(x),1e9):0}
+function settingsClean(v){const o={...defaultSave.settings};if(v&&typeof v==="object")for(const k in o)if(typeof v[k]==="boolean")o[k]=v[k];return o}
+function levelsClean(v){const o={};if(v&&typeof v==="object")for(const k of Object.keys(v)){const it=v[k];if(!/^\d{1,5}$/.test(k)||!it||typeof it!=="object")continue;o[k]={completed:!!it.completed,stars:Math.max(0,Math.min(3,Math.floor(Number(it.stars))||0)),bestPieces:Number.isInteger(it.bestPieces)&&it.bestPieces>=0?it.bestPieces:null,...(Number.isInteger(it.boardVersion)?{boardVersion:it.boardVersion}:{})}}return o}
+function loadSave(){let d=null,raw=null;try{raw=localStorage.getItem(SAVE_KEY);const v=JSON.parse(raw||"null");if(v&&v.version===2)d={...defaultSave,...v,xp:xpClean(v.xp),levels:levelsClean(v.levels),settings:settingsClean(v.settings)}}catch(e){}
+ if(!d&&raw){saveBroken=true;try{localStorage.setItem(SAVE_KEY+"-defekt",raw)}catch(e){}}
  if(!d)d=cloneData(defaultSave);d.story=storyClean(d.story);return storyMigrate(d)}
 // V2.36.0: Story im Spielstand (Schlüssel story, Format-Version bleibt 2). Nur bekannte Missionen (Sterne 1–3), Logbuch-Einträge
 // und Entscheidungen werden übernommen; unbekannte Einträge (z. B. aus manipulierten Dateien) fallen weg.
@@ -1448,7 +1459,11 @@ function storyMigrate(d){let raw=null;try{raw=localStorage.getItem("hydra-logic-
   if(p.logbook)st.logbook={...p.logbook,...(st.logbook||{})};if(p.choices)st.choices={...p.choices,...(st.choices||{})};if(p.hint)st.hint={...p.hint,...(st.hint||{})};
   d.xp=(Number(d.xp)||0)+storyXp(st)-before}
  try{localStorage.setItem(SAVE_KEY,JSON.stringify(d));localStorage.removeItem("hydra-logic-story-proto")}catch(e){}return d}
-function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(saveData));}catch(e){toast("Speichern nicht möglich","Der Browser blockiert möglicherweise lokalen Speicher.")}}
+let persistOk=true;
+function persist(){try{const raw=JSON.stringify(saveData);localStorage.setItem(SAVE_KEY,raw);lastRaw=raw;persistOk=true}catch(e){persistOk=false;toast("Speichern nicht möglich","Der Browser blockiert möglicherweise lokalen Speicher.")}}
+// V2.63.0: Hat ein anderes Fenster gespeichert, dessen Stand übernehmen, statt ihn beim nächsten Speichern zu überschreiben.
+function syncSave(){if(!persistOk)return;let raw=null;try{raw=localStorage.getItem(SAVE_KEY)}catch(e){return}if(!raw||raw===lastRaw)return;lastRaw=raw;saveData=loadSave();
+ if(view==="game")radioChipUpdate();else if(!$("#modalBackdrop.show"))render()}
 function levelProgress(id){return saveData.levels[id]||{completed:false,stars:0,bestPieces:null}}
 function inventoryUsed(type,map=placements){let n=0;for(const piece of map.values())if(piece.type===type&&!piece.locked)n++;return n}
 function inventoryRemaining(type,map=placements){return Math.max(0,(currentLevel?.inventory?.[type]||0)-inventoryUsed(type,map))}
@@ -1568,7 +1583,7 @@ const HB=[
  {k:"colors",t:"Mehrere Farben",x:"Zwei Farben dürfen kein Rohr und kein Portal teilen. Einzige Ausnahme: die beiden Durchgänge einer Kreuzung."},
  {k:"layers",t:"Etagen",x:"Manche Bretter haben zwei oder mehr Etagen übereinander. Über dem Brett wählst du die Etage, die du bearbeitest; „3D“ zeigt alle Etagen auf einmal. Auf verschiedenen Etagen können sich Leitungen kreuzen, ohne sich zu berühren. Splitter, Kreuzung, Messpunkt und Ventil funktionieren auf jeder Etage wie auf einem flachen Brett."},
  {k:"shaft",t:"Schacht",x:"Verbindet zwei benachbarte Etagen an derselben Stelle. Jedes Schachtende hat einen eigenen Anschluss, den du durch Antippen drehst. Der Strom fließt durch den Anschluss des einen Endes hinein und durch den Anschluss des anderen Endes hinaus – in jede Richtung. Der Pfeil zeigt, ob das andere Ende darüber oder darunter liegt. Ob ein neuer Schacht nach oben oder unten führt, wählst du mit dem Pfeil am Schacht-Knopf: Erneut auf „Schacht“ tippen wechselt die Richtung."},
- {k:"stars",t:"Sterne",x:"3 Sterne ohne Hinweis und mit höchstens 3 Fehlversuchen. Ein Hinweis kostet einen Stern, mehr Fehlversuche ebenfalls. In der Story gibt es keine Sterne: Eine Mission ist bestanden. Hinweis 1 ist frei, jeder weitere kostet einmalig einen Funkspruch aus der Funkreserve (3 zu Beginn, je +1 für Logbuch-Funde und Werkstatt-Aufträge)."}
+ {k:"stars",t:"Sterne",x:"3 Sterne ohne Hinweis und mit höchstens 3 Fehlversuchen. Ein Hinweis kostet einen Stern, mehr Fehlversuche ebenfalls. In der Story gibt es keine Sterne: Eine Mission ist bestanden. Hinweis 1 ist frei, jeder weitere kostet einmalig einen Funkspruch aus der Funkreserve (3 zu Beginn, je +1 für Logbuch-Funde, Werkstatt-Aufträge und erreichte Eingriffsziele)."}
 ];
 function hbItemHTML(e){return `<div class="hb-item" data-hb="${e.k}"><span class="hb-icon" aria-hidden="true">${HB_ICON[e.k]}</span><div><b>${esc(e.t)}</b><p>${esc(e.x)}</p></div></div>`}
 function handbookHTML(){return `<section class="page-screen ps">${pageHead("SPIELREGELN","Handbuch")}<div class="gs-card hb-list">${[...HB,FAULT_HB,TUBE_HB,PHASE_HB].map(hbItemHTML).join("")}</div><button class="gs-test ps-cta" data-nav="levels">Missionen ansehen</button></section>`}
@@ -1603,7 +1618,7 @@ function homeHTML(){
  </div>
  ${saveData.xp>0?rankCardHTML(rk,"hs-rank","button"):""}
  <div class="hs-nav"><button class="gs-pill" data-nav="levels">${icon('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>')} Alle Missionen</button><button class="gs-pill" data-nav="profile">${icon('<path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/>')} Fortschritt</button></div>
- <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.62.0</div>
+ <div class="home-foot">OFFLINE SPIELBAR · LOKALER SPIELSTAND · V2.63.0</div>
  </section>`;
 }
 const Chapters=(window.HydraChapters&&window.HydraChapters.length)?window.HydraChapters:[{chapter:1,title:"Kampagne",from:1,to:Levels.length}];
@@ -1810,9 +1825,6 @@ function bindCommon(){
  document.querySelectorAll("details.level-group").forEach(d=>d.addEventListener("toggle",()=>{tierOpenUI[d.dataset.tier]=d.open}));
 }
 // ===== Ebenen-Bretter (seit V2.24.0, eigene Ebenen-Logik seit V2.25.0, Schachtregel A; genutzt von der Story) =====
-// Ein Ebenen-Level (cols × rows × layers, Objekte mit z) wird auf ein flaches Level abgebildet: Die Ebenen liegen
-// untereinander, getrennt durch eine Zeile Hindernisse. Ein Schacht ist ein Portalpaar an derselben Stelle zweier Ebenen
-// (Austritt in Eintrittsrichtung) – so prüft die vorhandene Engine den Fluss ohne Änderung. Kein Spielstand, keine XP.
 let layerZ=0,isoView=false,lyErr=null,lyPre=null,shaftUp=true;
 // V2.25.0: echtes Ebenen-Brett (Feldnummer (z*rows+y)*cols+x), eigene Engine-Funktion simulateLayers. Intern heißt der Schacht
 // in der Bauteilleiste „portal“ (Inventar = 2 Enden je Schacht), für die Engine wird er zu „shaft“.
@@ -1939,12 +1951,12 @@ function lySuggest(index,type,link){if(!saveData.settings.autoConnect)return nul
  if(s.turned)placements.get(s.turned.index).rotation=s.turned.rotation;return s}
 function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get(index);
  if(f==="wall"&&l.logbook){const [x,y,z]=lyPos(index);if(l.logbook.x===x&&l.logbook.y===y&&l.logbook.z===z){storyLogFind(l.logbook);return}}
- if(f){setFeedback("Feld belegt.",f==="tube"?"Die Rohrpost-Station ist fest eingebaut. Sie nimmt Strom nur durch ihre Öffnung auf und gibt ihn an der Gegenstation wieder aus.":f==="valve"?"Das Ventil ist fest eingebaut. Nur die Leitung seiner Farbe darf hindurch, und nur in Pfeilrichtung.":"Quelle, Senke und Hindernisse lassen sich nicht ändern.");return}
+ if(f){setFeedback("Feld belegt.",f==="tube"?"Die Rohrpost ist fest eingebaut. Strom fließt nur durch ihre Öffnungen.":f==="valve"?"Das Ventil lässt nur seine Farbe durch, und nur in Pfeilrichtung.":"Quelle, Senke und Hindernisse lassen sich nicht ändern.");return}
  const done=(t,x)=>{lastResult=null;lyErr=null;setFeedback(t,x);refreshGame()};
  if(prior){pushHistory();lyGuessed=null;
   if(prior.locked&&selectedType==="erase"){history.pop();setFeedback("Fest eingebaut.",`Das reparierte Teil bleibt an seinem Platz. Antippen dreht ${prior.type==="portal"?"das Schachtende":"es"}.`);return}
   if(selectedType==="erase"){tactile("tap");placements.delete(index);if(prior.type==="portal")placements.delete(prior.link);selectedCell=null;return done(prior.type==="portal"?"Schacht entfernt.":"Rohr entfernt.",prior.type==="portal"?"Beide Enden sind entfernt, die Felder auf beiden Etagen wieder frei.":"Das Feld ist wieder frei.")}
-  if(prior.type==="cross"){history.pop();selectedCell=index;return done("Kreuzung.","Sie hat zwei getrennte Durchgänge, Nord–Süd und West–Ost, und muss nicht gedreht werden.")}
+  if(prior.type==="cross"){history.pop();selectedCell=index;return done("Kreuzung.","Zwei getrennte Durchgänge, drehen ist nicht nötig.")}
   tactile("rotate");prior.rotation=(prior.rotation+1)%4;selectedCell=index;rotation=prior.rotation;
   return done(prior.type==="portal"?"Schachtende gedreht.":prior.type==="splitter"?"Splitter gedreht.":"Rohr gedreht.",prior.type==="portal"?`Der Anschluss zeigt jetzt nach ${DIR_WORD[lyPort(prior)]}.`:`Neue Ausrichtung: ${rotation*90}°.`)}
  if(selectedType==="erase"){setFeedback("Kein Bauteil vorhanden.","Wähle ein belegtes Feld zum Entfernen.");return}
@@ -1954,14 +1966,14 @@ function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get
   if(cand===undefined){setFeedback("Kein Platz für einen Schacht.","Auf den benachbarten Etagen ist dieses Feld belegt.");return}
   pushHistory();tactile("place");const auto=lySuggest(index,"shaft",cand),din=tip?(tip.dir+2)%4:3,dout=tip?tip.dir:1;
   placements.set(index,{type:"portal",rotation:auto?auto.rotation:(din+3)%4,link:cand});placements.set(cand,{type:"portal",rotation:auto?auto.linkRotation:(dout+3)%4,link:index});selectedCell=index;lyGuess(auto,cand);
-  const up=lyZ(cand)>z,want=shaftUp?"oben":"unten";return done("Schacht gesetzt.",up===shaftUp?`Er führt nach ${want} zu Etage ${lyZ(cand)+1}. Tippe ein Schachtende an, um seinen Anschluss zu drehen.`:`Nach ${want} ist hier kein Platz, deshalb führt er nach ${up?"oben":"unten"} zu Etage ${lyZ(cand)+1}. Tippe ein Schachtende an, um seinen Anschluss zu drehen.`)}
+  const up=lyZ(cand)>z,want=shaftUp?"oben":"unten";return done("Schacht gesetzt.",up===shaftUp?`Er führt nach ${want} zu Etage ${lyZ(cand)+1}. Antippen dreht seinen Anschluss.`:`Nach ${want} ist hier kein Platz, er führt nach ${up?"oben":"unten"} zu Etage ${lyZ(cand)+1}.`)}
  if(inventoryRemaining(selectedType)<=0){setFeedback("Bauteil-Limit erreicht.",`Alle ${currentLevel.inventory[selectedType]} ${({straight:"Geraden",elbow:"Bögen",splitter:"Splitter",cross:"Kreuzungen"})[selectedType]} dieser Mission sind verbaut.`);return}
  pushHistory();tactile("place");const auto=lySuggest(index,selectedType),r=auto&&auto.aligned?auto.rotation:rotation;
  placements.set(index,{type:selectedType,rotation:r});selectedCell=index;rotation=r;lyGuess(auto,index);
- done(selectedType==="splitter"?"Splitter eingesetzt.":selectedType==="cross"?"Kreuzung eingesetzt.":"Rohr eingesetzt.",selectedType==="cross"?"Sie hat zwei getrennte Durchgänge und muss nicht gedreht werden.":auto&&auto.turned?"Passend ausgerichtet, das Teil davor hat sich mitgedreht. Antippen dreht das Rohr.":auto&&auto.aligned?"Passend zu den Nachbarn ausgerichtet. Antippen dreht das Rohr.":"Antippen dreht das Rohr.")}
+ done(selectedType==="splitter"?"Splitter eingesetzt.":selectedType==="cross"?"Kreuzung eingesetzt.":"Rohr eingesetzt.",selectedType==="cross"?"Zwei getrennte Durchgänge, drehen ist nicht nötig.":auto&&auto.turned?"Passend ausgerichtet, das Teil davor hat sich mitgedreht. Antippen dreht das Rohr.":auto&&auto.aligned?"Passend zu den Nachbarn ausgerichtet. Antippen dreht das Rohr.":"Antippen dreht das Rohr.")}
 function runFlowLayers(){const l=currentLevel;lastResult=lySim();tactile(lastResult.ok?"success":"error");flowing=lastResult.ok;lyErr=null;
  isoView=true;refreshGame();clearTimeout(runFlowLayers.t);const ms=saveData.settings.reducedMotion?0:1300;
- if(lastResult.ok){setFeedback("Energiefluss stabil.","Alle Leitungen erreichen ihre Senke – über alle Etagen.");runFlowLayers.t=setTimeout(()=>{if(currentLevel.phaseProto)phaseWin();else if(currentLevel.faultProto)faultWin();else if(currentLevel.tubeProto)tubeWin();else storyWin()},ms+300)}
+ if(lastResult.ok){setFeedback("Energiefluss stabil.","Alle Leitungen erreichen ihre Senke – über alle Etagen.");winLater(ms+300,()=>{if(currentLevel.phaseProto)phaseWin();else if(currentLevel.faultProto)faultWin();else if(currentLevel.tubeProto)tubeWin();else storyWin()})}
  else{failedTests++;const bad=lastResult.routes.find(r=>!r.ok);let reason=bad?bad.reason:(lastResult.errors[0]||"Prüfe die Anschlüsse."),z=layerZ;
   if(bad){if(bad.errAt!=null){lyErr=bad.errAt;z=lyZ(bad.errAt)}else{const s=bad.path[bad.path.length-1];z=s.z}}
   setFeedback("Kein gültiger Durchfluss.",`Etage ${z+1}: ${reason}`);runFlowLayers.t=setTimeout(()=>{if(!isoView||view!=="game"||!LY())return;layerZ=z;isoView=false;lastResult=null;refreshGame()},ms+700)}
@@ -1973,7 +1985,7 @@ function runFlowLayers(){const l=currentLevel;lastResult=lySim();tactile(lastRes
 // (Gerade um 180° gedreht und Kreuzung zählen nicht). Sterne: Hinweis −1, mehr als 3 Fehlversuche −1, Ziel überschritten −1.
 const FaultProto=((window.HydraFaultProto||{}).missions)||[];
 // Handbuch-Eintrag erst mit Akt II im allgemeinen Handbuch; bis dahin auf der Prototyp-Übersicht
-const FAULT_HB={k:"fault",t:"Störfall",x:"Das Brett startet mit einem alten Netz, das nicht mehr funktioniert: Ein Rohr ist gebrochen (rissiges Feld) oder ein neuer Abnehmer ist dazugekommen (pulsierende Senke). Die vorhandenen Teile darfst du drehen, entfernen und umsetzen. Jedes Feld, das am Ende anders aussieht als zu Beginn, ist ein Eingriff. In der Story bringt ein erreichtes Ziel einen Funkspruch; wer es überschreitet, hat die Mission trotzdem bestanden."};let faultDone={},faultStart=null;
+const FAULT_HB={k:"fault",t:"Störfall",x:"Das Brett startet mit einem alten Netz, das nicht mehr funktioniert: Ein Rohr ist gebrochen (rissiges Feld), ein neuer Abnehmer ist dazugekommen (pulsierende Senke) oder eine Quelle liegt an einem neuen Ort (sie pulsiert, ihr alter Platz ist gestrichelt). Die vorhandenen Teile darfst du drehen, entfernen und umsetzen. Jedes Feld, das am Ende anders aussieht als zu Beginn, ist ein Eingriff. In der Story bringt ein erreichtes Ziel einen Funkspruch; wer es überschreitet, hat die Mission trotzdem bestanden."};let faultDone={},faultStart=null;
 const CRACK_SVG='<svg class="plate" viewBox="0 0 100 100" aria-hidden="true"><path d="M18 82L82 18M40 88L88 40M12 60L60 12" stroke="#4a6180" stroke-width="5" opacity=".4"/><path d="M58 4L42 34L60 50L38 74L48 96" fill="none" stroke="#ff7a59" stroke-width="6" stroke-linejoin="round"/><path d="M42 34L24 40M60 50L80 58" stroke="#ff7a59" stroke-width="3.5"/></svg>';
 function lySig(p){if(!p)return"";if(p.type==="straight")return"S"+p.rotation%2;if(p.type==="cross")return"X";if(p.type==="portal")return"H"+p.rotation+">"+p.link;return p.type+p.rotation}
 function faultChanges(){if(!faultStart||!currentLevel||!currentLevel.fault)return 0;let n=0;for(const k of new Set([...faultStart.keys(),...placements.keys()]))if(faultStart.get(k)!==lySig(placements.get(k)))n++;return n}
@@ -2084,9 +2096,9 @@ function logShown(e,s){return !e.choice||e.choice===(((s||storyLoad()).choices||
 function storyLogs(s){return STORY_LOG.filter(e=>logShown(e,s))}
 function storyLogOpen(e){openModal(e.title,`${e.from}: ${e.text}`,'<button class="action-btn primary" data-modal-close>Weiter</button>');$("#modalKicker").textContent="LOGBUCH · FUNDSTÜCK"}
 function storyLogFind(e){const s=storyLoad();s.logbook=s.logbook||{};const neu=!s.logbook[e.id];s.logbook[e.id]=1;storySave(s);storyLogOpen(e);if(neu)$("#modalExtra").innerHTML=`<span class="story-reward">Neuer Logbuch-Eintrag (${storyLogs(s).filter(x=>s.logbook[x.id]).length} von ${storyLogs(s).length}) · +1 Funkspruch</span>`}
-function storyDecide(m,back){const d=m.decision;openModal(d.title,d.text,d.options.map(o=>`<button class="action-btn${o.id===d.options[0].id?" primary":""}" data-choice="${o.id}">${esc(o.label)}</button>`).join(""));$("#modalKicker").textContent="ENTSCHEIDUNG";
+function storyDecide(m,back){const d=m.decision;openModal(d.title,d.text,d.options.map(o=>`<button class="action-btn${o.id===d.options[0].id?" primary":""}" data-choice="${o.id}">${esc(o.label)}</button>`).join(""));$("#modalKicker").textContent="ENTSCHEIDUNG";modalEnd=()=>{closeModal();back()};
  document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>{const o=d.options.find(x=>x.id===b.dataset.choice),s=storyLoad();s.choices=s.choices||{};s.choices[d.id]=o.id;storySave(s);storyActSel=null;
-  openModal(o.label,`${o.result} ${d.after}`,'<button class="action-btn primary" id="storyBack">Zur Übersicht</button>');$("#modalKicker").textContent="ENDE VON AKT I";$("#storyBack").onclick=()=>{closeModal();back()}})}
+  openModal(o.label,`${o.result} ${d.after}`,'<button class="action-btn primary" id="storyBack">Zur Übersicht</button>');$("#modalKicker").textContent="ENDE VON AKT I";modalEnd=$("#storyBack").onclick=()=>{closeModal();back()}})}
 function storyOpen(ci,mi){if(mi>0)return !!storyDone(Story[ci].missions[mi-1].id);if(ci===0)return true;const p=Story[ci-1];if(!p.missions.every(m=>storyDone(m.id)))return false;
  if(actOf(ci)!==actOf(ci-1)){const d=p.missions.find(m=>m.decision);if(d&&!(storyLoad().choices||{})[d.decision.id])return false}return true}
 // Funkspruch je nach Entscheidung 1 (HL-7 neu gestartet / isoliert), sonst der Standardtext
@@ -2187,9 +2199,10 @@ function startStory(ci,mi){if(!Story[ci]||!Story[ci].missions[mi]||!storyOpen(ci
 function storyFirstPhase(ci,mi){for(let c=0;c<Story.length;c++)for(let i=0;i<Story[c].missions.length;i++)if(Story[c].missions[i].phases)return c===ci&&i===mi;return false} // V2.56.0
 function storyFirstFault(ci,mi,type){for(let c=0;c<Story.length;c++)for(let i=0;i<Story[c].missions.length;i++){const f=Story[c].missions[i].fault;if(f&&(!type||f.type===type))return c===ci&&i===mi}return false} // V2.54.1: optional erste Mission einer Störfall-Art (Kurzerklärung „Neu: Gekappt“)
 function storyWin(){if(view!=="game"||!LY()||!currentLevel.story)return;const {ci,mi,id}=currentLevel.story,m=Story[ci].missions[mi];
- const sp=currentLevel.storyPhase,pr=sp?[...(storyPhaseState(m).r||[])]:null;if(sp&&sp.p)pr[sp.p]=faultChanges();
+ const sp=currentLevel.storyPhase,pr=sp?[...(currentLevel.phaseR||storyPhaseState(m).r||[])]:null;if(sp&&sp.p)pr[sp.p]=faultChanges();
  if(sp&&sp.p+1<sp.n){const s=storyLoad();s.phases=s.phases||{};s.phases[id]={p:sp.p+1,start:boardArr(phaseNet()),r:pr.map(x=>x==null?0:x)};if(s.boards){delete s.boards[id];if(!Object.keys(s.boards).length)delete s.boards}
   currentLevel.boardDone=true;storySave(s);storyBegin(ci,mi);phaseGrowModal(m,sp.p+1);return} // V2.56.0: nächste Phase, Netz bleibt stehen
+ if(sp)currentLevel.phaseR=pr; // V2.63.0: erneuter Test nach dem Sieg zeigt dieselben Eingriffe
  const phOk=sp?m.phases.every((ph,k)=>!k||pr[k]<=ph.minChanges):false;
  const chWas=Story[ci].missions.every(x=>storyDone(x.id)),gradeWas=rankInfo(Number(saveData.xp)||0).grade; // V2.48.0: Abschluss-Feier
  const nf=m.fault&&currentLevel.fault?faultChanges():0,stars=sp?(phOk?2:1):m.fault&&currentLevel.fault?(nf<=m.fault.minChanges?2:1):1,s=storyLoad(),prev=s.done[id]||0,first=!prev,gain=first?storyMissionXp({...m,chapter:Story[ci].chapter}):0,goalNew=stars===2&&prev<2&&m.kind!=="repair";s.done[id]=Math.max(prev,stars);currentLevel.boardDone=true;if(s.boards){delete s.boards[id];if(!Object.keys(s.boards).length)delete s.boards}if(s.phases){delete s.phases[id];if(!Object.keys(s.phases).length)delete s.phases}if(gain)saveData.xp=(Number(saveData.xp)||0)+gain;storySave(s);radioChipUpdate();
@@ -2198,7 +2211,7 @@ function storyWin(){if(view!=="game"||!LY()||!currentLevel.story)return;const {c
  const chNow=!chWas&&Story[ci].missions.every(x=>storyDone(x.id)),A=actOf(ci),actNow=chNow&&actDone(A)&&actInfo(A).cis[actInfo(A).cis.length-1]===ci;
  const fin=chNow?()=>celebrate(ci,actNow,gradeWas):()=>show("story");
  const af=storyText(m,"after");openModal(m.kind==="repair"?"REPARATUR ABGESCHLOSSEN":"MISSION ERFÜLLT",`${af.from}: ${af.text}`,m.decision||chNow?'<button class="action-btn primary" id="storyBack">Weiter</button>':`<button class="action-btn" id="storyBack">Zur Übersicht</button>${nmi?`<button class="action-btn primary" id="nextLevel">${Story[nmi[0]].missions[nmi[1]].kind==="repair"?"Zur Werkstatt →":"Nächste Mission →"}</button>`:""}`);
- $("#modalKicker").textContent=currentLevel.storyLabel;$("#modalExtra").innerHTML=`<div class="story-pass" aria-label="Bestanden">✓ BESTANDEN</div>${m.fault?`<span class="fault-result${nf>m.fault.minChanges?" over":""}">Eingriffe: ${nf} · Ziel: höchstens ${m.fault.minChanges}${nf<=m.fault.minChanges?" ✓":" – überschritten"}</span>`:""}${sp?m.phases.map((ph,k)=>k?`<span class="fault-result${pr[k]>ph.minChanges?" over":""}">Phase ${k+1}: ${pr[k]} Eingriffe · Ziel ${ph.minChanges}${pr[k]<=ph.minChanges?" ✓":" – überschritten"}</span>`:"").join(""):""}${goalNew?`<span class="story-reward">📻 +1 Funkspruch für das erreichte Ziel</span>`:""}${gain?`<span class="story-xp">+${gain.toLocaleString("de-DE")} XP</span>`:""}${first&&m.kind==="repair"?`<span class="story-reward">📻 +1 Funkspruch</span>`:""}${reward}`;$("#storyBack").onclick=()=>{closeModal();if(m.decision)storyDecide(m,fin);else fin()};const n=$("#nextLevel");if(n)n.onclick=()=>{closeModal();startStory(nmi[0],nmi[1])}}
+ $("#modalKicker").textContent=currentLevel.storyLabel;$("#modalExtra").innerHTML=`<div class="story-pass" aria-label="Bestanden">✓ BESTANDEN</div>${m.fault?`<span class="fault-result${nf>m.fault.minChanges?" over":""}">Eingriffe: ${nf} · Ziel: höchstens ${m.fault.minChanges}${nf<=m.fault.minChanges?" ✓":" – überschritten"}</span>`:""}${sp?m.phases.map((ph,k)=>k?`<span class="fault-result${pr[k]>ph.minChanges?" over":""}">Phase ${k+1}: ${pr[k]} Eingriffe · Ziel ${ph.minChanges}${pr[k]<=ph.minChanges?" ✓":" – überschritten"}</span>`:"").join(""):""}${goalNew?`<span class="story-reward">📻 +1 Funkspruch für das erreichte Ziel</span>`:""}${gain?`<span class="story-xp">+${gain.toLocaleString("de-DE")} XP</span>`:""}${first&&m.kind==="repair"?`<span class="story-reward">📻 +1 Funkspruch</span>`:""}${reward}`;$("#storyBack").onclick=()=>{closeModal();if(m.decision)storyDecide(m,fin);else fin()};if(m.decision||chNow)modalEnd=$("#storyBack").onclick;const n=$("#nextLevel");if(n)n.onclick=()=>{closeModal();startStory(nmi[0],nmi[1])}}
 // V2.48.0: Feierlicher Abschluss eines Kapitels und eines Akts (nur beim ersten Abschluss, Werte aus dem Spielstand berechnet)
 const ACT_HEADS={1:0,2:1,3:2,4:3,5:4,6:5,7:6,8:8,9:9};
 function storyStats(cis){const s=storyLoad(),r={n:0,xp:0,lg:0,lgAll:0,fg:0,fgAll:0,parts:[]};for(const ci of cis){const c=Story[ci];for(const m of c.missions){r.n++;r.xp+=storyMissionXp({...m,chapter:c.chapter});
@@ -2220,7 +2233,7 @@ function celebrate(ci,act,gradeWas){const c=Story[ci],A=actOf(ci),info=actInfo(A
  $("#modalExtra").innerHTML=`<div class="cel-emblem">${act?celebrateActSVG(A):celebrateChapterSVG(c.chapter)}</div>${act?`<p class="cel-heads">${headsText(ACT_HEADS[A])}${ACT_HEADS[A]>1?"<small>Der erste erwachte in Akt II.</small>":""}</p>`:""}<div class="cel-stats">${stats}</div>${up?`<span class="story-xp cel-grade">Neuer Dienstgrad: ${esc(gr.name)}</span>`:""}${act?`<span class="story-reward">${N?`Weiter in Akt ${ROMAN[A+1]} „${esc(N.title)}“.`:`Akt ${ROMAN[A+1]||""} folgt mit einem Update.`}</span>`:""}`;
  tactile("success");
  const off=()=>{$("#modalBackdrop").classList.remove("celebrate","cel-act-wrap");closeModal()};
- $("#celBack").onclick=()=>{off();show("story")};const nb=$("#celNext");if(nb)nb.onclick=()=>{off();startStory(nxt,0)}}
+ modalEnd=$("#celBack").onclick=()=>{off();show("story")};const nb=$("#celNext");if(nb)nb.onclick=()=>{off();startStory(nxt,0)}}
 function startLevel(id){
  if(!isUnlocked(id)){const tp=tierPos[id];toast("Mission gesperrt",tp&&!tierOpen(tp.ti)?`Die Stufe „${Tiers[tp.ti].title}“ öffnet nach ${tierNeed(tp.ti)} gelösten Missionen in „${Tiers[tp.ti-1].title}“. Oder schalte alle Missionen in den Einstellungen frei.`:"Schließe zuerst die vorherige Mission dieser Stufe ab oder schalte alle Missionen in den Einstellungen frei.");return}
  currentLevel=Levels.find(l=>l.id===id);if(!currentLevel)return;
@@ -2231,17 +2244,17 @@ function startLevel(id){
  history=[];selectedCell=null;selectedType="straight";rotation=0;lastResult=null;flowing=false;hintIndex=0;hintsUsed=0;failedTests=0;show("game");maybeShowIntro();
 }
 function bindGame(){
- $("#exitGame").onclick=()=>{clearTimeout(runFlowLayers.t);storyBoardSave();show(currentLevel&&currentLevel.story?"story":currentLevel&&currentLevel.faultProto?"fault":currentLevel&&currentLevel.tubeProto?"tubes":currentLevel&&currentLevel.phaseProto?"phases":LY()?"home":"levels")};if(LY())bindLayers()
+ $("#exitGame").onclick=()=>{if(winNow())return;clearTimeout(runFlowLayers.t);storyBoardSave();show(currentLevel&&currentLevel.story?"story":currentLevel&&currentLevel.faultProto?"fault":currentLevel&&currentLevel.tubeProto?"tubes":currentLevel&&currentLevel.phaseProto?"phases":LY()?"home":"levels")};if(LY())bindLayers()
  $("#board").querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));
  document.querySelectorAll("[data-piece]").forEach(b=>b.onclick=()=>{const pc=b.dataset.piece;if(LY()&&pc==="portal"){if(selectedType==="portal")shaftUp=!shaftUp;selectedType=pc;selectedCell=null;rotation=0;refreshGame();setFeedback(`Schacht nach ${shaftUp?"oben":"unten"} ${shaftUp?"▲":"▼"}.`,`Erneut antippen: nach ${shaftUp?"unten":"oben"}.`);return}selectedType=pc;selectedCell=null;rotation=0;refreshGame();});
  $("#rotateBtn").onclick=rotateSelection;
  $("#autoConnectBtn").onclick=toggleAutoConnect;
  $("#undoBtn").onclick=undo;
- $("#resetBtn").onclick=()=>confirmModal(phaseLater()?"Phase neu beginnen":"Mission neu starten",phaseLater()?"Zurück zum Netz zu Beginn dieser Phase?":"Alle aktuell platzierten Rohre dieses Levels entfernen?",()=>{placements=LY()?lyInitPlacements():new Map();history=[];selectedCell=null;lastResult=null;refreshGame();setFeedback("Raster zurückgesetzt.","Setze die Leitungen neu.")});
+ $("#resetBtn").onclick=()=>confirmModal(phaseLater()?"Phase neu beginnen":"Mission neu starten",phaseLater()?"Zurück zum Netz zu Beginn dieser Phase?":currentLevel.fault?"Alle Änderungen verwerfen? Das alte Netz liegt danach wieder wie zu Beginn.":"Alle von dir gesetzten Teile entfernen?",()=>{placements=LY()?lyInitPlacements():new Map();history=[];selectedCell=null;lastResult=null;refreshGame();storyBoardSave();if(currentLevel.fault)setFeedback("Altes Netz wiederhergestellt.","Alle Änderungen sind verworfen.");else setFeedback("Raster zurückgesetzt.","Setze die Leitungen neu.")});
  $("#testBtn").onclick=runFlow;
  $("#hintBtn").onclick=showHint;
  $("#infoBtn").onclick=toggleInfo;
- $("#modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")closeModal()};
+ $("#modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")dismissModal()};
 }
 function refreshGame(){const old=$("#board");if(!old)return;if(LY())updateLayerChrome();old.innerHTML=boardHTML();if(LY())bindLayers();old.querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));document.querySelectorAll("[data-piece]").forEach(b=>{b.classList.toggle("active",b.dataset.piece===selectedType);const isErase=b.dataset.piece==="erase";const left=isErase?null:inventoryRemaining(b.dataset.piece);b.disabled=isErase?false:left===0;const count=b.querySelector("[data-count]");if(count)count.textContent=countText(b.dataset.piece);});const inv=$("#inventorySummary");if(inv)inv.textContent=inventorySummary();document.querySelectorAll("[data-shaft-dir]").forEach(e=>e.textContent=shaftUp?"▲":"▼");const sel=$("#selectedLabel");if(sel)sel.textContent=selectedType==="erase"?"Entfernen":toolLabel(selectedType);$("#rotationLabel").textContent=(rotation*90)+"°";const autoBtn=$("#autoConnectBtn");if(autoBtn){autoBtn.textContent=`Auto ${saveData.settings.autoConnect?"an":"aus"}`;autoBtn.classList.toggle("on",!!saveData.settings.autoConnect);autoBtn.setAttribute("aria-pressed",String(!!saveData.settings.autoConnect));}faultChipUpdate();refreshFlowState()}
 function tapCell(index){
@@ -2253,7 +2266,7 @@ function tapCell(index){
  if(prior&&prior.type==="portal"&&selectedType==="portal"){repairPortal(index);return}
  if(prior){pushHistory();tactile(selectedType==="erase"?"tap":"rotate");if(selectedType==="erase"){placements.delete(index);selectedCell=null;setFeedback("Rohr entfernt.","Das Feld ist wieder frei.");}else{prior.rotation=(prior.rotation+1)%4;selectedCell=index;rotation=prior.rotation;setFeedback("Rohr gedreht.",`Neue Ausrichtung: ${rotation*90}°.`);}lastResult=null;refreshGame();return}
  if(selectedType==="erase"){setFeedback("Kein Rohr vorhanden.","Wähle ein belegtes Feld zum Entfernen.");return}
- if(inventoryRemaining(selectedType)<=0){setFeedback("Bauteil-Limit erreicht.",`Alle ${currentLevel.inventory[selectedType]||0} ${({straight:"Geraden",elbow:"Bögen",splitter:"Splitter",cross:"Kreuzungen",portal:"Portale"})[selectedType]||Engine.PIECES[selectedType].label} dieser Mission sind verbaut. Entferne zuerst ein Teil dieser Art, um es neu zu setzen.`);return}
+ if(inventoryRemaining(selectedType)<=0){setFeedback("Bauteil-Limit erreicht.",`Alle ${currentLevel.inventory[selectedType]||0} ${({straight:"Geraden",elbow:"Bögen",splitter:"Splitter",cross:"Kreuzungen",portal:"Portale"})[selectedType]||Engine.PIECES[selectedType].label} sind verbaut. Entferne zuerst ein Teil dieser Art.`);return}
  let placedRotation=rotation, snap=null;
  if(saveData.settings.autoConnect){
   snap=Engine.suggestPlacement(currentLevel,Engine.withFixed(currentLevel,placements),index,selectedType,rotation);
@@ -2262,10 +2275,9 @@ function tapCell(index){
  pushHistory();tactile("place");placements.set(index,{type:selectedType,rotation:placedRotation,...(selectedType==="portal"?{pairId:nextPairId()}:{})});selectedCell=index;rotation=placedRotation;lastResult=null;
  if(snap?.snapped&&selectedType!=="portal"){
   const directions=snap.matched.map(d=>DIRNAME[d]).join(" + ");
-  const extra=snap.unmatched?.length?` ${snap.unmatched.length} weiterer Anschluss in der Umgebung bleibt offen.`:"";
-  setFeedback("Rohr automatisch ausgerichtet.",`Passender Anschluss: ${directions}.${extra} Du kannst das Rohr weiterhin manuell drehen.`);
+  setFeedback("Rohr ausgerichtet.",`Anschluss nach ${directions}. Antippen dreht das Rohr.`);
  }else{
-  setFeedback(selectedType==="portal"?portalFeedback(index)[0]:"Rohr eingesetzt.",selectedType==="portal"?portalFeedback(index)[1]:saveData.settings.autoConnect?"Kein passendes offenes Rohrende in direkter Nachbarschaft gefunden; deine Ausrichtung bleibt erhalten.":"Automatische Ausrichtung ist ausgeschaltet.");
+  setFeedback(selectedType==="portal"?portalFeedback(index)[0]:"Rohr eingesetzt.",selectedType==="portal"?portalFeedback(index)[1]:saveData.settings.autoConnect?"Kein offenes Rohrende daneben. Antippen dreht das Rohr.":"Automatische Ausrichtung ist ausgeschaltet.");
  }
  refreshGame();
 }
@@ -2273,7 +2285,7 @@ function isUnlocked(id){if(saveData.settings.unlockAll||levelProgress(id).comple
 function repairPortal(index){
  const ps=[...placements.entries()].filter(([,p])=>p.type==="portal");
  const ids=[...new Set(ps.map(([,p])=>p.pairId))].sort((x,y)=>Number(pairLabel(x))-Number(pairLabel(y)));
- if(ids.length<2){setFeedback("Kein weiteres Paar vorhanden.","Setze mindestens drei Portale, um Portale einem anderen Paar zuzuordnen.");return}
+ if(ids.length<2){setFeedback("Kein weiteres Paar vorhanden.","Die Zuordnung lässt sich erst ab drei Portalen ändern.");return}
  const piece=placements.get(index),old=piece.pairId,target=ids[(ids.indexOf(old)+1)%ids.length];
  pushHistory();tactile("rotate");
  const mates=ps.filter(([i,p])=>i!==index&&p.pairId===target);
@@ -2316,11 +2328,16 @@ function pushHistory(){if(currentLevel&&currentLevel.story)setTimeout(()=>{if(vi
 function toggleAutoConnect(){
  saveData.settings.autoConnect=!saveData.settings.autoConnect;persist();
  const btn=$("#autoConnectBtn");
- if(btn){btn.textContent=`AUTO ${saveData.settings.autoConnect?"AN":"AUS"}`;btn.classList.toggle("on",saveData.settings.autoConnect);btn.setAttribute("aria-pressed",String(saveData.settings.autoConnect));}
+ if(btn){btn.textContent=`Auto ${saveData.settings.autoConnect?"an":"aus"}`;btn.classList.toggle("on",saveData.settings.autoConnect);btn.setAttribute("aria-pressed",String(saveData.settings.autoConnect));}
  setFeedback(saveData.settings.autoConnect?"Auto-Ausrichtung aktiviert.":"Auto-Ausrichtung deaktiviert.",saveData.settings.autoConnect?"Neue Rohre richten ihre Anschlüsse an benachbarten Rohrenden aus.":"Neue Rohre behalten die manuell gewählte Drehung.");
 }
 function rotateSelection(){tactile("rotate");if(selectedCell!==null&&placements.has(selectedCell)){pushHistory();const p=placements.get(selectedCell);p.rotation=(p.rotation+1)%4;rotation=p.rotation;lastResult=null;setFeedback("Rohr gedreht.",`Ausrichtung ${rotation*90}°.`);refreshGame();}else{rotation=(rotation+1)%4;$("#rotationLabel").textContent=rotation*90+"°";setFeedback("Ausrichtung geändert.","Gilt für das nächste eingesetzte Rohr.")}}
-function undo(){const s=history.pop();if(!s){setFeedback("Nichts rückgängig.","Es gibt keine vorherige Aktion.");return}placements=new Map(s.placements);selectedCell=s.selectedCell;rotation=s.rotation;selectedType=s.selectedType;lastResult=null;refreshGame();setFeedback("Aktion zurückgenommen.","Vorheriger Zustand wiederhergestellt.")}
+function undo(){const s=history.pop();if(!s){setFeedback("Nichts rückgängig.","Es gibt keine vorherige Aktion.");return}placements=new Map(s.placements);selectedCell=s.selectedCell;rotation=s.rotation;selectedType=s.selectedType;lastResult=null;refreshGame();storyBoardSave();setFeedback("Aktion zurückgenommen.","Vorheriger Zustand wiederhergestellt.")}
+// V2.63.0: Abschluss nach der Fluss-Animation. Gilt nur, solange das geprüfte Netz unverändert ist (sonst übernähme die nächste Phase ein
+// geändertes Netz); wer in der Wartezeit „Zurück“ tippt, bekommt den Abschluss sofort (winNow), statt ihn zu verlieren.
+let winWait=null;
+function winLater(ms,fn){if(winWait)clearTimeout(winWait.t);const w=winWait={r:lastResult,fn,t:setTimeout(()=>{if(winWait===w)winNow()},ms)}}
+function winNow(){const w=winWait;winWait=null;if(!w)return false;clearTimeout(w.t);if(view!=="game"||!lastResult||lastResult!==w.r)return false;w.fn();return true}
 function runFlow(){
  if(LY())return runFlowLayers();
  lastResult=Engine.simulate(currentLevel,placements);
@@ -2333,7 +2350,7 @@ function runFlow(){
   if(first)saveData.xp+=currentLevel.xp;else if(stars>previousStars)saveData.xp+=Math.round(currentLevel.xp*.2);
   saveData.levels[currentLevel.id]=pr;persist();
   setFeedback("Energiefluss stabil.",lastResult.routes.length===1?"Die Route erreicht die passende Senke.":`Alle ${lastResult.routes.length} Routen erreichen die passende Senke.`);
-  setTimeout(()=>showWin(stars,count),550);
+  winLater(550,()=>showWin(stars,count));
  }else{
   failedTests++;
   setFeedback("Kein gültiger Durchfluss.",lastResult.errors[0]||"Prüfe die Anschlüsse und die Ausrichtung deiner Rohre.");
@@ -2346,18 +2363,21 @@ function refreshFlowState(){
  else{$("#flowState").textContent=lastResult?"● FLUSS UNTERBROCHEN":"● BEREIT";$("#flowState").classList.remove("success");}
 }
 function setFeedback(a,b){const el=$("#gameFeedback");if(el)el.innerHTML=`<b>${esc(a)}</b> ${esc(b)}`}
-function showHint(){const hints=currentLevel.hints||[];hintIndex=Math.min(hintIndex,hints.length-1);hintsUsed=1;const hc=$("#hintCount");if(hc)hc.textContent=hintCountLabel();
+function showHint(){const shownAt=Date.now(),hints=currentLevel.hints||[];hintIndex=Math.min(hintIndex,hints.length-1);hintsUsed=1;const hc=$("#hintCount");if(hc)hc.textContent=hintCountLabel();
  const st=currentLevel.story,sv=st?storyLoad():null,paid=st?Math.max(1,(sv.hints||{})[st.id]||1):hints.length,ri=st?radioInfo(sv):null,more=hintIndex<hints.length-1,free=hintIndex+1<paid;
  let btn="";if(more)btn=free||!st?'<button class="action-btn primary" id="nextHint">Nächster Hinweis →</button>':ri.left>0?`<button class="action-btn primary radio-buy" id="nextHint" aria-label="Hinweis ${hintIndex+2} für 1 Funkspruch">Hinweis ${hintIndex+2} · 📻 1</button>`:"";
  openModal(`HINWEIS ${hintIndex+1} / ${hints.length}`,hints[hintIndex],`<button class="action-btn" data-modal-close>Schließen</button>${btn}`);
  const ex=$("#modalExtra");if(!st)ex.textContent=currentLevel.storyLabel?"Im Prototyp kosten Hinweise nichts.":"Hinweise senken die Sternewertung um einen Stern.";
- else ex.innerHTML=(hintIndex>0?`<div class="hint-prev">${hints.slice(0,hintIndex).map((h,i)=>`<p><b>Hinweis ${i+1}:</b> ${esc(h)}</p>`).join("")}</div>`:"")+`<span class="radio-info"><b class="radio-left">📻 Funkreserve: ${ri.left}</b><br>${more&&!free&&!ri.left?"<span class=\"radio-empty\">Mira: „Die Leitung ist belegt. Neue Funksprüche gibt es für Logbuch-Funde und erledigte Werkstatt-Aufträge.“</span>":(more&&!free&&ri.left===1?"<span class=\"radio-empty\">Achtung: dein letzter Funkspruch.</span>":(more&&free?"Bereits bezahlt – kostet nichts mehr.":hintIndex>0&&!more?"Alle Hinweise dieser Mission sind freigeschaltet und bleiben es.":"Hinweis 1 ist frei, jeder weitere kostet einmalig 1 Funkspruch. Sparsam einsetzen."))}</span>`;
- $("#nextHint")?.addEventListener("click",()=>{if(st&&!free){const s2=storyLoad();if(radioInfo(s2).left<1)return;s2.hints=s2.hints||{};s2.hints[st.id]=Math.max(s2.hints[st.id]||1,hintIndex+2);storySave(s2);const gr=$("#gsRadio");if(gr){const n=radioInfo(s2).left;gr.textContent="📻 "+n;gr.setAttribute("aria-label","Funkreserve "+n)}}hintIndex=Math.min(hintIndex+1,hints.length-1);showHint()})}
+ else ex.innerHTML=(hintIndex>0?`<div class="hint-prev">${hints.slice(0,hintIndex).map((h,i)=>`<p><b>Hinweis ${i+1}:</b> ${esc(h)}</p>`).join("")}</div>`:"")+`<span class="radio-info"><b class="radio-left">📻 Funkreserve: ${ri.left}</b><br>${more&&!free&&!ri.left?"<span class=\"radio-empty\">Mira: „Die Leitung ist belegt. Neue Funksprüche gibt es für Logbuch-Funde, Werkstatt-Aufträge und erreichte Eingriffsziele.“</span>":(more&&!free&&ri.left===1?"<span class=\"radio-empty\">Achtung: dein letzter Funkspruch.</span>":(more&&free?"Bereits bezahlt – kostet nichts mehr.":hintIndex>0&&!more?"Alle Hinweise dieser Mission sind freigeschaltet und bleiben es.":"Hinweis 1 ist frei, jeder weitere kostet einmalig 1 Funkspruch. Sparsam einsetzen."))}</span>`;
+ $("#nextHint")?.addEventListener("click",()=>{if(st&&!free){if(Date.now()-shownAt<500)return; /* V2.63.0: Doppeltipp kauft keinen zweiten Hinweis */const s2=storyLoad();if(radioInfo(s2).left<1)return;s2.hints=s2.hints||{};s2.hints[st.id]=Math.max(s2.hints[st.id]||1,hintIndex+2);storySave(s2);const gr=$("#gsRadio");if(gr){const n=radioInfo(s2).left;gr.textContent="📻 "+n;gr.setAttribute("aria-label","Funkreserve "+n)}}hintIndex=Math.min(hintIndex+1,hints.length-1);showHint()})}
 // V2.7.4: Der Dialog existiert nur im Spielbildschirm-HTML; in anderen Ansichten (z. B. Einstellungen) wird er bei Bedarf angelegt.
-function ensureModal(){if($("#modalBackdrop"))return;$("#app").insertAdjacentHTML("beforeend",modalHTML());$("#modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")closeModal()}}
-function openModal(title,body,actions){ensureModal();$("#modalBackdrop").classList.remove("celebrate","cel-act-wrap");tactile("tap");if(!$("#modalBackdrop").classList.contains("show"))lastFocus=document.activeElement;$("#modalTitle").textContent=title;$("#modalKicker").textContent="HYDRA SYSTEM";$("#modalBody").hidden=false;$("#modalBody").textContent=body;$("#modalBody").classList.remove("win-message");$("#modalExtra").textContent="";$("#modalActions").innerHTML=actions||'<button class="action-btn" data-modal-close>Schließen</button>';$("#modalBackdrop").classList.add("show");document.querySelectorAll("[data-modal-close]").forEach(b=>b.onclick=closeModal);$("#modalActions button")?.focus()}
+function ensureModal(){if($("#modalBackdrop"))return;$("#app").insertAdjacentHTML("beforeend",modalHTML());$("#modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")dismissModal()}}
+// V2.63.0: modalEnd = Aktion, wenn der Dialog durch Tippen daneben oder Escape geschlossen wird (Feier und Entscheidung gehen sonst verloren)
+let modalEnd=null;
+function dismissModal(){const f=modalEnd;modalEnd=null;if(f)f();else closeModal()}
+function openModal(title,body,actions){ensureModal();modalEnd=null;$("#modalBackdrop").classList.remove("celebrate","cel-act-wrap");tactile("tap");if(!$("#modalBackdrop").classList.contains("show"))lastFocus=document.activeElement;$("#modalTitle").textContent=title;$("#modalKicker").textContent="HYDRA SYSTEM";$("#modalBody").hidden=false;$("#modalBody").textContent=body;$("#modalBody").classList.remove("win-message");$("#modalExtra").textContent="";$("#modalActions").innerHTML=actions||'<button class="action-btn" data-modal-close>Schließen</button>';$("#modalBackdrop").classList.add("show");document.querySelectorAll("[data-modal-close]").forEach(b=>b.onclick=closeModal);$("#modalActions button")?.focus()}
 function closeModal(){$("#modalBackdrop")?.classList.remove("show");try{if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}catch(e){}lastFocus=null}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#modalBackdrop")?.classList.contains("show"))closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#modalBackdrop")?.classList.contains("show"))dismissModal()});
 function confirmModal(title,body,yes){openModal(title,body,'<button class="action-btn" data-modal-close>Abbrechen</button><button class="action-btn primary" id="confirmYes">Bestätigen</button>');$("#confirmYes").onclick=()=>{closeModal();yes()}}
 function starRating(){return Math.max(1,3-(hintsUsed>0?1:0)-(failedTests>3?1:0))}
 function showWin(stars,count){
@@ -2374,7 +2394,7 @@ function bindSettings(){
  $("#unlockAll").onchange=e=>{saveData.settings.unlockAll=e.target.checked;persist()};
  $("#autoConnectSetting").onchange=e=>{saveData.settings.autoConnect=e.target.checked;persist()};
  $("#exportSave").onclick=()=>{const blob=new Blob([JSON.stringify(saveData,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="hydra-logic-spielstand.json";a.click();URL.revokeObjectURL(url)};
- $("#importSave").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const v=JSON.parse(await file.text());if(v.version!==2||!v.levels||typeof v.levels!=="object"||!Number.isFinite(v.xp)||v.xp<0)throw new Error("Format");const clean=cloneData(defaultSave);clean.xp=Math.floor(v.xp);clean.settings={...clean.settings,...(v.settings||{})};for(const level of Levels){const item=v.levels[level.id];if(!item||typeof item!=="object")continue;clean.levels[level.id]={completed:!!item.completed,stars:Math.max(0,Math.min(3,Number(item.stars)||0)),bestPieces:Number.isInteger(item.bestPieces)&&item.bestPieces>=0?item.bestPieces:null,...(Number.isInteger(item.boardVersion)?{boardVersion:item.boardVersion}:{})};}clean.story=storyClean(v.story);saveData=clean;persist();toast("Import erfolgreich","Spielstand wurde geprüft und übernommen.");show("profile")}catch(err){toast("Import fehlgeschlagen","Die Datei ist kein gültiger Hydra-Logic-V2-Spielstand.")}};
+ $("#importSave").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const text=await file.text();e.target.value="" /* V2.63.0: dieselbe Datei erneut wählbar */;const v=JSON.parse(text);if(v.version!==2||!v.levels||typeof v.levels!=="object"||!Number.isFinite(v.xp)||v.xp<0)throw new Error("Format");const clean=cloneData(defaultSave);clean.xp=xpClean(v.xp);clean.settings=settingsClean(v.settings);const lv=levelsClean(v.levels);for(const level of Levels)if(lv[level.id])clean.levels[level.id]=lv[level.id];clean.story=storyClean(v.story);saveData=clean;persist();toast("Import erfolgreich","Spielstand wurde geprüft und übernommen.");show("profile")}catch(err){toast("Import fehlgeschlagen","Die Datei ist kein gültiger Hydra-Logic-V2-Spielstand.")}};
  $("#resetAll").onclick=()=>confirmModal("Fortschritt löschen?","Alle Ergebnisse der Einsätze und die damit verdienten XP werden entfernt. Der Story-Fortschritt bleibt erhalten.",()=>{const st=storyLoad();saveData={...cloneData(defaultSave),settings:saveData.settings,story:st,xp:storyXp(st)};persist();show("home")});
  const sr=$("#storyResetSettings");if(sr)sr.onclick=()=>storyResetAsk(()=>show("settings"));
 }
@@ -2388,11 +2408,15 @@ render();
 {let q=null;try{q=new URLSearchParams(location.search).get("phasen")}catch(e){}if(q!==null&&PhaseProto.length){try{window.history.replaceState(null,"",location.pathname+location.hash)}catch(e){}show("phases")}}
 {let q=null;try{q=new URLSearchParams(location.search).get("stoerfall")}catch(e){}if(q!==null&&FaultProto.length){try{window.history.replaceState(null,"",location.pathname+location.hash)}catch(e){}show("fault")}}
 {let q=null;try{q=new URLSearchParams(location.search).get("story")}catch(e){}if(q!==null&&Story.length){try{window.history.replaceState(null,"",location.pathname+location.hash)}catch(e){}show("story")}}
+try{lastRaw=localStorage.getItem(SAVE_KEY)}catch(e){}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")syncSave();else storyBoardSave()});window.addEventListener("pagehide",storyBoardSave);
+window.addEventListener("storage",e=>{if(e.key===SAVE_KEY)syncSave()});
+if(saveBroken)setTimeout(()=>toast("Spielstand nicht lesbar","Der gespeicherte Stand ist beschädigt. Eine Kopie bleibt auf diesem Gerät erhalten."),400);
 // --- Automatische Updates (V2.7.2): version.json gegen den laufenden Build vergleichen und bei Abweichung neu laden.
 if("serviceWorker" in navigator&&canUpdate()){navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>{swReg=r}).catch(()=>{})}
 if(canUpdate()){
  window.addEventListener("load",()=>setTimeout(()=>checkForUpdate(false),1200));
- document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkForUpdate(false);else storyBoardSave()});window.addEventListener("pagehide",storyBoardSave);
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkForUpdate(false)});
  window.addEventListener("pageshow",e=>{if(e.persisted)checkForUpdate(false)});
  window.addEventListener("online",()=>checkForUpdate(false));
  setInterval(()=>{if(document.visibilityState==="visible")checkForUpdate(false)},15*60*1000);

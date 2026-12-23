@@ -27,6 +27,9 @@
     return { input: mod4(DIR.W + r), outputs: [mod4(DIR.E + r), mod4(DIR.N + r)] };
   }
 
+  // V2.63.0: kurze Meldungen (höchstens zwei Zeilen); Fehler hinter einem Splitter ohne langen Vorsatz
+  const forkReason = t => /unterbrochen/.test(t) ? "Ein Splitter-Abzweig ist offen – der Pfeil zeigt, wo es weitergeht." : t;
+
   function indexOf(x, y, cols) { return y * cols + x; }
 
   function validateLevel(level) {
@@ -171,7 +174,7 @@
           if(fixed?.kind==="source")return {ok:false,reason:"Der Fluss trifft auf eine andere Quelle.",path:localPath};
           if(fixed?.kind==="valve"){
             const v=fixed.data,entry=OPP(out);
-            if(v.id!==source.id)return {ok:false,reason:`Das Ventil ${v.id} sperrt die Leitung ${source.id} – es lässt nur Leitung ${v.id} durch.`,path:localPath};
+            if(v.id!==source.id)return {ok:false,reason:`Das Ventil ${v.id} sperrt Leitung ${source.id}, es ist nur für ${v.id}.`,path:localPath};
             if(v.dir!==out)return {ok:false,reason:`Das Ventil ${v.id} lässt Strom nur in Pfeilrichtung durch.`,path:localPath};
             localPath.push({x,y,index:idx,kind:"pipe",type:"valve",rotation:(v.dir+1)%2,entry,exit:out,id:source.id,color:source.color});
             continue;
@@ -180,7 +183,7 @@
             const t=fixed.data,entry=OPP(out);localPath.push({x,y,index:idx,kind:"target",entry,exit:null,id:t.id,color:source.color});
             if(t.id!==source.id)return {ok:false,reason:"Der Fluss erreicht die falsche Senke.",path:localPath};
             if(t.color!==source.color)return {ok:false,reason:"Die Farbe passt nicht zur Senke.",path:localPath};
-            if(t.entry!==entry)return {ok:false,reason:"Falsche Seite – der Strom muss durch den Stutzen in die Senke fließen.",path:localPath};
+            if(t.entry!==entry)return {ok:false,reason:"Falsche Seite – in die Senke geht es nur durch den Stutzen.",path:localPath};
             return {ok:true,path:localPath};
           }
           const piece=placeMap.get(idx);
@@ -200,12 +203,12 @@
           }
           if(piece.type==="splitter"){
             const rotated=splitterDirections(piece);
-            if(entry!==rotated.input)return {ok:false,reason:"Splitter falsch gedreht – er teilt nur geradeaus und nach links (in Flussrichtung).",path:localPath};
+            if(entry!==rotated.input)return {ok:false,reason:"Splitter falsch gedreht – der Strom muss in seinen Eingang.",path:localPath};
             const splitSeg={x,y,index:idx,kind:"pipe",type:"splitter",rotation:mod4(piece.rotation||0),entry,exit:rotated.outputs[0],outputs:rotated.outputs,id:source.id,color:source.color};
             localPath.push(splitSeg);
             const results=rotated.outputs.map((branchOut,n)=>walk(x,y,branchOut,new Set(seen),[],n));
             const failed=results.find(r=>!r.ok);
-            if(failed)return {ok:false,reason:`Splitter-Abzweig nicht vollständig: ${failed.reason}`,path:localPath.concat(...results.map(r=>r.path)),branches:results};
+            if(failed)return {ok:false,reason:forkReason(failed.reason),path:localPath.concat(...results.map(r=>r.path)),branches:results};
             return {ok:true,path:localPath.concat(...results.map(r=>r.path)),branches:results};
           }
           if(piece.type==="cross"){
@@ -227,7 +230,7 @@
       if(route.ok){
         const reached=new Set(route.path.filter(seg=>seg.kind==="target").map(seg=>seg.index));
         const missing=level.targets.filter(t=>t.id===source.id&&!reached.has(indexOf(t.x,t.y,cols)));
-        if(missing.length){route.ok=false;route.reason=`Nicht alle Senken von Quelle ${source.id} werden versorgt: ${missing.map(t=>t.label||`Senke ${t.id}`).join(", ")}.`}
+        if(missing.length){route.ok=false;route.reason=`Nicht alle Senken von ${source.id} sind versorgt: ${missing.length>2?`${missing.length} fehlen`:missing.map(t=>t.label||`Senke ${t.id}`).join(", ")}.`}
       }
       // V2.19.0: Jeder Messpunkt dieser Farbe muss auf dem Weg liegen.
       if(route.ok&&Array.isArray(level.checkpoints)){
@@ -369,7 +372,7 @@
           // Ventil (seit V2.29.0 auf Etagen): festes Feld, nur Leitung seiner Kennung, nur in Pfeilrichtung, Pflicht
           if (f && f.kind === "valve") {
             const v = f.data;
-            if (v.id !== source.id) return fail(`Das Ventil ${v.id} sperrt die Leitung ${source.id} – es lässt nur Leitung ${v.id} durch.`);
+            if (v.id !== source.id) return fail(`Das Ventil ${v.id} sperrt Leitung ${source.id}, es ist nur für ${v.id}.`);
             if (v.dir !== out) return fail(`Das Ventil ${v.id} lässt Strom nur in Pfeilrichtung durch.`);
             if (seen.has(i)) return fail("Kreislauf erkannt.");
             seen.add(i); route.path.push({ index: i, x, y, z, kind: "pipe", type: "valve", rotation: (v.dir + 1) % 2, entry, exit: out });
@@ -389,7 +392,7 @@
           if (f && f.kind === "target") {
             const t = f.data; route.path.push({ index: i, x, y, z, kind: "target", entry, exit: null });
             if (t.id !== source.id) return fail("Der Fluss erreicht die falsche Senke.");
-            if (t.entry !== entry) return fail("Falsche Seite – der Strom muss durch den Stutzen in die Senke fließen.");
+            if (t.entry !== entry) return fail("Falsche Seite – in die Senke geht es nur durch den Stutzen.");
             reached.add(i); return "";
           }
           const p = map.get(i);
@@ -414,10 +417,10 @@
           }
           if (p.type === "splitter") {
             const sd = splitterDirections(p);
-            if (sd.input !== entry) return fail("Splitter falsch gedreht – er teilt nur geradeaus und nach links (in Flussrichtung).");
+            if (sd.input !== entry) return fail("Splitter falsch gedreht – der Strom muss in seinen Eingang.");
             route.path.push({ index: i, x, y, z, kind: "pipe", type: "splitter", rotation: p.rotation, entry, exit: sd.outputs[0], outputs: sd.outputs });
             const r1 = walk(x, y, z, sd.outputs[0], seen), r2 = walk(x, y, z, sd.outputs[1], seen);
-            return r1 || r2 ? "Splitter-Abzweig nicht vollständig: " + (r1 || r2) : "";
+            return forkReason(r1 || r2);
           }
           const ports = portsFor(p);
           if (!ports.includes(entry)) return fail("Ein Bauteil zeigt nicht zur Leitung – drehe es.");
@@ -431,7 +434,7 @@
       route.reason = reason;
       if (!reason) {
         const missing = level.targets.filter(t => t.id === source.id && !reached.has(at(t.x, t.y, t.z)));
-        if (missing.length) route.reason = `Nicht alle Senken von Quelle ${source.id} werden versorgt.`;
+        if (missing.length) route.reason = `Nicht alle Senken von ${source.id} sind versorgt.`;
       }
       // Messpunkte und Ventile (seit V2.29.0 auf Etagen): jede(s) dieser Farbe muss auf dem Weg liegen
       if (!route.reason) {

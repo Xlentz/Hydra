@@ -50,7 +50,7 @@ assert.equal(reverse.ok, false); assert.match(reverse.errors.join(' '), /Pfeilri
 const two = { ...vl, sources: [...vl.sources, { x: 0, y: 2, out: 1, id: 'B', color: V }], targets: [...vl.targets, { x: 4, y: 2, entry: 3, id: 'B', color: V }],
   inventory: { straight: 6, elbow: 2 }, valves: [{ x: 2, y: 0, id: 'B', dir: 1 }] };
 const blockedRun = E.simulate(two, at(two, [[1, 0, 'straight'], [3, 0, 'straight'], [1, 2, 'straight'], [2, 2, 'straight'], [3, 2, 'straight']]));
-assert.equal(blockedRun.ok, false); assert.match(blockedRun.errors.join(' '), /sperrt die Leitung A/);
+assert.equal(blockedRun.ok, false); assert.match(blockedRun.errors.join(' '), /sperrt Leitung A/);
 assert.equal(E.validateLevel({ ...vl, valves: [{ x: 2, y: 0, id: 'Z', dir: 1 }] }).valid, false, 'Ventil mit unbekannter Farbe');
 assert.equal(E.validateLevel({ ...vl, valves: [{ x: 0, y: 0, id: 'A', dir: 1 }] }).valid, false, 'Ventil auf belegtem Feld');
 assert.equal(E.validateLevel({ ...vl, valves: [{ x: 2, y: 0, id: 'A', dir: 5 }] }).valid, false, 'Ventil ohne gültige Richtung');

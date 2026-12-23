@@ -1,0 +1,47 @@
+# Audit Hydra-Logic (Stand V2.62.0) – Ergebnisse
+
+Plan und Vorgehen: `docs/AUDIT-PLAN.md`. Geprüft in Chromium unter Linux; echtes iPhone, Safari und Spielgefühl sind nicht geprüft.
+
+## Etappe 1: Bedienung und Technik (23.12.2026) – Korrekturen in V2.63.0
+
+### Funde
+Alle Funde wurden in V2.62.0 nachgestellt. „Test“ = `tests/e2e_robust.py`; dort schlägt die Prüfung mit V2.62.0 fehl und besteht mit V2.63.0.
+
+| Nr. | Stufe | Fund in V2.62.0 | Korrektur in V2.63.0 | Test |
+|---|---|---|---|---|
+| F1 | 1 Kritisch | Story: Wer in den etwa 1,6 s nach grünem Test „Zurück“ tippt, verliert den Sieg (nicht gespeichert) | „Zurück“ löst den wartenden Abschluss sofort aus | ja |
+| F3 | 1 Kritisch | Zwei offene Fenster: Speichern im zweiten überschreibt den Fortschritt aus dem ersten | anderes Fenster wird erkannt, dessen Stand übernommen | ja |
+| F4 | 1 Kritisch | Netz hängt oder Server antwortet mit Fehler 503: App startet nicht (über 25 s), obwohl alles offline gespeichert ist | nach 4 s bzw. sofort bei Serverfehler Start aus dem Offline-Cache, ohne alte und neue Dateien zu mischen | ja |
+| F5 | 1 Kritisch | Beschädigter Spielstand: leerer Bildschirm oder Absturz einzelner Ansichten; nicht lesbarer Stand wird still überschrieben | Werte werden beim Laden geprüft; nicht lesbarer Stand bleibt als Kopie erhalten, mit Meldung | ja |
+| F2 | 2 Hoch | Doppeltipp auf den Hinweis-Knopf kauft zwei Funksprüche | ein Kauf je halbe Sekunde | ja |
+| F16 | 2 Hoch | Nachwachsen: Wer in der Wartezeit nach grünem Test ein Teil entfernt, kommt trotzdem in die nächste Phase, mit kaputtem Netz | Abschluss gilt nur, solange das geprüfte Netz unverändert ist | ja |
+| F7 | 3 Mittel | Tippen neben den Sieg-Dialog verwirft die einmalige Abschluss-Feier, im Finale von Akt I auch die Entscheidung | Tippen daneben und Escape wirken wie „Weiter“ | ja |
+| F13 | 3 Mittel | 35 von 94 Meldungen brauchten mehr als zwei Zeilen und wurden abgeschnitten, oft genau an der Ursache | Texte gekürzt | ja (Fehlermeldungen der Engine) |
+| F8 | 4 Gering | Einsatz nach dem Test sofort verlassen, nächste Mission öffnen: Sieg-Dialog erscheint über der falschen Mission | wie F1 | ja |
+| F6 | 4 Gering | Drei Phasen: erneuter Test nach dem Sieg zeigt „undefined Eingriffe“ | Eingriffe bleiben gemerkt | ja |
+| F9 | 4 Gering | Rückgängig und Neustart speichern das Story-Brett nicht sofort; in der Einzeldatei fehlt das Sichern beim Verlassen | beides ergänzt | ja |
+| F10 | 4 Gering | Nach fehlgeschlagenem Import reagiert dieselbe Datei nicht mehr; Import übernimmt fremde Einstellungen | behoben, nur bekannte Schalter | ja |
+| F11 | 4 Gering | Störfall „Neu starten“ fragt, ob alle Rohre entfernt werden sollen, stellt aber das alte Netz wieder her | Text passt | ja |
+| F12 | 4 Gering | Auto-Knopf wechselt die Schreibweise („Auto an“ → „AUTO AUS“) | einheitlich | ja |
+| F14 | 4 Gering | Handbuch und Funkreserve nennen erreichte Eingriffsziele nicht als Nachschub; Störfall-Eintrag kennt nur zwei der fünf Arten | ergänzt | – |
+| F15 | 4 Gering | Werkzeug `story-play` rechnet bei der Werkstatt in Kapitel 14 endlos | nutzt dort den Löser | – |
+
+### Ohne Befund
+| Prüfung | Umfang | Ergebnis |
+|---|---|---|
+| A1 Tipp-Aufwand | 256 Einsätze, 94 Story-Neubauten (ohne Phasen und Störfälle), Bau in Flussrichtung mit „Auto“ | 1,8 bzw. 1,9 Tipps je Teil einschließlich Bauteil- und Etagenwechsel; in den Einsätzen 955 Nachdreh-Tipps auf 4.635 Teile (altes „Auto“, Etappe 2) |
+| A2 „Auto“ | Störfälle: 58 Bretter, 162 Teile; Phasen: 64 Bretter, 547 Teile | in Flussrichtung 98,8 % und 99,6 % ohne Nachdrehen, rückwärts 88,9 % und 91,0 %; kein richtig liegendes Teil verdreht |
+| A4 Rückgängig | Zufallsfolgen auf 8 Brettern | immer zurück zum Ausgangsbrett |
+| A5, A7 | sofortiges Neuladen, mehrfaches Tippen auf „Testen“, Mission zweimal lösen | nichts verloren, XP nur einmal |
+| A6 Einstieg | neuer Spielstand bis zur ersten Mission und Story-Mission | keine Fehler |
+| E1 | voller Speicher | Meldung, kein Absturz |
+| E2 | Export und Import | Rundlauf identisch; Programmcode in Importdateien wird nicht ausgeführt |
+| E3 | Update während einer Mission | wie vorgesehen erst beim Verlassen (`tests/e2e_update.py`) |
+| E5 Engine gegen Löser | 6.454 lösbare Zufallsbretter mit allen Bauteilen | keine Abweichung |
+
+### F1 Blinde Flecken der Tests
+Läuft noch (absichtliche Fehler in einer Wegwerf-Kopie).
+
+### Fragen an den Projektinhaber
+1. **Fehlerstelle in den Einsätzen markieren?** Die Story markiert nach einem fehlgeschlagenen Test das Feld, an dem es hakt, die Einsätze nicht.
+2. **Vorwarnung vor dem ersten Hinweis in den Einsätzen?** Er kostet einen Stern, ohne dass die App vorher darauf hinweist.

@@ -1,6 +1,6 @@
-# Auditplan Hydra-Logic (Entwurf zur Prüfung, Stand V2.62.0, 23.12.2026)
+# Auditplan Hydra-Logic (Stand V2.62.0, 23.12.2026)
 
-Status: **nicht freigegeben, nichts davon begonnen.**
+Status: **freigegeben am 23.12.2026 mit allen vier Vorschlägen aus Abschnitt 8.** Etappe 1 abgeschlossen mit V2.63.0.
 
 ## 1. Ziel und Leitgedanke
 Das Audit soll Mängel finden, die die vorhandenen Tests **nicht** sehen. Anlass: „Auto“ in der Story richtete nur 57 % der Teile

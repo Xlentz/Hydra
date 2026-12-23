@@ -58,7 +58,7 @@ assert.ok(app.includes('serviceWorker.register'), 'Service Worker wird registrie
 assert.ok(fs.readFileSync('sw.js', 'utf8').includes(`hydra-logic-v${pkg.version}`), 'SW-Cache-Version = Paketversion');
 assert.ok(JSON.parse(fs.readFileSync('manifest.json', 'utf8')).name.includes(pkg.version));
 assert.ok(!/V2\.0 ·/.test(app), 'Versionstext');
-assert.ok(app.includes('boardVersion:item.boardVersion'), 'Import übernimmt boardVersion');
+assert.ok(app.includes('boardVersion:it.boardVersion'), 'Import übernimmt boardVersion');
 assert.ok(app.includes('function repairPortal(')&&app.includes('function isUnlocked('),'Umkoppeln und Freischaltung vorhanden');
 // Neugestaltete Level 17/19: alte triviale Lösungen scheitern, neue Referenz gilt
 {
@@ -70,7 +70,13 @@ assert.ok(app.includes('function repairPortal(')&&app.includes('function isUnloc
 }
 // V2.15.1: Bretter werden nicht mehr gespeichert; Laden, Import und Missionsstart entfernen alte Bretter, Abschluss bleibt.
 assert.ok(!app.includes('function saveBoard') && !/\.board=\[/.test(app), 'Bretter werden nicht gespeichert');
-assert.ok(/delete it\.board;delete it\.switchVerifiedBranches/.test(app), 'Laden entfernt gespeicherte Bretter');
+{ // V2.63.0: Prüfung am Verhalten statt am Quelltext – Laden und Import übernehmen nur bekannte, gültige Werte
+  const src = app.match(/^function levelsClean\(v\)\{.*\}$/m); assert.ok(src, 'levelsClean gefunden');
+  const clean = new Function(src[0] + ';return levelsClean')();
+  assert.deepEqual(clean({ 1: { completed: true, stars: 3, bestPieces: 4, boardVersion: 2, board: [1], switchVerifiedBranches: [] }, 2: { completed: 1, stars: -1, bestPieces: 'x' }, 3: null, 4: 7, 5: { completed: true, stars: 9 }, __proto__x: {} }),
+    { 1: { completed: true, stars: 3, bestPieces: 4, boardVersion: 2 }, 2: { completed: true, stars: 0, bestPieces: null }, 5: { completed: true, stars: 3, bestPieces: null } }, 'Laden entfernt gespeicherte Bretter und ungültige Werte');
+  for (const v of [null, undefined, 5, 'x', []]) assert.deepEqual(clean(v), {}, 'kaputte Level-Liste ergibt eine leere');
+}
 assert.ok(/\n placements=new Map\(\);\n/.test(app), 'Mission beginnt mit leerem Brett');
 assert.ok(!/item\.board[^V]/.test(app) && !app.includes('item.switchVerifiedBranches'), 'Import übernimmt keine Bretter');
 // Feste Portale und Solver

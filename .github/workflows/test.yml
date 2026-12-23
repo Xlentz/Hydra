@@ -54,6 +54,10 @@ jobs:
         if: success() || failure()
         run: python tests/e2e_update.py 2>&1 | tee e2e-update.log
         shell: bash -o pipefail {0}
+      - name: Robustheit (Fehlbedienung, beschädigte Spielstände, hängendes Netz)
+        if: success() || failure()
+        run: python tests/e2e_robust.py 2>&1 | tee e2e-robust.log
+        shell: bash -o pipefail {0}
       - name: Level per Antippen lösen (1–20, auf Wunsch alle)
         if: success() || failure()
         run: |
