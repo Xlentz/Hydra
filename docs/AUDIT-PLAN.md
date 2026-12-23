@@ -15,7 +15,7 @@ Nach dem Audit soll feststehen: welche Mängel es gibt, wie schwer sie wiegen, w
 | Einsätze | 256 Level in 4 Stufen, 768 Hinweise |
 | Story | 24 Kapitel, 207 Aufgaben (Akt I 51, II 53, III 50, IV 53), 621 Hinweise, 23 Logbuch-Einträge, 71 Aufgaben mit Textvarianten je HL-7-Entscheidung |
 | App | `src/app.js` (1.000 Zeilen), `src/engine.js` (532), `styles.css` (566), `sw.js` (26) |
-| Werkzeuge und Tests | 19 Node-Testdateien, 3 Browser-Testdateien, Generatoren, Solver, Durchspiel-Werkzeuge |
+| Werkzeuge und Tests | 18 Node-Testdateien, 3 Browser-Testdateien, Generatoren, Solver, Durchspiel-Werkzeuge |
 
 **Nicht enthalten:** neue Inhalte (Akt V), neue Funktionen, Umbau des Designs, Umbau des Codes ohne konkreten Mangel.
 
