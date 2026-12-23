@@ -16,7 +16,7 @@ Alle Funde wurden in V2.62.0 nachgestellt. „Test“ = `tests/e2e_robust.py`; d
 | F2 | 2 Hoch | Doppeltipp auf den Hinweis-Knopf kauft zwei Funksprüche | ein Kauf je halbe Sekunde | ja |
 | F16 | 2 Hoch | Nachwachsen: Wer in der Wartezeit nach grünem Test ein Teil entfernt, kommt trotzdem in die nächste Phase, mit kaputtem Netz | Abschluss gilt nur, solange das geprüfte Netz unverändert ist | ja |
 | F7 | 3 Mittel | Tippen neben den Sieg-Dialog verwirft die einmalige Abschluss-Feier, im Finale von Akt I auch die Entscheidung | Tippen daneben und Escape wirken wie „Weiter“ | ja |
-| F13 | 3 Mittel | 35 von 94 Meldungen brauchten mehr als zwei Zeilen und wurden abgeschnitten, oft genau an der Ursache | Texte gekürzt | ja (Fehlermeldungen der Engine) |
+| F13 | 3 Mittel | 35 von 94 Meldungen brauchten mehr als zwei Zeilen und wurden abgeschnitten, oft genau an der Ursache | Texte gekürzt; gemessen mit einer breiten Schrift als Reserve, weil das iPhone eine andere Schrift nutzt als der Testrechner | ja (Fehlermeldungen der Engine) |
 | F8 | 4 Gering | Einsatz nach dem Test sofort verlassen, nächste Mission öffnen: Sieg-Dialog erscheint über der falschen Mission | wie F1 | ja |
 | F6 | 4 Gering | Drei Phasen: erneuter Test nach dem Sieg zeigt „undefined Eingriffe“ | Eingriffe bleiben gemerkt | ja |
 | F9 | 4 Gering | Rückgängig und Neustart speichern das Story-Brett nicht sofort; in der Einzeldatei fehlt das Sichern beim Verlassen | beides ergänzt | ja |

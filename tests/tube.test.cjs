@@ -18,12 +18,12 @@ const rev = { ...base, sources: [{ id: 'A', x: 4, y: 0, z: 0, out: 3 }], targets
 check(E.simulateLayers(rev, new Map()).ok, 'Rohrpost funktioniert in beide Richtungen');
 const wrong = { ...base, tubes: [{ id: 'R1', a: { x: 1, y: 0, z: 0, dir: 0 }, b: { x: 3, y: 0, z: 0, dir: 1 } }] };
 r = E.simulateLayers(wrong, new Map());
-check(!r.ok && /nur durch ihre Öffnung/.test(r.routes[0].reason || ''), 'Strom von der falschen Seite wird abgewiesen');
+check(!r.ok && /durch die Öffnung/.test(r.routes[0].reason || ''), 'Strom von der falschen Seite wird abgewiesen');
 // Zwei Farben in derselben Rohrpost: Quelle A speist R1 von Westen, Quelle B die Gegenstation von Osten
 const two = { ...base, rows: 2, sources: [{ id: 'A', x: 0, y: 0, z: 0, out: 1 }, { id: 'B', x: 4, y: 0, z: 0, out: 3 }],
   targets: [{ id: 'A', x: 0, y: 1, z: 0, entry: 0 }, { id: 'B', x: 4, y: 1, z: 0, entry: 0 }] };
 r = E.simulateLayers(two, new Map());
-check(!r.ok && r.routes.some(x => x.id === 'B' && /schon von einer anderen Farbe belegt/.test(x.reason || '')), 'Eine Rohrpost trägt nur eine Leitung');
+check(!r.ok && r.routes.some(x => x.id === 'B' && /schon belegt/.test(x.reason || '')), 'Eine Rohrpost trägt nur eine Leitung');
 // Solver zählt die Rohrpost mit
 check(solve(base, 3).count === 1, 'Lösungszähler findet genau eine Lösung mit Rohrpost (leeres Brett)');
 check(solve({ ...base, tubes: [] }, 3).count === 0, 'ohne Rohrpost keine Lösung (Wand dazwischen)');

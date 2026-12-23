@@ -28,7 +28,7 @@
   }
 
   // V2.63.0: kurze Meldungen (höchstens zwei Zeilen); Fehler hinter einem Splitter ohne langen Vorsatz
-  const forkReason = t => /unterbrochen/.test(t) ? "Ein Splitter-Abzweig ist offen – der Pfeil zeigt, wo es weitergeht." : t;
+  const forkReason = t => /unterbrochen/.test(t) ? "Splitter-Abzweig offen – am Pfeil geht es weiter." : t;
 
   function indexOf(x, y, cols) { return y * cols + x; }
 
@@ -183,11 +183,11 @@
             const t=fixed.data,entry=OPP(out);localPath.push({x,y,index:idx,kind:"target",entry,exit:null,id:t.id,color:source.color});
             if(t.id!==source.id)return {ok:false,reason:"Der Fluss erreicht die falsche Senke.",path:localPath};
             if(t.color!==source.color)return {ok:false,reason:"Die Farbe passt nicht zur Senke.",path:localPath};
-            if(t.entry!==entry)return {ok:false,reason:"Falsche Seite – in die Senke geht es nur durch den Stutzen.",path:localPath};
+            if(t.entry!==entry)return {ok:false,reason:"Falsche Seite – die Senke nimmt Strom nur am Stutzen.",path:localPath};
             return {ok:true,path:localPath};
           }
           const piece=placeMap.get(idx);
-          if(!piece||!PIECES[piece.type])return {ok:false,reason:"Die Leitung ist unterbrochen – der Pfeil zeigt, wo es weitergeht.",path:localPath};
+          if(!piece||!PIECES[piece.type])return {ok:false,reason:"Leitung unterbrochen – am Pfeil geht es weiter.",path:localPath};
           const entry=OPP(out),ports=portsFor(piece);
           if(!ports.includes(entry))return {ok:false,reason:"Ein Bauteil zeigt nicht zur Leitung – drehe es.",path:localPath};
           if(piece.type==="portal"){
@@ -203,7 +203,7 @@
           }
           if(piece.type==="splitter"){
             const rotated=splitterDirections(piece);
-            if(entry!==rotated.input)return {ok:false,reason:"Splitter falsch gedreht – der Strom muss in seinen Eingang.",path:localPath};
+            if(entry!==rotated.input)return {ok:false,reason:"Splitter falsch gedreht – hier ist nicht sein Eingang.",path:localPath};
             const splitSeg={x,y,index:idx,kind:"pipe",type:"splitter",rotation:mod4(piece.rotation||0),entry,exit:rotated.outputs[0],outputs:rotated.outputs,id:source.id,color:source.color};
             localPath.push(splitSeg);
             const results=rotated.outputs.map((branchOut,n)=>walk(x,y,branchOut,new Set(seen),[],n));
@@ -230,19 +230,19 @@
       if(route.ok){
         const reached=new Set(route.path.filter(seg=>seg.kind==="target").map(seg=>seg.index));
         const missing=level.targets.filter(t=>t.id===source.id&&!reached.has(indexOf(t.x,t.y,cols)));
-        if(missing.length){route.ok=false;route.reason=`Nicht alle Senken von ${source.id} sind versorgt: ${missing.length>2?`${missing.length} fehlen`:missing.map(t=>t.label||`Senke ${t.id}`).join(", ")}.`}
+        if(missing.length){route.ok=false;route.reason=`Nicht alle Senken von ${source.id} versorgt – ${missing.length<3&&missing.every(t=>t.label)?"offen: "+missing.map(t=>t.label).join(", "):missing.length+(missing.length===1?" fehlt":" fehlen")}.`}
       }
       // V2.19.0: Jeder Messpunkt dieser Farbe muss auf dem Weg liegen.
       if(route.ok&&Array.isArray(level.checkpoints)){
         const onPath=new Set(route.path.map(seg=>seg.index));
         const miss=level.checkpoints.filter(c=>c.id===source.id&&!onPath.has(indexOf(c.x,c.y,cols)));
-        if(miss.length){route.ok=false;route.reason=miss.length===1?`Die Leitung ${source.id} muss durch ihren Messpunkt laufen.`:`Die Leitung ${source.id} muss durch alle ${miss.length} offenen Messpunkte laufen.`}
+        if(miss.length){route.ok=false;route.reason=miss.length===1?`Leitung ${source.id} muss durch ihren Messpunkt laufen.`:`Leitung ${source.id} muss durch ${miss.length} weitere Messpunkte laufen.`}
       }
       // V2.23.0: Jedes Ventil dieser Farbe muss durchlaufen werden.
       if(route.ok&&Array.isArray(level.valves)){
         const onPath=new Set(route.path.map(seg=>seg.index));
         const miss=level.valves.filter(v=>v.id===source.id&&!onPath.has(indexOf(v.x,v.y,cols)));
-        if(miss.length){route.ok=false;route.reason=miss.length===1?`Die Leitung ${source.id} muss durch ihr Ventil laufen.`:`Die Leitung ${source.id} muss durch alle ${miss.length} offenen Ventile laufen.`}
+        if(miss.length){route.ok=false;route.reason=miss.length===1?`Leitung ${source.id} muss durch ihr Ventil laufen.`:`Leitung ${source.id} muss durch ${miss.length} weitere Ventile laufen.`}
       }
       routes.push(route);
       if(!route.ok)errors.push(`Route ${source.id}: ${route.reason}`);
@@ -379,11 +379,11 @@
             continue;
           }
           if (f && f.kind === "tube") {
-            if (f.end.dir !== entry) return fail(`Die Rohrpost ${f.data.id} nimmt Strom nur durch ihre Öffnung auf.`);
+            if (f.end.dir !== entry) return fail(`Rohrpost ${f.data.id}: Strom muss durch die Öffnung hinein.`);
             const key = N * layers * 3 + at(f.data.a.x, f.data.a.y, f.data.a.z);
             if (seen.has(key)) return fail("Kreislauf erkannt.");
             seen.add(key);
-            if (!claim(key)) return fail(`Die Rohrpost ${f.data.id} ist schon von einer anderen Farbe belegt.`);
+            if (!claim(key)) return fail(`Die Rohrpost ${f.data.id} ist schon belegt.`);
             route.path.push({ index: i, x, y, z, kind: "tube", type: "tube", tube: f.data.id, entry, exit: null });
             const o = f.other; x = o.x; y = o.y; z = o.z; out = o.dir;
             route.path.push({ index: at(x, y, z), x, y, z, kind: "tube-exit", type: "tube", tube: f.data.id, entry: null, exit: out });
@@ -392,11 +392,11 @@
           if (f && f.kind === "target") {
             const t = f.data; route.path.push({ index: i, x, y, z, kind: "target", entry, exit: null });
             if (t.id !== source.id) return fail("Der Fluss erreicht die falsche Senke.");
-            if (t.entry !== entry) return fail("Falsche Seite – in die Senke geht es nur durch den Stutzen.");
+            if (t.entry !== entry) return fail("Falsche Seite – die Senke nimmt Strom nur am Stutzen.");
             reached.add(i); return "";
           }
           const p = map.get(i);
-          if (!p) { route.open.push({ x, y, z, dir: out, from: at(px, py, pz) }); if (route.errAt === null) route.errAt = i; return "Die Leitung ist unterbrochen – der Pfeil zeigt, wo es weitergeht."; }
+          if (!p) { route.open.push({ x, y, z, dir: out, from: at(px, py, pz) }); if (route.errAt === null) route.errAt = i; return "Leitung unterbrochen – am Pfeil geht es weiter."; }
           // Kreuzung (seit V2.28.0 auf Etagen): zwei getrennte Durchgänge Nord–Süd und West–Ost, je eine Leitung
           const key = p.type === "cross" ? N * layers * (1 + out % 2) + i : i;
           if (seen.has(key)) return fail("Kreislauf erkannt.");
@@ -417,7 +417,7 @@
           }
           if (p.type === "splitter") {
             const sd = splitterDirections(p);
-            if (sd.input !== entry) return fail("Splitter falsch gedreht – der Strom muss in seinen Eingang.");
+            if (sd.input !== entry) return fail("Splitter falsch gedreht – hier ist nicht sein Eingang.");
             route.path.push({ index: i, x, y, z, kind: "pipe", type: "splitter", rotation: p.rotation, entry, exit: sd.outputs[0], outputs: sd.outputs });
             const r1 = walk(x, y, z, sd.outputs[0], seen), r2 = walk(x, y, z, sd.outputs[1], seen);
             return forkReason(r1 || r2);
@@ -434,15 +434,15 @@
       route.reason = reason;
       if (!reason) {
         const missing = level.targets.filter(t => t.id === source.id && !reached.has(at(t.x, t.y, t.z)));
-        if (missing.length) route.reason = `Nicht alle Senken von ${source.id} sind versorgt.`;
+        if (missing.length) route.reason = `Nicht alle Senken von ${source.id} versorgt – ${missing.length} ${missing.length === 1 ? "fehlt" : "fehlen"}.`;
       }
       // Messpunkte und Ventile (seit V2.29.0 auf Etagen): jede(s) dieser Farbe muss auf dem Weg liegen
       if (!route.reason) {
         const on = new Set(route.path.map(g => g.index));
         const cp = (level.checkpoints || []).filter(c => c.id === source.id && !on.has(at(c.x, c.y, c.z)));
         const vv = (level.valves || []).filter(v => v.id === source.id && !on.has(at(v.x, v.y, v.z)));
-        if (cp.length) route.reason = `Die Leitung ${source.id} muss durch ${cp.length === 1 ? "ihren Messpunkt" : "alle ihre Messpunkte"} laufen.`;
-        else if (vv.length) route.reason = `Die Leitung ${source.id} muss durch ${vv.length === 1 ? "ihr Ventil" : "alle ihre Ventile"} laufen.`;
+        if (cp.length) route.reason = `Leitung ${source.id} muss durch ${cp.length === 1 ? "ihren Messpunkt" : "alle Messpunkte"} laufen.`;
+        else if (vv.length) route.reason = `Leitung ${source.id} muss durch ${vv.length === 1 ? "ihr Ventil" : "alle Ventile"} laufen.`;
         if (route.reason && route.errAt === null) { const o = cp[0] || vv[0]; route.errAt = at(o.x, o.y, o.z); }
       }
       route.ok = !route.reason;

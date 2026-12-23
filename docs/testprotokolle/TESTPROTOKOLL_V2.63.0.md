@@ -19,3 +19,5 @@ Umgebung: Linux-Container, Node 22, Chromium (Playwright), Viewport 390 × 844. 
   „Hinweis 2“. Sie greift jetzt nur direkt nach einem Kauf. Danach wurden `npm test`, `e2e_robust`, `e2e_ui` und `e2e_update` wiederholt;
   Durchspiel- und Darstellungsprüfungen liefen davor, die Änderung betrifft nur den Hinweis-Kauf.
 - Feldgrößen und Höhen sind unverändert, an der Darstellung wurde außer Texten nichts geändert.
+- Der GitHub-Lauf für den ersten Stand schlug zusätzlich bei „Fehlermeldungen passen in zwei Zeilen“ fehl, weil dort eine breitere Schrift
+  installiert ist. Sieben Meldungen wurden weiter gekürzt; der Test misst jetzt überall mit einer breiten Schrift (DejaVu Sans, falls vorhanden).

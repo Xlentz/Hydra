@@ -167,14 +167,14 @@ with sync_playwright() as p:
         check('Zwei Fenster: Fortschritt des einen überlebt das Speichern des anderen', s['levels'].get('1', {}).get('completed') is True and s['settings']['sound'] is True, s['levels'])
     run(t14)
 
-    # Meldungen höchstens zwei Zeilen (sonst abgeschnitten)
+    # Meldungen höchstens zwei Zeilen (sonst abgeschnitten). Gemessen mit einer breiten Schrift als Reserve, denn die Schrift hängt vom Gerät ab.
     def t15():
         import re
         src = open(os.path.join(ROOT, 'src/engine.js'), encoding='utf8').read()
         rs = {t for _, t in re.findall(r'(?:reason:|fail\(|return )(["`])((?:(?!\1).){15,}?)\1', src) if ' ' in t and '${[' not in t and 'Ungültige' not in t}
-        rs = [re.sub(r'\$\{[^}]*\}', 'B', t) for t in rs] + ['Nicht alle Senken von A sind versorgt: Senke A, Senke A.']
+        rs = [re.sub(r'\$\{[^}]*\}', 'B', t) for t in rs] + ['Nicht alle Senken von A versorgt – 2 fehlen.', 'Nicht alle Senken von A versorgt – offen: Ost, Nord.']
         pg = app(save()); J(pg, '[data-nav=levels]'); J(pg, '[data-level="1"]')
-        long = pg.evaluate("""a=>a.filter(t=>{const e=document.querySelector('#gameFeedback');e.innerHTML='<b>Kein gültiger Durchfluss.</b> <span></span>';e.lastChild.textContent='Etage 2: '+t;return Math.round((e.scrollHeight-parseFloat(getComputedStyle(e).paddingTop)*2)/parseFloat(getComputedStyle(e).lineHeight))>2})""", rs)
+        long = pg.evaluate("""a=>a.filter(t=>{const e=document.querySelector('#gameFeedback');e.style.fontFamily='"DejaVu Sans",Inter,sans-serif';e.innerHTML='<b>Kein gültiger Durchfluss.</b> <span></span>';e.lastChild.textContent='Etage 2: '+t;return Math.round((e.scrollHeight-parseFloat(getComputedStyle(e).paddingTop)*2)/parseFloat(getComputedStyle(e).lineHeight))>2})""", rs)
         check('Fehlermeldungen passen in zwei Zeilen', len(rs) > 15 and not long, (len(rs), long))
     run(t15)
     check('Keine Laufzeitfehler', not errs, errs)

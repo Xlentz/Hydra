@@ -882,7 +882,7 @@ function isUnlocked(id){if(saveData.settings.unlockAll||levelProgress(id).comple
 function repairPortal(index){
  const ps=[...placements.entries()].filter(([,p])=>p.type==="portal");
  const ids=[...new Set(ps.map(([,p])=>p.pairId))].sort((x,y)=>Number(pairLabel(x))-Number(pairLabel(y)));
- if(ids.length<2){setFeedback("Kein weiteres Paar vorhanden.","Die Zuordnung lässt sich erst ab drei Portalen ändern.");return}
+ if(ids.length<2){setFeedback("Kein weiteres Paar vorhanden.","Umstellen geht erst ab drei Portalen.");return}
  const piece=placements.get(index),old=piece.pairId,target=ids[(ids.indexOf(old)+1)%ids.length];
  pushHistory();tactile("rotate");
  const mates=ps.filter(([i,p])=>i!==index&&p.pairId===target);
