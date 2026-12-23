@@ -6,11 +6,11 @@ target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
 URL='file://'+os.path.abspath(target)
 fails=[];errs=[]
 def check(name,cond,info=''):
-    print(('PASS ' if cond else 'FAIL ')+name+(' | '+str(info) if info!='' else ''))
+    print(('PASS ' if cond else 'FAIL ')+name+(' | '+str(info)[:1500] if info!='' else ''),flush=True)
     if not cond:fails.append(name)
 with sync_playwright() as p:
     b=getattr(p,os.environ.get('BROWSER','chromium')).launch();ctx=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,is_mobile=True,has_touch=True,accept_downloads=True);ctx.add_init_script('window.HYDRA_NO_INTRO=true');pg=ctx.new_page()
-    pg.on('pageerror',lambda e:errs.append(str(e)[:200]));pg.on('console',lambda m:errs.append(m.text[:200]) if m.type=='error' else None)
+    pg.on('pageerror',lambda e:errs.append(str(e)[:200]));pg.on('console',lambda m:errs.append(m.text[:200]) if m.type=='error' and 'Origin null is not allowed' not in m.text else None)  # WebKit: nur bei file://, nicht über den Webserver
     pg.goto(URL);pg.wait_for_selector('.home-screen')
     pg.evaluate("document.querySelector('[data-nav=levels]').click()");pg.wait_for_selector('.level-list')
     locked=pg.eval_on_selector_all('.level-card:disabled','e=>e.length')

@@ -121,7 +121,7 @@ function fitBoard(){const b=$("#board");if(!b||view!=="game")return;b.style.maxW
  const cols=Number(getComputedStyle(b).getPropertyValue("--cols"))||1,rows=Math.ceil(b.querySelectorAll("[data-cell]").length/cols)||1;
  const w=b.getBoundingClientRect().width,nw=Math.max(w*.6,w-(over+2)*cols/rows);b.style.maxWidth=Math.floor(nw)+"px";b.style.marginInline="auto";}
 // V2.65.0: Titel und Kopfzeile so weit verkleinern, dass nichts mit „…“ abgeschnitten wird (vorher 66 von 463 Titeln bei 390 px).
-function fitHead(){for(const [q,min] of [[".gs-title .gs-kicker",9.5],[".gs-title h2",12]]){const e=$(q);if(!e)continue;e.style.fontSize="";e.style.letterSpacing="";
+function fitHead(){for(const [q,min] of [[".gs-title .gs-kicker",8.5],[".gs-title h2",12]]){const e=$(q);if(!e)continue;e.style.fontSize="";e.style.letterSpacing="";
  let f=parseFloat(getComputedStyle(e).fontSize);const over=()=>e.scrollWidth>e.clientWidth;if(over())e.style.letterSpacing="0";while(over()&&f>min){f-=.5;e.style.fontSize=f+"px"}}}
 window.addEventListener("resize",()=>{clearTimeout(fitBoard.t);fitBoard.t=setTimeout(()=>{fitHead();fitBoard()},80)});
 function render(){
