@@ -62,3 +62,35 @@ Kreuzung sind im Limit-Test nicht enthalten, weil die Prüfbretter sie nicht ver
 ### Fragen an den Projektinhaber
 1. **Fehlerstelle in den Einsätzen markieren?** Die Story markiert nach einem fehlgeschlagenen Test das Feld, an dem es hakt, die Einsätze nicht.
 2. **Vorwarnung vor dem ersten Hinweis in den Einsätzen?** Er kostet einen Stern, ohne dass die App vorher darauf hinweist.
+
+→ Beide am 23.12.2026 mit „ja“ entschieden und in V2.64.0 umgesetzt.
+
+## Etappe 2: Einsätze und Story-Inhalte (V2.64.0)
+
+### Funde
+| Nr. | Stufe | Fund | Korrektur |
+|---|---|---|---|
+| G1 | 3 Mittel | „Auto“ in den Einsätzen richtete nur zu offenen Rohrenden aus: 77,3 % der Teile richtig in Flussrichtung, 68,5 % rückwärts | Logik der Story, erweitert um feste Portale: 99,8 % und 88,9 % |
+| G2 | 3 Mittel | 14 Hinweise der Einsätze passten nicht genau zum Brett (Level 7, 162, 165, 175, 192, 194, 200, 207, 212, 219, 225, 228, 230, 243), z. B. „Messpunkt in der Ecke“, obwohl er am Rand liegt | Texte korrigiert |
+| G3 | 3 Mittel | 9 Texte in Akt IV ungenau (F5, F6, J1, Q5, I1, I6, I7, O4), z. B. „durch beide Netze“, obwohl nur Violett gekreuzt wird | Texte korrigiert |
+| G4 | 4 Gering | Titel „Baustrom“ in Akt IV zweimal (F1, I3) | I3 heißt „Freigelegt“ |
+| G5 | 4 Gering | Rote Fehlermarkierung blieb nach „Rückgängig“ und „Neu starten“ stehen (Story) | wird gelöscht |
+| G6 | 4 Gering | Falsch gedrehter Splitter: allgemeine Meldung in den Einsätzen, genaue in der Story | überall die genaue |
+| G7 | 4 Gering | Alte Bildschirmfotos im Hauptordner des Repositorys | entfernt |
+
+### Geprüft
+| Prüfung | Umfang | Ergebnis |
+|---|---|---|
+| B1 Einsätze lösen | alle 256 im Browser per Antippen vom leeren Brett | alle gelöst |
+| B2 Hinweis 3 (Weg der ersten Farbe) | 231 generierte Level, per Programm | alle richtig |
+| B2 Hinweis 2 | 111 nach Schablone per Programm, 145 frei geschriebene von Hand gegen den Lösungsweg | Funde G2 |
+| B2 Beschreibungen | Level 26–256: Zahl der Senken, Splitter, Portale, Messpunkte, Ventile per Programm | alle richtig |
+| B3 Texte Level 1–25 | alle von Hand gegen den Lösungsweg | Level 7 (in G2) |
+| B5 Doppelte Bretter | alle Einsätze und einstöckigen Story-Aufgaben, auch gedreht und gespiegelt | keine |
+| C1 Akt IV | alle 53 Aufgaben, je Phase von Hand gegen Brett und Lösung: Funksprüche, Nachwachs-Texte, Hinweise, Logbuch | Funde G3, G4 |
+| C3 Bauteile in Hinweisen | alle 24 Kapitel per Programm | kein Hinweis nennt ein Teil, das es nicht gibt |
+| C4 Funkreserve | höchstens 142 Funksprüche (+2 bei Neustart von HL-7), alle Hinweise zusammen kosten 414 | knapp genug, kein Fehler |
+| Gleiche Regeln in Einsätzen und Story | 10.240 veränderte Bretter in beiden Rechenwegen | immer dasselbe Ergebnis |
+
+Gleiche Titel gibt es noch dreimal zwischen Einsätzen und Story („Getrennte Netze“, „Gegenläufig“, „Kaskade“). Das stört nicht, weil
+beide Bereiche getrennt sind; unverändert gelassen.
