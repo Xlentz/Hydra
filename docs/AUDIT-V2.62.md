@@ -100,7 +100,7 @@ beide Bereiche getrennt sind; unverändert gelassen.
 ### Funde
 | Nr. | Stufe | Fund | Korrektur |
 |---|---|---|---|
-| H1 | 3 Mittel | Lange Titel und Kopfzeilen im Spielbildschirm mit „…“ abgeschnitten, z. B. „Die große Umleitung“ bei 390 px | Schrift wird passend verkleinert (`fitHead`) |
+| H1 | 3 Mittel | Lange Titel und Kopfzeilen im Spielbildschirm mit „…“ abgeschnitten, z. B. „Die große Umleitung“ bei 390 px | Schrift wird passend verkleinert, notfalls zwei Zeilen (`fitHead`); mit normaler und breiter Ersatzschrift geprüft |
 | H2 | 3 Mittel | Dr. Thea Lorentz in fünf Texten (A1, P6, W2, R16, R18) als Mann bezeichnet, in U7 als Frau | überall „sie“ |
 | H3 | 3 Mittel | 375 px Breite: Schriftzug „HYDRALOGIC“ lief unter den Knopf, Ziele in „Der Riss“ angeschnitten, „SEKTOR NULL“ ragte über die Etagen-Taste | Abstände und Schrift für 371–389 px angepasst |
 | H4 | 4 Gering | Kapitel 11 (Einleitung, V1): „Seit Vells Geräte schweigen“ widersprach D9, dort verstummt die Tiefe | Texte korrigiert |

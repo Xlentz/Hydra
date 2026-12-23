@@ -2,7 +2,7 @@
 
 Vollständige Fundliste: `docs/AUDIT-V2.62.md`.
 
-- **Titel vollständig:** Lange Titel und Kopfzeilen im Spielbildschirm werden kleiner gesetzt statt mit „…“ abgeschnitten.
+- **Titel vollständig:** Lange Titel und Kopfzeilen im Spielbildschirm werden kleiner gesetzt, notfalls zweizeilig, statt mit „…“ abgeschnitten.
 - **Dialoge:** Erklärkästen und die Balken der Funkreserve stoßen nicht mehr an den Knopf darunter.
 - **Schmale iPhones (375 px):** Schriftzug auf dem Startbildschirm, Ziele-Zeile und Etagen-Namen passen jetzt vollständig.
 - **Fußzeile:** Der Startbildschirm zeigt die tatsächliche Version (stand seit V2.63.0 fest im Text).
