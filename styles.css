@@ -536,6 +536,7 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
 .cel-head{animation:celHead 1.6s .3s ease-in-out infinite;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 8px #b28aff)}
 .cel-neck{stroke-dasharray:120;stroke-dashoffset:120;animation:celRing 1.2s .2s ease-out forwards}
 .cel-heads{margin:2px 0 8px;color:#d9c8ff;font-weight:700}
+.cel-heads small{display:block;margin-top:2px;color:#9db4cf;font-size:12px;font-weight:500}
 .cel-stats{display:grid;gap:4px;margin:8px 0;padding:10px 12px;border-radius:12px;border:1px solid #2e5e80;background:#0b1c30aa;text-align:left}
 .cel-row{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#a9bdd7}
 .cel-row b{font-family:var(--font-mono);color:#e8f6ff}

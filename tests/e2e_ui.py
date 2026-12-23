@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.61.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.62.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -503,6 +503,15 @@ with sync_playwright() as p:
     pg.click('[data-piece="portal"]');pg.click('[data-piece="portal"]');_d3=pg.text_content('[data-shaft-dir]')
     pg.click(f'[data-cell="{_free[0]}"]');pg.wait_for_timeout(100);_fb=pg.inner_text('#gameFeedback')
     check('Schacht nach oben auf oberster Etage: Hinweis und Ausweichen nach unten',_d3=='▲' and 'Nach oben ist hier kein Platz' in _fb,(_d3,_fb))
+    # V2.62.0: Auto-Ausrichtung in der Story – S1 und S3 nur durch Setzen in Flussrichtung lösen, ohne ein Teil nachzudrehen
+    def story_open(done):
+        pg.evaluate("(s=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save')||'null')||{version:2,xp:0,levels:{},settings:{}};v.story=s;v.settings.autoConnect=true;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})({done:%s})"%json.dumps(done))
+        pg.goto(URL+'?story');pg.wait_for_selector('.story-next');pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(150)
+    for _n,_done,_parts in (('S1',{},((4,'straight'),(8,'elbow'),(9,'straight'),(10,'straight'),(11,'elbow'),(15,'elbow'))),('S3',{'S1':3,'S2':3},((10,'straight'),(5,'elbow'),(6,'straight'),(7,'straight'),(8,'straight'),(9,'elbow'),(23,'elbow'),(18,'elbow'),(17,'straight'),(16,'elbow'),(21,'elbow')))):
+        story_open(_done)
+        for _i,_t in _parts:pg.click(f'[data-piece="{_t}"]');pg.click(f'[data-cell="{_i}"]')
+        pg.click('#testBtn');pg.wait_for_selector('#modalBackdrop.show',timeout=5000)
+        check(f'Auto in der Story: {_n} nur durch Setzen gelöst, ohne Nachdrehen','ERFÜLLT' in pg.inner_text('#modalTitle'),pg.inner_text('#modalTitle'))
     # V2.33.0: Logbuch – Wand mit Kerbe in „Baugrube“ (S3) antippen
     pg.evaluate("(s=>{const v=JSON.parse(localStorage.getItem('hydra-logic-v2-save')||'null')||{version:2,xp:0,levels:{},settings:{}};v.story=s;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(v))})({done:{S1:3,S2:3}})");pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
     pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(150)

@@ -449,5 +449,84 @@
     return { ok, errors, routes };
   }
 
-  root.HydraEngine = Object.freeze({ DIR, OPP, PIECES, portsFor, splitterDirections, indexOf, validateLevel, simulate, suggestPlacement, solutionMap, withFixed, simulateLayers, shaftPort });
+  // V2.62.0: Auto-Ausrichtung auf Etagen-Brettern (Story). Berücksichtigt stromführende Enden, Quellen, Senken (Stutzen und Farbe),
+  // Ventile, Rohrpost-Öffnungen, lose Nachbarteile sowie Rand und Hindernisse. Rückgabe: rotation (bei Schacht zusätzlich
+  // linkRotation), aligned = es gab einen Anhaltspunkt, open = der Ausgang ist nur geraten (kein Nachbar gibt ihn vor),
+  // turned = {index, rotation}: ein früher geratenes Teil (guessed: Feld → Drehung), das nun zum neuen Teil zeigen soll.
+  function suggestLayer(level, placements, index, type, preferred = 0, opts = {}) {
+    const { cols, rows, layers } = level, N = cols * rows, map = new Map(placements);
+    const at = (x, y, z) => (z * rows + y) * cols + x, pos = i => [i % cols, Math.floor(i % N / cols), Math.floor(i / N)];
+    const key = o => at(o.x, o.y, o.z), fixed = new Map();
+    for (const o of level.walls || []) fixed.set(key(o), { kind: "wall" });
+    for (const o of level.sources) fixed.set(key(o), { kind: "source", o });
+    for (const o of level.targets) fixed.set(key(o), { kind: "target", o });
+    for (const o of level.valves || []) fixed.set(key(o), { kind: "valve", o });
+    for (const t of level.tubes || []) for (const e of [t.a, t.b]) fixed.set(key(e), { kind: "tube", o: e });
+    const step = (i, d) => { const [x, y, z] = pos(i), nx = x + DELTA[d].x, ny = y + DELTA[d].y; return nx < 0 || ny < 0 || nx >= cols || ny >= rows ? -1 : at(nx, ny, z); };
+    const analyse = () => { // offene Enden je Feld und Farbe der stromführenden Teile
+      const tips = new Map(), color = new Map(), reached = new Set();
+      for (const r of simulateLayers(level, map).routes) {
+        for (const o of r.open) { const k = at(o.x, o.y, o.z); if (!fixed.has(k) && !tips.has(k)) tips.set(k, { dir: o.dir, id: r.id, from: o.from }); }
+        for (const g of r.path) { if (g.kind === "target") reached.add(g.index); else if (!color.has(g.index)) color.set(g.index, r.id); }
+      }
+      return { tips, color, reached };
+    };
+    let A = analyse(), turned = null;
+    const ports = p => p.type === "shaft" ? [shaftPort(p)] : p.type === "splitter" ? [splitterDirections(p).input, ...splitterDirections(p).outputs] : p.type === "cross" ? [0, 1, 2, 3] : portsFor(p);
+    // Früher geratenes Teil neben dem neuen Feld nachführen: Eingang bleibt, der Ausgang zeigt zum neuen Teil
+    const link = type === "shaft" ? opts.link : undefined;
+    if (!A.tips.has(index) && opts.guessed && !(link !== undefined && A.tips.has(link))) for (let d = 0; d < 4 && !turned; d++) {
+      const n = step(index, d), p = n < 0 ? null : map.get(n); if (!p || opts.guessed.get(n) !== p.rotation) continue;
+      const tip = [...A.tips.values()].find(t => t.from === n); if (!tip) continue; // Ausgang muss noch ins Leere zeigen
+      const want = OPP(d); let r = -1;
+      if (p.type === "shaft") r = mod4(want - DIR.E);
+      else if (p.type === "elbow") { const entry = portsFor(p).find(q => q !== tip.dir); r = [0, 1, 2, 3].find(q => { const c = portsFor({ type: "elbow", rotation: q }); return c.includes(entry) && c.includes(want); }); }
+      if (r === undefined || r < 0) continue;
+      map.set(n, { ...p, rotation: r }); turned = { index: n, rotation: r }; A = analyse();
+    }
+    // Bewertung einer Seite: >0 = Anschluss passt, <0 = Sackgasse; role "in"/"out" nur, wenn die Flussrichtung feststeht
+    const side = (i, d, id, role) => {
+      const n = step(i, d); if (n < 0) return -8;
+      const f = fixed.get(n), foreign = o => id && o.id && o.id !== id;
+      if (f) {
+        if (f.kind === "wall") return -8;
+        if (f.kind === "source") return f.o.out === OPP(d) && !foreign(f.o) && role !== "out" ? 10 : -8;
+        if (f.kind === "target") return f.o.entry === OPP(d) && !foreign(f.o) && role !== "in" && !A.reached.has(n) ? 10 : -8;
+        if (f.kind === "valve") return foreign(f.o) || f.o.dir % 2 !== d % 2 || (role === "out" && f.o.dir !== d) || (role === "in" && f.o.dir === d) ? -8 : 10;
+        return f.o.dir === OPP(d) ? 6 : -8;
+      }
+      const p = map.get(n); if (!p) return 0;
+      if (id && A.color.has(n) && A.color.get(n) !== id) return -8;
+      return !ports(p).includes(OPP(d)) ? -6 : p.type === "cross" ? 4 : 9;
+    };
+    // Kleiner Zuschlag, wenn die Seite einer noch offenen Senke derselben Farbe auf dieser Etage näher kommt (nur bei Gleichstand wirksam)
+    const pull = (i, d, id) => {
+      const [x, y, z] = pos(i); let best = 0;
+      for (const t of level.targets) if (id && t.id === id && t.z === z && !A.reached.has(key(t))) {
+        const gx = t.x + DELTA[t.entry].x - x, gy = t.y + DELTA[t.entry].y - y; best = Math.max(best, gx * DELTA[d].x + gy * DELTA[d].y > 0 ? 1 : 0); }
+      return best;
+    };
+    const pick = list => { let b = null; for (const c of list) if (!b || c.score > b.score + 1e-9) b = c; return b; };
+    const order = [0, 1, 2, 3].map(k => mod4(preferred + k)), tip = A.tips.get(index), id = tip && tip.id;
+    if (type === "shaft") {
+      const other = A.tips.get(link), col = id || (other && other.id);
+      const single = (i, t, avoid, role) => t ? { rotation: mod4(OPP(t.dir) - DIR.E), score: 10, hit: true }
+        : pick([0, 1, 2, 3].map(k => mod4(avoid + k)).map(d => { const v = side(i, d, col, role); return { rotation: mod4(d - DIR.E), score: v + 0.5 * pull(i, d, col), hit: v > 0 }; }));
+      // Der Ausgang läuft ohne anderen Anhaltspunkt in Flussrichtung weiter
+      const a = single(index, tip, other ? other.dir : DIR.W, tip ? "in" : other ? "out" : undefined), b = single(link, other, tip ? tip.dir : DIR.E, other ? "in" : tip ? "out" : undefined);
+      return { rotation: a.rotation, linkRotation: b.rotation, aligned: a.hit || b.hit, open: !!tip && !b.hit, turned };
+    }
+    if (type === "cross") return { rotation: 0, aligned: !!tip, open: false, turned };
+    const cand = order.map(r => {
+      const p = { type, rotation: r }, sd = type === "splitter" ? splitterDirections(p) : null, all = ports(p), entry = tip ? OPP(tip.dir) : sd ? sd.input : -1;
+      if (tip && (sd ? sd.input !== entry : !all.includes(entry))) return null;
+      let score = 0, hit = !!tip, out = 0;
+      for (const d of all) { if (tip && d === entry) continue; const v = side(index, d, id, d === entry ? "in" : tip || sd ? "out" : undefined); score += v + 0.5 * pull(index, d, id); if (v > 0) { hit = true; if (d !== entry) out++; } }
+      return { rotation: r, score, hit, out };
+    }).filter(Boolean);
+    const best = pick(cand);
+    return { rotation: best.rotation, aligned: best.hit, open: !!tip && type === "elbow" && !best.out, turned };
+  }
+
+  root.HydraEngine = Object.freeze({ DIR, OPP, PIECES, portsFor, splitterDirections, indexOf, validateLevel, simulate, suggestPlacement, solutionMap, withFixed, simulateLayers, shaftPort, suggestLayer });
 })(typeof window !== "undefined" ? window : globalThis);
