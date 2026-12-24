@@ -358,7 +358,8 @@ with sync_playwright() as p:
     # V2.69.0: Kapitel 26 – zwei Werksquellen, drei Umspanner
     pg.evaluate("()=>{const done={};HydraStory.forEach(c=>{if(c.chapter<26)c.missions.forEach(m=>done[m.id]=1)});done.TB1=done.TB2=1;localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{},story:{done,choices:{hl7:'isolate'},hint:{layers:1,radio:1}}}))}")
     pg.goto(URL+'?story');pg.wait_for_selector('.story-next')
-    check('Kapitel 26: geöffnet, mit Werkstatt Schaltfeld','Das Umspannwerk' in pg.inner_text('.story-chapter') and 'Schaltfeld' in pg.inner_text('.story-ws'))
+    ch26=pg.evaluate("[...document.querySelectorAll('.story-chapter')].map(e=>e.innerText).find(t=>/Das Umspannwerk/.test(t))||''")
+    check('Kapitel 26: geöffnet, mit Werkstatt Schaltfeld','2/9' in ch26 and 'Schaltfeld' in pg.inner_text('.story-ws'),ch26[:40])
     pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200)
     k26=pg.evaluate("[document.querySelectorAll('.cell.trafo').length,document.documentElement.scrollHeight<=innerHeight]")
     check('Kapitel 26: „Der blinde Kasten“ mit drei Umspannern, kein Scrollen',k26==[3,True],k26)
