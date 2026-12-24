@@ -8,6 +8,7 @@
   Senke auf eine spätere Phase wartet; leitet man trotzdem Werksstrom hinein, nennt die Meldung den Grund.
 - **Behoben:** Die Zielanzeige über dem Brett wurde abgeschnitten, wenn eine geteilte Werksquelle, eine weitere Farbe und der Eingriffszähler zusammenkommen, mit
   breiterer Schrift auch in Kapitel 19 bei zweistelligem Zähler („10/10“). Sie misst sich jetzt selbst: erst nur Buchstaben, dann enger gesetzt.
+- **Meldungen gekürzt:** drei Texte beim Einsetzen und Antippen, die mit breiterer Schrift nicht in zwei Zeilen passten.
 - **Werkzeuge:** `tools/phasegen.cjs` erzeugt Phasen mit Umspannern (Spec `trafo`); `tools/phase-play.cjs` prüft Zielanzeige, Kopfzeile, Bauteil-Namen und Meldung
   in jeder Phase statt nur in der ersten.
 - Kapitel 1–27, Einsätze und Format des Spielstands unverändert.
