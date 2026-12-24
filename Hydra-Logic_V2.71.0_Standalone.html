@@ -1419,7 +1419,7 @@ root.HydraPhaseProto = Object.freeze({"missions":[{"id":"N1","title":"Erster Tri
 </script>
 <script>
 // GENERIERT durch tools/build.cjs – nicht von Hand bearbeiten.
-(function(root){root.HydraBuild=Object.freeze({"version":"2.71.0","build":"b4782fec31"});})(typeof window !== "undefined" ? window : globalThis);
+(function(root){root.HydraBuild=Object.freeze({"version":"2.71.0","build":"e130dcc2cc"});})(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
 (function(){
@@ -2336,7 +2336,7 @@ function tapCell(index){
  if(LY())return lyTap(index);
  const x=index%currentLevel.cols,y=Math.floor(index/currentLevel.cols);
  const isFixed=currentLevel.sources.some(s=>s.x===x&&s.y===y)||currentLevel.targets.some(t=>t.x===x&&t.y===y)||(currentLevel.walls||[]).some(w=>w.x===x&&w.y===y)||(currentLevel.fixedPortals||[]).some(p=>p.x===x&&p.y===y)||(currentLevel.valves||[]).some(v=>v.x===x&&v.y===y);
- if(isFixed){setFeedback("Feld belegt.","Quelle, Senke, Hindernisse, feste Portale und Ventile bleiben.");return}
+ if(isFixed){setFeedback("Feld belegt.","Quelle, Senke, Hindernisse, Portale und Ventile sind fest eingebaut.");return}
  const prior=placements.get(index);
  if(prior&&prior.type==="portal"&&selectedType==="portal"){repairPortal(index);return}
  if(prior){pushHistory();tactile(selectedType==="erase"?"tap":"rotate");if(selectedType==="erase"){placements.delete(index);selectedCell=null;setFeedback("Rohr entfernt.","Das Feld ist wieder frei.");}else{prior.rotation=(prior.rotation+1)%4;selectedCell=index;rotation=prior.rotation;setFeedback("Rohr gedreht.",`Neue Ausrichtung: ${rotation*90}°.`);}lastResult=null;lyErr=null;refreshGame();return}
