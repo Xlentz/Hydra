@@ -91,7 +91,7 @@
     "from": "Mira Okafor",
     "text": "Die Ventile sind beschriftet: HW-1. Hydra-Werk 1. Dieselbe Plakette wie in der Baugrube."
    },
-   "description": "Repariere das Netz, mit möglichst wenigen Eingriffen. Jede Leitung muss durch ihr Ventil.",
+   "description": "Repariere mit wenigen Eingriffen. Jede Farbe muss durch ihr Ventil.",
    "hints": [
     "Die Ventile sind fest. Nur Violett ist vom Riss betroffen.",
     "Violett läuft über dem Riss eine Spalte weiter nach Osten und biegt erst dann nach Süden zu seinem Ventil ab."
@@ -237,7 +237,7 @@
     "from": "Mira Okafor",
     "text": "Am Ende des Gangs ist eine Tür. Verschlossen, von unten."
    },
-   "description": "Neubau: Verbinde beide Quellen mit ihren Senken. Jede Leitung muss durch ihr Ventil.",
+   "description": "Neubau: Verbinde beide Farben. Jede muss durch ihr Ventil.",
    "hints": [
     "Die Kreuzung lässt beide Farben getrennt übereinander laufen.",
     "Die Kreuzung liegt direkt östlich von Cyans Ventil. Violett kommt von Süden hindurch und biegt danach zu seinem Ventil ab."
@@ -282,7 +282,7 @@
     "from": "Werkmeister Brandt",
     "text": "Mir fällt was auf: Die Risse laufen alle in dieselbe Richtung. Nach unten."
    },
-   "description": "Repariere das Netz über beide Etagen, mit möglichst wenigen Eingriffen. Jede Leitung muss durch ihr Ventil.",
+   "description": "Repariere das Netz über beide Etagen. Jede Farbe muss durch ihr Ventil.",
    "hints": [
     "Der Riss trifft Violett im Sockel, gleich neben seinem Schacht. Cyan bleibt, wie es ist.",
     "Dreh im Sockel den Ausgang des violetten Schachts nach Norden. Von dort führt ein Bogen nach Westen und ein zweiter hinauf zur Senke."

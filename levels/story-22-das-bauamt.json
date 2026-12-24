@@ -19,7 +19,7 @@
     "from": "Mira Okafor",
     "text": "Wir sind drin. Die Ventile waren schon eingebaut, bevor es hier Violett gab. Jemand hat damit gerechnet."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Verbinde alle Quellen. Wächst eine neue nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan läuft durch sein Ventil nach Westen, steigt eine Reihe ab, taucht in der Mitte noch eine Reihe tiefer und kommt von unten in die Senke.",
     "Spar Cyan die Schleife in der Mitte: Mit Geraden läuft es direkt nach Westen. Violett steigt durch sein Ventil auf und kommt von oben in die Senke.",
@@ -139,7 +139,7 @@
     "from": "Werkmeister Brandt",
     "text": "Die Hauspost läuft wieder. Und ich dachte, im Bauamt bewegt sich nichts."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Verbinde alle Quellen. Wächst eine neue nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan steigt auf, läuft nach Osten und kommt mit einem Knick nach rechts von oben in die Senke. Violett fällt gerade hinunter und macht vor der Senke einen kleinen Haken nach links.",
     "Zieh Cyan gerade in die Senke hinunter, dann sind vier Bögen frei. Orange steigt auf und fällt von oben in die Rohrpost; unten kommt es nach Westen heraus.",
@@ -275,7 +275,7 @@
     "from": "Mira Okafor",
     "text": "Die gleiche Röhre, ein neuer Absender. So hat Vell es mit den Akten gemacht: umadressiert, und keiner hat es gemerkt."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Verbinde alle Quellen. Wächst eine neue nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan läuft nach Osten, hinunter und durch sein Ventil nach Westen. Orange biegt gleich hinunter, dann nach Osten in die Rohrpost und unten zurück zur Senke.",
     "Orange braucht die Rohrpost nicht: Mit Geraden fällt es einfach in seiner Spalte bis zur Senke. Violett steigt von unten in die Rohrpost und kommt oben neben seiner Senke heraus.",
@@ -408,7 +408,7 @@
     "from": "Werkmeister Brandt",
     "text": "Hinter dem Verteiler stand ein alter Planschrank, verklemmt und verschlossen. Den nehme ich mit in die Werkstatt."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Verbinde alle Quellen. Wächst eine neue nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan fällt durch sein Ventil, biegt nach Westen und schlängelt sich über Bögen zur Senke, die es von oben erreicht. Die Rohrpost bleibt frei.",
     "Lass Cyan hinter dem Ventil gerade in die untere Rohrpost fallen; es kommt neben seiner Senke nach oben heraus. Violett steigt am rechten Rand in die obere Rohrpost und läuft durch sein Ventil an den linken Rand.",
@@ -548,7 +548,7 @@
     "from": "Werkmeister Brandt",
     "text": "Offen. Und leer, bis auf die Schildchen an den Fächern. Turm 7, Turm 8, Turm 9. Das vierte Fach heißt nur: Mitte."
    },
-   "description": "Werkstatt: Verbinde die Prüfquelle mit der Senke. Wächst die zweite nach, streck die erste Leitung und nutze die Rohrpost.",
+   "description": "Werkstatt: Verbinde die Prüfquelle. Für die zweite hilft die Rohrpost.",
    "hints": [
     "Cyan macht einen Buckel nach oben und kommt dann von unten in die Senke.",
     "Lass Cyan unten gerade durchlaufen. Violett steigt auf, macht eine Stufe nach rechts und geht von unten in die Rohrpost.",
@@ -670,7 +670,7 @@
     "from": "Mira Okafor",
     "text": "In der Registratur fehlt eine Akte. Nur die Karteikarte ist noch da: Baufeld Mitte, ausgeliehen von der Bauleitung. Nie zurückgegeben."
    },
-   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Versorge alle Senken. Wächst eine Quelle nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Violett fällt am linken Rand und teilt sich dort. Cyan geht hinunter, über eine Treppe nach Westen und von unten in die Rohrpost; oben kommt es heraus und macht eine Kehre zur Senke.",
     "Violett bleibt, wie es ist. Führ Cyan rechts außen am Rand hinauf und von Osten in die Senke. Orange geht oben in die Rohrpost und kommt in der Mitte nach unten heraus.",
@@ -810,7 +810,7 @@
     "from": "Werkmeister Brandt",
     "text": "In der Planstube steht ein Modell der ganzen Stadt. In der Mitte ist ein Loch im Sperrholz, sauber ausgesägt. Da kommt noch was hin."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Verbinde alle Quellen. Wächst eine neue nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Violett fährt gleich neben der Quelle hinauf und geht oben in die erste Rohrpost. Cyan läuft im Keller gerade nach Westen und macht am Rand eine Kehre zur Senke. Die zweite Rohrpost ist eine Täuschung.",
     "Tausch bei Cyan Geraden gegen Bögen: Gleich neben der Quelle taucht es eine Reihe tiefer und kommt wieder herauf. Orange macht eine Stufe nach rechts und fährt in der Ecke hinauf.",
@@ -964,7 +964,7 @@
     "from": "Mira Okafor",
     "text": "Hier sind sie, unsere Durchschläge, alle ungeöffnet. Ganz oben liegt Baufeld Mitte. Der Grundriss passt genau auf den Hohlraum darunter."
    },
-   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Versorge alle Senken. Wächst eine Quelle nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan läuft nach Westen, steigt auf und teilt sich: ein Ast macht oben eine Kehre, der andere geht an den linken Rand. Violett fällt bis in die unterste Reihe und teilt sich dort; ein Ast steigt wieder auf und macht eine Kehre.",
     "Cyan bleibt liegen. Setz den Splitter von Violett eine Reihe höher, noch in den Abstieg: ein Ast läuft unten herum, der andere biegt gleich nach oben ab. Orange fällt in die Rohrpost und macht am rechten Rand eine Kehre.",
@@ -1106,7 +1106,7 @@
     "from": "Mira Okafor",
     "text": "Vell hat für Baufeld Mitte keine Leitung nach unten beantragt. Er hat eine nach oben beantragt. Er weiß, was dort liegt. Er will es anzapfen."
    },
-   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Versorge alle Senken. Wächst eine Quelle nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan taucht direkt unter der Quelle in den Keller, kommt ein Feld weiter westlich wieder hoch und läuft über die Reihe darüber zur Senke. Violett steigt am linken Rand in den Schalterraum und teilt sich dort.",
     "Dreh bei Cyan das Schachtende, an dem es wieder oben ankommt, nach Westen und führ es über eine Treppe aus Bögen weiter. Dann ist die Gerade frei. Orange nimmt die erste Rohrpost und teilt sich gleich hinter dem Ausgang; die zweite ist eine Täuschung.",
@@ -1289,7 +1289,7 @@
     "from": "Mira Okafor",
     "text": "Der Tresor ist offen. Turm 10 steht auf dem größten Hohlraum der Stadt, und in dem Hohlraum schläft etwas. Vell baut keinen Turm. Er baut einen Deckel – mit einem Anschluss."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Verbinde alle Quellen. Wächst eine neue nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan bleibt im Tresorkeller: am unteren Rand nach Osten, eine Reihe hinauf, weiter nach Osten und dann durch sein Ventil zur Senke.",
     "Cyan muss die Mitte räumen: Schick es gleich neben der Quelle nach oben, zwei Felder weiter wieder hinunter und über die rechte Ecke zurück zum Ventil. Violett taucht für ein Feld in den Keller, kommt durch sein Ventil und nimmt die Rohrpost.",

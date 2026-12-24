@@ -34,7 +34,7 @@
         "from": "Werkmeister Brandt",
         "text": "Ventil und Kapsel in einer Leitung. Lorentz hat nichts dem Zufall überlassen: Jede Farbe hatte ihren Fahrplan."
       },
-      "description": "Verbinde beide Quellen mit ihren Senken. Violett muss durch die Rohrpost und durch sein Ventil.",
+      "description": "Verbinde beide Farben. Violett muss durch Rohrpost und Ventil.",
       "hints": [
         "Nur Violett braucht die Rohrpost. Das Ventil am rechten Rand lässt Violett nur nach Norden durch.",
         "Violett fällt von der Quelle direkt in die Station darunter und kommt rechts unten nach Norden heraus. Er steigt durch das Ventil bis an den oberen Rand, biegt nach Westen und läuft hinunter in die Senke. Cyan geht nach Osten, eine Reihe tiefer nach Westen und von Süden in die Senke."
@@ -68,7 +68,7 @@
         "from": "Mira Okafor",
         "text": "Die Zählwerke laufen wieder. Die letzte Ablesung vor uns ist dreißig Jahre alt – und ab da steht überall dieselbe Zahl: null."
       },
-      "description": "Verbinde beide Quellen mit ihren Senken. Jede Farbe nimmt eine Rohrpost und läuft über ihren Messpunkt.",
+      "description": "Verbinde beide Farben, jede durch eine Rohrpost und über ihren Messpunkt.",
       "hints": [
         "Jede Farbe nimmt eine andere Rohrpost. Cyans Messpunkt liegt direkt neben der Senke, Violetts mitten im Brett.",
         "Cyan geht nach Süden, Westen und von Süden in die obere Station. Links kommt der Strom nach Norden heraus, steigt hinauf, biegt nach Osten, über den Messpunkt und von Osten in die Senke. Violett geht nach Westen und Norden, macht einen Haken über seinen Messpunkt und kommt von Osten in die Station in der Mitte. Am unteren Rand taucht er wieder auf und läuft nach Norden und Osten zur Senke."
@@ -217,7 +217,7 @@
         "from": "Mira Okafor",
         "text": "Hinter dem Putz lag eine Kassette mit Lorentz’ Betriebsbuch. Lies sie, wenn du kurz Luft hast."
       },
-      "description": "Verbinde beide Quellen mit ihren Senken. Cyan muss durch Ventil und Messpunkt.",
+      "description": "Verbinde beide Farben. Cyan muss durch Ventil und Messpunkt.",
       "hints": [
         "Beide Farben brauchen eine Rohrpost, Violett zusätzlich einen Schacht. Cyan läuft durch das Ventil im Unterwasser und über den Messpunkt im Oberwasser.",
         "Cyan läuft im Unterwasser einmal außen herum: nach Westen, den linken Rand hinab, unten durch das Ventil nach Osten, rechts hinauf und von Osten in die Station. Im Oberwasser kommt er oben nach Süden heraus, läuft über den Messpunkt und von Süden in die Senke. Violett steigt gleich neben der Quelle durch den Schacht, geht oben nach Westen und Süden in die Station in der Ecke und kommt in der Mitte nach Süden heraus, dann im Zickzack zur Senke."

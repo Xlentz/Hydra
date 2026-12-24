@@ -21,7 +21,7 @@
     "from": "Werkmeister Brandt",
     "text": "Kaum steht eine Leitung, bricht daneben die nächste Quelle auf. Lorentz hatte recht. Wir bauen nicht mehr neu – wir bauen um."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dein Netz dann mit wenigen Eingriffen um.",
+   "description": "Verbinde jede Quelle. Wächst eine neue nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan: von der Quelle gerade nach Norden bis in die obere Ecke, die obere Reihe entlang nach Osten, ein Feld nach Süden und nach Osten in die Senke.",
     "Nach dem Nachwachsen fehlen Violett Geraden. Lass Cyan schon eine Reihe tiefer nach Osten abbiegen und gleich wieder nach Norden – so werden zwei Geraden frei.",
@@ -133,7 +133,7 @@
     "from": "Werkmeister Brandt",
     "text": "Wette gewonnen, Wette verloren. Drei Leitungen, und keine davon liegt noch so, wie du sie zuerst gelegt hast."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke. Nach dem Nachwachsen gibt es nur Geraden als Nachschub.",
+   "description": "Verbinde jede Quelle. Nach dem Nachwachsen gibt es nur noch Geraden dazu.",
    "hints": [
     "Cyan schlängelt sich treppenartig nach Südosten und kommt von unten in ihre Senke. Violett läuft oben nach Osten, macht kurz vor dem Rand einen Haken und geht am rechten Rand hinunter.",
     "Nach dem Nachwachsen fehlen Bögen. Violett braucht ihren Haken nicht: Lass sie bis in die obere rechte Ecke laufen und dann gerade hinunter.",
@@ -244,7 +244,7 @@
     "from": "Mira Okafor",
     "text": "Vell hat das Baufeld heute Morgen freigegeben. Die Quelle kam am Nachmittag. Zufall, sagt er."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach.",
+   "description": "Verbinde jede Quelle mit ihrer Senke. Danach wächst eine neue Quelle nach.",
    "hints": [
     "Cyan läuft oben ein Stück nach Westen, dann hinunter und in einer Schleife nach Westen bis an die linke Kante. Dort geht es nach Norden in die Senke.",
     "Nach dem Nachwachsen gibt es nur Geraden als Nachschub. Cyans Schleife frisst Bögen – zieh sie zu einer geraden Linie.",
@@ -359,7 +359,7 @@
     "from": "Mira Okafor",
     "text": "Cyan ist über die Straße gesprungen, um Violett Platz zu machen. Wenn die Stadt so weiterwächst, springen wir bald über ganze Viertel."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke, über zwei Etagen. Nach dem Nachwachsen helfen Schächte.",
+   "description": "Verbinde jede Quelle. Nach dem Nachwachsen helfen Schächte.",
    "hints": [
     "Cyan bleibt unten in der Baugrube: von der Quelle nach Norden bis in die Ecke und oben nach Osten in die Senke.",
     "Nach dem Nachwachsen braucht Violett die Bögen. Cyan kommt ohne aus: Statt in der Ecke abzubiegen, springt sie mit zwei Schächten über die Straße ein Feld nach Osten.",
@@ -481,7 +481,7 @@
     "from": "Werkmeister Brandt",
     "text": "Er hält beide. Lorentz hat ihn gebaut, als hätte sie gewusst, dass die Quellen nachwachsen. Vermutlich wusste sie es."
    },
-   "description": "Werkstatt: Verbinde die Prüfquelle mit der Senke. Wächst eine zweite nach, rück die erste mit wenigen Eingriffen zur Seite.",
+   "description": "Werkstatt: Verbinde die Prüfquelle. Wächst eine zweite nach, mach ihr Platz.",
    "hints": [
     "Cyan ist eine Treppe aus Bögen: nach Westen, nach Norden, nach Osten, wieder nach Norden und nach Osten, dann hinunter in die Senke.",
     "Nach dem Nachwachsen braucht Violett die Bögen. Lass Cyan an der linken Kante gerade hinaufgehen und dann gerade nach Osten.",
@@ -692,7 +692,7 @@
     "from": "Mira Okafor",
     "text": "Jede Quelle bricht dort auf, wo das Bauamt einen Turm genehmigt hat. Die Genehmigung kommt immer zuerst."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach.",
+   "description": "Verbinde jede Quelle mit ihrer Senke. Danach wächst eine neue Quelle nach.",
    "hints": [
     "Cyan geht ein Feld nach Osten, dann an der rechten Kante ganz hinauf und oben über einen kleinen Haken von Norden in die Senke.",
     "Nach dem Nachwachsen fehlen Geraden. Cyan kann gleich hinter der Quelle nach Norden abbiegen und mit einer Stufe an die rechte Kante wechseln.",

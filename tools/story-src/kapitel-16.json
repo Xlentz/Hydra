@@ -36,7 +36,7 @@
         "from": "Werkmeister Brandt",
         "text": "Licht im Lesesaal. Auf den Pulten liegen noch aufgeschlagene Bücher. Als hätte jemand mitten im Satz aufgehört."
       },
-      "description": "Verbinde beide Quellen mit ihren Senken. Eine Leitung muss über ihren Messpunkt.",
+      "description": "Verbinde beide Farben. Eine muss über ihren Messpunkt.",
       "hints": [
         "Cyan nimmt die Rohrpost und läuft im Lesesaal über seinen Messpunkt. Violett braucht nur einen Schacht.",
         "Cyan läuft im Lesesaal geradeaus nach Norden bis an den oberen Rand, dann ganz nach Westen und den linken Rand hinab über den Messpunkt in die Station in der Ecke. Im Magazin kommt er links nach Osten heraus, läuft zwei Felder, biegt nach Norden und Osten in die Senke. Violett fällt direkt unter der Quelle durch den Schacht und läuft im Magazin nach Süden in die Senke."
@@ -198,7 +198,7 @@
         "from": "Werkmeister Brandt",
         "text": "Offen. Drin liegen Messprotokolle, sauber abgeheftet. Lorentz hat jeden Tag dasselbe gemessen: wie tief die Kraft unter dem Tal atmet."
       },
-      "description": "Werkstatt: Schick die Prüfquelle über den Messpunkt und durch die Rohrpost zur Senke.",
+      "description": "Werkstatt: Führ den Strom über den Messpunkt und durch die Rohrpost.",
       "hints": [
         "Der Strom muss erst durch die Rohrpost und dann über den Messpunkt.",
         "Cyan geht nach Süden und Westen in die Station unten links. Rechts kommt er nach Westen heraus, läuft über den Messpunkt, biegt nach Norden, läuft oben nach Westen, macht einen Haken nach Süden und Westen und geht von Süden in die Senke."

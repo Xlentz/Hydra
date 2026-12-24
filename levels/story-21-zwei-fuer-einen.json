@@ -27,7 +27,7 @@
     "from": "Mira Okafor",
     "text": "Zwei auf einen Schlag. Es war also kein Bild, es war eine Messung."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wachsen zwei neue Quellen auf einmal nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Verbinde alle Quellen. Wachsen zwei nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan besteht nur aus Bögen: hinauf und nach Westen, dann in Wellen nach Süden – erst nach links, dann zurück nach rechts und zuletzt von Osten in die Senke.",
     "Nach dem Nachwachsen gibt es genug Geraden. Lass Cyan nach der oberen Kehre gerade nach Süden laufen, dann werden vier Bögen frei. Violett braucht einen davon, Orange zwei.",
@@ -131,7 +131,7 @@
     "from": "Werkmeister Brandt",
     "text": "Drei Stränge, und keiner klemmt. Meine Finger schon."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wachsen zwei neue Quellen auf einmal nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Verbinde alle Quellen. Wachsen zwei nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan: von der Quelle gerade nach Süden bis in die unterste Reihe, nach Westen und von unten in die Senke.",
     "Kürz bei Cyan die untere Ecke mit einer Treppe ab: eine Reihe früher nach Westen, ein Feld nach Süden, weiter nach Westen. Orange läuft links neben Cyan hinunter, Violett außen am linken Rand herum.",
@@ -236,7 +236,7 @@
     "from": "Mira Okafor",
     "text": "Fünf Abnehmer an drei Quellen. In Vells Antrag standen zwei."
    },
-   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wachsen zwei neue Quellen auf einmal nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Versorge alle Senken. Wachsen zwei Quellen nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan macht gleich hinter der Quelle einen Buckel aus Bögen nach oben und wieder herunter. Danach teilt der Splitter in der untersten Reihe: ein Ast geht nach Norden, der andere um die rechte Ecke.",
     "Der Splitter von Cyan bleibt stehen. Ersetz den Buckel davor durch Geraden. Violett teilt sich in seiner Reihe, Orange läuft direkt über Cyan nach Westen bis an den Rand.",
@@ -362,7 +362,7 @@
     "from": "Werkmeister Brandt",
     "text": "Im Rohbau stand ein Doppelanschluss, noch in Ölpapier. Lorentz' Handschrift: für den Fall, dass beide zugleich kommen."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wachsen zwei neue Quellen auf einmal nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Verbinde alle Quellen. Wachsen zwei nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan läuft außen herum: hinauf, die obere Reihe ganz nach Westen und am linken Rand hinunter in die Senke.",
     "Für Orange fehlen Geraden. Lass Cyan schon ein Feld vor der linken Ecke nach Süden biegen und über eine Treppe an den Rand gehen. Violett steigt im Rohbau als Treppe aus Bögen auf.",
@@ -477,7 +477,7 @@
     "from": "Werkmeister Brandt",
     "text": "Zwei Anschlüsse, ein Handgriff. Die Frau hat nicht gegen die Hydra gebaut. Sie hat für sie gebaut."
    },
-   "description": "Werkstatt: Verbinde die Prüfquelle mit der Senke. Wachsen zwei weitere nach, streck die erste Leitung und schließ alle drei an.",
+   "description": "Werkstatt: Verbinde die Prüfquelle. Danach wachsen zwei weitere nach.",
    "hints": [
     "Cyan ist eine Schlange aus Bögen: hinunter und nach Westen, dann zurück nach Osten und zuletzt von Osten in die Senke.",
     "Lass Cyan am rechten Rand gerade hinunterlaufen. Violett geht links außen herum, Orange direkt unter seiner Quelle nach Westen.",
@@ -589,7 +589,7 @@
     "from": "Mira Okafor",
     "text": "Drei Leitungen, zwei Kreuzungen, kein Kurzschluss. Am selben Tag hat Vell oben zwei Baugruben ausheben lassen. Zwei."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wachsen zwei neue Quellen auf einmal nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Verbinde alle Quellen. Wachsen zwei nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan läuft hinter der Quelle durch beide Kreuzungen nach Osten und steigt dann über eine Treppe aus Bögen zur Senke.",
     "Eine Kreuzung bleibt direkt hinter der Quelle von Cyan, dort steigt Violett hindurch. Die andere kommt direkt hinter die Quelle von Orange. Cyan läuft jetzt gerade bis an den rechten Rand und dort hinauf.",
@@ -708,7 +708,7 @@
     "from": "Werkmeister Brandt",
     "text": "Drei Schächte, drei Farben, alle in Bewegung. Aus dem Vormittag ist ein Tag geworden."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wachsen zwei neue Quellen auf einmal nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Verbinde alle Quellen. Wachsen zwei nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan: am linken Rand gerade hinunter, in der Ecke per Schacht in den Rohbau und dort nach Osten in die Senke.",
     "Schick Cyan ein Feld früher durch den Schacht nach oben; im Rohbau führt ein Bogen um die Ecke zur Senke. Orange fällt neben seiner Quelle in den Keller, Violett steigt am rechten Rand auf.",
@@ -844,7 +844,7 @@
     "from": "Mira Okafor",
     "text": "Ich habe die Zeiten verglichen. Jede dieser Quellen ist aufgebrochen, als oben ein Fundament gegossen wurde. Auf die Minute."
    },
-   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wachsen zwei neue Quellen auf einmal nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Versorge alle Senken. Wachsen zwei Quellen nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan läuft am rechten Rand gerade hinauf in die Senke.",
     "Bögen gibt es genug, Geraden nicht. Lass Cyan gleich hinter der Quelle nach Westen ausweichen und über dem nächsten Feld zurück an den Rand kommen. Violett teilt sich unter seinem ersten Bogen, Orange macht oben eine Schleife um die Wand.",
@@ -973,7 +973,7 @@
     "from": "Mira Okafor",
     "text": "Lorentz hat es ausgerechnet, lange vor uns. Nicht das Kappen allein lässt sie wachsen. Es ist die Last von oben."
    },
-   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wachsen zwei neue Quellen auf einmal nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Versorge alle Senken. Wachsen zwei Quellen nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan geht nach Westen an den Rand, hinauf bis in die Ecke, die obere Reihe nach Osten und hinunter in die Senke.",
     "Kürz bei Cyan die obere linke Ecke mit einer Treppe ab, das spart Geraden. Orange kommt am rechten Rand herunter und teilt sich in der Mitte; Violett läuft unten entlang und schickt einen Ast hinauf.",
@@ -1110,7 +1110,7 @@
     "from": "Mira Okafor",
     "text": "Zwei Türme oben, zwei neue Quellen unten, in derselben Sekunde. Wir haben die ganze Zeit unten repariert, was oben gebaut wird. Die Hydra wächst nicht gegen die Stadt. Sie wächst mit ihr."
    },
-   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wachsen zwei neue Quellen auf einmal nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Versorge alle Senken. Wachsen zwei Quellen nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan läuft die obere Reihe nach Westen. Kurz vor der Ecke teilt der Splitter: geradeaus zur einen Senke, nach Süden zur anderen.",
     "Schieb den Splitter von Cyan ein Feld näher an die Quelle; der untere Ast kommt über zwei Bögen zur Senke. Violett steigt gleich auf und teilt sich, Orange biegt unten an den rechten Rand und teilt sich auf halber Höhe.",

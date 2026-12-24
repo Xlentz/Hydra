@@ -127,7 +127,7 @@
     "from": "Werkmeister Brandt",
     "text": "Unter dem alten Verteiler lag ein Teil, das ich nicht kenne. Ein Verteilerkopf, sehr alt, mit derselben Plakette wie in der Baugrube. Bring es in die Werkstatt."
    },
-   "description": "Versorge die neue Senke im Obergeschoss, mit möglichst wenigen Eingriffen.",
+   "description": "Versorge die neue Senke im Obergeschoss, mit wenigen Eingriffen.",
    "hints": [
     "Das alte Netz und der Schacht bleiben. Der Abzweig entsteht dort, wo der neue Anschluss am nächsten am alten Netz liegt.",
     "Setz den Splitter direkt vor das Steigrohr im Obergeschoss. Sein Abzweig führt nach Norden und Westen zur neuen Senke."
@@ -176,7 +176,7 @@
     "from": "Werkmeister Brandt",
     "text": "Er hält. Wer immer das gebaut hat, wusste, was er tut. Und er hat lange vor der Stadt gebaut."
    },
-   "description": "Werkstatt: Gib dem Prüfnetz einen zweiten Ausgang, mit möglichst wenigen Eingriffen.",
+   "description": "Werkstatt: Gib dem Prüfnetz mit wenigen Eingriffen einen zweiten Ausgang.",
    "hints": [
     "Auch in der Werkstatt zählt jeder Eingriff. Der Splitter ersetzt ein Stück des alten Netzes.",
     "Ersetz den zweiten Bogen hinter der Quelle durch den Splitter; sein gerader Ausgang zeigt nach Norden zur neuen Senke."

@@ -20,6 +20,7 @@ for(let ci=0;ci<nCh;ci++){if(ci%sn!==si)continue;const ms=await pg.evaluate(ci=>
   const id=await pg.evaluate(([ci,mi])=>HydraStory[ci].missions[mi].id,[ci,mi]);
   if(!await pg.$(sel)||await pg.$eval(sel,e=>e.disabled)){issues.push(id+': Mission nicht öffenbar');continue}
   await pg.click(sel);await pg.waitForSelector('#modalBackdrop.show');await pg.click('#modalBackdrop [data-modal-close]');await pg.waitForTimeout(250);
+  const msg=await pg.evaluate(()=>{const f=document.querySelector('#gameFeedback');return f&&f.scrollHeight>f.clientHeight+1?f.textContent:''});if(msg)issues.push(id+': Aufgabe in der Meldungszeile abgeschnitten: '+msg); // V2.70.0
   const L=await pg.evaluate(([ci,mi])=>{const m=HydraStory[ci].missions[mi],d=m.level||m;if(!m.phases)return d;const ids=m.phases[0].ids;return {...d,sources:d.sources.filter(o=>ids.includes(o.id)),targets:d.targets.filter(o=>ids.includes(o.id))}},[ci,mi]); // V2.56.0: Phasen-Missionen zeigen zu Beginn nur die Quellen der ersten Phase
   const layers=L.layers||1;
   for(let z=layers-1;z>=0;z--){

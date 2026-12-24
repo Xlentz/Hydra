@@ -21,7 +21,7 @@
     "from": "Mira Okafor",
     "text": "Das Fundament hält. Noch. Unter der Bodenplatte klopft etwas, und es klopft im Takt."
    },
-   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
+   "description": "Versorge alle Senken. Zweimal wächst eine Quelle nach: bau sparsam um.",
    "hints": [
     "Cyan geht hinab in die Ecke und läuft unten nach Osten. In der Mitte teilt es sich: Ein Ast geht hinauf, der andere weiter zum rechten Rand.",
     "Für Violett geht Cyan in der Ecke durch einen Schacht hinauf und gleich daneben wieder hinunter. Violett läuft nach Osten und teilt sich in der Mitte. Für Orange taucht der rechte Ast von Violett kurz ins Fundament ab und am Rand wieder auf. Orange geht links hinunter und nimmt die Rohrpost.",
@@ -198,7 +198,7 @@
     "from": "Mira Okafor",
     "text": "Drei Leitungen, drei Etagen. Und die unterste ist keine Etage. Das ist ein Raum, den niemand gegraben hat."
    },
-   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
+   "description": "Versorge alle Senken. Zweimal wächst eine Quelle nach: bau sparsam um.",
    "hints": [
     "Cyan geht durch den Schacht in den Hohlraum hinunter, steigt dort am rechten Rand auf und läuft nach Westen zur Senke.",
     "Für Violett steigt Cyan im Hohlraum treppenartig auf; Violett geht in die Baugrube und teilt sich dort nach Westen und Süden. Für Orange biegt Cyan gleich am Schacht nach Westen ab und steigt in der nächsten Spalte auf. Orange taucht in der linken Ecke ab, kommt zwei Felder weiter östlich wieder hoch und läuft zurück zur Senke.",
@@ -342,7 +342,7 @@
     "from": "Werkmeister Brandt",
     "text": "Turm 10 leuchtet. Die ganze Stadt schaut nach oben. Wir sind die Einzigen, die nach unten schauen."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
+   "description": "Verbinde alle Quellen. Zweimal wächst eine neue nach: bau sparsam um.",
    "hints": [
     "Cyan geht im Hohlraum nach unten und durch den Schacht ins Fundament. Dort steigt es auf, läuft nach Westen und dann links hinauf in die Senke.",
     "Für Violett verlässt Cyan den Schacht nach Westen und steigt eine Spalte früher auf; Violett geht hinauf, läuft nach Osten und am Rand hinab. Für Orange liegt Cyan wieder wie am Anfang. Orange macht oben einen Bogen nach links und geht dort hinunter, im Fundament ein Feld nach Osten und durch den nächsten Schacht in den Hohlraum.",
@@ -490,7 +490,7 @@
     "from": "Werkmeister Brandt",
     "text": "Das Notaggregat hat uns gerettet. Die Leitwarte läuft, die Krankenhäuser laufen. Der Turm auch. Vell hat ihn nicht abgeschaltet."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
+   "description": "Verbinde alle Quellen. Zweimal wächst eine neue nach: bau sparsam um.",
    "hints": [
     "Cyan geht durch den Schacht ins Fundament, steigt auf und schlängelt sich über Bögen nach Westen in seine Senke.",
     "Für Violett streckst du Cyan in seiner Reihe; Violett geht in den Hohlraum hinunter und schlängelt sich dort zur Senke. Für Orange wird auch Violett gerader: Es läuft oben ein Feld weiter und fällt dann gerade hinunter. Orange geht in der Baugrube nach unten links, dann im Fundament ein Feld nach Osten und im Hohlraum an der unteren Reihe entlang zum rechten Rand.",
@@ -627,7 +627,7 @@
     "from": "Mira Okafor",
     "text": "Der Hohlraum ist nicht leer. Er war es nie. Der ganze Boden hat sich gerade gedreht. Das … das war ein Auge."
    },
-   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
+   "description": "Versorge alle Senken. Zweimal wächst eine Quelle nach: bau sparsam um.",
    "hints": [
     "Cyan steigt im Hohlraum am rechten Rand auf und teilt sich dort: Ein Ast läuft nach Westen und hinauf zur Senke, der andere weiter bis in die Ecke und durch den Schacht ins Fundament.",
     "Für Violett sitzt der Cyan-Schacht eine Reihe tiefer; Violett geht in der linken Ecke hinauf und teilt sich im Fundament. Für Orange rückt der Schacht wieder in die Ecke. Orange taucht am rechten Rand ins Fundament ab, kommt hinter der Wand wieder hoch und läuft oben herum zu seiner Senke.",
@@ -799,7 +799,7 @@
     "from": "Mira Okafor",
     "text": "Er hält still. Nicht, weil wir ihn besiegt haben. Weil er satt ist. Vell hat schon angerufen: Der Turm braucht mehr, und er weiß auch, woher. Aus dem Tal. Aus dem Wasser."
    },
-   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Zweimal wächst eine neue Quelle nach; baue jedes Mal mit wenigen Eingriffen um.",
+   "description": "Versorge alle Senken. Zweimal wächst eine Quelle nach: bau sparsam um.",
    "hints": [
     "Cyan geht nach Westen und durch den Schacht in die Baugrube. Dort läuft es nach Osten und teilt sich gleich im ersten Feld: Ein Ast geht hinauf und rechts herum in die obere Senke, der andere weiter zum rechten Rand.",
     "Für Violett teilt sich Cyan in der Baugrube ein Feld später und spart so zwei Bögen; Violett steigt auf, läuft nach Osten und geht am rechten Rand hinunter. Für Orange wird Cyan zurückgebaut. Orange biegt in der Ecke nach unten und teilt sich dort: Ein Ast geht nach Osten, der andere hinab und durch den Schacht hinauf ins Fundament.",

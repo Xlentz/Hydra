@@ -192,7 +192,7 @@
     "from": "Werkmeister Brandt",
     "text": "Sie misst wieder. Und was sie misst, gefällt mir nicht: Da unten fließt mehr Strom nach oben als von uns nach unten."
    },
-   "description": "Werkstatt: Repariere das Prüfnetz, mit möglichst wenigen Eingriffen. Die Leitung muss über ihren Messpunkt.",
+   "description": "Werkstatt: Repariere das Prüfnetz. Die Leitung muss über ihren Messpunkt.",
    "hints": [
     "Auch in der Werkstatt zählt jeder Eingriff. Der Messpunkt muss im Weg bleiben.",
     "Im Sockel führt der Schacht nach Westen statt nach Süden. Ein Bogen lenkt die Leitung von dort hinunter, geradeaus über den Messpunkt in die Senke."
@@ -242,7 +242,7 @@
     "from": "Mira Okafor",
     "text": "Die Messwerte kommen an. Brandt sagt, das Muster sieht aus wie ein Herzschlag. Ich wünschte, er hätte das nicht gesagt."
    },
-   "description": "Repariere den Riss und versorge die neue Senke, mit möglichst wenigen Eingriffen. Jede Leitung muss über ihren Messpunkt.",
+   "description": "Repariere den Riss, versorge die neue Senke. Messpunkte beachten.",
    "hints": [
     "Die Rauten sind Pflicht. Eine Umleitung darf sie nicht umgehen.",
     "Violett weicht dem Riss gleich unter seiner Quelle aus: Bieg dort nach Westen in einen Splitter. Ein Ast nimmt den alten Weg zur Senke im Norden, der andere läuft nach Süden, über den Messpunkt und hinunter zur neuen Senke."
@@ -291,7 +291,7 @@
     "from": "Werkmeister Brandt",
     "text": "Vell war heute selbst hier unten. Er hat nicht nach den Rissen gefragt. Nur danach, ob die Geräte laufen."
    },
-   "description": "Repariere den Riss und versorge die neue Senke, mit möglichst wenigen Eingriffen. Jede Leitung muss durch ihr Ventil.",
+   "description": "Repariere den Riss, versorge die neue Senke. Ventile beachten.",
    "hints": [
     "Die Ventile bleiben, wo sie sind. Plane die Umleitung in Pfeilrichtung.",
     "Cyan teilt sich im Sockel gleich hinter seinem Schacht: Ein Ast läuft geradeaus durch das Ventil nach Westen zur neuen Senke, der andere biegt nach Süden und mit einem Haken am Riss vorbei zur alten Senke."
@@ -349,7 +349,7 @@
     "from": "Mira Okafor",
     "text": "Unsere Leitung steht. Jetzt sehen wir dieselben Daten wie Vell. Und noch etwas: Die Schwingungen werden stärker."
    },
-   "description": "Neubau: Verbinde beide Quellen mit ihren Senken, jede Leitung über ihren Messpunkt.",
+   "description": "Neubau: Verbinde beide Farben, jede über ihren Messpunkt.",
    "hints": [
     "Jede Farbe hat einen Messpunkt. Beide Leitungen wechseln die Etage.",
     "Violett steigt gleich östlich seiner Quelle in den Keller, läuft dort am Ostrand nach Norden, von Osten über seinen Messpunkt und dann hinunter zur Senke."
@@ -518,7 +518,7 @@
     "from": "Mira Okafor",
     "text": "Das Gerät ist angeschlossen – und das Brummen ist verstummt. Vollkommene Stille aus der Tiefe. Brandt sagt, so still war es noch nie."
    },
-   "description": "Repariere den Riss und versorge die neue Senke, mit möglichst wenigen Eingriffen. Jede Leitung muss durch ihr Ventil.",
+   "description": "Repariere den Riss, versorge die neue Senke. Ventile beachten.",
    "hints": [
     "Nur Cyan ist betroffen. Violett bleibt, wie es ist.",
     "Cyan teilt sich im Sockel zwei Felder westlich seiner Quelle: Ein Ast läuft weiter nach Westen in den Schacht, dessen Anschluss zum Splitter zeigen muss; der andere nach Süden und mit einem Haken nach Westen zur neuen Senke."

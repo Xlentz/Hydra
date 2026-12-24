@@ -209,7 +209,7 @@
     "from": "Werkmeister Brandt",
     "text": "Da ist es: ein Ventil, festgerostet. Ich bekomme es wieder gängig. Komm in die Werkstatt."
    },
-   "description": "Cyan bleibt fast nur unten, Violett kommt von oben ins Mittelgeschoss. Jede Farbe hat einen Messpunkt.",
+   "description": "Jede Farbe hat einen Messpunkt. Cyan bleibt fast nur unten.",
    "hints": [
     "Cyan wechselt am Ostrand kurz ins Mittelgeschoss und gleich wieder zurück.",
     "Cyan läuft über seinen Messpunkt am Südrand. Violett steigt hinab und biegt im Mittelgeschoss über seinen Messpunkt nach Osten.",
@@ -768,7 +768,7 @@
     "from": "Mira Okafor",
     "text": "Der Brückenbezirk ist am Netz. Als Nächstes kommt die Turmkrone, mit vier Etagen. HL-7 verhält sich seltsam."
    },
-   "description": "Cyan läuft von oben bis ins Erdgeschoss hinab, Violett springt kurz ganz nach oben. Beide müssen durch ihr Ventil im Mittelgeschoss.",
+   "description": "Beide Farben müssen durch ihr Ventil im Mittelgeschoss.",
    "hints": [
     "Violett steigt gleich hinter seiner Quelle ganz nach oben und kommt ein Feld weiter nördlich sofort wieder herunter.",
     "Cyan kommt am Westrand ins Mittelgeschoss, läuft durch sein Ventil und steigt dann ins Erdgeschoss hinab.",

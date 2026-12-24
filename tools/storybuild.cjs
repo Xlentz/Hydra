@@ -55,6 +55,9 @@ function describe(L, route) {
   return text(walk(src, new Set()));
 }
 
+// V2.69.0: bei mehreren Werksquellen das Ziel nennen („Werksstrom zu Cyan“)
+const rawName = (L, x) => 'Werksstrom' + (L.sources.filter(s => s.raw).length < 2 ? '' : ' zu ' + [...new Set(x.path.filter(q => q.kind === 'trafo').map(q => COLW[q.id]))].sort().join(' und '));
+
 function build(n) {
   const T = JSON.parse(fs.readFileSync(path.join(SRC, typeof n === 'string' ? n : `kapitel-${n}.json`), 'utf8'));
   const out = { chapter: T.chapter || n, ...(T.act ? { act: T.act } : {}), ...(T.actTitle ? { actTitle: T.actTitle, actPlan: T.actPlan } : {}), title: T.title, intro: T.intro, ...(T.recap ? { recap: T.recap } : {}), ...(T.outro ? { outro: T.outro } : {}), missions: [] };
@@ -77,7 +80,7 @@ function build(n) {
         return !o || o.type !== p.type || (p.type === 'straight' ? o.rotation % 2 !== p.rotation % 2 : p.type !== 'cross' && o.rotation !== p.rotation); }).map(([k]) => k));
       const route = res.routes.find(x => x.path.some(q => changed.has(q.index))) || res.routes[0];
       usedZ = res.routes;
-      h3 = ({ A: 'Cyan', B: 'Violett', C: 'Orange' })[route.id] + ' nach der Reparatur: ' + describe(lv, route).replace(/\.$/, '') + '.';
+      h3 = (lv.sources[res.routes.indexOf(route)].raw ? rawName(lv, route) : COLW[route.id]) + ' nach der Reparatur: ' + describe(lv, route).replace(/\.$/, '') + '.';
     } else if (m.spec && m.spec.tubes) { // V2.47.0: Rohrpost (Akt III), Generator tools/tubegen.cjs
       const r = tubeGen(m.spec, m.spec.seed); if (!r) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein Rohrpost-Level`);
       lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));
@@ -90,8 +93,7 @@ function build(n) {
       lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));
       if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt die Solver-Lösung ab`);
       usedZ = res.routes;
-      const rw = res.routes.filter((x, i) => lv.sources[i].raw), zu = x => rw.length < 2 ? '' : ' zu ' + [...new Set(x.path.filter(q => q.kind === 'trafo').map(q => COLW[q.id]))].sort().join(' und '); // V2.69.0: bei mehreren Werksquellen das Ziel nennen
-      h3 = rw.map(x => 'Werksstrom' + zu(x) + ': ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
+      h3 = res.routes.filter((x, i) => lv.sources[i].raw).map(x => rawName(lv, x) + ': ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
     } else if (m.spec) {
       const r = generate(m.spec); if (!r || r.count !== 1) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein eindeutiges Level`);
       lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));

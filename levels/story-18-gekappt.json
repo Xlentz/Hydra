@@ -917,7 +917,7 @@
     "from": "Mira Okafor",
     "text": "Wir haben den Befehl. Vell kappt die Quelle noch in dieser Nacht – und er weiß genau, was Lorentz darüber geschrieben hat."
    },
-   "description": "Neubau: Verbinde beide Quellen mit ihren Senken, über drei Etagen. Cyan muss durch sein Ventil.",
+   "description": "Neubau über drei Etagen: Verbinde beide Farben, Cyan durch sein Ventil.",
    "hints": [
     "Cyan muss im Tiefkanal durch das Ventil und fährt dann die Rohrpost ins Torhaus. Violett fährt die andere Rohrpost, vom Tiefkanal hinauf in den Schieber.",
     "Cyan läuft im Tiefkanal nach Westen, dann nach Norden an den oberen Rand und nach Osten durch das Ventil, biegt nach Süden in den Schacht und geht im Schieber ein Feld nach Norden in die Station. Im Torhaus kommt er oben heraus und schlängelt sich nach Westen und Süden in die Senke. Violett fällt neben der Quelle in den Schieber, läuft am linken Rand in den nächsten Schacht, im Tiefkanal in die Station in der Ecke, kommt im Schieber in der Mitte heraus und schlängelt sich nach Südosten in die Senke.",
@@ -1048,7 +1048,7 @@
     "from": "Mira Okafor",
     "text": "Beide Quellen laufen. Unter dem Torhaus bewegt sich etwas – ein zweiter Kopf, wo eben noch keiner war. Lorentz hatte recht."
    },
-   "description": "Die alte Quelle ist gekappt. Schließ die beiden neuen Quellen an, mit möglichst wenigen Eingriffen.",
+   "description": "Die alte Quelle ist gekappt. Schließ die zwei neuen mit wenigen Eingriffen an.",
    "hints": [
     "Die alte Quelle ist gekappt; ihr Platz ist gestrichelt markiert. Zwei neue sind aufgebrochen: Cyan versorgt die Senke im Tiefkanal, die neue orange Quelle die Senke in der Ecke des Schiebers. Den Splitter braucht keiner mehr.",
     "Cyan läuft im Schieber von der Ecke oben links den Rand hinab über den alten Platz, unten nach Osten, ein Feld nach Norden und durch den Schacht in den Tiefkanal, dann mit der Rohrpost zur Senke. Orange geht ein Feld nach Norden und nach Osten zum anderen Schacht, im Tiefkanal ein Feld weiter und durch den nächsten Schacht zurück hinauf in die Senke.",

@@ -34,7 +34,7 @@
     "from": "Werkmeister Brandt",
     "text": "Werksstrom hinein, Cyan heraus. Lorentz’ Kasten läuft, als hätte sie ihn gestern abgeschlossen. Das gefällt mir nicht."
    },
-   "description": "Führe den Werksstrom in den Umspanner und von dort als Cyan weiter zur Senke.",
+   "description": "Führe den Werksstrom in den Umspanner und Cyan weiter zur Senke.",
    "hints": [
     "Die Senke nimmt nur Cyan an, und Cyan entsteht erst hinter dem Umspanner. Hinein geht es nur durch den grünen Eingang.",
     "Der Werksstrom steigt am linken Rand bis ganz nach oben und läuft an der oberen Kante nach Osten in den Umspanner. Cyan kommt nach Süden heraus und geht unter dem Hindernis hindurch zurück nach Westen zur Senke."
@@ -77,7 +77,7 @@
     "from": "Mira Okafor",
     "text": "Beide Netze laufen nebeneinander, und nichts vermischt sich. Stell dir vor, was das für die Stadt bedeuten könnte."
    },
-   "description": "Bring Violett direkt zu ihrer Senke und den Werksstrom über den Umspanner zur Senke von Cyan.",
+   "description": "Violett geht direkt zur Senke, der Werksstrom nur über den Umspanner.",
    "hints": [
     "Violett kommt aus einer normalen Quelle und braucht den Umspanner nicht. Nur der Werksstrom muss hindurch.",
     "Der Werksstrom läuft weit nach Norden bis an die obere Kante, dann nach Westen und von Norden in den Umspanner. Cyan weicht dahinter nach Osten aus. Violett macht einen Bogen und erreicht ihre Senke von Süden."
@@ -189,7 +189,7 @@
     "from": "Mira Okafor",
     "text": "Der Zeiger steht am Anschlag, dabei zieht hier niemand Strom außer uns. So viel Kraft, und sie liegt einfach nur da."
    },
-   "description": "Führe den Werksstrom über den Messpunkt in den Umspanner und Orange weiter zur Senke. Cyan läuft für sich.",
+   "description": "Führe den Werksstrom erst über den Messpunkt, dann in den Umspanner.",
    "hints": [
     "Der Messpunkt gehört zum Werksstrom. Er liegt also auf dem Weg vor dem Umspanner, nicht dahinter. Cyan braucht keinen Umspanner.",
     "Der Werksstrom läuft an der oberen Kante weit nach Osten, dann hinunter und nach Westen über den Messpunkt. So kommt er von Norden in den Umspanner. Orange geht unten herum und erreicht die Senke von Süden."
@@ -234,7 +234,7 @@
     "from": "Mira Okafor",
     "text": "Violett aus Werksstrom. Weißt du, wie viele Häuser man damit durch den Winter bringt? Brandt sagt, ich soll aufhören zu rechnen."
    },
-   "description": "Spanne den Werksstrom im Grundablass um und bring Violett hinauf zu ihrer Senke. Orange bleibt oben.",
+   "description": "Wandle den Werksstrom unten um und bring Violett hinauf zur Senke.",
    "hints": [
     "Der Werksstrom wird im Grundablass umgespannt, die Senke von Violett liegt aber in der Turbinenhalle. Orange bleibt die ganze Zeit in der Turbinenhalle.",
     "Der Werksstrom geht am linken Rand nach Süden, dann nach Osten und macht rechts eine Kehre in den Umspanner. Violett steigt gleich dahinter durch einen Schacht auf und läuft nach Osten zur Senke. Orange geht in der Turbinenhalle einmal außen herum."
@@ -316,7 +316,7 @@
     "from": "Mira Okafor",
     "text": "Es kann ein Riss sein. Alte Mauern haben Risse. Es muss nichts bedeuten."
    },
-   "description": "Führe den Werksstrom hinauf in den Umspanner. Violett muss aus der Turbinenhalle hinab in den Grundablass.",
+   "description": "Der Werksstrom muss hinauf in den Umspanner, Violett hinab zur Senke.",
    "hints": [
     "Der Werksstrom beginnt im Grundablass, der Umspanner steht in der Turbinenhalle. Violett geht den umgekehrten Weg, von der Turbinenhalle hinab.",
     "Der Werksstrom läuft am linken Rand nach Norden, an der oberen Kante nach Osten und durch einen Schacht hinauf, dann ein Stück zurück nach Westen in den Umspanner. Cyan läuft wie eine Treppe nach Südosten und biegt zuletzt nach Westen zur Senke. Violett folgt dem rechten Rand nach Norden und fällt neben ihrer Senke hinab."

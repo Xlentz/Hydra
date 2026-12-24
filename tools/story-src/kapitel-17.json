@@ -143,7 +143,7 @@
         "from": "Mira Okafor",
         "text": "Neben dem alten Platz stand eine Rückstaupumpe, halb ausgebaut. Brandt will sie retten. Bring sie in die Werkstatt."
       },
-      "description": "Die Quelle ist umgezogen. Schließ das Netz an ihrem neuen Ort an, mit möglichst wenigen Eingriffen.",
+      "description": "Die Quelle ist umgezogen. Schließ sie mit wenigen Eingriffen wieder an.",
       "hints": [
         "Cyan ist umgezogen; sein alter Platz ist gestrichelt markiert. Auf dem Weg dorthin liegt die Leitung von Violett.",
         "Cyan geht von der neuen Quelle geradeaus nach Norden auf den alten Platz. Wo er die Violett-Leitung kreuzt, wird aus der Geraden eine Kreuzung. Violett und die Rohrposten bleiben, wie sie sind."
@@ -301,7 +301,7 @@
         "from": "Werkmeister Brandt",
         "text": "Wieder verbunden. Das Ticken war Lorentz’ alte Messuhr – und daneben lag ein Heft."
       },
-      "description": "Die Quelle ist umgezogen. Schließ das Netz an ihrem neuen Ort an, mit möglichst wenigen Eingriffen.",
+      "description": "Die Quelle ist umgezogen. Schließ sie mit wenigen Eingriffen wieder an.",
       "hints": [
         "Violett ist umgezogen, im Hauptkanal ein Feld nach Süden. Cyan und die Rohrpost bleiben, wie sie sind.",
         "Violett geht von der neuen Quelle ein Feld nach Osten und biegt nach Norden in den alten Schacht. Dafür muss das obere Schachtende anders zeigen. Im Unterkanal läuft er wie bisher nach Osten durch die Kreuzung in die Senke."

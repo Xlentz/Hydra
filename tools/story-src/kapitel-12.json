@@ -47,7 +47,7 @@
     "from": "Werkmeister Brandt",
     "text": "Die Leitung hält. Schau dir die Ventile an – kein Hersteller, keine Seriennummer. Nur ein Zeichen: ein Kopf mit einem Riss."
    },
-   "description": "Ein Riss hat das alte Netz unterbrochen. Leg die Leitung neu, mit möglichst wenigen Eingriffen. Jede Leitung muss durch ihr Ventil.",
+   "description": "Leg die Leitung am Riss neu. Jede Farbe muss durch ihr Ventil.",
    "hints": [
     "Der Riss liegt in der untersten Etage, am Ostrand hinter dem Cyan-Ventil. Violett ist nicht betroffen.",
     "Cyan steigt direkt hinter dem Ventil an der Ostkante durch einen Schacht in die mittlere Etage. Dort ein Feld nach Süden, nach Westen und dann nach Süden in die Senke. Der alte Schacht an der Südostecke fällt weg."
@@ -107,7 +107,7 @@
     "from": "Mira Okafor",
     "text": "Beides geflickt. Die neue Senke ist kein Abnehmer der Stadt. Sie liegt im Fels – das Werk hat sie selbst gesetzt."
    },
-   "description": "Ein Bruch und ein neuer Abnehmer zugleich. Repariere beides, mit möglichst wenigen Eingriffen.",
+   "description": "Ein Bruch und ein neuer Abnehmer. Behebe beides mit wenigen Eingriffen.",
    "hints": [
     "Cyan ist doppelt betroffen: Der Riss liegt in der mittleren Etage am Nordrand, und dort wartet auch die neue Senke. Violett bleibt, wie es ist.",
     "Führ Cyan in der untersten Etage ein Feld nach Norden, dann nach Westen und steig dort durch einen neuen Schacht hinauf. Oben läuft die Leitung nach Süden in einen Splitter: ein Ast weiter zum alten Schacht, der andere über ein gerades Stück nach Osten zur neuen Senke."
@@ -162,7 +162,7 @@
     "from": "Werkmeister Brandt",
     "text": "Angeschlossen. Ich glaube, sie weicht nicht uns aus. Sie weicht dem Riss aus, der sich unter uns auftut."
    },
-   "description": "Die Quelle ist umgezogen und zeigt in eine neue Richtung. Schließ das Netz an ihrem neuen Ort an, mit möglichst wenigen Eingriffen. Jede Leitung muss durch ihr Ventil.",
+   "description": "Die Quelle ist umgezogen und zeigt anders. Jede Farbe muss durch ihr Ventil.",
    "hints": [
     "Cyan ist in der mittleren Etage umgezogen, schräg vor seinen alten Platz. Der Rest des Netzes bleibt, wie er ist.",
     "Zwei Bögen genügen: Von der neuen Quelle ein Feld nach Norden, dann nach Osten auf den alten Platz und dort nach Norden in den Schacht."
@@ -215,7 +215,7 @@
     "from": "Mira Okafor",
     "text": "Das Netz läuft. Und hinter der Wand lag ein Notizbuch. Die Handschrift kenne ich aus dem Labor: Dr. Lorentz."
    },
-   "description": "Neubau: Verbinde beide Quellen über drei Etagen mit ihren Senken, jede Leitung über ihren Messpunkt.",
+   "description": "Neubau über drei Etagen: jede Farbe über ihren Messpunkt.",
    "hints": [
     "Beide Leitungen wechseln mehrmals die Etage. Cyan muss hinunter zu seinem Messpunkt und wieder herauf.",
     "Violett: direkt südlich der Quelle hinab in die mittlere Etage, dort zwei Felder nach Westen, dann nach Süden über den Messpunkt in einen Schacht. Unten liegt die Senke gleich östlich davon."
@@ -285,7 +285,7 @@
     "from": "Werkmeister Brandt",
     "text": "Vier Etagen, alles dicht. Und Vell hat recht mit einem: Da unten ist eine Quelle. Aber sie gehört nicht ihm."
    },
-   "description": "Ein Riss hat das alte Netz unterbrochen. Leg die Leitung neu, mit möglichst wenigen Eingriffen. Das Netz reicht über vier Etagen, jede Leitung muss durch ihr Ventil.",
+   "description": "Leg die Leitung am Riss neu, über vier Etagen. Ventile beachten.",
    "hints": [
     "Der Riss liegt in der zweiten Etage von unten. Nur Cyan ist betroffen, und es braucht kein neues Teil.",
     "Die zwei Cyan-Schächte dort liegen direkt nebeneinander. Dreh ihre Anschlüsse zueinander und nimm den Bogen am Riss weg."
@@ -340,7 +340,7 @@
     "from": "Mira Okafor",
     "text": "Es hält. Und unter dem Riss öffnet sich etwas: ein Werk, riesig, in keinem Plan verzeichnet. Und auf dem Tor, eingeschlagen in den Stein, der erste von neun Köpfen."
    },
-   "description": "Ein Riss hat das alte Netz unterbrochen. Leg die Leitung neu, mit möglichst wenigen Eingriffen. Das Netz reicht über vier Etagen.",
+   "description": "Leg die Leitung am Riss neu, mit wenigen Eingriffen über vier Etagen.",
    "hints": [
     "Der Riss liegt in der zweiten Etage von unten am Nordrand. Cyan muss nach Süden ausweichen, mitten durch die Leitung von Violett.",
     "Die Kreuzung wandert aus der untersten in die zweite Etage, dorthin, wo Cyan die violette Leitung kreuzt. Cyan steigt direkt nördlich der Quelle auf, läuft durch die Kreuzung nach Süden und steigt dahinter weiter. Oben führt die Leitung nach Norden, mit einem Bogen nach Westen und gleich wieder nach Norden zur Senke."

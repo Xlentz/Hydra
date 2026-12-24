@@ -21,6 +21,7 @@
 // Aufruf: node tools/faultgen.cjs '<spec>' [von bis]   spec = layergen-Spec plus fault:"bruch"|"abnehmer"|"doppelt"|"verlegt"|"gekappt" (mit cut:["A","C"])
 const { generate } = require('./layergen.cjs');
 const { gen: tubeGen } = require('./tubegen.cjs'); // V2.51.0: Störfälle mit Rohrpost (spec.tubes > 0, Kapitel 15)
+const { gen: trafoGen } = require('./trafogen.cjs'); // V2.70.0: Störfälle mit Umspanner (spec.raw, Kapitel 27)
 const { solve, toPlacements } = require('./layersolve.cjs');
 global.window = global.window || global; require('../src/engine.js'); const E = window.HydraEngine;
 
@@ -44,7 +45,7 @@ function minChanges(start, s2, T) {
 function diff(a, b) { let n = 0; for (const k of new Set([...a.keys(), ...b.keys()])) if (sig(a.get(k)) !== sig(b.get(k))) n++; return n; }
 
 function makeFault(spec) {
-  const r = spec.tubes ? (g => g && { ...g, count: 1 })(tubeGen(spec, spec.seed)) : generate(spec); if (!r || r.count !== 1) return null;
+  const r = spec.raw || spec.tubes ? (g => g && { ...g, count: 1 })((spec.raw ? trafoGen : tubeGen)(spec, spec.seed)) : generate(spec); if (!r || r.count !== 1) return null;
   const L2 = { ...r.level, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0, ...r.level.inventory } };
   const N = L2.cols * L2.rows, idx = o => (o.z * L2.rows + o.y) * L2.cols + o.x;
   const S2 = toPlacements(L2, r.solution, E.portsFor);
@@ -57,14 +58,15 @@ function makeFault(spec) {
     // Hindernisse von L2, deren Feld in L1 frei wäre (nicht neben einer Quelle/Senke, damit der Bruch mitten im Netz liegt)
     for (const w of L2.walls) variants.push({ w, L1: { ...L2, walls: L2.walls.filter(o => o !== w), inventory: Tbig } });
   } else if (spec.fault === 'abnehmer' || spec.fault === 'doppelt') {
-    const ids = [...new Set(L2.targets.map(t => t.id))].filter(id => L2.targets.filter(t => t.id === id).length >= 2);
+    const ids = [...new Set(L2.targets.map(t => t.id))].filter(id => L2.targets.filter(t => t.id === id).length >= 2
+      || (spec.raw || []).some(g => g.length > 1 && g.includes(id))); // V2.70.0: neue Senke hinter dem zweiten Umspanner einer geteilten Werksquelle
     const walls = spec.fault === 'doppelt' ? L2.walls : [null];
     for (const w of walls) for (const id of ids) for (const t of L2.targets.filter(o => o.id === id))
       variants.push({ t, ...(w ? { w } : {}), L1: { ...L2, walls: w ? L2.walls.filter(o => o !== w) : L2.walls, targets: L2.targets.filter(o => o !== t),
         inventory: { ...Tbig, splitter: Math.max(0, L2.inventory.splitter - 1) } } });
   }
   else if (spec.fault === 'verlegt') {
-    const busy = new Set([...L2.walls, ...L2.sources, ...L2.targets, ...(L2.valves || []), ...(L2.checkpoints || []), ...(L2.tubes || []).flatMap(t => [t.a, t.b])].map(idx));
+    const busy = new Set([...L2.walls, ...L2.sources, ...L2.targets, ...(L2.valves || []), ...(L2.checkpoints || []), ...(L2.tubes || []).flatMap(t => [t.a, t.b]), ...(L2.trafos || [])].map(idx));
     for (const s of L2.sources) for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
       const d = Math.abs(dx) + Math.abs(dy), x = s.x + dx, y = s.y + dy; if (d < 1 || d > 2 || x < 0 || y < 0 || x >= L2.cols || y >= L2.rows) continue;
       const c = { x, y, z: s.z }; if (busy.has(idx(c))) continue;
@@ -77,7 +79,7 @@ function makeFault(spec) {
   else if (spec.fault === 'gekappt') {
     const [ida, idc] = spec.cut, sa = L2.sources.find(q => q.id === ida), sc = L2.sources.find(q => q.id === idc);
     if (!sa || !sc || L2.targets.filter(t => t.id === idc).length !== 1) return null;
-    const busy = new Set([...L2.walls, ...L2.sources, ...L2.targets, ...(L2.valves || []), ...(L2.checkpoints || []), ...(L2.tubes || []).flatMap(t => [t.a, t.b])].map(idx));
+    const busy = new Set([...L2.walls, ...L2.sources, ...L2.targets, ...(L2.valves || []), ...(L2.checkpoints || []), ...(L2.tubes || []).flatMap(t => [t.a, t.b]), ...(L2.trafos || [])].map(idx));
     const md = (o, q) => Math.abs(o.x - q.x) + Math.abs(o.y - q.y) + (o.z === q.z ? 0 : 9);
     const old = L2.targets.find(t => t.id === idc), retag = { ...old, id: ida, color: sa.color };
     for (const z of new Set([sa.z, sc.z])) for (let y = 0; y < L2.rows; y++) for (let x = 0; x < L2.cols; x++) {
@@ -114,7 +116,7 @@ function makeFault(spec) {
   const level = { cols: L2.cols, rows: L2.rows, layers: L2.layers, sources: L2.sources.map(q => best.v.s === q ? { ...q, isMoved: true, from: { x: best.v.o.x, y: best.v.o.y, z: best.v.o.z } }
       : best.v.cut && spec.cut.includes(q.id) ? { ...q, isMoved: true, from: { x: best.v.cut.x, y: best.v.cut.y, z: best.v.cut.z } } : q), targets: L2.targets.map(t => best.v.t === t ? { ...t, isNew: true } : t),
     walls: L2.walls.map(w => best.v.w === w ? { ...w, crack: true } : w), ...(L2.valves && L2.valves.length ? { valves: L2.valves } : {}), ...(L2.checkpoints && L2.checkpoints.length ? { checkpoints: L2.checkpoints } : {}),
-    ...(L2.tubes && L2.tubes.length ? { tubes: L2.tubes } : {}), inventory: Object.fromEntries(TYPES.filter(t => best.T[t] > 0).map(t => [t, best.T[t]])), prebuilt,
+    ...(L2.tubes && L2.tubes.length ? { tubes: L2.tubes } : {}), ...(L2.trafos && L2.trafos.length ? { trafos: L2.trafos } : {}), inventory: Object.fromEntries(TYPES.filter(t => best.T[t] > 0).map(t => [t, best.T[t]])), prebuilt,
     fault: { type: spec.fault, minChanges: best.m } };
   return { level, minChanges: best.m, startDiff: best.d, nodes: check.nodes, solution: r.solution };
 }

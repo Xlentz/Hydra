@@ -309,7 +309,7 @@
     "from": "Mira Okafor",
     "text": "Fünfzehn, nicht siebzehn. Ich passe auf, Brandt. Versprochen."
    },
-   "description": "Verbinde beide Farben. Für die eine geht es vom Kabelkeller hinauf, für die andere hinab.",
+   "description": "Verbinde beide Farben. Eine muss hinauf, die andere hinab.",
    "hints": [
     "Beide Umspanner stehen in der Umspannhalle. Die Quelle im Kabelkeller muss also hinauf, und Cyan muss dafür hinab zur Senke.",
     "Die Quelle in der Umspannhalle läuft am linken Rand nach Norden in den Umspanner für Cyan. Gleich dahinter fällt Cyan in den Kabelkeller, läuft hinunter und am unteren Rand nach Osten. Die andere Quelle macht einen Bogen über den rechten Rand, steigt hinauf und kommt von Osten in den Umspanner für Violett. Violett geht unten herum und am rechten Rand wieder nach Norden."

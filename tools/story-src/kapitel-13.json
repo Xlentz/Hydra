@@ -33,7 +33,7 @@
     "from": "Mira Okafor",
     "text": "Der Strom ist durch die Wand gesprungen. Lorentz hat ihre Leitungen nicht gelegt, sie hat sie verschickt."
    },
-   "description": "Verbinde die Quelle mit ihrer Senke. Die Rohrpost bringt den Strom von einer Station zur anderen – hinein nur durch die Öffnung.",
+   "description": "Bring den Strom mit der Rohrpost zur Senke. Hinein nur durch die Öffnung.",
    "hints": [
     "Strom fließt nur durch die Öffnung, also den Stutzen, in eine Station hinein. An der Gegenstation kommt er durch deren Öffnung heraus.",
     "Führe Cyan an der unteren Kante nach Osten, dann nach Norden und von oben in die Station. Oben links kommt der Strom wieder heraus, direkt neben der Senke."
@@ -74,7 +74,7 @@
     "from": "Werkmeister Brandt",
     "text": "Gut entschieden. Die andere Farbe hätte den Weg auch zu Fuß geschafft."
    },
-   "description": "Verbinde beide Quellen mit ihren Senken. Nur eine Farbe darf die Rohrpost benutzen.",
+   "description": "Verbinde beide Farben. Nur eine darf die Rohrpost benutzen.",
    "hints": [
     "Die Rohrpost trägt nur eine Leitung. Welche Farbe käme ohne sie nicht ans Ziel?",
     "Cyan nimmt die Rohrpost: Sie schlängelt sich unten nach Osten und steigt von Norden in die Station am unteren Rand. Oben kommt sie bei ihrer Senke heraus. Violett läuft ohne Rohrpost: erst ein Stück nach Norden, dann nach Osten und am rechten Rand hinunter."
@@ -115,7 +115,7 @@
     "from": "Mira Okafor",
     "text": "Rückwärts verschickt, und es funktioniert. Ich glaube, Lorentz hat das Netz genau so geplant."
    },
-   "description": "Verbinde beide Quellen mit ihren Senken. Die Rohrpost lässt sich in beide Richtungen benutzen.",
+   "description": "Verbinde beide Farben. Die Rohrpost geht in beide Richtungen.",
    "hints": [
     "Jede Station kann Eingang oder Ausgang sein. Entscheidend ist nur, dass der Strom durch die Öffnung hineinfließt.",
     "Violett geht von der Quelle sofort nach Westen in die Station. Am rechten Rand kommt der Strom nach Süden heraus und läuft unten zurück nach Westen zur Senke. Cyan bleibt in der Mitte."

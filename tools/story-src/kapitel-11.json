@@ -40,7 +40,7 @@
     "from": "Werkmeister Brandt",
     "text": "Ich hab dreißig Jahre Leitungen verlegt. Noch nie hat sich eine Quelle von allein bewegt."
    },
-   "description": "Die Quelle ist umgezogen. Schließ das Netz an ihrem neuen Ort an, mit möglichst wenigen Eingriffen.",
+   "description": "Die Quelle ist umgezogen. Schließ sie mit wenigen Eingriffen wieder an.",
    "hints": [
     "Das alte Netz endet am gestrichelten Rahmen, dem früheren Standort. Nur der Anfang muss zur pulsierenden Quelle.",
     "Bieg direkt östlich der neuen Quelle nach Süden ab, in das alte Netz. Das Stück, das zum alten Standort führt, kann weg."
@@ -89,7 +89,7 @@
     "from": "Mira Okafor",
     "text": "Angeschlossen. Ich habe die Wanderungen auf einer Karte eingetragen. Sie bewegen sich alle von Vells Geräten weg."
    },
-   "description": "Die Quelle ist umgezogen. Schließ das Netz an ihrem neuen Ort an, mit möglichst wenigen Eingriffen.",
+   "description": "Die Quelle ist umgezogen. Schließ sie mit wenigen Eingriffen wieder an.",
    "hints": [
     "Nur eine Quelle pulsiert. Die andere Farbe bleibt, wie sie ist.",
     "Cyan ist umgezogen. Führ es von der neuen Quelle geradeaus nach Norden bis zum alten Standort und dort mit einem Bogen nach Westen ins alte Netz."
@@ -138,7 +138,7 @@
     "from": "Werkmeister Brandt",
     "text": "Erledigt. Unter dem Ventil steckte ein altes Steuerventil – damit hat man die Quellen früher gelenkt. Ich nehm es mit."
    },
-   "description": "Die Quelle ist umgezogen. Schließ das Netz an ihrem neuen Ort an, mit möglichst wenigen Eingriffen. Jede Leitung muss durch ihr Ventil.",
+   "description": "Schließ die umgezogene Quelle wieder an. Jede Farbe muss durch ihr Ventil.",
    "hints": [
     "Die Ventile und die Kreuzung bleiben, wo sie sind. Nur das Stück an der Quelle ändert sich.",
     "Cyan läuft von der neuen Quelle nach Westen durch die Kreuzung auf den alten Standort und biegt dort nach Norden direkt in den Schacht. Der alte Umweg am Westrand fällt weg."
@@ -192,7 +192,7 @@
     "from": "Werkmeister Brandt",
     "text": "Es schaltet. Wer so etwas baut, will die Quellen nicht festhalten, sondern führen. Das Werk war nie als Gefängnis gedacht."
    },
-   "description": "Werkstatt: Schließ die umgezogene Prüfquelle an, mit möglichst wenigen Eingriffen. Die Leitung muss durch ihr Ventil.",
+   "description": "Werkstatt: Schließ die umgezogene Prüfquelle an, durch das Ventil.",
    "hints": [
     "Auch in der Werkstatt zählt jeder Eingriff. Das Ventil bleibt fest.",
     "Der Schacht zieht mit um: Setz ihn direkt östlich der neuen Quelle. Oben führt die Leitung von dort nach Süden und mit einem Bogen nach Westen durch das Ventil. Den alten Schacht brauchst du nicht mehr."
@@ -239,7 +239,7 @@
     "from": "Mira Okafor",
     "text": "Die Messwerte sind eindeutig. Das Werk schiebt seine Quellen nach oben, zu uns. Als wollte es etwas zeigen."
    },
-   "description": "Die Quelle ist umgezogen. Schließ das Netz an ihrem neuen Ort an, mit möglichst wenigen Eingriffen. Jede Leitung muss über ihren Messpunkt.",
+   "description": "Schließ die umgezogene Quelle wieder an, jede Farbe über ihren Messpunkt.",
    "hints": [
     "Die Rauten sind Pflicht. Der neue Anschluss darf sie nicht umgehen.",
     "Cyan läuft von der neuen Quelle nach Westen über den Messpunkt und biegt dort sofort nach Süden in den Schacht. Das Stück vom alten Standort fällt weg."
@@ -306,7 +306,7 @@
     "from": "Mira Okafor",
     "text": "Die Karte ist fertig. Alle Wanderungen zeigen auf eine Stelle unter Keller 2. Dort, wo laut Plan nur Fels ist."
    },
-   "description": "Neubau: Verbinde beide Quellen mit ihren Senken, jede Leitung über ihren Messpunkt.",
+   "description": "Neubau: Verbinde beide Farben, jede über ihren Messpunkt.",
    "hints": [
     "Jede Farbe hat einen Messpunkt. Beide Leitungen wechseln die Etage.",
     "Violett steigt gleich westlich seiner Quelle hinauf. Oben: ein Feld nach Süden, nach Osten über den Messpunkt, dann mit einem Haken nach Süden und Osten zur Senke."
@@ -355,7 +355,7 @@
     "from": "Werkmeister Brandt",
     "text": "Vell will die Quellen festnageln. Wir schließen sie nur an. Das ist ein Unterschied, auch wenn er ihn nicht versteht."
    },
-   "description": "Die Quelle ist umgezogen. Schließ das Netz an ihrem neuen Ort an, mit möglichst wenigen Eingriffen. Jede Leitung muss durch ihr Ventil.",
+   "description": "Schließ die umgezogene Quelle wieder an. Jede Farbe muss durch ihr Ventil.",
    "hints": [
     "Prüf zuerst, welche Quelle pulsiert. Das Netz der anderen Farbe bleibt, wie es ist.",
     "Der Schacht zieht mit: Setz ihn auf den alten Standort der Quelle, direkt nördlich der neuen. Unten führt er nach Westen ins alte Netz; der alte Schacht fällt weg."
@@ -413,7 +413,7 @@
     "from": "Mira Okafor",
     "text": "Der Strang steht. Und unten, unter Keller 2, hat sich der Fels geöffnet. Brandt sagt, das ist kein Riss mehr. Das ist ein Eingang."
    },
-   "description": "Neubau: Verbinde beide Quellen mit ihren Senken, jede Leitung über ihren Messpunkt.",
+   "description": "Neubau: Verbinde beide Farben, jede über ihren Messpunkt.",
    "hints": [
     "Plane zuerst den Weg von Violett, er hat weniger Platz.",
     "Violett: ein Feld nach Süden, dann nach Osten über den Messpunkt und mit einem Haken nach Süden und Osten in den Schacht. Unten steigt es am Ostrand nach Norden zur Senke."
@@ -459,7 +459,7 @@
     "from": "Mira Okafor",
     "text": "Alle Quellen angeschlossen. Und jetzt hören wir es alle: kein Brummen mehr, sondern ein Atmen. Unter uns liegt das Werk. Und es ist wach."
    },
-   "description": "Die Quelle ist umgezogen. Schließ das Netz an ihrem neuen Ort an, mit möglichst wenigen Eingriffen.",
+   "description": "Die Quelle ist umgezogen. Schließ sie mit wenigen Eingriffen wieder an.",
    "hints": [
     "Violett ist auf der mittleren Etage umgezogen. Die Schächte bleiben, wo sie sind.",
     "Violett läuft von der neuen Quelle nach Süden durch die Kreuzung und mit einem Bogen nach Westen zu seinem Schacht. Die Kreuzung rückt dafür ein Feld nach Osten, an ihren alten Platz kommt ein gerades Stück für Cyan."

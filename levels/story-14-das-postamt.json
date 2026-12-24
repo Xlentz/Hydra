@@ -20,7 +20,7 @@
     "from": "Werkmeister Brandt",
     "text": "Jede Farbe ihr eigenes Rohr. So hat Lorentz das gemeint: nicht eine Leitung, sondern ein Fahrplan."
    },
-   "description": "Verbinde beide Quellen mit ihren Senken. Beide Farben brauchen eine Rohrpost – jede eine andere.",
+   "description": "Verbinde beide Farben. Jede braucht eine andere Rohrpost.",
    "hints": [
     "Beide Stationen am linken Rand liegen übereinander. Die obere passt zu Cyan, die untere zu Violett.",
     "Cyan geht von der Quelle nach Osten, hinunter und zurück nach Westen in die obere linke Station. Unten rechts kommt der Strom nach Westen heraus und läuft am unteren Rand zur Senke hinauf. Violett steigt von der Quelle nach Norden, biegt nach Westen in die untere linke Station und kommt oben rechts nach Süden heraus, dann nach Osten und hinauf zur Senke.",
@@ -245,7 +245,7 @@
     "from": "Werkmeister Brandt",
     "text": "Unter dem Sortiertisch lag ein Stellwerk, mit dem Lorentz die Kapseln umgeleitet hat. Verrostet, aber vollständig. Bring es mir in die Werkstatt."
    },
-   "description": "Verbinde alle drei Quellen mit ihren Senken. Nur zwei Farben können eine Rohrpost nehmen.",
+   "description": "Verbinde alle drei Farben. Nur zwei können eine Rohrpost nehmen.",
    "hints": [
     "Cyan liegt fast neben seiner Senke und braucht keine Rohrpost. Violett und Orange teilen sich die beiden Rohrposten.",
     "Cyan geht ein Feld nach Osten und nach Norden. Violett steigt nach Osten und am rechten Teil bis ganz nach oben, dann nach Westen und von Norden in die Station in der Mitte; links kommt sie nach Süden heraus und läuft unten herum zur Senke. Orange geht nach Westen, hinauf, nach Osten und am rechten Rand nach oben in die Station in der Ecke; links oben kommt sie heraus und biegt zur Senke.",
@@ -370,7 +370,7 @@
     "from": "Werkmeister Brandt",
     "text": "Es schaltet. Auf der Rückseite steht eingraviert: „Neun Ausgänge, ein Eingang.“ Neun – wie die Köpfe auf dem Tor."
    },
-   "description": "Werkstatt: Schick die Prüfquelle nacheinander durch beide Rohrposten zur Senke.",
+   "description": "Werkstatt: Führ den Strom nacheinander durch beide Rohrposten.",
    "hints": [
     "Der Strom muss beide Rohrposten benutzen, eine nach der anderen.",
     "Cyan geht nach Westen und hinauf in die Station oben links. Rechts kommt der Strom nach Süden heraus, läuft nach Westen und von Süden in die zweite Station. Unten links kommt er nach Norden heraus und läuft über die Mitte hinauf und nach Osten zur Senke.",
@@ -628,7 +628,7 @@
     "from": "Werkmeister Brandt",
     "text": "Die Kapseln fahren wieder. Hörst du das? Hinter den Wänden summt es, als würde das ganze Postamt aufwachen."
    },
-   "description": "Verbinde alle drei Quellen mit ihren Senken. Nur zwei Farben können eine Rohrpost nehmen.",
+   "description": "Verbinde alle drei Farben. Nur zwei können eine Rohrpost nehmen.",
    "hints": [
     "Violett kommt ohne Rohrpost aus: Sie steigt durch Schächte hinauf.",
     "Cyan geht ein Feld nach Osten in die Station in der Ecke und kommt in der Mitte nach Norden heraus. Oben herum, an der vierten Spalte hinunter und nach Osten in den Schacht, dann in der Schalterhalle nach Norden zur Senke. Orange steigt gerade nach Norden in die Station direkt darüber und kommt in der Schalterhalle nach Osten heraus, dann nach Norden, Westen und Norden in die Senke. Violett geht nach Norden und Westen in den Schacht und oben nach Westen und Norden zur Senke.",
@@ -929,7 +929,7 @@
     "from": "Mira Okafor",
     "text": "Das Postamt läuft. Auf der Leuchttafel blinken neun Ausgänge – alle führen talwärts, zu den Schleusen. Und Vell hat eben eine Anordnung geschickt: Bald werden die Quellen gekappt. Wir müssen schneller sein."
    },
-   "description": "Verbinde beide Quellen mit ihren Senken. Eine der drei Rohrposten führt ins Leere.",
+   "description": "Verbinde beide Farben. Eine der drei Rohrposten führt ins Leere.",
    "hints": [
     "Cyan braucht keine Rohrpost. Violett fährt zweimal Kapsel, eine Rohrpost bleibt unbenutzt.",
     "Cyan geht in der Schalterhalle nach Westen und Norden, dann die ganze Reihe nach Osten bis zum rechten Rand, durch den Schacht hinab und im Postkeller nach Westen und Norden in die Senke. Violett fällt gleich neben der Quelle durch den Schacht, läuft im Postkeller nach Westen in die Station in der Ecke und kommt oben nach Osten heraus, dann nach Süden und Osten in die nächste Station. In der Schalterhalle taucht sie in der Ecke oben links auf, läuft nach Süden, Osten und die Reihe entlang zum rechten Rand, durch den Schacht hinab und nach Norden zur Senke.",

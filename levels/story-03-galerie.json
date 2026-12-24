@@ -556,7 +556,7 @@
     "from": "Leitrechner HL-7",
     "text": "Knotenpunkt stabil. Ein letzter Abschnitt der Galerie fehlt noch."
    },
-   "description": "Beide Quellen liegen im Obergeschoss. Unten kreuzen sich die Leitungen genau einmal.",
+   "description": "Beide Quellen liegen oben. Unten kreuzen sich die Leitungen genau einmal.",
    "hints": [
     "Cyan nutzt die Kreuzung längs, Violett quer.",
     "Beide steigen gleich hinter ihrer Quelle hinab. Cyan läuft unten am südlichen Rand entlang, bevor es nach Norden abbiegt.",

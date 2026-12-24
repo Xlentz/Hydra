@@ -19,7 +19,7 @@
     "from": "Werkmeister Brandt",
     "text": "Beide Abnehmer laufen, und Violett auch. Die Baustelle zieht mehr, als im Antrag stand."
    },
-   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Versorge alle Senken. Wächst eine Quelle nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan: von der Quelle nach Osten bis in die untere rechte Ecke und nach Norden. Direkt unter der rechten Senke teilt der Splitter: ein Ast geht hinauf, der andere nach Westen, über zwei Bögen nach Norden zur linken Senke.",
     "Nach dem Nachwachsen braucht Violett Bögen. Setz den Splitter von Cyan schon in die untere Reihe: Von dort führen zwei gerade Äste nach Norden zu beiden Senken.",
@@ -137,7 +137,7 @@
     "from": "Mira Okafor",
     "text": "Zwei Leitungen, ein Feld, kein Kurzschluss. Die Kreuzung hält – und Violett läuft genau unter der neuen Baustraße."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Verbinde alle Quellen. Wächst eine neue nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan schlängelt sich: von der Quelle nach Osten, dann in einer Treppe aus Bögen nach Süden, zuletzt von Osten in die Senke.",
     "Violett will gerade quer durch die Mitte. Lass Cyan an seiner ersten Biegung gerade nach Süden laufen und setz die Kreuzung dorthin, wo beide Farben sich treffen.",
@@ -233,7 +233,7 @@
     "from": "Werkmeister Brandt",
     "text": "Vier Abnehmer, zwei Splitter. Vell hat schon den nächsten Kran bestellt."
    },
-   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Versorge alle Senken. Wächst eine Quelle nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan steigt am rechten Rand auf. Ein Feld unter der Ecke teilt der Splitter: ein Ast nach Westen zur unteren Senke, der andere um die Ecke und die obere Reihe entlang zur oberen.",
     "Violett braucht seinen Splitter mitten in seiner Reihe. Schieb den Splitter von Cyan in die obere Reihe: Ein Ast läuft weiter nach Westen, der andere biegt hinunter zur unteren Senke.",
@@ -341,7 +341,7 @@
     "from": "Werkmeister Brandt",
     "text": "Unter dem Kran lag ein alter Baustromkasten mit Lorentz' Plakette. Ich nehm ihn mit in die Werkstatt."
    },
-   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Versorge alle Senken. Wächst eine Quelle nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan teilt sich gleich hinter der Quelle. Ein Ast steigt über eine Treppe aus Bögen zur oberen Senke, der andere läuft nach Osten durch die Kreuzung – sie ersetzt hier eine Gerade – und biegt zweimal zur unteren Senke.",
     "Violett muss senkrecht durch Cyans Weg. Tausch Splitter und Kreuzung: Die Kreuzung kommt direkt hinter die Quelle, der Splitter ein Feld weiter nach Osten, und sein oberer Ast geht gerade hinauf.",
@@ -463,7 +463,7 @@
     "from": "Werkmeister Brandt",
     "text": "Er verteilt sauber. Lorentz hat für Baustellen gebaut, die es damals noch gar nicht gab."
    },
-   "description": "Werkstatt: Verbinde die Prüfquelle mit der Senke. Wächst eine zweite nach, schließ sie mit dem Splitter an beide Senken an.",
+   "description": "Werkstatt: Verbinde die Prüfquelle. Die zweite braucht den Splitter.",
    "hints": [
     "Cyan läuft die obere Reihe nach Westen und biegt in der Ecke hinunter in die Senke.",
     "Cyan bleibt, wie es ist. Violett biegt sofort nach Süden; darunter teilt der Splitter: ein Ast nach Osten und hinauf, der andere hinunter und nach Osten.",
@@ -562,7 +562,7 @@
     "from": "Mira Okafor",
     "text": "Zwei Leitungen, zwei Etagen, eine Kreuzung auf dem Gerüst. Ein einziger Nachwuchs, und alles war anders."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Verbinde alle Quellen. Wächst eine neue nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan: ein Bogen unter der Quelle, dann nach Osten durch die Kreuzung in die Senke.",
     "Violett kommt vom Gerüst und muss quer über Cyans Weg. Schick Cyan per Schacht hinauf aufs Gerüst, dort durch die Kreuzung nach Osten und per Schacht wieder hinunter; unten führen zwei Bögen ein Feld nach oben und in die Senke.",
@@ -712,7 +712,7 @@
     "from": "Mira Okafor",
     "text": "Drei Farben, zwei Kreuzungen. Und in der Wand steckte ein Bauzeitenplan – drei Türme, ein Jahr. Vell baut schneller, als unten Platz ist."
    },
-   "description": "Verbinde jede Quelle mit ihrer Senke. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Verbinde alle Quellen. Wächst eine neue nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan läuft von oben gerade hinunter durch die Kreuzung und rechts um die Ecke zur Senke unten. Violett windet sich als Welle nach Osten und kreuzt Cyan quer.",
     "Für Orange wird Violett gerade: Es läuft nach dem ersten Bogen die Reihe direkt nach Osten durch beide Kreuzungen. Orange steigt von unten durch die zweite Kreuzung hinauf.",
@@ -837,7 +837,7 @@
     "from": "Werkmeister Brandt",
     "text": "Das Netz geht jetzt durchs Stockwerk über uns. So wächst die Stadt: nach oben, und unten wächst es mit."
    },
-   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Versorge alle Senken. Wächst eine Quelle nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan: von der Quelle hinauf, oben die Reihe nach Osten und in der Ecke hinunter in die Senke.",
     "Violett muss über die Mitte hinweg: per Schacht hinauf in den Aufbau, ein Feld nach Osten und wieder hinunter, darunter teilt der Splitter. Auch Cyan nimmt oben eine Abkürzung: an der Ecke hinauf, ein Feld nach Osten und wieder hinunter.",
@@ -957,7 +957,7 @@
     "from": "Mira Okafor",
     "text": "Turm 7 läuft. Und unten in der Baugrube hat der Boden gezittert, genau in dem Moment, als oben das Licht anging. Was auch immer da unten wächst – es frisst mit."
    },
-   "description": "Verbinde jede Quelle mit allen Senken ihrer Farbe. Ist das Netz geschlossen, wächst eine neue Quelle nach; baue dann mit wenigen Eingriffen um.",
+   "description": "Versorge alle Senken. Wächst eine Quelle nach, bau mit wenigen Eingriffen um.",
    "hints": [
     "Cyan: von der Quelle nach Norden, oben rechts um die Ecke und am rechten Rand gerade hinunter in die Senke.",
     "Violett braucht Bögen und oben Platz für einen Schacht. Führ Cyan gleich hinter der Quelle per Schacht hinunter in die Baugrube, mit einem Bogen nach Osten und per Schacht wieder hinauf an den rechten Rand. Violett teilt sich unten, ein Ast steigt per Schacht in den Turm.",
