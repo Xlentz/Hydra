@@ -17,100 +17,13 @@ const { generate } = require('./layergen.cjs');
 const { solve, toPlacements } = require('./layersolve.cjs');
 const { sig, minChanges } = require('./faultgen.cjs');
 const { gen: trafoGen } = require('./trafogen.cjs'); // V2.71.0: Phasen mit Umspannern (spec.raw, Kapitel 28)
+const { count, graftTrafos, graftTubes } = require('./graft.cjs'); // V2.72.0: ausgelagert, auch für Neubauten und Störfälle
 global.window = global.window || global; require('../src/engine.js'); const E = window.HydraEngine;
 const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
-const count = map => { const c = Object.fromEntries(TYPES.map(t => [t, 0])); for (const p of map.values()) c[p.type] += p.type === 'shaft' ? 0.5 : 1; return c; };
 // V2.71.0: Werksquellen heißen alle W; serves = Farben, die sie in der Lösung der letzten Phase versorgen. Sie erscheinen mit der ersten davon.
 const inIds = (ids, o) => o.raw ? o.serves.some(id => ids.includes(id)) : ids.includes(o.id);
 const sub = (L, ids) => ({ ...L, sources: L.sources.filter(s => inIds(ids, s)), targets: L.targets.filter(t => ids.includes(t.id)) });
 const rebuildOf = (a, b) => { let n = 0; for (const [k, p] of a) if (sig(b.get(k)) !== sig(p)) n++; return n; }; // Felder des alten Netzes, die sich ändern
-
-// V2.71.0: Umspanner einsetzen (Kapitel 28). layergen baut die Leitungen, spec.trafo macht aus einzelnen davon Werksleitungen:
-//   {"A":["A"]}      Die Quelle von Cyan wird zur Werksquelle, ein Rohr vor dem ersten Splitter zum Umspanner für Cyan.
-//   {"A":["A","B"]}  Cyan hat einen Splitter: Auf jedem Ast wird ein Rohr zum Umspanner, der zweite Ast heißt danach Violett.
-// Messpunkte und Ventile vor dem Umspanner gelten für Werksstrom. Danach kommen Hindernisse dazu, bis wieder genau eine Lösung bleibt.
-const COLS = { A: '#19e5ff', B: '#b28aff', C: '#ffbd59' };
-function graftTrafos(r, spec) {
-  let st = ((spec.seed + 77) * 2654435761) >>> 0 || 1; const R = () => { st ^= st << 13; st >>>= 0; st ^= st >> 17; st ^= st << 5; st >>>= 0; return st / 4294967296; };
-  const pick = a => a[Math.floor(R() * a.length)], cp = l => (l || []).map(o => ({ ...o })), g = r.level, lim = spec.budget || Infinity;
-  const L = { ...g, sources: cp(g.sources), targets: cp(g.targets), walls: cp(g.walls), valves: cp(g.valves), checkpoints: cp(g.checkpoints), trafos: [] };
-  const idx = o => (o.z * L.rows + o.y) * L.cols + o.x, map = toPlacements(g, r.solution, E.portsFor);
-  const at = list => new Map(list.map(o => [idx(o), o])), cps = at(L.checkpoints), vls = at(L.valves), tgs = at(L.targets), N = L.cols * L.rows;
-  for (const [id, names] of Object.entries(spec.trafo)) {
-    const s = L.sources.find(o => o.id === id), segs = [[]], ends = []; let bad = !s;
-    const walk = (x, y, z, out, seg) => { // Leitung vom Generator verfolgen, Abschnitt 0 = vor dem Splitter
-      for (;;) { x += [0, 1, 0, -1][out]; y += [-1, 0, 1, 0][out]; const k = idx({ x, y, z }), q = map.get(k);
-        if (tgs.has(k)) { ends.push([seg, tgs.get(k)]); return; }
-        const entry = (out + 2) % 4; if (vls.has(k)) { segs[seg].push({ k, x, y, z, valve: true }); continue; }
-        if (!q) { bad = true; return; }
-        if (q.type === 'cross') continue;
-        if (q.type === 'shaft') { const o = map.get(q.link); z = Math.floor(q.link / N); out = E.shaftPort(o); continue; }
-        if (q.type === 'splitter') { const [a, b] = E.splitterDirections(q).outputs, n = segs.length; segs.push([], []); walk(x, y, z, a, n); walk(x, y, z, b, n + 1); return; }
-        out = E.portsFor(q).find(d => d !== entry); segs[seg].push({ k, x, y, z, in: entry, out }); }
-    };
-    if (!bad) walk(s.x, s.y, s.z, s.out, 0);
-    if (bad || (names.length === 2 && segs.length !== 3)) return null;
-    Object.assign(s, { id: 'W', color: '#c8ff3d', raw: true });
-    const relabel = (list, to) => { for (const q of list) for (const o of [cps.get(q.k), vls.get(q.k)]) if (o) Object.assign(o, { id: to, color: to === 'W' ? '#c8ff3d' : COLS[to] }); };
-    if (names.length === 2) relabel(segs[0], 'W');
-    for (const [n, name] of names.entries()) {
-      const seg = segs[names.length === 2 ? n + 1 : 0], cand = seg.map((q, i) => [q, i]).filter(([q, i]) => !q.valve && !cps.has(q.k) && (i > 0 || names.length === 2)); if (!cand.length) return null;
-      const [q, i] = pick(cand); map.delete(q.k); L.trafos.push({ id: name, color: COLS[name], x: q.x, y: q.y, z: q.z, in: q.in, out: q.out });
-      relabel(seg.slice(0, i), 'W'); relabel(seg.slice(i + 1), name);
-      if (n) for (const [e, t] of ends) if (e === 2) Object.assign(t, { id: name, color: COLS[name] });
-    }
-  }
-  const free = () => { const b = new Set([...L.walls, ...L.sources, ...L.targets, ...L.valves, ...L.checkpoints, ...L.trafos].map(idx).concat([...map.keys()])), out = []; for (let k = 0; k < N * L.layers; k++) if (!b.has(k)) out.push({ x: k % L.cols, y: Math.floor(k % N / L.cols), z: Math.floor(k / N) }); return out; };
-  for (let n = 0; n < (spec.decoys || 0); n++) { const o = pick(free()), t = pick(L.trafos), d = pick([0, 1, 2, 3]); if (!o) return null; L.trafos.push({ id: t.id, color: t.color, ...o, in: d, out: (d + 1 + Math.floor(R() * 3)) % 4 }); }
-  if (L.trafos.some(t => [t.in, t.out].some(d => { const x = t.x + [0, 1, 0, -1][d], y = t.y + [-1, 0, 1, 0][d]; return x < 0 || y < 0 || x >= L.cols || y >= L.rows; }))) return null;
-  L.inventory = count(map); if (!E.simulateLayers(L, map).ok) return null;
-  const order = free().map(f => [R(), f]).sort((a, b) => a[0] - b[0]).map(a => a[1]);
-  let q = solve(L, 2, lim); while (q.count > 1 && !q.cut && order.length) { L.walls.push(order.pop()); q = solve(L, 2, lim); }
-  if (q.cut || q.count !== 1) return null;
-  for (let i = L.walls.length - 1; i >= 0; i--) { const w = L.walls.splice(i, 1)[0], t = solve(L, 2, lim); if (t.cut || t.count !== 1) L.walls.splice(i, 0, w); }
-  if (spec.minWalls) { const f = free(); while (L.walls.length < spec.minWalls && f.length) L.walls.push(f.splice(Math.floor(R() * f.length), 1)[0]); }
-  const full = solve(L, 3); return full.count === 1 ? { level: L, solution: full.sols[0], count: 1, nodes: full.nodes } : null;
-}
-
-// Rohrpost einsetzen: Zwei Rohre (Gerade/Bogen) auf demselben Leitungsstück werden zu Stationen, die Teile dazwischen entfallen.
-// Danach kommen Hindernisse dazu, bis wieder genau eine Lösung bleibt. Zufall aus dem Seed, damit wiederholbar.
-function graftTubes(r, spec) {
-  let st = (spec.seed * 2654435761) >>> 0 || 1; const R = () => { st ^= st << 13; st >>>= 0; st ^= st >> 17; st ^= st << 5; st >>>= 0; return st / 4294967296; };
-  const pick = a => a[Math.floor(R() * a.length)], big = { straight: 99, elbow: 99, splitter: 99, cross: 99, shaft: 99 };
-  const L = { ...r.level, walls: [...r.level.walls], tubes: [] }, idx = o => (o.z * L.rows + o.y) * L.cols + o.x;
-  const map = toPlacements(L, r.solution, E.portsFor), minGap = spec.minGap || 3;
-  const add = (a, b) => L.tubes.push({ id: 'R' + (L.tubes.length + 1), a, b });
-  for (const id of spec.posts) {
-    const res = E.simulateLayers({ ...L, inventory: big }, map); if (!res.ok) return null;
-    const special = new Set((L.checkpoints || []).map(idx)), runs = [[]];
-    for (const q of res.routes.find(x => x.id === id).path) {
-      const plain = q.kind === 'pipe' && (q.type === 'straight' || q.type === 'elbow') && !special.has(q.index);
-      if (plain || q.kind === 'shaft' || q.kind === 'shaft-exit') runs[runs.length - 1].push(q); else runs.push([]);
-    }
-    const cand = [];
-    for (const run of runs) for (let i = 0; i < run.length; i++) for (let j = i + minGap - 1; j < run.length; j++)
-      if (run[i].kind === 'pipe' && run[j].kind === 'pipe') cand.push([run, i, j]);
-    if (!cand.length) return null;
-    const [run, i, j] = pick(cand), pos = q => ({ x: q.x, y: q.y, z: q.z });
-    for (let k = i; k <= j; k++) map.delete(run[k].index);
-    add({ ...pos(run[i]), dir: run[i].entry }, { ...pos(run[j]), dir: run[j].exit });
-  }
-  const busy = () => new Set([...L.walls, ...L.sources, ...L.targets, ...(L.valves || []), ...(L.checkpoints || []), ...L.tubes.flatMap(t => [t.a, t.b])].map(idx).concat([...map.keys()]));
-  const free = () => { const b = busy(), out = []; for (let z = 0; z < L.layers; z++) for (let y = 0; y < L.rows; y++) for (let x = 0; x < L.cols; x++) if (!b.has(idx({ x, y, z }))) out.push({ x, y, z }); return out; };
-  const openDirs = o => [0, 1, 2, 3].filter(d => { const x = o.x + [0, 1, 0, -1][d], y = o.y + [-1, 0, 1, 0][d]; return x >= 0 && y >= 0 && x < L.cols && y < L.rows; });
-  for (let n = 0; n < (spec.decoys || 0); n++) {
-    const f = free(), a = f.length && pick(f), far = a ? f.filter(o => Math.abs(o.x - a.x) + Math.abs(o.y - a.y) + Math.abs(o.z - a.z) >= 3) : [];
-    if (!far.length) return null; const b = pick(far); add({ ...a, dir: pick(openDirs(a)) }, { ...b, dir: pick(openDirs(b)) });
-  }
-  L.inventory = count(map); if (!E.simulateLayers(L, map).ok) return null;
-  const order = free().map(f => [R(), f]).sort((a, b) => a[0] - b[0]).map(a => a[1]);
-  let q = solve(L, 2); while (q.count > 1 && order.length) { L.walls.push(order.pop()); q = solve(L, 2); }
-  if (q.count !== 1) return null;
-  for (let i = L.walls.length - 1; i >= 0; i--) { const w = L.walls.splice(i, 1)[0]; if (solve(L, 2).count !== 1) L.walls.splice(i, 0, w); }
-  // spec.minWalls: Mindestzahl an Hindernissen (Logbuch-Einträge brauchen eine Wand)
-  if (spec.minWalls) { const f = free(); while (L.walls.length < spec.minWalls && f.length) L.walls.push(f.splice(Math.floor(R() * f.length), 1)[0]); }
-  const full = solve(L, 5); return { level: L, solution: full.sols[0], count: full.count, nodes: full.nodes };
-}
 
 const tubesOf = (L, ids, net) => new Map(E.simulateLayers({ ...sub(L, ids), inventory: { straight: 99, elbow: 99, splitter: 99, cross: 99, shaft: 99 } }, net).routes.flatMap(rt => rt.path.filter(q => q.kind === 'tube').map(q => [q.tube, rt.id])));
 function handsOver(L, idsA, netA, idsB, netB) { const a = tubesOf(L, idsA, netA), b = tubesOf(L, idsB, netB); return [...a].some(([t, id]) => b.has(t) && b.get(t) !== id); }
@@ -194,9 +107,10 @@ function reroutesRaw(LF, ids, net, later) {
   const own = routes.map(r => new Map(r.path.filter(q => net.has(q.index)).map(q => [q.index, net.get(q.index)]))), on = routes.map(r => new Set(r.path.map(q => q.index)));
   Lk.sources.forEach((s, i) => {
     const rest = new Map(own.flatMap((m, j) => j === i ? [] : [...m])), foreign = (LF.trafos || []).filter(t => on.some((o, j) => j !== i && o.has(idx(t))));
+    const gone = new Set(routes.flatMap((o, j) => j === i ? [] : o.path.filter(q => q.kind === 'tube').map(q => q.tube))), tubes = (LF.tubes || []).filter(t => !gone.has(t.id)), dead = (LF.tubes || []).filter(t => gone.has(t.id)).flatMap(t => [t.a, t.b]); // V2.72.0: Rohrposten der übrigen Leitungen bleiben belegt
     const mineT = Lk.targets.filter(t => on[i].has(idx(t))), mark = l => (l || []).filter(o => on[i].has(idx(o))), c = count(own[i]);
-    const L = { ...LF, sources: [s], targets: mineT, trafos: (LF.trafos || []).filter(t => !foreign.includes(t)), valves: mark(LF.valves), checkpoints: mark(LF.checkpoints),
-      walls: [...LF.walls, ...foreign, ...[...rest.keys(), ...later].map(pos), ...(LF.valves || []).filter(v => !on[i].has(idx(v))), ...Lk.sources.filter(o => o !== s), ...Lk.targets.filter(t => !mineT.includes(t))],
+    const L = { ...LF, ...(LF.tubes ? { tubes } : {}), sources: [s], targets: mineT, trafos: (LF.trafos || []).filter(t => !foreign.includes(t)), valves: mark(LF.valves), checkpoints: mark(LF.checkpoints),
+      walls: [...LF.walls, ...foreign, ...dead, ...[...rest.keys(), ...later].map(pos), ...(LF.valves || []).filter(v => !on[i].has(idx(v))), ...Lk.sources.filter(o => o !== s), ...Lk.targets.filter(t => !mineT.includes(t))],
       inventory: { ...c, straight: c.straight + 3, elbow: c.elbow + 4, shaft: c.shaft + 1 } };
     for (const q of solve(L, 600, 2e6).sols) if (q) out.push(new Map([...rest, ...toPlacements(L, q, E.portsFor)]));
   });

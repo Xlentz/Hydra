@@ -84,12 +84,12 @@ function generate(spec) {
     const free = []; for (let z = 0; z < layers; z++) for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) if (!used.has(K(x, y, z))) free.push({ x, y, z });
     // Hindernisse ergänzen, bis genau eine Lösung
     const order = free.map(f => [R(), f]).sort((a, b) => a[0] - b[0]).map(a => a[1]);
-    let r = solve(level, 2), budget = spec.maxNodes || 4e6;
-    if (r.aborted) continue;
-    while (r.count > 1 && order.length) { level.walls.push(order.pop()); r = solve(level, 2); }
-    if (r.count !== 1) continue;
+    const lim = spec.genLimit || Infinity; // V2.72.0: Obergrenze an Suchschritten je Suche; gehört zur Spec, damit das Brett wiederholbar bleibt
+    let r = solve(level, 2, lim);
+    while (r.count > 1 && !r.cut && order.length) { level.walls.push(order.pop()); r = solve(level, 2, lim); }
+    if (r.cut || r.count !== 1) continue;
     // überflüssige Hindernisse entfernen (Brett offen halten)
-    for (let i = level.walls.length - 1; i >= 0; i--) { const w = level.walls.splice(i, 1)[0]; if (solve(level, 2).count !== 1) level.walls.splice(i, 0, w); }
+    for (let i = level.walls.length - 1; i >= 0; i--) { const w = level.walls.splice(i, 1)[0], t = solve(level, 2, lim); if (t.cut || t.count !== 1) level.walls.splice(i, 0, w); }
     const full = solve(level, 50);
     return { level, solution: full.sols[0], count: full.count, nodes: full.nodes, attempt };
   }

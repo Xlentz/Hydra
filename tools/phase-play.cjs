@@ -113,12 +113,12 @@ const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : `[data-phase="$
     if (STORY) { await pg.click('#storyBack'); await pg.waitForTimeout(300); if (await pg.$('#celBack')) { celebrated = await pg.$eval('#modalTitle', e => e.textContent).catch(() => '?'); if (shots) { await pg.waitForTimeout(2300); await pg.screenshot({ path: path.join(shots, 'feier.png') }); } await pg.click('#celBack'); if (shots) { await pg.waitForTimeout(400); await pg.screenshot({ path: path.join(shots, 'uebersicht.png'), fullPage: true }); } } await pg.waitForSelector(LIST); }
     else { await pg.click('#phaseBack'); await pg.waitForSelector('[data-phase]'); }
   }
-  const done = STORY ? await pg.evaluate(ids => { const s = JSON.parse(localStorage.getItem('hydra-logic-v2-save')).story; return ids.filter(i => s.done[i] === 2).length + (s.phases ? 100 : 0); }, proto.missions.map(m => m.id))
+  const done = STORY ? await pg.evaluate(ids => { const s = JSON.parse(localStorage.getItem('hydra-logic-v2-save')).story; return ids.filter(([i, soll]) => s.done[i] === soll).length + (s.phases ? 100 : 0); }, proto.missions.map(m => [m.id, m.fault || m.phases ? 2 : 1])) // V2.72.0: ein Neubau hat kein Eingriffsziel, er ist mit 1 fertig
     : await pg.$$eval('[data-phase] .level-status.complete', e => e.length);
   const same = STORY ? true : saveBefore === await pg.evaluate(() => localStorage.getItem('hydra-logic-v2-save'));
   if (celebrated) console.log('Abschluss-Feier:', celebrated);
   if (!same || errs.length || done !== proto.missions.length) fails++;
-  console.log(`Übersicht: ${done}/${proto.missions.length} erledigt${STORY ? ' (Story: Ziel erreicht, keine offene Phase)' : ''}; Spielstand unverändert: ${same}; Konsolenfehler: ${errs.length ? errs.join(' | ') : 'keine'}`);
+  console.log(`Übersicht: ${done}/${proto.missions.length} erledigt${STORY ? ' (Story: Ziel erreicht bzw. Neubau gelöst, keine offene Phase)' : ''}; Spielstand unverändert: ${same}; Konsolenfehler: ${errs.length ? errs.join(' | ') : 'keine'}`);
   await br.close();
   console.log(fails ? `FEHLER: ${fails}` : 'ALLE PHASEN-ÜBUNGEN GELÖST'); process.exit(fails ? 1 : 0);
 })();

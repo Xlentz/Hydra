@@ -9,6 +9,7 @@ const fs = require('fs'), path = require('path');
 global.window = global; require('../src/engine.js'); const E = window.HydraEngine;
 const { generate } = require('./layergen.cjs'); const { toPlacements } = require('./layersolve.cjs');
 const { makeFault } = require('./faultgen.cjs');
+const { graft } = require('./graft.cjs');
 const { makePhases } = require('./phasegen.cjs'); // V2.56.0: Nachwachsen (Akt IV, spec.grow)
 const { gen: tubeGen } = require('./tubegen.cjs'); // V2.47.0: Missionen mit Rohrpost (spec.tubes > 0)
 const { gen: trafoGen } = require('./trafogen.cjs'); // V2.68.0: Missionen mit Umspanner (Akt V, spec.raw)
@@ -84,6 +85,12 @@ function build(n) {
       const show = hit.length && hit.every(isRaw) ? hit : [hit[0] || res.routes[0]]; // V2.70.0: ändern sich zwei Werksleitungen, beschreibt der Hinweis beide
       usedZ = res.routes;
       h3 = show.map(x => (isRaw(x) ? rawName(lv, x) : COLW[x.id]) + ' nach der Reparatur: ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
+    } else if (m.spec && (m.spec.trafo || m.spec.posts)) { // V2.72.0: Neubau mit Umspanner und/oder Rohrpost auf einem Leitungsbrett (Kapitel 29), tools/graft.cjs
+      const r = graft(m.spec); if (!r) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein Level`);
+      lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor)), isRaw = x => lv.sources[res.routes.indexOf(x)].raw;
+      if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt die Solver-Lösung ab`);
+      usedZ = res.routes; const raws = res.routes.filter(isRaw); // ohne Werksstrom beschreibt der Hinweis die Leitung durch die Rohrpost
+      h3 = (raws.length ? raws : [res.routes.find(x => x.path.some(q => q.kind === 'tube')) || res.routes[0]]).map(x => (isRaw(x) ? rawName(lv, x) : COLW[x.id]) + ': ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
     } else if (m.spec && m.spec.tubes) { // V2.47.0: Rohrpost (Akt III), Generator tools/tubegen.cjs
       const r = tubeGen(m.spec, m.spec.seed); if (!r) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein Rohrpost-Level`);
       lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));

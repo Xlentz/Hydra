@@ -1,7 +1,7 @@
 # Akt V „Die Talsperre“ – Kapitelplan (freigegeben am 23.12.2026)
 
 Status: **freigegeben am 23.12.2026, alle vier Punkte wie vorgeschlagen.** Prototyp „Umspanner“ seit V2.67.0 (`index.html?umspanner`),
-auf dem iPhone abgenommen am 23.12.2026. Kapitel 25 seit V2.68.0, Kapitel 26 seit V2.69.0, Kapitel 27 seit V2.70.0, Kapitel 28 seit V2.71.0, Kapitel 29–30 folgen. Grundlage: `docs/STORY-GESAMTBILD.md` (Akt V, Kopf 4), Abschlusstext von Akt IV,
+auf dem iPhone abgenommen am 23.12.2026. Kapitel 25 seit V2.68.0, Kapitel 26 seit V2.69.0, Kapitel 27 seit V2.70.0, Kapitel 28 seit V2.71.0, Kapitel 29 seit V2.72.0, Kapitel 30 folgt. Grundlage: `docs/STORY-GESAMTBILD.md` (Akt V, Kopf 4), Abschlusstext von Akt IV,
 offene Fäden aus `docs/AUDIT-V2.62.md`.
 
 ## Rahmen
@@ -109,3 +109,11 @@ mit 403.000 Suchknoten doppelt so hoch wie das von Kapitel 27. Offene Fäden fü
 hoch wie vor dem Hochwasser. Vell nennt den Probelauf jetzt „Betrieb“. Am Ende bricht eine Quelle auf, ohne dass jemand etwas angeschlossen hat, so
 wie es Lorentz’ Blatt drei beschreibt. Im alten Fett des Turbinenlagers steckte Sand vom Seegrund, obwohl das Lager oben in der Halle sitzt. Der Logbuch-Eintrag
 nur für „HL-7 isoliert“ steht für Akt V noch aus.
+
+Stand V2.72.0: Kapitel 29 „Zwei Meinungen“ (8 Missionen + Werkstatt „Handrad“, Logbuch L28 „Zwei Briefe“ von Dr. Lorentz) umgesetzt. Aufträge
+abwechselnd: Mira TE1, TE3, TE5, TE7 mit Werksstrom, Brandt TE2, TE4, TE6 nur mit Stadtnetz, im Finale beides nacheinander. Jedes Brett hat Rohrpost;
+fünf davon verbinden sie erstmals mit Umspannern (`tools/graft.cjs`). Vier Neubauten, zwei Störfälle (Ziele je 4), zwei Missionen in Phasen (9 und 5; 8).
+Offene Fäden für Kapitel 30: In der Mitte des Sees steht das Wasser höher als am Rand (Kopf 4). Brandts Nacht ohne Werksstrom ließ den Pegel
+stehen (sein bestes Argument), danach riss die Stadtleitung und die Krankenstation im Tal wartete (Miras bestes Argument). Vell hat beide
+Stellungnahmen genehmigt. Das Handrad dreht nur in Richtung „zu“ (für den Hauptschieber aufheben). Der Logbuch-Eintrag nur für „HL-7 isoliert“
+(L29) kommt in Kapitel 30.

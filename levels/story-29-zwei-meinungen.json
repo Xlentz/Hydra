@@ -1,0 +1,1476 @@
+{
+ "chapter": 29,
+ "act": 5,
+ "title": "Zwei Meinungen",
+ "intro": "Mira will den Werksstrom nutzen, solange er da ist. Brandt will zeigen, dass es ohne ihn geht. Du bekommst Aufträge von beiden, und beide haben gute Gründe.",
+ "recap": "Bisher: Der Probelauf ist vorbei, Vell nennt es jetzt Betrieb. Turm 10 leuchtet, das Tal auch, und unten brechen Werksquellen auf, ohne dass jemand etwas angeschlossen hat.",
+ "missions": [
+  {
+   "id": "TE1",
+   "title": "Licht im Tal",
+   "floors": [
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Die Quellen brechen jetzt auf, ob wir wollen oder nicht. Dann sollen sie wenigstens jemandem nützen. Lorentz hat hier Rohrpost verlegt: Schick den Werksstrom hindurch und mach Cyan daraus, für das Tal."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Schön hell da unten. Und jedes Fenster zieht am See. Morgen bin ich dran, Mira. Dieselbe Halle, ohne einen Tropfen davon."
+   },
+   "description": "Bring den Werksstrom durch die Rohrpost zum Umspanner.",
+   "hints": [
+    "Die Werksquelle zeigt genau in die Rohrpost. Am linken Rand kommt der Strom ein Stück weiter oben wieder heraus. Der Umspanner für Cyan steht am oberen Rand und nimmt den Strom von Osten.",
+    "Hinter der Rohrpost läuft der Werksstrom nach Osten und steigt dann bis zum oberen Rand. Orange fällt eine Spalte neben dem rechten Rand ganz hinunter, läuft unten nach Westen, steigt ein Feld und erreicht die Senke von Westen.",
+    "Werksstrom: ein Feld nach Westen, in die Rohrpost, zwei Felder nach Osten, drei Felder nach Norden, ein Feld nach Westen, in den Umspanner, als Cyan weiter, ein Feld nach Westen in die Senke."
+   ],
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "x": 1,
+     "y": 5,
+     "z": 0,
+     "out": 3,
+     "color": "#c8ff3d",
+     "raw": true
+    },
+    {
+     "id": "C",
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "C",
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "entry": 3,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [
+    {
+     "x": 5,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 7,
+    "elbow": 7,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 0,
+      "y": 5,
+      "z": 0,
+      "dir": 1
+     },
+     "b": {
+      "x": 0,
+      "y": 3,
+      "z": 0,
+      "dir": 1
+     }
+    }
+   ],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "in": 1,
+     "out": 3
+    }
+   ]
+  },
+  {
+   "id": "TE2",
+   "title": "Ohne einen Tropfen",
+   "floors": [
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Jetzt ich. Cyan und Violett kommen aus dem Stadtnetz, jede Farbe zu zwei Abnehmern. Zwei Rohrposten liegen da, gebraucht wird nur eine. Es dauert länger, aber es geht."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Es geht, ja. Aber sieh auf den Zähler, Brandt: Die Stadt zahlt für jeden Meter. Drüben im Tal warten noch zweihundert Häuser."
+   },
+   "description": "Versorge beide Farben, jede zweimal, ganz ohne Werksstrom.",
+   "hints": [
+    "Cyan teilt sich gleich am oberen Rand, direkt vor der Rohrpost. Ein Ast geht hinein und kommt am linken Rand heraus, der andere fällt durch das Ventil.",
+    "Hinter dem Ventil geht Cyan in einer Stufe nach Westen zur zweiten Senke. Violett biegt am unteren Rand nach Norden ab und teilt sich dort: Ein Ast steigt über eine Stufe nach Osten zur Senke, der andere geht nach Westen, kehrt an den unteren Rand zurück und läuft dort bis zur Senke.",
+    "Cyan: zwei Felder nach Westen in den Splitter. Ein Ast: ein Feld nach Westen, in die erste Rohrpost, zwei Felder nach Süden in die Senke; der andere: drei Felder nach Süden, ein Feld nach Westen, ein Feld nach Süden, ein Feld nach Westen in die Senke."
+   ],
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "out": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 5,
+     "y": 5,
+     "z": 0,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "A",
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "entry": 2,
+     "color": "#b28aff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 5,
+     "z": 0,
+     "entry": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 4,
+     "y": 4,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 8,
+    "splitter": 2,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "dir": 2,
+     "color": "#19e5ff"
+    }
+   ],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "dir": 1
+     },
+     "b": {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "dir": 2
+     }
+    },
+    {
+     "id": "R2",
+     "a": {
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "dir": 2
+     },
+     "b": {
+      "x": 5,
+      "y": 4,
+      "z": 0,
+      "dir": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "TE3",
+   "title": "Zweihundert Häuser",
+   "floors": [
+    "Umspannhalle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Zweihundert Häuser, und eine einzige Werksquelle reicht für alle. Teil sie auf: ein Ast in den Umspanner für Cyan, einer in den für Violett. Orange bleibt am Stadtnetz, Brandt zuliebe."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Zuliebe, soso. Hinter dem Umspanner steckte übrigens ein Handrad in der Wand, völlig festgerostet. So ein Rad baut man ein, um etwas zuzudrehen. Das nehm ich mit."
+   },
+   "description": "Eine Werksquelle für zwei Umspanner. Orange geht zweimal.",
+   "hints": [
+    "Zwei Rohrposten, gebraucht wird nur die erste: Die Werksquelle zeigt genau hinein. In der Ecke unten rechts kommt der Strom wieder heraus und teilt sich gleich darüber.",
+    "Ein Ast steigt am rechten Rand in den Umspanner für Cyan, der andere geht nach Westen in den für Violett. Orange biegt oben nach Westen ab und teilt sich: Ein Ast geht zum linken Rand und dort hinunter, der andere unten um die zweite Senke herum und kommt von Osten hinein.",
+    "Werksstrom: ein Feld nach Osten, in die erste Rohrpost, ein Feld nach Norden in den Splitter. Ein Ast: zwei Felder nach Norden, in den Umspanner, als Cyan weiter, ein Feld nach Norden in die Senke; der andere: zwei Felder nach Westen, in den Umspanner, als Violett weiter, zwei Felder nach Westen in die Senke."
+   ],
+   "reward": "handwheel",
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "x": 2,
+     "y": 5,
+     "z": 0,
+     "out": 1,
+     "color": "#c8ff3d",
+     "raw": true
+    },
+    {
+     "id": "C",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "out": 1,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 5,
+     "y": 1,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "entry": 1,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "entry": 0,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "C",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "entry": 1,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 9,
+    "elbow": 6,
+    "splitter": 2,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 3,
+      "y": 5,
+      "z": 0,
+      "dir": 3
+     },
+     "b": {
+      "x": 5,
+      "y": 5,
+      "z": 0,
+      "dir": 0
+     }
+    },
+    {
+     "id": "R2",
+     "a": {
+      "x": 4,
+      "y": 5,
+      "z": 0,
+      "dir": 3
+     },
+     "b": {
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "dir": 3
+     }
+    }
+   ],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 5,
+     "y": 2,
+     "z": 0,
+     "in": 2,
+     "out": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "in": 1,
+     "out": 3
+    }
+   ]
+  },
+  {
+   "id": "R25",
+   "title": "Handrad",
+   "floors": [
+    "Werkbank"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Handrad. Unter dem Rost ist ein Pfeil, daneben steht: zu. Einen zweiten Pfeil gibt es nicht. Zum Prüfen hab ich zwei Ventile und ein Stück Rohrpost aufgebaut."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Dreht sich leicht, aber nur in eine Richtung. Wer das gebaut hat, wollte nie wieder aufmachen."
+   },
+   "description": "Werkstatt: Führ beide Farben durch ihre Ventile.",
+   "hints": [
+    "Cyan fällt am linken Rand durch das Ventil in die Rohrpost. Gleich neben der eigenen Leitung kommt es wieder heraus und steigt zur Senke.",
+    "Violett weicht nach Osten aus und fällt am rechten Rand durch das Ventil. Unten biegt es nach Westen ab und steigt über eine Stufe bis zur Senke.",
+    "Cyan: drei Felder nach Süden, in die Rohrpost, zwei Felder nach Norden in die Senke."
+   ],
+   "kind": "repair",
+   "part": "handwheel",
+   "cols": 5,
+   "rows": 4,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 3,
+    "elbow": 6,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "dir": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "dir": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 0,
+      "y": 3,
+      "z": 0,
+      "dir": 0
+     },
+     "b": {
+      "x": 1,
+      "y": 2,
+      "z": 0,
+      "dir": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "TE4",
+   "title": "Ausgewichen",
+   "floors": [
+    "Grundablass",
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Neben meiner Stadtquelle ist heute Nacht der Beton aufgeplatzt. Ich hab Cyan ein Stück versetzt, bevor dort etwas hochkommt. Die Leitung passt nicht mehr. Aber oben liegt eine Rohrpost, die bisher keiner gebraucht hat."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Sauber gelöst. Aber du läufst vor den Quellen weg, Brandt. Wie viele trockene Plätze hast du noch?"
+   },
+   "description": "Die Quelle von Cyan ist umgezogen. Reparier das Netz.",
+   "hints": [
+    "Der erste Schacht von Cyan steht jetzt an der falschen Stelle. Hinter dem zweiten Schacht bleibt alles, wie es ist, und Violett auch.",
+    "Versetz den ersten Schacht direkt südlich der umgezogenen Quelle. In der Turbinenhalle geht Cyan von dort nach Norden in die Rohrpost und kommt am oberen Rand wieder heraus. Wo das obere Ende des alten Schachts war, reicht jetzt eine Gerade nach Osten.",
+    "Cyan nach der Reparatur: ein Feld nach Süden, durch den Schacht eine Etage hinauf, ein Feld nach Norden, in die Rohrpost, zwei Felder nach Osten, durch den Schacht eine Etage hinab, zwei Felder nach Süden, ein Feld nach Westen, ein Feld nach Süden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "out": 2,
+     "color": "#19e5ff",
+     "isMoved": true,
+     "from": {
+      "x": 1,
+      "y": 0,
+      "z": 0
+     }
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "out": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 5,
+    "shaft": 4
+   },
+   "prebuilt": [
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 4,
+      "y": 2,
+      "z": 1
+     }
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 2,
+      "y": 0,
+      "z": 0
+     }
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 3,
+      "y": 0,
+      "z": 0
+     }
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 2,
+      "y": 1,
+      "z": 0
+     }
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 2,
+      "y": 0,
+      "z": 1
+     }
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 4,
+      "y": 2,
+      "z": 0
+     }
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 3,
+      "y": 0,
+      "z": 1
+     }
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 2,
+      "y": 1,
+      "z": 1
+     }
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    }
+   ],
+   "fault": {
+    "type": "verlegt",
+    "minChanges": 4
+   },
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 0,
+      "y": 1,
+      "z": 1,
+      "dir": 2
+     },
+     "b": {
+      "x": 1,
+      "y": 0,
+      "z": 1,
+      "dir": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "TE5",
+   "title": "Ungefragt",
+   "floors": [
+    "Kabelkeller",
+    "Umspannhalle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Ich will es genau wissen. Versorge Orange aus dem Stadtnetz, sonst nichts. Dann warten wir, ob wieder etwas aufbricht. Im Kabelkeller steckt übrigens etwas in der Wand."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Licht, Wärme und eine Krankenstation. Jetzt sag mir, Brandt: Wem davon soll ich den Strom wieder abstellen?"
+   },
+   "description": "Versorge Orange. Danach kommen Cyan und Violett dazu.",
+   "hints": [
+    "Orange steigt hinter der Rohrpost am rechten Rand und läuft dann in Stufen nach Westen. Bricht die Werksquelle auf, leg Orange nach dem Bogen gerade nach Westen. Dann ist der obere Rand frei.",
+    "Der Werksstrom geht gleich neben der Quelle durch einen Schacht hinauf, macht oben einen Schlenker nach Süden und kommt von Osten in den Umspanner für Cyan. Für Violett streichst du den Schlenker: Am oberen Rand teilt ein Splitter, der neue Ast fällt in den zweiten Umspanner, und Violett biegt darunter nach Westen zur Senke ab.",
+    "Werksstrom am Ende: ein Feld nach Westen, durch den Schacht eine Etage hinauf, ein Feld nach Westen in den Splitter. Ein Ast: zwei Felder nach Westen, in den Umspanner, als Cyan weiter, zwei Felder nach Süden in die Senke; der andere: zwei Felder nach Süden, in den Umspanner, als Violett weiter, ein Feld nach Süden, ein Feld nach Westen, ein Feld nach Süden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Versorge Orange aus dem Stadtnetz und schließ danach nichts an. Ich zähle mit. Bricht trotzdem eine Quelle auf, dann hat sie sich selbst entschieden. Im Kabelkeller steckt außerdem etwas in der Wand."
+     }
+    }
+   },
+   "logbook": {
+    "id": "L28",
+    "title": "Zwei Briefe",
+    "from": "Dr. Lorentz",
+    "text": "Zwei Briefe liegen auf meinem Tisch. Im ersten steht: aufmachen, die Stadt friert. Im zweiten: zumauern, bevor es ganz wach ist. Beide haben recht. Beide habe ich geschrieben.",
+    "x": 2,
+    "y": 2,
+    "z": 0
+   },
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "C",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "out": 1,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "W",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "out": 3,
+     "color": "#c8ff3d",
+     "raw": true,
+     "phase": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "C",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "A",
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 4,
+     "z": 1,
+     "entry": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 7,
+    "splitter": 1,
+    "shaft": 1
+   },
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 1,
+      "y": 3,
+      "z": 0,
+      "dir": 3
+     },
+     "b": {
+      "x": 3,
+      "y": 3,
+      "z": 0,
+      "dir": 1
+     }
+    }
+   ],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "in": 1,
+     "out": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 2,
+     "z": 1,
+     "in": 0,
+     "out": 2
+    }
+   ],
+   "phases": [
+    {
+     "ids": [
+      "C"
+     ],
+     "inventory": {
+      "straight": 1,
+      "elbow": 7
+     }
+    },
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 5,
+      "elbow": 7,
+      "shaft": 1
+     },
+     "minChanges": 9,
+     "rebuild": 4,
+     "text": "Keine Minute hat es gedauert. Eine Werksquelle, direkt neben der Leitung für Orange, und niemand hat sie gerufen. Also nutzen wir sie: Cyan für das Tal."
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 6,
+      "elbow": 7,
+      "splitter": 1,
+      "shaft": 1
+     },
+     "minChanges": 5,
+     "rebuild": 4,
+     "text": "Die Krankenstation im Tal fragt nach Violett. Die Werksquelle reicht für beides, sagt der Zähler. Teil sie auf."
+    }
+   ]
+  },
+  {
+   "id": "TE6",
+   "title": "Brandts Antwort",
+   "floors": [
+    "Schaltwarte"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Das mit der Krankenstation ging mir nach. Also pass auf: Cyan und Orange, jede Farbe zweimal, alles aus dem Stadtnetz. Eng wird es nur an einer Stelle, da kreuzen sie sich."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Vier Abnehmer, kein Tropfen von unten. Und jetzt der Pegel: Er steht. Zum ersten Mal seit Tagen steigt der See nicht."
+   },
+   "description": "Zwei Farben, vier Senken, zwei Rohrposten, eine Kreuzung.",
+   "hints": [
+    "Beide Farben teilen sich, und von jeder geht ein Ast in eine Rohrpost. Die Kreuzung sitzt in der Spalte unter der Rohrpost für Cyan.",
+    "Cyan biegt unten nach Norden ab, läuft gerade durch die Kreuzung und teilt sich vor der Rohrpost: geradeaus hinein, nach Westen zum linken Rand und dort hinauf. Orange teilt sich weiter rechts: Ein Ast steigt in die andere Rohrpost, der andere geht eine Stufe nach unten, quert Cyan nach Westen und biegt vor der Senke noch einmal nach unten ab.",
+    "Cyan: zwei Felder nach Westen, zwei Felder nach Norden in den Splitter. Ein Ast: ein Feld nach Norden, in die erste Rohrpost, ein Feld nach Westen in die Senke; der andere: zwei Felder nach Westen, zwei Felder nach Norden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Ich habe Brandts Plan nachgerechnet. Cyan und Orange aus dem Stadtnetz, jede Farbe zweimal, eine Kreuzung. Es geht auf, ohne Reserve. Ich empfehle nichts. Ich zeige nur, dass es geht."
+     }
+    }
+   },
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 5,
+     "z": 0,
+     "out": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "C",
+     "x": 5,
+     "y": 4,
+     "z": 0,
+     "out": 3,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "A",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "C",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "entry": 0,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": 5,
+     "z": 0,
+     "entry": 1,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 4,
+    "elbow": 7,
+    "splitter": 2,
+    "cross": 1,
+    "shaft": 0
+   },
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 2,
+      "y": 2,
+      "z": 0,
+      "dir": 2
+     },
+     "b": {
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "dir": 3
+     }
+    },
+    {
+     "id": "R2",
+     "a": {
+      "x": 4,
+      "y": 1,
+      "z": 0,
+      "dir": 2
+     },
+     "b": {
+      "x": 3,
+      "y": 0,
+      "z": 0,
+      "dir": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "TE7",
+   "title": "Miras Antwort",
+   "floors": [
+    "Umspannhalle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Eine Nacht hat es gehalten. Jetzt ist die Stadtleitung gerissen, bei Orange, und die Krankenstation wartet auf Cyan. Flick den Riss und häng Cyan ans Werk."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Alles läuft. Das Stadtnetz ist alt und gibt nach, das Werk nicht. Ich weiß, das sollte mich beruhigen. Tut es nicht."
+   },
+   "description": "Riss bei Orange, neuer Abnehmer für Cyan. Behebe beides.",
+   "hints": [
+    "Zwei Baustellen: Der Riss trennt Orange kurz hinter dem Splitter, und Cyan fehlt am oberen Rand. Violett bleibt, wie es ist.",
+    "Leg Orange hinter dem Splitter gerade nach Norden, statt nach Westen durch die gerissene Wand. Erst zwei Felder weiter oben geht es nach Osten. Am rechten Rand wird aus dem Bogen ein Splitter: Ein Ast läuft wie bisher zu Violett, der neue steigt in die Ecke und kommt von Osten in den Umspanner für Cyan.",
+    "Werksstrom nach der Reparatur: ein Feld nach Norden, in die Rohrpost, ein Feld nach Norden in den Splitter. Ein Ast: ein Feld nach Norden, ein Feld nach Westen, in den Umspanner, als Cyan weiter, ein Feld nach Westen in die Senke; der andere: drei Felder nach Westen, in den Umspanner, als Violett weiter, ein Feld nach Westen in die Senke."
+   ],
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "x": 5,
+     "y": 5,
+     "z": 0,
+     "out": 0,
+     "color": "#c8ff3d",
+     "raw": true
+    },
+    {
+     "id": "C",
+     "x": 3,
+     "y": 5,
+     "z": 0,
+     "out": 3,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff",
+     "isNew": true
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "entry": 1,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "crack": true
+    }
+   ],
+   "inventory": {
+    "straight": 8,
+    "elbow": 6,
+    "splitter": 2
+   },
+   "prebuilt": [
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "type": "splitter",
+     "rotation": 3
+    },
+    {
+     "x": 2,
+     "y": 5,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    }
+   ],
+   "fault": {
+    "type": "doppelt",
+    "minChanges": 4
+   },
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 5,
+      "y": 4,
+      "z": 0,
+      "dir": 2
+     },
+     "b": {
+      "x": 5,
+      "y": 2,
+      "z": 0,
+      "dir": 0
+     }
+    }
+   ],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "in": 1,
+     "out": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "in": 1,
+     "out": 3
+    }
+   ]
+  },
+  {
+   "id": "TE8",
+   "title": "Zwei Meinungen",
+   "floors": [
+    "Turbinenhalle",
+    "Schaltwarte"
+   ],
+   "before": {
+    "from": "Direktor Vell",
+    "text": "Zwei Stellungnahmen auf meinem Tisch, Okafor und Brandt, das genaue Gegenteil voneinander. Ich habe beide genehmigt. Zuerst Brandts Teil: Orange, aus dem Stadtnetz."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Beide Leitungen in einer Halle, und keiner von uns hat recht bekommen. Mira, sieh dir den See an. Kein Wind, alles glatt. Nur in der Mitte steht das Wasser höher als am Rand."
+   },
+   "description": "Zuerst Orange aus dem Stadtnetz, danach der Werksstrom.",
+   "hints": [
+    "Orange kommt oben in der Schaltwarte aus der Rohrpost und teilt sich sofort. Ein Ast geht gerade nach Westen, der andere macht auf dem Weg nach Süden einen Schlenker nach Westen. Diesen Platz braucht später der Werksstrom.",
+    "Leg den zweiten Ast gerade nach Süden. Auf das frei gewordene Feld kommt ein Schacht: Der Werksstrom steigt dort hinauf, geht nach Westen und teilt sich. Ein Ast fällt in den Umspanner für Violett, der andere geht zum linken Rand und durch den zweiten Schacht hinab in den Umspanner für Cyan.",
+    "Werksstrom am Ende: ein Feld nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Westen in den Splitter. Ein Ast: ein Feld nach Westen, durch den Schacht eine Etage hinab, ein Feld nach Süden, in den Umspanner, als Cyan weiter, ein Feld nach Süden in die Senke; der andere: zwei Felder nach Süden, in den Umspanner, als Violett weiter, ein Feld nach Süden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "C",
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "out": 0,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "W",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "out": 1,
+     "color": "#c8ff3d",
+     "raw": true,
+     "phase": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "C",
+     "x": 1,
+     "y": 0,
+     "z": 1,
+     "entry": 1,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "C",
+     "x": 3,
+     "y": 3,
+     "z": 1,
+     "entry": 0,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "A",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 4,
+     "z": 1,
+     "entry": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 4,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 4,
+    "splitter": 2,
+    "shaft": 2
+   },
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 4,
+      "y": 3,
+      "z": 0,
+      "dir": 2
+     },
+     "b": {
+      "x": 4,
+      "y": 0,
+      "z": 1,
+      "dir": 3
+     }
+    }
+   ],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "in": 0,
+     "out": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "in": 0,
+     "out": 2
+    }
+   ],
+   "phases": [
+    {
+     "ids": [
+      "C"
+     ],
+     "inventory": {
+      "straight": 1,
+      "elbow": 4,
+      "splitter": 1
+     }
+    },
+    {
+     "ids": [
+      "A",
+      "B"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 4,
+      "splitter": 2,
+      "shaft": 2
+     },
+     "minChanges": 8,
+     "rebuild": 4,
+     "text": "Jetzt Miras Teil. Eine Werksquelle, zwei Umspanner, Cyan unten und Violett oben. Brandts Leitung steht im Weg und muss Platz machen."
+    }
+   ]
+  }
+ ]
+}

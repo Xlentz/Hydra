@@ -22,6 +22,7 @@
 const { generate } = require('./layergen.cjs');
 const { gen: tubeGen } = require('./tubegen.cjs'); // V2.51.0: Störfälle mit Rohrpost (spec.tubes > 0, Kapitel 15)
 const { gen: trafoGen } = require('./trafogen.cjs'); // V2.70.0: Störfälle mit Umspanner (spec.raw, Kapitel 27)
+const { graft } = require('./graft.cjs'); // V2.72.0: Störfälle mit Umspanner und Rohrpost auf einem Brett (spec.trafo/spec.posts, Kapitel 29)
 const { solve, toPlacements } = require('./layersolve.cjs');
 global.window = global.window || global; require('../src/engine.js'); const E = window.HydraEngine;
 
@@ -45,7 +46,7 @@ function minChanges(start, s2, T) {
 function diff(a, b) { let n = 0; for (const k of new Set([...a.keys(), ...b.keys()])) if (sig(a.get(k)) !== sig(b.get(k))) n++; return n; }
 
 function makeFault(spec) {
-  const r = spec.raw || spec.tubes ? (g => g && { ...g, count: 1 })((spec.raw ? trafoGen : tubeGen)(spec, spec.seed)) : generate(spec); if (!r || r.count !== 1) return null;
+  const r = spec.trafo || spec.posts ? graft(spec) : spec.raw || spec.tubes ? (g => g && { ...g, count: 1 })((spec.raw ? trafoGen : tubeGen)(spec, spec.seed)) : generate(spec); if (!r || r.count !== 1) return null;
   const L2 = { ...r.level, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0, ...r.level.inventory } };
   const N = L2.cols * L2.rows, idx = o => (o.z * L2.rows + o.y) * L2.cols + o.x;
   const S2 = toPlacements(L2, r.solution, E.portsFor);
@@ -59,7 +60,7 @@ function makeFault(spec) {
     for (const w of L2.walls) variants.push({ w, L1: { ...L2, walls: L2.walls.filter(o => o !== w), inventory: Tbig } });
   } else if (spec.fault === 'abnehmer' || spec.fault === 'doppelt') {
     const ids = [...new Set(L2.targets.map(t => t.id))].filter(id => L2.targets.filter(t => t.id === id).length >= 2
-      || (spec.raw || []).some(g => g.length > 1 && g.includes(id))); // V2.70.0: neue Senke hinter dem zweiten Umspanner einer geteilten Werksquelle
+      || [...(spec.raw || []), ...Object.values(spec.trafo || {})].some(g => g.length > 1 && g.includes(id))); // V2.70.0: neue Senke hinter dem zweiten Umspanner einer geteilten Werksquelle
     const walls = spec.fault === 'doppelt' ? L2.walls : [null];
     for (const w of walls) for (const id of ids) for (const t of L2.targets.filter(o => o.id === id))
       variants.push({ t, ...(w ? { w } : {}), L1: { ...L2, walls: w ? L2.walls.filter(o => o !== w) : L2.walls, targets: L2.targets.filter(o => o !== t),
@@ -92,7 +93,7 @@ function makeFault(spec) {
   }
   let best = null;
   for (const v of variants) {
-    const s1 = solve(v.L1, 400);
+    const s1 = solve(v.L1, 400, spec.trafo || spec.posts ? spec.budget || Infinity : Infinity);
     for (const sol of s1.sols) {
       const N1 = toPlacements(v.L1, sol, E.portsFor);
       if (v.w) { const k = idx(v.w); const p = N1.get(k); if (!p || p.type === 'shaft') continue; }

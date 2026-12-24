@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.71.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.72.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -383,6 +383,14 @@ with sync_playwright() as p:
     pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200)
     k28=pg.evaluate("[document.querySelectorAll('.cell.trafo').length,document.querySelectorAll('.gs-chip').length,document.querySelector('.gs-kicker').textContent.includes('PHASE 1/2'),document.documentElement.scrollHeight<=innerHeight]")
     check('Kapitel 28: „Auftrag von oben“ Phase 1/2 mit zwei Umspannern und einem Ziel, kein Scrollen',k28==[2,1,True,True],k28)
+    # V2.72.0: Kapitel 29 – erstmals Umspanner und Rohrpost auf einem Brett; der Werksstrom behält hinter der Rohrpost seine Farbe
+    pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));HydraStory.forEach(c=>{if(c.chapter<29)c.missions.forEach(m=>s.story.done[m.id]=1)});localStorage.setItem('hydra-logic-v2-save',JSON.stringify(s))}")
+    pg.goto(URL+'?story');pg.wait_for_selector('.story-next');pg.click('[data-story="28:0"]');pg.wait_for_selector('#modalBackdrop.show')
+    pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200);pg.click('[data-piece="straight"]');pg.click('[data-cell="19"]');pg.wait_for_timeout(250)
+    f29=pg.evaluate(farben)
+    check('Kapitel 29: „Licht im Tal“ – ein Rohr hinter der Rohrpost zeigt Werksstrom',f29.get('19')=='#c8ff3d',f29)
+    k29=pg.evaluate("[document.querySelectorAll('.cell.trafo').length,document.documentElement.scrollHeight<=innerHeight]")
+    check('Kapitel 29: „Licht im Tal“ mit einem Umspanner, kein Scrollen',k29==[1,True],k29)
     pg.click('#exitGame');pg.evaluate("v=>v===null?localStorage.removeItem('hydra-logic-v2-save'):localStorage.setItem('hydra-logic-v2-save',v)",vor)
     # V2.55.0: Prototyp Nachwachsen (?phasen) – Übersicht, Erklärung, Phase 1 ohne Eingriffszähler, kein Spielstand
     pg.goto(URL+'?phasen');pg.wait_for_selector('[data-phase]')
