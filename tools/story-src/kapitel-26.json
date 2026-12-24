@@ -35,7 +35,7 @@
     "from": "Werkmeister Brandt",
     "text": "Zwei Kästen, zwei Farben. Und dahinter stehen noch Dutzende. Wofür baut man so viele, wenn man sie dann abschließt?"
    },
-   "description": "Führe jede Werksquelle in einen eigenen Umspanner und beide Farben weiter zu ihren Senken.",
+   "description": "Führe jede Werksquelle in einen eigenen Umspanner und weiter zur Senke.",
    "hints": [
     "Beide Werksquellen sehen gleich aus. Entscheidend ist der Eingang: Der Umspanner für Cyan nimmt Strom von Norden an, der für Violett von Osten.",
     "Die Quelle in der Ecke läuft am linken Rand gerade nach Süden in den Umspanner für Cyan. Die andere geht nach Westen los, macht an der oberen Kante einen Bogen nach Osten und kommt von Osten in den Umspanner für Violett. Beide Farben steigen von unten zu ihren Senken auf."
@@ -189,7 +189,7 @@
     "from": "Werkmeister Brandt",
     "text": "Zwei Farben, wie bestellt. Gefragt hat uns keiner, ob wir das wollen."
    },
-   "description": "Verbinde beide Werksquellen über ihre Umspanner mit den Senken. Der Weg führt durch beide Etagen.",
+   "description": "Verbinde beide Farben mit ihren Senken. Du brauchst beide Etagen.",
    "hints": [
     "Der Umspanner für Violett steht im Kabelkeller, der für Cyan oben in der Umspannhalle. Nur der Weg zu Cyan braucht Schächte: einen hinauf und einen hinab.",
     "Die Quelle am rechten Rand läuft gerade nach Norden in den Umspanner für Violett, und Violett folgt der oberen Kante nach Westen. Die andere Quelle steigt durch einen Schacht in die Umspannhalle und läuft dort am rechten Rand nach Norden in den Umspanner für Cyan. Cyan geht in der Mitte hinunter und fällt kurz vor der Senke in den Kabelkeller zurück."
@@ -225,7 +225,7 @@
     "from": "Mira Okafor",
     "text": "Unten im Tal ist gerade Licht angegangen. In Häusern, die seit Jahren keiner mehr anschließen wollte. Sag mir noch einmal, dass das falsch ist."
    },
-   "description": "Teile den Werksstrom auf zwei Umspanner auf. Orange kommt aus einer normalen Quelle.",
+   "description": "Teile den Werksstrom auf zwei Umspanner auf. Orange läuft für sich.",
    "hints": [
     "Orange kommt aus einer normalen Quelle und hat den kürzesten Weg. Der Splitter gehört direkt unter den Umspanner für Violett.",
     "Der Werksstrom läuft durch die Mitte weit nach Norden bis zum Splitter. Ein Ast geht geradeaus in den Umspanner für Violett, der andere weicht nach Westen aus und kommt von Osten in den für Cyan. Cyan läuft am linken Rand hinunter, weicht ihrer Senke nach Osten aus und erreicht sie von Süden."
@@ -271,7 +271,7 @@
     "from": "Werkmeister Brandt",
     "text": "Es hält. Und jetzt leg die Hand auf den Boden. Spürst du das? Das ist kein Umspanner."
    },
-   "description": "Alle drei Farben kommen aus Werksstrom: eine Quelle für einen Umspanner, die andere für zwei.",
+   "description": "Alle drei Farben kommen aus Werksstrom. Eine Quelle versorgt zwei davon.",
    "hints": [
     "Die nördlichere Werksquelle versorgt nur Cyan. Die andere wird geteilt und versorgt Violett und Orange.",
     "Die nördliche Quelle biegt sofort in den Umspanner für Cyan, und Cyan folgt der oberen Kante nach Westen. Die andere Quelle geht nach Westen los und trifft gleich auf den Splitter: Ein Ast geht nach Osten in den Umspanner für Orange, der andere läuft am unteren Rand weit nach Westen und kommt von Süden in den für Violett."
@@ -356,7 +356,7 @@
     "from": "Mira Okafor",
     "text": "Siebzehn. Der Zeiger steht auf der Marke. Und draußen steigt das Wasser im Stausee. Es hat seit Tagen nicht geregnet."
    },
-   "description": "Verbinde beide Farben über zwei Etagen. Einer der drei Umspanner wird nicht gebraucht.",
+   "description": "Verbinde beide Farben. Einer der Umspanner wird nicht gebraucht.",
    "hints": [
     "Violett hat zwei Umspanner. Der westliche liegt verlockend nah am Weg der ersten Quelle, wird aber nicht gebraucht. Der für Cyan steht oben in der Umspannhalle.",
     "Die Quelle in der Ecke läuft am linken Rand nach Süden, steigt in die Umspannhalle und geht dort nach Norden in den Umspanner für Cyan. Cyan macht einen Bogen, läuft quer durch die Halle zum rechten Rand und dann hinunter. Die andere Quelle geht unten nach Westen, steigt in Stufen bis zur oberen Kante und kommt von Westen in den Umspanner für Violett. Dahinter führt ein Schacht hinauf zur Senke."
