@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.72.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.73.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -391,7 +391,19 @@ with sync_playwright() as p:
     check('Kapitel 29: „Licht im Tal“ – ein Rohr hinter der Rohrpost zeigt Werksstrom',f29.get('19')=='#c8ff3d',f29)
     k29=pg.evaluate("[document.querySelectorAll('.cell.trafo').length,document.documentElement.scrollHeight<=innerHeight]")
     check('Kapitel 29: „Licht im Tal“ mit einem Umspanner, kein Scrollen',k29==[1,True],k29)
-    pg.click('#exitGame');pg.evaluate("v=>v===null?localStorage.removeItem('hydra-logic-v2-save'):localStorage.setItem('hydra-logic-v2-save',v)",vor)
+    pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
+    # V2.73.0: Kapitel 30 – Finale von Akt V: drei Phasen über drei Etagen; nach dem Finale Abschlusstext, kein weiterer Akt vorhanden
+    pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));HydraStory.forEach(c=>{if(c.chapter<30)c.missions.forEach(m=>s.story.done[m.id]=1)});for(const i of [1,2,3,4,5])s.story.done['TF'+i]=1;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(s))}")
+    pg.goto(URL+'?story');pg.wait_for_selector('.story-next');pg.click('[data-story="29:5"]');pg.wait_for_selector('#modalBackdrop.show')
+    pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200)
+    k30=pg.evaluate("[document.querySelector('.gs-kicker').textContent.includes('PHASE 1/3'),document.documentElement.scrollHeight<=innerHeight]")
+    check('Kapitel 30: „Die Talsperre“ Phase 1/3, kein Scrollen',k30==[True,True],k30)
+    pg.click('#exitGame');pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));s.story.done.TF6=1;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(s))}")
+    pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
+    if not pg.query_selector('[data-story="29:5"]'):pg.click('[data-act="5"]');pg.wait_for_timeout(200)
+    e30=pg.inner_text('.story-end')
+    check('Akt V: nach dem Finale Abschlusstext und Hinweis auf Akt VI','ENDE VON AKT V' in e30.upper() and 'HL-3' in e30 and 'Akt VI folgt' in e30,e30)
+    pg.evaluate("v=>v===null?localStorage.removeItem('hydra-logic-v2-save'):localStorage.setItem('hydra-logic-v2-save',v)",vor)
     # V2.55.0: Prototyp Nachwachsen (?phasen) – Übersicht, Erklärung, Phase 1 ohne Eingriffszähler, kein Spielstand
     pg.goto(URL+'?phasen');pg.wait_for_selector('[data-phase]')
     check('?phasen: Übersicht mit 5 Übungen',pg.eval_on_selector_all('[data-phase]','e=>e.length')==5 and 'Zwei Köpfe' in pg.inner_text('.ps-head'))

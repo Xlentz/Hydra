@@ -46,7 +46,7 @@ function radioInfo(s){s=s||storyLoad();const I=storyIndex(),done=s.done||{};let 
  let spent=0;for(const k in s.hints||{})spent+=Math.max(0,s.hints[k]-1);return {earned,spent,left:Math.max(0,earned-spent)}}
 function radioPips(n){return `<span class="radio-pips" aria-hidden="true">${"▮".repeat(Math.min(n,12))}</span>`}
 // XP je Story-Mission: Kapitel 1–2 100, 3–4 200, 5 400, 6 (Hyper) 800, Werkstatt 100 – nur beim ersten Lösen.
-function storyMissionXp(m){return m.kind==="repair"?100:({1:100,2:100,3:200,4:200,5:400,6:800,7:200,8:200,9:300,10:300,11:400,12:800,13:400,14:400,15:500,16:500,17:600,18:1000,19:700,20:700,21:800,22:800,23:900,24:1500,25:900,26:900,27:1000,28:1000,29:1100}[m.chapter]||100)}
+function storyMissionXp(m){return m.kind==="repair"?100:({1:100,2:100,3:200,4:200,5:400,6:800,7:200,8:200,9:300,10:300,11:400,12:800,13:400,14:400,15:500,16:500,17:600,18:1000,19:700,20:700,21:800,22:800,23:900,24:1500,25:900,26:900,27:1000,28:1000,29:1100,30:1800}[m.chapter]||100)}
 function storyXp(st){const I=storyIndex();let x=0;for(const m of I.ms)if(st&&st.done&&st.done[m.id])x+=storyMissionXp(m);return x}
 // Übernahme des Prototyp-Fortschritts (V2.26.0–V2.35.x unter hydra-logic-story-proto): einmalig, bessere Sterne gewinnen,
 // XP für neu hinzugekommene Lösungen gutschreiben, alter Schlüssel wird danach gelöscht.

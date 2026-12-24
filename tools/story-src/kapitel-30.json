@@ -1,0 +1,403 @@
+{
+ "chapter": 30,
+ "act": 5,
+ "title": "Die Talsperre",
+ "recap": "Bisher: Mira und Brandt durften beide zeigen, was sie können, und beide hatten gute Gründe. Die Werksquellen brechen ungefragt auf, und mitten im Stausee steht das Wasser höher als am Rand.",
+ "intro": "Das Finale an der Talsperre, vom Stollen unter dem See bis hinauf zur Dammkrone. Es sind die schwersten Missionen dieses Akts, fast alle über drei Etagen. Im See hebt sich etwas, und Mira und Brandt wollen nicht mehr dasselbe.",
+ "outro": "Der vierte Kopf liegt wach im Stausee. Er hält still, solange dein Netz ihn satt macht. Brandt hat das Handrad eingesteckt, Mira den Schlüssel zum Umspannwerk, und miteinander reden sie nicht mehr. Nur in der leeren Halle zählt jemand weiter: HL-3, ein Leitrechner, der längst abgeschaltet sein sollte.",
+ "missions": [
+  {
+   "id": "TF1",
+   "title": "Mitten im See",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "A",
+     "C"
+    ],
+    "shafts": [
+     1,
+     3
+    ],
+    "len": [
+     7,
+     12
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "checkpoints": [
+     0,
+     1
+    ],
+    "trafo": {
+     "A": [
+      "A",
+      "B"
+     ]
+    },
+    "tries": 20,
+    "budget": 250000,
+    "genLimit": 250000,
+    "seed": 6087
+   },
+   "floors": [
+    "Stollen",
+    "Halle",
+    "Dammkrone"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Mitten im See wölbt sich das Wasser, breit wie ein Haus. Vell sagt, das sei Wellengang. Er will Cyan und Violett für die Nacht, aus einer einzigen Werksquelle. Orange bleibt am Stadtnetz."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Alles versorgt, vom Stollen bis zur Krone. Und der Zähler steht wieder auf siebzehn. Rate, wo der Zeiger ist."
+   },
+   "description": "Eine Werksquelle für zwei Umspanner. Orange geht zweimal.",
+   "hints": [
+    "Der Werksstrom läuft auf der Dammkrone bis in die Ecke und dort hinab. In der Halle geht er am ganzen rechten Rand entlang und in der anderen Ecke hinunter in den Stollen.",
+    "Im Stollen teilt er sich vor dem Umspanner für Cyan: geradeaus hinein, der andere Ast nach Westen in den für Violett. Orange taucht gleich am linken Rand ab, läuft im Stollen nach Süden und steigt durch zwei Schächte bis zur Dammkrone. Dort teilt es sich: Ein Ast geht nach Norden, der andere bis in die Ecke und dann nach Norden."
+   ]
+  },
+  {
+   "id": "TF2",
+   "title": "Die Krone bebt",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     6,
+     10
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "trafo": {
+     "A": [
+      "A"
+     ]
+    },
+    "fault": "verlegt",
+    "turn": true,
+    "tries": 20,
+    "budget": 60000,
+    "genLimit": 60000,
+    "seed": 403
+   },
+   "floors": [
+    "Stollen",
+    "Halle",
+    "Dammkrone"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Dammkrone bebt. Unter der Werksquelle ist der Beton gebrochen, also hab ich sie ein Feld nach Westen geholt. Geraden sind aus. Schächte hab ich noch."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Es bebt alle paar Minuten, immer gleich lang. So bebt kein Boden, Brandt. So atmet etwas."
+   },
+   "description": "Die Werksquelle ist umgezogen. Reparier das Netz.",
+   "hints": [
+    "Am unteren Rand fehlt jetzt ein Stück Leitung, und eine Gerade hast du nicht mehr. Schächte sind übrig: Der Werksstrom kann auch eine Etage tiefer weiterlaufen.",
+    "Tauch auf dem alten Platz der Quelle in die Halle ab und gleich daneben in der Ecke wieder auf. Der Bogen in der Ecke wird dabei frei. Alles andere bleibt, wie es ist."
+   ]
+  },
+  {
+   "id": "TF3",
+   "title": "Ohne Pause",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "C",
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     6,
+     10
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "trafo": {
+     "A": [
+      "A"
+     ],
+     "B": [
+      "B"
+     ]
+    },
+    "grow": [
+     [
+      "A"
+     ],
+     [
+      "B"
+     ]
+    ],
+    "reroute": true,
+    "rebuild": 2,
+    "fit": 6,
+    "maxWalls": 8,
+    "minPieces": 3,
+    "tries": 20,
+    "budget": 250000,
+    "genLimit": 250000,
+    "seed": 2485
+   },
+   "floors": [
+    "Stollen",
+    "Halle",
+    "Dammkrone"
+   ],
+   "before": {
+    "from": "Direktor Vell",
+    "text": "Turm 10 läuft, das Tal läuft, und Sie zählen Wellen. Versorgen Sie Orange, das ist die Beleuchtung der Mauer. Was danach aufbricht, wird angeschlossen. Ohne Pause."
+   },
+   "growText": [
+    "Da ist sie, keine Minute später. Cyan für die Pumpen, sonst läuft uns der Stollen voll.",
+    "Noch eine, unten im Stollen. Und der Umspanner für Violett steht ausgerechnet ganz oben auf der Krone."
+   ],
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Zwei Quellen in einer Stunde, und der See steht in der Mitte noch höher. Mir reicht es, Mira. Unten sitzt ein Schieber, und ich hab das Rad dazu."
+   },
+   "description": "Versorge Orange. Danach wachsen zwei Werksquellen nach.",
+   "hints": [
+    "Orange umgeht die Wand am rechten Rand über die Halle. Bricht die erste Werksquelle auf, mach unten aus der Ecke von Orange eine Stufe, das spart Geraden. Der Werksstrom geht nach Norden, kurz über die Dammkrone und von oben zurück zum Umspanner für Cyan.",
+    "Für Violett wird die Stufe von Orange wieder zur Ecke. Die neue Quelle läuft im Stollen um die Ecke nach Westen, steigt durch zwei versetzte Schächte bis zur Dammkrone und geht dort nach Osten in den Umspanner."
+   ]
+  },
+  {
+   "id": "TF4",
+   "title": "Hauptschieber",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     5,
+     9
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "valves": [
+     0,
+     1
+    ],
+    "tries": 20,
+    "budget": 250000,
+    "genLimit": 250000,
+    "seed": 851
+   },
+   "floors": [
+    "Stollen",
+    "Halle",
+    "Dammkrone"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Hauptschieber. Mein Handrad passt genau darauf. Aber wenn ich zudrehe, darf im Tal nichts ausgehen. Also legen wir vorher alles aufs Stadtnetz, alle drei Farben. Cyan muss durch das Ventil."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Zudrehen ist nicht kappen, sagst du. Am Torhaus hat Vell auch nur einen Schieber geschlossen, Brandt. Danach waren es zwei."
+   },
+   "description": "Alles aus dem Stadtnetz. Cyan muss durch das Ventil.",
+   "hints": [
+    "Cyan läuft auf der Dammkrone rechts herum und kommt unten von Osten durch das Ventil. In der Ecke am linken Rand geht es hinab zur Senke.",
+    "Violett taucht gleich in der Ecke ab, kehrt in der Halle um und läuft nach Osten. Dort teilt es sich: Ein Ast geht nach Norden und zurück nach Westen, der andere weiter zum rechten Rand. Orange taucht neben seiner Quelle in den Stollen ab und teilt sich: Ein Ast geht nach Norden und dann nach Westen, der andere nach Westen und durch einen Schacht wieder hinauf in die Halle."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Brandt will den Hauptschieber schließen. Dafür müssen Cyan, Violett und Orange vorher am Stadtnetz hängen, Cyan durch das Ventil. Ob er recht hat, weiß ich nicht. Ich habe nur einen Messwert vom Torhaus, und der ist schlecht."
+     }
+    }
+   }
+  },
+  {
+   "id": "TF5",
+   "title": "Halb zu",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 2,
+    "colors": [
+     "A",
+     "C"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     6,
+     11
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "trafo": {
+     "A": [
+      "A",
+      "B"
+     ]
+    },
+    "fault": "doppelt",
+    "tries": 20,
+    "budget": 60000,
+    "genLimit": 60000,
+    "seed": 283
+   },
+   "floors": [
+    "Stollen",
+    "Halle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Er hat es getan. Der Schieber ist halb zu, und jetzt drückt es woanders: Orange ist im Stollen gerissen, und die Krankenstation dort unten braucht Violett. Häng sie ans Werk, schnell."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Ich hab losgelassen. Das Rad steht auf halb und bewegt sich nicht mehr. Und draußen ist es still geworden. Viel zu still."
+   },
+   "description": "Riss bei Orange, neuer Abnehmer für Violett. Behebe beides.",
+   "hints": [
+    "Orange machte bisher einen Umweg durch die Halle und kam genau am Riss wieder an. Das braucht es nicht: Es kann im Stollen gleich nach Süden abbiegen und sich im nächsten Feld teilen. Beide alten Schächte dahinter bleiben, nur einer muss gedreht werden.",
+    "Von Orange geht ein Ast nach Osten, der andere unten um die Ecke nach Westen. Damit ist die alte Strecke in der Halle frei. Teil den Werksstrom am rechten Rand ein Feld vor der Ecke, und schick den neuen Ast nach Westen durch den Umspanner für Violett. Am linken Rand geht es durch den alten Schacht hinab und im Stollen nach Norden zur Senke."
+   ],
+   "variants": {
+    "isolate": {
+     "before": {
+      "from": "Mira Okafor",
+      "text": "Er hat es getan. Der Schieber ist halb zu, und jetzt drückt es woanders: Orange ist im Stollen gerissen, und die Station dort braucht Violett. Im Stollen steckt auch etwas in der Wand. Schnell!"
+     }
+    }
+   },
+   "logbook": {
+    "id": "L29",
+    "choice": "isolate",
+    "title": "Vierter Speicherauszug HL-7",
+    "from": "Leitrechner HL-7 (isoliert)",
+    "text": "Vierter Auszug. Ich empfange ein Signal aus der Talsperre. Jemand zählt, immer bis siebzehn. Die Kennung gehört HL-3. In meinen Akten steht, HL-3 sei abgeschaltet. Einer von uns beiden irrt sich.",
+    "x": 2,
+    "y": 0,
+    "z": 0
+   }
+  },
+  {
+   "id": "TF6",
+   "title": "Die Talsperre",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "C",
+     "A"
+    ],
+    "shafts": [
+     1,
+     3
+    ],
+    "len": [
+     7,
+     12
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "trafo": {
+     "A": [
+      "A",
+      "B"
+     ]
+    },
+    "grow": [
+     [
+      "A"
+     ],
+     [
+      "B"
+     ]
+    ],
+    "reroute": true,
+    "rebuild": 2,
+    "fit": 6,
+    "maxWalls": 8,
+    "minPieces": 3,
+    "tries": 20,
+    "budget": 250000,
+    "genLimit": 250000,
+    "seed": 11088
+   },
+   "floors": [
+    "Stollen",
+    "Halle",
+    "Dammkrone"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Das ist keine Welle, Brandt. Das ist ein Kopf, so breit wie die halbe Mauer. Wir halten die Sperre unter Strom. Zuerst Orange aus dem Stadtnetz, dann nehmen wir, was kommt."
+   },
+   "growText": [
+    "Auf der Krone ist eine Werksquelle aufgebrochen, direkt vor uns. Cyan für die Pumpen. Ohne sie hält die Mauer keine Stunde.",
+    "Er drückt gegen die Mauer. Gib ihm Violett dazu, aus derselben Quelle. Unter Turm 10 hat es auch gereicht, ihn satt zu machen."
+   ],
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Er liegt still, und die Mauer steht. Brandt sagt, wir hätten ihn gefüttert. Ich sage, wir haben ein Tal gerettet. Er hat sein Handrad genommen, ich den Schlüssel zum Umspannwerk. Dann ist er gegangen."
+   },
+   "description": "Zuerst Orange, danach Cyan und Violett aus einer Werksquelle.",
+   "hints": [
+    "Orange geht neben dem rechten Rand in den Stollen hinunter und teilt sich dort in der letzten Spalte. Bricht die Werksquelle auf, leg Orange in der Halle ganz gerade. Mit den freien Bögen schlängelt sich der Werksstrom über die Dammkrone und geht in der mittleren Spalte hinunter zum Umspanner für Cyan.",
+    "Für Violett nimmst du die ganze Schlange wieder weg. Der Werksstrom geht gleich südlich der Quelle hinunter in die Halle, dort nach Süden und nach Osten. Vor dem Umspanner für Cyan teilt er sich, und der neue Ast läuft gerade nach Norden in den für Violett."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Der Pegel in der Mitte steigt, während der Rand fällt. Das ist keine Welle. Das ist ein Kopf. Halte die Sperre unter Strom: zuerst Orange aus dem Stadtnetz. Was danach kommt, bestimmt er."
+     }
+    }
+   }
+  }
+ ]
+}

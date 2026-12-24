@@ -1,7 +1,7 @@
 # Akt V „Die Talsperre“ – Kapitelplan (freigegeben am 23.12.2026)
 
 Status: **freigegeben am 23.12.2026, alle vier Punkte wie vorgeschlagen.** Prototyp „Umspanner“ seit V2.67.0 (`index.html?umspanner`),
-auf dem iPhone abgenommen am 23.12.2026. Kapitel 25 seit V2.68.0, Kapitel 26 seit V2.69.0, Kapitel 27 seit V2.70.0, Kapitel 28 seit V2.71.0, Kapitel 29 seit V2.72.0, Kapitel 30 folgt. Grundlage: `docs/STORY-GESAMTBILD.md` (Akt V, Kopf 4), Abschlusstext von Akt IV,
+auf dem iPhone abgenommen am 23.12.2026. Kapitel 25 seit V2.68.0, Kapitel 26 seit V2.69.0, Kapitel 27 seit V2.70.0, Kapitel 28 seit V2.71.0, Kapitel 29 seit V2.72.0, Kapitel 30 seit V2.73.0 (Akt V abgeschlossen). Grundlage: `docs/STORY-GESAMTBILD.md` (Akt V, Kopf 4), Abschlusstext von Akt IV,
 offene Fäden aus `docs/AUDIT-V2.62.md`.
 
 ## Rahmen
@@ -117,3 +117,10 @@ Offene Fäden für Kapitel 30: In der Mitte des Sees steht das Wasser höher als
 stehen (sein bestes Argument), danach riss die Stadtleitung und die Krankenstation im Tal wartete (Miras bestes Argument). Vell hat beide
 Stellungnahmen genehmigt. Das Handrad dreht nur in Richtung „zu“ (für den Hauptschieber aufheben). Der Logbuch-Eintrag nur für „HL-7 isoliert“
 (L29) kommt in Kapitel 30.
+
+Stand V2.73.0: Kapitel 30 „Die Talsperre“ (6 Missionen, Logbuch L29 nur bei „HL-7 isoliert“) umgesetzt, fünf Missionen über drei Etagen, zwei
+davon in drei Phasen. Das Finale liegt mit rund 1 Million Suchknoten auf Experte-Niveau, die übrigen fünf auf Schwer. Drei Etagen, drei Phasen und
+Umspanner zusammen fand der Generator auf 5 × 4 Feldern in rund sieben Minuten Suche je Spec.
+Offene Fäden für Akt VI: Kopf 4 liegt wach im Stausee und wird satt gehalten. Der Hauptschieber steht fest auf halb. Brandt hat das Handrad, Mira
+den Schlüssel zum Umspannwerk, die beiden reden nicht mehr miteinander. HL-3 zählt im Umspannwerk weiter, obwohl er in den Akten als abgeschaltet
+steht (L25, L26, L29, Abschlusstext).

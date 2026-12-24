@@ -1,0 +1,1198 @@
+{
+ "chapter": 30,
+ "act": 5,
+ "title": "Die Talsperre",
+ "intro": "Das Finale an der Talsperre, vom Stollen unter dem See bis hinauf zur Dammkrone. Es sind die schwersten Missionen dieses Akts, fast alle über drei Etagen. Im See hebt sich etwas, und Mira und Brandt wollen nicht mehr dasselbe.",
+ "recap": "Bisher: Mira und Brandt durften beide zeigen, was sie können, und beide hatten gute Gründe. Die Werksquellen brechen ungefragt auf, und mitten im Stausee steht das Wasser höher als am Rand.",
+ "outro": "Der vierte Kopf liegt wach im Stausee. Er hält still, solange dein Netz ihn satt macht. Brandt hat das Handrad eingesteckt, Mira den Schlüssel zum Umspannwerk, und miteinander reden sie nicht mehr. Nur in der leeren Halle zählt jemand weiter: HL-3, ein Leitrechner, der längst abgeschaltet sein sollte.",
+ "missions": [
+  {
+   "id": "TF1",
+   "title": "Mitten im See",
+   "floors": [
+    "Stollen",
+    "Halle",
+    "Dammkrone"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Mitten im See wölbt sich das Wasser, breit wie ein Haus. Vell sagt, das sei Wellengang. Er will Cyan und Violett für die Nacht, aus einer einzigen Werksquelle. Orange bleibt am Stadtnetz."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Alles versorgt, vom Stollen bis zur Krone. Und der Zähler steht wieder auf siebzehn. Rate, wo der Zeiger ist."
+   },
+   "description": "Eine Werksquelle für zwei Umspanner. Orange geht zweimal.",
+   "hints": [
+    "Der Werksstrom läuft auf der Dammkrone bis in die Ecke und dort hinab. In der Halle geht er am ganzen rechten Rand entlang und in der anderen Ecke hinunter in den Stollen.",
+    "Im Stollen teilt er sich vor dem Umspanner für Cyan: geradeaus hinein, der andere Ast nach Westen in den für Violett. Orange taucht gleich am linken Rand ab, läuft im Stollen nach Süden und steigt durch zwei Schächte bis zur Dammkrone. Dort teilt es sich: Ein Ast geht nach Norden, der andere bis in die Ecke und dann nach Norden.",
+    "Werksstrom: zwei Felder nach Osten, durch den Schacht eine Etage hinab, drei Felder nach Süden, durch den Schacht eine Etage hinab, ein Feld nach Norden in den Splitter. Ein Ast: ein Feld nach Norden, in den Umspanner, als Cyan weiter, ein Feld nach Norden in die Senke; der andere: ein Feld nach Westen, in den Umspanner, als Violett weiter, ein Feld nach Westen in die Senke."
+   ],
+   "cols": 4,
+   "rows": 4,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "W",
+     "x": 1,
+     "y": 0,
+     "z": 2,
+     "out": 1,
+     "color": "#c8ff3d",
+     "raw": true
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "out": 0,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "entry": 1,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 3,
+     "y": 2,
+     "z": 2,
+     "entry": 2,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "C",
+     "x": 2,
+     "y": 1,
+     "z": 2,
+     "entry": 2,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 2
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 1,
+    "splitter": 2,
+    "cross": 0,
+    "shaft": 5
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "in": 2,
+     "out": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "in": 1,
+     "out": 3
+    }
+   ]
+  },
+  {
+   "id": "TF2",
+   "title": "Die Krone bebt",
+   "floors": [
+    "Stollen",
+    "Halle",
+    "Dammkrone"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Dammkrone bebt. Unter der Werksquelle ist der Beton gebrochen, also hab ich sie ein Feld nach Westen geholt. Geraden sind aus. Schächte hab ich noch."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Es bebt alle paar Minuten, immer gleich lang. So bebt kein Boden, Brandt. So atmet etwas."
+   },
+   "description": "Die Werksquelle ist umgezogen. Reparier das Netz.",
+   "hints": [
+    "Am unteren Rand fehlt jetzt ein Stück Leitung, und eine Gerade hast du nicht mehr. Schächte sind übrig: Der Werksstrom kann auch eine Etage tiefer weiterlaufen.",
+    "Tauch auf dem alten Platz der Quelle in die Halle ab und gleich daneben in der Ecke wieder auf. Der Bogen in der Ecke wird dabei frei. Alles andere bleibt, wie es ist.",
+    "Werksstrom nach der Reparatur: ein Feld nach Osten, durch den Schacht eine Etage hinab, ein Feld nach Osten, durch den Schacht eine Etage hinauf, drei Felder nach Norden, ein Feld nach Westen, in den Umspanner, als Cyan weiter, zwei Felder nach Westen in die Senke."
+   ],
+   "cols": 4,
+   "rows": 4,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "W",
+     "x": 1,
+     "y": 3,
+     "z": 2,
+     "out": 1,
+     "color": "#c8ff3d",
+     "raw": true,
+     "isMoved": true,
+     "from": {
+      "x": 2,
+      "y": 3,
+      "z": 2
+     }
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "out": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "z": 2,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 2
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 5,
+    "shaft": 4
+   },
+   "prebuilt": [
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 1,
+      "y": 0,
+      "z": 0
+     }
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 1,
+      "y": 0,
+      "z": 1
+     }
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 1,
+      "y": 1,
+      "z": 0
+     }
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 2,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 2,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 2,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 2,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 2,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    }
+   ],
+   "fault": {
+    "type": "verlegt",
+    "minChanges": 4
+   },
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 0,
+     "z": 2,
+     "in": 1,
+     "out": 3
+    }
+   ]
+  },
+  {
+   "id": "TF3",
+   "title": "Ohne Pause",
+   "floors": [
+    "Stollen",
+    "Halle",
+    "Dammkrone"
+   ],
+   "before": {
+    "from": "Direktor Vell",
+    "text": "Turm 10 läuft, das Tal läuft, und Sie zählen Wellen. Versorgen Sie Orange, das ist die Beleuchtung der Mauer. Was danach aufbricht, wird angeschlossen. Ohne Pause."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Zwei Quellen in einer Stunde, und der See steht in der Mitte noch höher. Mir reicht es, Mira. Unten sitzt ein Schieber, und ich hab das Rad dazu."
+   },
+   "description": "Versorge Orange. Danach wachsen zwei Werksquellen nach.",
+   "hints": [
+    "Orange umgeht die Wand am rechten Rand über die Halle. Bricht die erste Werksquelle auf, mach unten aus der Ecke von Orange eine Stufe, das spart Geraden. Der Werksstrom geht nach Norden, kurz über die Dammkrone und von oben zurück zum Umspanner für Cyan.",
+    "Für Violett wird die Stufe von Orange wieder zur Ecke. Die neue Quelle läuft im Stollen um die Ecke nach Westen, steigt durch zwei versetzte Schächte bis zur Dammkrone und geht dort nach Osten in den Umspanner.",
+    "Werksstrom zu Violett am Ende: ein Feld nach Süden, ein Feld nach Westen, durch den Schacht eine Etage hinauf, ein Feld nach Norden, durch den Schacht eine Etage hinauf, zwei Felder nach Osten, in den Umspanner, als Violett weiter, zwei Felder nach Süden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 4,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "C",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "out": 1,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "W",
+     "x": 0,
+     "y": 1,
+     "z": 1,
+     "out": 0,
+     "color": "#c8ff3d",
+     "raw": true,
+     "phase": 1
+    },
+    {
+     "id": "W",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "out": 2,
+     "color": "#c8ff3d",
+     "raw": true,
+     "phase": 2
+    }
+   ],
+   "targets": [
+    {
+     "id": "C",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "entry": 1,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "A",
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 3,
+     "z": 2,
+     "entry": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 2
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 2
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 7,
+    "elbow": 5,
+    "shaft": 6
+   },
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 1,
+     "z": 1,
+     "in": 0,
+     "out": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 1,
+     "z": 2,
+     "in": 3,
+     "out": 2
+    }
+   ],
+   "phases": [
+    {
+     "ids": [
+      "C"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 1,
+      "shaft": 2
+     }
+    },
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 5,
+      "shaft": 4
+     },
+     "minChanges": 11,
+     "rebuild": 3,
+     "text": "Da ist sie, keine Minute später. Cyan für die Pumpen, sonst läuft uns der Stollen voll."
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 7,
+      "elbow": 5,
+      "shaft": 6
+     },
+     "minChanges": 10,
+     "rebuild": 3,
+     "text": "Noch eine, unten im Stollen. Und der Umspanner für Violett steht ausgerechnet ganz oben auf der Krone."
+    }
+   ]
+  },
+  {
+   "id": "TF4",
+   "title": "Hauptschieber",
+   "floors": [
+    "Stollen",
+    "Halle",
+    "Dammkrone"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Hauptschieber. Mein Handrad passt genau darauf. Aber wenn ich zudrehe, darf im Tal nichts ausgehen. Also legen wir vorher alles aufs Stadtnetz, alle drei Farben. Cyan muss durch das Ventil."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Zudrehen ist nicht kappen, sagst du. Am Torhaus hat Vell auch nur einen Schieber geschlossen, Brandt. Danach waren es zwei."
+   },
+   "description": "Alles aus dem Stadtnetz. Cyan muss durch das Ventil.",
+   "hints": [
+    "Cyan läuft auf der Dammkrone rechts herum und kommt unten von Osten durch das Ventil. In der Ecke am linken Rand geht es hinab zur Senke.",
+    "Violett taucht gleich in der Ecke ab, kehrt in der Halle um und läuft nach Osten. Dort teilt es sich: Ein Ast geht nach Norden und zurück nach Westen, der andere weiter zum rechten Rand. Orange taucht neben seiner Quelle in den Stollen ab und teilt sich: Ein Ast geht nach Norden und dann nach Westen, der andere nach Westen und durch einen Schacht wieder hinauf in die Halle.",
+    "Cyan: zwei Felder nach Osten, zwei Felder nach Süden, drei Felder nach Westen, durch den Schacht eine Etage hinab, ein Feld nach Norden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Brandt will den Hauptschieber schließen. Dafür müssen Cyan, Violett und Orange vorher am Stadtnetz hängen, Cyan durch das Ventil. Ob er recht hat, weiß ich nicht. Ich habe nur einen Messwert vom Torhaus, und der ist schlecht."
+     }
+    }
+   },
+   "cols": 4,
+   "rows": 4,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 1,
+     "z": 2,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 0,
+     "z": 2,
+     "out": 3,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 3,
+     "y": 3,
+     "z": 1,
+     "out": 3,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "entry": 0,
+     "color": "#b28aff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 0,
+     "z": 1,
+     "entry": 1,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "entry": 1,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "C",
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "entry": 2,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 2,
+     "z": 2
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 2
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 2
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 7,
+    "shaft": 4,
+    "splitter": 2
+   },
+   "valves": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 3,
+     "z": 2,
+     "dir": 3,
+     "color": "#19e5ff"
+    }
+   ]
+  },
+  {
+   "id": "TF5",
+   "title": "Halb zu",
+   "floors": [
+    "Stollen",
+    "Halle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Er hat es getan. Der Schieber ist halb zu, und jetzt drückt es woanders: Orange ist im Stollen gerissen, und die Krankenstation dort unten braucht Violett. Häng sie ans Werk, schnell."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Ich hab losgelassen. Das Rad steht auf halb und bewegt sich nicht mehr. Und draußen ist es still geworden. Viel zu still."
+   },
+   "description": "Riss bei Orange, neuer Abnehmer für Violett. Behebe beides.",
+   "hints": [
+    "Orange machte bisher einen Umweg durch die Halle und kam genau am Riss wieder an. Das braucht es nicht: Es kann im Stollen gleich nach Süden abbiegen und sich im nächsten Feld teilen. Beide alten Schächte dahinter bleiben, nur einer muss gedreht werden.",
+    "Von Orange geht ein Ast nach Osten, der andere unten um die Ecke nach Westen. Damit ist die alte Strecke in der Halle frei. Teil den Werksstrom am rechten Rand ein Feld vor der Ecke, und schick den neuen Ast nach Westen durch den Umspanner für Violett. Am linken Rand geht es durch den alten Schacht hinab und im Stollen nach Norden zur Senke.",
+    "Werksstrom nach der Reparatur: ein Feld nach Osten, zwei Felder nach Norden in den Splitter. Ein Ast: ein Feld nach Norden, ein Feld nach Westen, in den Umspanner, als Cyan weiter, zwei Felder nach Westen in die Senke; der andere: ein Feld nach Westen, in den Umspanner, als Violett weiter, drei Felder nach Westen, durch den Schacht eine Etage hinab, ein Feld nach Norden in die Senke."
+   ],
+   "variants": {
+    "isolate": {
+     "before": {
+      "from": "Mira Okafor",
+      "text": "Er hat es getan. Der Schieber ist halb zu, und jetzt drückt es woanders: Orange ist im Stollen gerissen, und die Station dort braucht Violett. Im Stollen steckt auch etwas in der Wand. Schnell!"
+     }
+    }
+   },
+   "logbook": {
+    "id": "L29",
+    "choice": "isolate",
+    "title": "Vierter Speicherauszug HL-7",
+    "from": "Leitrechner HL-7 (isoliert)",
+    "text": "Vierter Auszug. Ich empfange ein Signal aus der Talsperre. Jemand zählt, immer bis siebzehn. Die Kennung gehört HL-3. In meinen Akten steht, HL-3 sei abgeschaltet. Einer von uns beiden irrt sich.",
+    "x": 2,
+    "y": 0,
+    "z": 0
+   },
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "W",
+     "x": 3,
+     "y": 3,
+     "z": 1,
+     "out": 1,
+     "color": "#c8ff3d",
+     "raw": true
+    },
+    {
+     "id": "C",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "out": 3,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 0,
+     "z": 1,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#b28aff",
+     "isNew": true
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": 3,
+     "z": 1,
+     "entry": 1,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "C",
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "entry": 1,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "crack": true
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 4,
+    "splitter": 2,
+    "shaft": 4
+   },
+   "prebuilt": [
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 3,
+      "y": 2,
+      "z": 1
+     }
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 1,
+      "y": 3,
+      "z": 1
+     }
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 0,
+      "y": 1,
+      "z": 0
+     }
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 2,
+      "y": 1,
+      "z": 0
+     }
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 1,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 3,
+      "y": 2,
+      "z": 0
+     }
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 1,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 1,
+      "y": 3,
+      "z": 0
+     }
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 0,
+      "y": 1,
+      "z": 1
+     }
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 2,
+      "y": 1,
+      "z": 1
+     }
+    }
+   ],
+   "fault": {
+    "type": "doppelt",
+    "minChanges": 8
+   },
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 0,
+     "z": 1,
+     "in": 1,
+     "out": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 1,
+     "z": 1,
+     "in": 1,
+     "out": 3
+    }
+   ]
+  },
+  {
+   "id": "TF6",
+   "title": "Die Talsperre",
+   "floors": [
+    "Stollen",
+    "Halle",
+    "Dammkrone"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Das ist keine Welle, Brandt. Das ist ein Kopf, so breit wie die halbe Mauer. Wir halten die Sperre unter Strom. Zuerst Orange aus dem Stadtnetz, dann nehmen wir, was kommt."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Er liegt still, und die Mauer steht. Brandt sagt, wir hätten ihn gefüttert. Ich sage, wir haben ein Tal gerettet. Er hat sein Handrad genommen, ich den Schlüssel zum Umspannwerk. Dann ist er gegangen."
+   },
+   "description": "Zuerst Orange, danach Cyan und Violett aus einer Werksquelle.",
+   "hints": [
+    "Orange geht neben dem rechten Rand in den Stollen hinunter und teilt sich dort in der letzten Spalte. Bricht die Werksquelle auf, leg Orange in der Halle ganz gerade. Mit den freien Bögen schlängelt sich der Werksstrom über die Dammkrone und geht in der mittleren Spalte hinunter zum Umspanner für Cyan.",
+    "Für Violett nimmst du die ganze Schlange wieder weg. Der Werksstrom geht gleich südlich der Quelle hinunter in die Halle, dort nach Süden und nach Osten. Vor dem Umspanner für Cyan teilt er sich, und der neue Ast läuft gerade nach Norden in den für Violett.",
+    "Werksstrom am Ende: ein Feld nach Süden, durch den Schacht eine Etage hinab, ein Feld nach Süden, zwei Felder nach Osten in den Splitter. Ein Ast: ein Feld nach Osten, in den Umspanner, als Cyan weiter, ein Feld nach Osten in die Senke; der andere: zwei Felder nach Norden, in den Umspanner, als Violett weiter, ein Feld nach Westen in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Der Pegel in der Mitte steigt, während der Rand fällt. Das ist keine Welle. Das ist ein Kopf. Halte die Sperre unter Strom: zuerst Orange aus dem Stadtnetz. Was danach kommt, bestimmt er."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 4,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "C",
+     "x": 0,
+     "y": 3,
+     "z": 1,
+     "out": 1,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "W",
+     "x": 0,
+     "y": 0,
+     "z": 2,
+     "out": 2,
+     "color": "#c8ff3d",
+     "raw": true,
+     "phase": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "C",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "C",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "entry": 1,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "A",
+     "x": 4,
+     "y": 2,
+     "z": 1,
+     "entry": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 0,
+     "z": 1,
+     "entry": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 2
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 6,
+    "splitter": 2,
+    "shaft": 2
+   },
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "in": 3,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 0,
+     "z": 1,
+     "in": 2,
+     "out": 3
+    }
+   ],
+   "phases": [
+    {
+     "ids": [
+      "C"
+     ],
+     "inventory": {
+      "straight": 2,
+      "elbow": 5,
+      "splitter": 1,
+      "shaft": 1
+     }
+    },
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 6,
+      "splitter": 1,
+      "shaft": 2
+     },
+     "minChanges": 10,
+     "rebuild": 4,
+     "text": "Auf der Krone ist eine Werksquelle aufgebrochen, direkt vor uns. Cyan für die Pumpen. Ohne sie hält die Mauer keine Stunde."
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 6,
+      "elbow": 6,
+      "splitter": 2,
+      "shaft": 2
+     },
+     "minChanges": 7,
+     "rebuild": 7,
+     "text": "Er drückt gegen die Mauer. Gib ihm Violett dazu, aus derselben Quelle. Unter Turm 10 hat es auch gereicht, ihn satt zu machen."
+    }
+   ]
+  }
+ ]
+}
