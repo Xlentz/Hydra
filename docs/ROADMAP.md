@@ -6,7 +6,7 @@
 - **Rückmeldung vom iPhone steht aus:** neues „Auto“ (Story V2.62.0, Einsätze V2.64.0), Fehlerstelle, Rückfrage vor dem Hinweis, Aufgabe als Fenster.
 - **Als Nächstes:** Akt V „Die Talsperre“, Kapitelplan `docs/STORY-AKT5-PLAN.md` freigegeben (23.12.2026).
   Prototyp „Umspanner“ mit 5 Übungen seit V2.67.0 (`?umspanner`), auf dem iPhone abgenommen am 23.12.2026 (Regeln klar, gut erkennbar, macht Spaß).
-  Kapitel 25 „Am Ende des Tals“ seit V2.68.0. Danach Kapitel 26 „Das Umspannwerk“.
+  Kapitel 25 „Am Ende des Tals“ seit V2.68.0, Kapitel 26 „Das Umspannwerk“ seit V2.69.0. Danach Kapitel 27.
 
 ## Empfohlene Reihenfolge
 1. ~~**Abnahme Level 21–150**~~ Stand 14.12.2026: Projektinhaber hat 140 Missionen gelöst (Einfach 46/46, Mittel 40/40, Schwer 51/65, Experte 3/49), keine besonderen Auffälligkeiten. Rückmeldungen zu einzelnen Leveln weiterhin willkommen.

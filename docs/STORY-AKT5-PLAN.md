@@ -1,7 +1,7 @@
 # Akt V „Die Talsperre“ – Kapitelplan (freigegeben am 23.12.2026)
 
 Status: **freigegeben am 23.12.2026, alle vier Punkte wie vorgeschlagen.** Prototyp „Umspanner“ seit V2.67.0 (`index.html?umspanner`),
-auf dem iPhone abgenommen am 23.12.2026. Kapitel 25 seit V2.68.0, Kapitel 26–30 folgen. Grundlage: `docs/STORY-GESAMTBILD.md` (Akt V, Kopf 4), Abschlusstext von Akt IV,
+auf dem iPhone abgenommen am 23.12.2026. Kapitel 25 seit V2.68.0, Kapitel 26 seit V2.69.0, Kapitel 27–30 folgen. Grundlage: `docs/STORY-GESAMTBILD.md` (Akt V, Kopf 4), Abschlusstext von Akt IV,
 offene Fäden aus `docs/AUDIT-V2.62.md`.
 
 ## Rahmen
@@ -90,3 +90,9 @@ längere Suche. **Nicht untersucht:** Störfälle, Phasen und Rohrpost zusammen 
 Stand V2.68.0: Kapitel 25 „Am Ende des Tals“ (8 Missionen + Werkstatt „Trafospule“, Logbuch L24 „Zettel am Umspanner“) umgesetzt. Einordnung
 TA1 und Werkstatt Einfach, TA2–TA8 Mittel (Suchaufwand 1.324–41.294). Offene Fäden: Halle voller Umspanner hinter der letzten Wand
 (Kapitel 26), Wasser im Grundablass bei geschlossenen Schiebern (Kopf 4), „Nur für das Tal“ auf der Spule.
+
+Stand V2.69.0: Kapitel 26 „Das Umspannwerk“ (8 Missionen + Werkstatt „Schaltfeld“, Logbuch L25 „Protokollstreifen HL-3“) umgesetzt. Einordnung
+durchgehend Mittel, die Werkstatt Einfach, das Finale Schwer (Suchaufwand 178.725). Zähler in der Halle: Mission 1–6 schließen zusammen dreizehn
+Umspanner an, Mission 7 und 8 je zwei, also fünfzehn und siebzehn; die rote Marke liegt bei siebzehn. Offene Fäden für Kapitel 27: Der Zeiger
+steht auf der Marke, der Stausee steigt ohne Regen (Kopf 4), HL-3 sollte „wach bleiben und zählen“ (nicht auflösen, gehört zu Akt VI),
+Licht in alten Häusern im Tal (Miras Argument).

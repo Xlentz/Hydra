@@ -84,3 +84,9 @@ console.log(`PASS V2.36.0: Story – ${files.length} Kapitel, ${missions} Missio
     const k = JSON.stringify([m.cols, m.rows, m.layers, m.sources, m.targets, m.walls, m.tubes || null, m.trafos || null]);
     assert.ok(!seen.has(k), `${f} ${m.id}: gleiches Brett wie ${seen.get(k)}`); seen.set(k, `${f} ${m.id}`); }
   console.log(`PASS V2.54.0: alle ${seen.size} Story-Bretter verschieden.`); }
+{ // V2.69.0: Fundtext der Werkstatt-Teile – jedes gefundene Teil ist in STORY_PARTS bekannt, Kapitel und Geschlecht (f/n) stimmen
+  const app = fs.readFileSync(path.join(__dirname, '..', 'src', 'app.js'), 'utf8'), P = new Function('return ' + app.match(/const STORY_PARTS=(\{.*?\}\});/)[1])();
+  const f = ['Kreuzung', 'Dichtmanschette', 'Messsonde', 'Rohrpostkapsel', 'Rückstaupumpe', 'Trafospule'], n = ['Ventil', 'Steuerventil', 'Weichenstellwerk', 'Schleusentor', 'Notaggregat', 'Schaltfeld'];
+  for (const p of Object.values(P)) assert.deepStrictEqual([!!p.f, !!p.n], [f.includes(p.name), n.includes(p.name)], `${p.name}: Geschlecht für „defekte/defektes/defekter“`);
+  let c = 0; for (const x of files) { const ch = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'levels', x), 'utf8')); for (const m of ch.missions) if (m.reward) { c++; assert.ok(P[m.reward] && P[m.reward].ch === ch.chapter, `${m.id}: Fundstück ${m.reward} in STORY_PARTS`); } }
+  console.log(`PASS V2.69.0: Fundtext für ${c} Werkstatt-Teile.`); }

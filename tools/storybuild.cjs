@@ -90,7 +90,8 @@ function build(n) {
       lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));
       if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt die Solver-Lösung ab`);
       usedZ = res.routes;
-      h3 = res.routes.filter((x, i) => lv.sources[i].raw).map(x => 'Werksstrom: ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
+      const rw = res.routes.filter((x, i) => lv.sources[i].raw), zu = x => rw.length < 2 ? '' : ' zu ' + [...new Set(x.path.filter(q => q.kind === 'trafo').map(q => COLW[q.id]))].sort().join(' und '); // V2.69.0: bei mehreren Werksquellen das Ziel nennen
+      h3 = rw.map(x => 'Werksstrom' + zu(x) + ': ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
     } else if (m.spec) {
       const r = generate(m.spec); if (!r || r.count !== 1) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein eindeutiges Level`);
       lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));

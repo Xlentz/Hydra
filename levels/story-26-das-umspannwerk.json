@@ -1,0 +1,1012 @@
+{
+ "chapter": 26,
+ "act": 5,
+ "title": "Das Umspannwerk",
+ "intro": "Mira will wissen, was das Umspannwerk leisten kann. Brandt will wissen, warum es abgeschlossen wurde. Finde heraus, welche Quelle zu welchem Umspanner gehört – und welcher Umspanner nur im Weg steht.",
+ "recap": "Bisher: An der Talsperre machen Umspanner von Dr. Lorentz aus Werksstrom nutzbaren Strom. Hinter der letzten Wand liegt eine ganze Halle davon, abgeschlossen seit Jahrzehnten.",
+ "missions": [
+  {
+   "id": "TB1",
+   "title": "Zwei Kästen",
+   "floors": [
+    "Umspannhalle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Umspanner, Reihe um Reihe. Zwei davon summen noch. Jeder macht seine eigene Farbe, und Werksquellen gibt es hier auch zwei. Welche zu welchem gehört, steht nirgends."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Zwei Kästen, zwei Farben. Und dahinter stehen noch Dutzende. Wofür baut man so viele, wenn man sie dann abschließt?"
+   },
+   "description": "Führe jede Werksquelle in einen eigenen Umspanner und beide Farben weiter zu ihren Senken.",
+   "hints": [
+    "Beide Werksquellen sehen gleich aus. Entscheidend ist der Eingang: Der Umspanner für Cyan nimmt Strom von Norden an, der für Violett von Osten.",
+    "Die Quelle in der Ecke läuft am linken Rand gerade nach Süden in den Umspanner für Cyan. Die andere geht nach Westen los, macht an der oberen Kante einen Bogen nach Osten und kommt von Osten in den Umspanner für Violett. Beide Farben steigen von unten zu ihren Senken auf.",
+    "Werksstrom zu Violett: ein Feld nach Westen, ein Feld nach Norden, zwei Felder nach Osten, drei Felder nach Süden, ein Feld nach Westen, in den Umspanner, als Violett weiter, ein Feld nach Süden, ein Feld nach Westen, zwei Felder nach Norden in die Senke. Werksstrom zu Cyan: drei Felder nach Süden, in den Umspanner, als Cyan weiter, ein Feld nach Süden, ein Feld nach Osten, vier Felder nach Norden in die Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "out": 3,
+     "raw": true
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "entry": 2
+    }
+   ],
+   "walls": [
+    {
+     "x": 5,
+     "y": 0,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 9,
+    "elbow": 8,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "in": 0,
+     "out": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "in": 1,
+     "out": 2
+    }
+   ]
+  },
+  {
+   "id": "TB2",
+   "title": "Geteilte Kraft",
+   "floors": [
+    "Umspannhalle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Diesmal gibt es nur eine Quelle für zwei Umspanner. Werksstrom lässt sich teilen wie jeder andere Strom. Setz den Splitter, bevor er gewandelt wird."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Eine Quelle, zwei Farben. Damit könnte man ein ganzes Viertel versorgen, Brandt. Ein ganzes Viertel."
+   },
+   "description": "Teile den Werksstrom mit dem Splitter auf beide Umspanner auf.",
+   "hints": [
+    "Der Splitter muss vor beiden Umspannern sitzen. Beide nehmen den Werksstrom von Westen an.",
+    "Der Werksstrom geht nach Westen los, läuft hinunter und dann nach Osten bis direkt vor den Umspanner für Cyan. Dort sitzt der Splitter: Ein Ast geht geradeaus hinein, der andere steigt nach Norden bis zur oberen Kante und erreicht den Umspanner für Violett.",
+    "Werksstrom: ein Feld nach Westen, drei Felder nach Süden, ein Feld nach Osten in den Splitter. Ein Ast: ein Feld nach Osten, in den Umspanner, als Cyan weiter, zwei Felder nach Osten, ein Feld nach Norden in die Senke; der andere: ein Feld nach Norden, ein Feld nach Osten, zwei Felder nach Norden, zwei Felder nach Osten, in den Umspanner, als Violett weiter, ein Feld nach Süden, ein Feld nach Westen, ein Feld nach Süden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Eine Werksquelle, zwei Umspanner. Teilen ist nur vor der Wandlung sinnvoll, danach hat der Strom eine Farbe. Ein Splitter liegt bereit."
+     }
+    }
+   },
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "out": 3,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 5,
+     "y": 2,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 8,
+    "splitter": 1,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "in": 3,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "in": 3,
+     "out": 2
+    }
+   ]
+  },
+  {
+   "id": "TB3",
+   "title": "Der blinde Kasten",
+   "floors": [
+    "Umspannhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Drei Umspanner, zwei Quellen. Einer steht nur im Weg herum. Lorentz hat gern Ersatz danebengestellt, falls einer ausfällt. Finde heraus, welcher es ist."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Schaltfeld am dritten Kasten war durchgebrannt, und zwar von innen. Das nehm ich mit."
+   },
+   "description": "Verbinde beide Farben. Einer der drei Umspanner wird nicht gebraucht.",
+   "hints": [
+    "Cyan hat nur einen Umspanner, Violett hat zwei. Der an der oberen Kante liegt verlockend nah an der Senke, ist aber nur Ersatz.",
+    "Die Quelle am unteren Rand läuft nach Norden, weicht an den linken Rand aus und kommt von Süden in den Umspanner für Violett. Die andere weicht an den rechten Rand aus und steigt in den Umspanner für Cyan. Cyan läuft danach in Stufen nach Südwesten und durch die Mitte hinunter zur Senke.",
+    "Werksstrom zu Violett: zwei Felder nach Norden, ein Feld nach Westen, zwei Felder nach Norden, in den Umspanner, als Violett weiter, ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Osten in die Senke. Werksstrom zu Cyan: ein Feld nach Norden, ein Feld nach Osten, zwei Felder nach Norden, in den Umspanner, als Cyan weiter, ein Feld nach Westen, ein Feld nach Süden, ein Feld nach Westen, drei Felder nach Süden, ein Feld nach Westen in die Senke."
+   ],
+   "reward": "panel",
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 1,
+     "y": 5,
+     "z": 0,
+     "out": 0,
+     "raw": true
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "out": 0,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 5,
+     "z": 0,
+     "entry": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 5,
+     "y": 5,
+     "z": 0
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 10,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 5,
+     "y": 1,
+     "z": 0,
+     "in": 2,
+     "out": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "in": 3,
+     "out": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "in": 2,
+     "out": 1
+    }
+   ]
+  },
+  {
+   "id": "R22",
+   "title": "Schaltfeld",
+   "floors": [
+    "Werkbank"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Schaltfeld aus der Halle. Es teilt eine Werksquelle auf zwei Umspanner auf. Tat es jedenfalls, bis jemand mehr wollte, als es konnte."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Schaltet wieder sauber. Auf der Rückseite sitzt ein Zähler: Er zählt, wie viele Umspanner in der Halle laufen. Bei siebzehn ist eine rote Marke."
+   },
+   "description": "Werkstatt: Teile den Werksstrom im Schaltfeld auf beide Prüfumspanner auf.",
+   "hints": [
+    "Teile den Werksstrom, bevor er gewandelt wird. Beide Prüfumspanner nehmen ihn von Westen an.",
+    "Der Werksstrom läuft am linken Rand hinunter und am unteren Rand nach Osten. In der Mitte sitzt der Splitter: Ein Ast läuft geradeaus weiter in den Umspanner für Cyan, der andere steigt nach Norden und weicht nach Westen aus, bevor er den für Violett erreicht.",
+    "Werksstrom: zwei Felder nach Süden, zwei Felder nach Osten in den Splitter. Ein Ast: zwei Felder nach Osten, in den Umspanner, als Cyan weiter, zwei Felder nach Norden, ein Feld nach Westen, ein Feld nach Süden in die Senke; der andere: zwei Felder nach Norden, ein Feld nach Westen, ein Feld nach Norden, ein Feld nach Osten, in den Umspanner, als Violett weiter, zwei Felder nach Osten in die Senke."
+   ],
+   "kind": "repair",
+   "part": "panel",
+   "cols": 5,
+   "rows": 4,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "out": 2,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "entry": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 6,
+    "splitter": 1,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "in": 3,
+     "out": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "in": 3,
+     "out": 1
+    }
+   ]
+  },
+  {
+   "id": "TB4",
+   "title": "Kabelkeller",
+   "floors": [
+    "Kabelkeller",
+    "Umspannhalle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Unter der Halle liegt ein Kabelkeller. Vell hat angerufen: Er schickt Leute, die den Anschluss zur Stadt vorbereiten. Bis dahin will er zwei Farben sehen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Zwei Farben, wie bestellt. Gefragt hat uns keiner, ob wir das wollen."
+   },
+   "description": "Verbinde beide Werksquellen über ihre Umspanner mit den Senken. Der Weg führt durch beide Etagen.",
+   "hints": [
+    "Der Umspanner für Violett steht im Kabelkeller, der für Cyan oben in der Umspannhalle. Nur der Weg zu Cyan braucht Schächte: einen hinauf und einen hinab.",
+    "Die Quelle am rechten Rand läuft gerade nach Norden in den Umspanner für Violett, und Violett folgt der oberen Kante nach Westen. Die andere Quelle steigt durch einen Schacht in die Umspannhalle und läuft dort am rechten Rand nach Norden in den Umspanner für Cyan. Cyan geht in der Mitte hinunter und fällt kurz vor der Senke in den Kabelkeller zurück.",
+    "Werksstrom zu Violett: zwei Felder nach Norden, in den Umspanner, als Violett weiter, ein Feld nach Norden, drei Felder nach Westen, ein Feld nach Süden, ein Feld nach Westen in die Senke. Werksstrom zu Cyan: ein Feld nach Süden, ein Feld nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Norden, ein Feld nach Osten, zwei Felder nach Norden, in den Umspanner, als Cyan weiter, zwei Felder nach Westen, drei Felder nach Süden, ein Feld nach Westen, durch den Schacht eine Etage hinab, ein Feld nach Westen in die Senke."
+   ],
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "out": 0,
+     "raw": true
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "out": 2,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "entry": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "entry": 1
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 7,
+    "elbow": 8,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 2
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 0,
+     "z": 1,
+     "in": 2,
+     "out": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "in": 2,
+     "out": 0
+    }
+   ]
+  },
+  {
+   "id": "TB5",
+   "title": "Licht im Tal",
+   "floors": [
+    "Umspannhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Die orange Leitung gehört zur Beleuchtung hier drin, die bleibt am Stadtnetz. Der Rest kommt aus der einen Werksquelle. Und sieh dir die Wand an, da steckt ein Papierstreifen drin."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Unten im Tal ist gerade Licht angegangen. In Häusern, die seit Jahren keiner mehr anschließen wollte. Sag mir noch einmal, dass das falsch ist."
+   },
+   "description": "Teile den Werksstrom auf zwei Umspanner auf. Orange kommt aus einer normalen Quelle.",
+   "hints": [
+    "Orange kommt aus einer normalen Quelle und hat den kürzesten Weg. Der Splitter gehört direkt unter den Umspanner für Violett.",
+    "Der Werksstrom läuft durch die Mitte weit nach Norden bis zum Splitter. Ein Ast geht geradeaus in den Umspanner für Violett, der andere weicht nach Westen aus und kommt von Osten in den für Cyan. Cyan läuft am linken Rand hinunter, weicht ihrer Senke nach Osten aus und erreicht sie von Süden.",
+    "Werksstrom: ein Feld nach Westen, vier Felder nach Norden in den Splitter. Ein Ast: ein Feld nach Norden, in den Umspanner, als Violett weiter, drei Felder nach Osten, ein Feld nach Süden in die Senke; der andere: ein Feld nach Westen, ein Feld nach Norden, ein Feld nach Westen, in den Umspanner, als Cyan weiter, zwei Felder nach Süden, ein Feld nach Osten, zwei Felder nach Süden, ein Feld nach Westen, ein Feld nach Norden in die Senke."
+   ],
+   "logbook": {
+    "id": "L25",
+    "title": "Protokollstreifen HL-3",
+    "from": "Leitrechner HL-3",
+    "text": "Umspannwerk Talsperre, Leitrechner HL-3. Heute alle Umspanner einzeln abgeschlossen, auf Anweisung von Dr. Lorentz. Sie hat jeden Schlüssel zweimal gedreht. Dann hat sie gesagt, ich soll wach bleiben und zählen.",
+    "x": 1,
+    "y": 5,
+    "z": 0
+   },
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "C",
+     "color": "#ffbd59",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "out": 0
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 3,
+     "y": 5,
+     "z": 0,
+     "out": 3,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "C",
+     "color": "#ffbd59",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "entry": 3
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 5,
+     "y": 1,
+     "z": 0,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 5,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 7,
+    "elbow": 9,
+    "splitter": 1,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "in": 1,
+     "out": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "in": 2,
+     "out": 1
+    }
+   ]
+  },
+  {
+   "id": "TB6",
+   "title": "Drei Farben",
+   "floors": [
+    "Umspannhalle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Cyan, Violett und Orange, alles aus Werksstrom. Zum ersten Mal hängt hier nichts am Stadtnetz. Wenn das hält, hätten wir genug für alle."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Es hält. Und jetzt leg die Hand auf den Boden. Spürst du das? Das ist kein Umspanner."
+   },
+   "description": "Alle drei Farben kommen aus Werksstrom: eine Quelle für einen Umspanner, die andere für zwei.",
+   "hints": [
+    "Die nördlichere Werksquelle versorgt nur Cyan. Die andere wird geteilt und versorgt Violett und Orange.",
+    "Die nördliche Quelle biegt sofort in den Umspanner für Cyan, und Cyan folgt der oberen Kante nach Westen. Die andere Quelle geht nach Westen los und trifft gleich auf den Splitter: Ein Ast geht nach Osten in den Umspanner für Orange, der andere läuft am unteren Rand weit nach Westen und kommt von Süden in den für Violett.",
+    "Werksstrom zu Orange und Violett: ein Feld nach Westen, ein Feld nach Süden in den Splitter. Ein Ast: zwei Felder nach Süden, drei Felder nach Westen, zwei Felder nach Norden, in den Umspanner, als Violett weiter, zwei Felder nach Osten, ein Feld nach Norden, ein Feld nach Westen in die Senke; der andere: zwei Felder nach Osten, in den Umspanner, als Orange weiter, zwei Felder nach Süden in die Senke. Werksstrom zu Cyan: ein Feld nach Norden, ein Feld nach Westen, in den Umspanner, als Cyan weiter, vier Felder nach Westen, ein Feld nach Süden, ein Feld nach Osten in die Senke."
+   ],
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "out": 3,
+     "raw": true
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 5,
+     "y": 1,
+     "z": 0,
+     "out": 0,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "entry": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "entry": 1
+    },
+    {
+     "id": "C",
+     "color": "#ffbd59",
+     "x": 5,
+     "y": 5,
+     "z": 0,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 10,
+    "elbow": 8,
+    "splitter": 1,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "in": 1,
+     "out": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "in": 2,
+     "out": 1
+    },
+    {
+     "id": "C",
+     "color": "#ffbd59",
+     "x": 5,
+     "y": 3,
+     "z": 0,
+     "in": 3,
+     "out": 2
+    }
+   ]
+  },
+  {
+   "id": "TB7",
+   "title": "Rote Marke",
+   "floors": [
+    "Kabelkeller",
+    "Umspannhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Zähler am Schaltfeld steht auf dreizehn. Mit den beiden hier sind es fünfzehn. Die rote Marke ist bei siebzehn. Ich sag’s nur."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Fünfzehn, nicht siebzehn. Ich passe auf, Brandt. Versprochen."
+   },
+   "description": "Verbinde beide Farben. Für die eine geht es vom Kabelkeller hinauf, für die andere hinab.",
+   "hints": [
+    "Beide Umspanner stehen in der Umspannhalle. Die Quelle im Kabelkeller muss also hinauf, und Cyan muss dafür hinab zur Senke.",
+    "Die Quelle in der Umspannhalle läuft am linken Rand nach Norden in den Umspanner für Cyan. Gleich dahinter fällt Cyan in den Kabelkeller, läuft hinunter und am unteren Rand nach Osten. Die andere Quelle macht einen Bogen über den rechten Rand, steigt hinauf und kommt von Osten in den Umspanner für Violett. Violett geht unten herum und am rechten Rand wieder nach Norden.",
+    "Werksstrom zu Cyan: ein Feld nach Norden, ein Feld nach Westen, zwei Felder nach Norden, in den Umspanner, als Cyan weiter, ein Feld nach Osten, durch den Schacht eine Etage hinab, drei Felder nach Süden, drei Felder nach Osten in die Senke. Werksstrom zu Violett: ein Feld nach Norden, ein Feld nach Osten, zwei Felder nach Süden, ein Feld nach Westen, durch den Schacht eine Etage hinauf, ein Feld nach Westen, in den Umspanner, als Violett weiter, ein Feld nach Süden, zwei Felder nach Osten, zwei Felder nach Norden, ein Feld nach Westen, ein Feld nach Norden, ein Feld nach Westen in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Zählerstand: dreizehn Umspanner in Betrieb, nach diesem Anschluss fünfzehn. Rote Marke bei siebzehn, Bedeutung nicht dokumentiert. Ich empfehle, sie nicht durch Ausprobieren zu klären."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "out": 0,
+     "raw": true
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "out": 0,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "entry": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 0,
+     "z": 1,
+     "entry": 1
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 8,
+    "elbow": 11,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 2
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "in": 2,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 2,
+     "z": 1,
+     "in": 1,
+     "out": 2
+    }
+   ]
+  },
+  {
+   "id": "TB8",
+   "title": "Das Umspannwerk",
+   "floors": [
+    "Kabelkeller",
+    "Umspannhalle"
+   ],
+   "before": {
+    "from": "Direktor Vell",
+    "text": "Das Umspannwerk geht ans Netz, ob Ihr Werkmeister zählt oder nicht. Schließen Sie die letzte Reihe an. Okafor, Sie haben mir selbst vorgerechnet, was es bringt."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Siebzehn. Der Zeiger steht auf der Marke. Und draußen steigt das Wasser im Stausee. Es hat seit Tagen nicht geregnet."
+   },
+   "description": "Verbinde beide Farben über zwei Etagen. Einer der drei Umspanner wird nicht gebraucht.",
+   "hints": [
+    "Violett hat zwei Umspanner. Der westliche liegt verlockend nah am Weg der ersten Quelle, wird aber nicht gebraucht. Der für Cyan steht oben in der Umspannhalle.",
+    "Die Quelle in der Ecke läuft am linken Rand nach Süden, steigt in die Umspannhalle und geht dort nach Norden in den Umspanner für Cyan. Cyan macht einen Bogen, läuft quer durch die Halle zum rechten Rand und dann hinunter. Die andere Quelle geht unten nach Westen, steigt in Stufen bis zur oberen Kante und kommt von Westen in den Umspanner für Violett. Dahinter führt ein Schacht hinauf zur Senke.",
+    "Werksstrom zu Cyan: zwei Felder nach Süden, durch den Schacht eine Etage hinauf, ein Feld nach Norden, in den Umspanner, als Cyan weiter, ein Feld nach Norden, ein Feld nach Osten, zwei Felder nach Süden, drei Felder nach Osten, zwei Felder nach Süden, ein Feld nach Westen in die Senke. Werksstrom zu Violett: ein Feld nach Süden, ein Feld nach Westen, drei Felder nach Norden, ein Feld nach Westen, ein Feld nach Norden, ein Feld nach Osten, in den Umspanner, als Violett weiter, ein Feld nach Osten, ein Feld nach Süden, durch den Schacht eine Etage hinauf, ein Feld nach Westen in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "raw": true
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "out": 2,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 4,
+     "z": 1,
+     "entry": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 1,
+     "z": 1,
+     "entry": 1
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 7,
+    "elbow": 11,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 2
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 1,
+     "z": 1,
+     "in": 2,
+     "out": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "in": 2,
+     "out": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "in": 3,
+     "out": 1
+    }
+   ]
+  }
+ ]
+}

@@ -355,6 +355,13 @@ with sync_playwright() as p:
     pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));s.story.boards={TA1:[[4,'straight',0]]};localStorage.setItem('hydra-logic-v2-save',JSON.stringify(s))}")
     pg.goto(URL+'?story');pg.wait_for_selector('.story-next');pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200)
     check('Kapitel 25: gespeichertes Teil auf dem Umspanner wird verworfen',pg.query_selector('[data-cell="4"].trafo') is not None and pg.evaluate("[...document.querySelectorAll('.cell')].filter(c=>/^Gerade/.test(c.getAttribute('aria-label')||'')).length")==0)
+    # V2.69.0: Kapitel 26 – zwei Werksquellen, drei Umspanner
+    pg.evaluate("()=>{const done={};HydraStory.forEach(c=>{if(c.chapter<26)c.missions.forEach(m=>done[m.id]=1)});done.TB1=done.TB2=1;localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{},story:{done,choices:{hl7:'isolate'},hint:{layers:1,radio:1}}}))}")
+    pg.goto(URL+'?story');pg.wait_for_selector('.story-next')
+    check('Kapitel 26: geöffnet, mit Werkstatt Schaltfeld','Das Umspannwerk' in pg.inner_text('.story-chapter') and 'Schaltfeld' in pg.inner_text('.story-ws'))
+    pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200)
+    k26=pg.evaluate("[document.querySelectorAll('.cell.trafo').length,document.documentElement.scrollHeight<=innerHeight]")
+    check('Kapitel 26: „Der blinde Kasten“ mit drei Umspannern, kein Scrollen',k26==[3,True],k26)
     pg.click('#exitGame');pg.evaluate("v=>v===null?localStorage.removeItem('hydra-logic-v2-save'):localStorage.setItem('hydra-logic-v2-save',v)",vor)
     # V2.55.0: Prototyp Nachwachsen (?phasen) – Übersicht, Erklärung, Phase 1 ohne Eingriffszähler, kein Spielstand
     pg.goto(URL+'?phasen');pg.wait_for_selector('[data-phase]')
