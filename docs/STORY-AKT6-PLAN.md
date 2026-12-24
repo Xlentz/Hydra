@@ -1,0 +1,96 @@
+# Akt VI „Die sechs Rechner“ – Kapitelplan (Entwurf, 24.12.2026)
+
+Status: **Entwurf zur Freigabe, nichts davon umgesetzt.** Grundlage: `docs/STORY-GESAMTBILD.md` (Akt VI, Kopf 5, Wendung W4, Easter Egg 10),
+Abschlusstext von Akt V, offene Fäden aus `docs/STORY-AKT5-PLAN.md`.
+
+## Rahmen
+- **Ort:** das Archiv der Leitrechner. Etagen-Namen kurz halten (höchstens neun Zeichen), z. B. „Kabelraum“, „Rechner“, „Leitstand“;
+  höchstens drei Etagen.
+- **Aufhänger:** HL-3 zählt im Umspannwerk weiter, obwohl er in den Akten als abgeschaltet steht. Sein Signal führt ins Archiv.
+- **Aufbau:** sechs Kapitel, sechs Rechner. Jedes Kapitel weckt einen von ihnen kurz auf. Jeder hat eine eigene Art zu sprechen und eine eigene
+  Abschiedsmeldung.
+- **Wendung W4 (Ende):** Alle sechs haben das Werk gedämpft, alle sechs wurden auf Anweisung der Bauleitung abgeschaltet. Vell wusste es und
+  tritt offen auf. Kopf 5 erwacht, weil im Archiv niemand mehr dämpft.
+- **Mira und Brandt** melden sich getrennt und reden nicht miteinander. Über Vells Befehle sind sie sich am Ende einig, über das Werk nicht. Die
+  Entscheidung 2 bleibt am Ende von Akt VIII.
+- **Nicht vorwegnehmen:** Die Leitwarte steht auf dem unsterblichen Kopf (W5, Akt VIII); der Nachfolger von HL-7 (geheimer Epilog).
+- **Freischaltung:** nach dem Finale von Akt V.
+
+Schon festgelegt und zu beachten: HL-1 meldete die Ausschläge an die Bauleitung und sah die Quellen wandern (L2, L9). HL-2 genehmigte Abnehmer, die
+„von unten“ kamen (L5). HL-3 sollte wach bleiben und zählen (L25, L26, L29). HL-4 wurde abgeschaltet, weil er den Bau aufhielt (L3). Über HL-5 und
+HL-6 ist noch nichts erzählt. HL-7 weiß von sechs abgeschalteten Vorgängern (L4).
+
+## Neue Mechanik: Sammler
+Ein **neues Bauteil zum Selberlegen**, das erste seit Akt I. Es ist das Gegenstück zum Splitter: zwei Eingänge, ein Ausgang.
+
+| Regel | Vorschlag | Begründung |
+|---|---|---|
+| Form | wie der Splitter, nur mit umgekehrten Pfeilen: ein Eingang gegenüber dem Ausgang, einer an der Seite, drehbar | gut wiederzuerkennen |
+| Was hineindarf | zwei Leitungen **derselben Farbe**; beide Eingänge müssen Strom führen | verschiedene Farben bleiben getrennt wie überall |
+| Wozu | Es gibt jetzt zwei oder drei Quellen einer Farbe, aber weniger Senken. Die Grundregel „jede Quelle erreicht alle Senken ihrer Farbe“ bleibt wörtlich gleich | keine neue Siegbedingung nötig; ein Stutzen nimmt nur eine Leitung an, also muss vorher gesammelt werden |
+| Sammler und Splitter | zusammen erlaubt: erst sammeln, dann teilen | zwei Quellen, zwei Senken |
+| Werksstrom | zwei Werksleitungen vor einem Umspanner sammeln; auch Stadtstrom und umgespannter Strom derselben Farbe dürfen zusammen | hebt die Beschränkung aus Akt V bewusst auf |
+| Bauteilleiste | höchstens sieben Knöpfe wie bisher: Sammler, Splitter, Schacht und Kreuzung nie alle vier in einer Mission | Touch-Ziele bleiben groß genug |
+
+Die Einsätze sind nicht betroffen.
+
+## Machbarkeit (Wegwerf-Versuch vom 24.12.2026, nicht Teil des Projekts)
+Eigener kleiner Löser mit Zufallsbrettern, je 30 Sekunden Suche, höchstens 60.000 Suchschritte je Brett, nur eindeutig lösbare Bretter gezählt:
+
+| Brett | gefunden | Suchaufwand Mitte / Höchstwert |
+|---|---|---|
+| 1 Etage 5 × 5, zwei Quellen, eine Senke | 1.022 | 1.656 / 34.039 |
+| 1 Etage 6 × 5, dazu eine zweite Farbe | 155 | 5.240 / 57.517 |
+| 1 Etage 6 × 5, zwei Quellen, zwei Senken (Sammler und Splitter) | 14 | 10.568 / 58.442 |
+| 1 Etage 6 × 5, drei Quellen, zwei Sammler | 31 | 6.540 / 58.130 |
+| 1 Etage 6 × 5, zwei Farben mit je einem Sammler | 4 | 46.236 / 57.811 |
+| 1 Etage 6 × 5, zwei Werksquellen vor einem Umspanner | 50 | 6.942 / 38.895 |
+| 1 Etage 6 × 5, Stadtstrom und Werksstrom in Cyan | 68 | 6.687 / 57.554 |
+| 2 Etagen 5 × 4, dazu eine zweite Farbe | 1 | 436 |
+| 2 Etagen mit Splitter, 3 Etagen | 0 | – |
+
+**Mehrere Etagen:** Die Zufallssuche reicht dafür nicht. Ein Sammler ist aber ein rückwärts laufender Splitter: Vertauscht man Quellen und Senken,
+wird aus einem Splitter-Brett ein Sammler-Brett. Geprüft an 16 vorhandenen Story-Brettern mit ein bis vier Etagen: überall dieselbe Lösungszahl (drei
+weitere waren für den Versuch zu aufwendig). Die vorhandenen Generatoren lassen sich also weiterverwenden. Das gilt nicht für Bretter, auf denen
+dieselbe Farbe sammelt **und** teilt; die brauchen eigene Suche.
+**Nicht untersucht:** Störfälle, Phasen und Rohrpost zusammen mit dem Sammler. Der Versuch lief ohne die Spiellogik der App.
+**Vergleich:** Als festes Feld auf dem Brett statt als Bauteil ergab der Sammler leichtere Rätsel (Mitte 561 statt 5.240 bei zwei Farben).
+
+## Kapitel (6 Kapitel, 48 Missionen + 5 Werkstatt = 53 Aufgaben)
+| Kap. | Titel | Rechner | Missionen | Schwerpunkt | Werkstatt |
+|---|---|---|---|---|---|
+| 31 | Wer zählt da? | HL-3, der Zähler | 8 | Einführung Sammler, 1–2 Etagen | Sammelschiene |
+| 32 | Der erste Rechner | HL-1, der Warner | 9 | Sammler und Splitter, drei Quellen | Bandlaufwerk |
+| 33 | Anforderung von unten | HL-2, der Gehorsame | 9 | Störfälle: Risse, neue Abnehmer, verlegte Quellen | Relais |
+| 34 | Baustopp | HL-4, der Verweigerer | 8 | Nachwachsen: Eine zweite Quelle derselben Farbe bricht auf und muss dazu | Notschalter |
+| 35 | Gemeinsame Leitung | HL-5, der Vermittler | 8 | Stadt- und Werksstrom in einer Farbe, Umspanner, Rohrpost | Taktgeber |
+| 36 | Die sechs Rechner (Finale) | HL-6, der Letzte | 6 | bis zu drei Etagen und drei Phasen; Kopf 5, Vell tritt offen auf (W4) | – |
+
+- **Schwierigkeit:** Kapitel 31 beginnt bei Einfach bis Mittel, weil ein neues Bauteil dazukommt. Ab Kapitel 33 Mittel bis Schwer, Finale Experte.
+  In Akt V waren die Kapitel 25–28 am Anfang leichter als „durchgehend Schwer“; ich plane das diesmal gleich so ein.
+- **Logbuch:** 6 Einträge (L30–L35), einer davon nur bei „HL-7 isoliert“.
+- **Easter Egg 10:** Jeder der sechs Rechner bekommt eine Abschiedsmeldung im Logbuch-Stil. Wer alle sechs gelesen hat, bekommt einen
+  zusätzlichen Eintrag. Vorschlag: Dieser Bonus zählt nicht für das geheime Ende.
+- **Entscheidung 1 wirkt weiter:** Neu gestartet spricht HL-7 mit seinen Vorgängern; isoliert bleibt er stumm und schreibt nur Auszüge.
+- **XP-Vorschlag:** Kapitel 31–32 je 1.200, 33–34 je 1.300, 35 je 1.400, 36 je 2.200, Werkstatt 100; zusammen 67.400. Die Story allein kommt damit
+  von 151.500 auf 218.900 XP.
+
+## Technik
+- Neues Bauteil in Spiellogik, Löser, Generatoren, „Auto“, Bauteilleiste, 3D-Ansicht, Fluss-Animation, Fehlermeldungen, Handbuch und
+  Kurzerklärung „Neu: Sammler“. Größter Eingriff: Eine Leitung endet nicht mehr nur an einer Senke, sondern wartet im Sammler auf die zweite.
+- **Spielstand:** Gespeicherte Story-Bretter kennen dann ein weiteres Bauteil. Das Format bleibt gleich; `storyClean` und ein Test werden ergänzt.
+- **Absicherung:** Alle bisherigen Bretter behalten Lösung und Lösungszahl; Spiel und Löser werden wieder auf Zufallsbrettern verglichen, dazu der
+  Umkehrtest aus dem Versuch.
+- **Kennungen:** Missions-IDs UA* bis UF*, Werkstatt R26–R30.
+
+## Vorgehen
+1. Freigabe dieses Plans.
+2. V2.74.0: Prototyp mit 5 Übungen (`index.html?sammler`), ohne Spielstand; dabei Umbenennung der Mission TE1 „Licht im Tal“ in „Für das Tal“
+   (Kapitel 26 hat schon eine Mission „Licht im Tal“). Spieltest auf dem iPhone.
+3. Kapitel 31–36 einzeln, je mit Freigabe vor der Veröffentlichung.
+
+## Offene Entscheidungen
+1. **Sammler:** Bauteil zum Selberlegen (Vorschlag) oder festes Feld wie Ventil und Umspanner?
+2. **Aufbau:** ein Rechner je Kapitel, mit eigener Stimme (Vorschlag)?
+3. **Mira und Brandt:** bleiben zerstritten, sind sich nur gegen Vell einig (Vorschlag)?
+4. **Umfang:** 53 Aufgaben, 67.400 XP, zuerst der Prototyp (Vorschlag)?
