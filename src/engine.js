@@ -327,6 +327,7 @@
             const t = f.data;
             if (!cur.raw) return fail("Der Umspanner nimmt nur Werksstrom (W).");
             if (t.in !== entry) return fail("Hier ist nicht der Eingang des Umspanners.");
+            if (!level.targets.some(q => q.id === t.id)) return fail(`Für ${t.id} gibt es noch keine Senke.`); // V2.71.0: Umspanner für eine spätere Phase
             if (seen.has(i)) return fail("Kreislauf erkannt.");
             seen.add(i);
             if (!claim(i)) return fail("Der Umspanner ist schon belegt.");
@@ -414,7 +415,8 @@
     // Werksleitungen gemeinsam prüfen: Welche von ihnen eine Senke, einen Messpunkt oder ein Ventil versorgt, ist frei.
     const raw = routes.filter((r, i) => level.sources[i].raw);
     if (raw.length && raw.every(r => r.ok)) {
-      const ids = new Set(["W", ...(level.trafos || []).map(t => t.id)]), on = new Set(raw.flatMap(r => r.path.map(g => g.id + ":" + g.index)));
+      // V2.71.0: Messpunkte und Ventile einer Farbe zählen erst, wenn es eine Senke dafür gibt (Phasen-Missionen)
+      const ids = new Set(["W", ...(level.trafos || []).map(t => t.id).filter(id => level.targets.some(q => q.id === id))]), on = new Set(raw.flatMap(r => r.path.map(g => g.id + ":" + g.index)));
       const miss = list => (list || []).find(o => ids.has(o.id) && !on.has(o.id + ":" + at(o.x, o.y, o.z)));
       const t = miss(level.targets), c = miss(level.checkpoints), v = miss(level.valves), o = t || c || v, last = raw[raw.length - 1];
       if (o) Object.assign(last, { ok: false, errAt: at(o.x, o.y, o.z), reason: t ? `Senke ${o.id} bekommt noch keinen Strom.` : c ? `Strom ${o.id} muss durch seinen Messpunkt laufen.` : `Strom ${o.id} muss durch sein Ventil laufen.` });
@@ -486,7 +488,7 @@
     // Kleiner Zuschlag, wenn die Seite einer noch offenen Senke derselben Farbe auf dieser Etage näher kommt (nur bei Gleichstand wirksam)
     const pull = (i, d, id) => {
       const [x, y, z] = pos(i); let best = 0;
-      const goals = id === "W" ? (level.trafos || []).filter(t => !A.color.has(key(t))).map(t => ({ ...t, entry: t.in })) : level.targets.filter(t => t.id === id && !A.reached.has(key(t)));
+      const goals = id === "W" ? (level.trafos || []).filter(t => !A.color.has(key(t)) && level.targets.some(q => q.id === t.id)).map(t => ({ ...t, entry: t.in })) : level.targets.filter(t => t.id === id && !A.reached.has(key(t)));
       for (const t of goals) if (id && t.z === z) {
         const gx = t.x + DELTA[t.entry].x - x, gy = t.y + DELTA[t.entry].y - y; best = Math.max(best, gx * DELTA[d].x + gy * DELTA[d].y > 0 ? 1 : 0); }
       return best;
@@ -527,5 +529,10 @@
     return miss ? indexOf(miss.x, miss.y, level.cols) : bad.path[bad.path.length - 1].index;
   }
 
-  root.HydraEngine = Object.freeze({ DIR, OPP, PIECES, portsFor, splitterDirections, indexOf, validateLevel, simulate, solutionMap, withFixed, simulateLayers, shaftPort, suggestLayer, flat, faultCell });
+  // V2.71.0: Quellen und Senken einer Phasen-Mission. Farben erscheinen mit ihrer Phase (phases[k].ids); Werksquellen heißen alle W und
+  // tragen deshalb die Nummer ihrer Phase im Feld phase (fehlt = von Anfang an).
+  function phaseHas(m, p, o) { return o.raw ? (o.phase || 0) <= p : m.phases.slice(0, p + 1).some(q => q.ids.includes(o.id)); }
+  function phaseNew(m, p, o) { return p > 0 && phaseHas(m, p, o) && !phaseHas(m, p - 1, o); }
+
+  root.HydraEngine = Object.freeze({ DIR, OPP, PIECES, portsFor, splitterDirections, indexOf, validateLevel, simulate, solutionMap, withFixed, simulateLayers, shaftPort, suggestLayer, flat, faultCell, phaseHas, phaseNew });
 })(typeof window !== "undefined" ? window : globalThis);

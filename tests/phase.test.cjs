@@ -15,17 +15,17 @@ check(proto.missions.length === 5, 'fünf Übungen');
 for (const m of [...proto.missions, ...storyPh]) {
   const K = o => (o.z * m.rows + o.y) * m.cols + o.x; let prev = null, prevInv = null, ok = true, why = '';
   // V2.60.0: Hindernisse und feste Teile nie auf Quellen/Senken, auch nicht auf solchen, die erst später erscheinen
-  const fixed = [...m.walls, ...m.sources, ...m.targets, ...(m.valves || []), ...(m.tubes || []).flatMap(t => [t.a, t.b])].map(K);
+  const fixed = [...m.walls, ...m.sources, ...m.targets, ...(m.valves || []), ...(m.trafos || []), ...(m.tubes || []).flatMap(t => [t.a, t.b])].map(K);
   if (new Set(fixed).size !== fixed.length) { ok = false; why = 'zwei feste Teile auf einem Feld'; }
   for (const [p, ph] of m.phases.entries()) {
-    const ids = m.phases.slice(0, p + 1).flatMap(q => q.ids), inv = Object.fromEntries(TYPES.map(t => [t, ph.inventory[t] || 0]));
-    const L = { ...m, sources: m.sources.filter(o => ids.includes(o.id)), targets: m.targets.filter(o => ids.includes(o.id)), inventory: inv };
+    const has = o => E.phaseHas(m, p, o), inv = Object.fromEntries(TYPES.map(t => [t, ph.inventory[t] || 0]));
+    const L = { ...m, sources: m.sources.filter(has), targets: m.targets.filter(has), inventory: inv };
     const r = solve(L, 3); if (r.count !== 1) { ok = false; why = `Phase ${p + 1}: ${r.count} Lösungen`; break; }
     const S = toPlacements(L, r.sols[0], E.portsFor);
     if (!E.simulateLayers(L, S).ok) { ok = false; why = `Phase ${p + 1}: Engine lehnt ab`; break; }
     if (prev) {
       if (TYPES.some(t => inv[t] < prevInv[t])) { ok = false; why = `Phase ${p + 1}: Bestand sinkt`; break; }
-      const fresh = [...m.sources, ...m.targets].filter(o => ph.ids.includes(o.id));
+      const fresh = [...m.sources, ...m.targets].filter(o => E.phaseNew(m, p, o));
       if (fresh.some(o => prev.has(K(o)))) { ok = false; why = `Phase ${p + 1}: neue Quelle/Senke auf altem Netz`; break; }
       if (E.simulateLayers(L, prev).ok) { ok = false; why = `Phase ${p + 1}: altes Netz löst schon`; break; }
       const mc = minChanges(prev, S, inv); if (mc !== ph.minChanges) { ok = false; why = `Phase ${p + 1}: Ziel ${ph.minChanges}, berechnet ${mc}`; break; }

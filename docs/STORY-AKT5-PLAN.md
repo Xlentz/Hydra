@@ -1,7 +1,7 @@
 # Akt V „Die Talsperre“ – Kapitelplan (freigegeben am 23.12.2026)
 
 Status: **freigegeben am 23.12.2026, alle vier Punkte wie vorgeschlagen.** Prototyp „Umspanner“ seit V2.67.0 (`index.html?umspanner`),
-auf dem iPhone abgenommen am 23.12.2026. Kapitel 25 seit V2.68.0, Kapitel 26 seit V2.69.0, Kapitel 27 seit V2.70.0, Kapitel 28–30 folgen. Grundlage: `docs/STORY-GESAMTBILD.md` (Akt V, Kopf 4), Abschlusstext von Akt IV,
+auf dem iPhone abgenommen am 23.12.2026. Kapitel 25 seit V2.68.0, Kapitel 26 seit V2.69.0, Kapitel 27 seit V2.70.0, Kapitel 28 seit V2.71.0, Kapitel 29–30 folgen. Grundlage: `docs/STORY-GESAMTBILD.md` (Akt V, Kopf 4), Abschlusstext von Akt IV,
 offene Fäden aus `docs/AUDIT-V2.62.md`.
 
 ## Rahmen
@@ -102,3 +102,10 @@ Stand V2.70.0: Kapitel 27 „Hochwasser“ (9 Missionen + Werkstatt „Schützta
 geplant ist es also nicht. Offene Fäden für Kapitel 28: Fünfzehn Umspanner sind wieder aus, zwei laufen für die Pumpen, der Pegel fällt; Vell
 fragt, warum sie stillstehen. Je mehr Werksstrom, desto höher der See (L26). Eine Welle kam aus der Mitte des Sees, das Sickerwasser ist warm
 (Kopf 4, erst im Finale auflösen). Der Eintrag nur für „HL-7 isoliert“ steht für Akt V noch aus.
+
+Stand V2.71.0: Kapitel 28 „Probelauf“ (9 Missionen + Werkstatt „Turbinenlager“, Logbuch L27 „Probelauf, Blatt drei“ von Dr. Lorentz) umgesetzt,
+alle zehn Aufgaben in Phasen: sieben in zwei, drei in drei Phasen. Einordnung: Werkstatt Einfach, TD1–TD4 Mittel, TD5–TD9 Schwer; das Finale liegt
+mit 403.000 Suchknoten doppelt so hoch wie das von Kapitel 27. Offene Fäden für Kapitel 29: Turm 10 leuchtet, das Tal auch, der See steht wieder so
+hoch wie vor dem Hochwasser. Vell nennt den Probelauf jetzt „Betrieb“. Am Ende bricht eine Quelle auf, ohne dass jemand etwas angeschlossen hat, so
+wie es Lorentz’ Blatt drei beschreibt. Im alten Fett des Turbinenlagers steckte Sand vom Seegrund, obwohl das Lager oben in der Halle sitzt. Der Logbuch-Eintrag
+nur für „HL-7 isoliert“ steht für Akt V noch aus.

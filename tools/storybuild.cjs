@@ -69,7 +69,9 @@ function build(n) {
       lv = { ...g.level, inventory: g.level.phases[g.level.phases.length - 1].inventory, phases: g.level.phases.map((p, k) => k ? { ...p, text: m.growText[k - 1] } : p) };
       const res = E.simulateLayers(lv, g.nets[g.nets.length - 1]); if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt das Netz der letzten Phase ab`);
       usedZ = res.routes; const gids = lv.phases[lv.phases.length - 1].ids; // V2.58.0: wachsen zwei Farben zugleich nach, beschreibt der Hinweis beide
-      h3 = gids.map(id => ({ A: 'Cyan', B: 'Violett', C: 'Orange' })[id] + ' am Ende: ' + describe(lv, res.routes.find(x => x.id === id)).replace(/\.$/, '') + '.').join(' ');
+      // V2.71.0: Kommt die Farbe aus einem Umspanner, beschreibt der Hinweis die Werksleitung, die ihn versorgt
+      const isRaw = x => lv.sources[res.routes.indexOf(x)].raw, show = [...new Set(gids.map(id => res.routes.find(x => isRaw(x) ? x.path.some(q => q.kind === 'trafo' && q.id === id) : x.id === id)))];
+      h3 = show.map(x => (isRaw(x) ? rawName(lv, x) : COLW[x.id]) + ' am Ende: ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
     } else if (m.spec && m.spec.fault) { // Störfall (seit V2.37.0, Prototyp): Startbrett mit altem Netz, Ziel = kleinste Zahl an Eingriffen
       const f = makeFault(m.spec); if (!f) throw new Error(`${n} ${m.id}: Seed liefert keinen Störfall`);
       lv = f.level; const res = E.simulateLayers(lv, toPlacements(lv, f.solution, E.portsFor));

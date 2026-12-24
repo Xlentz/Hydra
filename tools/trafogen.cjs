@@ -21,7 +21,8 @@ function gen(spec,seed){const R=rng(seed*7919+13),ri=n=>Math.floor(R()*n),{cols,
  for(let i=0;i<(spec.decoy||0);i++)tr(ids[ri(ids.length)]);
  for(let i=0;i<Math.floor(N*layers*(spec.walls||0));i++)L.walls.push(free());
  const big={straight:12,elbow:12,splitter:spec.raw.reduce((n,c)=>n+c.length-1,0),cross:0,shaft:spec.shafts?3:0};
- const r=solve({...L,inventory:big},300);if(!r.count)return null;
+ const lim=spec.budget||Infinity; // V2.71.0: Seeds mit zu langer Suche überspringen (gehört zur Spec, damit das Brett wiederholbar bleibt)
+ const r=solve({...L,inventory:big},300,lim);if(!r.count)return null;
  const lay=s=>new Set(s.split(' ').map(e=>Math.floor(+e.split(':')[0]/N))).size;
  const cand=r.sols.filter(s=>s&&lay(s)===layers).map(s=>({s,n:s.split(' ').length})).sort((a,b)=>a.n-b.n);if(!cand.length)return null;
  const pick=cand[ri(Math.min(cand.length,4))],inv={straight:0,elbow:0,splitter:0,cross:0,shaft:0};
@@ -31,9 +32,9 @@ function gen(spec,seed){const R=rng(seed*7919+13),ri=n=>Math.floor(R()*n),{cols,
    const q=c[ri(c.length)];taken.add(q.index);const o={id,color:COL[id],x:q.x,y:q.y,z:q.z};
    if(kind==='valve'){L.valves.push({...o,dir:q.exit});inv.straight--;pick.s=pick.s.split(' ').filter(e=>+e.split(':')[0]!==q.index).join(' ')}else L.checkpoints.push(o)}}
  const mine=new Set(pick.s.split(' ').map(e=>+e.split(':')[0]));let L2={...L,inventory:inv},q=null;
- for(let t=0;t<40;t++){q=solve(L2,50);if(q.count===1)break;const o=q.sols.find(s=>s!==pick.s);if(!o)return null;const c=o.split(' ').map(e=>+e.split(':')[0]).filter(k=>!mine.has(k));if(!c.length)return null;L2={...L2,walls:[...L2.walls,pos(c[ri(c.length)])]}}
+ for(let t=0;t<40;t++){q=solve(L2,50,lim);if(q.cut)return null;if(q.count===1)break;const o=q.sols.find(s=>s!==pick.s);if(!o)return null;const c=o.split(' ').map(e=>+e.split(':')[0]).filter(k=>!mine.has(k));if(!c.length)return null;L2={...L2,walls:[...L2.walls,pos(c[ri(c.length)])]}}
  if(!q||q.count!==1||q.sols[0]!==pick.s)return null;
- const re=solve(L2,3);if(re.count!==1||!E.simulateLayers(L2,toPlacements(L2,pick.s,E.portsFor)).ok)return null;
+ const re=solve(L2,3,lim);if(re.cut||re.count!==1||!E.simulateLayers(L2,toPlacements(L2,pick.s,E.portsFor)).ok)return null;
  return {level:L2,solution:pick.s,nodes:re.nodes,pieces:pick.n}}
 function lageplan(L,solution){const {cols,rows,layers}=L,K=(x,y,z)=>(z*rows+y)*cols+x,m=toPlacements(L,solution,E.portsFor),cell=new Map(),D='NOSW';
  for(const rt of E.simulateLayers(L,m).routes)for(const p of rt.path)if(p.kind==='pipe'||p.kind.startsWith('shaft'))cell.set(p.index,(p.id||rt.id).toLowerCase()+(p.kind==='pipe'?({straight:'-',elbow:'+',splitter:'Y',valve:'>'})[p.type]:p.kind==='shaft'?'^'+D[p.entry]:'v'+D[p.exit]));

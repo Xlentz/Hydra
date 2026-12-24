@@ -21,7 +21,9 @@ check(seg(1).id === 'W' && seg(2).id === 'A' && seg(3).id === 'A' && seg(3).colo
 check(/keinen Werksstrom/.test(why(E.simulateLayers({ ...row, trafos: [] }, new Map([...two, [2, S(0)]])))), 'Senke lehnt Werksstrom ab');
 check(/Eingang/.test(why(E.simulateLayers({ ...row, trafos: [o('A', 2, 0, { in: 1, out: 3 })] }, two))), 'Eingang gilt nur in einer Richtung');
 check(/nur Werksstrom/.test(why(E.simulateLayers({ ...row, sources: [o('A', 0, 0, { out: 1 })] }, two))), 'Umspanner lehnt Netzstrom ab');
-check(/falsche Senke/.test(why(E.simulateLayers({ ...row, trafos: [o('B', 2, 0, { in: 3, out: 1 })] }, two))), 'Zielfarbe muss zur Senke passen');
+const wrong = { ...row, trafos: [o('B', 2, 0, { in: 3, out: 1 })] };
+check(/falsche Senke/.test(why(E.simulateLayers({ ...wrong, rows: 2, targets: [...row.targets, o('B', 0, 1, { entry: 1 })] }, two))), 'Zielfarbe muss zur Senke passen');
+check(/noch keine Senke/.test(why(E.simulateLayers(wrong, two))), 'Umspanner ohne Senke seiner Farbe (spätere Phase) wird gemeldet');
 check(E.simulateLayers({ ...row, checkpoints: [o('W', 1, 0), o('A', 3, 0)] }, two).ok, 'Messpunkt W davor, Messpunkt A dahinter');
 check(/Messpunkt/.test(why(E.simulateLayers({ ...row, checkpoints: [o('A', 1, 0)] }, two))), 'Messpunkt A vor dem Umspanner zählt nicht');
 check(E.simulateLayers({ ...row, valves: [o('W', 1, 0, { dir: 1 })] }, new Map([[3, S(0)]])).ok, 'Ventil W lässt Werksstrom durch');

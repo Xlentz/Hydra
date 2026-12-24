@@ -46,15 +46,15 @@ const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : `[data-phase="$
     const F = m.fault ? 1 : 0, at = o => (o.z * m.rows + o.y) * m.cols + o.x, phasesOf = F ? [{ ids: [...new Set(m.sources.map(s => s.id))], inventory: m.inventory, minChanges: m.fault.minChanges }] : m.phases || [{ ids: m.sources.map(s => s.id), inventory: m.inventory }];
     let start = new Map(F ? m.prebuilt.map(o => [at(o), { type: o.type, rotation: o.rotation || 0, ...(o.link ? { link: at(o.link) } : {}) }]) : []), ok = true;
     for (const [p, ph] of phasesOf.entries()) {
-      const ids = phasesOf.slice(0, p + 1).flatMap(q => q.ids);
-      const L = { ...m, sources: m.sources.filter(o => ids.includes(o.id)), targets: m.targets.filter(o => ids.includes(o.id)), inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0, ...ph.inventory } };
+      const has = o => !m.phases || E.phaseHas(m, p, o);
+      const L = { ...m, sources: m.sources.filter(has), targets: m.targets.filter(has), inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0, ...ph.inventory } };
       const r = solve(L, 3); if (r.count !== 1) throw new Error(`${m.id} Phase ${p + 1}: ${r.count} Lösungen`);
       const S = toPlacements(L, r.sols[0], E.portsFor);
       await layer(0);
       const kicker = await pg.$eval('.gs-kicker', e => e.textContent);
       const c0 = p || F ? await pg.$eval('#faultCount', e => e.textContent) : '–';
       let pulse = 0; if (p) { for (let z = 0; z < m.layers; z++) { await layer(z); pulse += await pg.$$eval('#board .cell.new-target', e => e.length); } await layer(0); } // V2.58.0: alle Etagen
-      const pulseWant = p ? [...m.sources, ...m.targets].filter(o => ph.ids.includes(o.id)).length : 0;
+      const pulseWant = p ? [...m.sources, ...m.targets].filter(o => E.phaseNew(m, p, o)).length : 0;
       if (p === 1 && mi === 0) { // „Neu starten“ in Phase 2 setzt auf den Beginn der Phase zurück, das Netz bleibt
         const k0 = [...start.keys()][0]; await layer(Math.floor(k0 / N)); await pg.click(`[data-cell="${k0}"]`); await pg.waitForTimeout(60);
         const c1x = await pg.$eval('#faultCount', e => e.textContent);
@@ -90,12 +90,17 @@ const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : `[data-phase="$
       }
       await layer(0); const c1 = p || F ? await pg.$eval('#faultCount', e => e.textContent) : '–';
       const sh = await pg.evaluate(() => [document.documentElement.scrollHeight, innerHeight]);
+      const cut = await pg.evaluate(() => { const o = [], cc = document.querySelector('.gs-chips'), lc = cc && [...cc.children].pop(); // V2.71.0: Darstellung in jeder Phase
+        if (lc && lc.getBoundingClientRect().right > cc.getBoundingClientRect().right + 0.5) o.push('Ziel-Anzeige abgeschnitten');
+        document.querySelectorAll('[data-piece] .gs-tile-label, .gs-kicker').forEach(e => { if (e.scrollWidth > e.clientWidth + 1) o.push('abgeschnitten: ' + e.textContent.trim()); });
+        const f = document.querySelector('#gameFeedback'); if (f && f.scrollHeight > f.clientHeight + 1) o.push('Meldung abgeschnitten: ' + f.textContent); return o; });
+      if (cut.length) console.log(`  FEHLER Darstellung ${m.id} Phase ${p + 1}: ${cut.join('; ')}`);
       if (shots) await pg.screenshot({ path: path.join(shots, `${m.id}-p${p + 1}-gebaut.png`) });
       await pg.click('#testBtn'); await pg.waitForSelector('#modalBackdrop.show', { timeout: 6000 }).catch(() => {}); await pg.waitForTimeout(200);
       const title = await pg.$eval('#modalTitle', e => e.textContent).catch(() => ''), extra = await pg.$eval('#modalExtra', e => e.textContent).catch(() => '');
       if (shots) await pg.screenshot({ path: path.join(shots, `${m.id}-p${p + 1}-ende.png`) });
       const last = p === phasesOf.length - 1, nx = phasesOf[p + 1];
-      const pOk = (!m.phases || kicker.includes(`PHASE ${p + 1}/${phasesOf.length}`)) && /Kein gültiger/.test(fb0) && sh[0] <= sh[1]
+      const pOk = (!m.phases || kicker.includes(`PHASE ${p + 1}/${phasesOf.length}`)) && /Kein gültiger/.test(fb0) && sh[0] <= sh[1] && !cut.length
         && (!(p || F) || (c0 === `0/${ph.minChanges}` && c1 === `${ph.minChanges}/${ph.minChanges}` && (F || pulse === pulseWant)))
         && (last ? /ALLE QUELLEN VERSORGT|MISSION ERFÜLLT|REPARATUR ABGESCHLOSSEN/.test(title) && extra.includes('BESTANDEN') && !extra.includes('überschritten') : /Nachgewachsen/i.test(title) && extra.includes('Nachschub') && extra.includes(`höchstens ${nx.minChanges}`));
       if (!pOk) ok = false;

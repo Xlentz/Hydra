@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.70.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.71.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -375,6 +375,14 @@ with sync_playwright() as p:
     f27=pg.evaluate(farben);soll={**{str(i):'#c8ff3d' for i in (4,10,12,13,14,15,16,18)},**{str(i):'#19e5ff' for i in (19,20,21,25,27)}}
     check('Kapitel 27: Pumpenhaus zeigt beim Öffnen Werksstrom vor und Cyan nach dem Umspanner',all(f27.get(k)==v for k,v in soll.items()),f27)
     check('Kapitel 27: Ziel höchstens 5 Eingriffe',pg.inner_text('#faultCount')=='0/5',pg.inner_text('#faultCount'))
+    pg.click('#exitGame');
+    # V2.71.0: Kapitel 28 – Nachwachsen mit Umspannern: zu Beginn nur Quellen und Senken der ersten Phase, Umspanner stehen schon da
+    pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));HydraStory.forEach(c=>{if(c.chapter<28)c.missions.forEach(m=>s.story.done[m.id]=1)});localStorage.setItem('hydra-logic-v2-save',JSON.stringify(s))}")
+    pg.goto(URL+'?story');pg.wait_for_selector('.story-next');pg.click('[data-story="27:0"]');pg.wait_for_selector('#modalBackdrop.show')
+    check('Kapitel 28: Funkspruch erklärt den wartenden Umspanner','wartet auf eine spätere Phase' in pg.inner_text('#modalBackdrop'),pg.inner_text('#modalBackdrop'))
+    pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200)
+    k28=pg.evaluate("[document.querySelectorAll('.cell.trafo').length,document.querySelectorAll('.gs-chip').length,document.querySelector('.gs-kicker').textContent.includes('PHASE 1/2'),document.documentElement.scrollHeight<=innerHeight]")
+    check('Kapitel 28: „Auftrag von oben“ Phase 1/2 mit zwei Umspannern und einem Ziel, kein Scrollen',k28==[2,1,True,True],k28)
     pg.click('#exitGame');pg.evaluate("v=>v===null?localStorage.removeItem('hydra-logic-v2-save'):localStorage.setItem('hydra-logic-v2-save',v)",vor)
     # V2.55.0: Prototyp Nachwachsen (?phasen) – Übersicht, Erklärung, Phase 1 ohne Eingriffszähler, kein Spielstand
     pg.goto(URL+'?phasen');pg.wait_for_selector('[data-phase]')

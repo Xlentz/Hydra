@@ -4,7 +4,8 @@
 // vollem Inventar. Aufruf: node tools/layersolve.cjs  → Lösungsanzahl je Prototyp-Level (tools/layers-proto.cjs).
 const fs = require('fs'), path = require('path');
 const D = [[0,-1],[1,0],[0,1],[-1,0]];
-function solve(L, cap = 50) {
+// V2.71.0: limit = Obergrenze an Suchschritten (nur für Generatoren); wird sie erreicht, ist cut gesetzt und die Zählung unvollständig.
+function solve(L, cap = 50, limit = Infinity) {
   const { cols, rows } = L, K = (x,y,z) => (z*rows + y)*cols + x;
   const block = new Set([...L.walls, ...L.sources, ...L.targets].map(o => K(o.x,o.y,o.z)));
   const tgt = new Map(L.targets.map(t => [K(t.x,t.y,t.z), t]));
@@ -14,7 +15,8 @@ function solve(L, cap = 50) {
   const tubeAt = new Map(); for (const t of L.tubes || []) { tubeAt.set(K(t.a.x,t.a.y,t.a.z), [t, t.a, t.b]); tubeAt.set(K(t.b.x,t.b.y,t.b.z), [t, t.b, t.a]); } const tUsed = new Set();
   // Umspanner (seit V2.67.0): festes Feld, nimmt nur Werksstrom (Quellen mit raw, Kennung W) und gibt ihn in seiner Farbe aus. id = Strom an dieser Stelle.
   const trAt = new Map((L.trafos || []).map(t => [K(t.x,t.y,t.z), t])), trUsed = new Set(), raw = trAt.size > 0;
-  const allServed = () => L.targets.every(t => reached.has(K(t.x,t.y,t.z))) && (L.checkpoints || []).every(c => onColor(K(c.x,c.y,c.z), c.id)) && (L.valves || []).every(v => vUsed.has(K(v.x,v.y,v.z)));
+  const allServed = () => L.targets.every(t => reached.has(K(t.x,t.y,t.z))) && (L.checkpoints || []).every(c => !active(c.id) || onColor(K(c.x,c.y,c.z), c.id)) && (L.valves || []).every(v => !active(v.id) || vUsed.has(K(v.x,v.y,v.z)));
+  const active = id => id === 'W' || L.targets.some(t => t.id === id); // V2.71.0: Farben späterer Phasen zählen noch nicht
   const onColor = (k, id) => { const u = used.get(k); return u === 'X' ? pass.get(k+':0') === id || pass.get(k+':1') === id : !!u && u.endsWith(id); };
   const used = new Map(); const inv = { splitter: 0, cross: 0, ...L.inventory }; const pass = new Map(); const reached = new Set(); const sols = []; let nodes = 0;
   const srcs = L.sources;
@@ -25,7 +27,7 @@ function solve(L, cap = 50) {
     const cps = (L.checkpoints || []).filter(c => c.id === s.id).map(c => K(c.x,c.y,c.z)), vls = (L.valves || []).filter(v => v.id === s.id).map(v => K(v.x,v.y,v.z));
     return walk(s.x, s.y, s.z, s.out, s.id, () => s.raw ? color(i+1) : targets.every(k => reached.has(k)) && cps.every(k => onColor(k, s.id)) && vls.every(k => vUsed.has(k)) && color(i+1));
     function walk(x,y,z,out,id,done) {
-      nodes++;
+      if (++nodes > limit) return true;
       const nx = x + D[out][0], ny = y + D[out][1];
       if (nx<0||ny<0||nx>=cols||ny>=rows) return false;
       const k = K(nx,ny,z);
@@ -56,7 +58,7 @@ function solve(L, cap = 50) {
     }
   }
   color(0);
-  return { count: sols.length, sols, nodes };
+  return { count: sols.length, sols, nodes, cut: nodes > limit };
 }
 // Lösung (Text aus solve) in Bauteile für Engine.simulateLayers umwandeln. Schacht: Code = Richtung seines Anschlusses.
 function toPlacements(L, sol, portsFor) {

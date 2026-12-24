@@ -1,0 +1,1377 @@
+{
+ "chapter": 28,
+ "act": 5,
+ "title": "Probelauf",
+ "intro": "Vell schließt Turm 10 an die Talsperre an, zur Probe, wie er sagt. Mit jedem neuen Abnehmer bricht irgendwo eine Werksquelle auf. Bau das Netz Phase für Phase um.",
+ "recap": "Bisher: Fünfzehn Umspanner sind aus, zwei laufen für die Pumpen, und der Stausee fällt. Vell hat nicht nach dem Wasser gefragt, sondern nach den Umspannern.",
+ "missions": [
+  {
+   "id": "TD1",
+   "title": "Auftrag von oben",
+   "floors": [
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Direktor Vell",
+    "text": "Fünfzehn Umspanner stehen still, und Turm 10 steht im Dunkeln. Das ändern wir. Ein Tag Probelauf, mit allem, was die Talsperre hergibt. Beginnen Sie mit Cyan."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Ein Abnehmer mehr, eine Quelle mehr. Als hätte sie nur darauf gewartet, dass jemand fragt."
+   },
+   "description": "Versorge Cyan. Danach bricht eine zweite Werksquelle auf.",
+   "hints": [
+    "Du hast fast nur Bögen. Der Werksstrom steigt am linken Rand kurz an und fällt dann von oben in den Umspanner. Cyan schlängelt sich danach nach Osten.",
+    "Leg Cyan hinter dem Umspanner gerade nach Osten, dann werden Bögen frei. Die neue Quelle macht einen Bogen nach Westen, fällt dort hinunter und kommt von links in den Umspanner für Violett.",
+    "Werksstrom zu Violett am Ende: ein Feld nach Norden, ein Feld nach Westen, zwei Felder nach Süden, ein Feld nach Osten, in den Umspanner, als Violett weiter, ein Feld nach Osten in die Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "out": 0,
+     "color": "#c8ff3d",
+     "raw": true
+    },
+    {
+     "id": "W",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "out": 0,
+     "color": "#c8ff3d",
+     "raw": true,
+     "phase": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 5,
+     "y": 4,
+     "z": 0,
+     "entry": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 5,
+     "y": 3,
+     "z": 0,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 5,
+    "elbow": 6
+   },
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "in": 0,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "in": 3,
+     "out": 1
+    }
+   ],
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 2,
+      "elbow": 6
+     }
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 5,
+      "elbow": 6
+     },
+     "minChanges": 6,
+     "rebuild": 4,
+     "text": "Kaum läuft Cyan, bricht direkt über dem zweiten Umspanner eine Werksquelle auf. Vor einer Minute war dort nur Beton."
+    }
+   ]
+  },
+  {
+   "id": "TD2",
+   "title": "Zweiter Abnehmer",
+   "floors": [
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Seit die Umspanner aus sind, ist es im Tal wieder dunkel. Eine Quelle, ein Umspanner, Cyan für die Häuser dort. Damit fangen wir an."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Dieselbe Quelle, doppelte Last, und der Zeiger hat nicht einmal gezuckt. Mir wäre wohler, er hätte."
+   },
+   "description": "Versorge Cyan. Danach kommt ein neuer Abnehmer dazu.",
+   "hints": [
+    "Der Werksstrom geht nach Osten, fällt und kommt von rechts in den Umspanner. Cyan macht auf dem Weg nach Süden einen Schlenker nach Osten, denn du hast nur eine Gerade.",
+    "Cyan darf jetzt gerade nach Süden laufen, das spart Bögen. Aus der Geraden hinter der Werksquelle wird ein Splitter: Der neue Ast geht nach Osten in den Umspanner für Violett. Violett fällt am rechten Rand und biegt unten nach Westen ab.",
+    "Werksstrom am Ende: ein Feld nach Osten, ein Feld nach Süden in den Splitter. Ein Ast: ein Feld nach Süden, ein Feld nach Westen, in den Umspanner, als Cyan weiter, ein Feld nach Westen, drei Felder nach Süden in die Senke; der andere: zwei Felder nach Osten, in den Umspanner, als Violett weiter, drei Felder nach Süden, ein Feld nach Westen in die Senke."
+   ],
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "out": 1,
+     "color": "#c8ff3d",
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 5,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "entry": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 3,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 7,
+    "splitter": 1
+   },
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "in": 1,
+     "out": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 5,
+     "y": 1,
+     "z": 0,
+     "in": 3,
+     "out": 2
+    }
+   ],
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 1,
+      "elbow": 7
+     }
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 5,
+      "elbow": 7,
+      "splitter": 1
+     },
+     "minChanges": 7,
+     "rebuild": 5,
+     "text": "Diesmal bricht nichts auf. Aber der Turm verlangt Violett, und zwar aus derselben Werksquelle."
+    }
+   ]
+  },
+  {
+   "id": "TD3",
+   "title": "Ungerufen",
+   "floors": [
+    "Schaltwarte"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Bevor wir noch mehr wecken, will ich wissen, was die Stadt selbst verbraucht. Cyan kommt hier aus dem Stadtnetz und muss über den Messpunkt."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Umspanner stand leer, und genau daneben kommt eine Quelle hoch. Außerdem schleift die Turbine. Das Lager ist hin, das nehm ich mit."
+   },
+   "description": "Cyan muss über den Messpunkt. Danach bricht eine Quelle auf.",
+   "hints": [
+    "Der Messpunkt sitzt am linken Rand, oben in der Ecke von Cyans Weg. Auf dem Weg nach Süden macht Cyan danach einen Schlenker nach Osten.",
+    "Hinter dem Messpunkt kann Cyan gerade nach Süden fallen, dann werden Bögen frei. Der Werksstrom geht oben in die Ecke und von oben in den Umspanner. Violett läuft eine Spalte weiter links ganz hinunter und biegt am unteren Rand nach Westen ab.",
+    "Werksstrom am Ende: ein Feld nach Osten, ein Feld nach Süden, in den Umspanner, als Violett weiter, ein Feld nach Westen, vier Felder nach Süden, ein Feld nach Westen in die Senke."
+   ],
+   "reward": "bearing",
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 5,
+     "z": 0,
+     "out": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "W",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "out": 1,
+     "color": "#c8ff3d",
+     "raw": true,
+     "phase": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 5,
+     "z": 0,
+     "entry": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 5,
+     "z": 0,
+     "entry": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 7,
+    "elbow": 7
+   },
+   "checkpoints": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "color": "#19e5ff"
+    }
+   ],
+   "trafos": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 5,
+     "y": 1,
+     "z": 0,
+     "in": 0,
+     "out": 3
+    }
+   ],
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 2,
+      "elbow": 7
+     }
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 7,
+      "elbow": 7
+     },
+     "minChanges": 9,
+     "rebuild": 4,
+     "text": "Die Stadt braucht weniger, als Vell behauptet. Da bricht oben eine Werksquelle auf, gleich neben einem leeren Umspanner. Bestellt hatte sie niemand."
+    }
+   ]
+  },
+  {
+   "id": "R24",
+   "title": "Turbinenlager",
+   "floors": [
+    "Werkbank"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Turbinenlager, Kugel für Kugel geputzt und neu gefettet. Auf dem Prüfstand fangen wir klein an: eine Werksquelle, ein Umspanner."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Dreht wie neu. Im alten Fett steckte Sand vom Seegrund. Das Lager sitzt aber hoch oben in der Halle. Da kommt kein Sand hin."
+   },
+   "description": "Werkstatt: Versorge erst Cyan, dann auch Violett.",
+   "hints": [
+    "Der Werksstrom macht am oberen Rand einen kleinen Bogen nach Süden und kommt von links in den Umspanner. Cyan fällt am rechten Rand und biegt dann nach Westen in die Senke.",
+    "Leg den Werksstrom am oberen Rand gerade, dann werden Bögen frei. Die neue Quelle läuft am unteren Rand nach Westen bis in die Ecke und steigt von unten in den Umspanner für Violett.",
+    "Werksstrom zu Violett am Ende: vier Felder nach Westen, ein Feld nach Norden, in den Umspanner, als Violett weiter, ein Feld nach Norden in die Senke."
+   ],
+   "kind": "repair",
+   "part": "bearing",
+   "cols": 5,
+   "rows": 4,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 1,
+     "color": "#c8ff3d",
+     "raw": true
+    },
+    {
+     "id": "W",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "out": 3,
+     "color": "#c8ff3d",
+     "raw": true,
+     "phase": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "entry": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 6,
+    "elbow": 6
+   },
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "in": 3,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "in": 2,
+     "out": 0
+    }
+   ],
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 1,
+      "elbow": 6
+     }
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 6,
+      "elbow": 6
+     },
+     "minChanges": 6,
+     "rebuild": 4,
+     "text": "Das Lager dreht. Jetzt unter Last: Die zweite Werksquelle kommt dazu, wie in der Halle."
+    }
+   ]
+  },
+  {
+   "id": "TD4",
+   "title": "Zwei Messpunkte",
+   "floors": [
+    "Umspannhalle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Zwei Messpunkte, eine Werksquelle. Ich will wissen, ob sie stärker wird, wenn wir mehr ziehen. Der Werksstrom muss über beide."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Der Wert steigt mit jedem Abnehmer. Das Werk gibt, was man verlangt. Brandt sagt, es nimmt auch etwas. Ich kann nur nicht messen, was."
+   },
+   "description": "Werksstrom über beide Messpunkte, dann bricht eine Quelle auf.",
+   "hints": [
+    "Beide Messpunkte liegen oberhalb des Umspanners für Cyan. Der Werksstrom steigt, macht oben einen Bogen nach Osten und kommt über den unteren Messpunkt in den Umspanner. Cyan läuft unten herum zum linken Rand.",
+    "Die alte Werksquelle biegt jetzt gleich zum unteren Messpunkt ab. Den oberen übernimmt die neue: Sie geht nach Osten, steigt über den Messpunkt und kommt am oberen Rand von rechts in den Umspanner für Violett. Der andere für Violett bleibt leer.",
+    "Werksstrom zu Violett am Ende: ein Feld nach Süden, drei Felder nach Osten, zwei Felder nach Norden, zwei Felder nach Westen, in den Umspanner, als Violett weiter, ein Feld nach Westen in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Zwei Messpunkte, eine Werksquelle. Führ den Werksstrom über beide, dann kann ich vergleichen: Wie viel gibt das Werk ohne uns, und wie viel mit uns?"
+     }
+    }
+   },
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "out": 0,
+     "color": "#c8ff3d",
+     "raw": true
+    },
+    {
+     "id": "W",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "out": 2,
+     "color": "#c8ff3d",
+     "raw": true,
+     "phase": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "entry": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 6,
+    "elbow": 8
+   },
+   "checkpoints": [
+    {
+     "id": "W",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "color": "#c8ff3d"
+    },
+    {
+     "id": "W",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "color": "#c8ff3d"
+    }
+   ],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "in": 0,
+     "out": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "in": 1,
+     "out": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "in": 1,
+     "out": 2
+    }
+   ],
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 8
+     }
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 6,
+      "elbow": 8
+     },
+     "minChanges": 10,
+     "rebuild": 8,
+     "text": "Sie wird stärker. Und am linken Rand bricht eine zweite Quelle auf. Für Violett stehen zwei Umspanner bereit, gebraucht wird nur einer."
+    }
+   ]
+  },
+  {
+   "id": "TD5",
+   "title": "Stunde drei",
+   "floors": [
+    "Grundablass",
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Turm zieht, also müssen wir wieder in den Grundablass. Die Quelle steht oben in der Halle, der Umspanner für Cyan unten. Und unten in der Wand steckt etwas."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Zwei Abnehmer, zwei Quellen. Mira schreibt mit, Stunde für Stunde. Wir sind erst bei Stunde fünf, sagt sie, und der Strich geht steil nach oben."
+   },
+   "description": "Versorge Cyan unten. Danach bricht oben eine Quelle auf.",
+   "hints": [
+    "Der Schacht gehört an den linken Rand. In der Halle macht der Werksstrom einen kleinen Bogen dorthin, unten fällt er in die Ecke und läuft nach Osten in den Umspanner. Cyan macht danach einen Schlenker nach Norden.",
+    "Leg Cyan am unteren Rand gerade, dann reichen die Bögen. Die neue Quelle steigt am rechten Rand in ihren Umspanner. Violett geht nach Westen, gleich durch einen Schacht hinab und unten weiter nach Westen in die Senke.",
+    "Werksstrom zu Violett am Ende: ein Feld nach Osten, zwei Felder nach Norden, in den Umspanner, als Violett weiter, ein Feld nach Westen, durch den Schacht eine Etage hinab, ein Feld nach Süden, zwei Felder nach Westen in die Senke."
+   ],
+   "logbook": {
+    "id": "L27",
+    "title": "Probelauf, Blatt drei",
+    "from": "Dr. Lorentz",
+    "text": "Stunde drei: drei Abnehmer angeschlossen, drei Quellen aufgebrochen. Stunde neun: kein neuer Abnehmer, trotzdem eine neue Quelle. Es wartet nicht mehr, bis man fragt. Versuch abgebrochen.",
+    "x": 1,
+    "y": 2,
+    "z": 0
+   },
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "W",
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "out": 0,
+     "color": "#c8ff3d",
+     "raw": true
+    },
+    {
+     "id": "W",
+     "x": 3,
+     "y": 4,
+     "z": 1,
+     "out": 1,
+     "color": "#c8ff3d",
+     "raw": true,
+     "phase": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "entry": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "entry": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 7,
+    "shaft": 2
+   },
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "in": 3,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 2,
+     "z": 1,
+     "in": 2,
+     "out": 3
+    }
+   ],
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "elbow": 7,
+      "shaft": 1
+     }
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 7,
+      "shaft": 2
+     },
+     "minChanges": 8,
+     "rebuild": 4,
+     "text": "Kaum läuft Cyan, bricht in der Halle die nächste Werksquelle auf. Ihr Umspanner steht am rechten Rand, die Senke für Violett liegt unten."
+    }
+   ]
+  },
+  {
+   "id": "TD6",
+   "title": "Stockwerk um Stockwerk",
+   "floors": [
+    "Umspannhalle"
+   ],
+   "before": {
+    "from": "Direktor Vell",
+    "text": "Der Turm geht Stockwerk für Stockwerk in Betrieb. Stellen Sie sich darauf ein, dass Ihre Halle nachziehen muss. Zweimal, mindestens."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Turm hat jetzt mehr Anschlüsse als das ganze Tal. Und oben schrauben sie schon die nächsten an die Wand."
+   },
+   "description": "Versorge alle Senken. Das Netz wächst zweimal.",
+   "hints": [
+    "Am Anfang macht der Werksstrom einen kleinen Bogen nach Süden, bevor er in den Umspanner für Cyan geht. Für Violett wird aus dem ersten Bogen ein Splitter: Ein Ast geht geradeaus weiter, der andere unten herum in den zweiten Umspanner.",
+    "Für Orange rückt der Splitter ein Feld nach Westen, dann fällt der zweite Ast gerade in den Umspanner für Violett. Orange läuft in Stufen nach Westen und teilt sich: Ein Ast geht zum linken Rand und von dort in die Senke, der andere unten herum in die zweite.",
+    "Orange am Ende: ein Feld nach Süden, zwei Felder nach Westen, ein Feld nach Süden, ein Feld nach Westen in den Splitter. Ein Ast: zwei Felder nach Westen, ein Feld nach Norden, ein Feld nach Osten in die Senke; der andere: ein Feld nach Süden, zwei Felder nach Osten, ein Feld nach Norden in die Senke."
+   ],
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "out": 3,
+     "color": "#c8ff3d",
+     "raw": true
+    },
+    {
+     "id": "C",
+     "x": 5,
+     "y": 2,
+     "z": 0,
+     "out": 2,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "entry": 3,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "entry": 3,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "C",
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "entry": 2,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 8,
+    "elbow": 7,
+    "splitter": 2
+   },
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "in": 1,
+     "out": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "in": 0,
+     "out": 1
+    }
+   ],
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 2,
+      "elbow": 4
+     }
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 4,
+      "splitter": 1
+     },
+     "minChanges": 4,
+     "rebuild": 3,
+     "text": "Die unteren Stockwerke verlangen Violett. Eine neue Quelle gibt es nicht, nur einen neuen Abnehmer an der alten."
+    },
+    {
+     "ids": [
+      "C"
+     ],
+     "inventory": {
+      "straight": 8,
+      "elbow": 7,
+      "splitter": 2
+     },
+     "minChanges": 15,
+     "rebuild": 4,
+     "text": "Jetzt speist Vell den Turm von zwei Seiten: Orange kommt aus dem Stadtnetz, mit einer Quelle und zwei Senken."
+    }
+   ]
+  },
+  {
+   "id": "TD7",
+   "title": "Gleichzeitig",
+   "floors": [
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Cyan aus dem Stadtnetz hält die Halle am Laufen, an zwei Stellen. Zwei Umspanner stehen bereit, falls wieder etwas aufbricht. Und es wird etwas aufbrechen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "In derselben Sekunde. Mit Quellen, die nacheinander kommen, kann ich leben. Aber die hier sprechen sich ab."
+   },
+   "description": "Versorge Cyan. Danach brechen zwei Werksquellen auf.",
+   "hints": [
+    "Cyan läuft am unteren Rand nach Westen, steigt und biegt nach Osten ab. Dort teilt ein Splitter: Ein Ast geht nach Norden, der andere weiter nach Osten und von oben in die Senke bei der Quelle.",
+    "Cyan steigt jetzt gleich neben seiner Quelle ein Feld und geht erst dann eine Spalte weiter nach Westen, das spart Geraden. Die Quelle am oberen Rand fällt, läuft nach Osten und steigt am rechten Rand in den Umspanner für Violett. Die andere geht oben herum in den für Orange, danach fällt Orange am linken Rand.",
+    "Werksstrom zu Violett am Ende: zwei Felder nach Süden, zwei Felder nach Osten, zwei Felder nach Norden, in den Umspanner, als Violett weiter, ein Feld nach Westen, ein Feld nach Süden in die Senke. Werksstrom zu Orange am Ende: ein Feld nach Norden, ein Feld nach Westen, in den Umspanner, als Orange weiter, fünf Felder nach Süden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Zwei Drucksignale unter der Halle, Abstand null Sekunden. Ich kenne kein Ereignis, das so pünktlich ist. Bring zuerst Cyan ans Netz, dann warten wir gemeinsam."
+     }
+    }
+   },
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 5,
+     "z": 0,
+     "out": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "W",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#c8ff3d",
+     "raw": true,
+     "phase": 1
+    },
+    {
+     "id": "W",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "out": 0,
+     "color": "#c8ff3d",
+     "raw": true,
+     "phase": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "A",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": 5,
+     "z": 0,
+     "entry": 0,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 9,
+    "elbow": 9,
+    "splitter": 1
+   },
+   "trafos": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "in": 2,
+     "out": 3
+    },
+    {
+     "id": "C",
+     "color": "#ffbd59",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "in": 1,
+     "out": 2
+    }
+   ],
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 3,
+      "splitter": 1
+     }
+    },
+    {
+     "ids": [
+      "B",
+      "C"
+     ],
+     "inventory": {
+      "straight": 9,
+      "elbow": 9,
+      "splitter": 1
+     },
+     "minChanges": 15,
+     "rebuild": 3,
+     "text": "Nicht etwas. Zwei. Beide Werksquellen sind in derselben Sekunde aufgebrochen, und jede hat ihren eigenen Umspanner."
+    }
+   ]
+  },
+  {
+   "id": "TD8",
+   "title": "Nachtschicht",
+   "floors": [
+    "Grundablass",
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Nachtschicht. Die orange Leitung ist die Beleuchtung, die bleibt am Stadtnetz. Wenn hier das Licht ausgeht, will ich nicht neben einer Werksquelle stehen."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Das Licht flackert im Takt der Quellen, und der See steht wieder so hoch wie vor dem Hochwasser. Ich habe es Vell gemeldet. Er wollte wissen, ob der Turm hell ist."
+   },
+   "description": "Versorge Orange. Danach brechen zwei Quellen auf.",
+   "hints": [
+    "Orange macht in der Halle erst einen Schlenker nach Osten und läuft dann unten herum zur Senke. Ist die Werksquelle im Grundablass da, legst du Orange zuerst gerade nach Süden. Der Werksstrom geht unten geradeaus nach Osten in den Umspanner.",
+    "Die Werksquelle in der Halle fällt gleich durch einen Schacht hinab, läuft unten nach Osten, steigt und kommt am oberen Rand in den Umspanner für Violett. Dafür fehlt eine Gerade: Führ Orange am unteren Rand durch einen Schacht hinab und durch den nächsten wieder hinauf.",
+    "Werksstrom zu Violett am Ende: ein Feld nach Norden, durch den Schacht eine Etage hinab, ein Feld nach Süden, drei Felder nach Osten, zwei Felder nach Norden, ein Feld nach Westen, in den Umspanner, als Violett weiter, ein Feld nach Westen, ein Feld nach Süden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "W",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "out": 1,
+     "color": "#c8ff3d",
+     "raw": true,
+     "phase": 1
+    },
+    {
+     "id": "W",
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "out": 0,
+     "color": "#c8ff3d",
+     "raw": true,
+     "phase": 2
+    },
+    {
+     "id": "C",
+     "x": 3,
+     "y": 1,
+     "z": 1,
+     "out": 2,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 2,
+     "y": 3,
+     "z": 1,
+     "entry": 3,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 8,
+    "elbow": 7,
+    "shaft": 3
+   },
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "in": 3,
+     "out": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "in": 1,
+     "out": 3
+    }
+   ],
+   "phases": [
+    {
+     "ids": [
+      "C"
+     ],
+     "inventory": {
+      "straight": 1,
+      "elbow": 7
+     }
+    },
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 6,
+      "elbow": 7
+     },
+     "minChanges": 6,
+     "rebuild": 4,
+     "text": "Im Grundablass bricht am linken Rand eine Werksquelle auf. Ihr Umspanner steht genau gegenüber."
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 8,
+      "elbow": 7,
+      "shaft": 3
+     },
+     "minChanges": 13,
+     "rebuild": 2,
+     "text": "Noch eine Werksquelle, diesmal in der Halle. Ihr Umspanner steht aber unten. Geraden sind knapp, dafür liegen Schächte bereit."
+    }
+   ]
+  },
+  {
+   "id": "TD9",
+   "title": "Probelauf",
+   "floors": [
+    "Grundablass",
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Direktor Vell",
+    "text": "Die letzte Stunde des Probelaufs. Zuerst Orange für die Baustelle, danach kommt alles an den Turm, was die Halle noch hat. Ich stehe selbst am Schalter."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Turm 10 leuchtet, und das Tal leuchtet mit. Vell sagt, der Probelauf ist beendet, ab heute heißt es Betrieb. Und eben ist unten noch eine Quelle aufgebrochen, Mira. Angeschlossen hatte niemand etwas."
+   },
+   "description": "Versorge Orange. Das Netz wächst danach zweimal.",
+   "hints": [
+    "Orange steigt durch einen Schacht in die Halle und teilt sich dort. Ein Ast geht nach Norden und oben in die Ecke, der andere nach Westen und durch einen zweiten Schacht wieder hinab zur Senke.",
+    "Für Cyan rückt der erste Schacht von Orange ein Feld nach Westen. Der Werksstrom steigt in der Ecke in die Halle, macht einen Schlenker nach Norden und läuft nach Osten in den Umspanner. Für Violett streichst du den Schlenker: Unten entsteht ein Splitter, sein neuer Ast geht geradeaus nach Norden in den zweiten Umspanner.",
+    "Werksstrom am Ende: ein Feld nach Westen, durch den Schacht eine Etage hinauf, ein Feld nach Osten in den Splitter. Ein Ast: zwei Felder nach Osten, in den Umspanner, als Cyan weiter, ein Feld nach Norden in die Senke; der andere: zwei Felder nach Norden, in den Umspanner, als Violett weiter, ein Feld nach Norden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "C",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "out": 1,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "W",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "out": 3,
+     "color": "#c8ff3d",
+     "raw": true,
+     "phase": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "C",
+     "x": 4,
+     "y": 0,
+     "z": 1,
+     "entry": 3,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "C",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "entry": 1,
+     "color": "#ffbd59"
+    },
+    {
+     "id": "A",
+     "x": 3,
+     "y": 3,
+     "z": 1,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 1,
+     "z": 1,
+     "entry": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 2,
+    "elbow": 6,
+    "splitter": 2,
+    "shaft": 3
+   },
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 4,
+     "z": 1,
+     "in": 3,
+     "out": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "in": 2,
+     "out": 0
+    }
+   ],
+   "phases": [
+    {
+     "ids": [
+      "C"
+     ],
+     "inventory": {
+      "straight": 1,
+      "elbow": 2,
+      "splitter": 1,
+      "shaft": 2
+     }
+    },
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 1,
+      "elbow": 6,
+      "splitter": 1,
+      "shaft": 3
+     },
+     "minChanges": 10,
+     "rebuild": 3,
+     "text": "Im Grundablass bricht eine Werksquelle auf. Umspanner und Senke für Cyan liegen oben in der Halle, direkt übereinander."
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 2,
+      "elbow": 6,
+      "splitter": 2,
+      "shaft": 3
+     },
+     "minChanges": 3,
+     "rebuild": 4,
+     "text": "Der Schalter ist umgelegt, und der Turm verlangt auch noch Violett. Eine neue Quelle kommt nicht. Die eine muss für beides reichen."
+    }
+   ]
+  }
+ ]
+}
