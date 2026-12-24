@@ -128,7 +128,10 @@ function fitBoardSize(){const b=$("#board");if(!b||view!=="game")return;b.style.
 function fitHead(){for(const [q,min,wrap] of [[".gs-title .gs-kicker",8.5],[".gs-title h2",13,1],[".hs .brandname",12]]){const e=$(q);if(!e)continue;const y=e.style;y.fontSize=y.letterSpacing=y.whiteSpace=y.lineHeight="";
  let f=parseFloat(getComputedStyle(e).fontSize);const over=()=>e.scrollWidth>e.clientWidth;if(over()&&!q.startsWith(".hs"))y.letterSpacing="0";while(over()&&f>min){f-=.5;y.fontSize=f+"px"}
  if(wrap&&over()){y.whiteSpace="normal";y.lineHeight="1.1"} /* breite Ersatzschrift: lieber zwei Zeilen als „…“ */}}
-window.addEventListener("resize",()=>{clearTimeout(fitBoard.t);fitBoard.t=setTimeout(()=>{fitHead();fitBoard()},80)});
+// V2.71.0: Zielanzeige passt sich der Breite an – gemessen mit vollem Zähler („10/10“), damit sie beim Bauen nicht springt; zu breit = nur Buchstaben, sonst enger
+function fitChips(){const c=$(".gs-chips");if(!c||!c.lastElementChild)return;const n=$("#faultCount"),t=n&&n.textContent,m=currentLevel&&currentLevel.fault&&currentLevel.fault.minChanges;if(n&&m)n.textContent=`${m}/${m}`;
+ const wide=()=>c.lastElementChild.getBoundingClientRect().right>c.getBoundingClientRect().right+.5;c.classList.remove("compact","tight");if(wide())c.classList.add("compact");if(wide())c.classList.add("tight");if(n)n.textContent=t}
+window.addEventListener("resize",()=>{clearTimeout(fitBoard.t);fitBoard.t=setTimeout(()=>{fitHead();fitChips();fitBoard()},80)});
 function render(){
  document.body.dataset.view=view;
  const root=$("#app");
@@ -144,7 +147,7 @@ function render(){
  else if(view==="phases")root.innerHTML=phaseListHTML();
  else if(view==="trafos")root.innerHTML=trafoListHTML();
  bindCommon();
- fitHead();if(view==="game"){bindGame();fitBoard();}
+ fitHead();if(view==="game"){bindGame();fitChips();fitBoard();}
  if(view==="settings")bindSettings();
  if(view==="story")bindStory();
  if(view==="fault")bindFault();
@@ -275,7 +278,6 @@ const ICON={
 function starsHTML(n){return [0,1,2].map(i=>`<span class="gs-star ${i<n?"on":""}">${ICON.star}</span>`).join("")}
 // Werksstrom (V2.67.0): je Zielfarbe eines Umspanners ein Eintrag „W → A“
 function rawChips(l){return [...new Set(l.targets.map(t=>t.id))].filter(id=>l.trafos.some(t=>t.id===id)).map(id=>`<div class="gs-chip" style="--pair:${l.targets.find(t=>t.id===id).color}" title="Werksstrom → Umspanner ${esc(id)} → Senke ${esc(id)}"><span class="dot"></span><span><b class="raw">W</b><i class="to"> → ${esc(id)}</i></span></div>`)}
-function objectiveChipCount(l){return (l.fault?1:0)+(l.trafos&&l.trafos.length?rawChips(l).length:0)+l.sources.filter(s=>!s.raw).length} // V2.71.0: eine geteilte Werksquelle hat mehrere Ziele
 function objectiveChipsHTML(l){
  return (l.fault?`<div class="gs-chip fault-chip" id="faultChip" title="Eingriffe / Ziel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3L9 11L15 14L9 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span id="faultCount">${faultChanges()}/${l.fault.minChanges}</span></div>`:"")+(l.trafos&&l.trafos.length?rawChips(l):[]).join("")+l.sources.filter(s=>!s.raw).map(s=>`<div class="gs-chip" style="--pair:${s.color}" title="Quelle ${esc(s.id)} → alle Senken ${esc(s.id)}"><span class="dot"></span><span>${esc(s.id)}<i class="to"> → ${esc(s.id)}</i></span></div>`).join("");
 }
@@ -287,7 +289,7 @@ function gameHTML(){
  return `<section class="game-screen gs">
  <header class="gs-head"><button class="gs-icon-btn" id="exitGame" aria-label="Zurück zur Missionsübersicht">${ICON.back}</button><div class="gs-title"><div class="gs-kicker">${l.storyLabel?esc(l.headLabel||l.storyLabel):`${esc(levelLabel(l.id).toUpperCase())} · ${esc(l.sector.toUpperCase())}`}</div><h2${l.title.length>20?' class="long"':""} title="${esc(l.title)}">${esc(l.title)}</h2></div><div class="gs-side"><div class="gs-xp">${saveData.xp.toLocaleString("de-DE")} XP</div>${l.story?`<span class="radio-chip gs-radio" id="gsRadio" aria-label="Funkreserve ${radioInfo().left}">📻 ${radioInfo().left}</span>`:l.storyLabel?"":`<span class="gs-stars" aria-label="${p.stars} von 3 Sternen">${starsHTML(p.stars)}</span>`}</div></header>
  <div class="gs-card gs-bar">
-  <div class="gs-row"><div class="gs-chips${objectiveChipCount(l)>3?" compact":""}">${objectiveChipsHTML(l)}</div><button id="autoConnectBtn" class="gs-pill auto-connect ${auto?"on":""}" aria-pressed="${auto}">Auto ${auto?"an":"aus"}</button><button id="infoBtn" class="gs-pill gs-info" aria-expanded="false" aria-controls="gameDesc" aria-label="Aufgabe anzeigen">${ICON.info}</button></div>
+  <div class="gs-row"><div class="gs-chips">${objectiveChipsHTML(l)}</div><button id="autoConnectBtn" class="gs-pill auto-connect ${auto?"on":""}" aria-pressed="${auto}">Auto ${auto?"an":"aus"}</button><button id="infoBtn" class="gs-pill gs-info" aria-expanded="false" aria-controls="gameDesc" aria-label="Aufgabe anzeigen">${ICON.info}</button></div>
   <div class="gs-desc" id="gameDesc" hidden><p>${esc(l.description)}</p></div>
  </div>
  ${boardPanelHTML()}
