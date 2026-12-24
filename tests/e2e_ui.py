@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.73.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.74.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -286,7 +286,7 @@ with sync_playwright() as p:
     # V2.23.0: Handbuch und Kurzerklärung bei neuen Bauteilen
     pg.click('.topbrand [data-nav="handbook"]');pg.wait_for_selector('.hb-list')
     hb=pg.eval_on_selector_all('.hb-list .hb-item b','e=>e.map(x=>x.textContent)')
-    check('Handbuch über die Kopfzeile: alle Bauteile und Regeln',all(k in hb for k in ['Gerade','Bogen','Splitter','Kreuzung','Portal','Messpunkt','Ventil','Etagen','Schacht','Umspanner']) and pg.eval_on_selector_all('.hb-item svg','e=>e.length')==len(hb),hb)
+    check('Handbuch über die Kopfzeile: alle Bauteile und Regeln',all(k in hb for k in ['Gerade','Bogen','Splitter','Kreuzung','Portal','Messpunkt','Ventil','Etagen','Schacht','Umspanner','Sammler']) and pg.eval_on_selector_all('.hb-item svg','e=>e.length')==len(hb),hb)
     pg.click('.ps-head .back-btn');pg.wait_for_selector('.home-screen')
     pg.click('[data-nav="settings"]');pg.wait_for_selector('.ps-head')
     check('Handbuch in den Einstellungen verlinkt',pg.is_visible('.settings-group [data-nav="handbook"]'))
@@ -340,6 +340,20 @@ with sync_playwright() as p:
     check('Umspanner: fest eingebaut, Ziel W → A, kein Scrollen','nur Werksstrom' in pg.inner_text('#gameFeedback') and 'W' in pg.inner_text('.gs-chip') and pg.evaluate("document.documentElement.scrollHeight<=innerHeight"),pg.inner_text('#gameFeedback'))
     pg.click('#exitGame');pg.wait_for_selector('[data-trafo]')
     check('Umspanner: Zurück zur Übersicht, Spielstand unverändert',pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")==vor)
+    # V2.74.0: Prototyp Sammler (?sammler) – Übersicht, Erklärung, Ziel A×2, Meldung, Auto, Drehen, kein Spielstand
+    pg.goto(URL+'?sammler');pg.wait_for_selector('[data-merge]')
+    check('?sammler: Übersicht mit 5 Übungen',pg.eval_on_selector_all('[data-merge]','e=>e.length')==5 and 'Die sechs Rechner' in pg.inner_text('.ps-head'))
+    pg.click('[data-merge="0"]');pg.wait_for_selector('#modalBackdrop.show')
+    check('Sammler: Kurzerklärung in der ersten Übung','neu: sammler' in pg.inner_text('#modalExtra').lower())
+    pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(300)
+    check('Sammler: Ziel nennt zwei Quellen, kein Scrollen','A×2' in pg.inner_text('.gs-chip') and pg.eval_on_selector_all('.gs-chip','e=>e.length')==1 and pg.evaluate("document.documentElement.scrollHeight<=innerHeight"),pg.inner_text('.gs-chips'))
+    pg.click('[data-piece="elbow"]');pg.click('[data-cell="6"]');pg.click('[data-piece="merger"]');pg.click('[data-cell="11"]')
+    sam=pg.get_attribute('[data-cell="11"]','aria-label');fbs=pg.inner_text('#gameFeedback')
+    check('Sammler: eingesetzt und als Bauteil benannt','Sammler' in sam and 'Sammler eingesetzt' in fbs and pg.query_selector('[data-cell="11"] .fork-arrows') is not None,[sam,fbs])
+    pg.click('[data-cell="11"]');sam2=pg.get_attribute('[data-cell="11"]','aria-label')
+    check('Sammler: Antippen dreht ihn',sam2!=sam and 'Sammler gedreht' in pg.inner_text('#gameFeedback'),[sam,sam2])
+    pg.click('#exitGame');pg.wait_for_selector('[data-merge]')
+    check('Sammler: Zurück zur Übersicht, Spielstand unverändert',pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")==vor)
     # V2.68.0: Umspanner in der Story (Kapitel 25) – Akt V offen, Kurzerklärung, Brett bleibt erhalten, unpassendes gespeichertes Brett wird verworfen
     TA="HydraStory.findIndex(c=>c.chapter===25)"
     pg.evaluate("(ci)=>{const done={};HydraStory.forEach((c,i)=>{if(i<ci)c.missions.forEach(m=>done[m.id]=1)});localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{},story:{done,choices:{hl7:'isolate'},hint:{layers:1,radio:1}}}))}",pg.evaluate(TA))
@@ -388,9 +402,9 @@ with sync_playwright() as p:
     pg.goto(URL+'?story');pg.wait_for_selector('.story-next');pg.click('[data-story="28:0"]');pg.wait_for_selector('#modalBackdrop.show')
     pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200);pg.click('[data-piece="straight"]');pg.click('[data-cell="19"]');pg.wait_for_timeout(250)
     f29=pg.evaluate(farben)
-    check('Kapitel 29: „Licht im Tal“ – ein Rohr hinter der Rohrpost zeigt Werksstrom',f29.get('19')=='#c8ff3d',f29)
+    check('Kapitel 29: „Für das Tal“ – ein Rohr hinter der Rohrpost zeigt Werksstrom',f29.get('19')=='#c8ff3d',f29)
     k29=pg.evaluate("[document.querySelectorAll('.cell.trafo').length,document.documentElement.scrollHeight<=innerHeight]")
-    check('Kapitel 29: „Licht im Tal“ mit einem Umspanner, kein Scrollen',k29==[1,True],k29)
+    check('Kapitel 29: „Für das Tal“ mit einem Umspanner, kein Scrollen',k29==[1,True],k29)
     pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
     # V2.73.0: Kapitel 30 – Finale von Akt V: drei Phasen über drei Etagen; nach dem Finale Abschlusstext, kein weiterer Akt vorhanden
     pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));HydraStory.forEach(c=>{if(c.chapter<30)c.missions.forEach(m=>s.story.done[m.id]=1)});for(const i of [1,2,3,4,5])s.story.done['TF'+i]=1;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(s))}")

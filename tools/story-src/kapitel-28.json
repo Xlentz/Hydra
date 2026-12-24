@@ -548,7 +548,7 @@
   },
   {
    "id": "TD8",
-   "title": "Nachtschicht",
+   "title": "Spätschicht",
    "spec": {
     "cols": 5,
     "rows": 5,
@@ -597,7 +597,7 @@
    ],
    "before": {
     "from": "Werkmeister Brandt",
-    "text": "Nachtschicht. Die orange Leitung ist die Beleuchtung, die bleibt am Stadtnetz. Wenn hier das Licht ausgeht, will ich nicht neben einer Werksquelle stehen."
+    "text": "Spätschicht. Die orange Leitung ist die Beleuchtung, die bleibt am Stadtnetz. Wenn hier das Licht ausgeht, will ich nicht neben einer Werksquelle stehen."
    },
    "growText": [
     "Im Grundablass bricht am linken Rand eine Werksquelle auf. Ihr Umspanner steht genau gegenüber.",

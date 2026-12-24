@@ -1,5 +1,5 @@
 // Erzeugt aus den Quelldateien alle abgeleiteten Dateien.
-// Quellen: index.html, styles.css, src/engine.js, src/app.js, levels/pack-*.json, levels/tiers.json, levels/story-*.json, levels/proto-stoerfall.json, levels/proto-rohrpost.json, levels/proto-phasen.json, levels/proto-umspanner.json.
+// Quellen: index.html, styles.css, src/engine.js, src/app.js, levels/pack-*.json, levels/tiers.json, levels/story-*.json, levels/proto-stoerfall.json, levels/proto-rohrpost.json, levels/proto-phasen.json, levels/proto-umspanner.json, levels/proto-sammler.json.
 // Abgeleitet: src/levels.js (Level-Bundle), src/build-info.js und version.json (Build-Kennung) sowie die Standalone-HTML.
 //   node tools/build.cjs          -> schreibt Standalone-HTML und Level-JSONs
 //   node tools/build.cjs --check  -> bricht mit Fehler ab, wenn abgeleitete Dateien veraltet sind
@@ -70,6 +70,11 @@ for (const m of trafoProto.missions) {
     throw new Error(`Umspanner ${m.id}: title, before, after, drei Hinweise, trafos und eine Werksquelle sind Pflicht.`);
   for (const t of m.trafos) if (![0, 1, 2, 3].includes(t.in) || ![0, 1, 2, 3].includes(t.out) || t.in === t.out || t.z >= m.layers || m.sources.some(s => s.id === t.id)) throw new Error(`Umspanner ${m.id}: Umspanner ${t.id} ungültig.`);
 }
+// --- Prototyp Sammler (seit V2.74.0, Akt VI): levels/proto-sammler.json -> root.HydraMergeProto (nur über ?sammler)
+const mergeProto = fs.existsSync(path.join(root, 'levels', 'proto-sammler.json')) ? JSON.parse(read('levels/proto-sammler.json')) : { missions: [] };
+for (const m of mergeProto.missions)
+  if (!m.id || !m.title || !m.before || !m.after || !Array.isArray(m.hints) || m.hints.length !== 3 || !(m.inventory.merger > 0) || m.sources.length < 2)
+    throw new Error(`Sammler ${m.id}: title, before, after, drei Hinweise, ein Sammler im Inventar und zwei Quellen sind Pflicht.`);
 // --- Prototyp Nachwachsen (seit V2.55.0, Akt IV): levels/proto-phasen.json -> root.HydraPhaseProto (nur über ?phasen)
 const phaseProto = fs.existsSync(path.join(root, 'levels', 'proto-phasen.json')) ? JSON.parse(read('levels/proto-phasen.json')) : { missions: [] };
 for (const m of phaseProto.missions) {
@@ -78,7 +83,7 @@ for (const m of phaseProto.missions) {
   m.phases.forEach((p, k) => { if (!p.ids || !p.ids.length || !p.inventory || (k && (!(p.minChanges >= 1) || !p.text))) throw new Error(`Phasen ${m.id}: Phase ${k + 1} unvollständig.`); });
 }
 const tiersOut = { openAfter: tierData.openAfter, tiers: tierData.tiers.map(({ key, title, xp, ids }) => ({ key, title, xp, ids })) };
-const levelsJs = '(function(root){\n"use strict";\n// GENERIERT aus levels/*.json durch tools/build.cjs – nicht von Hand bearbeiten.\nconst levels = [\n' + allLevels.map(l => JSON.stringify(l)).join(',\n') + '\n];\nroot.HydraLevels = Object.freeze(levels);\nroot.HydraChapters = Object.freeze(' + JSON.stringify(chapters) + ');\nroot.HydraTiers = Object.freeze(' + JSON.stringify(tiersOut) + ');\nroot.HydraStory = Object.freeze(' + JSON.stringify(story) + ');\nroot.HydraFaultProto = Object.freeze(' + JSON.stringify(faultProto) + ');\nroot.HydraTubeProto = Object.freeze(' + JSON.stringify(tubeProto) + ');root.HydraTrafoProto = Object.freeze(' + JSON.stringify(trafoProto) + ');\nroot.HydraPhaseProto = Object.freeze(' + JSON.stringify(phaseProto) + ');\n})(typeof window !== "undefined" ? window : globalThis);\n';
+const levelsJs = '(function(root){\n"use strict";\n// GENERIERT aus levels/*.json durch tools/build.cjs – nicht von Hand bearbeiten.\nconst levels = [\n' + allLevels.map(l => JSON.stringify(l)).join(',\n') + '\n];\nroot.HydraLevels = Object.freeze(levels);\nroot.HydraChapters = Object.freeze(' + JSON.stringify(chapters) + ');\nroot.HydraTiers = Object.freeze(' + JSON.stringify(tiersOut) + ');\nroot.HydraStory = Object.freeze(' + JSON.stringify(story) + ');\nroot.HydraFaultProto = Object.freeze(' + JSON.stringify(faultProto) + ');\nroot.HydraTubeProto = Object.freeze(' + JSON.stringify(tubeProto) + ');root.HydraTrafoProto = Object.freeze(' + JSON.stringify(trafoProto) + ');\nroot.HydraMergeProto = Object.freeze(' + JSON.stringify(mergeProto) + ');\nroot.HydraPhaseProto = Object.freeze(' + JSON.stringify(phaseProto) + ');\n})(typeof window !== "undefined" ? window : globalThis);\n';
 const levelsSource = levelsJs;
 // --- Build-Kennung: Hash über alle ausgelieferten Quellen. Jede Änderung ergibt eine neue Kennung,
 // an der die installierte App erkennt, dass sie neu laden muss (version.json vs. src/build-info.js).

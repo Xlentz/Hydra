@@ -1,4 +1,4 @@
-# Roadmap und offene Punkte (Stand V2.72.0)
+# Roadmap und offene Punkte (Stand V2.74.0)
 
 - **Gesamt-Audit:** Plan `docs/AUDIT-PLAN.md` (freigegeben am 23.12.2026), Ergebnisse und Abschlussbericht `docs/AUDIT-V2.62.md`. Etappe 1
   V2.63.0, Etappe 2 V2.64.0 (veröffentlicht am 23.12.2026), Etappe 3 V2.65.0, Etappe 4 V2.66.0. Die sechs Fragen aus Etappe 3 sind wie
@@ -9,7 +9,8 @@
   Kapitel 25 „Am Ende des Tals“ seit V2.68.0, Kapitel 26 „Das Umspannwerk“ seit V2.69.0,
   Kapitel 27 „Hochwasser“ seit V2.70.0, Kapitel 28 „Probelauf“ seit V2.71.0,
   Kapitel 29 „Zwei Meinungen“ seit V2.72.0, Kapitel 30 „Die Talsperre“ (Finale) seit V2.73.0 – Akt V abgeschlossen. Danach
-  Akt VI „Die sechs Rechner“ (Mechanik „Sammler“): Kapitelplan `docs/STORY-AKT6-PLAN.md` als Entwurf, Freigabe ausstehend.
+  Akt VI „Die sechs Rechner“ (Mechanik „Sammler“): Kapitelplan `docs/STORY-AKT6-PLAN.md` freigegeben (24.12.2026).
+  Prototyp „Sammler“ mit 5 Übungen seit V2.74.0 (`?sammler`), Spieltest auf dem iPhone ausstehend. Danach Kapitel 31.
 
 ## Empfohlene Reihenfolge
 1. ~~**Abnahme Level 21–150**~~ Stand 14.12.2026: Projektinhaber hat 140 Missionen gelöst (Einfach 46/46, Mittel 40/40, Schwer 51/65, Experte 3/49), keine besonderen Auffälligkeiten. Rückmeldungen zu einzelnen Leveln weiterhin willkommen.

@@ -1,0 +1,451 @@
+{
+ "missions": [
+  {
+   "id": "S1",
+   "title": "Zwei werden eins",
+   "floors": [
+    "Rechner"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Zwei Quellen, eine Senke, und der Stutzen nimmt nur ein Rohr. Früher haben wir dafür einen Sammler gesetzt: zwei Leitungen rein, eine raus. Lag noch im Regal."
+   },
+   "after": {
+    "from": "Leitrechner HL-3",
+    "text": "Leitung eins. Leitung zwei. Summe am Ausgang: eins. Die Zählung ist korrekt."
+   },
+   "description": "Führe beide Quellen im Sammler zusammen und dann zur Senke.",
+   "hints": [
+    "Beide Quellen müssen die Senke erreichen, aber sie hat nur einen Stutzen. Also erst sammeln, dann hinein.",
+    "Der Sammler sitzt links, gleich unter dem Weg der mittleren Quelle. Die obere Quelle läuft außen herum: am rechten Rand hinab und unten zurück nach links.",
+    "Vollständig: Die obere Quelle nimmt zwei Geraden, Bogen nach Süden, Gerade, Bogen nach Westen und zwei Geraden in den Sammler. Die mittlere Quelle kommt mit einem Bogen nach Süden von oben hinein. Der Ausgang zeigt nach Westen: Bogen nach Süden, Bogen nach Osten, Gerade, Senke."
+   ],
+   "cols": 5,
+   "rows": 4,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "out": 3
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "trafos": [],
+   "valves": [],
+   "checkpoints": [],
+   "inventory": {
+    "straight": 6,
+    "elbow": 5,
+    "splitter": 0,
+    "merger": 1,
+    "cross": 0,
+    "shaft": 0
+   },
+   "nodes": 1244
+  },
+  {
+   "id": "S2",
+   "title": "Nur gleiche Farbe",
+   "floors": [
+    "Rechner"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Zweimal Cyan, einmal Violett. Der Sammler nimmt nur Leitungen derselben Farbe. Violett muss für sich bleiben."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Sauber getrennt, sauber gesammelt. Wer da Violett mit hineinsteckt, darf den Raum selber wischen."
+   },
+   "description": "Sammle beide Cyan-Quellen. Violett bekommt eine eigene Leitung.",
+   "hints": [
+    "Der Sammler verbindet nur die beiden Leitungen in Cyan. Violett bleibt allein in seiner Ecke.",
+    "Der Sammler sitzt direkt unter der Senke für Cyan. Eine Leitung kommt von rechts, die andere von unten. Beide Quellen beginnen mit einem Bogen am rechten Rand.",
+    "Vollständig: Die obere Quelle nimmt Bogen nach Norden, Bogen nach Westen und zwei Geraden in den Sammler. Die untere nimmt Bogen nach Norden, Bogen nach Westen, zwei Geraden, Bogen nach Norden und Gerade. Der Ausgang zeigt nach Norden zur Senke. Violett: Bogen nach Osten, Bogen nach Süden, Bogen nach Westen."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "out": 2
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "entry": 1
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "trafos": [],
+   "valves": [],
+   "checkpoints": [],
+   "inventory": {
+    "straight": 5,
+    "elbow": 8,
+    "splitter": 0,
+    "merger": 1,
+    "cross": 0,
+    "shaft": 0
+   },
+   "nodes": 14844
+  },
+  {
+   "id": "S3",
+   "title": "Erst sammeln, dann teilen",
+   "floors": [
+    "Rechner"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Zwei Quellen und zwei Senken, alles in Cyan. Einzeln verbinden reicht nicht: Jede Quelle muss beide Senken versorgen. So stand es auch im alten Schaltplan."
+   },
+   "after": {
+    "from": "Leitrechner HL-3",
+    "text": "Zwei zu eins. Eins zu zwei. Die Zählung ist ausgeglichen. Das ist selten."
+   },
+   "description": "Jede Quelle muss beide Senken erreichen: sammeln, dann teilen.",
+   "hints": [
+    "Jede Quelle soll beide Senken versorgen. Führe die Leitungen deshalb zuerst zusammen und teile sie erst danach.",
+    "Sammler und Splitter sitzen direkt übereinander, unter der oberen Senke. Die obere Quelle läuft am rechten Rand hinab, die linke am unteren Rand entlang.",
+    "Vollständig: Die obere Quelle nimmt Bogen nach Osten, Gerade, Bogen nach Süden, zwei Geraden und Bogen nach Westen in den Sammler. Die linke nimmt Bogen nach Süden, Bogen nach Osten, zwei Geraden und Bogen nach Norden. Der Ausgang zeigt nach Norden in den Splitter: geradeaus die obere Senke, links eine Gerade und die zweite Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "out": 0
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "out": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "entry": 1
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "trafos": [],
+   "valves": [],
+   "checkpoints": [],
+   "inventory": {
+    "straight": 6,
+    "elbow": 6,
+    "splitter": 1,
+    "merger": 1,
+    "cross": 0,
+    "shaft": 0
+   },
+   "nodes": 13708
+  },
+  {
+   "id": "S4",
+   "title": "Stadt und Werk",
+   "floors": [
+    "Kabelraum"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Eine Quelle aus der Stadt, eine aus dem Werk. Hinter dem Umspanner ist beides Cyan, und Cyan ist Cyan. Mir gefällt es trotzdem nicht."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Stadt und Werk in einem Rohr. Brandt sagt nichts dazu. Das heißt, es hält."
+   },
+   "description": "Spanne den Werksstrom um und sammle ihn mit dem Stadtstrom.",
+   "hints": [
+    "Werksstrom passt nicht zu Cyan. Erst hinter dem Umspanner haben beide Leitungen dieselbe Farbe.",
+    "Der Sammler sitzt gleich neben der Stadtquelle, schräg darüber. Der umgespannte Strom braucht den langen Weg: oben heraus, am rechten Rand hinab und unten zurück.",
+    "Vollständig: Werksstrom mit Bogen nach Osten in den Umspanner. Dahinter Bogen nach Osten, Bogen nach Süden, drei Geraden, Bogen nach Westen, Gerade, Bogen nach Norden, Gerade und Bogen nach Westen in den Sammler. Die Stadtquelle kommt mit einem Bogen nach Norden von unten. Der Ausgang zeigt nach Norden, ein Bogen nach Westen führt zur Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "entry": 1
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 0
+    }
+   ],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "in": 3,
+     "out": 0
+    }
+   ],
+   "valves": [],
+   "checkpoints": [],
+   "inventory": {
+    "straight": 5,
+    "elbow": 8,
+    "splitter": 0,
+    "merger": 1,
+    "cross": 0,
+    "shaft": 0
+   },
+   "nodes": 7260
+  },
+  {
+   "id": "S5",
+   "title": "Von zwei Etagen",
+   "floors": [
+    "Kabelraum",
+    "Rechner"
+   ],
+   "before": {
+    "from": "Leitrechner HL-3",
+    "text": "Quelle eins: Kabelraum. Quelle zwei: Rechner. Senke: eine. Ich habe es dreimal gezählt."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Hast du gemerkt, wie schnell er geantwortet hat? In den Akten ist dieser Rechner seit Jahren abgeschaltet."
+   },
+   "description": "Cyan kommt von zwei Etagen und muss in einem Sammler zusammen.",
+   "hints": [
+    "Die Quellen für Cyan liegen auf verschiedenen Etagen. Eine davon muss durch einen Schacht, bevor gesammelt wird. Der andere Schacht gehört Violett.",
+    "Cyan aus dem Kabelraum steigt in der rechten unteren Ecke nach oben. Der Sammler sitzt im Rechnerraum gleich daneben. Violett geht den umgekehrten Weg, am linken Rand hinab.",
+    "Vollständig: Cyan im Kabelraum mit Bogen nach Süden in den Schacht, oben nach Westen in den Sammler. Cyan oben mit Bogen nach Süden, Bogen nach Osten und Bogen nach Süden hinein. Der Ausgang zeigt nach Westen: Gerade, Senke. Violett mit Bogen nach Süden, Gerade und Schacht hinab, dort nach Osten mit zwei Geraden zur Senke."
+   ],
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 1,
+     "z": 1,
+     "out": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 1,
+     "z": 1,
+     "out": 3
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "entry": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 1
+    }
+   ],
+   "trafos": [],
+   "valves": [],
+   "checkpoints": [],
+   "inventory": {
+    "straight": 4,
+    "elbow": 5,
+    "splitter": 0,
+    "merger": 1,
+    "cross": 0,
+    "shaft": 2
+   },
+   "nodes": 59073
+  }
+ ]
+}

@@ -37,7 +37,7 @@ function gen(spec,seed){const R=rng(seed*7919+13),ri=n=>Math.floor(R()*n),{cols,
  const re=solve(L2,3,lim);if(re.cut||re.count!==1||!E.simulateLayers(L2,toPlacements(L2,pick.s,E.portsFor)).ok)return null;
  return {level:L2,solution:pick.s,nodes:re.nodes,pieces:pick.n}}
 function lageplan(L,solution){const {cols,rows,layers}=L,K=(x,y,z)=>(z*rows+y)*cols+x,m=toPlacements(L,solution,E.portsFor),cell=new Map(),D='NOSW';
- for(const rt of E.simulateLayers(L,m).routes)for(const p of rt.path)if(p.kind==='pipe'||p.kind.startsWith('shaft'))cell.set(p.index,(p.id||rt.id).toLowerCase()+(p.kind==='pipe'?({straight:'-',elbow:'+',splitter:'Y',valve:'>'})[p.type]:p.kind==='shaft'?'^'+D[p.entry]:'v'+D[p.exit]));
+ for(const rt of E.simulateLayers(L,m).routes)for(const p of rt.path)if(p.kind==='pipe'||p.kind.startsWith('shaft'))cell.set(p.index,(p.id||rt.id).toLowerCase()+(p.kind==='pipe'?({straight:'-',elbow:'+',splitter:'Y',merger:'M',valve:'>'})[p.type]:p.kind==='shaft'?'^'+D[p.entry]:'v'+D[p.exit]));
  const mark=(o,t)=>cell.set(K(o.x,o.y,o.z),t);for(const w of L.walls)mark(w,'##');for(const t of L.trafos)mark(t,D[t.in]+t.id.toLowerCase()+D[t.out]);for(const s of L.sources)mark(s,'Q'+s.id+D[s.out]);for(const t of L.targets)mark(t,'S'+t.id+D[t.entry]);
  for(const c of L.checkpoints||[])mark(c,'<'+(cell.get(K(c.x,c.y,c.z))||c.id)+'>');
  const out=[];for(let y=0;y<rows;y++){const row=[];for(let z=0;z<layers;z++){let r='';for(let x=0;x<cols;x++)r+=(cell.get(K(x,y,z))||'.').padEnd(5);row.push(r)}out.push(row.join(' | '))}return out.join('\n')}

@@ -1,6 +1,7 @@
-# Akt VI „Die sechs Rechner“ – Kapitelplan (Entwurf, 24.12.2026)
+# Akt VI „Die sechs Rechner“ – Kapitelplan (24.12.2026)
 
-Status: **Entwurf zur Freigabe, nichts davon umgesetzt.** Grundlage: `docs/STORY-GESAMTBILD.md` (Akt VI, Kopf 5, Wendung W4, Easter Egg 10),
+Status: **freigegeben am 24.12.2026** (alle vier Entscheidungen wie vorgeschlagen, dazu „Nachtschicht“ in Kapitel 28 → „Spätschicht“). Umgesetzt ist der
+Prototyp (V2.74.0), noch kein Kapitel. Grundlage: `docs/STORY-GESAMTBILD.md` (Akt VI, Kopf 5, Wendung W4, Easter Egg 10),
 Abschlusstext von Akt V, offene Fäden aus `docs/STORY-AKT5-PLAN.md`.
 
 ## Rahmen
@@ -89,7 +90,12 @@ dieselbe Farbe sammelt **und** teilt; die brauchen eigene Suche.
    (Kapitel 26 hat schon eine Mission „Licht im Tal“). Spieltest auf dem iPhone.
 3. Kapitel 31–36 einzeln, je mit Freigabe vor der Veröffentlichung.
 
-## Offene Entscheidungen
+## Stand V2.74.0 (Prototyp)
+Fünf Übungen: „Zwei werden eins“, „Nur gleiche Farbe“, „Erst sammeln, dann teilen“, „Stadt und Werk“, „Von zwei Etagen“ (Suchaufwand 1.244 bis
+59.073). Mehrere Etagen entstehen durch Umkehren von `layergen`-Brettern (`tools/mergegen.cjs`, Spec `reverse`): 705 eindeutige Bretter mit zwei Etagen
+in 50 Sekunden auf vier Kernen. Noch ohne Sammler: `faultgen`, `phasegen`, `graft`, `story-play`, `phase-play`; das kommt mit den Kapiteln.
+
+## Entscheidungen (alle wie vorgeschlagen freigegeben)
 1. **Sammler:** Bauteil zum Selberlegen (Vorschlag) oder festes Feld wie Ventil und Umspanner?
 2. **Aufbau:** ein Rechner je Kapitel, mit eigener Stimme (Vorschlag)?
 3. **Mira und Brandt:** bleiben zerstritten, sind sich nur gegen Vell einig (Vorschlag)?

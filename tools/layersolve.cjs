@@ -20,40 +20,48 @@ function solve(L, cap = 50, limit = Infinity) {
   const onColor = (k, id) => { const u = used.get(k); return u === 'X' ? pass.get(k+':0') === id || pass.get(k+':1') === id : !!u && u.endsWith(id); };
   const used = new Map(); const inv = { splitter: 0, cross: 0, ...L.inventory }; const pass = new Map(); const reached = new Set(); const sols = []; let nodes = 0;
   const srcs = L.sources;
+  // Sammler (V2.74.0): Die erste Leitung wartet (pend), die zweite läuft weiter; mask = Quellen im Strom. Jede Senke braucht alle Netzquellen ihrer Farbe.
+  // Nur mit Sammlern im Inventar (mg); ohne sie bleiben Suche und Zahl der Suchschritte unverändert.
+  const mg = (inv.merger || 0) > 0, pend = new Map(), need = {};
+  if (mg) srcs.forEach((s, i) => { if (!s.raw) need[s.id] = (need[s.id] || 0) | 1 << i; });
   function color(i, pending) {
-    if (i === srcs.length) { if (raw && !allServed()) return false; sols.push([...used].map(([k,v]) => k+':'+v).sort().join(' ')); return sols.length >= cap; }
+    if (i === srcs.length) { if ((raw || mg) && (!allServed() || [...pend.values()].some(p => !p.done))) return false; sols.push([...used].map(([k,v]) => k+':'+v).sort().join(' ')); return sols.length >= cap; }
     const s = srcs[i];
     const targets = L.targets.filter(t => t.id === s.id).map(t => K(t.x,t.y,t.z));
     const cps = (L.checkpoints || []).filter(c => c.id === s.id).map(c => K(c.x,c.y,c.z)), vls = (L.valves || []).filter(v => v.id === s.id).map(v => K(v.x,v.y,v.z));
-    return walk(s.x, s.y, s.z, s.out, s.id, () => s.raw ? color(i+1) : targets.every(k => reached.has(k)) && cps.every(k => onColor(k, s.id)) && vls.every(k => vUsed.has(k)) && color(i+1));
-    function walk(x,y,z,out,id,done) {
+    return walk(s.x, s.y, s.z, s.out, s.id, () => s.raw || mg ? color(i+1) : targets.every(k => reached.has(k)) && cps.every(k => onColor(k, s.id)) && vls.every(k => vUsed.has(k)) && color(i+1), 1 << i);
+    function walk(x,y,z,out,id,done,mask) {
       if (++nodes > limit) return true;
       const nx = x + D[out][0], ny = y + D[out][1];
       if (nx<0||ny<0||nx>=cols||ny>=rows) return false;
       const k = K(nx,ny,z);
       const t = tgt.get(k);
-      if (t) { if (t.id === id && t.entry === (out+2)%4 && !reached.has(k)) { reached.add(k); const r = done(); reached.delete(k); return r; } return false; }
+      if (t) { if (t.id === id && t.entry === (out+2)%4 && !reached.has(k) && !(mg && (mask & need[id]) !== (need[id] || 0))) { reached.add(k); const r = done(); reached.delete(k); return r; } return false; }
       const tb = tubeAt.get(k);
-      if (tb) { const [t, e, o] = tb; if (e.dir !== (out+2)%4 || tUsed.has(t.id)) return false; tUsed.add(t.id); const r = walk(o.x,o.y,o.z,o.dir,id,done); tUsed.delete(t.id); return r; }
+      if (tb) { const [t, e, o] = tb; if (e.dir !== (out+2)%4 || tUsed.has(t.id)) return false; tUsed.add(t.id); const r = walk(o.x,o.y,o.z,o.dir,id,done,mask); tUsed.delete(t.id); return r; }
       const tr = trAt.get(k);
-      if (tr) { if (id !== 'W' || tr.in !== (out+2)%4 || trUsed.has(k)) return false; trUsed.add(k); const q = walk(nx,ny,z,tr.out,tr.id,done); trUsed.delete(k); return q; }
+      if (tr) { if (id !== 'W' || tr.in !== (out+2)%4 || trUsed.has(k)) return false; trUsed.add(k); const q = walk(nx,ny,z,tr.out,tr.id,done,mask); trUsed.delete(k); return q; }
       if (block.has(k)) return false;
       const v = valveAt.get(k);
-      if (v) { if (v.id !== id || v.dir !== out || vUsed.has(k)) return false; vUsed.add(k); const r = walk(nx,ny,z,out,id,done); vUsed.delete(k); return r; }
+      if (v) { if (v.id !== id || v.dir !== out || vUsed.has(k)) return false; vUsed.add(k); const r = walk(nx,ny,z,out,id,done,mask); vUsed.delete(k); return r; }
+      const p = pend.get(k);
+      if (p) { if (p.done || p.id !== id || p.dir !== out) return false; p.done = true; const r = walk(nx,ny,z,p.out,id,done,mask | p.mask); p.done = false; return r; }
       // Kreuzung (seit V2.28.0): zwei getrennte Durchgänge; eine schon gesetzte Kreuzung nimmt eine zweite Leitung quer auf
       const pk = k + ':' + (out % 2);
-      if (used.get(k) === 'X') { if (pass.has(pk)) return false; pass.set(pk, id); const r = walk(nx,ny,z,out,id,done); pass.delete(pk); return r; }
+      if (used.get(k) === 'X') { if (pass.has(pk)) return false; pass.set(pk, id); const r = walk(nx,ny,z,out,id,done,mask); pass.delete(pk); return r; }
       if (used.has(k)) return false;
-      if (inv.cross > 0) { inv.cross--; used.set(k,'X'); pass.set(pk, id); if (walk(nx,ny,z,out,id,done)) return true; pass.delete(pk); used.delete(k); inv.cross++; }
+      if (inv.cross > 0) { inv.cross--; used.set(k,'X'); pass.set(pk, id); if (walk(nx,ny,z,out,id,done,mask)) return true; pass.delete(pk); used.delete(k); inv.cross++; }
       // Gerade
-      if (inv.straight > 0) { inv.straight--; used.set(k, 'S'+(out%2)+id); if (walk(nx,ny,z,out,id,done)) return true; used.delete(k); inv.straight++; }
-      if (inv.elbow > 0) for (const turn of [1,3]) { const no=(out+turn)%4; inv.elbow--; used.set(k,'E'+out+no+id); if (walk(nx,ny,z,no,id,done)) return true; used.delete(k); inv.elbow++; }
+      if (inv.straight > 0) { inv.straight--; used.set(k, 'S'+(out%2)+id); if (walk(nx,ny,z,out,id,done,mask)) return true; used.delete(k); inv.straight++; }
+      if (inv.elbow > 0) for (const turn of [1,3]) { const no=(out+turn)%4; inv.elbow--; used.set(k,'E'+out+no+id); if (walk(nx,ny,z,no,id,done,mask)) return true; used.delete(k); inv.elbow++; }
       // Splitter (seit V2.26.0): Eingang = Westen + Drehung; Ausgänge geradeaus und – in Flussrichtung – links. Beide Äste müssen fertig werden.
       if (inv.splitter > 0) { const a = out, b = (out+3)%4; inv.splitter--; used.set(k,'P'+((out+3)%4)+id);
         // Drehung r: Eingang (3+r)%4 = Richtung, aus der der Strom kommt = (out+2)%4 → r = (out+3)%4
-        if (walk(nx,ny,z,a,id,() => walk(nx,ny,z,b,id,done))) return true; used.delete(k); inv.splitter++; }
+        if (walk(nx,ny,z,a,id,() => walk(nx,ny,z,b,id,done,mask),mask)) return true; used.delete(k); inv.splitter++; }
+      // Sammler: Umkehrung des Splitters; Code M + Ausgang. dir = Fließrichtung, in der die zweite Leitung eintreffen muss
+      if (inv.merger > 0) for (const o of [out, (out+1)%4]) { inv.merger--; used.set(k,'M'+o+id); pend.set(k, { id, mask, out: o, dir: o === out ? (o+3)%4 : o }); if (done()) return true; pend.delete(k); used.delete(k); inv.merger++; }
       if (inv.shaft > 0) for (const dz of [1,-1]) { const z2 = z+dz; if (z2<0||z2>=L.layers) continue; const k2=K(nx,ny,z2); if (block.has(k2)||used.has(k2)||tgt.has(k2)||valveAt.has(k2)||tubeAt.has(k2)||trAt.has(k2)) continue;
-        for (let no = 0; no < 4; no++) { inv.shaft--; used.set(k,'H'+((out+2)%4)+id); used.set(k2,'H'+no+id); if (walk(nx,ny,z2,no,id,done)) return true; used.delete(k); used.delete(k2); inv.shaft++; } }
+        for (let no = 0; no < 4; no++) { inv.shaft--; used.set(k,'H'+((out+2)%4)+id); used.set(k2,'H'+no+id); if (walk(nx,ny,z2,no,id,done,mask)) return true; used.delete(k); used.delete(k2); inv.shaft++; } }
       return false;
     }
   }
@@ -66,6 +74,7 @@ function toPlacements(L, sol, portsFor) {
   const parts = sol.split(' ').map(e => { const [k, c] = e.split(':'); return [Number(k), c]; });
   for (const [k, c] of parts) {
     if (c[0] === 'P') m.set(k, { type: 'splitter', rotation: +c[1] });
+    else if (c[0] === 'M') m.set(k, { type: 'merger', rotation: (+c[1] + 3) % 4 });
     else if (c[0] === 'X') m.set(k, { type: 'cross', rotation: 0 });
     else if (c[0] === 'S') m.set(k, { type: 'straight', rotation: c[1] === '1' ? 0 : 1 });
     else if (c[0] === 'E') { const out = +c[1], no = +c[2], want = [(out + 2) % 4, no].sort().join();

@@ -29,10 +29,10 @@ function storyClean(v){const I=storyIndex(),o={done:{}};if(!v||typeof v!=="objec
  // V2.39.0 Funkreserve: je Mission die Zahl der freigeschalteten Hinweise (2–5); Hinweis 1 ist frei und wird nicht gespeichert.
  if(v.hints&&typeof v.hints==="object"){const h={};for(const k in v.hints){const n=Math.floor(Number(v.hints[k]));if(I.ids.has(k)&&n>=2&&n<=5)h[k]=n}if(Object.keys(h).length)o.hints=h}
  // V2.41.0: angefangene Story-Bretter (story.boards[id] = [[Feld,Typ,Drehung,Verbindung?],…]); nur gültige Einträge
- if(v.boards&&typeof v.boards==="object"&&!Array.isArray(v.boards)){const B={};for(const k in v.boards){if(!I.ids.has(k)||!Array.isArray(v.boards[k]))continue;const a=[];for(const e of v.boards[k].slice(0,400)){if(!Array.isArray(e))continue;const c=Math.floor(Number(e[0])),r=Math.floor(Number(e[2])),l=e[3]==null?null:Math.floor(Number(e[3]));if(c>=0&&c<1000&&["straight","elbow","splitter","cross","portal"].includes(e[1])&&r>=0&&r<=3&&(l===null||(l>=0&&l<1000)))a.push(l===null?[c,e[1],r]:[c,e[1],r,l])}if(a.length)B[k]=a}if(Object.keys(B).length)o.boards=B}
+ if(v.boards&&typeof v.boards==="object"&&!Array.isArray(v.boards)){const B={};for(const k in v.boards){if(!I.ids.has(k)||!Array.isArray(v.boards[k]))continue;const a=[];for(const e of v.boards[k].slice(0,400)){if(!Array.isArray(e))continue;const c=Math.floor(Number(e[0])),r=Math.floor(Number(e[2])),l=e[3]==null?null:Math.floor(Number(e[3]));if(c>=0&&c<1000&&["straight","elbow","splitter","merger","cross","portal"].includes(e[1])&&r>=0&&r<=3&&(l===null||(l>=0&&l<1000)))a.push(l===null?[c,e[1],r]:[c,e[1],r,l])}if(a.length)B[k]=a}if(Object.keys(B).length)o.boards=B}
  // V2.56.0: Phasen-Missionen (story.phases[id] = {p, start, r}); nur Missionen mit Phasen, p im gültigen Bereich
  if(v.phases&&typeof v.phases==="object"&&!Array.isArray(v.phases)){const P={};for(const k in v.phases){const m=I.ms.find(x=>x.id===k),e=v.phases[k];if(!m||!m.phases||!e||typeof e!=="object")continue;const p=Math.floor(Number(e.p));if(!(p>=1&&p<m.phases.length)||!Array.isArray(e.start))continue;
-  const st=[];for(const q of e.start.slice(0,400)){if(!Array.isArray(q))continue;const c=Math.floor(Number(q[0])),r=Math.floor(Number(q[2])),l=q[3]==null?null:Math.floor(Number(q[3]));if(c>=0&&c<1000&&["straight","elbow","splitter","cross","portal"].includes(q[1])&&r>=0&&r<=3&&(l===null||(l>=0&&l<1000)))st.push(l===null?[c,q[1],r]:[c,q[1],r,l])}
+  const st=[];for(const q of e.start.slice(0,400)){if(!Array.isArray(q))continue;const c=Math.floor(Number(q[0])),r=Math.floor(Number(q[2])),l=q[3]==null?null:Math.floor(Number(q[3]));if(c>=0&&c<1000&&["straight","elbow","splitter","merger","cross","portal"].includes(q[1])&&r>=0&&r<=3&&(l===null||(l>=0&&l<1000)))st.push(l===null?[c,q[1],r]:[c,q[1],r,l])}
   const r=(Array.isArray(e.r)?e.r:[]).slice(0,p).map(x=>{const n=Math.floor(Number(x));return n>=0&&n<1000?n:0});P[k]={p,start:st,r}}if(Object.keys(P).length)o.phases=P}
  for(const k of ["endings","eggs"])if(v[k]&&typeof v[k]==="object"&&!Array.isArray(v[k])){const e={};for(const x in v[k])if(/^[a-z0-9_-]{1,40}$/i.test(x)&&v[k][x])e[x]=1;if(Object.keys(e).length)o[k]=e}
  return o}
@@ -146,6 +146,7 @@ function render(){
  else if(view==="tubes")root.innerHTML=tubeListHTML();
  else if(view==="phases")root.innerHTML=phaseListHTML();
  else if(view==="trafos")root.innerHTML=trafoListHTML();
+ else if(view==="merges")root.innerHTML=mergeListHTML();
  bindCommon();
  fitHead();if(view==="game"){bindGame();fitChips();fitBoard();}
  if(view==="settings")bindSettings();
@@ -154,6 +155,7 @@ function render(){
  if(view==="tubes")bindTubes();
  if(view==="phases")bindPhases();
  if(view==="trafos")bindTrafos();
+ if(view==="merges")bindMerges();
 }
 // Startbildschirm im Stil „Technische Leitwarte“ (V2.17.0): nächste Mission, Systemstatus je Stufe, Rang.
 // Handbuch (V2.23.0): alle Bauteile, Felder und Regeln an einer Stelle. Dieselben Einträge erscheinen als Kurzerklärung,
@@ -174,6 +176,7 @@ const HB_ICON={
  controls:`<svg viewBox="0 0 48 48" fill="none" stroke="#d7e8f7" stroke-width="3" stroke-linecap="round"><rect x="8" y="8" width="32" height="32" rx="7"/><path d="M30 18a8 8 0 1 0 2 8M32 12v6h-6"/></svg>`,
  layers:`<svg viewBox="0 0 48 48" fill="none" stroke-linejoin="round"><path d="M24 30L44 38L24 46L4 38Z" fill="#0d1e33" stroke="#3b6d96" stroke-width="2"/><path d="M24 17L44 25L24 33L4 25Z" fill="#0d1e33" stroke="#3b6d96" stroke-width="2"/><path d="M24 3L44 11L24 19L4 11Z" fill="#0d1e33" stroke="${HB_C}" stroke-width="2.5"/></svg>`,
  shaft:`<svg viewBox="0 0 48 48" fill="none"><path d="M24 24H46" stroke="#04101e" stroke-width="13"/><path d="M24 24H46" stroke="${HB_C}" stroke-width="7"/><circle cx="20" cy="24" r="14" fill="#06101f" stroke="${HB_C}" stroke-width="4"/><path d="M20 14l7 9H13z" fill="${HB_C}"/><text x="20" y="35" text-anchor="middle" font-size="9" font-weight="900" fill="${HB_C}">E2</text></svg>`,
+ merger:`<svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18H44M24 18V42" stroke="#7e97b1" stroke-width="10"/><path d="M36 12L43 18L36 24" stroke="#f4f8ff" stroke-width="3.5"/><path d="M5 13L10 18L5 23M18 42L24 35L30 42" stroke="${HB_C}" stroke-width="3.5"/></svg>`,
  trafo:`<svg viewBox="0 0 48 48" fill="none" stroke-width="3"><path d="M2 24H8" stroke="#c8ff3d" stroke-dasharray="3 2"/><circle cx="18" cy="24" r="10" stroke="#c8ff3d"/><circle cx="30" cy="24" r="10" stroke="#19e5ff"/><path d="M40 24H46" stroke="#19e5ff"/></svg>`,
  tube:`<svg viewBox="0 0 48 48" fill="none"><rect x="3" y="27" width="16" height="16" rx="6" stroke="#cfe0f2" stroke-width="2.5"/><rect x="29" y="5" width="16" height="16" rx="6" stroke="#cfe0f2" stroke-width="2.5"/><path d="M11 27C11 14 24 30 37 21" stroke="#cfe0f2" stroke-width="2.5" stroke-dasharray="4 3"/></svg>`,
 phase:`<svg viewBox="0 0 48 48" fill="none"><path d="M14 34V18M14 18H34" stroke="${HB_C}" stroke-width="5"/><circle cx="14" cy="36" r="8" fill="#06101f" stroke="${HB_C}" stroke-width="3.5"/><circle cx="36" cy="12" r="8" fill="#06101f" stroke="${HB_V}" stroke-width="3.5" stroke-dasharray="4 3"/><path d="M36 24v12M30 30h12" stroke="${HB_V}" stroke-width="3.5" stroke-linecap="round"/></svg>`,
@@ -197,7 +200,7 @@ const HB=[
  {k:"stars",t:"Sterne",x:"3 Sterne ohne Hinweis und mit höchstens 3 Fehlversuchen. Ein Hinweis kostet einen Stern, mehr Fehlversuche ebenfalls. In der Story gibt es keine Sterne: Eine Mission ist bestanden. Hinweis 1 ist frei, jeder weitere kostet einmalig einen Funkspruch aus der Funkreserve (3 zu Beginn, je +1 für Logbuch-Funde, Werkstatt-Aufträge und erreichte Eingriffsziele)."}
 ];
 function hbItemHTML(e){return `<div class="hb-item" data-hb="${e.k}"><span class="hb-icon" aria-hidden="true">${HB_ICON[e.k]}</span><div><b>${esc(e.t)}</b><p>${esc(e.x)}</p></div></div>`}
-function handbookHTML(){return `<section class="page-screen ps">${pageHead("SPIELREGELN","Handbuch")}<div class="gs-card hb-list">${[...HB,FAULT_HB,TUBE_HB,PHASE_HB,TRAFO_HB].map(hbItemHTML).join("")}</div><button class="gs-test ps-cta" data-nav="levels">Missionen ansehen</button></section>`}
+function handbookHTML(){return `<section class="page-screen ps">${pageHead("SPIELREGELN","Handbuch")}<div class="gs-card hb-list">${[...HB,FAULT_HB,TUBE_HB,PHASE_HB,TRAFO_HB,MERGE_HB].map(hbItemHTML).join("")}</div><button class="gs-test ps-cta" data-nav="levels">Missionen ansehen</button></section>`}
 // Elemente einer Mission (Schlüssel wie im Handbuch)
 function levelElements(l){const inv=l.inventory||{},k=[];if(inv.straight)k.push("straight");if(inv.elbow)k.push("elbow");if(inv.splitter)k.push("splitter");if(inv.cross)k.push("cross");
  if(inv.portal||(l.fixedPortals||[]).length)k.push("portal");if((l.checkpoints||[]).length)k.push("checkpoint");if((l.valves||[]).length)k.push("valve");if((l.walls||[]).length)k.push("wall");if(l.sources.length>1)k.push("colors");return k}
@@ -279,7 +282,7 @@ function starsHTML(n){return [0,1,2].map(i=>`<span class="gs-star ${i<n?"on":""}
 // Werksstrom (V2.67.0): je Zielfarbe eines Umspanners ein Eintrag „W → A“
 function rawChips(l){return [...new Set(l.targets.map(t=>t.id))].filter(id=>l.trafos.some(t=>t.id===id)).map(id=>`<div class="gs-chip" style="--pair:${l.targets.find(t=>t.id===id).color}" title="Werksstrom → Umspanner ${esc(id)} → Senke ${esc(id)}"><span class="dot"></span><span><b class="raw">W</b><i class="to"> → ${esc(id)}</i></span></div>`)}
 function objectiveChipsHTML(l){
- return (l.fault?`<div class="gs-chip fault-chip" id="faultChip" title="Eingriffe / Ziel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3L9 11L15 14L9 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span id="faultCount">${faultChanges()}/${l.fault.minChanges}</span></div>`:"")+(l.trafos&&l.trafos.length?rawChips(l):[]).join("")+l.sources.filter(s=>!s.raw).map(s=>`<div class="gs-chip" style="--pair:${s.color}" title="Quelle ${esc(s.id)} → alle Senken ${esc(s.id)}"><span class="dot"></span><span>${esc(s.id)}<i class="to"> → ${esc(s.id)}</i></span></div>`).join("");
+ return (l.fault?`<div class="gs-chip fault-chip" id="faultChip" title="Eingriffe / Ziel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3L9 11L15 14L9 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><span id="faultCount">${faultChanges()}/${l.fault.minChanges}</span></div>`:"")+(l.trafos&&l.trafos.length?rawChips(l):[]).join("")+l.sources.filter((s,i)=>!s.raw&&l.sources.findIndex(o=>o.id===s.id)===i).map(s=>{const n=l.sources.filter(o=>o.id===s.id).length;return `<div class="gs-chip" style="--pair:${s.color}" title="${n>1?`${n} Quellen`:"Quelle"} ${esc(s.id)} → alle Senken ${esc(s.id)}"><span class="dot"></span><span>${esc(s.id)}${n>1?`×${n}`:""}<i class="to"> → ${esc(s.id)}</i></span></div>`}).join("");
 }
 function hintCountLabel(){const n=(currentLevel.hints||[]).length;return `${hintsUsed?Math.min(hintIndex+1,n):0}/${n}`}
 function gameHTML(){
@@ -307,6 +310,7 @@ function pieceIcon(type){
  if(type==="cross")return `<svg viewBox="0 0 48 36" aria-hidden="true"><path d="M4 18H17M31 18H44"/><path d="M24 3V33"/><path d="M17 12V24M31 12V24" stroke-width="2"/></svg>`;
  if(type==="straight")return `<svg viewBox="0 0 48 30" aria-hidden="true"><path d="M5 15H43"/></svg>`;
  if(type==="splitter")return `<svg viewBox="0 0 48 36" aria-hidden="true"><path d="M3 28H43M23 28V6"/><path d="M37 22L44 28L37 34M17 12L23 5L29 12M5 23L10 28L5 33"/></svg>`;
+ if(type==="merger")return `<svg viewBox="0 0 48 36" aria-hidden="true"><path d="M3 8H43M23 8V31"/><path d="M37 2L44 8L37 14M5 3L10 8L5 13M17 33L23 26L29 33"/></svg>`;
  if(type==="portal"&&LY())return `<svg viewBox="0 0 48 36" aria-hidden="true"><path d="M18 6h12a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5z"/><path d="M24 10l4 5h-8zM24 26l4-5h-8z" fill="currentColor" stroke="none"/></svg>`;
  if(type==="portal")return `<svg viewBox="0 0 48 36"><circle cx="24" cy="18" r="14"/><path d="M24 9A9 9 0 0 1 33 18M24 27A9 9 0 0 1 15 18"/></svg>`;
  return `<svg viewBox="0 0 48 30" aria-hidden="true"><path d="M14 4V12Q14 15 17 15H43"/></svg>`;
@@ -388,6 +392,9 @@ function portalSVG(piece,seg,index){
 // und Norden (links).
 function forkArrows(piece){
  return `<g class="fork-arrows" transform="rotate(${piece.rotation*90} 50 50)" fill="#eafcff" stroke="#06121f" stroke-width="1.5" stroke-linejoin="round"><path d="M3 41L17 50L3 59Z"/><path d="M83 40L98 50L83 60Z"/><path d="M40 17L50 2L60 17Z"/></g>`}
+// Sammler (V2.74.0): Grundstellung mit Eingängen Westen und Süden, Ausgang Osten – ein Splitter mit umgekehrten Pfeilen.
+function mergeArrows(piece){
+ return `<g class="fork-arrows" transform="rotate(${piece.rotation*90} 50 50)" fill="#eafcff" stroke="#06121f" stroke-width="1.5" stroke-linejoin="round"><path d="M3 41L17 50L3 59Z"/><path d="M83 40L98 50L83 60Z"/><path d="M41 97L50 83L59 97Z"/></g>`}
 // Kreuzung (V2.19.0): waagerechter Durchgang unten, senkrechter als Brücke darüber. Jeder Durchgang leuchtet in der Farbe
 // der Leitung, die ihn nutzt (zwei Farben möglich).
 function crossSVG(index){
@@ -466,7 +473,7 @@ function lyCheckpointHTML(cp){const i=lyIdx(cp.x,cp.y,cp.z),hit=!!(lastResult&&l
 const lyPort=p=>(1+(p.rotation||0))%4; // Anschluss eines Schachtendes: Osten + Drehung
 function lySim(){const l=currentLevel,m=new Map();for(const [i,p] of placements)m.set(i,p.type==="portal"?{type:"shaft",rotation:p.rotation,link:p.link}:p);
  const fx=t=>(l.fixed||[]).filter(f=>f.type===t).length;
- return Engine.simulateLayers({...l,inventory:{straight:l.inventory.straight,elbow:l.inventory.elbow,splitter:(l.inventory.splitter||0)+fx("splitter"),cross:(l.inventory.cross||0)+fx("cross"),shaft:l.inventory.portal/2+fx("shaft")/2}},m)}
+ return Engine.simulateLayers({...l,inventory:{straight:l.inventory.straight,elbow:l.inventory.elbow,splitter:(l.inventory.splitter||0)+fx("splitter"),merger:(l.inventory.merger||0)+fx("merger"),cross:(l.inventory.cross||0)+fx("cross"),shaft:l.inventory.portal/2+fx("shaft")/2}},m)}
 function lySeg(i,res){if(!res)return null;for(const r of res.routes)for(const s of r.path)if(s.index===i)return {...s,color:s.color||r.color,routeOk:r.ok};return null} // s.color nur bei Werksleitungen (V2.67.0)
 // Kreuzung (V2.28.0): Abschnitt je Durchgang (Achse 0 = Nord–Süd, 1 = West–Ost)
 function lyCrossSeg(i,res,axis){if(!res)return null;for(const r of res.routes)for(const s of r.path)if(s.index===i&&s.axis===axis)return {...s,color:s.color||r.color,routeOk:r.ok};return null}
@@ -501,8 +508,8 @@ function layerMiniSVG(z){const l=currentLevel,c=9,g=1.5,res=lastResult||lyPre;le
  return s+"</svg>"}
 const LY_EDGE=[[50,0],[100,50],[50,100],[0,50]];
 // Rohr im Ebenen-Brett: dunkle Hülle + farbiger Kern. state: "flow" (Fluss-Test bestanden), "pre" (verbunden, Vorschau) oder leer.
-function lyPipeSVG(p,color,state){const d=p.type==="straight"?"M0 50H100":p.type==="splitter"?"M0 50H100M50 50V0":"M50 0V29Q50 50 71 50H100";
- return `<svg class="pipe-svg ly-pipe2${state?" "+state:""}${color===RAW?" raw":""}" viewBox="0 0 100 100" aria-hidden="true" style="--c:${color||"#7f9bbd"}"><g transform="rotate(${(p.rotation||0)*90} 50 50)"><path d="${d}" class="ly-hull"/><path d="${d}" class="ly-core"/></g>${p.type==="splitter"?forkArrows(p):""}</svg>`}
+function lyPipeSVG(p,color,state){const d=p.type==="straight"?"M0 50H100":p.type==="splitter"?"M0 50H100M50 50V0":p.type==="merger"?"M0 50H100M50 50V100":"M50 0V29Q50 50 71 50H100";
+ return `<svg class="pipe-svg ly-pipe2${state?" "+state:""}${color===RAW?" raw":""}" viewBox="0 0 100 100" aria-hidden="true" style="--c:${color||"#7f9bbd"}"><g transform="rotate(${(p.rotation||0)*90} 50 50)"><path d="${d}" class="ly-hull"/><path d="${d}" class="ly-core"/></g>${p.type==="splitter"?forkArrows(p):p.type==="merger"?mergeArrows(p):""}</svg>`}
 function lyShaftSVG(i,p,color,state){const z=lyZ(i),zm=lyZ(p.link),up=zm>z,d=lyPort(p),col=color||"#a9bdd7";
  return `<svg class="pipe-svg ly-shaft${state?" "+state:""}${color===RAW?" raw":""}" viewBox="0 0 100 100" aria-hidden="true" style="--c:${col}"><path d="M50 50L${LY_EDGE[d][0]} ${LY_EDGE[d][1]}" class="ly-hull"/><path d="M50 50L${LY_EDGE[d][0]} ${LY_EDGE[d][1]}" class="ly-core"/><circle cx="50" cy="50" r="27" class="ly-tube"/><circle cx="50" cy="50" r="17" class="ly-tube-in"/><path d="${up?"M50 37l11 15H39z":"M50 63l11-15H39z"}" fill="${col}"/><text x="50" y="${up?71:44}" text-anchor="middle" class="ly-tube-lbl" fill="${col}">E${zm+1}</text></svg>`}
 function lyBoardHTML(){const l=currentLevel,res=lastResult||lyPre,tips=lyTips(lyPre);let html="";
@@ -534,6 +541,7 @@ function isoHTML(){const l=currentLevel,L=l.layers,res=lastResult||lyPre,n=l.col
   for(const [i,p] of placements){const [x,y,pz]=lyPos(i);if(pz!==z)continue;const seg=lySeg(i,res),col=seg?seg.color:"#7f9bbd",st=seg?(lastResult?"flow":"pre"):"",c=C(x,y,z);
    if(p.type==="cross"){for(const d of [0,1,2,3]){const g=lyCrossSeg(i,res,d%2);s+=stroke(c,P(x+ED[d][0],y+ED[d][1],z),g?g.color:"#7f9bbd",g?(lastResult?"flow":"pre"):"",w*.13)}continue}
    const ports=p.type==="portal"?[lyPort(p)]:Engine.portsFor(p);for(const d of ports)s+=stroke(c,P(x+ED[d][0],y+ED[d][1],z),col,st,w*.13);
+   if(p.type==="merger"){const o=ED[Engine.mergerDirections(p).output],q=P(x+.5+(o[0]-.5)*.7,y+.5+(o[1]-.5)*.7,z);ends+=`<circle cx="${c[0]}" cy="${c[1]}" r="${w*.09}" fill="#0b1c30" stroke="${col}" stroke-width="2"/><circle cx="${q[0]}" cy="${q[1]}" r="${w*.06}" fill="#eafcff"/>`} // Sammler: heller Punkt am Ausgang
    if(p.type==="portal")ends+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${w*.2}" ry="${h*.2}" class="ly-iend" style="stroke:${col}"/>`}
   for(const v of l.valves||[]){if(v.z!==z)continue;const c=C(v.x,v.y,z);for(const d of [v.dir,(v.dir+2)%4])stroke(c,P(v.x+ED[d][0],v.y+ED[d][1],z),v.color,lastResult?"flow":"pre",w*.13);
    const tip=P(v.x+.5+(ED[v.dir][0]-.5)*.8,v.y+.5+(ED[v.dir][1]-.5)*.8,z);ends+=`<rect x="${c[0]-w*.14}" y="${c[1]-h*.22}" width="${w*.28}" height="${h*.44}" rx="3" fill="#0b1c30" stroke="${v.color}" stroke-width="2"/><circle cx="${tip[0]}" cy="${tip[1]}" r="${w*.06}" fill="${v.color}"/>`}
@@ -585,7 +593,7 @@ function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get
   if(selectedType==="erase"){tactile("tap");placements.delete(index);if(prior.type==="portal")placements.delete(prior.link);selectedCell=null;return done(prior.type==="portal"?"Schacht entfernt.":"Rohr entfernt.",prior.type==="portal"?"Beide Enden sind entfernt, die Felder auf beiden Etagen wieder frei.":"Das Feld ist wieder frei.")}
   if(prior.type==="cross"){history.pop();selectedCell=index;return done("Kreuzung.","Zwei getrennte Durchgänge, drehen ist nicht nötig.")}
   tactile("rotate");prior.rotation=(prior.rotation+1)%4;selectedCell=index;rotation=prior.rotation;
-  return done(prior.type==="portal"?"Schachtende gedreht.":prior.type==="splitter"?"Splitter gedreht.":"Rohr gedreht.",prior.type==="portal"?`Der Anschluss zeigt jetzt nach ${DIR_WORD[lyPort(prior)]}.`:`Neue Ausrichtung: ${rotation*90}°.`)}
+  return done(prior.type==="portal"?"Schachtende gedreht.":prior.type==="splitter"?"Splitter gedreht.":prior.type==="merger"?"Sammler gedreht.":"Rohr gedreht.",prior.type==="portal"?`Der Anschluss zeigt jetzt nach ${DIR_WORD[lyPort(prior)]}.`:`Neue Ausrichtung: ${rotation*90}°.`)}
  if(selectedType==="erase"){setFeedback("Kein Bauteil vorhanden.","Wähle ein belegtes Feld zum Entfernen.");return}
  const tip=lyTips(lyPre).get(index);
  if(selectedType==="portal"){const [x,y,z]=lyPos(index),cand=(shaftUp?[z+1,z-1]:[z-1,z+1]).filter(k=>k>=0&&k<l.layers).map(k=>lyIdx(x,y,k)).find(m=>!lyFixed(m)&&!placements.has(m));
@@ -594,13 +602,13 @@ function lyTap(index){const l=currentLevel,f=lyFixed(index),prior=placements.get
   pushHistory();tactile("place");const auto=lySuggest(index,"shaft",cand),din=tip?(tip.dir+2)%4:3,dout=tip?tip.dir:1;
   placements.set(index,{type:"portal",rotation:auto?auto.rotation:(din+3)%4,link:cand});placements.set(cand,{type:"portal",rotation:auto?auto.linkRotation:(dout+3)%4,link:index});selectedCell=index;lyGuess(auto,cand);
   const up=lyZ(cand)>z,want=shaftUp?"oben":"unten";return done("Schacht gesetzt.",up===shaftUp?`Er führt nach ${want} zu Etage ${lyZ(cand)+1}. Antippen dreht seinen Anschluss.`:`Nach ${want} ist hier kein Platz, er führt nach ${up?"oben":"unten"} zu Etage ${lyZ(cand)+1}.`)}
- if(inventoryRemaining(selectedType)<=0){setFeedback("Bauteil-Limit erreicht.",`Alle ${currentLevel.inventory[selectedType]} ${({straight:"Geraden",elbow:"Bögen",splitter:"Splitter",cross:"Kreuzungen"})[selectedType]} dieser Mission sind verbaut.`);return}
+ if(inventoryRemaining(selectedType)<=0){setFeedback("Bauteil-Limit erreicht.",`Alle ${currentLevel.inventory[selectedType]} ${({straight:"Geraden",elbow:"Bögen",splitter:"Splitter",merger:"Sammler",cross:"Kreuzungen"})[selectedType]} dieser Mission sind verbaut.`);return}
  pushHistory();tactile("place");const auto=lySuggest(index,selectedType),r=auto&&auto.aligned?auto.rotation:rotation;
  placements.set(index,{type:selectedType,rotation:r});selectedCell=index;rotation=r;lyGuess(auto,index);
- done(selectedType==="splitter"?"Splitter eingesetzt.":selectedType==="cross"?"Kreuzung eingesetzt.":"Rohr eingesetzt.",selectedType==="cross"?"Zwei getrennte Durchgänge, drehen ist nicht nötig.":auto&&auto.turned?"Das Teil davor hat sich mitgedreht. Antippen dreht das Rohr.":auto&&auto.aligned?"Passend zu den Nachbarn. Antippen dreht das Rohr.":"Antippen dreht das Rohr.")}
+ done(selectedType==="splitter"?"Splitter eingesetzt.":selectedType==="merger"?"Sammler eingesetzt.":selectedType==="cross"?"Kreuzung eingesetzt.":"Rohr eingesetzt.",selectedType==="cross"?"Zwei getrennte Durchgänge, drehen ist nicht nötig.":selectedType==="merger"?"Zwei Eingänge, ein Ausgang. Antippen dreht ihn.":auto&&auto.turned?"Das Teil davor hat sich mitgedreht. Antippen dreht das Rohr.":auto&&auto.aligned?"Passend zu den Nachbarn. Antippen dreht das Rohr.":"Antippen dreht das Rohr.")}
 function runFlowLayers(){const l=currentLevel;lastResult=lySim();tactile(lastResult.ok?"success":"error");flowing=lastResult.ok;lyErr=null;
  isoView=true;refreshGame();clearTimeout(runFlowLayers.t);const ms=saveData.settings.reducedMotion?0:1300;
- if(lastResult.ok){setFeedback("Energiefluss stabil.","Alle Leitungen erreichen ihre Senke – über alle Etagen.");winLater(ms+300,()=>{if(currentLevel.phaseProto)phaseWin();else if(currentLevel.faultProto)faultWin();else if(currentLevel.tubeProto)tubeWin();else if(currentLevel.trafoProto)trafoWin();else storyWin()})}
+ if(lastResult.ok){setFeedback("Energiefluss stabil.","Alle Leitungen erreichen ihre Senke – über alle Etagen.");winLater(ms+300,()=>{if(currentLevel.phaseProto)phaseWin();else if(currentLevel.faultProto)faultWin();else if(currentLevel.tubeProto)tubeWin();else if(currentLevel.trafoProto)trafoWin();else if(currentLevel.mergeProto)mergeWin();else storyWin()})}
  else{failedTests++;const bad=lastResult.routes.find(r=>!r.ok);let reason=bad?bad.reason:(lastResult.errors[0]||"Prüfe die Anschlüsse."),z=layerZ;
   if(bad){if(bad.errAt!=null){lyErr=bad.errAt;z=lyZ(bad.errAt)}else{const s=bad.path[bad.path.length-1];z=s.z}}
   setFeedback("Kein gültiger Durchfluss.",`Etage ${z+1}: ${reason}`);runFlowLayers.t=setTimeout(()=>{if(!isoView||view!=="game"||!LY())return;layerZ=z;isoView=false;lastResult=null;refreshGame()},ms+700)}
@@ -668,6 +676,25 @@ function trafoWin(){if(view!=="game"||!LY()||!currentLevel.trafoProto)return;con
 function trafoListHTML(){const items=TrafoProto.map((m,i)=>{const st=trafoDone[m.id];return `<button class="level-card story-card${st?" done":""}" data-trafo="${i}" aria-label="Übung ${esc(m.title)}"><span class="level-number">U${i+1}</span><span class="level-info"><strong>${esc(m.title)}</strong><small>${m.trafos.length} Umspanner · ${m.layers===1?"1 Etage":`${m.layers} Etagen`} · ${m.cols} × ${m.rows}</small></span><span class="level-status ${st?"complete":""}">${st?"✓":"›"}</span></button>`}).join("");
  return `<section class="page-screen ps">${pageHead("PROTOTYP · AKT V","Die Talsperre")}<p class="ps-intro">Umspanner: Aus Werksstrom wird Netzstrom. Fünf Übungen zum Ausprobieren der Regeln. Ergebnisse werden nicht gespeichert.</p><div class="gs-card hb-list">${hbItemHTML(TRAFO_HB)}</div><div class="gs-card"><div class="level-list">${items}</div></div><div class="bottom-note">PROTOTYP · KEIN SPIELSTAND · ?umspanner</div></section>`}
 function bindTrafos(){document.querySelectorAll("[data-trafo]").forEach(b=>b.onclick=()=>startTrafo(Number(b.dataset.trafo)))}
+// ===== Prototyp „Sammler“ (Akt VI „Die sechs Rechner“, seit V2.74.0) =====
+// Nur über ?sammler erreichbar, ohne Spielstand. Daten: levels/proto-sammler.json (aus tools/story-src/sammler-proto.json mit
+// tools/mergegen.cjs write). Sammler (merger) = Bauteil zum Selberlegen: zwei Leitungen derselben Farbe hinein, eine heraus.
+const MergeProto=((window.HydraMergeProto||{}).missions)||[];
+const MERGE_HB={k:"merger",t:"Sammler",x:"Das Gegenstück zum Splitter: Zwei Leitungen derselben Farbe laufen hinein, eine kommt heraus. Du brauchst ihn, wenn eine Farbe mehrere Quellen hat. Jede Quelle muss jede Senke ihrer Farbe erreichen, aber eine Senke nimmt nur eine Leitung an. Die Pfeile zeigen die beiden Eingänge und den Ausgang. Strom fließt erst weiter, wenn beide Eingänge versorgt sind. Werksstrom lässt sich mit Werksstrom sammeln, hinter einem Umspanner auch mit Netzstrom derselben Farbe."};let mergeDone={};
+const MERGE_TEACH='<div class="story-teach"><b>Neu: Sammler</b><p>Er führt zwei Leitungen derselben Farbe zu einer zusammen. Jede Quelle muss die Senke erreichen, aber der Stutzen nimmt nur eine Leitung an. Die Pfeile zeigen zwei Eingänge und einen Ausgang, Antippen dreht das Teil.</p></div>';
+function mergeLevel(i){const m=MergeProto[i];
+ return {id:"SA-"+m.id,mergeProto:{i,id:m.id},storyLabel:`SAMMLER · ${i+1}/${MergeProto.length}`,layered:{cols:m.cols,rows:m.rows,layers:m.layers,floors:m.floors},floors:m.floors,title:m.title,description:m.description,hints:m.hints,sector:"Sammler",xp:0,
+  cols:m.cols,rows:m.rows,layers:m.layers,sources:m.sources,targets:m.targets,walls:m.walls,trafos:m.trafos,fixed:[],valves:m.valves||[],checkpoints:m.checkpoints||[],inventory:{straight:m.inventory.straight||0,elbow:m.inventory.elbow||0,splitter:m.inventory.splitter||0,merger:m.inventory.merger||0,cross:m.inventory.cross||0,portal:2*(m.inventory.shaft||0)}}}
+function startMerge(i){const m=MergeProto[i];if(!m)return;startLayered(mergeLevel(i));
+ openModal(m.title,m.before.text,'<button class="action-btn primary" data-modal-close>Los geht’s</button>');$("#modalKicker").textContent="FUNKSPRUCH · "+m.before.from.toUpperCase();
+ if(i===0)$("#modalExtra").innerHTML=MERGE_TEACH}
+function mergeWin(){if(view!=="game"||!LY()||!currentLevel.mergeProto)return;const {i,id}=currentLevel.mergeProto,m=MergeProto[i];mergeDone[id]=1;const nx=i+1<MergeProto.length?i+1:null;
+ openModal("SAMMLER AM NETZ",`${m.after.from}: ${m.after.text}`,`<button class="action-btn" id="mergeBack">Zur Übersicht</button>${nx!==null?'<button class="action-btn primary" id="nextLevel">Nächste Übung →</button>':""}`);
+ $("#modalKicker").textContent=currentLevel.storyLabel;$("#modalExtra").innerHTML='<div class="story-pass" aria-label="Bestanden">✓ BESTANDEN</div>';
+ $("#mergeBack").onclick=()=>{closeModal();show("merges")};const b=$("#nextLevel");if(b)b.onclick=()=>{closeModal();startMerge(nx)}}
+function mergeListHTML(){const items=MergeProto.map((m,i)=>{const st=mergeDone[m.id],n=m.sources.length;return `<button class="level-card story-card${st?" done":""}" data-merge="${i}" aria-label="Übung ${esc(m.title)}"><span class="level-number">S${i+1}</span><span class="level-info"><strong>${esc(m.title)}</strong><small>${n} Quellen · ${m.layers===1?"1 Etage":`${m.layers} Etagen`} · ${m.cols} × ${m.rows}</small></span><span class="level-status ${st?"complete":""}">${st?"✓":"›"}</span></button>`}).join("");
+ return `<section class="page-screen ps">${pageHead("PROTOTYP · AKT VI","Die sechs Rechner")}<p class="ps-intro">Sammler: Zwei Leitungen derselben Farbe werden eine. Fünf Übungen zum Ausprobieren der Regeln. Ergebnisse werden nicht gespeichert.</p><div class="gs-card hb-list">${hbItemHTML(MERGE_HB)}</div><div class="gs-card"><div class="level-list">${items}</div></div><div class="bottom-note">PROTOTYP · KEIN SPIELSTAND · ?sammler</div></section>`}
+function bindMerges(){document.querySelectorAll("[data-merge]").forEach(b=>b.onclick=()=>startMerge(Number(b.dataset.merge)))}
 // ===== Prototyp „Nachwachsen“ (Akt IV „Zwei Köpfe“, seit V2.55.0) =====
 // Nur über ?phasen erreichbar, ohne Spielstand. Daten: levels/proto-phasen.json (aus tools/story-src/phasen-proto.json mit
 // tools/phasegen.cjs write). Mission in Phasen: Ist das Netz einer Phase geschlossen, wachsen neue Quellen (mit Senken) nach.
@@ -675,7 +702,7 @@ function bindTrafos(){document.querySelectorAll("[data-trafo]").forEach(b=>b.onc
 // insgesamt). Ab Phase 2 zählt jedes geänderte Feld als Eingriff, Ziel phases[k].minChanges; „Neu starten“ setzt auf den Beginn der Phase zurück.
 const PhaseProto=((window.HydraPhaseProto||{}).missions)||[];
 const PHASE_HB={k:"phase",t:"Nachwachsen",x:"Manche Missionen haben mehrere Phasen. Ist das Netz einer Phase geschlossen, bricht eine neue Quelle auf (sie pulsiert), manchmal auch zwei. Es kann auch nur ein neuer Abnehmer dazukommen. Dein Netz bleibt stehen, ungenutzte Teile gehen ins Lager zurück, und du bekommst Nachschub an Bauteilen. Baue es so um, dass alle Quellen ihre Senken erreichen. Ab der zweiten Phase ist jedes Feld, das du änderst, ein Eingriff. „Neu starten“ setzt auf den Beginn der Phase zurück."};let phaseDone={};
-const PIECE_NAMES={straight:["Gerade","Geraden"],elbow:["Bogen","Bögen"],splitter:["Splitter","Splitter"],cross:["Kreuzung","Kreuzungen"],shaft:["Schacht","Schächte"]};
+const PIECE_NAMES={straight:["Gerade","Geraden"],elbow:["Bogen","Bögen"],splitter:["Splitter","Splitter"],merger:["Sammler","Sammler"],cross:["Kreuzung","Kreuzungen"],shaft:["Schacht","Schächte"]};
 function phaseNachschub(m,p){const a=p?m.phases[p-1].inventory:{},b=m.phases[p].inventory;return Object.keys(PIECE_NAMES).map(t=>{const d=(b[t]||0)-(a[t]||0);return d>0?`+${d} ${PIECE_NAMES[t][d===1?0:1]}`:""}).filter(Boolean).join(", ")||"keiner"}
 function phaseEnds(m,p){const has=o=>Engine.phaseHas(m,p,o),neu=o=>Engine.phaseNew(m,p,o);return {sources:m.sources.filter(has).map(o=>neu(o)?{...o,isMoved:true}:o),targets:m.targets.filter(has).map(o=>neu(o)?{...o,isNew:true}:o)}} // V2.71.0: auch Werksquellen
 function phaseLevel(i,p,keep){const m=PhaseProto[i],ph=m.phases[p];
@@ -684,7 +711,7 @@ function phaseLevel(i,p,keep){const m=PhaseProto[i],ph=m.phases[p];
  return {id:"N-"+m.id,phaseProto:{i,id:m.id,p},...(p?{fault:{type:"phase",minChanges:ph.minChanges},prebuilt}:{}),storyLabel:`NACHWACHSEN · ${i+1}/${PhaseProto.length} · PHASE ${p+1}/${m.phases.length}`,
   layered:{cols:m.cols,rows:m.rows,layers:m.layers,floors:m.floors},floors:m.floors,title:m.title,description:m.description,hints:m.hints,sector:"Nachwachsen",xp:0,
   cols:m.cols,rows:m.rows,layers:m.layers,...phaseEnds(m,p),
-  walls:m.walls,fixed:[],valves:m.valves||[],checkpoints:m.checkpoints||[],inventory:{straight:inv.straight||0,elbow:inv.elbow||0,splitter:inv.splitter||0,cross:inv.cross||0,portal:2*(inv.shaft||0)}}}
+  walls:m.walls,fixed:[],valves:m.valves||[],checkpoints:m.checkpoints||[],inventory:{straight:inv.straight||0,elbow:inv.elbow||0,splitter:inv.splitter||0,merger:inv.merger||0,cross:inv.cross||0,portal:2*(inv.shaft||0)}}}
 let phaseResults=[];
 function startPhase(i,p,keep){const m=PhaseProto[i];if(!m)return;if(!p)phaseResults=[];startLayered(phaseLevel(i,p||0,keep));
  if(p){faultStart=new Map([...placements].map(([k,q])=>[k,lySig(q)]));faultChipUpdate()}
@@ -816,14 +843,14 @@ function bindStory(){storyRadioIntro();document.querySelectorAll("[data-act]").f
 function storyResetAsk(after){const x=storyXp(storyLoad());confirmModal("Story zurücksetzen",`Den Story-Fortschritt löschen, einschließlich Logbuch und Entscheidungen? Die mit der Story verdienten ${x.toLocaleString("de-DE")} XP werden abgezogen. Die Einsätze bleiben unberührt.`,()=>{saveData.xp=Math.max(0,(Number(saveData.xp)||0)-x);storySave({done:{}});after()})}
 function storyLevel(ci,mi){const m=Story[ci].missions[mi],d=m.level||m,num=Story[ci].missions.slice(0,mi+1).filter(x=>x.kind!=="repair").length;
  const o={id:"S-"+m.id,story:{ci,mi,id:m.id},logbook:m.logbook&&logShown(m.logbook)?m.logbook:null,storyLabel:`KAPITEL ${Story[ci].chapter} · ${m.kind==="repair"?"WERKSTATT":"MISSION "+num}`,layered:{cols:d.cols,rows:d.rows,layers:d.layers,...(m.floors?{floors:m.floors}:{})},title:m.title,description:m.description,hints:m.hints,sector:"Story",xp:0,
-  cols:d.cols,rows:d.rows,layers:d.layers,sources:d.sources,targets:d.targets,walls:d.walls,fixed:d.fixed||[],valves:d.valves||[],checkpoints:d.checkpoints||[],tubes:d.tubes||[],...(d.trafos?{trafos:d.trafos}:{}),...(d.prebuilt?{prebuilt:d.prebuilt,fault:d.fault}:{}),inventory:{straight:d.inventory.straight||0,elbow:d.inventory.elbow||0,splitter:d.inventory.splitter||0,cross:d.inventory.cross||0,portal:2*(d.inventory.shaft||0)}};
+  cols:d.cols,rows:d.rows,layers:d.layers,sources:d.sources,targets:d.targets,walls:d.walls,fixed:d.fixed||[],valves:d.valves||[],checkpoints:d.checkpoints||[],tubes:d.tubes||[],...(d.trafos?{trafos:d.trafos}:{}),...(d.prebuilt?{prebuilt:d.prebuilt,fault:d.fault}:{}),inventory:{straight:d.inventory.straight||0,elbow:d.inventory.elbow||0,splitter:d.inventory.splitter||0,merger:d.inventory.merger||0,cross:d.inventory.cross||0,portal:2*(d.inventory.shaft||0)}};
  return m.phases?storyPhaseLevel(o,m,d):o}
 // V2.56.0: Nachwachsen in der Story – Zustand je Mission unter story.phases[id] = {p: aktuelle Phase (ab 1), start: Netz zu Beginn
 // der Phase als [[Feld,Typ,Drehung,Verbindung?],…], r: Eingriffe je abgeschlossener Phase}; Phase 1 wird nicht gespeichert.
 function storyPhaseState(m){const st=(storyLoad().phases||{})[m.id];return m.phases&&st&&st.p>0&&st.p<m.phases.length?st:{p:0,start:[],r:[]}}
 function storyPhaseLevel(o,m,d){const st=storyPhaseState(m),p=st.p,ph=m.phases[p],N=d.cols*d.rows,pos=k=>({z:Math.floor(k/N),y:Math.floor(k%N/d.cols),x:k%d.cols}),inv=ph.inventory;
  Object.assign(o,phaseEnds({phases:m.phases,sources:d.sources,targets:d.targets},p));
- o.inventory={straight:inv.straight||0,elbow:inv.elbow||0,splitter:inv.splitter||0,cross:inv.cross||0,portal:2*(inv.shaft||0)};o.storyPhase={p,n:m.phases.length};o.headLabel=`${o.storyLabel.split(" · ").slice(1).join(" · ")} · PHASE ${p+1}/${m.phases.length}`;o.storyLabel+=` · PHASE ${p+1}/${m.phases.length}`; // Kopfzeile ohne Kapitel, sonst abgeschnitten
+ o.inventory={straight:inv.straight||0,elbow:inv.elbow||0,splitter:inv.splitter||0,merger:inv.merger||0,cross:inv.cross||0,portal:2*(inv.shaft||0)};o.storyPhase={p,n:m.phases.length};o.headLabel=`${o.storyLabel.split(" · ").slice(1).join(" · ")} · PHASE ${p+1}/${m.phases.length}`;o.storyLabel+=` · PHASE ${p+1}/${m.phases.length}`; // Kopfzeile ohne Kapitel, sonst abgeschnitten
  if(p){o.fault={type:"phase",minChanges:ph.minChanges};o.prebuilt=st.start.map(([k,t,r,l])=>({...pos(k),type:t==="portal"?"shaft":t,rotation:r,...(t==="portal"?{link:pos(l)}:{})}))}return o}
 function boardArr(map){const a=[];for(const [k,p] of map)if(!p.locked)a.push(p.type==="portal"?[k,p.type,p.rotation||0,p.link]:[k,p.type,p.rotation||0]);return a}
 // V2.34.0: Einstieg in die Etagen – Erklärung bei der ersten Story-Mission mit mehreren Etagen, Etagen-Tasten und
@@ -895,7 +922,7 @@ function startLevel(id){
  history=[];selectedCell=null;selectedType="straight";rotation=0;lastResult=null;flowing=false;hintIndex=0;hintsUsed=0;failedTests=0;lyErr=null;show("game");maybeShowIntro();
 }
 function bindGame(){
- $("#exitGame").onclick=()=>{if(winNow())return;clearTimeout(runFlowLayers.t);storyBoardSave();show(currentLevel&&currentLevel.story?"story":currentLevel&&currentLevel.faultProto?"fault":currentLevel&&currentLevel.tubeProto?"tubes":currentLevel&&currentLevel.trafoProto?"trafos":currentLevel&&currentLevel.phaseProto?"phases":LY()?"home":"levels")};if(LY())bindLayers()
+ $("#exitGame").onclick=()=>{if(winNow())return;clearTimeout(runFlowLayers.t);storyBoardSave();show(currentLevel&&currentLevel.story?"story":currentLevel&&currentLevel.faultProto?"fault":currentLevel&&currentLevel.tubeProto?"tubes":currentLevel&&currentLevel.trafoProto?"trafos":currentLevel&&currentLevel.mergeProto?"merges":currentLevel&&currentLevel.phaseProto?"phases":LY()?"home":"levels")};if(LY())bindLayers()
  $("#board").querySelectorAll("[data-cell]").forEach(b=>b.onclick=()=>tapCell(Number(b.dataset.cell)));
  document.querySelectorAll("[data-piece]").forEach(b=>b.onclick=()=>{const pc=b.dataset.piece;if(LY()&&pc==="portal"){if(selectedType==="portal")shaftUp=!shaftUp;selectedType=pc;selectedCell=null;rotation=0;refreshGame();setFeedback(`Schacht nach ${shaftUp?"oben":"unten"} ${shaftUp?"▲":"▼"}.`,`Erneut antippen: nach ${shaftUp?"unten":"oben"}.`);return}selectedType=pc;selectedCell=null;rotation=0;refreshGame();});
  $("#rotateBtn").onclick=rotateSelection;
@@ -1063,6 +1090,7 @@ render();
 // Story direkt öffnen: index.html?story (seit V2.26.0; seit V2.36.0 auch über die Story-Karte auf dem Startbildschirm)
 {let q=null;try{q=new URLSearchParams(location.search).get("rohrpost")}catch(e){}if(q!==null&&TubeProto.length){try{window.history.replaceState(null,"",location.pathname+location.hash)}catch(e){}show("tubes")}}
 {let q=null;try{q=new URLSearchParams(location.search).get("umspanner")}catch(e){}if(q!==null&&TrafoProto.length){try{window.history.replaceState(null,"",location.pathname+location.hash)}catch(e){}show("trafos")}}
+{let q=null;try{q=new URLSearchParams(location.search).get("sammler")}catch(e){}if(q!==null&&MergeProto.length){try{window.history.replaceState(null,"",location.pathname+location.hash)}catch(e){}show("merges")}}
 {let q=null;try{q=new URLSearchParams(location.search).get("phasen")}catch(e){}if(q!==null&&PhaseProto.length){try{window.history.replaceState(null,"",location.pathname+location.hash)}catch(e){}show("phases")}}
 {let q=null;try{q=new URLSearchParams(location.search).get("stoerfall")}catch(e){}if(q!==null&&FaultProto.length){try{window.history.replaceState(null,"",location.pathname+location.hash)}catch(e){}show("fault")}}
 {let q=null;try{q=new URLSearchParams(location.search).get("story")}catch(e){}if(q!==null&&Story.length){try{window.history.replaceState(null,"",location.pathname+location.hash)}catch(e){}show("story")}}

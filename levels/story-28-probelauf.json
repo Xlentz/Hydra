@@ -1043,14 +1043,14 @@
   },
   {
    "id": "TD8",
-   "title": "Nachtschicht",
+   "title": "Spätschicht",
    "floors": [
     "Grundablass",
     "Turbinenhalle"
    ],
    "before": {
     "from": "Werkmeister Brandt",
-    "text": "Nachtschicht. Die orange Leitung ist die Beleuchtung, die bleibt am Stadtnetz. Wenn hier das Licht ausgeht, will ich nicht neben einer Werksquelle stehen."
+    "text": "Spätschicht. Die orange Leitung ist die Beleuchtung, die bleibt am Stadtnetz. Wenn hier das Licht ausgeht, will ich nicht neben einer Werksquelle stehen."
    },
    "after": {
     "from": "Mira Okafor",

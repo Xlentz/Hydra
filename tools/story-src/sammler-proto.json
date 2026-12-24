@@ -1,0 +1,205 @@
+{
+ "missions": [
+  {
+   "id": "S1",
+   "title": "Zwei werden eins",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      2,
+      1
+     ]
+    ],
+    "mergers": 1,
+    "walls": 0.1,
+    "seed": 65435
+   },
+   "floors": [
+    "Rechner"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Zwei Quellen, eine Senke, und der Stutzen nimmt nur ein Rohr. Früher haben wir dafür einen Sammler gesetzt: zwei Leitungen rein, eine raus. Lag noch im Regal."
+   },
+   "after": {
+    "from": "Leitrechner HL-3",
+    "text": "Leitung eins. Leitung zwei. Summe am Ausgang: eins. Die Zählung ist korrekt."
+   },
+   "description": "Führe beide Quellen im Sammler zusammen und dann zur Senke.",
+   "hints": [
+    "Beide Quellen müssen die Senke erreichen, aber sie hat nur einen Stutzen. Also erst sammeln, dann hinein.",
+    "Der Sammler sitzt links, gleich unter dem Weg der mittleren Quelle. Die obere Quelle läuft außen herum: am rechten Rand hinab und unten zurück nach links.",
+    "Vollständig: Die obere Quelle nimmt zwei Geraden, Bogen nach Süden, Gerade, Bogen nach Westen und zwei Geraden in den Sammler. Die mittlere Quelle kommt mit einem Bogen nach Süden von oben hinein. Der Ausgang zeigt nach Westen: Bogen nach Süden, Bogen nach Osten, Gerade, Senke."
+   ]
+  },
+  {
+   "id": "S2",
+   "title": "Nur gleiche Farbe",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      2,
+      1
+     ],
+     [
+      "B",
+      1,
+      1
+     ]
+    ],
+    "mergers": 1,
+    "walls": 0.06,
+    "seed": 2960
+   },
+   "floors": [
+    "Rechner"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Zweimal Cyan, einmal Violett. Der Sammler nimmt nur Leitungen derselben Farbe. Violett muss für sich bleiben."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Sauber getrennt, sauber gesammelt. Wer da Violett mit hineinsteckt, darf den Raum selber wischen."
+   },
+   "description": "Sammle beide Cyan-Quellen. Violett bekommt eine eigene Leitung.",
+   "hints": [
+    "Der Sammler verbindet nur die beiden Leitungen in Cyan. Violett bleibt allein in seiner Ecke.",
+    "Der Sammler sitzt direkt unter der Senke für Cyan. Eine Leitung kommt von rechts, die andere von unten. Beide Quellen beginnen mit einem Bogen am rechten Rand.",
+    "Vollständig: Die obere Quelle nimmt Bogen nach Norden, Bogen nach Westen und zwei Geraden in den Sammler. Die untere nimmt Bogen nach Norden, Bogen nach Westen, zwei Geraden, Bogen nach Norden und Gerade. Der Ausgang zeigt nach Norden zur Senke. Violett: Bogen nach Osten, Bogen nach Süden, Bogen nach Westen."
+   ]
+  },
+  {
+   "id": "S3",
+   "title": "Erst sammeln, dann teilen",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      2,
+      2
+     ]
+    ],
+    "mergers": 1,
+    "splitters": 1,
+    "walls": 0.06,
+    "seed": 2348
+   },
+   "floors": [
+    "Rechner"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Zwei Quellen und zwei Senken, alles in Cyan. Einzeln verbinden reicht nicht: Jede Quelle muss beide Senken versorgen. So stand es auch im alten Schaltplan."
+   },
+   "after": {
+    "from": "Leitrechner HL-3",
+    "text": "Zwei zu eins. Eins zu zwei. Die Zählung ist ausgeglichen. Das ist selten."
+   },
+   "description": "Jede Quelle muss beide Senken erreichen: sammeln, dann teilen.",
+   "hints": [
+    "Jede Quelle soll beide Senken versorgen. Führe die Leitungen deshalb zuerst zusammen und teile sie erst danach.",
+    "Sammler und Splitter sitzen direkt übereinander, unter der oberen Senke. Die obere Quelle läuft am rechten Rand hinab, die linke am unteren Rand entlang.",
+    "Vollständig: Die obere Quelle nimmt Bogen nach Osten, Gerade, Bogen nach Süden, zwei Geraden und Bogen nach Westen in den Sammler. Die linke nimmt Bogen nach Süden, Bogen nach Osten, zwei Geraden und Bogen nach Norden. Der Ausgang zeigt nach Norden in den Splitter: geradeaus die obere Senke, links eine Gerade und die zweite Senke."
+   ]
+  },
+  {
+   "id": "S4",
+   "title": "Stadt und Werk",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      1,
+      1
+     ]
+    ],
+    "raw": [
+     "A"
+    ],
+    "mergers": 1,
+    "walls": 0.08,
+    "seed": 1194
+   },
+   "floors": [
+    "Kabelraum"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Eine Quelle aus der Stadt, eine aus dem Werk. Hinter dem Umspanner ist beides Cyan, und Cyan ist Cyan. Mir gefällt es trotzdem nicht."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Stadt und Werk in einem Rohr. Brandt sagt nichts dazu. Das heißt, es hält."
+   },
+   "description": "Spanne den Werksstrom um und sammle ihn mit dem Stadtstrom.",
+   "hints": [
+    "Werksstrom passt nicht zu Cyan. Erst hinter dem Umspanner haben beide Leitungen dieselbe Farbe.",
+    "Der Sammler sitzt gleich neben der Stadtquelle, schräg darüber. Der umgespannte Strom braucht den langen Weg: oben heraus, am rechten Rand hinab und unten zurück.",
+    "Vollständig: Werksstrom mit Bogen nach Osten in den Umspanner. Dahinter Bogen nach Osten, Bogen nach Süden, drei Geraden, Bogen nach Westen, Gerade, Bogen nach Norden, Gerade und Bogen nach Westen in den Sammler. Die Stadtquelle kommt mit einem Bogen nach Norden von unten. Der Ausgang zeigt nach Norden, ein Bogen nach Westen führt zur Senke."
+   ]
+  },
+  {
+   "id": "S5",
+   "title": "Von zwei Etagen",
+   "spec": {
+    "reverse": {
+     "cols": 5,
+     "rows": 4,
+     "layers": 2,
+     "colors": [
+      "A",
+      "B"
+     ],
+     "shafts": [
+      1,
+      1
+     ],
+     "len": [
+      5,
+      8
+     ],
+     "splitters": [
+      0,
+      1
+     ],
+     "tries": 3,
+     "genLimit": 60000
+    },
+    "seed": 100405
+   },
+   "floors": [
+    "Kabelraum",
+    "Rechner"
+   ],
+   "before": {
+    "from": "Leitrechner HL-3",
+    "text": "Quelle eins: Kabelraum. Quelle zwei: Rechner. Senke: eine. Ich habe es dreimal gezählt."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Hast du gemerkt, wie schnell er geantwortet hat? In den Akten ist dieser Rechner seit Jahren abgeschaltet."
+   },
+   "description": "Cyan kommt von zwei Etagen und muss in einem Sammler zusammen.",
+   "hints": [
+    "Die Quellen für Cyan liegen auf verschiedenen Etagen. Eine davon muss durch einen Schacht, bevor gesammelt wird. Der andere Schacht gehört Violett.",
+    "Cyan aus dem Kabelraum steigt in der rechten unteren Ecke nach oben. Der Sammler sitzt im Rechnerraum gleich daneben. Violett geht den umgekehrten Weg, am linken Rand hinab.",
+    "Vollständig: Cyan im Kabelraum mit Bogen nach Süden in den Schacht, oben nach Westen in den Sammler. Cyan oben mit Bogen nach Süden, Bogen nach Osten und Bogen nach Süden hinein. Der Ausgang zeigt nach Westen: Gerade, Senke. Violett mit Bogen nach Süden, Gerade und Schacht hinab, dort nach Osten mit zwei Geraden zur Senke."
+   ]
+  }
+ ]
+}

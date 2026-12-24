@@ -3,6 +3,7 @@
 // Aufruf: node tools/fault-play.cjs [--shots <Ordner>]
 //         node tools/fault-play.cjs --tube [--shots <Ordner>]   (seit V2.46.0: Übungen des Prototyps Rohrpost, ?rohrpost)
 //         node tools/fault-play.cjs --trafo [--shots <Ordner>]  (seit V2.67.0: Übungen des Prototyps Umspanner, ?umspanner)
+//         node tools/fault-play.cjs --merge [--shots <Ordner>]  (seit V2.74.0: Übungen des Prototyps Sammler, ?sammler)
 //         node tools/fault-play.cjs --story <Kapitel> [--choice restart|isolate] [--shots <Ordner>]   (seit V2.40.0: Story-Kapitel
 //         mit Störfällen und Neubau; vorherige Kapitel gelten als gelöst, Entscheidung 1 wie angegeben)
 // Prüft je Mission: Startbrett zeigt 0 Eingriffe und besteht den Fluss-Test nicht; nach der Reparatur zeigt der Zähler
@@ -14,10 +15,10 @@ const { solve, toPlacements } = require('./layersolve.cjs');
 const { sig } = require('./faultgen.cjs');
 const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..'), DW = ['Norden', 'Osten', 'Süden', 'Westen'];
-const argv = process.argv.slice(2), sti = argv.indexOf('--story'), STORY = sti >= 0 ? +argv[sti + 1] : 0, chi = argv.indexOf('--choice'), CHOICE = chi >= 0 ? argv[chi + 1] : 'restart', MODE = argv.includes('--tube') ? { file: 'proto-rohrpost.json', url: 'rohrpost', sel: 'data-tube', back: '#tubeBack', win: /ROHRPOST/ } : argv.includes('--trafo') ? { file: 'proto-umspanner.json', url: 'umspanner', sel: 'data-trafo', back: '#trafoBack', win: /UMSPANNER/ } : { file: 'proto-stoerfall.json', url: 'stoerfall', sel: 'data-fault', back: '#faultBack', win: /BEHOBEN/ };
+const argv = process.argv.slice(2), sti = argv.indexOf('--story'), STORY = sti >= 0 ? +argv[sti + 1] : 0, chi = argv.indexOf('--choice'), CHOICE = chi >= 0 ? argv[chi + 1] : 'restart', MODE = argv.includes('--tube') ? { file: 'proto-rohrpost.json', url: 'rohrpost', sel: 'data-tube', back: '#tubeBack', win: /ROHRPOST/ } : argv.includes('--trafo') ? { file: 'proto-umspanner.json', url: 'umspanner', sel: 'data-trafo', back: '#trafoBack', win: /UMSPANNER/ } : argv.includes('--merge') ? { file: 'proto-sammler.json', url: 'sammler', sel: 'data-merge', back: '#mergeBack', win: /SAMMLER/ } : { file: 'proto-stoerfall.json', url: 'stoerfall', sel: 'data-fault', back: '#faultBack', win: /BEHOBEN/ };
 const storyFile = STORY ? fs.readdirSync(path.join(ROOT, 'levels')).find(f => f.startsWith(`story-${String(STORY).padStart(2, '0')}-`)) : null;
 const proto = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels', STORY ? storyFile : MODE.file), 'utf8'));
-const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
+const TYPES = ['straight', 'elbow', 'splitter', 'merger', 'cross', 'shaft'];
 
 (async () => {
   const args = process.argv.slice(2), si = args.indexOf('--shots'), shots = si >= 0 ? args[si + 1] : null;
@@ -53,7 +54,7 @@ const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
     const okStart = F ? c0 === `0/${m.fault.minChanges}` && /Kein gültiger/.test(fb0) : true;
     await pg.waitForSelector('#board [data-cell]', { timeout: 5000 }); await pg.waitForTimeout(200);
     // Ziel: Lösung des Levels nach dem Störfall; liegen gebliebene Teile nur entfernen, wenn das Inventar es verlangt
-    const L = { ...m, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0, ...m.inventory } };
+    const L = { ...m, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, merger: 0, cross: 0, ...m.inventory } };
     const r = solve(L, 3); if (r.count !== 1) throw new Error(`${m.id}: ${r.count} Lösungen`);
     const S2 = toPlacements(L, r.sols[0], E.portsFor);
     const start = new Map((m.prebuilt || []).map(o => [K(o), o.type === 'shaft' ? { type: 'shaft', rotation: o.rotation, link: K(o.link) } : { type: o.type, rotation: o.rotation }]));
