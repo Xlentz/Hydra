@@ -1,0 +1,1930 @@
+{
+ "chapter": 27,
+ "act": 5,
+ "title": "Hochwasser",
+ "intro": "Das Wasser drückt gegen die alte Mauer, Leitungen reißen, Quellen müssen umziehen. Halte die Talsperre am Laufen, mit so wenigen Eingriffen wie möglich.",
+ "recap": "Bisher: Im Umspannwerk laufen siebzehn Umspanner, der Zähler steht auf der roten Marke. Der Stausee steigt, obwohl es seit Tagen nicht geregnet hat.",
+ "missions": [
+  {
+   "id": "TC1",
+   "title": "Haarriss",
+   "floors": [
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der See drückt gegen die Mauer, und die Mauer gibt nach. Nur ein Haarriss, aber er geht genau durch die Cyan-Leitung. Flick sie, bevor er länger wird."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Hält. Ich hab einen Kreidestrich ans Ende vom Riss gemacht. Morgen seh ich nach, ob er noch da endet."
+   },
+   "description": "Ein Riss trennt das alte Netz. Reparier es mit wenigen Eingriffen.",
+   "hints": [
+    "Der Riss sitzt am oberen Rand, hinter dem Umspanner. Der Werksstrom davor kann bleiben, wie er ist.",
+    "Cyan muss gar nicht bis zur oberen Kante. Bieg am rechten Rand eine Reihe tiefer nach Westen ab und geh geradeaus in das alte Stück. Die Teile dafür stecken im toten Stück an der Kante und im alten Bogen.",
+    "Werksstrom nach der Reparatur: ein Feld nach Süden, ein Feld nach Osten, zwei Felder nach Norden, ein Feld nach Osten, ein Feld nach Süden, in den Umspanner, als Cyan weiter, ein Feld nach Süden, ein Feld nach Osten, drei Felder nach Norden, drei Felder nach Westen, ein Feld nach Süden, zwei Felder nach Westen, ein Feld nach Norden, ein Feld nach Osten in die Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "out": 2,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "crack": true
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 12
+   },
+   "prebuilt": [
+    {
+     "x": 5,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 5,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 5,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    }
+   ],
+   "fault": {
+    "type": "bruch",
+    "minChanges": 4
+   },
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "in": 0,
+     "out": 2
+    }
+   ]
+  },
+  {
+   "id": "TC2",
+   "title": "Pegelhaus",
+   "floors": [
+    "Pegelhaus"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Im Pegelhaus schreibt ein Messgerät den Wasserstand mit, aber es ist tot. Es braucht Cyan über seinen Messpunkt. Der Werksstrom dafür muss durch ein Ventil von Dr. Lorentz."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Es schreibt wieder. Der Pegel steigt jede Stunde um eine Handbreit. Und die Zuflüsse, Brandt, sind fast trocken."
+   },
+   "description": "Werksstrom muss durch das Ventil, Cyan über den Messpunkt.",
+   "hints": [
+    "Das Ventil am linken Rand lässt den Werksstrom nur nach Süden durch. Der Messpunkt für Cyan liegt in der Ecke, gleich hinter dem Umspanner.",
+    "Der Werksstrom geht nach Westen, durch das Ventil hinunter und dann nach Osten, bis er über dem Umspanner steht. Cyan läuft durch die Ecke mit dem Messpunkt und steigt am rechten Rand nach Norden. Violett macht einen Bogen nach Norden und kommt von Süden in ihre Senke.",
+    "Werksstrom: ein Feld nach Westen, drei Felder nach Süden, vier Felder nach Osten, ein Feld nach Süden, in den Umspanner, als Cyan weiter, ein Feld nach Osten, vier Felder nach Norden, ein Feld nach Westen, ein Feld nach Norden, ein Feld nach Osten in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Pegelhaus ohne Messwerte seit neun Stunden. Ich schätze den Wasserstand derzeit aus dem Druck auf die Mauer. Eine Messung wäre mir lieber."
+     }
+    }
+   },
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "out": 3,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 8,
+    "elbow": 12,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "dir": 2
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 5,
+     "y": 5,
+     "z": 0
+    }
+   ],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 5,
+     "z": 0,
+     "in": 0,
+     "out": 1
+    }
+   ]
+  },
+  {
+   "id": "TC3",
+   "title": "Nasse Füße",
+   "floors": [
+    "Schaltwarte"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "In der Schaltwarte steht das Wasser knöchelhoch. Ich hab die Werksquelle auf einen Sockel in der Ecke gehoben. Jetzt muss das Netz hinterher."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Steht trocken und läuft. Auf dem Weg hierher bin ich über die Schütztafel gestolpert, voll Wasser gelaufen. Ohne die geht kein Schütz auf."
+   },
+   "description": "Die Werksquelle ist umgezogen. Schließ sie mit wenigen Eingriffen an.",
+   "hints": [
+    "Die Quelle steht jetzt in der Ecke, direkt unter ihrem alten Platz. Ab dem Bogen am unteren Rand passt das alte Netz noch.",
+    "Geh von der neuen Quelle ein Feld nach Norden auf ihren alten Platz, dann nach Osten und gleich wieder hinunter in den Bogen am unteren Rand. Die beiden Bögen dafür liegen im alten Umweg darüber.",
+    "Werksstrom nach der Reparatur: ein Feld nach Norden, ein Feld nach Osten, ein Feld nach Süden, vier Felder nach Osten, in den Umspanner, als Cyan weiter, ein Feld nach Norden, drei Felder nach Westen, drei Felder nach Norden, ein Feld nach Westen in die Senke."
+   ],
+   "reward": "gate",
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "out": 0,
+     "raw": true,
+     "isMoved": true,
+     "from": {
+      "x": 0,
+      "y": 3,
+      "z": 0
+     }
+    }
+   ],
+   "targets": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "entry": 3
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "entry": 1
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 9,
+    "elbow": 10
+   },
+   "prebuilt": [
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    }
+   ],
+   "fault": {
+    "type": "verlegt",
+    "minChanges": 4
+   },
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 5,
+     "y": 4,
+     "z": 0,
+     "in": 3,
+     "out": 0
+    }
+   ]
+  },
+  {
+   "id": "R23",
+   "title": "Schütztafel",
+   "floors": [
+    "Werkbank"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Schütztafel, einmal trockengelegt. Sie steuert die Schütze, das sind die Tore unten in der Mauer. Werksstrom durch das Ventil, Cyan über den Messpunkt, dann glaubt sie einem wieder."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Alle Lampen grün. Laut Tafel sind sämtliche Schütze zu, und zwar dicht. Von oben kommt nichts, unten geht nichts hinaus. Und der See steigt trotzdem."
+   },
+   "description": "Werkstatt: Werksstrom durch das Ventil, Cyan über den Messpunkt.",
+   "hints": [
+    "Das Ventil am unteren Rand lässt den Werksstrom nur nach Osten durch. Der Messpunkt sitzt direkt über dem Umspanner, dessen Ausgang zeigt aber nach Westen.",
+    "Der Werksstrom geht in Stufen zum unteren Rand hinunter, nach Osten durch das Ventil und von Süden in den Umspanner. Cyan verlässt ihn nach Westen, steigt ein Feld und kehrt nach Osten auf den Messpunkt zurück. Danach folgt sie der oberen Kante nach Westen.",
+    "Werksstrom: ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Westen, ein Feld nach Süden, drei Felder nach Osten, ein Feld nach Norden, in den Umspanner, als Cyan weiter, ein Feld nach Westen, ein Feld nach Norden, ein Feld nach Osten, ein Feld nach Norden, vier Felder nach Westen in die Senke."
+   ],
+   "kind": "repair",
+   "part": "gate",
+   "cols": 5,
+   "rows": 4,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "out": 1,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "entry": 1
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 3,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 9,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "dir": 1
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "in": 2,
+     "out": 3
+    }
+   ]
+  },
+  {
+   "id": "TC4",
+   "title": "Pumpenhaus",
+   "floors": [
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Lorentz hat den Umspanner für die Pumpen gebaut, für zwei Wochen Hochwasser im Jahr. Jetzt ist Hochwasser. Also häng das Pumpenhaus dran, es braucht Violett."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Die Pumpen laufen, der Pegel fällt. Siehst du, Brandt? Genau dafür ist das alles da. Es hilft."
+   },
+   "description": "Das Pumpenhaus ist neu am Netz. Versorge es mit wenigen Eingriffen.",
+   "hints": [
+    "Cyan bleibt, wie es ist. Violett entsteht erst im zweiten Umspanner. Teile dafür den Werksstrom kurz hinter der Quelle.",
+    "Aus der Geraden unter dem ersten Bogen wird ein Splitter. Sein neuer Ast geht nach Osten und kommt von Norden in den Umspanner für Violett. Darunter weicht Violett ein Feld nach Westen aus und erreicht die neue Senke von dort.",
+    "Werksstrom nach der Reparatur: ein Feld nach Osten, ein Feld nach Süden in den Splitter. Ein Ast: ein Feld nach Süden, vier Felder nach Westen, zwei Felder nach Süden, in den Umspanner, als Cyan weiter, ein Feld nach Osten, ein Feld nach Norden, zwei Felder nach Osten, ein Feld nach Süden, ein Feld nach Westen in die Senke; der andere: ein Feld nach Osten, ein Feld nach Süden, in den Umspanner, als Violett weiter, ein Feld nach Süden, ein Feld nach Westen, ein Feld nach Süden, ein Feld nach Osten in die Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "out": 1,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "entry": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 5,
+     "y": 4,
+     "z": 0,
+     "entry": 3,
+     "isNew": true
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 11,
+    "splitter": 1
+   },
+   "prebuilt": [
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    }
+   ],
+   "fault": {
+    "type": "abnehmer",
+    "minChanges": 5
+   },
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "in": 0,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 5,
+     "y": 2,
+     "z": 0,
+     "in": 0,
+     "out": 2
+    }
+   ]
+  },
+  {
+   "id": "TC5",
+   "title": "Sickerwasser",
+   "floors": [
+    "Grundablass",
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Mein Kreidestrich ist weg, der Riss ist über ihn hinausgelaufen. Diesmal hat es den Werksstrom oben in der Halle erwischt. Und unten im Grundablass steckt etwas in der Wand."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Läuft wieder. Komisch: Das Sickerwasser unten ist warm. Wasser aus einem Stausee ist nicht warm."
+   },
+   "description": "Ein Riss trennt den Werksstrom. Reparier ihn mit wenigen Eingriffen.",
+   "hints": [
+    "Der Riss sitzt in der Turbinenhalle neben dem Schacht. Der Schacht kann stehen bleiben, nur seine Öffnung zeigt noch zum Riss.",
+    "Bieg am oberen Rand ein Feld früher nach Süden ab, dann kommt der Werksstrom von Norden in den Schacht. Dreh dessen Öffnung nach Norden. Im Grundablass und bei Violett ändert sich nichts.",
+    "Werksstrom nach der Reparatur: ein Feld nach Norden, ein Feld nach Osten, ein Feld nach Süden, durch den Schacht eine Etage hinab, drei Felder nach Osten, ein Feld nach Süden, in den Umspanner, als Cyan weiter, ein Feld nach Süden, ein Feld nach Westen, ein Feld nach Norden, drei Felder nach Westen in die Senke."
+   ],
+   "logbook": {
+    "id": "L26",
+    "title": "Pegelstreifen HL-3",
+    "from": "Leitrechner HL-3",
+    "text": "Tag elf. Umspanner in Betrieb: siebzehn. Niederschlag: null. Pegel: steigend. Tag zwölf. Dr. Lorentz hat alle bis auf den Umspanner der Pumpen abgeschaltet. Niederschlag: null. Pegel: fallend. Ich habe beide Tage zweimal gezählt.",
+    "x": 2,
+    "y": 3,
+    "z": 0
+   },
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 0,
+     "z": 1,
+     "out": 1
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 0,
+     "y": 1,
+     "z": 1,
+     "out": 0,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "entry": 1
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "entry": 1
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1,
+     "crack": true
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 7,
+    "elbow": 9,
+    "shaft": 2
+   },
+   "prebuilt": [
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 1,
+      "y": 3,
+      "z": 1
+     }
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 1,
+      "y": 1,
+      "z": 0
+     }
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 1,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 1,
+      "y": 3,
+      "z": 0
+     }
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 1,
+      "y": 1,
+      "z": 1
+     }
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    }
+   ],
+   "fault": {
+    "type": "bruch",
+    "minChanges": 3
+   },
+   "valves": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "dir": 1
+    }
+   ],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "in": 0,
+     "out": 2
+    }
+   ]
+  },
+  {
+   "id": "TC6",
+   "title": "Entlastung",
+   "floors": [
+    "Umspannhalle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Ich habe den Streifen auch gelesen. Zwei Tage, zwei Zahlen, das ist noch kein Beweis. Lass uns messen: Werksstrom über den Messpunkt, Violett durch das Ventil."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Der Messwert schwankt mit dem Pegel. Oder der Pegel mit dem Messwert. Ich weiß nicht, was davon mir lieber wäre."
+   },
+   "description": "Teile den Werksstrom. Ein Ast führt über den Messpunkt.",
+   "hints": [
+    "Der Messpunkt gilt für den Werksstrom, er liegt direkt vor dem Umspanner für Cyan. Das Ventil lässt Violett nur nach Westen durch.",
+    "Der Werksstrom steigt zur oberen Kante und läuft am linken Rand hinunter bis zum Splitter. Ein Ast geht nach Osten über den Messpunkt in den Umspanner für Cyan, der andere unten herum in den für Violett. Violett steigt am rechten Rand, geht durch das Ventil nach Westen und dann hinauf zu ihrer Senke.",
+    "Werksstrom: ein Feld nach Westen, zwei Felder nach Norden, zwei Felder nach Westen, vier Felder nach Süden in den Splitter. Ein Ast: ein Feld nach Süden, drei Felder nach Osten, ein Feld nach Norden, ein Feld nach Osten, in den Umspanner, als Violett weiter, ein Feld nach Osten, drei Felder nach Norden, zwei Felder nach Westen, ein Feld nach Norden in die Senke; der andere: zwei Felder nach Osten, in den Umspanner, als Cyan weiter, ein Feld nach Norden, ein Feld nach Westen, zwei Felder nach Norden in die Senke."
+   ],
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "out": 3,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "entry": 2
+    }
+   ],
+   "walls": [
+    {
+     "x": 4,
+     "y": 0,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 11,
+    "elbow": 11,
+    "splitter": 1,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "dir": 3
+    }
+   ],
+   "checkpoints": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 1,
+     "y": 4,
+     "z": 0
+    }
+   ],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "in": 3,
+     "out": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "in": 3,
+     "out": 1
+    }
+   ]
+  },
+  {
+   "id": "TC7",
+   "title": "Trockener Platz",
+   "floors": [
+    "Grundablass",
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Unten läuft uns der Grundablass voll. Die Werksquelle dort musste ein Feld weiter, auf den letzten trockenen Platz. Teile hab ich keine mehr, nimm, was im Netz steckt."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Wir pumpen schneller als je zuvor, und der Pegel steigt wieder. Je mehr wir pumpen, desto mehr Werksstrom ziehen wir. Brandt hat nichts gesagt. Er hat mich nur angesehen."
+   },
+   "description": "Eine Werksquelle ist umgezogen. Schließ sie mit wenigen Eingriffen an.",
+   "hints": [
+    "Die Quelle ist nur ein Feld nach Süden gerückt. Auf ihrem alten Platz fehlt eine Gerade. Der Weg zum Umspanner für Violett macht im Grundablass einen Umweg und kann eine hergeben.",
+    "Der Werksstrom für Violett verlässt den Schacht im Grundablass nach Westen und läuft unten herum zurück. Dreh den Schacht nach Süden und bieg darunter gleich nach Osten ab. Eine der frei gewordenen Geraden kommt auf den alten Platz der Quelle.",
+    "Werksstrom zu Cyan nach der Reparatur: zwei Felder nach Norden, durch den Schacht eine Etage hinauf, ein Feld nach Süden, in den Umspanner, als Cyan weiter, ein Feld nach Süden, drei Felder nach Westen, drei Felder nach Norden, zwei Felder nach Osten in die Senke. Werksstrom zu Violett nach der Reparatur: ein Feld nach Norden, ein Feld nach Westen, ein Feld nach Süden, durch den Schacht eine Etage hinab, ein Feld nach Süden, ein Feld nach Osten, ein Feld nach Norden, in den Umspanner, als Violett weiter, ein Feld nach Norden, ein Feld nach Westen, ein Feld nach Norden, zwei Felder nach Westen, ein Feld nach Süden, ein Feld nach Osten in die Senke."
+   ],
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "out": 0,
+     "raw": true,
+     "isMoved": true,
+     "from": {
+      "x": 4,
+      "y": 2,
+      "z": 0
+     }
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "out": 0,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 0,
+     "z": 1,
+     "entry": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 0,
+     "y": 0,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 7,
+    "elbow": 13,
+    "shaft": 2
+   },
+   "prebuilt": [
+    {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 2,
+      "y": 2,
+      "z": 1
+     }
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 4,
+      "y": 1,
+      "z": 0
+     }
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 2,
+      "y": 2,
+      "z": 0
+     }
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 4,
+      "y": 1,
+      "z": 1
+     }
+    }
+   ],
+   "fault": {
+    "type": "verlegt",
+    "minChanges": 4
+   },
+   "checkpoints": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   ],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 2,
+     "z": 1,
+     "in": 0,
+     "out": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "in": 2,
+     "out": 0
+    }
+   ]
+  },
+  {
+   "id": "TC8",
+   "title": "Flutwelle",
+   "floors": [
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Eben ist eine Welle gegen die Mauer gelaufen, bei völliger Windstille. Der Riss ist jetzt an der Werksquelle, und die zweite Pumpe braucht Violett. Beides sofort."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Beide Pumpen laufen. Ich hab den See beobachtet. Die Welle kam nicht vom Ufer. Sie kam aus der Mitte."
+   },
+   "description": "Riss und neue Pumpe zugleich. Behebe beides mit wenigen Eingriffen.",
+   "hints": [
+    "Zwei Baustellen: Der Riss sitzt kurz hinter der Werksquelle, die neue Senke für Violett weiter oben. Hinter dem Umspanner für Cyan bleibt alles, wie es ist.",
+    "Der Werksstrom weicht vor dem Riss an den rechten Rand aus und steigt dort. Neben dem Umspanner für Violett wird aus der Geraden ein Splitter: Ein Ast geht wie bisher nach Norden, der andere nach Westen hinein. Violett läuft geradeaus weiter und biegt dann nach Norden zur neuen Senke.",
+    "Werksstrom nach der Reparatur: ein Feld nach Westen, ein Feld nach Norden, ein Feld nach Osten, zwei Felder nach Norden in den Splitter. Ein Ast: zwei Felder nach Norden, vier Felder nach Westen, fünf Felder nach Süden, ein Feld nach Osten, in den Umspanner, als Cyan weiter, ein Feld nach Norden, ein Feld nach Osten, ein Feld nach Norden, ein Feld nach Westen in die Senke; der andere: ein Feld nach Westen, in den Umspanner, als Violett weiter, zwei Felder nach Westen, ein Feld nach Norden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Erschütterung im Stausee, Ursprung in der Seemitte, Wind null. Riss an der Werksquelle, zweite Pumpe ohne Violett. Bitte beides beheben, bevor ich eine Erklärung dafür suchen muss."
+     }
+    }
+   },
+   "cols": 6,
+   "rows": 6,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 5,
+     "y": 5,
+     "z": 0,
+     "out": 3,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "entry": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "entry": 2,
+     "isNew": true
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 5,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "crack": true
+    }
+   ],
+   "inventory": {
+    "straight": 10,
+    "elbow": 10,
+    "splitter": 1
+   },
+   "prebuilt": [
+    {
+     "x": 5,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 5,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 5,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 5,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 5,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    }
+   ],
+   "fault": {
+    "type": "doppelt",
+    "minChanges": 6
+   },
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 5,
+     "z": 0,
+     "in": 3,
+     "out": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "in": 1,
+     "out": 3
+    }
+   ]
+  },
+  {
+   "id": "TC9",
+   "title": "Hochwasser",
+   "floors": [
+    "Grundablass",
+    "Turbinenhalle"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Wasser steht eine Handbreit unter der Krone. Lorentz hat alle Umspanner bis auf einen abgeschaltet. Wir machen es fast genauso: zwei bleiben an, für die Pumpen, der Rest geht aus."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Fünfzehn aus, und der Pegel fällt. Vell hat angerufen. Er hat nicht nach dem Wasser gefragt. Er wollte wissen, warum fünfzehn Umspanner stillstehen."
+   },
+   "description": "Verbinde beide Farben. Ein Werksstrom muss über den Messpunkt.",
+   "hints": [
+    "Violett wird in der Turbinenhalle gewandelt und unten gebraucht, bei Cyan ist es umgekehrt. Der Messpunkt gehört zur Quelle in der Turbinenhalle.",
+    "Die Quelle in der Turbinenhalle geht nach Westen, am Messpunkt um die Ecke und wieder nach Osten bis über den Umspanner für Violett. Gleich dahinter fällt Violett in den Grundablass und steigt dort zur Senke. Die andere Quelle steigt in der Mitte bis zum Umspanner für Cyan. Cyan fährt an der oberen Kante hinauf und macht einen kleinen Bogen nach Osten.",
+    "Werksstrom zu Violett: zwei Felder nach Westen, ein Feld nach Süden, drei Felder nach Osten, ein Feld nach Süden, in den Umspanner, als Violett weiter, ein Feld nach Westen, durch den Schacht eine Etage hinab, zwei Felder nach Norden, ein Feld nach Osten in die Senke. Werksstrom zu Cyan: ein Feld nach Osten, zwei Felder nach Norden, ein Feld nach Osten, in den Umspanner, als Cyan weiter, ein Feld nach Norden, durch den Schacht eine Etage hinauf, ein Feld nach Süden, ein Feld nach Osten, ein Feld nach Norden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "out": 3,
+     "raw": true
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "out": 1,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 0,
+     "z": 1,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 0
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "z": 0
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 8,
+    "splitter": 0,
+    "cross": 0,
+    "shaft": 2
+   },
+   "valves": [],
+   "checkpoints": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 1,
+     "y": 3,
+     "z": 1
+    }
+   ],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "in": 3,
+     "out": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 4,
+     "z": 1,
+     "in": 0,
+     "out": 3
+    }
+   ]
+  }
+ ]
+}

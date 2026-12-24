@@ -363,6 +363,18 @@ with sync_playwright() as p:
     pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200)
     k26=pg.evaluate("[document.querySelectorAll('.cell.trafo').length,document.documentElement.scrollHeight<=innerHeight]")
     check('Kapitel 26: „Der blinde Kasten“ mit drei Umspannern, kein Scrollen',k26==[3,True],k26)
+    pg.click('#exitGame')
+    # V2.70.0: Kapitel 27 – Störfall mit Umspanner; das erste Bild einer Mission zeigt ihre eigene Vorschau, nicht die der vorigen
+    pg.evaluate("()=>{const done={};HydraStory.forEach(c=>{if(c.chapter<27)c.missions.forEach(m=>done[m.id]=1)});done.TC1=done.TC2=done.TC3=done.R23=1;localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{},story:{done,choices:{hl7:'isolate'},hint:{layers:1,radio:1}}}))}")
+    farben="Object.fromEntries([...document.querySelectorAll('#board [data-cell]')].map(c=>[c.dataset.cell,c.querySelector('.ly-pipe2,svg')]).filter(x=>x[1]&&x[1].style.getPropertyValue('--c')).map(x=>[x[0],x[1].style.getPropertyValue('--c')]))"
+    pg.goto(URL+'?story');pg.wait_for_selector('.story-next')
+    for sel in ('[data-story="26:0"]','[data-story="26:4"]'):
+        pg.click(sel);pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200)
+        if sel=='[data-story="26:0"]':
+            pg.click('[data-piece="erase"]');pg.click('[data-cell="5"]');pg.wait_for_timeout(150);pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
+    f27=pg.evaluate(farben);soll={**{str(i):'#c8ff3d' for i in (4,10,12,13,14,15,16,18)},**{str(i):'#19e5ff' for i in (19,20,21,25,27)}}
+    check('Kapitel 27: Pumpenhaus zeigt beim Öffnen Werksstrom vor und Cyan nach dem Umspanner',all(f27.get(k)==v for k,v in soll.items()),f27)
+    check('Kapitel 27: Ziel höchstens 5 Eingriffe',pg.inner_text('#faultCount')=='0/5',pg.inner_text('#faultCount'))
     pg.click('#exitGame');pg.evaluate("v=>v===null?localStorage.removeItem('hydra-logic-v2-save'):localStorage.setItem('hydra-logic-v2-save',v)",vor)
     # V2.55.0: Prototyp Nachwachsen (?phasen) – Übersicht, Erklärung, Phase 1 ohne Eingriffszähler, kein Spielstand
     pg.goto(URL+'?phasen');pg.wait_for_selector('[data-phase]')

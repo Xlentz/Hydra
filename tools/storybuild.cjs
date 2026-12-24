@@ -78,9 +78,10 @@ function build(n) {
       const K = o => (o.z * lv.rows + o.y) * lv.cols + o.x, start = new Map(lv.prebuilt.map(o => [K(o), o]));
       const fixedSol = toPlacements(lv, f.solution, E.portsFor), changed = new Set([...fixedSol].filter(([k, p]) => { const o = start.get(k);
         return !o || o.type !== p.type || (p.type === 'straight' ? o.rotation % 2 !== p.rotation % 2 : p.type !== 'cross' && o.rotation !== p.rotation); }).map(([k]) => k));
-      const route = res.routes.find(x => x.path.some(q => changed.has(q.index))) || res.routes[0];
+      const hit = res.routes.filter(x => x.path.some(q => changed.has(q.index))), isRaw = x => lv.sources[res.routes.indexOf(x)].raw;
+      const show = hit.length && hit.every(isRaw) ? hit : [hit[0] || res.routes[0]]; // V2.70.0: ändern sich zwei Werksleitungen, beschreibt der Hinweis beide
       usedZ = res.routes;
-      h3 = (lv.sources[res.routes.indexOf(route)].raw ? rawName(lv, route) : COLW[route.id]) + ' nach der Reparatur: ' + describe(lv, route).replace(/\.$/, '') + '.';
+      h3 = show.map(x => (isRaw(x) ? rawName(lv, x) : COLW[x.id]) + ' nach der Reparatur: ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
     } else if (m.spec && m.spec.tubes) { // V2.47.0: Rohrpost (Akt III), Generator tools/tubegen.cjs
       const r = tubeGen(m.spec, m.spec.seed); if (!r) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein Rohrpost-Level`);
       lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));

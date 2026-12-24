@@ -1,7 +1,7 @@
 # Akt V „Die Talsperre“ – Kapitelplan (freigegeben am 23.12.2026)
 
 Status: **freigegeben am 23.12.2026, alle vier Punkte wie vorgeschlagen.** Prototyp „Umspanner“ seit V2.67.0 (`index.html?umspanner`),
-auf dem iPhone abgenommen am 23.12.2026. Kapitel 25 seit V2.68.0, Kapitel 26 seit V2.69.0, Kapitel 27–30 folgen. Grundlage: `docs/STORY-GESAMTBILD.md` (Akt V, Kopf 4), Abschlusstext von Akt IV,
+auf dem iPhone abgenommen am 23.12.2026. Kapitel 25 seit V2.68.0, Kapitel 26 seit V2.69.0, Kapitel 27 seit V2.70.0, Kapitel 28–30 folgen. Grundlage: `docs/STORY-GESAMTBILD.md` (Akt V, Kopf 4), Abschlusstext von Akt IV,
 offene Fäden aus `docs/AUDIT-V2.62.md`.
 
 ## Rahmen
@@ -96,3 +96,9 @@ durchgehend Mittel, die Werkstatt Einfach, das Finale Schwer (Suchaufwand 178.72
 Umspanner an, Mission 7 und 8 je zwei, also fünfzehn und siebzehn; die rote Marke liegt bei siebzehn. Offene Fäden für Kapitel 27: Der Zeiger
 steht auf der Marke, der Stausee steigt ohne Regen (Kopf 4), HL-3 sollte „wach bleiben und zählen“ (nicht auflösen, gehört zu Akt VI),
 Licht in alten Häusern im Tal (Miras Argument).
+
+Stand V2.70.0: Kapitel 27 „Hochwasser“ (9 Missionen + Werkstatt „Schütztafel“, Logbuch L26 „Pegelstreifen HL-3“) umgesetzt: sechs Störfälle
+(Ziele 3–6 Eingriffe) und drei Neubauten. Einordnung: Werkstatt Einfach, TC1–TC5 Mittel, TC6–TC9 Schwer (Finale 200.692); durchgehend Schwer wie
+geplant ist es also nicht. Offene Fäden für Kapitel 28: Fünfzehn Umspanner sind wieder aus, zwei laufen für die Pumpen, der Pegel fällt; Vell
+fragt, warum sie stillstehen. Je mehr Werksstrom, desto höher der See (L26). Eine Welle kam aus der Mitte des Sees, das Sickerwasser ist warm
+(Kopf 4, erst im Finale auflösen). Der Eintrag nur für „HL-7 isoliert“ steht für Akt V noch aus.
