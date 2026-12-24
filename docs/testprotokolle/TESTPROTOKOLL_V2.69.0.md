@@ -21,3 +21,4 @@ TB5 12.334, TB6 10.296, TB7 32.946 (Mittel); TB8 178.725 (Schwer).
 - Hinweise beider Stufen gegen die berechneten Lösungswege gelesen. Alle drei Umspanner in TB3 und TB8 haben offene Ein- und Ausgänge.
 - Screenshots angesehen. Dabei aufgefallen: Aufgabentexte, die in der zweizeiligen Meldung mit „…“ enden. Fünf in Kapitel 26 gekürzt;
   in den Kapiteln 1–25 betrifft es 89 von 216 Texten (Volltext hinter ⓘ), noch nicht geändert.
+- Nachtrag: Wiederholung nach der Testkorrektur (`73fd92c`): App und Einzeldatei je 186 PASS, 0 FAIL; GitHub-Testlauf vollständig grün, auch mit WebKit.
