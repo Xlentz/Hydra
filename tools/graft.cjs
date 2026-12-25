@@ -5,7 +5,7 @@
 const { generate } = require('./layergen.cjs');
 const { solve, toPlacements } = require('./layersolve.cjs');
 global.window = global.window || global; require('../src/engine.js'); const E = window.HydraEngine;
-const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
+const TYPES = ['straight', 'elbow', 'splitter', 'merger', 'cross', 'shaft'];
 const count = map => { const c = Object.fromEntries(TYPES.map(t => [t, 0])); for (const p of map.values()) c[p.type] += p.type === 'shaft' ? 0.5 : 1; return c; };
 
 // V2.71.0: Umspanner einsetzen (Kapitel 28). layergen baut die Leitungen, spec.trafo macht aus einzelnen davon Werksleitungen:

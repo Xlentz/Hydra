@@ -19,9 +19,14 @@ const { sig, minChanges } = require('./faultgen.cjs');
 const { gen: trafoGen } = require('./trafogen.cjs'); // V2.71.0: Phasen mit Umspannern (spec.raw, Kapitel 28)
 const { count, graftTrafos, graftTubes } = require('./graft.cjs'); // V2.72.0: ausgelagert, auch für Neubauten und Störfälle
 global.window = global.window || global; require('../src/engine.js'); const E = window.HydraEngine;
-const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
+const { gen: mergeGen } = require('./mergegen.cjs'); // V2.78.0: Phasen mit Sammlern (spec.mergers oder spec.reverse, Kapitel 34)
+const TYPES = ['straight', 'elbow', 'splitter', 'merger', 'cross', 'shaft'];
 // V2.71.0: Werksquellen heißen alle W; serves = Farben, die sie in der Lösung der letzten Phase versorgen. Sie erscheinen mit der ersten davon.
-const inIds = (ids, o) => o.raw ? o.serves.some(id => ids.includes(id)) : ids.includes(o.id);
+const inIds = (ids, o) => o.raw ? o.serves.some(id => ids.includes(id)) : ids.includes(o.tok || o.id);
+// V2.78.0: Hat eine Farbe mehrere Quellen, heißt die zweite in spec.grow "+A", die dritte "++A"; sie kann später erscheinen als die erste.
+const plain = ids => [...new Set(ids.map(t => t.replace(/^\++/, '')))];
+function tokens(L) { const n = {}; return { ...L, sources: L.sources.map(s => { if (s.raw) return s; const k = n[s.id] = (n[s.id] || 0) + 1; return k > 1 ? { ...s, tok: '+'.repeat(k - 1) + s.id } : s; }) }; }
+const mergersOf = L => { const n = {}; for (const s of L.sources) if (!s.raw) n[s.id] = (n[s.id] || 0) + 1; return Object.values(n).reduce((a, k) => a + k - 1, 0); };
 const sub = (L, ids) => ({ ...L, sources: L.sources.filter(s => inIds(ids, s)), targets: L.targets.filter(t => ids.includes(t.id)) });
 const rebuildOf = (a, b) => { let n = 0; for (const [k, p] of a) if (sig(b.get(k)) !== sig(p)) n++; return n; }; // Felder des alten Netzes, die sich ändern
 
@@ -32,14 +37,15 @@ function makePhases(spec) {
   // V2.59.0: spec.posts = ["B"] oder ["A","B"] -> je Eintrag ersetzt eine Rohrpost ein Stück Leitungsweg dieser Farbe; spec.decoys = Zahl
   // der Täuschungs-Rohrposten. Ventile und Rohrposten stehen ab Phase 1 auf dem Brett; ein Ventil sperrt sein Feld für andere Farben.
   // V2.71.0: spec.raw/net wie bei trafogen, spec.grow nennt die Farben je Phase. Umspanner, Ventile und Messpunkte stehen ab Phase 1.
-  let r = spec.raw ? (g => g && { ...g, count: 1 })(trafoGen(spec, spec.seed)) : generate(spec); if (!r || r.count !== 1) return null;
+  const mg = !!(spec.mergers || spec.reverse);
+  let r = mg ? (g => g && { level: tokens(g.level), solution: g.solution, count: 1 })(mergeGen(spec, spec.seed)) : spec.raw ? (g => g && { ...g, count: 1 })(trafoGen(spec, spec.seed)) : generate(spec); if (!r || r.count !== 1) return null;
   if (spec.trafo) { r = graftTrafos(r, spec); if (!r) return null; }
   if (spec.posts) { r = graftTubes(r, spec); if (!r) return null; }
-  const LF = { ...r.level, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0, ...r.level.inventory } };
+  const LF = { ...r.level, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, merger: 0, cross: 0, ...r.level.inventory } };
   const N = LF.cols * LF.rows, idx = o => (o.z * LF.rows + o.y) * LF.cols + o.x;
   const SF = toPlacements(LF, r.solution, E.portsFor), end = E.simulateLayers(LF, SF); if (!end.ok) return null;
   if (LF.trafos) LF.sources = LF.sources.map((s, i) => s.raw ? { ...s, serves: [...new Set(end.routes[i].path.filter(q => q.kind === 'trafo').map(q => q.id))] } : s);
-  const grown = spec.grow.flat(), base = [...new Set(LF.targets.map(t => t.id))].filter(id => !grown.includes(id));
+  const grown = spec.grow.flat(), base = [...new Set([...LF.targets.map(t => t.id), ...LF.sources.filter(s => s.tok).map(s => s.tok)])].filter(id => !grown.includes(id));
   if (!base.length) return null;
   const idsAt = [base]; for (const g of spec.grow) idsAt.push([...idsAt[idsAt.length - 1], ...g]);
   const P = idsAt.length, nets = new Array(P); nets[P - 1] = SF;
@@ -49,7 +55,7 @@ function makePhases(spec) {
   for (let k = P - 2; k >= 0; k--) {
     const Lk = sub(LF, idsAt[k]), later = [...LF.sources, ...LF.targets].filter(o => !inIds(idsAt[k], o)).map(idx);
     let best = null;
-    for (const sol of solve({ ...Lk, inventory: big }, 400, lim).sols) {
+    for (const sol of solve({ ...Lk, inventory: mg ? { ...big, merger: mergersOf(Lk) } : big }, 400, lim).sols) {
       if (!sol) continue; // Phase ganz ohne Bauteile
       const Nk = toPlacements(Lk, sol, E.portsFor);
       if (later.some(c => Nk.has(c))) continue;
@@ -77,9 +83,9 @@ function makePhases(spec) {
 function finish(LF, nets, idsAt, phases, nodes) {
   const clean = inv => Object.fromEntries(TYPES.filter(t => inv[t] > 0).map(t => [t, inv[t]]));
   const level = { cols: LF.cols, rows: LF.rows, layers: LF.layers,
-    sources: LF.sources.map(({ serves, ...s }) => { const p = serves ? idsAt.findIndex(ids => inIds(ids, { ...s, serves })) : 0; return p ? { ...s, phase: p } : s; }), targets: LF.targets, walls: LF.walls,
+    sources: LF.sources.map(({ serves, tok, ...s }) => { const p = serves || tok ? idsAt.findIndex(ids => inIds(ids, { ...s, serves, tok })) : 0; return p ? { ...s, phase: p } : s; }), targets: LF.targets, walls: LF.walls,
     ...(LF.valves && LF.valves.length ? { valves: LF.valves } : {}), ...(LF.checkpoints && LF.checkpoints.length ? { checkpoints: LF.checkpoints } : {}), ...(LF.tubes && LF.tubes.length ? { tubes: LF.tubes } : {}), ...(LF.trafos && LF.trafos.length ? { trafos: LF.trafos } : {}),
-    phases: phases.map(p => ({ ...p, inventory: clean(p.inventory) })) };
+    phases: phases.map(p => ({ ...p, ids: plain(p.ids), inventory: clean(p.inventory) })) };
   // Rohrpost-Nutzung je Phase, z. B. ["A:R1", "A:- B:R1"] (Violett übernimmt die Rohrpost von Cyan)
   const tubeUse = (LF.tubes || []).length ? nets.map((n, k) => E.simulateLayers({ ...sub(LF, idsAt[k]), inventory: phases[k].inventory }, n).routes.map(rt => rt.id + ':' + ([...new Set(rt.path.filter(q => q.kind === 'tube').map(q => q.tube))].join('+') || '-')).join(' ')) : null;
   return { level, nets, nodes, tubeUse };
@@ -126,7 +132,7 @@ function fitPhases(LF, SF, idsAt, big, spec) {
   let chains = [[SF]];
   for (let k = P - 2; k >= 0; k--) {
     const Lk = sub(LF, idsAt[k]), later = [...LF.sources, ...LF.targets].filter(o => !inIds(idsAt[k], o)).map(idx);
-    const all = spec.reroute ? null : solve({ ...Lk, inventory: big }, 400, spec.budget || Infinity).sols.filter(Boolean).map(q => toPlacements(Lk, q, E.portsFor)).filter(n => !later.some(c => n.has(c)));
+    const all = spec.reroute ? null : solve({ ...Lk, inventory: big.merger ? { ...big, merger: mergersOf(Lk) } : big }, 400, spec.budget || Infinity).sols.filter(Boolean).map(q => toPlacements(Lk, q, E.portsFor)).filter(n => !later.some(c => n.has(c)));
     const next = [];
     for (const ch of chains) { const cand = [];
       for (const n of all || (LF.trafos ? reroutesRaw : reroutes)(LF, idsAt[k], ch[0], later)) { const rb = rebuildOf(n, ch[0]); if (rb < (spec.rebuild || 0) || (spec.minPieces && n.size < spec.minPieces)) continue;

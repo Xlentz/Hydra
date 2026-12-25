@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.77.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.78.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -468,6 +468,19 @@ with sync_playwright() as p:
     check('Story-Phasen: Wiedereinstieg in Phase 2 mit „Nachgewachsen“, Nachschub, Ziel, Zähler 0/9, neue Quelle pulsiert, kein Scrollen',ph2[0]=='Nachgewachsen' and 'PHASE 2/2' in ph2[1] and 'Nachschub' in ph2[2] and 'PHASE 2/2' in ph3[0] and ph3[1]=='0/9' and ph3[2]>=2 and ph3[3]<=ph3[4],[ph2,ph3])
     pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
     check('Story-Phasen: Phasen-Zustand bleibt nach dem Verlassen gespeichert, keine Fehler',pg.evaluate("JSON.parse(localStorage.getItem('hydra-logic-v2-save')).story.phases.T1.p")==1 and not errs,errs)
+    # V2.78.0: Kapitel 34 – zweite Quelle derselben Farbe wächst nach: Phase 1 ohne sie, Phase 2 mit Sammler-Hinweis und Ziel A×2 → A
+    pg.evaluate("(()=>{const done={};for(const ch of HydraStory.filter(c=>c.chapter<34))for(const m of ch.missions)done[m.id]=1;localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{},story:{done,choices:{hl7:'restart'}}}))})()")
+    pg.goto(URL+'?story');pg.wait_for_selector('.story-next');pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200)
+    chips="[...document.querySelectorAll('.gs-chip')].map(e=>e.textContent.replace(/\\s/g,''))"
+    k34=pg.evaluate("["+chips+",!!document.querySelector('[data-piece=\"merger\"]'),document.documentElement.scrollHeight<=innerHeight]")
+    check('Kapitel 34: Phase 1 mit einer Quelle, ohne Sammler',k34==[['A→A'],False,True],k34)
+    pg.click('#exitGame');pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));s.story.phases={UD1:{p:1,start:[],r:[0]}};localStorage.setItem('hydra-logic-v2-save',JSON.stringify(s))}")
+    pg.goto(URL+'?story');pg.wait_for_selector('.story-next');pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show')
+    tx=pg.inner_text('#modalExtra');check('Kapitel 34: „Nachgewachsen“ nennt den Sammler','muss über einen Sammler in deine Leitung' in tx and '+1 SAMMLER' in tx.upper(),tx)
+    pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200)
+    k34=pg.evaluate("["+chips+",!!document.querySelector('[data-piece=\"merger\"]'),document.documentElement.scrollHeight<=innerHeight]")
+    check('Kapitel 34: Phase 2 mit Ziel A×2 → A und Sammler in der Leiste',k34==[['0/4','A×2→A'],True,True],k34)
+    pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
     # V2.36.0: Story im Spielstand – Startbildschirm-Karte, Übernahme des Prototyp-Fortschritts, XP
     pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:700,levels:{1:{completed:true,stars:3,bestPieces:3}},settings:{}}));localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:{S1:3,S2:2,XX:3},hint:{layers:1}}))")
     pg.goto(URL);pg.wait_for_selector('.hs-story')

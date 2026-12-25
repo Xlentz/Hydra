@@ -80,8 +80,9 @@ function build(n) {
       const res = E.simulateLayers(lv, g.nets[g.nets.length - 1]); if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt das Netz der letzten Phase ab`);
       usedZ = res.routes; const gids = lv.phases[lv.phases.length - 1].ids; // V2.58.0: wachsen zwei Farben zugleich nach, beschreibt der Hinweis beide
       // V2.71.0: Kommt die Farbe aus einem Umspanner, beschreibt der Hinweis die Werksleitung, die ihn versorgt
-      const isRaw = x => lv.sources[res.routes.indexOf(x)].raw, show = [...new Set(gids.map(id => res.routes.find(x => isRaw(x) ? x.path.some(q => q.kind === 'trafo' && q.id === id) : x.id === id)))];
-      h3 = show.map(x => (isRaw(x) ? rawName(lv, x) : COLW[x.id]) + ' am Ende: ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
+      const isRaw = x => lv.sources[res.routes.indexOf(x)].raw, many = gids.filter(id => lv.sources.filter(s => s.id === id && !s.raw).length > 1), show = [...new Set(gids.filter(id => !many.includes(id)).map(id => res.routes.find(x => isRaw(x) ? x.path.some(q => q.kind === 'trafo' && q.id === id) : x.id === id)))];
+      h3 = [...many.map(id => COLW[id] + ' am Ende: ' + gathered(lv, res.routes, id)), // V2.78.0: gesammelte Farbe – alle Leitungen
+        ...show.map(x => (isRaw(x) ? rawName(lv, x) : COLW[x.id]) + ' am Ende: ' + describe(lv, x).replace(/\.$/, '') + '.')].join(' ');
     } else if (m.spec && m.spec.fault) { // Störfall (seit V2.37.0, Prototyp): Startbrett mit altem Netz, Ziel = kleinste Zahl an Eingriffen
       const f = makeFault(m.spec); if (!f) throw new Error(`${n} ${m.id}: Seed liefert keinen Störfall`);
       lv = f.level; const res = E.simulateLayers(lv, toPlacements(lv, f.solution, E.portsFor));

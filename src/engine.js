@@ -570,7 +570,7 @@
 
   // V2.71.0: Quellen und Senken einer Phasen-Mission. Farben erscheinen mit ihrer Phase (phases[k].ids); Werksquellen heißen alle W und
   // tragen deshalb die Nummer ihrer Phase im Feld phase (fehlt = von Anfang an).
-  function phaseHas(m, p, o) { return o.raw ? (o.phase || 0) <= p : m.phases.slice(0, p + 1).some(q => q.ids.includes(o.id)); }
+  function phaseHas(m, p, o) { return o.raw || o.phase ? (o.phase || 0) <= p : /* V2.78.0: auch eine zweite Quelle derselben Farbe trägt phase */ m.phases.slice(0, p + 1).some(q => q.ids.includes(o.id)); }
   function phaseNew(m, p, o) { return p > 0 && phaseHas(m, p, o) && !phaseHas(m, p - 1, o); }
 
   root.HydraEngine = Object.freeze({ DIR, OPP, PIECES, portsFor, splitterDirections, mergerDirections, indexOf, validateLevel, simulate, solutionMap, withFixed, simulateLayers, shaftPort, suggestLayer, flat, faultCell, phaseHas, phaseNew });

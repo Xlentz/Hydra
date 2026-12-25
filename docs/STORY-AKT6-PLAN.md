@@ -1,7 +1,7 @@
 # Akt VI „Die sechs Rechner“ – Kapitelplan (24.12.2026)
 
 Status: **freigegeben am 24.12.2026** (alle vier Entscheidungen wie vorgeschlagen, dazu „Nachtschicht“ in Kapitel 28 → „Spätschicht“). Umgesetzt ist der
-Prototyp (V2.74.0) und die Kapitel 31 (V2.75.0), 32 (V2.76.0) und 33 (V2.77.0). Grundlage: `docs/STORY-GESAMTBILD.md` (Akt VI, Kopf 5, Wendung W4, Easter Egg 10),
+Prototyp (V2.74.0) und die Kapitel 31 (V2.75.0), 32 (V2.76.0), 33 (V2.77.0) und 34 (V2.78.0). Grundlage: `docs/STORY-GESAMTBILD.md` (Akt VI, Kopf 5, Wendung W4, Easter Egg 10),
 Abschlusstext von Akt V, offene Fäden aus `docs/STORY-AKT5-PLAN.md`.
 
 ## Rahmen
@@ -159,3 +159,23 @@ in 50 Sekunden auf vier Kernen. Noch ohne Sammler: `faultgen`, `phasegen`, `graf
 - **Spur für W4:** Der Antrag auf seine Abschaltung trägt denselben grünen Haken wie die Quittungen aus Kapitel 32. Mira und Brandt sehen es beide und schweigen.
 - **Übergang zu Kapitel 34:** „Wie man dabei bleibt, weiß der vierte Rechner“ (HL-4, der Trotzige).
 - **Technik:** `faultgen` nimmt Sammler-Bretter als Grundbrett. Suche je 45–50 s: eine Etage 12 bis 1.355 Bretter je Art, zwei Etagen 1 bis 20.
+
+## Stand V2.78.0 (Kapitel 34)
+| ID | Titel | Inhalt | Ziel | Suchaufwand |
+|---|---|---|---|---|
+| UD1 | Nein | zweite Quelle derselben Farbe | 4 | 8.996 |
+| UD2 | Widerspruch | dazu ein Splitter, der weiterrückt | 5 | 8.252 |
+| UD3 | Dreimal dagegen | drei Phasen, drei Quellen | 5 und 5 | 14.459 |
+| UD4 | Bauzaun | dazu Violett, Fund Notschalter | 5 | 24.430 |
+| R29 | Notschalter | Werkstatt | 4 | 994 |
+| UD5 | Vor dem Ausschlag | dazu Violett, langer Umweg | 10 | 60.941 |
+| UD6 | Mitten im Hub | zwei Etagen | 4 | 65.769 |
+| UD7 | Grüner Haken | zwei Etagen, zwei Quellen zugleich, Logbuch L33 | 4 | 172.798 |
+| UD8 | Baustopp | zwei Etagen, drei Phasen, Sammler und Splitter | 9 und 7 | 177.583 |
+
+- **HL-4** sagt zu allem Nein. Solange sein Baustopp galt, brach keine Quelle auf (seine Art der Dämpfung). Im Finale verhängt er ihn neu.
+- **Neu für die Handlung:** Der Ausschlag kommt vor der Quelle: Das Werk merkt, dass gebaut wird. Kapitel 35 und 36 können darauf aufbauen.
+- **Spur für W4:** Der grüne Haken unter seiner Abschaltung ist so fest gesetzt, dass der Stift durch das Papier ging.
+- **Übergang zu Kapitel 35:** „Fragen Sie den fünften Rechner. Er redet mit allen. Auch mit unten.“
+- **Technik:** `phasegen` mit Sammlern (`grow:[["+A"]]`), Feld `phase` auch an normalen Quellen. Suche je 40–50 s: eine Etage 1 bis 456 Bretter je Art,
+  zwei Etagen 0 bis 16. Der Spielstand bleibt unverändert.

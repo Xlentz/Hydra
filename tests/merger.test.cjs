@@ -93,4 +93,11 @@ check(right / parts > 0.9, `Auto: ${right} von ${parts} Teilen sofort richtig od
   check(f && solve(f.level, 3).count === 1 && E.simulateLayers(f.level, toPlacements(f.level, f.solution, E.portsFor)).ok
     && !E.simulateLayers(f.level, new Map(f.level.prebuilt.map(p => [(p.z * f.level.rows + p.y) * f.level.cols + p.x, p]))).ok, 'Störfall-Generator: altes Netz gestört, Reparatur eindeutig');
   check(story.filter(m => m.sources.filter(q => q.id === m.sources[0].id).length > 1).some(m => m.hints[2].includes('Eine Leitung') && m.hints[2].includes('Die andere')), 'Kapitel 33: dritter Hinweis beschreibt beide Leitungen'); }
+{ // V2.78.0: Nachwachsen mit Sammler – eine zweite Quelle derselben Farbe trägt phase und erscheint erst später (Kapitel 34)
+  const { makePhases } = require('../tools/phasegen.cjs'), g = makePhases({ cols: 5, rows: 5, layers: 1, net: [['A', 2, 1]], mergers: 1, walls: 0.06, grow: [['+A']], rebuild: 1, budget: 60000, seed: 891 }), L = g && g.level;
+  const s = L && L.sources.find(q => q.phase), t = L && L.targets[0];
+  check(s && s.phase === 1 && !s.tok && !E.phaseHas(L, 0, s) && E.phaseNew(L, 1, s) && !E.phaseNew(L, 1, t) && L.sources.filter(q => E.phaseHas(L, 0, q)).length === 1, 'Phasen: zweite Quelle erst ab Phase zwei, Senke von Anfang an');
+  check(L && !L.phases[0].inventory.merger && L.phases[1].inventory.merger === 1 && L.phases[1].minChanges === 4, 'Phasen: Sammler kommt als Nachschub, Ziel stimmt');
+  const story = window.HydraStory.find(c => c.chapter === 34).missions;
+  check(story.every(m => m.phases && m.sources.some(q => q.phase)) && story.some(m => m.phases.length === 3) && story.some(m => new Set(m.sources.filter(q => q.phase === 1).map(q => q.id)).size === 2), 'Kapitel 34: überall wächst eine Quelle derselben Farbe nach, einmal zwei zugleich, einmal drei Phasen'); }
 console.log(fails ? `FEHLER: ${fails}` : 'Alle Sammler-Tests bestanden.'); process.exit(fails ? 1 : 0);

@@ -1,0 +1,1037 @@
+{
+ "chapter": 34,
+ "act": 6,
+ "title": "Baustopp",
+ "intro": "HL-4 hat den Bau aufgehalten, bis man ihn abschaltete. Kaum ist ein Netz geschlossen, bricht jetzt eine weitere Quelle derselben Farbe auf. Sie bringt keine eigene Senke mit, sondern muss über einen Sammler in deine Leitung.",
+ "recap": "Bisher: HL-2 hat das Werk mit kleinen Mengen ruhig gehalten und am Ende zum ersten Mal eine Anforderung abgelehnt. Auf seiner Abschaltung sitzt derselbe grüne Haken wie auf den Warnungen. Wie man bei einem Nein bleibt, weiß der vierte Rechner.",
+ "missions": [
+  {
+   "id": "UD1",
+   "title": "Nein",
+   "floors": [
+    "Archiv"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Schrank vier. An der Tür klebt ein Zettel: Baustopp. Das Papier ist schon braun. Gib ihm eine Leitung, mal sehen, was er dazu sagt."
+   },
+   "after": {
+    "from": "Leitrechner HL-4",
+    "text": "Nein. Guten Tag. Die Reihenfolge ist Absicht."
+   },
+   "description": "Versorge Cyan. Danach bricht eine zweite Quelle auf.",
+   "hints": [
+    "Cyan startet nach Süden, biegt nach Westen ab und steigt links an der Wand vorbei nach oben. In der zweiten Reihe geht es nach Osten und am rechten Rand hinunter.",
+    "Der Bogen, an dem Cyan nach Osten abbiegt, wird zum Sammler. Die neue Quelle geht über die obere Ecke, macht einen kurzen Bogen und kommt von Westen hinein.",
+    "Cyan am Ende: Eine Leitung ein Feld nach Süden, ein Feld nach Westen, drei Felder nach Norden in den Sammler. Die andere ein Feld nach Norden, ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Osten, durch den Sammler, zwei Felder nach Osten, drei Felder nach Süden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "out": 2
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "out": 0,
+     "phase": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 6,
+    "merger": 1
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 5,
+      "elbow": 4
+     }
+    },
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 5,
+      "elbow": 6,
+      "merger": 1
+     },
+     "minChanges": 4,
+     "rebuild": 1,
+     "text": "Seine Lampe geht an, und im selben Moment bricht am linken Rand eine zweite Cyan-Quelle auf. Sie muss mit in dieselbe Leitung."
+    }
+   ]
+  },
+  {
+   "id": "UD2",
+   "title": "Widerspruch",
+   "floors": [
+    "Archiv"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Ich habe HL-4 um seine Akten gebeten. Er sagt Nein. Ich habe gefragt, warum. Er sagt, das sei die erste vernünftige Frage seit Jahren. Jetzt braucht er Strom für zwei Lesegeräte."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "In seinen Akten steht immer derselbe Satz: Baustopp für Sektor null. Er hat ihn jeden Morgen neu verhängt."
+   },
+   "description": "Versorge zwei Abnehmer. Danach kommt eine Quelle dazu.",
+   "hints": [
+    "Cyan geht oben nach Osten und biegt in der Mitte nach Süden ab. Gleich darunter sitzt der Splitter. Ein Ast läuft über den oberen Rand in die eine Senke, der andere eine Reihe tiefer um die Ecke in die andere.",
+    "Wo der Splitter saß, kommt der Sammler hin, sein Ausgang zeigt nach Süden. Der Splitter rückt eine Reihe tiefer und ein Feld nach Osten. Sein neuer Ast geht gerade nach Norden in den alten Weg.",
+    "Cyan am Ende: Eine Leitung zwei Felder nach Osten, ein Feld nach Süden in den Sammler. Die andere ein Feld nach Norden, zwei Felder nach Osten, durch den Sammler, ein Feld nach Süden, ein Feld nach Osten in den Splitter. Ein Ast: ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Westen in die Senke; der andere: zwei Felder nach Norden, ein Feld nach Osten, ein Feld nach Süden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "HL-4 und ich haben nie miteinander gesprochen. Er hätte abgelehnt. Er braucht Strom für zwei Lesegeräte. Ich empfehle, ihm diesmal zuzuhören."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "out": 0,
+     "phase": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "entry": 1
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 4,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 7,
+    "splitter": 1,
+    "merger": 1
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 2,
+      "elbow": 7,
+      "splitter": 1
+     }
+    },
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 3,
+      "elbow": 7,
+      "splitter": 1,
+      "merger": 1
+     },
+     "minChanges": 5,
+     "rebuild": 3,
+     "text": "Links bricht noch eine Cyan-Quelle auf. HL-4 legt Wert darauf, dass er auch die nicht genehmigt hat."
+    }
+   ]
+  },
+  {
+   "id": "UD3",
+   "title": "Dreimal dagegen",
+   "floors": [
+    "Archiv"
+   ],
+   "before": {
+    "from": "Leitrechner HL-4",
+    "text": "Sie wollen eine Leitung legen. Ich bin dagegen. Legen Sie sie trotzdem, dann zeige ich Ihnen, warum."
+   },
+   "after": {
+    "from": "Leitrechner HL-4",
+    "text": "Drei Quellen für einen Abnehmer. Früher habe ich nach der ersten gestoppt. Dann kam keine zweite."
+   },
+   "description": "Versorge Cyan. Danach brechen zwei Quellen auf.",
+   "hints": [
+    "Zuerst läuft Cyan am unteren Rand entlang und steigt von Süden in die Senke. Die neue Quelle geht über die rechte obere Ecke und fällt am rechten Rand. Direkt unter der Senke treffen sich beide im Sammler.",
+    "Für die dritte Quelle kommt ein zweiter Sammler an den rechten Rand, in die Reihe unter der oberen Kante. Die Quelle steigt links kurz an und läuft in dieser Reihe nach Osten hinein.",
+    "Cyan am Ende: Eine Leitung ein Feld nach Westen, ein Feld nach Süden, drei Felder nach Osten, ein Feld nach Norden in den Sammler. Die andere ein Feld nach Osten, ein Feld nach Süden in den Sammler. Die dritte ein Feld nach Osten, ein Feld nach Norden, drei Felder nach Osten, durch den Sammler, zwei Felder nach Süden, ein Feld nach Westen, durch den Sammler, ein Feld nach Norden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "out": 3
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "out": 1,
+     "phase": 1
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "out": 1,
+     "phase": 2
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "entry": 2
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 7,
+    "merger": 2
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 3,
+      "elbow": 3
+     }
+    },
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 5,
+      "merger": 1
+     },
+     "minChanges": 5,
+     "rebuild": 1,
+     "text": "Erste Folge: eine neue Quelle am oberen Rand. Gleiche Farbe, gleiches Ziel. Ich war dagegen."
+    },
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 5,
+      "elbow": 7,
+      "merger": 2
+     },
+     "minChanges": 5,
+     "rebuild": 1,
+     "text": "Zweite Folge: noch eine Quelle, diesmal am linken Rand. Ich bin weiterhin dagegen."
+    }
+   ]
+  },
+  {
+   "id": "UD4",
+   "title": "Bauzaun",
+   "floors": [
+    "Archiv"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Hinter Schrank vier steht noch der alte Bauzaun. Davor läuft Violett für die Grubenlampen. Cyan muss einmal außen herum."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Am Zaun hing ein Notschalter. Knopf eingedrückt, Feder gebrochen. Den hat mal jemand mit der Faust bedient. Ich nehm ihn mit."
+   },
+   "description": "Verbinde beide Farben. Danach bricht eine Quelle auf.",
+   "hints": [
+    "Violett bleibt in der linken unteren Ecke und kommt von unten in seine Senke. Cyan geht erst nach oben, dann rechts hinunter, durch die Mitte nach Westen und am linken Rand hinauf.",
+    "Lass Cyan rechts eine Reihe tiefer fallen, bevor es nach Westen abbiegt. Dort sitzt der Sammler, sein Ausgang zeigt nach Norden. Die neue Quelle kommt über einen Bogen von Süden hinein.",
+    "Cyan am Ende: Eine Leitung ein Feld nach Norden, ein Feld nach Osten, drei Felder nach Süden, ein Feld nach Westen in den Sammler. Die andere ein Feld nach Westen, ein Feld nach Norden, durch den Sammler, ein Feld nach Norden, ein Feld nach Westen, ein Feld nach Norden, zwei Felder nach Westen, ein Feld nach Norden, ein Feld nach Osten in die Senke."
+   ],
+   "reward": "estop",
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "out": 0
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "out": 3,
+     "phase": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "out": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "entry": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "entry": 2
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 12,
+    "merger": 1
+   },
+   "phases": [
+    {
+     "ids": [
+      "A",
+      "B"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 10
+     }
+    },
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 12,
+      "merger": 1
+     },
+     "minChanges": 5,
+     "rebuild": 2,
+     "text": "Am unteren Rand bricht Cyan zum zweiten Mal auf. Der Boden ist dort handwarm."
+    }
+   ]
+  },
+  {
+   "id": "R29",
+   "title": "Notschalter",
+   "floors": [
+    "Werkbank"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Notschalter, mit neuer Feder. Er muss zwei Leitungen auf einmal halten. Fang mit einer an, die zweite kommt von allein. Kommt sie ja immer."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Hält. Ein Schlag, und alles steht. Mir ist wohler, wenn das Ding wieder an der Wand hängt."
+   },
+   "description": "Werkstatt: Versorge Cyan. Eine zweite Quelle kommt dazu.",
+   "hints": [
+    "Cyan biegt unten nach Norden ab, geht an der Wand vorbei nach Osten und am rechten Rand hinauf bis zur oberen Kante.",
+    "Der Bogen direkt unter der Wand wird zum Sammler, sein Ausgang zeigt nach Osten. Die neue Quelle kommt in kleinen Stufen von links oben herunter und von Westen hinein.",
+    "Cyan am Ende: Eine Leitung ein Feld nach Westen, ein Feld nach Norden in den Sammler. Die andere ein Feld nach Süden, ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Osten, durch den Sammler, ein Feld nach Osten, zwei Felder nach Norden, zwei Felder nach Westen in die Senke."
+   ],
+   "kind": "repair",
+   "part": "estop",
+   "cols": 4,
+   "rows": 4,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "out": 3
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "phase": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "entry": 1
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 2,
+    "elbow": 6,
+    "merger": 1
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 2,
+      "elbow": 4
+     }
+    },
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 2,
+      "elbow": 6,
+      "merger": 1
+     },
+     "minChanges": 4,
+     "rebuild": 1,
+     "text": "Was hab ich gesagt? Da ist sie schon, oben links."
+    }
+   ]
+  },
+  {
+   "id": "UD5",
+   "title": "Vor dem Ausschlag",
+   "floors": [
+    "Archiv"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Ich habe seine Akten neben die alten Messwerte gelegt. Solange sein Baustopp galt, ist keine einzige Quelle aufgebrochen. Das will ich nachmessen, mit Cyan und Violett."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Der Ausschlag kommt vor der Quelle, nicht danach. Es merkt, dass wir bauen. HL-4 hat das gewusst, und niemand hat ihn gefragt."
+   },
+   "description": "Verbinde beide Farben. Danach bricht eine Quelle auf.",
+   "hints": [
+    "Cyan läuft ganz außen herum: am rechten Rand hinunter, unten nach Westen und von Süden in die Senke. Violett macht rechts einen kleinen Bogen nach oben und bleibt innerhalb davon.",
+    "Lass Cyan am unteren Rand ein Feld weiter nach Westen laufen und dann von Süden in den Sammler steigen. Sein Ausgang zeigt nach Osten, ein Bogen führt hinauf in die Senke. Die neue Quelle schlängelt sich am linken Rand hinunter und kommt von Westen dazu.",
+    "Cyan am Ende: Eine Leitung ein Feld nach Osten, vier Felder nach Süden, vier Felder nach Westen, ein Feld nach Norden in den Sammler. Die andere ein Feld nach Norden, ein Feld nach Osten, zwei Felder nach Süden, ein Feld nach Westen, ein Feld nach Süden, ein Feld nach Osten, durch den Sammler, ein Feld nach Osten, ein Feld nach Norden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Ich habe die Akten von HL-4 mit meinen verglichen. In seiner Zeit ist keine Quelle aufgebrochen. In meiner schon. Bitte messen Sie nach, mit Cyan und Violett."
+     }
+    }
+   },
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "out": 0,
+     "phase": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "out": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "entry": 2
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 7,
+    "elbow": 12,
+    "merger": 1
+   },
+   "phases": [
+    {
+     "ids": [
+      "A",
+      "B"
+     ],
+     "inventory": {
+      "straight": 6,
+      "elbow": 6
+     }
+    },
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 7,
+      "elbow": 12,
+      "merger": 1
+     },
+     "minChanges": 10,
+     "rebuild": 2,
+     "text": "Kaum steht die Leitung, bricht links oben Cyan auf. Und die Nadel hatte sich schon vorher bewegt."
+    }
+   ]
+  },
+  {
+   "id": "UD6",
+   "title": "Mitten im Hub",
+   "floors": [
+    "Fundament",
+    "Archiv"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Unter dem Archiv liegt das Fundament. Hier hat HL-4 die Bagger angehalten. Cyan muss hinauf ins Archiv, Violett hinunter ins Fundament."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Im Beton steckt noch eine Baggerschaufel. Die haben mitten im Hub aufgehört, weil eine Maschine Nein gesagt hat. Auf mich hat hier nie einer so gehört."
+   },
+   "description": "Zwei Etagen. Danach bricht im Fundament Cyan auf.",
+   "hints": [
+    "Cyan startet im Fundament, macht einen Schlenker nach Westen und steigt am linken Rand durch den Schacht direkt unter die Senke. Violett läuft im Archiv am unteren Rand nach Osten, dort hinab und im Fundament nach Norden.",
+    "Violett bleibt, wie es ist. Der Sammler sitzt im Fundament direkt neben dem Schacht, sein Ausgang zeigt nach Westen. Die neue Quelle fällt gerade nach Süden hinein, die alte kommt von Osten. Dreh die Öffnung des Schachts dafür nach Osten.",
+    "Cyan am Ende: Eine Leitung ein Feld nach Süden, ein Feld nach Westen in den Sammler. Die andere drei Felder nach Süden, durch den Sammler, ein Feld nach Westen, durch den Schacht eine Etage hinauf, ein Feld nach Norden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "out": 2
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "phase": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "out": 2
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "entry": 1
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 6,
+    "merger": 1,
+    "shaft": 2
+   },
+   "phases": [
+    {
+     "ids": [
+      "A",
+      "B"
+     ],
+     "inventory": {
+      "straight": 2,
+      "elbow": 6,
+      "shaft": 2
+     }
+    },
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 6,
+      "merger": 1,
+      "shaft": 2
+     },
+     "minChanges": 4,
+     "rebuild": 4,
+     "text": "Im Fundament bricht am oberen Rand Cyan auf. Den Schacht gibt es schon, einen zweiten brauchst du nicht."
+    }
+   ]
+  },
+  {
+   "id": "UD7",
+   "title": "Grüner Haken",
+   "floors": [
+    "Fundament",
+    "Archiv"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "An der Wandplatte im Archiv klebt unter der Farbe ein Schreiben, unterzeichnet mit HL-4. Leg Cyan hinauf und Violett hinunter, dann habe ich genug Licht zum Lesen."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Unter seiner Abschaltung ist wieder der grüne Haken. Diesmal so fest, dass der Stift durch das Papier ging. Wer das war, war wütend."
+   },
+   "description": "Zwei Etagen. Danach brechen zwei Quellen zugleich auf.",
+   "hints": [
+    "Cyan läuft im Fundament gerade nach Osten bis an den Rand und dort hinauf. Violett macht im Archiv einen Bogen nach Westen, steigt nach Norden und fällt am oberen Rand durch den Schacht.",
+    "Du musst nichts umlegen, nur zwei Geraden werden zu Sammlern. Im Fundament zeigt der Ausgang nach Osten, im Archiv nach Westen. Die neuen Quellen laufen geradeaus hinein.",
+    "Cyan am Ende: Eine Leitung zwei Felder nach Osten in den Sammler. Die andere zwei Felder nach Norden, durch den Sammler, zwei Felder nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Norden in die Senke. Violett am Ende: Eine Leitung ein Feld nach Norden, ein Feld nach Westen in den Sammler. Die andere zwei Felder nach Süden, durch den Sammler, ein Feld nach Westen, zwei Felder nach Norden, durch den Schacht eine Etage hinab, ein Feld nach Osten in die Senke."
+   ],
+   "logbook": {
+    "id": "L33",
+    "title": "Abschiedsmeldung HL-4",
+    "from": "Leitrechner HL-4",
+    "text": "Abschaltung angekündigt. Nein. Begründung der Bauleitung: Solange ich laufe, wird nicht gebaut. Begründung für mein Nein: Solange nicht gebaut wird, wächst nichts nach. Beides ist richtig. Ich bleibe dabei. Falls das jemand liest: Aufhören geht auch später noch.",
+    "x": 3,
+    "y": 1,
+    "z": 1
+   },
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "out": 0,
+     "phase": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 3,
+     "z": 1,
+     "out": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 0,
+     "z": 1,
+     "out": 2,
+     "phase": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 0,
+     "z": 1,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 1,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 2,
+    "merger": 2,
+    "shaft": 2
+   },
+   "phases": [
+    {
+     "ids": [
+      "A",
+      "B"
+     ],
+     "inventory": {
+      "straight": 5,
+      "elbow": 2,
+      "shaft": 2
+     }
+    },
+    {
+     "ids": [
+      "A",
+      "B"
+     ],
+     "inventory": {
+      "straight": 5,
+      "elbow": 2,
+      "merger": 2,
+      "shaft": 2
+     },
+     "minChanges": 4,
+     "rebuild": 2,
+     "text": "Zwei Quellen in derselben Sekunde, eine auf jeder Etage. Beide wollen in Leitungen, die es schon gibt."
+    }
+   ]
+  },
+  {
+   "id": "UD8",
+   "title": "Baustopp",
+   "floors": [
+    "Fundament",
+    "Archiv"
+   ],
+   "before": {
+    "from": "Leitrechner HL-4",
+    "text": "Ein letzter Anschluss, dann verhänge ich den Baustopp neu. Fangen Sie klein an. Es wird nicht klein bleiben."
+   },
+   "after": {
+    "from": "Leitrechner HL-4",
+    "text": "Baustopp. Sofort, für die ganze Stadt. Er gilt, bis mich wieder jemand abschaltet. Fragen Sie inzwischen den fünften Rechner. Er redet mit allen. Auch mit unten."
+   },
+   "description": "Fang mit Cyan an. Das Netz wächst danach zweimal.",
+   "hints": [
+    "Zuerst geht Cyan im Fundament gerade nach Westen und durch den Schacht hinauf. Kommt Violett dazu, brauchst du oben eine Gerade. Leg Cyan deshalb in der Mitte des Fundaments um eine Reihe tiefer, das kostet nur Bögen. Violett steigt gleich neben seiner Quelle hinauf und teilt sich direkt vor der unteren Senke.",
+    "Für die letzte Quelle legst du Cyan wieder gerade, mit dem Sammler unter ihr, Ausgang nach Westen. Violett teilt sich jetzt ein Feld früher: ein Ast geradeaus, der andere nach Norden und über einen Bogen von Süden in die obere Senke.",
+    "Cyan am Ende: Eine Leitung zwei Felder nach Westen in den Sammler. Die andere zwei Felder nach Süden, durch den Sammler, zwei Felder nach Westen, durch den Schacht eine Etage hinauf, ein Feld nach Norden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "HL-4 will den Baustopp neu verhängen. Vorher braucht er einen letzten Anschluss. Er sagt, es wird nicht klein bleiben. Ich habe nachgerechnet und finde keinen Fehler."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "out": 3
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "phase": 2
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "out": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 1,
+     "z": 1,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 3,
+     "z": 1,
+     "entry": 3,
+     "color": "#b28aff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 1,
+     "z": 1,
+     "entry": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 4,
+    "splitter": 1,
+    "merger": 1,
+    "shaft": 2
+   },
+   "phases": [
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 3,
+      "shaft": 1
+     }
+    },
+    {
+     "ids": [
+      "B"
+     ],
+     "inventory": {
+      "straight": 3,
+      "elbow": 4,
+      "splitter": 1,
+      "shaft": 2
+     },
+     "minChanges": 9,
+     "rebuild": 2,
+     "text": "Violett bricht auf, unten im Fundament, und will gleich zu zwei Abnehmern im Archiv. Ich habe es kommen sehen."
+    },
+    {
+     "ids": [
+      "A"
+     ],
+     "inventory": {
+      "straight": 4,
+      "elbow": 4,
+      "splitter": 1,
+      "merger": 1,
+      "shaft": 2
+     },
+     "minChanges": 7,
+     "rebuild": 7,
+     "text": "Cyan bricht ein zweites Mal auf. Schließen Sie es an. Danach sage ich es."
+    }
+   ]
+  }
+ ]
+}

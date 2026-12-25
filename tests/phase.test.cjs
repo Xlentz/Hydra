@@ -9,7 +9,7 @@ const { minChanges } = require('../tools/faultgen.cjs');
 const proto = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'levels', 'proto-phasen.json'), 'utf8'));
 // V2.56.0: auch die Story-Missionen mit Phasen
 const storyPh = fs.readdirSync(path.join(__dirname, '..', 'levels')).filter(f => /^story-\d\d/.test(f)).flatMap(f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'levels', f), 'utf8')).missions).filter(m => m.phases);
-const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
+const TYPES = ['straight', 'elbow', 'splitter', 'merger', 'cross', 'shaft'];
 let fails = 0; const check = (ok, msg) => { console.log((ok ? 'PASS: ' : 'FAIL: ') + msg); if (!ok) fails++; };
 check(proto.missions.length === 5, 'fünf Übungen');
 for (const m of [...proto.missions, ...storyPh]) {
