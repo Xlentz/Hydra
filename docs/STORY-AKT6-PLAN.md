@@ -26,7 +26,7 @@ Ein **neues Bauteil zum Selberlegen**, das erste seit Akt I. Es ist das Gegenst�
 
 | Regel | Vorschlag | Begründung |
 |---|---|---|
-| Form | Umkehrung des Splitters, seit V2.75.0 mit eigenem Gehäuse, das spitz auf den Ausgang zuläuft (Rückmeldung 25.12.2026: zu ähnlich): ein Eingang gegenüber dem Ausgang, einer an der Seite, drehbar | gut wiederzuerkennen |
+| Form | Umkehrung des Splitters, seit V2.75.0 mit eigenem Gehäuse, das spitz auf den Ausgang zuläuft (Rückmeldung 25.12.2026: vorher zu ähnlich, neues Aussehen abgenommen): ein Eingang gegenüber dem Ausgang, einer an der Seite, drehbar | gut wiederzuerkennen |
 | Was hineindarf | zwei Leitungen **derselben Farbe**; beide Eingänge müssen Strom führen | verschiedene Farben bleiben getrennt wie überall |
 | Wozu | Es gibt jetzt zwei oder drei Quellen einer Farbe, aber weniger Senken. Die Grundregel „jede Quelle erreicht alle Senken ihrer Farbe“ bleibt wörtlich gleich | keine neue Siegbedingung nötig; ein Stutzen nimmt nur eine Leitung an, also muss vorher gesammelt werden |
 | Sammler und Splitter | zusammen erlaubt: erst sammeln, dann teilen | zwei Quellen, zwei Senken |
