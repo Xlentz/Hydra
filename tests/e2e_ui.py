@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.80.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.81.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -286,7 +286,7 @@ with sync_playwright() as p:
     # V2.23.0: Handbuch und Kurzerklärung bei neuen Bauteilen
     pg.click('.topbrand [data-nav="handbook"]');pg.wait_for_selector('.hb-list')
     hb=pg.eval_on_selector_all('.hb-list .hb-item b','e=>e.map(x=>x.textContent)')
-    check('Handbuch über die Kopfzeile: alle Bauteile und Regeln',all(k in hb for k in ['Gerade','Bogen','Splitter','Kreuzung','Portal','Messpunkt','Ventil','Etagen','Schacht','Umspanner','Sammler']) and pg.eval_on_selector_all('.hb-item svg','e=>e.length')==len(hb),hb)
+    check('Handbuch über die Kopfzeile: alle Bauteile und Regeln',all(k in hb for k in ['Gerade','Bogen','Splitter','Kreuzung','Portal','Messpunkt','Ventil','Etagen','Schacht','Umspanner','Sammler','Stumpf und Sperrzone']) and pg.eval_on_selector_all('.hb-item svg','e=>e.length')==len(hb),hb)
     pg.click('.ps-head .back-btn');pg.wait_for_selector('.home-screen')
     pg.click('[data-nav="settings"]');pg.wait_for_selector('.ps-head')
     check('Handbuch in den Einstellungen verlinkt',pg.is_visible('.settings-group [data-nav="handbook"]'))
@@ -354,6 +354,24 @@ with sync_playwright() as p:
     check('Sammler: Antippen dreht ihn',sam2!=sam and 'Sammler gedreht' in pg.inner_text('#gameFeedback'),[sam,sam2])
     pg.click('#exitGame');pg.wait_for_selector('[data-merge]')
     check('Sammler: Zurück zur Übersicht, Spielstand unverändert',pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")==vor)
+    # V2.81.0: Prototyp Stumpf (?stumpf) – Übersicht, Erklärung, Sperrzone auf dem Brett, Stopp-Zeichen, Meldungen, Etagen-Pfeil, kein Spielstand
+    pg.goto(URL+'?stumpf');pg.wait_for_selector('[data-stump]')
+    check('?stumpf: Übersicht mit 5 Übungen',pg.eval_on_selector_all('[data-stump]','e=>e.length')==5 and 'Ausnahmezustand' in pg.inner_text('.ps-head'))
+    pg.click('[data-stump="0"]');pg.wait_for_selector('#modalBackdrop.show')
+    check('Stumpf: Kurzerklärung in der ersten Übung','neu: stumpf' in pg.inner_text('#modalExtra').lower())
+    pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(300)
+    check('Stumpf: zwei Stümpfe, fünf schraffierte Felder, kein Scrollen',pg.eval_on_selector_all('.stump-svg','e=>e.length')==2 and pg.eval_on_selector_all('.cell.zone .zone-svg','e=>e.length')==5 and pg.evaluate("document.documentElement.scrollHeight<=innerHeight"),pg.eval_on_selector_all('.cell.zone','e=>e.length'))
+    pg.click('.cell.stump');check('Stumpf: fest eingebaut, Meldung nennt die Regel','Neben ihm darf kein Strom seiner Farbe' in pg.inner_text('#gameFeedback'))
+    pg.click('[data-piece="straight"]');pg.click('[data-cell="9"]');pg.click('[data-cell="14"]')
+    check('Stumpf: Stopp-Zeichen vor dem gesperrten Feld',pg.query_selector('[data-cell="19"] .zone-stop') is not None and 'Sperrzone für Cyan' in pg.get_attribute('[data-cell="19"]','aria-label'))
+    pg.click('[data-cell="19"]');check('Stumpf: Meldung beim Hineinbauen','Hier darf kein Cyan fließen' in pg.inner_text('#gameFeedback'),pg.inner_text('#gameFeedback'))
+    pg.click('#testBtn');pg.wait_for_selector('.ly-err',timeout=6000)
+    check('Stumpf: Fluss-Test nennt und markiert die Stelle','neben einem Cyan-Stumpf' in pg.inner_text('#gameFeedback') and pg.get_attribute('.ly-err','data-cell')=='19',pg.inner_text('#gameFeedback'))
+    pg.click('#exitGame');pg.wait_for_selector('[data-stump]');pg.click('[data-stump="2"]');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(300)
+    check('Stumpf: Sperrzone reicht in die Etage darunter',pg.eval_on_selector_all('.cell.zone','e=>e.filter(x=>/Stumpf darüber/.test(x.getAttribute("aria-label"))).length')==2 and pg.query_selector('.stump-svg') is None)
+    pg.click('#ly3d');pg.wait_for_selector('.ly-iso');check('Stumpf: 3D-Ansicht zeigt beide Stümpfe',pg.eval_on_selector_all('.iso-stump','e=>e.length')==2)
+    pg.click('#exitGame');pg.wait_for_selector('[data-stump]')
+    check('Stumpf: Zurück zur Übersicht, Spielstand unverändert',pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")==vor)
     # V2.68.0: Umspanner in der Story (Kapitel 25) – Akt V offen, Kurzerklärung, Brett bleibt erhalten, unpassendes gespeichertes Brett wird verworfen
     TA="HydraStory.findIndex(c=>c.chapter===25)"
     pg.evaluate("(ci)=>{const done={};HydraStory.forEach((c,i)=>{if(i<ci)c.missions.forEach(m=>done[m.id]=1)});localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{},story:{done,choices:{hl7:'isolate'},hint:{layers:1,radio:1}}}))}",pg.evaluate(TA))

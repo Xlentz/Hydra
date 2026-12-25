@@ -1,6 +1,6 @@
 # Akt VII „Ausnahmezustand“ – Kapitelplan (25.12.2026)
 
-Status: **Entwurf, nicht freigegeben.** Umgesetzt ist nichts. Grundlage: `docs/STORY-GESAMTBILD.md` (Akt VII, Kopf 6, Mechanik „Sperrfelder“),
+Status: **freigegeben am 25.12.2026** (alle vier Entscheidungen wie vorgeschlagen). Grundlage: `docs/STORY-GESAMTBILD.md` (Akt VII, Kopf 6, Mechanik „Sperrfelder“),
 Abschlusstext von Akt VI, offene Fäden aus `docs/STORY-AKT6-PLAN.md`.
 
 ## Rahmen
@@ -94,7 +94,15 @@ Bretter. **Wirksam** heißt: Mit einer gewöhnlichen Wand an derselben Stelle h�
 3. **Kapitel 40** mit gekappter Quelle zwischen zwei Phasen? (Vorschlag: ja, mit dem genannten Ersatz)
 4. **Umfang:** 53 Aufgaben und 82.400 XP, zuerst ein Prototyp mit 5 Übungen? (Vorschlag: ja)
 
+## Stand V2.81.0 (Prototyp)
+- **Regeln** wie oben, in Spiellogik, Löser, „Auto“ und Generator `tools/stumpgen.cjs`. Genauer gefasst: Auch die Felder von Quelle, Senke, Schachtende und
+  Rohrpost-Station zählen; das Feld des Umspanners zählt für Werksstrom und Netzfarbe.
+- **Anderes Suchverfahren als im Versuch:** Zuerst entfallen alle Hindernisse eines Bretts, dann schließen Stümpfe die falschen Lösungen aus. So kommen viele
+  Bretter ganz ohne Hindernisse aus (vier der fünf Übungen). Jeder Stumpf muss seine Sperrzone brauchen.
+- **Bretter mit Splitter sind selten:** eins bis sechs in 32 Sekunden je Brettart, weil sie oft schon ohne Stumpf eindeutig sind. Für Kapitel 38 mehr Suchzeit einplanen.
+- **Rohrpost:** einzelne Bretter gefunden. Umspanner, Sammler, Kreuzung, Störfälle und Phasen mit Stümpfen sind weiter nicht erprobt.
+
 ## Vorgehen
 1. Freigabe dieses Plans.
-2. V2.81.0: Prototyp mit 5 Übungen (`index.html?stumpf`), ohne Spielstand; Spieltest auf dem iPhone.
+2. V2.81.0: Prototyp mit 5 Übungen (`index.html?stumpf`), ohne Spielstand – gebaut am 25.12.2026, Spieltest auf dem iPhone steht aus.
 3. Kapitel 37–42 einzeln, je mit Freigabe vor der Veröffentlichung.

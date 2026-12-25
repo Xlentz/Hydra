@@ -1,0 +1,460 @@
+{
+ "missions": [
+  {
+   "id": "K1",
+   "title": "Abstand halten",
+   "floors": [
+    "Straße"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Vell lässt oben Quellen kappen. Was übrig bleibt, ist ein Stumpf, und der ist nicht tot: Kommt ihm Strom seiner eigenen Farbe zu nahe, zuckt er. Also Abstand halten."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Cyan läuft, und die Stümpfe rühren sich nicht. Schraffiert heißt: nicht mit dieser Farbe. Mehr musst du dir nicht merken."
+   },
+   "description": "Führe Cyan zur Senke, ohne die schraffierten Felder zu berühren.",
+   "hints": [
+    "Auf den schraffierten Feldern darf Cyan nicht fließen. Zwischen den beiden Sperrzonen bleibt nur ein schmaler Streifen.",
+    "Der untere Stumpf versperrt den Weg am rechten Rand. Biege deshalb vorher nach Westen ab, und zwar durch die mittlere Reihe.",
+    "Vollständig: Gerade, Bogen nach Westen, zwei Geraden, Bogen nach Süden, Gerade, Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#19e5ff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    }
+   ],
+   "walls": [],
+   "stumps": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 4,
+     "z": 0
+    }
+   ],
+   "valves": [],
+   "checkpoints": [],
+   "inventory": {
+    "straight": 4,
+    "elbow": 2,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "nodes": 29
+  },
+  {
+   "id": "K2",
+   "title": "Fremde Farbe",
+   "floors": [
+    "Straße"
+   ],
+   "before": {
+    "from": "Direktor Vell",
+    "text": "Zwei Quellen weniger, zwei Probleme weniger. Dass Ihre Leitungen nun Umwege nehmen, ist eine Frage der Planung, nicht der Sicherheit."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Der cyanfarbene Stumpf hat sich um Violett nicht gekümmert, der violette nicht um Cyan. Sie erkennen nur sich selbst wieder. Ich finde das unheimlicher als das Zucken."
+   },
+   "description": "Ein Stumpf sperrt nur seine eigene Farbe. Die andere darf vorbei.",
+   "hints": [
+    "Sieh auf die Richtung der Schraffur: Der cyanfarbene Stumpf sperrt nur Cyan, der violette nur Violett.",
+    "Cyan darf direkt unter dem violetten Stumpf entlang. Violett läuft ganz oben und kommt von unten in seine Senke.",
+    "Vollständig: Cyan nimmt Bogen nach Osten, Gerade, Bogen nach Norden, Bogen nach Osten, Bogen nach Süden, Senke. Violett nimmt Bogen nach Osten, zwei Geraden, Bogen nach Süden, Bogen nach Osten, Bogen nach Norden, Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "out": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "out": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "stumps": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "valves": [],
+   "checkpoints": [],
+   "inventory": {
+    "straight": 3,
+    "elbow": 8,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "nodes": 112
+  },
+  {
+   "id": "K3",
+   "title": "Durch die Decke",
+   "floors": [
+    "Keller",
+    "Straße"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Eine Decke hilft gegen vieles, gegen das hier nicht. Der Stumpf auf der Straße spürt auch, was direkt unter ihm im Keller fließt."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Ich stand im Keller und habe nach oben gesehen. Genau über mir der Stumpf. Er war ganz ruhig. Danke."
+   },
+   "description": "Sperrzonen wirken auch auf der Etage darüber und darunter.",
+   "hints": [
+    "Der kleine Pfeil in der Ecke eines schraffierten Feldes zeigt, ob der Stumpf darüber oder darunter liegt.",
+    "Cyan steigt gleich neben seiner Quelle in den Keller hinab und läuft dort links hinunter, aber nicht am linken Rand. Violett steigt sofort zur Straße hinauf und nimmt dort die unterste Reihe.",
+    "Vollständig: Cyan nimmt auf der Straße einen Schacht hinab mit Ausgang nach Westen, dann Bogen nach Süden, zwei Geraden, Bogen nach Westen, Senke. Violett nimmt im Keller einen Schacht hinauf mit Ausgang nach Westen, dann drei Geraden, Bogen nach Norden, Senke."
+   ],
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 0,
+     "z": 1,
+     "out": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "out": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "entry": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "stumps": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 2,
+     "z": 1
+    }
+   ],
+   "valves": [],
+   "checkpoints": [],
+   "inventory": {
+    "straight": 5,
+    "elbow": 3,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 2
+   },
+   "nodes": 599
+  },
+  {
+   "id": "K4",
+   "title": "Vier Abnehmer",
+   "floors": [
+    "Straße"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Vier Häuserblocks hängen an zwei Quellen, und dazwischen hat Vell gekappt. Wir müssen teilen, und zwar an der richtigen Stelle."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Alle vier Blocks haben Licht. Vell wird sagen, es sei sein Verdienst, weil weniger Quellen weniger verbrauchen. Lass ihn."
+   },
+   "description": "Teile beide Farben und halte jede von ihrem Stumpf fern.",
+   "hints": [
+    "Jede Farbe braucht einen Splitter. Er teilt geradeaus und, in Flussrichtung gesehen, nach links.",
+    "Beide Leitungen laufen nach Süden und teilen sich in derselben Reihe, der mittleren. Der zweite Ast geht jeweils nach Osten ab.",
+    "Vollständig: Violett nimmt Gerade, Splitter; geradeaus Gerade und Senke, nach Osten Bogen nach Norden, Bogen nach Osten, Senke. Cyan nimmt Bogen nach Süden, Gerade, Splitter; geradeaus Gerade und Senke, nach Osten Bogen nach Süden, Bogen nach Osten, Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "out": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "A",
+     "x": 5,
+     "y": 3,
+     "z": 0,
+     "entry": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "stumps": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 5,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 3,
+     "z": 0
+    }
+   ],
+   "valves": [],
+   "checkpoints": [],
+   "inventory": {
+    "straight": 4,
+    "elbow": 5,
+    "splitter": 2,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "nodes": 2048
+  },
+  {
+   "id": "K5",
+   "title": "Drei Etagen Abstand",
+   "floors": [
+    "Keller",
+    "Straße",
+    "Hochhaus"
+   ],
+   "before": {
+    "from": "Direktor Vell",
+    "text": "Im Hochhaus gekappt, im Keller gekappt, auf der Straße gekappt. Sie sehen, ich bin gründlich. Den Rest bekommen Sie sicher hin."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Hinauf, hinunter und an jedem Stumpf vorbei. Und jetzt sag mir, warum es im Hochhaus leise knistert, obwohl dort jede Leitung Abstand hält."
+   },
+   "description": "Drei Stümpfe auf drei Etagen: Achte auf die Pfeile.",
+   "hints": [
+    "Sieh dir zuerst alle drei Etagen an. Cyan muss nach oben, Violett ganz nach unten.",
+    "Violett nimmt zwei Schächte nebeneinander: vom Hochhaus zur Straße und gleich weiter in den Keller. Cyan steigt in der Ecke über der violetten Senke ins Hochhaus und läuft dort am rechten Rand hinab.",
+    "Vollständig: Cyan nimmt auf der Straße Bogen nach Osten, Schacht hinauf mit Ausgang nach Süden, im Hochhaus zwei Geraden, Bogen nach Westen, Senke. Violett nimmt im Hochhaus einen Schacht hinab mit Ausgang nach Westen, auf der Straße gleich den nächsten Schacht hinab mit Ausgang nach Osten, im Keller zwei Geraden, Bogen nach Norden, Senke."
+   ],
+   "cols": 4,
+   "rows": 4,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 1,
+     "z": 1,
+     "out": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 1,
+     "z": 2,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 3,
+     "z": 2,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 0,
+     "z": 2
+    }
+   ],
+   "stumps": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 3,
+     "z": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 2,
+     "z": 2
+    }
+   ],
+   "valves": [],
+   "checkpoints": [],
+   "inventory": {
+    "straight": 4,
+    "elbow": 3,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 3
+   },
+   "nodes": 27669
+  }
+ ]
+}

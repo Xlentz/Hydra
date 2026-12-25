@@ -47,6 +47,7 @@
       return { valid: false, errors: ["Ungültige Rastergröße."] };
     }
     const keySet = new Set();
+    if ((level.stumps || []).length) errors.push("Stümpfe gibt es nur auf Etagen-Brettern."); // V2.81.0
     if (!Array.isArray(level.sources) || level.sources.length === 0) errors.push("Jedes Level benötigt mindestens eine Quelle.");
     if (!Array.isArray(level.targets) || level.targets.length === 0) errors.push("Jedes Level benötigt mindestens eine Senke.");
     if (!level.inventory || typeof level.inventory !== "object" || Array.isArray(level.inventory)) {
@@ -271,6 +272,20 @@
   // (link = Feldnummer des anderen Endes). Jedes Ende hat einen eigenen Anschluss (Osten + rotation, im Uhrzeigersinn):
   // Der Strom tritt durch den Anschluss des einen Endes ein und durch den Anschluss des anderen Endes wieder aus.
   // Die Kampagne nutzt diese Funktion nicht.
+  // Stumpf (seit V2.81.0, Prototyp Akt VII): festes Feld in einer Farbe. Strom derselben Farbe darf nicht durch seine Sperrzone fließen:
+  // die vier Nachbarfelder und die Felder direkt darüber und darunter. Andere Farben dürfen vorbei.
+  // Rückgabe: Feldnummer → [{id, color, dz}], dz = Lage des Stumpfs (1 = eine Etage höher, -1 = tiefer, 0 = dieselbe Etage)
+  const STUMP_COLOR = Object.freeze({ A: "Cyan", B: "Violett", C: "Orange", W: "Werksstrom" });
+  function stumpZones(level) {
+    const zone = new Map();
+    for (const s of level.stumps || []) for (const [dx, dy, dz] of [[0, -1, 0], [1, 0, 0], [0, 1, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]]) {
+      const x = s.x + dx, y = s.y + dy, z = s.z + dz;
+      if (x < 0 || y < 0 || z < 0 || x >= level.cols || y >= level.rows || z >= level.layers) continue;
+      const i = (z * level.rows + y) * level.cols + x; if (!zone.has(i)) zone.set(i, []);
+      zone.get(i).push({ id: s.id, color: s.color, dz: 0 - dz });
+    }
+    return zone;
+  }
   function shaftPort(piece) { return mod4(DIR.E + (piece.rotation || 0)); }
   function simulateLayers(level, placements) {
     const cols = level.cols, rows = level.rows, layers = level.layers, N = cols * rows;
@@ -281,6 +296,9 @@
     for (const t of level.targets) fixed.set(at(t.x, t.y, t.z), { kind: "target", data: t });
     for (const w of level.walls || []) fixed.set(at(w.x, w.y, w.z), { kind: "wall" });
     for (const v of level.valves || []) fixed.set(at(v.x, v.y, v.z), { kind: "valve", data: v }); // seit V2.29.0
+    for (const s of level.stumps || []) fixed.set(at(s.x, s.y, s.z), { kind: "stump", data: s }); // seit V2.81.0
+    const zone = stumpZones(level), near = (i, id) => zone.size > 0 && zone.has(i) && zone.get(i).some(q => q.id === id);
+    const nearText = id => `${STUMP_COLOR[id] || id} fließt neben einem ${STUMP_COLOR[id] || id}-Stumpf.`;
     // Rohrpost (seit V2.46.0, Prototyp Akt III): zwei feste Stationen mit je einer festen Öffnung, beliebig weit
     // auseinander (auch andere Etage); neutral – jede Farbe, aber nur eine Leitung; in beide Richtungen; keine Pflicht.
     for (const t of level.tubes || []) for (const [e, o] of [["a", "b"], ["b", "a"]])
@@ -325,6 +343,11 @@
           const fail = t => { if (route.errAt === null) route.errAt = i; return t; };
           if (f && f.kind === "wall") return fail("Der Fluss trifft auf ein Hindernis.");
           if (f && f.kind === "source") return fail("Der Fluss trifft auf eine andere Quelle.");
+          if (f && f.kind === "stump") return fail("Der Fluss trifft auf einen Stumpf.");
+          if (near(i, cur.id)) { // Sperrzone (V2.81.0); endet die Leitung davor, bleibt das offene Ende sichtbar
+            if (f || map.get(i)) return fail(nearText(cur.id));
+            route.open.push(tag({ x, y, z, dir: out, from: at(px, py, pz) })); return fail(`Leitung unterbrochen – neben dem Stumpf darf ${STUMP_COLOR[cur.id] || cur.id} nicht weiter.`);
+          }
           // Ventil (seit V2.29.0 auf Etagen): festes Feld, nur Leitung seiner Kennung, nur in Pfeilrichtung, Pflicht
           if (f && f.kind === "valve") {
             const v = f.data;
@@ -342,6 +365,7 @@
             if (seen.has(i)) return fail("Kreislauf erkannt.");
             seen.add(i);
             if (!claim(i)) return fail("Der Umspanner ist schon belegt.");
+            if (near(i, t.id)) return fail(nearText(t.id));
             cur = { ...cur, id: t.id, color: t.color, raw: false }; out = t.out;
             route.path.push(tag({ index: i, x, y, z, kind: "trafo", type: "trafo", entry, exit: out }));
             continue;
@@ -354,6 +378,7 @@
             if (!claim(key)) return fail(`Die Rohrpost ${f.data.id} ist schon belegt.`);
             route.path.push(tag({ index: i, x, y, z, kind: "tube", type: "tube", tube: f.data.id, entry, exit: null }));
             const o = f.other; x = o.x; y = o.y; z = o.z; out = o.dir;
+            if (near(at(x, y, z), cur.id)) { if (route.errAt === null) route.errAt = at(x, y, z); return nearText(cur.id); }
             route.path.push(tag({ index: at(x, y, z), x, y, z, kind: "tube-exit", type: "tube", tube: f.data.id, entry: null, exit: out }));
             continue;
           }
@@ -396,6 +421,7 @@
             route.path.push(tag({ index: i, x, y, z, kind: "shaft", type: "shaft", entry, exit: null, link: p.link }));
             const mi = p.link; z = Math.floor(mi / N); out = shaftPort(m);
             if (seen.has(mi)) return fail("Kreislauf erkannt.");
+            if (near(mi, cur.id)) { if (route.errAt === null) route.errAt = mi; return nearText(cur.id); }
             seen.add(mi);
             if (!claim(mi)) return fail(share);
             route.path.push(tag({ index: mi, x, y, z, kind: "shaft-exit", type: "shaft", entry: null, exit: out, link: i }));
@@ -467,7 +493,8 @@
     const { cols, rows, layers } = level, N = cols * rows, map = new Map(placements);
     const at = (x, y, z) => (z * rows + y) * cols + x, pos = i => [i % cols, Math.floor(i % N / cols), Math.floor(i / N)];
     const key = o => at(o.x, o.y, o.z), fixed = new Map();
-    for (const o of level.walls || []) fixed.set(key(o), { kind: "wall" });
+    for (const o of [...(level.walls || []), ...(level.stumps || [])]) fixed.set(key(o), { kind: "wall" });
+    const zone = stumpZones(level); // V2.81.0: Felder in der Sperrzone der eigenen Farbe gelten als Sackgasse
     for (const o of level.sources) fixed.set(key(o), { kind: "source", o });
     for (const o of level.targets) fixed.set(key(o), { kind: "target", o });
     for (const o of level.valves || []) fixed.set(key(o), { kind: "valve", o });
@@ -498,7 +525,7 @@
     }
     // Bewertung einer Seite: >0 = Anschluss passt, <0 = Sackgasse; role "in"/"out" nur, wenn die Flussrichtung feststeht
     const side = (i, d, id, role) => {
-      const n = step(i, d); if (n < 0) return -8;
+      const n = step(i, d); if (n < 0 || (id && zone.has(n) && zone.get(n).some(q => q.id === id))) return -8;
       const f = fixed.get(n), foreign = o => id && o.id && o.id !== id;
       if (f) {
         if (f.kind === "wall") return -8;
@@ -573,5 +600,5 @@
   function phaseHas(m, p, o) { return o.raw || o.phase ? (o.phase || 0) <= p : /* V2.78.0: auch eine zweite Quelle derselben Farbe trägt phase */ m.phases.slice(0, p + 1).some(q => q.ids.includes(o.id)); }
   function phaseNew(m, p, o) { return p > 0 && phaseHas(m, p, o) && !phaseHas(m, p - 1, o); }
 
-  root.HydraEngine = Object.freeze({ DIR, OPP, PIECES, portsFor, splitterDirections, mergerDirections, indexOf, validateLevel, simulate, solutionMap, withFixed, simulateLayers, shaftPort, suggestLayer, flat, faultCell, phaseHas, phaseNew });
+  root.HydraEngine = Object.freeze({ DIR, OPP, PIECES, portsFor, splitterDirections, mergerDirections, indexOf, validateLevel, simulate, solutionMap, withFixed, simulateLayers, stumpZones, STUMP_COLOR, shaftPort, suggestLayer, flat, faultCell, phaseHas, phaseNew });
 })(typeof window !== "undefined" ? window : globalThis);

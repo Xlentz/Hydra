@@ -34,6 +34,7 @@ for(let ci=0;ci<nCh;ci++){if(ci%sn!==si)continue;const ms=await pg.evaluate(ci=>
     chk(L.checkpoints,'Messpunkt',(c,o)=>{const p=c.querySelector('.cp-mark path');return !p?'keine Raute':getComputedStyle(p).stroke==='none'?'Raute ohne Farbe':''});
     chk(L.valves,'Ventil',(c,o)=>!c.querySelector('svg')?'kein Symbol':!c.style.getPropertyValue('--valve')?'ohne Farbe':'');
     chk(L.trafos,'Umspanner',(c,o)=>!c.querySelector('.trafo-svg')?'kein Symbol':''); // V2.68.0
+    chk(L.stumps,'Stumpf',(c,o)=>!c.querySelector('.stump-svg')?'kein Symbol':''); // V2.81.0
     chk(L.walls,'Wand',(c,o)=>!c.classList.contains('wall')?'keine Wand-Klasse':'');
     chk(L.fixed,'Festes Teil',(c,o)=>!c.querySelector('svg')?'kein Symbol':'');
     chk(L.prebuilt,'Altnetz',(c,o)=>!c.querySelector('svg')?'kein Symbol':'');

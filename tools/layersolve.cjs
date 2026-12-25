@@ -8,6 +8,12 @@ const D = [[0,-1],[1,0],[0,1],[-1,0]];
 function solve(L, cap = 50, limit = Infinity) {
   const { cols, rows } = L, K = (x,y,z) => (z*rows + y)*cols + x;
   const block = new Set([...L.walls, ...L.sources, ...L.targets].map(o => K(o.x,o.y,o.z)));
+  // Stümpfe (seit V2.81.0): Feld gesperrt, Strom derselben Farbe darf nicht durch die Nachbarfelder (auch darüber und darunter).
+  // stumpZone nur für Generatoren: 'wall' = Stumpf wirkt wie eine Wand, 'flat' = Sperrzone nur auf derselben Etage.
+  const forb = new Set();
+  for (const s of L.stumps || []) { block.add(K(s.x,s.y,s.z)); if (L.stumpZone === 'wall' || s.zone === 'wall') continue;
+    for (const [a,b,c] of [[0,-1,0],[1,0,0],[0,1,0],[-1,0,0],[0,0,1],[0,0,-1]]) { const x=s.x+a,y=s.y+b,z=s.z+c; if (x<0||y<0||z<0||x>=cols||y>=rows||z>=L.layers||(c&&L.stumpZone==='flat')) continue; forb.add(K(x,y,z)+s.id); } }
+  const near = forb.size ? (k, id) => forb.has(k + id) : () => false;
   const tgt = new Map(L.targets.map(t => [K(t.x,t.y,t.z), t]));
   // Ventile und Messpunkte (seit V2.29.0): Ventil = festes Feld (nur Farbe und Richtung), Messpunkt = Pflichtfeld der Farbe
   const valveAt = new Map((L.valves || []).map(v => [K(v.x,v.y,v.z), v])), vUsed = new Set();
@@ -35,12 +41,13 @@ function solve(L, cap = 50, limit = Infinity) {
       const nx = x + D[out][0], ny = y + D[out][1];
       if (nx<0||ny<0||nx>=cols||ny>=rows) return false;
       const k = K(nx,ny,z);
+      if (near(k, id)) return false;
       const t = tgt.get(k);
       if (t) { if (t.id === id && t.entry === (out+2)%4 && !reached.has(k) && !(mg && (mask & need[id]) !== (need[id] || 0))) { reached.add(k); const r = done(); reached.delete(k); return r; } return false; }
       const tb = tubeAt.get(k);
-      if (tb) { const [t, e, o] = tb; if (e.dir !== (out+2)%4 || tUsed.has(t.id)) return false; tUsed.add(t.id); const r = walk(o.x,o.y,o.z,o.dir,id,done,mask); tUsed.delete(t.id); return r; }
+      if (tb) { const [t, e, o] = tb; if (e.dir !== (out+2)%4 || tUsed.has(t.id) || near(K(o.x,o.y,o.z), id)) return false; tUsed.add(t.id); const r = walk(o.x,o.y,o.z,o.dir,id,done,mask); tUsed.delete(t.id); return r; }
       const tr = trAt.get(k);
-      if (tr) { if (id !== 'W' || tr.in !== (out+2)%4 || trUsed.has(k)) return false; trUsed.add(k); const q = walk(nx,ny,z,tr.out,tr.id,done,mask); trUsed.delete(k); return q; }
+      if (tr) { if (id !== 'W' || tr.in !== (out+2)%4 || trUsed.has(k) || near(k, tr.id)) return false; trUsed.add(k); const q = walk(nx,ny,z,tr.out,tr.id,done,mask); trUsed.delete(k); return q; }
       if (block.has(k)) return false;
       const v = valveAt.get(k);
       if (v) { if (v.id !== id || v.dir !== out || vUsed.has(k)) return false; vUsed.add(k); const r = walk(nx,ny,z,out,id,done,mask); vUsed.delete(k); return r; }
@@ -60,7 +67,7 @@ function solve(L, cap = 50, limit = Infinity) {
         if (walk(nx,ny,z,a,id,() => walk(nx,ny,z,b,id,done,mask),mask)) return true; used.delete(k); inv.splitter++; }
       // Sammler: Umkehrung des Splitters; Code M + Ausgang. dir = Fließrichtung, in der die zweite Leitung eintreffen muss
       if (inv.merger > 0) for (const o of [out, (out+1)%4]) { inv.merger--; used.set(k,'M'+o+id); pend.set(k, { id, mask, out: o, dir: o === out ? (o+3)%4 : o }); if (done()) return true; pend.delete(k); used.delete(k); inv.merger++; }
-      if (inv.shaft > 0) for (const dz of [1,-1]) { const z2 = z+dz; if (z2<0||z2>=L.layers) continue; const k2=K(nx,ny,z2); if (block.has(k2)||used.has(k2)||tgt.has(k2)||valveAt.has(k2)||tubeAt.has(k2)||trAt.has(k2)) continue;
+      if (inv.shaft > 0) for (const dz of [1,-1]) { const z2 = z+dz; if (z2<0||z2>=L.layers) continue; const k2=K(nx,ny,z2); if (near(k2, id)||block.has(k2)||used.has(k2)||tgt.has(k2)||valveAt.has(k2)||tubeAt.has(k2)||trAt.has(k2)) continue;
         for (let no = 0; no < 4; no++) { inv.shaft--; used.set(k,'H'+((out+2)%4)+id); used.set(k2,'H'+no+id); if (walk(nx,ny,z2,no,id,done,mask)) return true; used.delete(k); used.delete(k2); inv.shaft++; } }
       return false;
     }
