@@ -35,11 +35,11 @@ if (tierSeen.size !== allLevels.length) throw new Error('levels/tiers.json nennt
 // --- Story-Kapitel (levels/story-NN-*.json, seit V2.26.0 Prototyp): Ebenen-Missionen mit Texten -> root.HydraStory
 const storyFiles = fs.readdirSync(path.join(root, 'levels')).filter(f => /^story-\d+.*\.json$/.test(f)).sort();
 const story = storyFiles.map(f => JSON.parse(read('levels/' + f)));
-const logIds = new Set(), storyIds = new Set(); // V2.56.0: Missions-IDs über alle Kapitel eindeutig
+const logIds = new Set(), storyIds = new Set(), bonusLogs = []; // V2.56.0: Missions-IDs über alle Kapitel eindeutig
 story.forEach((c, i) => {
   if ((c.act || 1) < (i ? (story[i - 1].act || 1) : 1)) throw new Error(`Story ${storyFiles[i]}: act darf nicht kleiner werden.`);
   if (c.chapter !== i + 1 || !c.title || !Array.isArray(c.missions) || !c.missions.length) throw new Error(`Story ${storyFiles[i]}: chapter (lückenlos ab 1), title und missions sind Pflicht.`);
-  const ids = storyIds;
+  const ids = storyIds; if (c.bonusLog) bonusLogs.push(c.bonusLog); // V2.80.0: Bonus-Eintrag, wenn alle Einträge aus needs gefunden sind
   for (const m of c.missions) { if (!m.id || ids.has(m.id)) throw new Error(`Story ${storyFiles[i]}: Mission ohne id oder id ${m.id} schon vergeben (auch in anderen Kapiteln).`); ids.add(m.id);
     if (!m.title || !m.before || !m.after || !Array.isArray(m.hints) || m.hints.length !== 3) throw new Error(`Story ${storyFiles[i]}, ${m.id}: title, before, after und drei Hinweise sind Pflicht.`);
     // seit V2.33.0: Logbuch-Eintrag hinter einer Wand der Mission, Entscheidung mit zwei Möglichkeiten
@@ -56,6 +56,7 @@ for (const m of faultProto.missions) {
   if (!m.id || !m.title || !m.before || !m.after || !Array.isArray(m.hints) || m.hints.length !== 3 || !Array.isArray(m.prebuilt) || !m.prebuilt.length || !m.fault || !(m.fault.minChanges >= 1))
     throw new Error(`Störfall ${m.id}: title, before, after, drei Hinweise, prebuilt und fault.minChanges sind Pflicht.`);
 }
+for (const b of bonusLogs) if (!b.id || logIds.has(b.id) || !b.title || !b.from || !b.text || !b.hint || !Array.isArray(b.needs) || !b.needs.length || b.needs.some(id => !logIds.has(id))) throw new Error(`Story: Bonus-Eintrag ${b.id} braucht eigene id, title, from, text, hint und vorhandene Einträge in needs.`);
 // --- Prototyp Rohrpost (seit V2.46.0, Akt III): levels/proto-rohrpost.json -> root.HydraTubeProto (nur über ?rohrpost)
 const tubeProto = fs.existsSync(path.join(root, 'levels', 'proto-rohrpost.json')) ? JSON.parse(read('levels/proto-rohrpost.json')) : { missions: [] };
 for (const m of tubeProto.missions) {

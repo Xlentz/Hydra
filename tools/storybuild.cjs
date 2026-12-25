@@ -74,7 +74,7 @@ function gathered(lv, routes, id) {
 }
 function build(n) {
   const T = JSON.parse(fs.readFileSync(path.join(SRC, typeof n === 'string' ? n : `kapitel-${n}.json`), 'utf8'));
-  const out = { chapter: T.chapter || n, ...(T.act ? { act: T.act } : {}), ...(T.actTitle ? { actTitle: T.actTitle, actPlan: T.actPlan } : {}), title: T.title, intro: T.intro, ...(T.recap ? { recap: T.recap } : {}), ...(T.outro ? { outro: T.outro } : {}), missions: [] };
+  const out = { chapter: T.chapter || n, ...(T.act ? { act: T.act } : {}), ...(T.actTitle ? { actTitle: T.actTitle, actPlan: T.actPlan } : {}), title: T.title, intro: T.intro, ...(T.recap ? { recap: T.recap } : {}), ...(T.outro ? { outro: T.outro } : {}), ...(T.bonusLog ? { bonusLog: T.bonusLog } : {}), missions: [] };
   for (const m of T.missions) {
     let lv, h3, usedZ = null;
     if (m.spec && m.spec.grow) { // V2.56.0: Nachwachsen (Akt IV) – Phasen, Generator tools/phasegen.cjs

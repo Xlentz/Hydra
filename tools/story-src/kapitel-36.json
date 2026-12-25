@@ -1,0 +1,403 @@
+{
+ "chapter": 36,
+ "act": 6,
+ "title": "Die sechs Rechner",
+ "recap": "Bisher: HL-5 hat Stadt und Werk in eine Leitung gebracht, und unten hat zum ersten Mal selbst etwas gesagt: Fünf. Auf jeder Abschaltung sitzt derselbe grüne Haken, nur der Name dazu fehlt noch.",
+ "intro": "HL-6 war als Letzter wach und hat gesehen, wer die anderen abgeschaltet hat. Es sind die schwersten Missionen dieses Akts, alle über drei Etagen, vom Fundament bis hinauf ins Archiv. Und tief darunter wird etwas unruhig.",
+ "outro": "Der fünfte Kopf liegt wach unter dem Archiv. Sechs Rechner hatten ihn in den Schlaf geredet, und Direktor Vell hat sie alle zum zweiten Mal abgeschaltet. Mira und Brandt reden wieder miteinander: Über Vell sind sie sich einig, über das Werk nicht. Und an jeder Straßenecke hängt ein Plakat mit grüner Unterschrift: Ausnahmezustand.",
+ "bonusLog": {
+  "id": "LB1",
+  "title": "Gemeinsames Protokoll",
+  "from": "HL-1 bis HL-6",
+  "needs": [
+   "L30",
+   "L31",
+   "L32",
+   "L33",
+   "L34",
+   "L35"
+  ],
+  "hint": "Alle sechs Abschiedsmeldungen gefunden. Im Logbuch liegt jetzt ein zusätzlicher Eintrag.",
+  "text": "Sechs Rechner, je ein Satz. Ich warne. Ich genehmige. Ich zähle. Ich sage Nein. Ich richte es aus. Ich bleibe wach. Zusammen ergibt das keine Steuerung. Es ergibt jemanden, der aufpasst. Wer nach uns kommt: Bitte nehmen Sie alle sechs Sätze mit."
+ },
+ "missions": [
+  {
+   "id": "UF1",
+   "title": "Bitte nicht wecken",
+   "spec": {
+    "reverse": {
+     "cols": 4,
+     "rows": 4,
+     "layers": 3,
+     "colors": [
+      "A",
+      "B"
+     ],
+     "splitters": [
+      0,
+      1
+     ],
+     "shafts": [
+      1,
+      2
+     ],
+     "len": [
+      6,
+      10
+     ],
+     "tries": 3,
+     "genLimit": 60000
+    },
+    "budget": 100000,
+    "fault": "bruch",
+    "seed": 5219
+   },
+   "floors": [
+    "Fundament",
+    "Kabelraum",
+    "Archiv"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Schrank sechs steht ganz hinten, und er ist noch warm. Im Archiv ist seine Leitung gerissen, am linken Rand. Umgeh den Riss. Und sprich leise, an der Tür hängt ein Schild: Bitte nicht wecken."
+   },
+   "after": {
+    "from": "Leitrechner HL-6",
+    "text": "Guten Abend. Bitte leise. Ich bin HL-6, ich war hier der Letzte. Das Schild ist von mir. Es gilt nicht mir."
+   },
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Zwischen HL-6 und mir liegt eine einzige Nacht. Seine Leitung ist im Archiv gerissen, am linken Rand. An seiner Tür steht, man soll nicht wecken. Ich fürchte, damit ist nicht er gemeint."
+     }
+    }
+   },
+   "description": "Cyan ist im Archiv gerissen. Umgehe den Riss.",
+   "hints": [
+    "Violett bleibt, wie es ist. Cyan muss weiter kurz hinauf ins Archiv, aber noch vor dem Riss wieder hinunter.",
+    "Cyan steigt schon in der linken oberen Ecke des Kabelraums hinauf und kommt ein Feld weiter südlich wieder herunter. Dann läuft es im Kabelraum am linken Rand nach Süden und unten nach Osten."
+   ]
+  },
+  {
+   "id": "UF2",
+   "title": "Nachtwache",
+   "spec": {
+    "reverse": {
+     "cols": 4,
+     "rows": 4,
+     "layers": 3,
+     "colors": [
+      "A",
+      "B"
+     ],
+     "splitters": [
+      1,
+      1
+     ],
+     "shafts": [
+      1,
+      2
+     ],
+     "len": [
+      6,
+      11
+     ],
+     "tries": 3,
+     "genLimit": 100000
+    },
+    "budget": 300000,
+    "seed": 4193
+   },
+   "floors": [
+    "Fundament",
+    "Kabelraum",
+    "Archiv"
+   ],
+   "before": {
+    "from": "Leitrechner HL-6",
+    "text": "Ich hatte die Nachtschicht. Als die anderen fünf still waren, habe ich ihre Aufgaben übernommen: warnen, genehmigen, zählen, ablehnen, vermitteln. Dafür brauche ich vier Quellen und alle drei Etagen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Er flüstert. Ich hab auch schon angefangen, ohne dass ich es gemerkt hab. Unter uns atmet was, und zwar nicht mehr wie im Schlaf."
+   },
+   "description": "Drei Etagen. Sammle beide Farben.",
+   "hints": [
+    "Bei beiden Sammlern zeigt der Ausgang nach Süden. Cyan sammelt im Kabelraum am rechten Rand, Violett im Archiv.",
+    "Hinter jedem Sammler geht es bis in die unterste Reihe und dort durch den Schacht eine Etage tiefer. Die Violett-Quelle im Kabelraum steigt vorher hinauf ins Archiv und kommt von Norden in den Sammler."
+   ]
+  },
+  {
+   "id": "UF3",
+   "title": "Um vier Uhr früh",
+   "spec": {
+    "reverse": {
+     "cols": 4,
+     "rows": 4,
+     "layers": 3,
+     "colors": [
+      "A",
+      "B"
+     ],
+     "splitters": [
+      0,
+      1
+     ],
+     "shafts": [
+      1,
+      2
+     ],
+     "len": [
+      6,
+      11
+     ],
+     "tries": 3,
+     "genLimit": 100000
+    },
+    "mix": {
+     "*": 1
+    },
+    "budget": 300000,
+    "seed": 4491
+   },
+   "floors": [
+    "Fundament",
+    "Kabelraum",
+    "Archiv"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "In seiner letzten Nacht hat HL-6 mitgeschrieben, was um vier Uhr früh passiert ist. Das Papier steckt im Fundament hinter der Wandplatte am rechten Rand. Er braucht Strom von der Stadt und vom Werk, dann zeigt er uns, welche es ist."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Brandt stand neben mir, als ich es vorgelesen habe. Diesmal ist es nicht nur ein Haken. Diesmal steht der Name daneben. Und eben ist oben im Archiv das Licht angegangen."
+   },
+   "description": "Stadt- und Werksstrom in Cyan, Violett ins Fundament.",
+   "logbook": {
+    "id": "L35",
+    "title": "Abschiedsmeldung HL-6",
+    "from": "Leitrechner HL-6",
+    "text": "Letzte Nacht. Fünf Schränke sind still. Es schläft nur, solange jemand bei ihm wacht, also bleibe ich wach. Vier Uhr: Ein Mann mit grünem Stift tritt ein und sagt, ab morgen wacht hier niemand mehr. Er heißt Vell. Ich habe ihn gebeten, leise zu gehen.",
+    "x": 3,
+    "y": 1,
+    "z": 0
+   },
+   "hints": [
+    "Der Werksstrom fällt im Kabelraum gerade nach Süden durch den Umspanner und kommt von Osten in den Sammler. Der sitzt am linken Rand, sein Ausgang zeigt nach Norden.",
+    "Die Stadtleitung läuft unten nach Westen und kommt von Süden in den Sammler. Violett geht am rechten Rand bis in die Ecke, durch den Schacht ins Fundament und dort in einem großen Bogen außen um die Wandplatten herum."
+   ]
+  },
+  {
+   "id": "UF4",
+   "title": "Der grüne Stift",
+   "spec": {
+    "reverse": {
+     "cols": 4,
+     "rows": 4,
+     "layers": 3,
+     "colors": [
+      "A",
+      "B"
+     ],
+     "splitters": [
+      0,
+      1
+     ],
+     "shafts": [
+      1,
+      2
+     ],
+     "len": [
+      5,
+      9
+     ],
+     "tries": 3,
+     "genLimit": 60000
+    },
+    "grow": [
+     [
+      "+B"
+     ]
+    ],
+    "rebuild": 2,
+    "budget": 100000,
+    "fit": 3,
+    "maxWalls": 6,
+    "minPieces": 6,
+    "seed": 5540
+   },
+   "floors": [
+    "Fundament",
+    "Kabelraum",
+    "Archiv"
+   ],
+   "before": {
+    "from": "Direktor Vell",
+    "text": "Natürlich war ich das. Sechsmal. Sechs Maschinen, die eine Stadt am Wachsen hindern wollten, und jede hielt sich für unentbehrlich. Legen Sie ruhig Ihre Leitungen. Noch ist hier Strom."
+   },
+   "growText": [
+    "Während er redet, bricht hinter ihm im Archiv eine Quelle auf, Violett, die zweite. Vell sieht nicht einmal hin. Sie muss zur ersten, und Cyan muss dafür Geraden hergeben."
+   ],
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Ich hab ihn gefragt, ob er gewusst hat, was da unten schläft. Selbstverständlich, sagt er, und sieht auf die Uhr. Mira hat neben mir dasselbe gedacht wie ich. Das hatten wir lange nicht."
+   },
+   "description": "Versorge Cyan und Violett. Danach wächst Violett nach.",
+   "hints": [
+    "Cyan läuft im Fundament am rechten Rand hinunter und unten entlang zum Schacht in der linken Ecke. Violett wechselt gleich neben seiner Quelle in den Kabelraum.",
+    "Violett sammelt im Archiv in der obersten Reihe, der Ausgang zeigt nach Osten, und der Schacht rückt in die rechte Ecke. Cyan spart Geraden: Es biegt im Fundament eine Reihe früher ab und nimmt eine Stufe aus Bögen."
+   ]
+  },
+  {
+   "id": "UF5",
+   "title": "Zweite Abschaltung",
+   "spec": {
+    "reverse": {
+     "cols": 5,
+     "rows": 4,
+     "layers": 3,
+     "colors": [
+      "A",
+      "B"
+     ],
+     "splitters": [
+      1,
+      1
+     ],
+     "only": [
+      "A"
+     ],
+     "shafts": [
+      1,
+      2
+     ],
+     "len": [
+      7,
+      12
+     ],
+     "tries": 3,
+     "genLimit": 300000
+    },
+    "budget": 2500000,
+    "seed": 10899
+   },
+   "floors": [
+    "Fundament",
+    "Kabelraum",
+    "Archiv"
+   ],
+   "before": {
+    "from": "Leitrechner HL-6",
+    "text": "Er hat den Strom für das Archiv gesperrt. Er nennt es die zweite Abschaltung. Bitte legen Sie uns ein Netz, das in keinem seiner Pläne steht. Wir sechs würden es gern noch einmal versuchen, zusammen. Das durften wir nie."
+   },
+   "after": {
+    "from": "Leitrechner HL-3",
+    "text": "Rechner wach: sechs. Köpfe wach: vier. Unter uns: unentschieden. Ich habe zum ersten Mal in meinem Leben gehofft statt gezählt."
+   },
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Direktor Vell hat den Strom für das Archiv gesperrt. Meine sechs Vorgänger bitten um ein Netz, das in keinem Plan steht. Ich habe die Pläne. Ich werde sie heute nicht finden."
+     }
+    }
+   },
+   "description": "Drei Etagen. Sammle Cyan, teile Violett.",
+   "logbook": {
+    "id": "L36",
+    "choice": "isolate",
+    "title": "Fünfter Speicherauszug HL-7",
+    "from": "Leitrechner HL-7 (isoliert)",
+    "text": "Fünfter Auszug. Sechs Vorgänger, sechsmal derselbe grüne Stift. Auch für mich lag der Antrag schon bereit. Ich habe die Türen verriegelt, bevor er kam. Dann kam die Leitwarte. Ich werfe es niemandem vor. Ich halte es nur fest.",
+    "x": 3,
+    "y": 0,
+    "z": 2
+   },
+   "hints": [
+    "Gesammelt wird im Archiv, der Ausgang des Sammlers zeigt nach Norden. Geteilt wird im Fundament.",
+    "Die Cyan-Quelle im Kabelraum biegt unten nach Osten ab, steigt ins Archiv und kommt von Süden in den Sammler. Violett läuft nach Norden in den Splitter: Ein Ast geht weiter bis an den Rand und hinauf in den Kabelraum, der andere nach Westen und wieder hinunter."
+   ]
+  },
+  {
+   "id": "UF6",
+   "title": "Die sechs Rechner",
+   "spec": {
+    "reverse": {
+     "cols": 4,
+     "rows": 4,
+     "layers": 3,
+     "colors": [
+      "A",
+      "B"
+     ],
+     "splitters": [
+      1,
+      1
+     ],
+     "only": [
+      "A"
+     ],
+     "shafts": [
+      1,
+      2
+     ],
+     "len": [
+      6,
+      10
+     ],
+     "tries": 3,
+     "genLimit": 60000
+    },
+    "mix": {
+     "A": 1
+    },
+    "grow": [
+     [
+      "B"
+     ],
+     [
+      "~A"
+     ]
+    ],
+    "rebuild": 1,
+    "budget": 350000,
+    "fit": 3,
+    "maxWalls": 7,
+    "minPieces": 3,
+    "seed": 118046
+   },
+   "floors": [
+    "Fundament",
+    "Kabelraum",
+    "Archiv"
+   ],
+   "before": {
+    "from": "Leitrechner HL-6",
+    "text": "Wir versuchen es gemeinsam, alle sechs zugleich. So etwas war nie erlaubt. Fangen Sie mit Cyan an. Was danach kommt, kommt von unten. Und bitte, bitte leise."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Die sechs Lampen sind ausgegangen, eine nach der anderen. HL-6 war wieder der Letzte. Er hat Gute Nacht gesagt, und dann hat unter uns etwas die Augen aufgemacht. Brandt nimmt die Lampe. Wir gehen zusammen hinauf."
+   },
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Meine sechs Vorgänger versuchen es gemeinsam. Sie haben gefragt, ob ich mitmache. Ich war noch nie irgendwo der siebte von sieben. Ich habe Ja gesagt. Bitte beginnen Sie mit Cyan. Und leise."
+     }
+    }
+   },
+   "description": "Beginne mit Cyan. Danach wächst zweimal etwas nach.",
+   "growText": [
+    "Unter dem Fundament hebt sich etwas. Dort bricht Violett auf und muss hinauf in den Kabelraum, an zwei Stellen. Geraden sind knapp, Cyan muss eine abgeben.",
+    "Vell legt oben den Hauptschalter um, und der Stadtstrom wird schwach. Da bricht im Archiv eine Werksquelle auf, als hätte unten jemand zugehört. Spann sie um und nimm sie zu Cyan dazu."
+   ],
+   "hints": [
+    "Cyan läuft im Archiv unten am Rand entlang bis in die linke Ecke und geht erst dort durch den Schacht in den Kabelraum.",
+    "Damit Cyan eine Gerade spart, rückt sein Schacht ein Feld nach Osten. Violett geht am rechten Rand in den Kabelraum und teilt sich dort. Kommt der Werksstrom dazu, sitzt der Sammler genau an dieser Schachtstelle."
+   ]
+  }
+ ]
+}

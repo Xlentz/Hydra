@@ -1,7 +1,7 @@
 # Akt VI „Die sechs Rechner“ – Kapitelplan (24.12.2026)
 
 Status: **freigegeben am 24.12.2026** (alle vier Entscheidungen wie vorgeschlagen, dazu „Nachtschicht“ in Kapitel 28 → „Spätschicht“). Umgesetzt ist der
-Prototyp (V2.74.0) und die Kapitel 31 (V2.75.0), 32 (V2.76.0), 33 (V2.77.0), 34 (V2.78.0) und 35 (V2.79.0). Grundlage: `docs/STORY-GESAMTBILD.md` (Akt VI, Kopf 5, Wendung W4, Easter Egg 10),
+Prototyp (V2.74.0) und die Kapitel 31 (V2.75.0), 32 (V2.76.0), 33 (V2.77.0), 34 (V2.78.0), 35 (V2.79.0) und 36 (V2.80.0) – Akt VI abgeschlossen. Grundlage: `docs/STORY-GESAMTBILD.md` (Akt VI, Kopf 5, Wendung W4, Easter Egg 10),
 Abschlusstext von Akt V, offene Fäden aus `docs/STORY-AKT5-PLAN.md`.
 
 ## Rahmen
@@ -69,9 +69,9 @@ dieselbe Farbe sammelt **und** teilt; die brauchen eigene Suche.
 
 - **Schwierigkeit:** Kapitel 31 beginnt bei Einfach bis Mittel, weil ein neues Bauteil dazukommt. Ab Kapitel 33 Mittel bis Schwer, Finale Experte.
   In Akt V waren die Kapitel 25–28 am Anfang leichter als „durchgehend Schwer“; ich plane das diesmal gleich so ein.
-- **Logbuch:** 6 Einträge (L30–L35), einer davon nur bei „HL-7 isoliert“.
+- **Logbuch:** 7 Einträge (Entscheidung 25.12.2026, vorher 6): L30–L35 sind die sechs Abschiedsmeldungen, L36 gibt es nur bei „HL-7 isoliert“.
 - **Easter Egg 10:** Jeder der sechs Rechner bekommt eine Abschiedsmeldung im Logbuch-Stil. Wer alle sechs gelesen hat, bekommt einen
-  zusätzlichen Eintrag. Vorschlag: Dieser Bonus zählt nicht für das geheime Ende.
+  zusätzlichen Eintrag. Dieser Bonus zählt nicht für das geheime Ende (freigegeben 25.12.2026).
 - **Entscheidung 1 wirkt weiter:** Neu gestartet spricht HL-7 mit seinen Vorgängern; isoliert bleibt er stumm und schreibt nur Auszüge.
 - **XP-Vorschlag:** Kapitel 31–32 je 1.200, 33–34 je 1.300, 35 je 1.400, 36 je 2.200, Werkstatt 100; zusammen 67.400. Die Story allein kommt damit
   von 151.500 auf 218.900 XP.
@@ -200,3 +200,25 @@ in 50 Sekunden auf vier Kernen. Noch ohne Sammler: `faultgen`, `phasegen`, `graf
 - **Übergang zu Kapitel 36:** „Fragen Sie den sechsten Rechner. Er war als Letzter wach.“
 - **Technik:** `mergegen` mit `mix`, `posts` und `decoys`, `phasegen` mit `"~A"`. Suche je 22–80 s: je Art 1 bis mehrere Hundert Bretter; zwei Sammler mit
   Rohrpost über zwei Etagen lieferten keines. Der Spielstand bleibt unverändert.
+
+## Stand V2.80.0 (Kapitel 36, Finale)
+Alle Missionen über drei Etagen (Fundament, Kabelraum, Archiv).
+
+| ID | Titel | Inhalt | Ziel | Suchaufwand |
+|---|---|---|---|---|
+| UF1 | Bitte nicht wecken | Störfall: Cyan im Archiv gerissen | 7 | 82.623 |
+| UF2 | Nachtwache | beide Farben sammeln, ohne einen einzigen Bogen | – | 140.913 |
+| UF3 | Um vier Uhr früh | Stadt- und Werksstrom, Logbuch L35 | – | 209.505 |
+| UF4 | Der grüne Stift | Vell tritt auf; eine zweite Violett-Quelle wächst nach | 11 | 157.867 |
+| UF5 | Zweite Abschaltung | sammeln und teilen, 5 × 4 × 3, Logbuch L36 (nur isoliert) | – | 653.965 |
+| UF6 | Die sechs Rechner | drei Phasen: Violett mit zwei Senken, dann eine Werksquelle zu Cyan | 11 und 5 | 122.538 |
+
+- **HL-6** flüstert: Er hatte die Nachtwache und hat die Aufgaben der anderen fünf übernommen.
+- **W4 aufgelöst:** Der grüne Haken gehört Vell (L35, UF3), in UF4 gibt er es selbst zu. In UF5 sperrt er dem Archiv den Strom.
+- **Kopf 5** erwacht nach UF6, als alle sechs Lampen ausgehen. Mira und Brandt sind sich über Vell einig, über das Werk nicht.
+- **Offen gelassen:** der unsterbliche Kopf (W5), der Nachfolger von HL-7. Übergang zu Akt VII: Plakate „Ausnahmezustand“.
+- **Bonus-Eintrag (Easter Egg 10):** „Gemeinsames Protokoll“, Kapitel-Feld `bonusLog`. Er wird nur aus den Funden berechnet, bringt keinen Funkspruch und
+  zählt nicht mit.
+- **Schwierigkeit, Abweichung vom Plan:** Experte erreicht UF5, nicht die Schlussmission. Drei Phasen über drei Etagen mit Sammler sind selten: In rund
+  30 Minuten Rechenzeit auf bis zu vier Kernen fanden sich neun solche Bretter, höchstens mit Suchaufwand 169.000. Genommen ist ein Brett, bei dem beide späteren
+  Phasen echten Umbau verlangen.

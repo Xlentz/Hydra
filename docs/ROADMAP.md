@@ -1,4 +1,4 @@
-# Roadmap und offene Punkte (Stand V2.79.0)
+# Roadmap und offene Punkte (Stand V2.80.0)
 
 - **Gesamt-Audit:** Plan `docs/AUDIT-PLAN.md` (freigegeben am 23.12.2026), Ergebnisse und Abschlussbericht `docs/AUDIT-V2.62.md`. Etappe 1
   V2.63.0, Etappe 2 V2.64.0 (veröffentlicht am 23.12.2026), Etappe 3 V2.65.0, Etappe 4 V2.66.0. Die sechs Fragen aus Etappe 3 sind wie
@@ -11,7 +11,8 @@
   Kapitel 29 „Zwei Meinungen“ seit V2.72.0, Kapitel 30 „Die Talsperre“ (Finale) seit V2.73.0 – Akt V abgeschlossen. Danach
   Akt VI „Die sechs Rechner“ (Mechanik „Sammler“): Kapitelplan `docs/STORY-AKT6-PLAN.md` freigegeben (24.12.2026).
   Prototyp „Sammler“ mit 5 Übungen seit V2.74.0 (`?sammler`), auf dem iPhone abgenommen am 25.12.2026 (Regeln klar,
-  macht Spaß; Aussehen zu nah am Splitter, geändert in V2.75.0 und abgenommen). Kapitel 31 „Wer zählt da?“ seit V2.75.0, Kapitel 32 „Der erste Rechner“ seit V2.76.0, Kapitel 33 „Anforderung von unten“ (Störfälle mit Sammler) seit V2.77.0, Kapitel 34 „Baustopp“ (Nachwachsen mit Sammler) seit V2.78.0, Kapitel 35 „Gemeinsame Leitung“ (Stadt- und Werksstrom, Rohrpost) seit V2.79.0. Danach Kapitel 36 „Die sechs Rechner“ (Finale von Akt VI).
+  macht Spaß; Aussehen zu nah am Splitter, geändert in V2.75.0 und abgenommen). Kapitel 31 „Wer zählt da?“ seit V2.75.0, Kapitel 32 „Der erste Rechner“ seit V2.76.0, Kapitel 33 „Anforderung von unten“ (Störfälle mit Sammler) seit V2.77.0, Kapitel 34 „Baustopp“ (Nachwachsen mit Sammler) seit V2.78.0, Kapitel 35 „Gemeinsame Leitung“ (Stadt- und Werksstrom, Rohrpost) seit V2.79.0. Kapitel 36 „Die sechs Rechner“ (Finale) seit V2.80.0 – Akt VI abgeschlossen. Danach
+  Akt VII „Ausnahmezustand“ (Mechanik „Sperrfelder“): Kapitelplan zur Freigabe vorlegen.
 
 ## Empfohlene Reihenfolge
 1. ~~**Abnahme Level 21–150**~~ Stand 14.12.2026: Projektinhaber hat 140 Missionen gelöst (Einfach 46/46, Mittel 40/40, Schwer 51/65, Experte 3/49), keine besonderen Auffälligkeiten. Rückmeldungen zu einzelnen Leveln weiterhin willkommen.

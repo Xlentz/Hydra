@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.79.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.80.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -491,6 +491,18 @@ with sync_playwright() as p:
     r35,_=k35(['UE1','UE2','UE3']);check('Kapitel 35: zwei Werksquellen als W×2 → A',r35==[['W×2→A','B→B'],True],r35)
     r35,_=k35(['UE1','UE2','UE3','UE4','R30','UE5']);check('Kapitel 35: Phase 1 ohne Werksstrom in der Zielanzeige',r35==[['A→A','B→B'],True],r35)
     r35,tx=k35(['UE1','UE2','UE3','UE4','R30','UE5'],'{"UE6":{"p":1,"start":[],"r":[0]}}');check('Kapitel 35: „Nachgewachsen“ nennt Umspanner und Sammler','über Umspanner und Sammler in deine Leitung' in tx and 'W→B' in r35[0] and r35[1],[r35,tx])
+    # V2.80.0: Kapitel 36 – Bonus-Eintrag für alle sechs Abschiedsmeldungen, Abschluss von Akt VI
+    def k36(logs,upto=99,choice='restart'):
+        pg.evaluate("([logs,n,c])=>{const done={},logbook={};HydraStory.filter(x=>x.chapter<=36).forEach(x=>x.missions.forEach((m,i)=>{if(x.chapter<36||i<n)done[m.id]=1}));for(const l of logs)logbook[l]=1;localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{},story:{done,logbook,choices:{hl7:c}}}))}",[logs,upto,choice])
+        pg.goto(URL+'?story');pg.wait_for_selector('.story-log')
+    five=['L30','L31','L32','L33','L34']
+    k36(five,2);check('Bonus-Eintrag: fehlt, solange eine Abschiedsmeldung fehlt',pg.query_selector('[data-log="LB1"]') is None)
+    pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200)
+    pg.click('#layerTabs [data-layer="0"]');pg.wait_for_timeout(100);pg.click('[data-cell="7"]');pg.wait_for_selector('#modalBackdrop.show')
+    ex=pg.inner_text('#modalExtra');check('Bonus-Eintrag: Hinweis beim sechsten Fund','Alle sechs Abschiedsmeldungen' in ex and '+1 Funkspruch' in ex,ex);pg.click('#modalBackdrop [data-modal-close]')
+    pg.click('#exitGame');pg.wait_for_selector('.story-log');kick=pg.inner_text('.story-log .gs-kicker');pg.click('[data-log="LB1"]');pg.wait_for_selector('#modalBackdrop.show')
+    check('Bonus-Eintrag: lesbar, zählt nicht mit','6/' in kick and 'Gemeinsames Protokoll' in pg.inner_text('#modalTitle') and pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('hydra-logic-v2-save')).story.logbook).length")==6,kick);pg.click('#modalBackdrop [data-modal-close]')
+    k36(five);e36=pg.inner_text('.story-end');check('Akt VI: nach dem Finale Abschlusstext','ENDE VON AKT VI' in e36.upper() and 'Ausnahmezustand' in e36 and 'Akt VII folgt' in e36,e36)
     # V2.36.0: Story im Spielstand – Startbildschirm-Karte, Übernahme des Prototyp-Fortschritts, XP
     pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:700,levels:{1:{completed:true,stars:3,bestPieces:3}},settings:{}}));localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:{S1:3,S2:2,XX:3},hint:{layers:1}}))")
     pg.goto(URL);pg.wait_for_selector('.hs-story')
