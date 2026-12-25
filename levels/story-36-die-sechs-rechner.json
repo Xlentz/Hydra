@@ -696,7 +696,7 @@
    },
    "hints": [
     "Gesammelt wird im Archiv, der Ausgang des Sammlers zeigt nach Norden. Geteilt wird im Fundament.",
-    "Die Cyan-Quelle im Kabelraum biegt unten nach Osten ab, steigt ins Archiv und kommt von Süden in den Sammler. Violett läuft nach Norden in den Splitter: Ein Ast geht weiter bis an den Rand und hinauf in den Kabelraum, der andere nach Westen und wieder hinunter.",
+    "Die Cyan-Quelle im Kabelraum biegt unten nach Osten ab, steigt ins Archiv und kommt von Süden in den Sammler. Violett läuft nach Norden in den Splitter: Ein Ast geht weiter bis an den Rand und hinauf in den Kabelraum, der andere nach Westen und dann nach Süden.",
     "Cyan: Eine Leitung ein Feld nach Süden, ein Feld nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Norden in den Sammler. Die andere drei Felder nach Westen, durch den Sammler, ein Feld nach Norden, zwei Felder nach Osten in die Senke."
    ],
    "cols": 5,
