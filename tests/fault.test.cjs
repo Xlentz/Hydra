@@ -3,7 +3,7 @@ const assert = require('assert'), fs = require('fs'), path = require('path');
 global.window = global; require('../src/engine.js'); const E = window.HydraEngine;
 const { solve, toPlacements } = require('../tools/layersolve.cjs');
 const { sig, minChanges } = require('../tools/faultgen.cjs');
-const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
+const TYPES = ['straight', 'elbow', 'splitter', 'merger', 'cross', 'shaft'];
 const proto = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'levels', 'proto-stoerfall.json'), 'utf8'));
 assert.ok(proto.missions.length >= 3, 'mindestens drei Störfälle');
 // V2.40.0: Störfälle der Story (Akt II) werden genauso geprüft

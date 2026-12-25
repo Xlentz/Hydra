@@ -63,6 +63,11 @@ function describe(L, route) {
 // V2.69.0: bei mehreren Werksquellen das Ziel nennen („Werksstrom zu Cyan“)
 const rawName = (L, x) => 'Werksstrom' + (L.sources.filter(s => s.raw).length < 2 ? '' : ' zu ' + [...new Set(x.path.filter(q => q.kind === 'trafo').map(q => COLW[q.id]))].sort().join(' und '));
 
+// V2.75.0: alle Leitungen einer gesammelten Farbe beschreiben, die Leitung bis zur Senke zuletzt
+function gathered(lv, routes, id) {
+  const ends = x => x.path.some(q => q.kind === 'target'), W = ['Eine Leitung', 'Die andere', 'Die dritte'];
+  return routes.filter(x => x.id === id).sort((a, b) => ends(a) - ends(b)).map((x, i) => W[i] + ' ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
+}
 function build(n) {
   const T = JSON.parse(fs.readFileSync(path.join(SRC, typeof n === 'string' ? n : `kapitel-${n}.json`), 'utf8'));
   const out = { chapter: T.chapter || n, ...(T.act ? { act: T.act } : {}), ...(T.actTitle ? { actTitle: T.actTitle, actPlan: T.actPlan } : {}), title: T.title, intro: T.intro, ...(T.recap ? { recap: T.recap } : {}), ...(T.outro ? { outro: T.outro } : {}), missions: [] };
@@ -88,7 +93,9 @@ function build(n) {
       const hit = res.routes.filter(x => x.path.some(q => changed.has(q.index))), isRaw = x => lv.sources[res.routes.indexOf(x)].raw;
       const show = hit.length && hit.every(isRaw) ? hit : [hit[0] || res.routes[0]]; // V2.70.0: ändern sich zwei Werksleitungen, beschreibt der Hinweis beide
       usedZ = res.routes;
-      h3 = show.map(x => (isRaw(x) ? rawName(lv, x) : COLW[x.id]) + ' nach der Reparatur: ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
+      const many = hit.length && lv.sources.filter(s => s.id === hit[0].id && !s.raw).length > 1; // V2.77.0: Farbe mit mehreren Quellen – alle Leitungen bis zum Sammler beschreiben
+      h3 = many ? COLW[hit[0].id] + ' nach der Reparatur: ' + gathered(lv, res.routes, hit[0].id)
+        : show.map(x => (isRaw(x) ? rawName(lv, x) : COLW[x.id]) + ' nach der Reparatur: ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
     } else if (m.spec && (m.spec.trafo || m.spec.posts)) { // V2.72.0: Neubau mit Umspanner und/oder Rohrpost auf einem Leitungsbrett (Kapitel 29), tools/graft.cjs
       const r = graft(m.spec); if (!r) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein Level`);
       lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor)), isRaw = x => lv.sources[res.routes.indexOf(x)].raw;
@@ -106,9 +113,8 @@ function build(n) {
       const r = mergeGen(m.spec, m.spec.seed); if (!r) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein Sammler-Level`);
       lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));
       if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt die Solver-Lösung ab`);
-      usedZ = res.routes; const id = ['A', 'B', 'C'].find(c => lv.sources.filter(s => s.id === c && !s.raw).length > 1), show = res.routes.filter(x => x.id === id);
-      const ends = x => x.path.some(q => q.kind === 'target'), W = ['Eine Leitung', 'Die andere', 'Die dritte'];
-      h3 = COLW[id] + ': ' + show.sort((a, b) => ends(a) - ends(b)).map((x, i) => W[i] + ' ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
+      usedZ = res.routes; const id = ['A', 'B', 'C'].find(c => lv.sources.filter(s => s.id === c && !s.raw).length > 1);
+      h3 = COLW[id] + ': ' + gathered(lv, res.routes, id);
     } else if (m.spec && m.spec.raw) { // V2.68.0: Umspanner (Akt V), Generator tools/trafogen.cjs; Hinweis drei beschreibt die Werksleitungen
       const r = trafoGen(m.spec, m.spec.seed); if (!r) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein Umspanner-Level`);
       lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));

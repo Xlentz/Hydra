@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.76.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.77.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -439,6 +439,14 @@ with sync_playwright() as p:
         r=pg.evaluate("[[...document.querySelectorAll('.gs-chip')].map(e=>e.textContent.replace(/\\s/g,'')),document.querySelectorAll('[data-piece]').length,document.documentElement.scrollHeight<=innerHeight]");pg.click('#exitGame');pg.wait_for_selector('.story-chapter');return r
     r=k32(0);check('Kapitel 32: Ziel A×2 → A×2, kein Scrollen',r[0]==['A×2→A×2'] and r[2],r)
     r=k32(9);check('Kapitel 32: Finale mit Splitter, Sammler und Schacht, kein Scrollen',r[0]==['A→A×2','B×2→B'] and r[1]>=5 and r[2],r)
+    # V2.77.0: Kapitel 33 – Störfall mit Sammler: Eingriffszähler, altes Netz mit Sammler liegt, Riss sichtbar, kein Scrollen
+    pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));HydraStory[31].missions.forEach(m=>s.story.done[m.id]=1);localStorage.setItem('hydra-logic-v2-save',JSON.stringify(s))}")
+    pg.goto(URL+'?story');pg.wait_for_selector('.story-next');pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show')
+    check('Kapitel 33: Störfall-Ziel im Funkspruch','HÖCHSTENS 3 EINGRIFFE' in pg.inner_text('#modalExtra').upper(),pg.inner_text('#modalExtra'))
+    pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200)
+    r=pg.evaluate("[document.querySelector('#faultChip').textContent.replace(/\\s/g,''),[...document.querySelectorAll('[data-cell]')].filter(e=>/Sammler/.test(e.getAttribute('aria-label'))).length,document.documentElement.scrollHeight<=innerHeight]")
+    check('Kapitel 33: 0/3 Eingriffe, alter Sammler liegt, kein Scrollen',r==['0/3',1,True],r)
+    pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
     pg.evaluate("v=>v===null?localStorage.removeItem('hydra-logic-v2-save'):localStorage.setItem('hydra-logic-v2-save',v)",vor)
     # V2.55.0: Prototyp Nachwachsen (?phasen) – Übersicht, Erklärung, Phase 1 ohne Eingriffszähler, kein Spielstand
     pg.goto(URL+'?phasen');pg.wait_for_selector('[data-phase]')

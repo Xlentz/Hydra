@@ -84,4 +84,13 @@ check(right / parts > 0.9, `Auto: ${right} von ${parts} Teilen sofort richtig od
   const spec = { reverse: { cols: 5, rows: 4, layers: 2, colors: ['A', 'B'], splitters: [1, 1], only: ['A'], shafts: [1, 1], len: [5, 9], tries: 3, genLimit: 60000 } }, g = gen(spec, 598), n = (o, id) => o.filter(q => q.id === id).length;
   check(g && [n(g.level.sources, 'A'), n(g.level.targets, 'A'), n(g.level.sources, 'B'), n(g.level.targets, 'B'), g.level.inventory.merger, g.level.inventory.splitter].join() === '2,1,1,2,1,1', 'only: Cyan sammelt, Violett teilt');
   check(solve(g.level, 3).count === 1 && E.simulateLayers(g.level, toPlacements(g.level, g.solution, E.portsFor)).ok, 'only: genau eine Lösung, vom Spiel bestätigt'); }
+{ // V2.77.0: Störfälle mit Sammler – altes Netz ohne Durchfluss, Ziel = kleinste Zahl geänderter Felder, genau eine Lösung (Kapitel 33)
+  if (!window.HydraStory) require('../src/levels.js');
+  const { makeFault } = require('../tools/faultgen.cjs'), story = window.HydraStory.find(c => c.chapter === 33).missions.filter(m => m.fault);
+  check(['bruch', 'abnehmer', 'verlegt', 'doppelt'].every(t => story.some(m => m.fault.type === t && m.inventory.merger)), 'Kapitel 33: vier Arten Störfall mit Sammler');
+  const f = makeFault({ cols: 5, rows: 5, layers: 1, net: [['A', 2, 1]], mergers: 1, walls: 0.08, fault: 'bruch', seed: 4522 });
+  check(f && f.level.prebuilt.some(p => p.type === 'merger') && f.level.walls.some(w => w.crack), 'Störfall-Generator: altes Netz mit Sammler und Riss');
+  check(f && solve(f.level, 3).count === 1 && E.simulateLayers(f.level, toPlacements(f.level, f.solution, E.portsFor)).ok
+    && !E.simulateLayers(f.level, new Map(f.level.prebuilt.map(p => [(p.z * f.level.rows + p.y) * f.level.cols + p.x, p]))).ok, 'Störfall-Generator: altes Netz gestört, Reparatur eindeutig');
+  check(story.filter(m => m.sources.filter(q => q.id === m.sources[0].id).length > 1).some(m => m.hints[2].includes('Eine Leitung') && m.hints[2].includes('Die andere')), 'Kapitel 33: dritter Hinweis beschreibt beide Leitungen'); }
 console.log(fails ? `FEHLER: ${fails}` : 'Alle Sammler-Tests bestanden.'); process.exit(fails ? 1 : 0);

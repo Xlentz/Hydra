@@ -1,7 +1,7 @@
 # Akt VI „Die sechs Rechner“ – Kapitelplan (24.12.2026)
 
 Status: **freigegeben am 24.12.2026** (alle vier Entscheidungen wie vorgeschlagen, dazu „Nachtschicht“ in Kapitel 28 → „Spätschicht“). Umgesetzt ist der
-Prototyp (V2.74.0) und die Kapitel 31 (V2.75.0) und 32 (V2.76.0). Grundlage: `docs/STORY-GESAMTBILD.md` (Akt VI, Kopf 5, Wendung W4, Easter Egg 10),
+Prototyp (V2.74.0) und die Kapitel 31 (V2.75.0), 32 (V2.76.0) und 33 (V2.77.0). Grundlage: `docs/STORY-GESAMTBILD.md` (Akt VI, Kopf 5, Wendung W4, Easter Egg 10),
 Abschlusstext von Akt V, offene Fäden aus `docs/STORY-AKT5-PLAN.md`.
 
 ## Rahmen
@@ -139,3 +139,23 @@ in 50 Sekunden auf vier Kernen. Noch ohne Sammler: `faultgen`, `phasegen`, `graf
 - **Vorbereitung Kopf 5:** Der Boden unter dem Archiv wird warm.
 - **Technik:** `mergegen` mit `reverse.only`: Eine Farbe sammelt, die andere teilt, auch über mehrere Etagen (4 × 50 s Suche: 296 und 171 Bretter mit zwei
   Etagen). Dieselbe Farbe über zwei Etagen sammeln **und** teilen fand die Zufallssuche in 50 Sekunden nicht.
+
+## Stand V2.77.0 (Kapitel 33)
+| ID | Titel | Inhalt | Ziel | Suchaufwand |
+|---|---|---|---|---|
+| UC1 | Formular eins | Riss hinter dem Sammler | 3 | 14.502 |
+| UC2 | Genehmigt | neuer Abnehmer, Sammler und Splitter | 4 | 43.646 |
+| UC3 | Ablage | Neubau: Violett sammelt, Cyan teilt | – | 27.421 |
+| UC4 | Umzugsantrag | verlegte Quelle, Fund Relais | 5 | 10.444 |
+| R28 | Relais | Werkstatt: drei Leitungen, zwei Sammler | – | 988 |
+| UC5 | Kein Feld dafür | neuer Abnehmer, zwei Etagen | 3 | 170.454 |
+| UC6 | Doppelt beantragt | Riss und neuer Abnehmer | 6 | 48.205 |
+| UC7 | Kleine Mengen | verlegte Quelle, zwei Etagen | 6 | 88.527 |
+| UC8 | Letzter Antrag | Riss, zwei Etagen, Logbuch L32 | 7 | 27.989 |
+| UC9 | Anforderung von unten | Neubau: vier Quellen, zwei Sammler, zwei Etagen | – | 286.215 |
+
+- **HL-2** genehmigt alles, was auf einem richtigen Formular steht. Er hat das Werk mit kleinen Mengen gefüttert, damit es weiterschläft (Dämpfung Nr. 2 nach
+  HL-3; dass **alle** sechs dämpften, bleibt für Kapitel 36). Im Finale lehnt er zum ersten Mal ab. Logbuch L32 ist seine Abschiedsmeldung.
+- **Spur für W4:** Der Antrag auf seine Abschaltung trägt denselben grünen Haken wie die Quittungen aus Kapitel 32. Mira und Brandt sehen es beide und schweigen.
+- **Übergang zu Kapitel 34:** „Wie man dabei bleibt, weiß der vierte Rechner“ (HL-4, der Trotzige).
+- **Technik:** `faultgen` nimmt Sammler-Bretter als Grundbrett. Suche je 45–50 s: eine Etage 12 bis 1.355 Bretter je Art, zwei Etagen 1 bis 20.

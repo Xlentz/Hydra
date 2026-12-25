@@ -23,10 +23,11 @@ const { generate } = require('./layergen.cjs');
 const { gen: tubeGen } = require('./tubegen.cjs'); // V2.51.0: Störfälle mit Rohrpost (spec.tubes > 0, Kapitel 15)
 const { gen: trafoGen } = require('./trafogen.cjs'); // V2.70.0: Störfälle mit Umspanner (spec.raw, Kapitel 27)
 const { graft } = require('./graft.cjs'); // V2.72.0: Störfälle mit Umspanner und Rohrpost auf einem Brett (spec.trafo/spec.posts, Kapitel 29)
+const { gen: mergeGen } = require('./mergegen.cjs'); // V2.77.0: Störfälle mit Sammler (spec.mergers/spec.reverse, Kapitel 33)
 const { solve, toPlacements } = require('./layersolve.cjs');
 global.window = global.window || global; require('../src/engine.js'); const E = window.HydraEngine;
 
-const TYPES = ['straight', 'elbow', 'splitter', 'cross', 'shaft'];
+const TYPES = ['straight', 'elbow', 'splitter', 'merger', 'cross', 'shaft'];
 // Feldinhalt vergleichbar machen: Gerade 0/2 und 1/3 gleich, Kreuzung ohne Drehung, Schacht mit Gegenstück
 function sig(p) { if (!p) return ''; if (p.type === 'straight') return 'S' + (p.rotation % 2); if (p.type === 'cross') return 'X';
   if (p.type === 'shaft') return 'H' + p.rotation + '>' + p.link; return (p.type === 'splitter' ? 'P' : p.type[0].toUpperCase()) + p.rotation; }
@@ -46,13 +47,14 @@ function minChanges(start, s2, T) {
 function diff(a, b) { let n = 0; for (const k of new Set([...a.keys(), ...b.keys()])) if (sig(a.get(k)) !== sig(b.get(k))) n++; return n; }
 
 function makeFault(spec) {
-  const r = spec.trafo || spec.posts ? graft(spec) : spec.raw || spec.tubes ? (g => g && { ...g, count: 1 })((spec.raw ? trafoGen : tubeGen)(spec, spec.seed)) : generate(spec); if (!r || r.count !== 1) return null;
-  const L2 = { ...r.level, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0, ...r.level.inventory } };
+  const mg = !!(spec.mergers || spec.reverse); // V2.77.0: Sammler-Brett; budget begrenzt auch die Suche nach dem alten Netz
+  const r = mg ? (g => g && { ...g, count: 1 })(mergeGen(spec, spec.seed)) : spec.trafo || spec.posts ? graft(spec) : spec.raw || spec.tubes ? (g => g && { ...g, count: 1 })((spec.raw ? trafoGen : tubeGen)(spec, spec.seed)) : generate(spec); if (!r || r.count !== 1) return null;
+  const L2 = { ...r.level, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, merger: 0, cross: 0, ...r.level.inventory } };
   const N = L2.cols * L2.rows, idx = o => (o.z * L2.rows + o.y) * L2.cols + o.x;
   const S2 = toPlacements(L2, r.solution, E.portsFor);
   if (!E.simulateLayers(L2, S2).ok) return null;
-  const extra = spec.fault === 'verlegt' ? { straight: 2, elbow: 2, shaft: 0, splitter: 0, cross: 0 } // V2.44.0: Umzug um höchstens zwei Felder braucht keinen Schacht mehr
-    : { straight: 3, elbow: 3, shaft: 1, splitter: 0, cross: 0 };
+  const extra = spec.fault === 'verlegt' ? { straight: 2, elbow: 2, shaft: 0, splitter: 0, merger: 0, cross: 0 } // V2.44.0: Umzug um höchstens zwei Felder braucht keinen Schacht mehr
+    : { straight: 3, elbow: 3, shaft: 1, splitter: 0, merger: 0, cross: 0 };
   const Tbig = Object.fromEntries(TYPES.map(t => [t, L2.inventory[t] + extra[t]]));
   const variants = [];
   if (spec.fault === 'bruch') {
@@ -93,7 +95,7 @@ function makeFault(spec) {
   }
   let best = null;
   for (const v of variants) {
-    const s1 = solve(v.L1, 400, spec.trafo || spec.posts ? spec.budget || Infinity : Infinity);
+    const s1 = solve(v.L1, 400, mg ? spec.budget || 300000 : spec.trafo || spec.posts ? spec.budget || Infinity : Infinity);
     for (const sol of s1.sols) {
       const N1 = toPlacements(v.L1, sol, E.portsFor);
       if (v.w) { const k = idx(v.w); const p = N1.get(k); if (!p || p.type === 'shaft') continue; }

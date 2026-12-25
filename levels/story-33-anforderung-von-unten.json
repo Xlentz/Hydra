@@ -1,0 +1,1565 @@
+{
+ "chapter": 33,
+ "act": 6,
+ "title": "Anforderung von unten",
+ "intro": "HL-2 hat jahrelang alles genehmigt, was man ihm vorlegte. Kaum läuft er wieder, hängt er neue Abnehmer ans Netz, und im alten Archiv reißen die Leitungen. Repariere mit wenigen Eingriffen, auch rund um die Sammler.",
+ "recap": "Bisher: HL-1 hat neun Bänder lang gewarnt, und jemand hat jede Warnung mit einem grünen Haken quittiert. Unter dem Archiv wird der Boden warm. HL-1 verweist auf den zweiten Rechner.",
+ "missions": [
+  {
+   "id": "UC1",
+   "title": "Formular eins",
+   "floors": [
+    "Archiv"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Schrank zwei. Ich hab ihn nur angefasst, da ist in der Wand die Leitung gerissen, genau hinter dem Sammler. Flick sie, dann geht auch seine Lampe an."
+   },
+   "after": {
+    "from": "Leitrechner HL-2",
+    "text": "Antrag auf Einschaltung erhalten. Antrag geprüft. Genehmigt. Guten Tag. Haben Sie weitere Anträge?"
+   },
+   "description": "Ein Riss hinter dem Sammler. Flick ihn mit wenigen Eingriffen.",
+   "hints": [
+    "Der Sammler kann stehen bleiben, beide Leitungen davor sind heil. Der Riss sitzt erst zwischen Sammler und Senke.",
+    "Lauf hinter dem Sammler geradeaus nach Süden bis zur unteren Kante und erst dort nach Osten. Der Bogen in der Ecke unter der Senke passt weiter.",
+    "Cyan nach der Reparatur: Eine Leitung zwei Felder nach Westen, ein Feld nach Süden in den Sammler. Die andere ein Feld nach Westen, ein Feld nach Norden, ein Feld nach Osten, ein Feld nach Norden, ein Feld nach Osten, durch den Sammler, zwei Felder nach Süden, zwei Felder nach Osten, ein Feld nach Norden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "out": 3
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "out": 3
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "entry": 2
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "crack": true
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 8,
+    "merger": 1
+   },
+   "prebuilt": [
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "merger",
+     "rotation": 1
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    }
+   ],
+   "fault": {
+    "type": "bruch",
+    "minChanges": 3
+   }
+  },
+  {
+   "id": "UC2",
+   "title": "Genehmigt",
+   "floors": [
+    "Archiv"
+   ],
+   "before": {
+    "from": "Leitrechner HL-2",
+    "text": "Neuer Abnehmer beantragt. Zweck: Beleuchtung. Antragsteller: Werkmeister. Genehmigt. Bitte sofort anschließen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Ich hab nur laut gedacht, dass hier Licht fehlt. Da hat er es schon genehmigt. Bei dem muss man aufpassen, was man sagt."
+   },
+   "description": "Neuer Abnehmer: Versorge ihn mit wenigen Eingriffen.",
+   "hints": [
+    "Der neue Abnehmer liegt dicht am alten Netz. Der Sammler und die Leitung an der oberen Kante bleiben, wie sie sind.",
+    "Bieg kurz hinter dem Sammler früher nach Norden ab und setz den Splitter direkt unter die neue Senke. Ein Ast geht geradeaus hinein, der andere nach Westen und dort in die alte Leitung am linken Rand.",
+    "Cyan nach der Reparatur: Eine Leitung ein Feld nach Westen, ein Feld nach Süden in den Sammler. Die andere ein Feld nach Norden, zwei Felder nach Westen, durch den Sammler, ein Feld nach Westen, ein Feld nach Norden in den Splitter. Ein Ast: ein Feld nach Norden in die Senke; der andere: ein Feld nach Westen, zwei Felder nach Norden, drei Felder nach Osten, ein Feld nach Süden, ein Feld nach Osten, ein Feld nach Norden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "out": 3
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "out": 0
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "entry": 2,
+     "isNew": true
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 4,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 8,
+    "splitter": 1,
+    "merger": 1
+   },
+   "prebuilt": [
+    {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "merger",
+     "rotation": 2
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    }
+   ],
+   "fault": {
+    "type": "abnehmer",
+    "minChanges": 4
+   }
+  },
+  {
+   "id": "UC3",
+   "title": "Ablage",
+   "floors": [
+    "Archiv"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "HL-2 hat jeden Antrag abgelegt, sauber nach Datum. Für das Lesegerät brauche ich Cyan an zwei Stellen. Violett kommt aus zwei Leitungen und bewegt die Regale."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Tausende Anträge, alle genehmigt. Unter Herkunft steht meistens ein Amt. Bei einigen steht dort nur ein Wort: unten."
+   },
+   "description": "Violett sammelt, Cyan versorgt zwei Abnehmer.",
+   "hints": [
+    "Violett bleibt links und an der unteren Kante und wird dort gesammelt. Cyan teilt sich in der rechten Hälfte.",
+    "Eine Violett-Leitung fällt gerade nach Süden, die andere kommt an der unteren Kante von Osten. Cyan geht nach Osten und dann hinauf in den Splitter. Ein Ast läuft weiter nach Norden und von oben in die rechte Senke, der andere nach Westen zurück und an der Wand vorbei zur oberen Kante.",
+    "Violett: Eine Leitung drei Felder nach Westen in den Sammler. Die andere drei Felder nach Süden, durch den Sammler, ein Feld nach Westen, ein Feld nach Norden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Das Lesegerät braucht Cyan an zwei Stellen und gesammeltes Violett. Die Ablage von HL-2 ist vollständig. Meine auch. Ich habe nie gefragt, wer die Anträge eigentlich stellt."
+     }
+    }
+   },
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "out": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "out": 2
+    }
+   ],
+   "targets": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "A",
+     "x": 5,
+     "y": 1,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "A",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "entry": 3,
+     "color": "#19e5ff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 8,
+    "elbow": 6,
+    "splitter": 1,
+    "merger": 1,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": []
+  },
+  {
+   "id": "UC4",
+   "title": "Umzugsantrag",
+   "floors": [
+    "Archiv"
+   ],
+   "before": {
+    "from": "Leitrechner HL-2",
+    "text": "Antrag auf Verlegung einer Quelle. Antragsteller: unten. Begründung: Druck. Genehmigt. Die Quelle ist bereits umgezogen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Hängt wieder dran. Dabei ist mir das Relais entgegengefallen, die Kontakte sind verbrannt. Kein Wunder, wenn einer immer nur Ja schaltet. Ich bau es neu auf."
+   },
+   "description": "Eine Quelle ist umgezogen. Schließ sie sparsam wieder an.",
+   "hints": [
+    "Vom Sammler bis zur Senke bleibt alles, wie es ist. Nur der Weg von der umgezogenen Quelle zum Sammler muss neu.",
+    "Die Quelle sitzt jetzt am linken Rand und zeigt nach Süden. Geh durch die Ecke nach Osten, gleich wieder nach Norden auf ihren alten Platz und von dort nach Osten in die senkrechte Leitung unter dem Sammler. Der Bogen unten rechts daneben wird dafür frei.",
+    "Cyan nach der Reparatur: Eine Leitung ein Feld nach Süden, ein Feld nach Osten, ein Feld nach Norden, ein Feld nach Osten, zwei Felder nach Norden in den Sammler. Die andere ein Feld nach Osten, durch den Sammler, ein Feld nach Osten, ein Feld nach Norden, drei Felder nach Westen, zwei Felder nach Süden in die Senke."
+   ],
+   "reward": "relay",
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "out": 2,
+     "isMoved": true,
+     "from": {
+      "x": 1,
+      "y": 3,
+      "z": 0
+     }
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "out": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 7,
+    "merger": 1
+   },
+   "prebuilt": [
+    {
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "merger",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    }
+   ],
+   "fault": {
+    "type": "verlegt",
+    "minChanges": 5
+   }
+  },
+  {
+   "id": "R28",
+   "title": "Relais",
+   "floors": [
+    "Werkbank"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Relais, mit neuen Kontakten. Es zieht erst an, wenn drei Leitungen zusammenkommen. Also zwei Sammler hintereinander, dann hörst du es klacken."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Klackt. Es hat auch eine Stellung für Nein. Die ist wie neu. Da hat nie einer hingeschaltet."
+   },
+   "description": "Werkstatt: Führe drei Leitungen über zwei Sammler zusammen.",
+   "hints": [
+    "Links oben finden zwei Quellen zusammen, die dritte stößt am rechten Rand dazu.",
+    "Der erste Sammler sitzt an der oberen Kante, sein Ausgang zeigt nach Osten. Am rechten Rand kommt die dritte Leitung von Westen in den zweiten Sammler. Danach geht es unten herum und am linken Rand hinauf in die Senke.",
+    "Cyan: Eine Leitung ein Feld nach Osten in den Sammler. Die andere ein Feld nach Osten, ein Feld nach Norden in den Sammler. Die dritte ein Feld nach Osten, durch den Sammler, zwei Felder nach Osten, zwei Felder nach Süden, durch den Sammler, ein Feld nach Süden, drei Felder nach Westen, ein Feld nach Norden, ein Feld nach Osten in die Senke."
+   ],
+   "kind": "repair",
+   "part": "relay",
+   "cols": 4,
+   "rows": 4,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 5,
+    "splitter": 0,
+    "merger": 2,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": []
+  },
+  {
+   "id": "UC5",
+   "title": "Kein Feld dafür",
+   "floors": [
+    "Kabelraum",
+    "Archiv"
+   ],
+   "before": {
+    "from": "Leitrechner HL-2",
+    "text": "Neuer Abnehmer im Kabelraum. Farbe: Violett. Zweck: nicht angegeben. Herkunft: unten. Genehmigt."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Ich habe ihn gefragt, warum er bei „unten“ nie nachgehakt hat. Er sagt, auf dem Formular war kein Feld dafür."
+   },
+   "description": "Neuer Abnehmer für Violett. Versorge ihn mit wenigen Eingriffen.",
+   "hints": [
+    "Das Archiv und ganz Cyan bleiben, wie sie sind. Nur im Kabelraum musst du Violett teilen.",
+    "Bieg Violett direkt unter der Quelle nach Westen ab und setz den Splitter neben den Schacht. Ein Ast geht geradeaus in den Schacht, der andere nach Süden und an der unteren Kante nach Osten zur neuen Senke.",
+    "Violett nach der Reparatur: ein Feld nach Süden, ein Feld nach Westen in den Splitter. Ein Ast: ein Feld nach Westen, durch den Schacht eine Etage hinauf, ein Feld nach Osten in die Senke; der andere: ein Feld nach Süden, zwei Felder nach Osten in die Senke."
+   ],
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 1,
+     "z": 1,
+     "out": 0
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "out": 0
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "out": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "entry": 1
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "entry": 3,
+     "color": "#b28aff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "entry": 3,
+     "color": "#b28aff",
+     "isNew": true
+    }
+   ],
+   "walls": [
+    {
+     "x": 4,
+     "y": 0,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 2,
+    "elbow": 5,
+    "splitter": 1,
+    "merger": 1,
+    "shaft": 2
+   },
+   "prebuilt": [
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 0,
+      "y": 2,
+      "z": 1
+     }
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 1,
+     "type": "merger",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 0,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 1,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 4,
+      "y": 1,
+      "z": 0
+     }
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 0,
+      "y": 2,
+      "z": 0
+     }
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 4,
+      "y": 1,
+      "z": 1
+     }
+    }
+   ],
+   "fault": {
+    "type": "abnehmer",
+    "minChanges": 3
+   }
+  },
+  {
+   "id": "UC6",
+   "title": "Doppelt beantragt",
+   "floors": [
+    "Archiv"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Jetzt geht es los. Hinter dem Sammler reißt die Leitung, und im selben Moment will schon wieder etwas Strom. Er hat beides genehmigt. Den Riss auch."
+   },
+   "after": {
+    "from": "Leitrechner HL-2",
+    "text": "Riss behoben. Abnehmer versorgt. Hinweis: Wird eine Anforderung von unten nicht bedient, folgt ein Riss. Daher habe ich alle bedient. Immer nur mit kleinen Mengen."
+   },
+   "description": "Riss und neuer Abnehmer zugleich. Behebe beides sparsam.",
+   "hints": [
+    "Der Sammler und die linke Seite bleiben. Teile direkt unter dem Sammler, dann kommst du auch am Riss vorbei.",
+    "Unter den Sammler gehört der Splitter. Ein Ast geht geradeaus nach Süden und biegt vor dem Riss nach Westen in die alte Leitung. Der andere läuft nach Osten, hinauf zur oberen Kante und von oben in die neue Senke.",
+    "Cyan nach der Reparatur: Eine Leitung ein Feld nach Norden, zwei Felder nach Osten in den Sammler. Die andere ein Feld nach Osten, ein Feld nach Süden, durch den Sammler, ein Feld nach Süden in den Splitter. Ein Ast: ein Feld nach Süden, zwei Felder nach Westen, ein Feld nach Süden, ein Feld nach Westen, ein Feld nach Norden in die Senke; der andere: ein Feld nach Osten, zwei Felder nach Norden, ein Feld nach Osten, ein Feld nach Süden in die Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "out": 0
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "out": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 5,
+     "y": 1,
+     "z": 0,
+     "entry": 0,
+     "isNew": true
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "entry": 2
+    }
+   ],
+   "walls": [
+    {
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "crack": true
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 9,
+    "splitter": 1,
+    "merger": 1
+   },
+   "prebuilt": [
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "type": "merger",
+     "rotation": 1
+    }
+   ],
+   "fault": {
+    "type": "doppelt",
+    "minChanges": 6
+   }
+  },
+  {
+   "id": "UC7",
+   "title": "Kleine Mengen",
+   "floors": [
+    "Kabelraum",
+    "Archiv"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Verstehst du? Er hat das Werk gefüttert, in kleinen Mengen, damit es weiterschläft. Und jetzt rückt es ihm die Quelle im Archiv weg, als wollte es mehr. Schließ sie wieder an."
+   },
+   "after": {
+    "from": "Leitrechner HL-2",
+    "text": "Quelle angeschlossen. Menge: klein. Unten: ruhig. So habe ich es immer gemacht. Die Bauleitung nannte es Verschwendung."
+   },
+   "description": "Die Quelle im Archiv ist umgezogen. Schließ sie sparsam an.",
+   "hints": [
+    "Violett und der Kabelraum bleiben, wie sie sind. Im Archiv liegt die Cyan-Quelle jetzt eine Reihe tiefer, der Schacht am linken Rand steht aber noch richtig.",
+    "Der alte Weg über die Wand hinweg ist überflüssig. Bieg neben der Quelle nach Süden ab und lauf an der unteren Kante nach Westen. Dreh die Öffnung des Schachts im Archiv nach Osten. Die Teile dafür liegen im alten Weg.",
+    "Cyan nach der Reparatur: ein Feld nach Westen, ein Feld nach Süden, zwei Felder nach Westen, durch den Schacht eine Etage hinab, ein Feld nach Norden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "HL-2 hat das Werk jahrelang mit kleinen Mengen ruhig gehalten. In meinen Akten steht davon nichts. Nun ist seine Quelle im Archiv umgezogen. Bitte anschließen. Menge: klein."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "out": 3,
+     "isMoved": true,
+     "from": {
+      "x": 3,
+      "y": 1,
+      "z": 1
+     }
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "out": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "out": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 3,
+     "z": 1,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 2,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 4,
+    "merger": 1,
+    "shaft": 2
+   },
+   "prebuilt": [
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "merger",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 4,
+      "y": 2,
+      "z": 1
+     }
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 0,
+      "y": 3,
+      "z": 1
+     }
+    },
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 0,
+     "y": 1,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 4,
+      "y": 2,
+      "z": 0
+     }
+    },
+    {
+     "x": 0,
+     "y": 3,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 0,
+      "y": 3,
+      "z": 0
+     }
+    }
+   ],
+   "fault": {
+    "type": "verlegt",
+    "minChanges": 6
+   }
+  },
+  {
+   "id": "UC8",
+   "title": "Letzter Antrag",
+   "floors": [
+    "Kabelraum",
+    "Archiv"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Violett hat es zerrissen, oben im Archiv. In der Wandplatte links vom Riss steckt ein Formular, zweimal gefaltet. Flick die Leitung, und dann hol es da raus."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Er hat seine eigene Abschaltung genehmigt. Auf dem Antrag ist ein grüner Haken, derselbe wie auf den Quittungen. Brandt hat ihn auch gesehen. Wir haben beide nichts gesagt."
+   },
+   "description": "Ein Riss im Archiv trennt Violett. Flick ihn sparsam.",
+   "hints": [
+    "Cyan und der Kabelraum bleiben, wie sie sind. Im Archiv ist der kurze Weg für Violett versperrt, am rechten Rand ist aber Platz.",
+    "Lauf an der oberen Kante weiter nach Osten bis in die Ecke, am rechten Rand hinunter und von Osten in den Schacht. Dreh seine Öffnung im Archiv nach Osten. Auch der alte Bogen neben dem Schacht wird dafür gebraucht.",
+    "Violett nach der Reparatur: vier Felder nach Osten, zwei Felder nach Süden, ein Feld nach Westen, durch den Schacht eine Etage hinab, ein Feld nach Süden in die Senke."
+   ],
+   "logbook": {
+    "id": "L32",
+    "title": "Abschiedsmeldung HL-2",
+    "from": "Leitrechner HL-2",
+    "text": "Antrag auf Abschaltung des Leitrechners HL-2. Antragsteller: Bauleitung. Begründung: Strom für Abnehmer ohne Rechnungsanschrift. Antrag geprüft. Form: richtig. Rückfrage: Wer bedient künftig die Anforderungen von unten? Kein Feld dafür vorhanden. Genehmigt.",
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 3,
+     "z": 1,
+     "out": 1
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "out": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "out": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1,
+     "crack": true
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 3,
+    "merger": 1,
+    "shaft": 2
+   },
+   "prebuilt": [
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "type": "merger",
+     "rotation": 3
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 3,
+      "y": 2,
+      "z": 1
+     }
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 1,
+      "y": 3,
+      "z": 1
+     }
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 1,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 1,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 3,
+      "y": 2,
+      "z": 0
+     }
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 1,
+      "y": 3,
+      "z": 0
+     }
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    }
+   ],
+   "fault": {
+    "type": "bruch",
+    "minChanges": 7
+   }
+  },
+  {
+   "id": "UC9",
+   "title": "Anforderung von unten",
+   "floors": [
+    "Kabelraum",
+    "Archiv"
+   ],
+   "before": {
+    "from": "Leitrechner HL-2",
+    "text": "Neue Anforderung eingegangen. Absender: unten. Ich möchte sie prüfen. Dafür brauche ich vier Quellen, gesammelt auf zwei Leitungen. Geprüft habe ich noch nie etwas."
+   },
+   "after": {
+    "from": "Leitrechner HL-2",
+    "text": "Prüfung abgeschlossen. Angeforderte Menge: alles. Abgelehnt. Das ist meine erste Ablehnung. Wie man dabei bleibt, weiß der vierte Rechner."
+   },
+   "description": "Vier Quellen, zwei Sammler, zwei Etagen.",
+   "hints": [
+    "Cyan wird im Archiv gesammelt, Violett erst im Kabelraum. Jede Farbe braucht nur einen Schacht.",
+    "Für Cyan läuft eine Leitung an der oberen Kante nach Osten, die andere kommt von Süden in den Sammler. Gleich daneben geht es hinab und unten nach Westen zur Senke. Violett läuft im Archiv am linken Rand nach Süden, hinab und im Kabelraum zurück nach Norden. Dort kommt die andere Leitung von Osten dazu.",
+    "Cyan: Eine Leitung drei Felder nach Osten in den Sammler. Die andere zwei Felder nach Osten, zwei Felder nach Norden, durch den Sammler, ein Feld nach Osten, durch den Schacht eine Etage hinab, ein Feld nach Westen in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "HL-2 hat eine Anforderung von unten erhalten und möchte sie prüfen. Das hat er noch nie getan. Er braucht vier Quellen auf zwei Leitungen. Ich würde ihm die Daumen drücken, wenn ich welche hätte."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "out": 1
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 1,
+     "z": 1,
+     "out": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "out": 3
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "entry": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "entry": 2
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 8,
+    "elbow": 1,
+    "splitter": 0,
+    "merger": 2,
+    "cross": 0,
+    "shaft": 2
+   },
+   "valves": []
+  }
+ ]
+}
