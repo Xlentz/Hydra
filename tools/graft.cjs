@@ -7,6 +7,7 @@ const { solve, toPlacements } = require('./layersolve.cjs');
 global.window = global.window || global; require('../src/engine.js'); const E = window.HydraEngine;
 const TYPES = ['straight', 'elbow', 'splitter', 'merger', 'cross', 'shaft'];
 const count = map => { const c = Object.fromEntries(TYPES.map(t => [t, 0])); for (const p of map.values()) c[p.type] += p.type === 'shaft' ? 0.5 : 1; return c; };
+const bestand = map => { const { merger, ...c } = count(map); return merger ? { ...c, merger } : c; }; // V2.78.0: „0 Sammler“ nicht ins Level schreiben, sonst ändern sich veröffentlichte Kapitel
 
 // V2.71.0: Umspanner einsetzen (Kapitel 28). layergen baut die Leitungen, spec.trafo macht aus einzelnen davon Werksleitungen:
 //   {"A":["A"]}      Die Quelle von Cyan wird zur Werksquelle, ein Rohr vor dem ersten Splitter zum Umspanner für Cyan.
@@ -46,7 +47,7 @@ function graftTrafos(r, spec) {
   const free = () => { const b = new Set([...L.walls, ...L.sources, ...L.targets, ...L.valves, ...L.checkpoints, ...L.trafos].map(idx).concat([...map.keys()])), out = []; for (let k = 0; k < N * L.layers; k++) if (!b.has(k)) out.push({ x: k % L.cols, y: Math.floor(k % N / L.cols), z: Math.floor(k / N) }); return out; };
   for (let n = 0; n < (spec.decoys || 0); n++) { const o = pick(free()), t = pick(L.trafos), d = pick([0, 1, 2, 3]); if (!o) return null; L.trafos.push({ id: t.id, color: t.color, ...o, in: d, out: (d + 1 + Math.floor(R() * 3)) % 4 }); }
   if (L.trafos.some(t => [t.in, t.out].some(d => { const x = t.x + [0, 1, 0, -1][d], y = t.y + [-1, 0, 1, 0][d]; return x < 0 || y < 0 || x >= L.cols || y >= L.rows; }))) return null;
-  L.inventory = count(map); if (!E.simulateLayers(L, map).ok) return null;
+  L.inventory = bestand(map); if (!E.simulateLayers(L, map).ok) return null;
   const order = free().map(f => [R(), f]).sort((a, b) => a[0] - b[0]).map(a => a[1]);
   let q = solve(L, 2, lim); while (q.count > 1 && !q.cut && order.length) { L.walls.push(order.pop()); q = solve(L, 2, lim); }
   if (q.cut || q.count !== 1) return null;
@@ -86,7 +87,7 @@ function graftTubes(r, spec) {
     const f = free(), a = f.length && pick(f), far = a ? f.filter(o => Math.abs(o.x - a.x) + Math.abs(o.y - a.y) + Math.abs(o.z - a.z) >= 3) : [];
     if (!far.length) return null; const b = pick(far); add({ ...a, dir: pick(openDirs(a)) }, { ...b, dir: pick(openDirs(b)) });
   }
-  L.inventory = count(map); if (!E.simulateLayers(L, map).ok) return null;
+  L.inventory = bestand(map); if (!E.simulateLayers(L, map).ok) return null;
   const order = free().map(f => [R(), f]).sort((a, b) => a[0] - b[0]).map(a => a[1]);
   let q = solve(L, 2, lim); while (q.count > 1 && !q.cut && order.length) { L.walls.push(order.pop()); q = solve(L, 2, lim); }
   if (q.cut || q.count !== 1) return null;
