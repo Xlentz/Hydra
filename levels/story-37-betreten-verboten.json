@@ -1,0 +1,824 @@
+{
+ "chapter": 37,
+ "act": 7,
+ "actTitle": "Ausnahmezustand",
+ "actPlan": 6,
+ "title": "Betreten verboten",
+ "intro": "Vell sperrt Straßen und lässt Quellen kappen, eine nach der anderen. Doch was gekappt wird, ist nicht weg: Es bleibt ein Stumpf zurück, und in seiner Nähe darf kein Strom seiner Farbe fließen.",
+ "recap": "Bisher: Direktor Vell hat die sechs alten Rechner zum zweiten Mal abgeschaltet, und der fünfte Kopf ist aufgewacht. Mira und Brandt reden wieder miteinander. An jeder Straßenecke hängt ein Plakat mit grüner Unterschrift: Ausnahmezustand.",
+ "missions": [
+  {
+   "id": "VA1",
+   "title": "Rote Plakate",
+   "floors": [
+    "Straße"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "An jeder Ecke hängt sein Plakat. Vell leitet jetzt auch die Stadtwerke und lässt Quellen kappen, zur Sicherheit, wie er sagt. Hier war es heute früh. Übrig ist ein Stumpf, und der zuckt, sobald Cyan in seine Nähe kommt."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Schön im Bogen drum herum. So ein Stumpf ist nicht tot, hat die alte Lorentz gesagt. Der wartet bloß."
+   },
+   "description": "Führe Cyan zur Senke. Die schraffierten Felder sind gesperrt.",
+   "hints": [
+    "Der Stumpf sperrt den kurzen Weg am linken Rand. Cyan muss rechts an ihm vorbei.",
+    "Geh wie auf einer Treppe nach Südosten hinab, bis die untere Kante erreicht ist. Von dort führt der Weg gerade nach Westen in die Senke.",
+    "Cyan: ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Osten, zwei Felder nach Süden, drei Felder nach Westen in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 6,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "stumps": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 2,
+     "z": 0
+    }
+   ]
+  },
+  {
+   "id": "VA2",
+   "title": "Fremder Strom",
+   "floors": [
+    "Straße"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Vells Leute haben die halbe Straße mit Gittern zugestellt. Kümmer dich nicht drum, kümmer dich um den Stumpf. Der riecht nur seine eigene Farbe. Violett kann direkt an ihm vorbei, da rührt sich nichts."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Violett läuft quer durch die Sperrzone, und der Stumpf schläft weiter. Ich habe es gemeldet. Die Antwort kam mit grünem Stift: Verboten ist verboten."
+   },
+   "description": "Cyan macht einen Bogen, Violett darf durch die Sperrzone.",
+   "hints": [
+    "Rund um den Stumpf ist nur Cyan gesperrt. Violett nimmt den direkten Weg an ihm vorbei.",
+    "Violett geht am linken Rand nach Norden und dann nach Osten, bis sie unter ihrer Senke steht. Cyan weicht erst nach Osten aus und steigt dann nach Norden.",
+    "Cyan: ein Feld nach Osten, ein Feld nach Norden, ein Feld nach Osten, drei Felder nach Norden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "out": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 4,
+    "elbow": 5,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "stumps": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 2,
+     "z": 0
+    }
+   ]
+  },
+  {
+   "id": "VA3",
+   "title": "Umleitung",
+   "floors": [
+    "Straße"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "In der nächsten Straße sind es schon zwei Stümpfe, einer in Cyan, einer in Violett. Die Anwohner fragen mich, wann das Licht wiederkommt. Ich habe gesagt: wenn wir außen herum sind."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Das Licht ist da, die Leute winken. Einer hat das Plakat abgenommen und auf die Rückseite Danke geschrieben. Ich hänge es genau so wieder auf."
+   },
+   "description": "Zwei Stümpfe, zwei Farben: Jeder sperrt nur seine eigene.",
+   "hints": [
+    "Violett nimmt den weiten Weg außen herum, Cyan bleibt innen. In die Ecke unten links darf Violett nicht.",
+    "Violett läuft an der oberen Kante nach Westen, am linken Rand ein Stück hinunter und dann wie auf einer Treppe nach Südosten zur Senke. Cyan steigt weiter innen auf und biegt unter Violett nach Westen ab.",
+    "Cyan: ein Feld nach Norden, ein Feld nach Westen, zwei Felder nach Norden, zwei Felder nach Westen in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Zwei Stümpfe, einer in Cyan, einer in Violett. Direktor Vell hat mich nicht gefragt, bevor er die Quellen kappen ließ. Ich hätte Nein gesagt. Das habe ich von HL-4 gelernt."
+     }
+    }
+   },
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "out": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 5,
+     "y": 1,
+     "z": 0,
+     "out": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 7,
+    "elbow": 9,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "stumps": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 5,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 4,
+     "z": 0
+    }
+   ]
+  },
+  {
+   "id": "VA4",
+   "title": "Unter dem Pflaster",
+   "floors": [
+    "Keller",
+    "Straße"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Auf der Straße ist nichts zu sehen, kein Gitter und kein Plakat. Aber im Keller darunter sitzen zwei Stümpfe, und sie spüren Strom durch die Decke. Die Felder genau über ihnen sind auch gesperrt."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Am Kellerabgang ist ein Isolator gesprungen. Porzellan, altes Zeug, aber gutes. Den nehm ich mit. Wenn überall Stümpfe sitzen, brauchen wir so was."
+   },
+   "description": "Ein Stumpf sperrt auch das Feld genau über und unter sich.",
+   "hints": [
+    "Im Keller sitzen zwei Stümpfe. Der eine sperrt oben das Feld neben der Quelle, der andere eines am linken Rand.",
+    "Cyan läuft auf der Straße am rechten Rand nach Norden und fällt in den Keller. Dort geht es an der oberen Kante nach Westen und wieder hinauf. Auf der Straße führt der Weg nach Süden und zuletzt im Bogen von Westen in die Senke.",
+    "Cyan: drei Felder nach Norden, durch den Schacht eine Etage hinab, zwei Felder nach Westen, durch den Schacht eine Etage hinauf, zwei Felder nach Süden, ein Feld nach Westen, ein Feld nach Süden, ein Feld nach Osten in die Senke."
+   ],
+   "reward": "isolator",
+   "cols": 4,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 3,
+     "z": 1,
+     "out": 0,
+     "color": "#19e5ff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "entry": 3,
+     "color": "#19e5ff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 2,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 3,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 2
+   },
+   "stumps": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 3,
+     "z": 0
+    }
+   ]
+  },
+  {
+   "id": "R31",
+   "title": "Isolator",
+   "floors": [
+    "Werkbank"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Isolator, gekittet und neu glasiert. Ich hab ein Stück Stumpf aus der Baugrube danebengelegt, zum Prüfen. Führ Cyan vorbei. Wenn das Ding ruhig bleibt, taugt er."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Bleibt ruhig, kein Zucken. Ich mach gleich eine Kiste voll davon. Und das Stück Stumpf kommt in den Tresor, das schaut mich so an."
+   },
+   "description": "Werkstatt: Führe Cyan mit Abstand am Stumpf vorbei.",
+   "hints": [
+    "Der Stumpf in der Ecke sperrt die beiden Felder neben sich. Bleib im Abstand von einem Feld.",
+    "Geh an der unteren Kante nach Osten und dann nach Norden, bis es nicht weitergeht. Die Senke wird von oben erreicht.",
+    "Cyan: zwei Felder nach Osten, drei Felder nach Norden, ein Feld nach Osten, ein Feld nach Süden in die Senke."
+   ],
+   "kind": "repair",
+   "part": "isolator",
+   "cols": 4,
+   "rows": 4,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 3,
+    "elbow": 3,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "stumps": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 0,
+     "z": 0
+    }
+   ]
+  },
+  {
+   "id": "VA5",
+   "title": "Verordnung",
+   "floors": [
+    "Kreuzung"
+   ],
+   "before": {
+    "from": "Direktor Vell",
+    "text": "An die Leitwarte. Mit sofortiger Wirkung gilt: Quellen ohne Genehmigung werden gekappt. Orange ist bereits erledigt, zweimal. Den Rest dürfen Sie vorläufig weiter betreiben."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Erledigt, schreibt er. Dabei zucken beide Stümpfe. Drei Farben laufen, und keine davon hat er genehmigt."
+   },
+   "description": "Drei Farben. Orange hat zwei Stümpfe zu umgehen.",
+   "hints": [
+    "Cyan läuft geradeaus. Orange hat einen Stumpf an der oberen Kante und einen in der Ecke unten rechts zu umgehen.",
+    "Orange kommt am rechten Rand herunter, läuft auf halber Höhe nach Westen und biegt erst dann nach Süden ab. Violett macht oben einen kleinen Bogen und streift dabei die Sperrzone von Orange. Das ist erlaubt.",
+    "Orange: zwei Felder nach Süden, zwei Felder nach Westen, zwei Felder nach Süden, ein Feld nach Westen in die Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "out": 0,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "entry": 1,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 3,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 8,
+    "elbow": 7,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "stumps": [
+    {
+     "id": "C",
+     "color": "#ffbd59",
+     "x": 3,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "id": "C",
+     "color": "#ffbd59",
+     "x": 5,
+     "y": 4,
+     "z": 0
+    }
+   ]
+  },
+  {
+   "id": "VA6",
+   "title": "Von oben gesperrt",
+   "floors": [
+    "Keller",
+    "Straße"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Diesmal sitzen die Stümpfe oben auf der Straße. Hilft uns im Keller aber nichts, die spüren genauso nach unten. Denk dir unter jedem Stumpf ein verbotenes Feld."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Mira hat oben Wache gehalten, ich unten. Wir haben durch den Schacht geredet, die ganze Zeit. War nett. Sag ihr das nicht."
+   },
+   "description": "Die Stümpfe sitzen oben und sperren auch Felder im Keller.",
+   "hints": [
+    "Beide Farben wechseln die Etage. Violett fällt gleich neben ihrer Quelle in den Keller, Cyan steigt erst an der unteren Kante auf.",
+    "Cyan geht im Keller zuerst nach Norden, dann nach Westen und gerade hinunter zum Schacht. Auf der Straße kommt es von Süden in die Senke. Violett läuft im Keller an der oberen Kante nach Westen und dann hinunter zur Senke.",
+    "Cyan: ein Feld nach Norden, ein Feld nach Westen, zwei Felder nach Süden, durch den Schacht eine Etage hinauf, ein Feld nach Osten, ein Feld nach Norden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "out": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 1,
+     "z": 1,
+     "out": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "entry": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 4,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 2
+   },
+   "stumps": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 1,
+     "z": 1
+    }
+   ]
+  },
+  {
+   "id": "VA7",
+   "title": "Hinter dem Gitter",
+   "floors": [
+    "Keller",
+    "Straße"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Ein Kellerabgang, den Vell gleich doppelt vergittert hat. Dahinter war früher ein Messraum von Dr. Lorentz. Drei Stümpfe stehen im Weg. Sieh dich unten um, wenn du schon da bist."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Lorentz hat das alles schon gewusst. Und Vell hat es gelesen. Er kappt nicht, weil er es nicht besser weiß. Er kappt, weil er es eilig hat."
+   },
+   "description": "Drei Stümpfe auf zwei Etagen. Sieh dich im Keller um.",
+   "hints": [
+    "Beide Quellen liegen im Keller. Violett bleibt nach dem Aufstieg auf der Straße, Cyan kommt wieder herunter.",
+    "Cyan steigt gleich über der Quelle auf, läuft auf der Straße ein Stück nach Süden und nach Westen und fällt wieder hinab. Violett steigt direkt neben ihrer Quelle auf, zieht im Zickzack nach Nordwesten und am linken Rand hinauf.",
+    "Violett: ein Feld nach Westen, durch den Schacht eine Etage hinauf, ein Feld nach Westen, ein Feld nach Norden, zwei Felder nach Westen, zwei Felder nach Norden in die Senke."
+   ],
+   "logbook": {
+    "id": "L37",
+    "title": "Über Stümpfe",
+    "from": "Dr. Lorentz",
+    "text": "Eine gekappte Quelle ist nicht tot. Was bleibt, wartet. Spürt der Stumpf seinen eigenen Strom, wacht er auf, und dann sind es zwei. Haltet Abstand, auch durch Decke und Boden. Fremder Strom stört ihn nicht.",
+    "x": 3,
+    "y": 1,
+    "z": 0
+   },
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "out": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "entry": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 4,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 3
+   },
+   "stumps": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 2,
+     "z": 1
+    }
+   ]
+  },
+  {
+   "id": "VA8",
+   "title": "Betreten verboten",
+   "floors": [
+    "Keller",
+    "Straße"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Das ganze Viertel ist abgeriegelt, betreten verboten. Drei Farben brauchen heute Nacht Strom, oben und unten. Mira lenkt die Wachen ab. Ich hab nicht gefragt, wie."
+   },
+   "after": {
+    "from": "Direktor Vell",
+    "text": "Jemand hat in meinem Sperrgebiet Leitungen verlegt. Sehr ordentliche Leitungen. Ab heute Abend gilt deshalb eine Ausgangssperre. Für Menschen und für Strom."
+   },
+   "description": "Drei Farben, drei Schächte und zwei Stümpfe.",
+   "hints": [
+    "Jede Farbe benutzt genau einen Schacht. Cyan steigt auf, Violett und Orange fallen in den Keller.",
+    "Cyan steigt am rechten Rand auf und läuft an der oberen Kante nach Westen. Orange fällt gleich neben ihrer Quelle hinab und läuft im Keller nach Osten, bis sie unter ihrer Senke steht. Violett zieht auf der Straße nach Westen, fällt dort hinab und biegt am linken Rand nach Süden.",
+    "Violett: ein Feld nach Westen, ein Feld nach Norden, zwei Felder nach Westen, durch den Schacht eine Etage hinab, ein Feld nach Westen, ein Feld nach Süden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Das Viertel ist abgeriegelt. Drei Farben brauchen Strom, zwei Stümpfe hören zu. Die Kameras der Wache habe ich aus Versehen auf den Himmel gerichtet. Er ist heute sehr klar."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 3,
+     "z": 1,
+     "out": 3,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "out": 0,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 0,
+     "z": 1,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    },
+    {
+     "id": "C",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "entry": 2,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 5,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 3
+   },
+   "stumps": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "id": "C",
+     "color": "#ffbd59",
+     "x": 1,
+     "y": 0,
+     "z": 1
+    }
+   ]
+  }
+ ]
+}

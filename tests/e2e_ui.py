@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.81.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.82.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -520,7 +520,22 @@ with sync_playwright() as p:
     ex=pg.inner_text('#modalExtra');check('Bonus-Eintrag: Hinweis beim sechsten Fund','Alle sechs Abschiedsmeldungen' in ex and '+1 Funkspruch' in ex,ex);pg.click('#modalBackdrop [data-modal-close]')
     pg.click('#exitGame');pg.wait_for_selector('.story-log');kick=pg.inner_text('.story-log .gs-kicker');pg.click('[data-log="LB1"]');pg.wait_for_selector('#modalBackdrop.show')
     check('Bonus-Eintrag: lesbar, zählt nicht mit','6/' in kick and 'Gemeinsames Protokoll' in pg.inner_text('#modalTitle') and pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('hydra-logic-v2-save')).story.logbook).length")==6,kick);pg.click('#modalBackdrop [data-modal-close]')
-    k36(five);e36=pg.inner_text('.story-end');check('Akt VI: nach dem Finale Abschlusstext','ENDE VON AKT VI' in e36.upper() and 'Ausnahmezustand' in e36 and 'Akt VII folgt' in e36,e36)
+    k36(five);e36=pg.inner_text('.story-end');check('Akt VI: nach dem Finale Abschlusstext und Hinweis auf Akt VII','ENDE VON AKT VI' in e36.upper() and 'grüner Unterschrift' in e36 and 'Akt VII „Ausnahmezustand“' in e36,e36)
+    # V2.82.0: Kapitel 37 – Stumpf in der Story: Kurzerklärung nur in der ersten Mission, Sperrzone, Wirkung durch die Decke, Brett bleibt erhalten
+    def k37(n):
+        pg.evaluate("n=>{const done={};HydraStory.filter(x=>x.chapter<=37).forEach(x=>x.missions.forEach((m,i)=>{if(x.chapter<37||i<n)done[m.id]=1}));localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{},story:{done,choices:{hl7:'restart'},hint:{layers:1}}}))}",n)
+        pg.goto(URL+'?story');pg.wait_for_selector('.story-next');pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');t=pg.inner_text('#modalExtra')
+        pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200);return t
+    t37=k37(0);check('Kapitel 37: Kurzerklärung „Neu: Stumpf“ in der ersten Mission','NEU: STUMPF' in t37.upper(),t37)
+    r37=pg.evaluate("[document.querySelectorAll('.stump-svg').length,/Sperrzone|gesperrt/.test(document.querySelector('[data-cell=\"5\"]').getAttribute('aria-label')),document.documentElement.scrollHeight<=innerHeight]")
+    check('Kapitel 37: Stumpf und Sperrzone auf dem Brett, kein Scrollen',r37==[1,True,True],[r37,pg.get_attribute('[data-cell="5"]','aria-label')])
+    pg.click('[data-piece="elbow"]');pg.click('[data-cell="1"]');pg.click('#exitGame');pg.wait_for_selector('.story-chapter');pg.goto(URL+'?story');pg.wait_for_selector('.story-next');pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200)
+    check('Kapitel 37: gelegter Bogen bleibt nach dem Verlassen erhalten','Bogen' in pg.get_attribute('[data-cell="1"]','aria-label'),pg.get_attribute('[data-cell="1"]','aria-label'));pg.click('#exitGame')
+    t37=k37(1);check('Kapitel 37: zweite Mission ohne Kurzerklärung','STUMPF' not in t37.upper(),t37);pg.click('#exitGame')
+    k37(3);pg.click('#layerTabs [data-layer="1"]');pg.wait_for_timeout(150)
+    r37=pg.evaluate("[document.querySelectorAll('.stump-svg').length,/Sperrzone|gesperrt/.test(document.querySelector('[data-cell=\"30\"]').getAttribute('aria-label')),document.documentElement.scrollHeight<=innerHeight]")
+    check('Kapitel 37: Stumpf im Keller sperrt das Feld auf der Straße',r37==[0,True,True],[r37,pg.get_attribute('[data-cell="30"]','aria-label')]);pg.click('#exitGame')
+    k37(4);w37=pg.inner_text('.gs-top') if pg.query_selector('.gs-top') else pg.inner_text('body');check('Kapitel 37: Werkstatt Isolator öffnet','ISOLATOR' in pg.inner_text('body').upper(),w37[:200]);pg.click('#exitGame')
     # V2.36.0: Story im Spielstand – Startbildschirm-Karte, Übernahme des Prototyp-Fortschritts, XP
     pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:700,levels:{1:{completed:true,stars:3,bestPieces:3}},settings:{}}));localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:{S1:3,S2:2,XX:3},hint:{layers:1}}))")
     pg.goto(URL);pg.wait_for_selector('.hs-story')

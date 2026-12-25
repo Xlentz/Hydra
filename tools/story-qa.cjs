@@ -33,7 +33,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'levels')).filter(f => /^story-\d
     if (m.kind === 'workshop' || m.fixed) { console.log(`  ${m.id.padEnd(3)} Werkstatt: ${m.title}`); continue; }
     const L = { ...m, inventory: INV(m.inventory) }; const s = solve(L, 3); const pm = toPlacements(L, s.sols[0], E.portsFor); const sim = E.simulateLayers(L, pm);
     const ok = s.count === 1 && sim.ok; if (!ok) problems++;
-    const mech = [['splitter', 'Splitter'], ['merger', 'Sammler'], ['cross', 'Kreuzung']].filter(([k]) => m.inventory[k]).map(x => x[1]).concat((m.valves || []).length ? ['Ventil'] : [], (m.checkpoints || []).length ? ['Messpunkt'] : [], (m.tubes || []).length ? ['Rohrpost'] : [], (m.trafos || []).length ? ['Umspanner'] : []);
+    const mech = [['splitter', 'Splitter'], ['merger', 'Sammler'], ['cross', 'Kreuzung']].filter(([k]) => m.inventory[k]).map(x => x[1]).concat((m.valves || []).length ? ['Ventil'] : [], (m.checkpoints || []).length ? ['Messpunkt'] : [], (m.tubes || []).length ? ['Rohrpost'] : [], (m.trafos || []).length ? ['Umspanner'] : [], (m.stumps || []).length ? ['Stumpf'] : []);
     console.log(`  ${m.id.padEnd(3)} ${fmt(s.nodes).padStart(8)}  ${classify(s.nodes).padEnd(13)} ${L.layers} Et. ${L.cols}x${L.rows}  ${mech.join('+') || '–'}${ok ? '' : `  !! Lösungen ${s.count}, Fluss ${sim.ok}`}`);
     if (!FACTS) continue;
     console.log(`      Beschreibung: ${m.description}\n      H1: ${m.hints[0]}\n      H2: ${m.hints[1]}${m.hints[2] ? `\n      H3: ${m.hints[2]}` : ''}\n      Vorher: ${(m.before || {}).text || ''}`);

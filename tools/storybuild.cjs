@@ -14,6 +14,7 @@ const { makePhases } = require('./phasegen.cjs'); // V2.56.0: Nachwachsen (Akt I
 const { gen: tubeGen } = require('./tubegen.cjs'); // V2.47.0: Missionen mit Rohrpost (spec.tubes > 0)
 const { gen: trafoGen } = require('./trafogen.cjs'); // V2.68.0: Missionen mit Umspanner (Akt V, spec.raw)
 const { gen: mergeGen } = require('./mergegen.cjs'); // V2.75.0: Missionen mit Sammler (Akt VI, spec.mergers oder spec.reverse)
+const { gen: stumpGen } = require('./stumpgen.cjs'); // V2.82.0
 const SRC = path.join(__dirname, 'story-src'), LV = path.join(__dirname, '..', 'levels');
 const NUM = ['', 'ein Feld', 'zwei Felder', 'drei Felder', 'vier Felder', 'fünf Felder', 'sechs Felder', 'sieben Felder', 'acht Felder'];
 const COLW = { A: 'Cyan', B: 'Violett', C: 'Orange' };
@@ -126,6 +127,12 @@ function build(n) {
       if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt die Solver-Lösung ab`);
       usedZ = res.routes;
       h3 = res.routes.filter((x, i) => lv.sources[i].raw).map(x => rawName(lv, x) + ': ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
+    } else if (m.spec && m.spec.stumps) { // V2.82.0: Stümpfe (Akt VII), Generator tools/stumpgen.cjs; Hinweis drei beschreibt die Farbe mit den meisten Stümpfen
+      const r = stumpGen(m.spec, m.spec.seed); if (!r) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein Stumpf-Level`);
+      lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));
+      if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt die Solver-Lösung ab`);
+      usedZ = res.routes; const cnt = id => lv.stumps.filter(o => o.id === id).length, id = ['A', 'B', 'C'].reduce((a, b) => cnt(b) > cnt(a) ? b : a);
+      h3 = COLW[id] + ': ' + describe(lv, res.routes.find(x => x.id === id)).replace(/\.$/, '') + '.';
     } else if (m.spec) {
       const r = generate(m.spec); if (!r || r.count !== 1) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein eindeutiges Level`);
       lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));
@@ -140,7 +147,7 @@ function build(n) {
     if (m.floors && m.floors.length !== lv.layers) throw new Error(`Kapitel ${n} ${m.id}: floors braucht einen Namen je Etage`); // V2.43.0: Etagen-Namen (z. B. Keller 1)
     if (hints.some(h => /\d/.test(h))) throw new Error(`Kapitel ${n} ${m.id}: Ziffer in einem Hinweis: ${hints.find(h => /\d/.test(h))}`);
     out.missions.push({ ...rest, hints, cols: lv.cols, rows: lv.rows, layers: lv.layers, sources: lv.sources, targets: lv.targets, walls: lv.walls, inventory: lv.inventory,
-      ...(lv.fixed ? { fixed: lv.fixed } : {}), ...(lv.prebuilt ? { prebuilt: lv.prebuilt, fault: lv.fault } : {}), ...(lv.valves ? { valves: lv.valves } : {}), ...(lv.checkpoints && lv.checkpoints.length ? { checkpoints: lv.checkpoints } : {}), ...(lv.tubes && lv.tubes.length ? { tubes: lv.tubes } : {}), ...(lv.trafos && lv.trafos.length ? { trafos: lv.trafos } : {}), ...(lv.phases ? { phases: lv.phases } : {}) });
+      ...(lv.fixed ? { fixed: lv.fixed } : {}), ...(lv.prebuilt ? { prebuilt: lv.prebuilt, fault: lv.fault } : {}), ...(lv.valves ? { valves: lv.valves } : {}), ...(lv.checkpoints && lv.checkpoints.length ? { checkpoints: lv.checkpoints } : {}), ...(lv.tubes && lv.tubes.length ? { tubes: lv.tubes } : {}), ...(lv.trafos && lv.trafos.length ? { trafos: lv.trafos } : {}), ...(lv.stumps && lv.stumps.length ? { stumps: lv.stumps } : {}), ...(lv.phases ? { phases: lv.phases } : {}) });
   }
   return out;
 }

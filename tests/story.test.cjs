@@ -25,6 +25,8 @@ for (const f of files) {
       repairs++; assert.ok(m.part && c.missions.slice(0, mi).some(x => x.reward === m.part), `${tag}: Teil wurde vorher gefunden`);
     } else if (m.kind === 'repair' && (m.inventory || {}).merger) { // V2.75.0: Werkstatt Sammelschiene – der Sammler ist das geprüfte Teil
       repairs++; assert.ok(m.part && c.missions.slice(0, mi).some(x => x.reward === m.part), `${tag}: Teil wurde vorher gefunden`);
+    } else if (m.kind === 'repair' && (m.stumps || []).length) { // V2.82.0: Werkstatt Isolator – geprüft wird der Abstand zum Stumpf
+      repairs++; assert.ok(m.part && c.missions.slice(0, mi).some(x => x.reward === m.part), `${tag}: Teil wurde vorher gefunden`);
     } else if (m.kind === 'repair') {
       repairs++;
       if (m.part === 'valve') { m.fixed = m.fixed || []; assert.ok((m.valves || []).length >= 1, `${tag}: Reparatur mit Ventil`); }
@@ -83,7 +85,7 @@ console.log(`PASS V2.36.0: Story – ${files.length} Kapitel, ${missions} Missio
 { // V2.54.0: kein Brett doppelt (Kapitel 16 M6 hatte dasselbe Brett wie Kapitel 12 Z3, Spec und Seed waren gleich)
   const seen = new Map();
   for (const f of files) for (const m of JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'levels', f), 'utf8')).missions) {
-    const k = JSON.stringify([m.cols, m.rows, m.layers, m.sources, m.targets, m.walls, m.tubes || null, m.trafos || null]);
+    const k = JSON.stringify([m.cols, m.rows, m.layers, m.sources, m.targets, m.walls, m.tubes || null, m.trafos || null, m.stumps || null]);
     assert.ok(!seen.has(k), `${f} ${m.id}: gleiches Brett wie ${seen.get(k)}`); seen.set(k, `${f} ${m.id}`); }
   console.log(`PASS V2.54.0: alle ${seen.size} Story-Bretter verschieden.`); }
 { // V2.69.0: Fundtext der Werkstatt-Teile – jedes gefundene Teil ist in STORY_PARTS bekannt, Kapitel und Geschlecht (f/n) stimmen

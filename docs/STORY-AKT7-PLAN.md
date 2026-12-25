@@ -102,7 +102,16 @@ Bretter. **Wirksam** heißt: Mit einer gewöhnlichen Wand an derselben Stelle h�
 - **Bretter mit Splitter sind selten:** eins bis sechs in 32 Sekunden je Brettart, weil sie oft schon ohne Stumpf eindeutig sind. Für Kapitel 38 mehr Suchzeit einplanen.
 - **Rohrpost:** einzelne Bretter gefunden. Umspanner, Sammler, Kreuzung, Störfälle und Phasen mit Stümpfen sind weiter nicht erprobt.
 
+## Stand V2.82.0 (Kapitel 37 „Betreten verboten“)
+- 8 Missionen (VA1–VA8, je 1.500 XP) und Werkstatt „Isolator“ (R31, 100 XP), eine und zwei Etagen, bis zu drei Farben und drei Stümpfe.
+- Einordnung nach Suchaufwand: vier Einfach, fünf Mittel; der höchste Wert ist 32.000 im letzten Brett.
+- Logbuch L37 „Über Stümpfe“ (Lorentz): Ein Stumpf wartet; spürt er seinen eigenen Strom, wacht er auf, und dann sind es zwei. Damit passen Stumpf und
+  Lorentz' ältere Warnung „Wer eine Quelle kappt, öffnet zwei neue“ (Kapitel 17) zusammen; genutzt wird das ab Kapitel 40.
+- Aufhänger für Kapitel 38: Vell verhängt eine Ausgangssperre „für Menschen und für Strom“.
+- Bretter mit einer Etage gibt es im Überfluss. Mit zwei Etagen fanden sich je Brettart drei bis vierzehn in 28 Sekunden (zwei und drei Farben).
+
 ## Vorgehen
 1. Freigabe dieses Plans.
-2. V2.81.0: Prototyp mit 5 Übungen (`index.html?stumpf`), ohne Spielstand – gebaut am 25.12.2026, Spieltest auf dem iPhone steht aus.
+2. V2.81.0: Prototyp mit 5 Übungen (`index.html?stumpf`), ohne Spielstand – gebaut und veröffentlicht am 25.12.2026, auf dem iPhone
+   abgenommen (Regel klar, Sperrzonen gut zu erkennen, macht Spaß).
 3. Kapitel 37–42 einzeln, je mit Freigabe vor der Veröffentlichung.
