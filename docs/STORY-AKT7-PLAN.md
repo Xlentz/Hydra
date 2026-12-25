@@ -1,0 +1,100 @@
+# Akt VII „Ausnahmezustand“ – Kapitelplan (25.12.2026)
+
+Status: **Entwurf, nicht freigegeben.** Umgesetzt ist nichts. Grundlage: `docs/STORY-GESAMTBILD.md` (Akt VII, Kopf 6, Mechanik „Sperrfelder“),
+Abschlusstext von Akt VI, offene Fäden aus `docs/STORY-AKT6-PLAN.md`.
+
+## Rahmen
+- **Ort:** oben und unten zugleich. Etagen z. B. „Hochhaus“, „Straße“, „Keller“ (höchstens neun Zeichen), höchstens drei Etagen.
+- **Aufhänger:** Vells Plakate. Er übernimmt die Leitung der Stadtwerke, sperrt Straßen und lässt Quellen kappen, eine nach der anderen.
+- **Folge:** Eine gekappte Quelle ist nicht weg. Sie hinterlässt einen **Stumpf**, und der wächst nach, sobald er Strom seiner Farbe spürt. Das ist die
+  neue Mechanik und zugleich die Warnung, die niemand hören will.
+- **Mira und Brandt** arbeiten wieder zusammen, gegen Vell. Über das Werk bleiben sie uneins; Entscheidung 2 bleibt am Ende von Akt VIII.
+- **Die Leitwarte kappt nie selbst** (Vorschlag). Vell kappt, der Spieler hält das Netz am Laufen und hält Abstand zu den Stümpfen. So bleibt das Kappen
+  Vells Fehler, und das Ausbrennen in Akt VIII ist der erste eigene Eingriff.
+- **Ende:** Vell lässt alle Köpfe im selben Augenblick kappen. Das löst den größten Ausbruch aus, Kopf 6 erwacht. Brandt weiß als Einziger einen
+  Ausweg: Feuer (Übergang zu Akt VIII).
+- **Nicht vorwegnehmen:** Wie Ausbrennen funktioniert (Akt VIII), die Leitwarte auf dem unsterblichen Kopf (W5), der Nachfolger von HL-7.
+- **Freischaltung:** nach dem Finale von Akt VI.
+
+Schon festgelegt und zu beachten: Kappen macht aus einer Quelle zwei (W2, Kapitel 18). Vell kennt Lorentz’ Warnung (Kapitel 18 und 23). Die sechs Rechner sind
+wieder aus (Kapitel 36). HL-7 spricht nur, wenn er neu gestartet wurde; isoliert schreibt er Auszüge.
+
+## Neue Mechanik: Stumpf und Sperrzone
+| Regel | Vorschlag | Begründung |
+|---|---|---|
+| Stumpf | festes Feld mit einer Farbe (Cyan, Violett, Orange oder Werksstrom), nicht bebaubar | bleibt übrig, wo eine Quelle gekappt wurde |
+| Sperrzone | die vier Nachbarfelder, dazu die Felder direkt darüber und darunter | „oben und unten zugleich“ wird Teil des Rätsels |
+| Verboten | Strom **derselben Farbe** darf nicht durch die Sperrzone | ein Satz: „Abstand halten zur eigenen Farbe“ |
+| Erlaubt | andere Farben dürfen direkt am Stumpf vorbei | sonst wäre das Feld nur eine Reihe Wände |
+| Werksstrom | Vor dem Umspanner zählt Werksstrom, dahinter die Netzfarbe | gleiche Regel wie bei Messpunkt und Ventil |
+| Rohrpost | Unterwegs in der Röhre ist der Strom sicher, nur die Stationen zählen | die Rohrpost bekommt einen neuen Zweck |
+| Fehlschlag | Der Test nennt und markiert die Stelle: „Cyan fließt neben einem Cyan-Stumpf.“ | Ursache sofort sichtbar |
+
+Die Sperrzone wird in der Farbe des Stumpfs schraffiert, auch auf der Etage darüber und darunter. Die Einsätze sind nicht betroffen.
+
+## Machbarkeit (Wegwerf-Versuch vom 25.12.2026, nicht Teil des Projekts)
+Kopie von Löser und Generator mit Stümpfen, je 30 Sekunden Suche auf einem Kern, höchstens 60.000 Suchschritte je Suche, nur eindeutig lösbare
+Bretter. **Wirksam** heißt: Mit einer gewöhnlichen Wand an derselben Stelle hätte das Brett mehrere Lösungen, die Sperrzone wird also wirklich gebraucht.
+
+| Brett | wirksame Bretter | Suchaufwand Mitte / Höchstwert | mit zwei oder mehr nötigen Stümpfen |
+|---|---|---|---|
+| 1 Etage 6 × 5, zwei Farben | 1.836 | 195 / 4.075 | 416 |
+| 1 Etage 6 × 6, drei Farben | 364 | 721 / 10.414 | 84 |
+| 2 Etagen 5 × 4 | 620 | 2.306 / 59.518 | 307 |
+| 2 Etagen 5 × 4, Sperrzone nur auf derselben Etage | 660 | 2.347 / 59.248 | 348 |
+| 2 Etagen 5 × 4, mit Splitter | 145 | 5.279 / 59.353 | 87 |
+| 3 Etagen 4 × 4 | 349 | 8.472 / 59.545 | 276 |
+| 3 Etagen 4 × 4, mit Splitter | 113 | 11.145 / 59.300 | 104 |
+
+**Was daraus folgt:**
+- Bretter gibt es genug. Der Höchstwert liegt jeweils an der Grenze der Suche, schwerere sind also möglich.
+- **Oft ist ein Stumpf nur eine Wand:** Auf einer Etage mit zwei Farben brauchten in einem ersten Lauf nur 1.661 von 10.440 Brettern die Sperrzone (16 %), mit drei Farben
+  9 %, auf zwei Etagen 41 %, auf drei Etagen 63 %. Der Generator muss die übrigen aussortieren.
+- **Stümpfe allein machen es nicht schwerer.** Der mittlere Suchaufwand lag auf zwei Etagen mit Stümpfen nicht über dem ohne (2.397 gegen 3.822). Die
+  Schwierigkeit muss aus Etagen, Splittern, Störfällen und Phasen kommen.
+- **Gekappte Quellen:** Von 19 geprüften Story-Störfällen mit versetzter Quelle bleiben 5 eindeutig lösbar, wenn am alten Ort ein Stumpf steht.
+  Neue Bretter müssen also von Anfang an mit Stumpf gesucht werden.
+- **Nicht untersucht:** Stümpfe zusammen mit Sammler, Umspanner, Rohrpost und Kreuzung, Störfälle mit kleinster Zahl an Eingriffen, Phasen, in denen eine
+  Quelle gekappt wird. Der Versuch lief ohne die Spiellogik der App.
+
+## Kapitel (6 Kapitel, 48 Missionen + 5 Werkstatt = 53 Aufgaben)
+| Kap. | Titel | Missionen | Schwerpunkt | Werkstatt |
+|---|---|---|---|---|
+| 37 | Betreten verboten | 8 | Einführung Stumpf und Sperrzone, 1–2 Etagen | Isolator |
+| 38 | Ausgangssperre | 9 | Sperrzonen über Etagen hinweg, Splitter, Kreuzung | Warnsirene |
+| 39 | Der erste Schnitt | 9 | Störfälle: Vell kappt, die Quelle taucht woanders auf, am alten Ort bleibt ein Stumpf | Trennschalter |
+| 40 | Aus eins mach zwei | 8 | Nachwachsen: Zwischen zwei Phasen wird eine Quelle gekappt, zwei neue brechen auf | Kabeltrommel |
+| 41 | Keine Leitung ist sicher | 8 | Werksstrom-Stümpfe, Umspanner, Sammler, Rohrpost als sicherer Weg | Löschpumpe |
+| 42 | Ausnahmezustand (Finale) | 6 | drei Etagen, bis zu drei Phasen; alle Köpfe werden gekappt, Kopf 6 | – |
+
+- **Schwierigkeit:** Kapitel 37 Einfach bis Mittel, ab Kapitel 39 Mittel bis Schwer, Finale Schwer mit mindestens einer Experte-Mission. Drei Phasen über
+  drei Etagen waren schon in Akt VI selten; ein durchgehendes Experte-Finale verspreche ich deshalb nicht.
+- **Logbuch:** 6 Einträge (L37–L42), einer davon nur bei „HL-7 isoliert“. Schwerpunkt: Lorentz über Stümpfe, Vells Anordnungen.
+- **Easter Egg 8 „Der Krebs“** (angenommen am 16.12.2026, in der App noch nicht vorhanden): in einer Werkstatt-Aufgabe von Akt VII.
+- **Entscheidung 1 wirkt weiter:** eigene Funksprüche von HL-7 in Kapitel 38 bis 42, isoliert ein Auszug.
+- **XP-Vorschlag:** Kapitel 37–38 je 1.500, 39–40 je 1.600, 41 je 1.700, 42 je 2.600, Werkstatt 100; zusammen 82.400. Die Story allein kommt damit von
+  218.900 auf 301.300 XP. Die höchsten Dienstgrade hängen zusätzlich an Akt VIII und IX und werden dadurch nicht früher erreicht.
+
+## Technik
+- Neues festes Element im Level (`stumps`), Regel in Spiellogik, Löser und „Auto“; Darstellung auf Brett, Etagen-Vorschau und in 3D; Fehlermeldung, Handbuch,
+  Kurzerklärung „Neu: Stumpf“.
+- Generatoren: Stümpfe setzen, wirkungslose aussortieren. Für Kapitel 40 eine neue Phasenart „gekappt“, der größte Eingriff in diesem Akt.
+- **Spielstand:** Kein neues Bauteil, das Format bleibt voraussichtlich gleich.
+- **Absicherung:** Ohne Stümpfe müssen Lösung, Lösungszahl und Suchschritte aller bisherigen Bretter gleich bleiben (im Versuch an 19 Brettern so);
+  Spiel und Löser werden auf Zufallsbrettern verglichen.
+- **Kennungen:** Missions-IDs VA* bis VF*, Werkstatt R31–R35.
+
+## Risiken
+- **Lesbarkeit:** Schraffur, Symbole und bis zu vier Farben auf 44-Punkt-Feldern, dazu Sperrzonen von anderen Etagen. Das zeigt erst der Prototyp auf dem iPhone.
+- **Kapitel 40:** Ob sich genug Bretter mit gekappter Quelle zwischen zwei Phasen finden, ist offen. Ersatz: Störfälle und normales Nachwachsen mit Stümpfen.
+
+## Entscheidungen
+1. **Regel:** farbiger Stumpf mit Sperrzone, auch nach oben und unten? (Vorschlag: ja. Alternative: nur auf derselben Etage, leichter zu lesen.)
+2. **Handlung:** Nur Vell kappt, die Leitwarte nie? (Vorschlag: ja)
+3. **Kapitel 40** mit gekappter Quelle zwischen zwei Phasen? (Vorschlag: ja, mit dem genannten Ersatz)
+4. **Umfang:** 53 Aufgaben und 82.400 XP, zuerst ein Prototyp mit 5 Übungen? (Vorschlag: ja)
+
+## Vorgehen
+1. Freigabe dieses Plans.
+2. V2.81.0: Prototyp mit 5 Übungen (`index.html?stumpf`), ohne Spielstand; Spieltest auf dem iPhone.
+3. Kapitel 37–42 einzeln, je mit Freigabe vor der Veröffentlichung.
