@@ -5,4 +5,5 @@
 - **Logbuch:** „Abschiedsmeldung HL-6“ und, nur bei isoliertem HL-7, „Fünfter Speicherauszug HL-7“.
 - **Bonus-Eintrag:** Wer alle sechs Abschiedsmeldungen gefunden hat, bekommt „Gemeinsames Protokoll“ dazu. Er zählt nicht zur Zahl der Einträge.
 - **HL-7:** Wer den Leitrechner neu gestartet hat, bekommt in drei Missionen dessen Funksprüche.
+- **Feier am Ende eines Akts:** Bei geringer Höhe (installierte App) war der Knopf unten angeschnitten; Bild und Abstände sind dort jetzt kleiner.
 - Kapitel 1–35, Einsätze und Format des Spielstands unverändert.

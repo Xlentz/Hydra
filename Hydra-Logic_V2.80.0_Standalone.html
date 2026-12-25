@@ -550,6 +550,7 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
 .cel-emblem{display:flex;justify-content:center;margin:4px 0 2px}
 .cel-svg{width:150px;height:150px;overflow:visible}
 .cel-svg.cel-act{width:min(100%,280px);height:auto}
+@media(max-height:820px){.cel-svg.cel-act{width:min(100%,220px)}.cel-act-wrap .cel-stats{gap:2px;padding:8px 12px}}/* V2.80.0: Akt-Feier ohne angeschnittenen Knopf in der installierten App */
 .cel-ring{stroke-dasharray:100;stroke-dashoffset:100;animation:celRing 1s .15s ease-out forwards;filter:drop-shadow(0 0 6px #19e5ff)}
 .cel-num{animation:celPop .5s .9s both;transform-box:fill-box;transform-origin:center}
 .cel-spark{opacity:0;animation:celSpark .9s ease-out both}
@@ -1462,7 +1463,7 @@ root.HydraPhaseProto = Object.freeze({"missions":[{"id":"N1","title":"Erster Tri
 </script>
 <script>
 // GENERIERT durch tools/build.cjs – nicht von Hand bearbeiten.
-(function(root){root.HydraBuild=Object.freeze({"version":"2.80.0","build":"7840649537"});})(typeof window !== "undefined" ? window : globalThis);
+(function(root){root.HydraBuild=Object.freeze({"version":"2.80.0","build":"75bb50ffbf"});})(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>
 (function(){
