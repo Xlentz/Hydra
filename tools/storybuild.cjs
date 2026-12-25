@@ -13,6 +13,7 @@ const { graft } = require('./graft.cjs');
 const { makePhases } = require('./phasegen.cjs'); // V2.56.0: Nachwachsen (Akt IV, spec.grow)
 const { gen: tubeGen } = require('./tubegen.cjs'); // V2.47.0: Missionen mit Rohrpost (spec.tubes > 0)
 const { gen: trafoGen } = require('./trafogen.cjs'); // V2.68.0: Missionen mit Umspanner (Akt V, spec.raw)
+const { gen: mergeGen } = require('./mergegen.cjs'); // V2.75.0: Missionen mit Sammler (Akt VI, spec.mergers oder spec.reverse)
 const SRC = path.join(__dirname, 'story-src'), LV = path.join(__dirname, '..', 'levels');
 const NUM = ['', 'ein Feld', 'zwei Felder', 'drei Felder', 'vier Felder', 'fünf Felder', 'sechs Felder', 'sieben Felder', 'acht Felder'];
 const COLW = { A: 'Cyan', B: 'Violett', C: 'Orange' };
@@ -32,6 +33,7 @@ function describe(L, route) {
       if (cur.kind === 'shaft') { const ex = byIdx.get(cur.link); parts.push({ t: ex.z > cur.z ? 'up' : 'down' }); cur = ex; continue; }
       if (cur.type === 'splitter' && cur.outputs) { parts.push({ t: 'split', branches: cur.outputs.map(d => { const w = walk(next(cur, d), seen);
         if (w[0] && w[0].t === 'm' && w[0].d === d) w[0].n++; else w.unshift({ t: 'm', d, n: 1 }); return w; }) }); break; }
+      if (cur.type === 'merger') parts.push({ t: 'merge' }); // V2.75.0
       const d = cur.exit; if (d == null) break;
       const last = parts[parts.length - 1];
       if (last && last.t === 'm' && last.d === d) last.n++; else parts.push({ t: 'm', d, n: 1 });
@@ -41,12 +43,14 @@ function describe(L, route) {
   };
   const text = parts => {
     const out = []; let end = '';
+    if (parts.length && parts[parts.length - 1].t === 'merge') { parts = parts.slice(0, -1); end = ' in den Sammler'; } // wartende Leitung endet im Sammler
     for (const s of parts) {
       if (s.t === 'm') out.push(`${NUM[s.n] || s.n + ' Felder'} nach ${DIRW[s.d]}`);
       else if (s.t === 'up') out.push('durch den Schacht eine Etage hinauf');
       else if (s.t === 'down') out.push('durch den Schacht eine Etage hinab');
       else if (s.t === 'tube') out.push((L.tubes || []).length > 1 ? `in die ${['erste', 'zweite', 'dritte', 'vierte'][+s.id.slice(1) - 1]} Rohrpost` : 'in die Rohrpost');
       else if (s.t === 'trafo') out.push(`in den Umspanner, als ${COLW[s.id]} weiter`);
+      else if (s.t === 'merge') out.push('durch den Sammler');
       else if (s.t === 'end') end = ' in die Senke';
       else if (s.t === 'split') { end = ` in den Splitter. Ein Ast: ${text(s.branches[0]) || 'direkt in die Senke'}; der andere: ${text(s.branches[1]) || 'direkt in die Senke'}`; }
     }
@@ -98,6 +102,13 @@ function build(n) {
       usedZ = res.routes;
       const rt = res.routes.find(x => x.path.some(q => q.kind === 'tube')) || res.routes[0];
       h3 = ({ A: 'Cyan', B: 'Violett', C: 'Orange' })[rt.id] + ': ' + describe(lv, rt).replace(/\.$/, '') + '.';
+    } else if (m.spec && (m.spec.mergers || m.spec.reverse)) { // V2.75.0: Sammler; Hinweis drei beschreibt beide Leitungen der gesammelten Farbe
+      const r = mergeGen(m.spec, m.spec.seed); if (!r) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein Sammler-Level`);
+      lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));
+      if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt die Solver-Lösung ab`);
+      usedZ = res.routes; const id = ['A', 'B', 'C'].find(c => lv.sources.filter(s => s.id === c && !s.raw).length > 1), show = res.routes.filter(x => x.id === id);
+      const ends = x => x.path.some(q => q.kind === 'target'), W = ['Eine Leitung', 'Die andere', 'Die dritte'];
+      h3 = COLW[id] + ': ' + show.sort((a, b) => ends(a) - ends(b)).map((x, i) => W[i] + ' ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
     } else if (m.spec && m.spec.raw) { // V2.68.0: Umspanner (Akt V), Generator tools/trafogen.cjs; Hinweis drei beschreibt die Werksleitungen
       const r = trafoGen(m.spec, m.spec.seed); if (!r) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein Umspanner-Level`);
       lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));
@@ -123,7 +134,7 @@ function build(n) {
   return out;
 }
 const fileFor = (n, title) => { const ex = fs.readdirSync(LV).find(f => f.startsWith(`story-${String(n).padStart(2, '0')}-`));
-  return path.join(LV, ex || `story-${String(n).padStart(2, '0')}-${title.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-')}.json`); };
+  return path.join(LV, ex || `story-${String(n).padStart(2, '0')}-${title.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')}.json`); };
 module.exports = { build, describe };
 if (require.main === module) {
   const args = process.argv.slice(2), check = args.includes('--check');

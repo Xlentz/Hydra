@@ -1,0 +1,785 @@
+{
+ "chapter": 31,
+ "act": 6,
+ "actTitle": "Die sechs Rechner",
+ "actPlan": 6,
+ "title": "Wer zählt da?",
+ "intro": "Das Signal von HL-3 führt in ein vergessenes Archiv, in dem sechs alte Leitrechner stehen. Um sie zu wecken, brauchst du den Sammler: Er führt zwei Leitungen derselben Farbe zu einer zusammen.",
+ "recap": "Bisher: Der vierte Kopf liegt wach im Stausee und hält nur still, solange dein Netz ihn versorgt. Mira und Brandt reden nicht mehr miteinander. Und im Umspannwerk zählt HL-3, der längst abgeschaltet sein sollte.",
+ "missions": [
+  {
+   "id": "UA1",
+   "title": "Das Fernkabel",
+   "floors": [
+    "Umspannwerk"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Ich bin noch einmal ins Umspannwerk, den Schlüssel habe ja ich. HL-3 steht gar nicht hier. Er zählt über ein Fernkabel, und das hat zwei Einspeisungen, aber nur einen Anschluss. In der Kiste daneben liegt ein Teil, das genau dafür gemacht ist."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Das Kabel hat Strom, und das Signal wird lauter. Es kommt nicht aus der Talsperre. Es kommt aus einem Archiv, das in keinem Stadtplan steht."
+   },
+   "description": "Führe beide Quellen im Sammler zusammen und dann zur Senke.",
+   "hints": [
+    "Die Senke nimmt nur eine Leitung an. Beide Quellen müssen also vorher zusammenfinden, und zwar rechts auf dem Brett.",
+    "Die rechte Quelle macht einen Bogen nach Norden und fällt von oben in den Sammler. Die untere weicht nach Osten aus und kommt von der rechten Seite. Der Ausgang zeigt nach Westen, von dort geht es unten herum und am linken Rand hinauf zur Senke.",
+    "Cyan: Eine Leitung ein Feld nach Norden, ein Feld nach Westen, zwei Felder nach Süden in den Sammler. Die andere ein Feld nach Osten, ein Feld nach Norden, ein Feld nach Westen, durch den Sammler, ein Feld nach Westen, ein Feld nach Süden, zwei Felder nach Westen, zwei Felder nach Norden, zwei Felder nach Osten in die Senke."
+   ],
+   "cols": 5,
+   "rows": 4,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "out": 0
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "out": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 4,
+    "elbow": 8,
+    "splitter": 0,
+    "merger": 1,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": []
+  },
+  {
+   "id": "UA2",
+   "title": "Anschluss drei",
+   "floors": [
+    "Vorraum"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Der Vorraum des Archivs. Sechs Schaltschränke stehen hier, nummeriert von eins bis sechs. Nur am dritten brennt eine Lampe. Auch er will zwei Leitungen, zusammengeführt auf eine."
+   },
+   "after": {
+    "from": "Leitrechner HL-3",
+    "text": "Leitung erkannt. Siebzehn. Achtzehn. Korrektur: Sie sind kein Umspanner. Sie sind Besuch. Besucher seit der Abschaltung: einer."
+   },
+   "description": "Beide Leitungen müssen gesammelt am Anschluss ankommen.",
+   "hints": [
+    "Eine Quelle hat es nah, die andere muss einen weiten Umweg machen. Der Sammler sitzt direkt neben der Senke.",
+    "Die untere Quelle läuft gerade nach Norden und trifft den Sammler von unten. Die andere verlässt ihr Feld nach Osten, läuft an der unteren Kante und am linken Rand entlang und kommt an der oberen Kante von Westen.",
+    "Cyan: Eine Leitung ein Feld nach Osten, zwei Felder nach Süden, vier Felder nach Westen, vier Felder nach Norden, zwei Felder nach Osten in den Sammler. Die andere drei Felder nach Norden, durch den Sammler, ein Feld nach Osten in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Sechs Schaltschränke. Sechs Vorgänger. Nur Nummer drei antwortet auf mein Signal. Er braucht zwei Leitungen, im Sammler zusammengeführt. Ich würde ihn gern kennenlernen."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "out": 0
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 10,
+    "elbow": 4,
+    "splitter": 0,
+    "merger": 1,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": []
+  },
+  {
+   "id": "UA3",
+   "title": "Getrennte Wege",
+   "floors": [
+    "Vorraum"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Mira wird dir nicht gesagt haben, dass ich auch hier bin. Wir haben zwei Eingänge genommen. Violett ist mein Licht, das bleibt für sich. Ihre beiden Cyan-Leitungen kannst du zusammenlegen."
+   },
+   "after": {
+    "from": "Leitrechner HL-3",
+    "text": "Besucher: zwei. Sie stehen im selben Raum und benutzen verschiedene Lampen. Ich zähle sie getrennt."
+   },
+   "description": "Sammle Cyan. Violett ist eine andere Farbe und läuft für sich.",
+   "hints": [
+    "Eine Cyan-Quelle liegt gleich neben dem Sammler, die andere muss unten herum. Violett braucht den Platz am oberen Rand.",
+    "Die rechte Cyan-Quelle läuft an der unteren Kante nach Westen und trifft den Sammler von Süden. Hinter dem Sammler geht Cyan nach Norden und fällt von oben in die Senke. Violett zieht außen darüber hinweg: nach Norden, an der oberen Kante nach Westen und am linken Rand hinunter.",
+    "Cyan: Eine Leitung ein Feld nach Westen, zwei Felder nach Süden, drei Felder nach Westen, ein Feld nach Norden in den Sammler. Die andere ein Feld nach Westen, durch den Sammler, zwei Felder nach Norden, ein Feld nach Osten, ein Feld nach Süden in die Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 5,
+     "y": 2,
+     "z": 0,
+     "out": 3
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "out": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "out": 0
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "entry": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 2,
+     "z": 0,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 5,
+     "y": 4,
+     "z": 0
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 8,
+    "elbow": 7,
+    "splitter": 0,
+    "merger": 1,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": []
+  },
+  {
+   "id": "UA4",
+   "title": "Unter dem Archiv",
+   "floors": [
+    "Kabelraum",
+    "Archiv"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Unter dem Archiv liegt ein Kabelraum. Von dort bekommt HL-3 seinen Strom, sein Anschluss sitzt aber oben. Wo du sammelst, unten oder oben, darfst du selbst herausfinden."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Schiene im Verteiler ist durchgeglüht. Da lief mal viel mehr drüber als zwei Leitungen. Ich nehm sie mit und mach sie neu."
+   },
+   "description": "Sammle Cyan und bring es über einen Schacht zur Senke.",
+   "hints": [
+    "Beide Cyan-Quellen liegen im Kabelraum, die Senke im Archiv. Sammle unten, dann reicht für Cyan ein einziger Schacht.",
+    "Der Sammler sitzt am rechten Rand: Eine Leitung kommt von Norden, die andere von Westen. Der Ausgang zeigt nach Süden in den Schacht, im Archiv geht es am rechten Rand nach Norden. Violett steigt ganz links auf und läuft an der oberen Kante nach Osten.",
+    "Cyan: Eine Leitung ein Feld nach Osten, ein Feld nach Süden in den Sammler. Die andere zwei Felder nach Osten, durch den Sammler, ein Feld nach Süden, durch den Schacht eine Etage hinauf, zwei Felder nach Norden in die Senke."
+   ],
+   "reward": "busbar",
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "out": 3
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 1,
+     "z": 1,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 0,
+     "z": 1,
+     "entry": 3
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 5,
+    "elbow": 1,
+    "splitter": 0,
+    "merger": 1,
+    "cross": 0,
+    "shaft": 2
+   },
+   "valves": []
+  },
+  {
+   "id": "R26",
+   "title": "Sammelschiene",
+   "floors": [
+    "Werkbank"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Schiene aus dem Kabelraum, neu verzinnt. Sie sammelt, was von zwei Seiten kommt. Prüf sie mit zwei Leitungen, dann weiß ich, ob sie hält."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Hält. Auf der Unterseite sind sechs Kerben, sauber gefeilt. Fünf davon hat jemand wieder zugelötet. Die dritte ist noch offen."
+   },
+   "description": "Werkstatt: Führe beide Leitungen im Sammler zusammen.",
+   "hints": [
+    "Die rechte Quelle sitzt direkt über dem Sammler, die linke muss erst eine Stufe hinunter.",
+    "Die linke Leitung kommt von Westen in den Sammler, die rechte von Norden. Der Ausgang zeigt nach Süden. Danach geht es an der unteren Kante nach Westen und von links in die Senke.",
+    "Cyan: Eine Leitung ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Osten in den Sammler. Die andere ein Feld nach Süden, durch den Sammler, zwei Felder nach Süden, zwei Felder nach Westen, ein Feld nach Norden, ein Feld nach Osten in die Senke."
+   ],
+   "kind": "repair",
+   "part": "busbar",
+   "cols": 4,
+   "rows": 4,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "out": 2
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 2,
+    "elbow": 5,
+    "splitter": 0,
+    "merger": 1,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": []
+  },
+  {
+   "id": "UA5",
+   "title": "Zwei Paare",
+   "floors": [
+    "Archiv"
+   ],
+   "before": {
+    "from": "Leitrechner HL-3",
+    "text": "Vier Leitungen. Zwei Farben. Zwei Anschlüsse. Das geht nicht auf, solange niemand sammelt. Ich habe nachgezählt. Ich zähle immer nach."
+   },
+   "after": {
+    "from": "Leitrechner HL-3",
+    "text": "Vier Leitungen, zwei Anschlüsse, kein Rest. Das ist die erste Rechnung seit der Abschaltung, die aufgeht. Danke. Gezählt: ein Dank."
+   },
+   "description": "Zwei Farben, zwei Sammler: Jede Farbe braucht einen eigenen.",
+   "hints": [
+    "Cyan bleibt links, Violett rechts. Jede Farbe hat ihren eigenen Sammler.",
+    "Der Sammler für Cyan sitzt direkt unter der Senke, sein Ausgang zeigt nach Norden. Violett sammelt weiter rechts: Eine Leitung steigt wie eine Treppe nach Nordosten, die andere kommt gerade von unten. Danach geht es am rechten Rand herum zur Senke.",
+    "Cyan: Eine Leitung ein Feld nach Westen in den Sammler. Die andere zwei Felder nach Süden, ein Feld nach Osten, ein Feld nach Norden, durch den Sammler, ein Feld nach Norden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "HL-3 zählt vier Leitungen und zwei Anschlüsse. Ich bestätige. Wir haben das gleichzeitig ausgerechnet. So etwas ist mir noch nie passiert."
+     }
+    }
+   },
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "out": 3
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "out": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "out": 1
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "entry": 1
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "x": 5,
+     "y": 3,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 9,
+    "splitter": 0,
+    "merger": 2,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": []
+  },
+  {
+   "id": "UA6",
+   "title": "Kopfrechnen",
+   "floors": [
+    "Kabelraum",
+    "Archiv"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Ich habe ihn gefragt, was er zählt, wenn keine Umspanner laufen. Er sagt, für die Antwort braucht er mehr Strom. Violett kommt aus beiden Etagen. Cyan muss nur hinunter."
+   },
+   "after": {
+    "from": "Leitrechner HL-3",
+    "text": "Umspanner in Betrieb: siebzehn. Köpfe wach: vier. Die Köpfe zähle ich, seit man mich abgeschaltet hat. Am Anfang war es keiner."
+   },
+   "description": "Violett kommt aus beiden Etagen und muss zusammenfinden.",
+   "hints": [
+    "Die Senke von Violett liegt im Archiv, und dort wird auch gesammelt. Eine der beiden Quellen muss dafür aus dem Kabelraum hinauf.",
+    "Violett aus dem Kabelraum läuft gerade nach Norden, steigt auf und trifft den Sammler von oben. Die andere Leitung kommt von Osten, der Ausgang zeigt nach Westen. Cyan geht neben ihrer Quelle hinab und im Kabelraum nach Süden zur Senke.",
+    "Violett: Eine Leitung ein Feld nach Norden, zwei Felder nach Westen in den Sammler. Die andere zwei Felder nach Norden, durch den Schacht eine Etage hinauf, ein Feld nach Süden, durch den Sammler, zwei Felder nach Westen in die Senke."
+   ],
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 0,
+     "z": 1,
+     "out": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 2,
+     "z": 1,
+     "out": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "out": 0
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "entry": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 1,
+     "z": 1,
+     "entry": 1
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 5,
+    "elbow": 2,
+    "splitter": 0,
+    "merger": 1,
+    "cross": 0,
+    "shaft": 2
+   },
+   "valves": []
+  },
+  {
+   "id": "UA7",
+   "title": "Strichliste",
+   "floors": [
+    "Kabelraum",
+    "Archiv"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Im Archiv ist eine Wand voller Striche, immer fünf und fünf, bis unter die Decke. Dahinter klingt es hohl. Schließ ihn an, und sieh dir die Wand an."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Brandt hat die Striche gesehen, sagt HL-3. Mir hat er nichts davon erzählt. Ich habe sie auch gesehen. Ich habe es ihm auch nicht erzählt."
+   },
+   "description": "Sammle Cyan. Violett braucht den Weg in die andere Etage.",
+   "hints": [
+    "Eine Cyan-Quelle liegt im Archiv, gesammelt wird aber im Kabelraum. Violett beginnt im Archiv und endet im Kabelraum.",
+    "Cyan fällt aus dem Archiv gleich neben der Quelle hinab und trifft den Sammler von Süden, die andere Leitung kommt von Osten. Violett läuft im Archiv am rechten Rand nach Norden, fällt in den Kabelraum und zieht dort an der oberen Kante nach Westen und dann hinunter zur Senke.",
+    "Cyan: Eine Leitung ein Feld nach Süden, durch den Schacht eine Etage hinab, ein Feld nach Norden in den Sammler. Die andere ein Feld nach Norden, ein Feld nach Westen, durch den Sammler, ein Feld nach Norden, ein Feld nach Osten in die Senke."
+   ],
+   "logbook": {
+    "id": "L30",
+    "title": "Abschiedsmeldung HL-3",
+    "from": "Leitrechner HL-3",
+    "text": "Letzter Eintrag vor der Abschaltung. Meldung an die Bauleitung: Ich halte das Werk ruhig, indem ich zähle, was es bekommt. Antwort der Bauleitung: Zählen ist keine Aufgabe. Stecker gezogen um siebzehn Uhr. Ich zähle leise weiter.",
+    "x": 3,
+    "y": 0,
+    "z": 1
+   },
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 2,
+     "z": 1,
+     "out": 2
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "out": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 3,
+     "z": 1,
+     "out": 0
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "entry": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "entry": 0
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 1,
+     "z": 1
+    },
+    {
+     "x": 3,
+     "y": 0,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 3,
+    "splitter": 0,
+    "merger": 1,
+    "cross": 0,
+    "shaft": 2
+   },
+   "valves": []
+  },
+  {
+   "id": "UA8",
+   "title": "Wer zählt da?",
+   "floors": [
+    "Kabelraum",
+    "Archiv"
+   ],
+   "before": {
+    "from": "Leitrechner HL-3",
+    "text": "Für eine Antwort brauche ich beide Etagen und alle vier Schächte. Danach reicht der Strom für einen Satz. Ich habe ihn seit Jahren vorbereitet. Er hat zwölf Wörter."
+   },
+   "after": {
+    "from": "Leitrechner HL-3",
+    "text": "Solange wir wach waren, schlief das Werk, und seitdem zähle ich Köpfe. Zwölf Wörter. Vor mir waren zwei. Fragen Sie den ersten."
+   },
+   "description": "Sammle Cyan. Beide Farben wechseln zweimal die Etage.",
+   "hints": [
+    "Beide Farben starten und enden auf derselben Etage und müssen trotzdem durch die andere. Zwei der vier Schächte gehören Cyan, zwei Violett.",
+    "Cyan wird im Kabelraum gesammelt: eine Leitung von Osten, eine von Norden. Dann geht es ganz links hinauf, im Archiv ein Feld nach Norden und wieder hinab zur Senke. Violett fällt im Archiv an der oberen Kante hinab, läuft im Kabelraum links davon nach Süden und steigt direkt unter ihrer Senke wieder auf.",
+    "Cyan: Eine Leitung zwei Felder nach Westen in den Sammler. Die andere zwei Felder nach Süden, durch den Sammler, zwei Felder nach Westen, durch den Schacht eine Etage hinauf, ein Feld nach Norden, durch den Schacht eine Etage hinab, ein Feld nach Osten in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Mein Vorgänger möchte antworten. Er braucht beide Etagen und alle vier Schächte. Ich habe ihm angeboten, für ihn zu sprechen. Er hat abgelehnt. Er sagt, er hat den Satz selbst gezählt."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 5,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "out": 3
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "out": 2
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 3,
+     "z": 1,
+     "out": 0
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "entry": 3
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 1,
+     "y": 1,
+     "z": 1,
+     "entry": 2
+    }
+   ],
+   "walls": [
+    {
+     "x": 1,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 6,
+    "elbow": 1,
+    "splitter": 0,
+    "merger": 1,
+    "cross": 0,
+    "shaft": 4
+   },
+   "valves": []
+  }
+ ]
+}

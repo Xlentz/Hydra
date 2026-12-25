@@ -1,7 +1,7 @@
 # Akt VI „Die sechs Rechner“ – Kapitelplan (24.12.2026)
 
 Status: **freigegeben am 24.12.2026** (alle vier Entscheidungen wie vorgeschlagen, dazu „Nachtschicht“ in Kapitel 28 → „Spätschicht“). Umgesetzt ist der
-Prototyp (V2.74.0), noch kein Kapitel. Grundlage: `docs/STORY-GESAMTBILD.md` (Akt VI, Kopf 5, Wendung W4, Easter Egg 10),
+Prototyp (V2.74.0) und Kapitel 31 (V2.75.0). Grundlage: `docs/STORY-GESAMTBILD.md` (Akt VI, Kopf 5, Wendung W4, Easter Egg 10),
 Abschlusstext von Akt V, offene Fäden aus `docs/STORY-AKT5-PLAN.md`.
 
 ## Rahmen
@@ -26,7 +26,7 @@ Ein **neues Bauteil zum Selberlegen**, das erste seit Akt I. Es ist das Gegenst�
 
 | Regel | Vorschlag | Begründung |
 |---|---|---|
-| Form | wie der Splitter, nur mit umgekehrten Pfeilen: ein Eingang gegenüber dem Ausgang, einer an der Seite, drehbar | gut wiederzuerkennen |
+| Form | Umkehrung des Splitters, seit V2.75.0 mit eigenem Gehäuse, das spitz auf den Ausgang zuläuft (Rückmeldung 25.12.2026: zu ähnlich): ein Eingang gegenüber dem Ausgang, einer an der Seite, drehbar | gut wiederzuerkennen |
 | Was hineindarf | zwei Leitungen **derselben Farbe**; beide Eingänge müssen Strom führen | verschiedene Farben bleiben getrennt wie überall |
 | Wozu | Es gibt jetzt zwei oder drei Quellen einer Farbe, aber weniger Senken. Die Grundregel „jede Quelle erreicht alle Senken ihrer Farbe“ bleibt wörtlich gleich | keine neue Siegbedingung nötig; ein Stutzen nimmt nur eine Leitung an, also muss vorher gesammelt werden |
 | Sammler und Splitter | zusammen erlaubt: erst sammeln, dann teilen | zwei Quellen, zwei Senken |
@@ -94,6 +94,25 @@ dieselbe Farbe sammelt **und** teilt; die brauchen eigene Suche.
 Fünf Übungen: „Zwei werden eins“, „Nur gleiche Farbe“, „Erst sammeln, dann teilen“, „Stadt und Werk“, „Von zwei Etagen“ (Suchaufwand 1.244 bis
 59.073). Mehrere Etagen entstehen durch Umkehren von `layergen`-Brettern (`tools/mergegen.cjs`, Spec `reverse`): 705 eindeutige Bretter mit zwei Etagen
 in 50 Sekunden auf vier Kernen. Noch ohne Sammler: `faultgen`, `phasegen`, `graft`, `story-play`, `phase-play`; das kommt mit den Kapiteln.
+
+## Stand V2.75.0 (Kapitel 31)
+| ID | Titel | Inhalt | Suchaufwand |
+|---|---|---|---|
+| UA1 | Das Fernkabel | Einstieg, eine Etage | 445 |
+| UA2 | Anschluss drei | langer Umweg | 1.721 |
+| UA3 | Getrennte Wege | dazu Violett | 4.480 |
+| UA4 | Unter dem Archiv | zwei Etagen, Fund Sammelschiene | 1.866 |
+| R26 | Sammelschiene | Werkstatt | 360 |
+| UA5 | Zwei Paare | zwei Farben, zwei Sammler | 7.410 |
+| UA6 | Kopfrechnen | Quellen auf zwei Etagen | 11.338 |
+| UA7 | Strichliste | Quellen auf zwei Etagen, Logbuch L30 | 28.397 |
+| UA8 | Wer zählt da? | vier Schächte | 80.209 |
+
+- **HL-3** spricht in Zählungen („Gezählt: ein Dank.“). Er sagt: Solange die Rechner wach waren, schlief das Werk. Dass alle sechs gedämpft haben und wer
+  sie abschalten ließ, bleibt bis Kapitel 36 offen. Er schickt den Spieler zu HL-1.
+- **Logbuch L30** ist zugleich die Abschiedsmeldung von HL-3 (Easter Egg 10). Offen: Bei sechs Abschiedsmeldungen und einem Eintrag nur für „HL-7
+  isoliert“ braucht Akt VI sieben Einträge statt sechs. Zu klären spätestens in Kapitel 36.
+- **Technik:** `storybuild` erzeugt Missionen mit `mergers` oder `reverse` über `mergegen`; der dritte Hinweis beschreibt alle Leitungen der gesammelten Farbe.
 
 ## Entscheidungen (alle wie vorgeschlagen freigegeben)
 1. **Sammler:** Bauteil zum Selberlegen (Vorschlag) oder festes Feld wie Ventil und Umspanner?

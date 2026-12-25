@@ -23,6 +23,8 @@ for (const f of files) {
       repairs++; assert.ok(m.part && c.missions.slice(0, mi).some(x => x.reward === m.part), `${tag}: Teil wurde vorher gefunden`);
     } else if (m.kind === 'repair' && (m.trafos || []).length) { // V2.68.0: Werkstatt Trafospule – der Umspanner ist das geprüfte Teil
       repairs++; assert.ok(m.part && c.missions.slice(0, mi).some(x => x.reward === m.part), `${tag}: Teil wurde vorher gefunden`);
+    } else if (m.kind === 'repair' && (m.inventory || {}).merger) { // V2.75.0: Werkstatt Sammelschiene – der Sammler ist das geprüfte Teil
+      repairs++; assert.ok(m.part && c.missions.slice(0, mi).some(x => x.reward === m.part), `${tag}: Teil wurde vorher gefunden`);
     } else if (m.kind === 'repair') {
       repairs++;
       if (m.part === 'valve') { m.fixed = m.fixed || []; assert.ok((m.valves || []).length >= 1, `${tag}: Reparatur mit Ventil`); }
@@ -53,12 +55,12 @@ for (const f of files) {
       return;
     }
     missions++;
-    const L = { ...m, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0, ...m.inventory } };
+    const L = { ...m, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, merger: 0, cross: 0, ...m.inventory } };
     const r = solve(L, 10);
     assert.strictEqual(r.count, 1, `${tag}: genau eine Lösung (gefunden ${r.count})`);
     const pm = toPlacements(L, r.sols[0], E.portsFor);
     assert.ok(E.simulateLayers(L, pm).ok, `${tag}: Engine bestätigt die Lösung`);
-    const used = { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0 };
+    const used = { straight: 0, elbow: 0, shaft: 0, splitter: 0, merger: 0, cross: 0 };
     for (const p of pm.values()) used[p.type] += p.type === 'shaft' ? 0.5 : 1;
     if (m.fault || m.phases) { // Störfall (V2.40.0): Inventar = altes Netz; Phasen (V2.56.0): Bestand der letzten Phase – die Lösung braucht höchstens so viele Teile
       for (const k of Object.keys(used)) assert.ok(used[k] <= L.inventory[k], `${tag}: Lösung passt ins Inventar (${k})`);
@@ -86,7 +88,7 @@ console.log(`PASS V2.36.0: Story – ${files.length} Kapitel, ${missions} Missio
   console.log(`PASS V2.54.0: alle ${seen.size} Story-Bretter verschieden.`); }
 { // V2.69.0: Fundtext der Werkstatt-Teile – jedes gefundene Teil ist in STORY_PARTS bekannt, Kapitel und Geschlecht (f/n) stimmen
   const app = fs.readFileSync(path.join(__dirname, '..', 'src', 'app.js'), 'utf8'), P = new Function('return ' + app.match(/const STORY_PARTS=(\{.*?\}\});/)[1])();
-  const f = ['Kreuzung', 'Dichtmanschette', 'Messsonde', 'Rohrpostkapsel', 'Rückstaupumpe', 'Trafospule', 'Schütztafel'], n = ['Ventil', 'Steuerventil', 'Weichenstellwerk', 'Schleusentor', 'Notaggregat', 'Schaltfeld', 'Turbinenlager', 'Handrad'];
+  const f = ['Kreuzung', 'Dichtmanschette', 'Messsonde', 'Rohrpostkapsel', 'Rückstaupumpe', 'Trafospule', 'Schütztafel', 'Sammelschiene'], n = ['Ventil', 'Steuerventil', 'Weichenstellwerk', 'Schleusentor', 'Notaggregat', 'Schaltfeld', 'Turbinenlager', 'Handrad'];
   for (const p of Object.values(P)) assert.deepStrictEqual([!!p.f, !!p.n], [f.includes(p.name), n.includes(p.name)], `${p.name}: Geschlecht für „defekte/defektes/defekter“`);
   let c = 0; for (const x of files) { const ch = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'levels', x), 'utf8')); for (const m of ch.missions) if (m.reward) { c++; assert.ok(P[m.reward] && P[m.reward].ch === ch.chapter, `${m.id}: Fundstück ${m.reward} in STORY_PARTS`); } }
   console.log(`PASS V2.69.0: Fundtext für ${c} Werkstatt-Teile.`); }

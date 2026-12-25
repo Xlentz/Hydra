@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.74.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.75.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -406,7 +406,7 @@ with sync_playwright() as p:
     k29=pg.evaluate("[document.querySelectorAll('.cell.trafo').length,document.documentElement.scrollHeight<=innerHeight]")
     check('Kapitel 29: „Für das Tal“ mit einem Umspanner, kein Scrollen',k29==[1,True],k29)
     pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
-    # V2.73.0: Kapitel 30 – Finale von Akt V: drei Phasen über drei Etagen; nach dem Finale Abschlusstext, kein weiterer Akt vorhanden
+    # V2.73.0: Kapitel 30 – Finale von Akt V: drei Phasen über drei Etagen; nach dem Finale Abschlusstext und Weiterleitung zu Akt VI
     pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));HydraStory.forEach(c=>{if(c.chapter<30)c.missions.forEach(m=>s.story.done[m.id]=1)});for(const i of [1,2,3,4,5])s.story.done['TF'+i]=1;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(s))}")
     pg.goto(URL+'?story');pg.wait_for_selector('.story-next');pg.click('[data-story="29:5"]');pg.wait_for_selector('#modalBackdrop.show')
     pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200)
@@ -416,7 +416,22 @@ with sync_playwright() as p:
     pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
     if not pg.query_selector('[data-story="29:5"]'):pg.click('[data-act="5"]');pg.wait_for_timeout(200)
     e30=pg.inner_text('.story-end')
-    check('Akt V: nach dem Finale Abschlusstext und Hinweis auf Akt VI','ENDE VON AKT V' in e30.upper() and 'HL-3' in e30 and 'Akt VI folgt' in e30,e30)
+    check('Akt V: nach dem Finale Abschlusstext und Hinweis auf Akt VI','ENDE VON AKT V' in e30.upper() and 'HL-3' in e30 and 'Akt VI „Die sechs Rechner“' in e30,e30)
+    # V2.75.0: Kapitel 31 – Sammler in der Story: Kurzerklärung nur in der ersten Mission, Ziel A×2, Gehäuse am Bauteil, Brett bleibt erhalten
+    pg.goto(URL+'?story');pg.wait_for_selector('.story-next')
+    if not pg.query_selector('[data-story="30:0"]'):pg.click('[data-act="6"]');pg.wait_for_timeout(200)
+    pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show')
+    check('Kapitel 31: Kurzerklärung „Neu: Sammler“ in der ersten Mission','NEU: SAMMLER' in pg.inner_text('#modalExtra').upper(),pg.inner_text('#modalExtra'))
+    pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200)
+    pg.click('[data-piece="merger"]');pg.click('[data-cell="13"]')
+    k31=pg.evaluate("[!!document.querySelector('[data-cell=\"13\"] .merge-body'),document.querySelector('.gs-chip').textContent.includes('A×2'),document.documentElement.scrollHeight<=innerHeight]")
+    check('Kapitel 31: Sammler mit Gehäuse, Ziel A×2, kein Scrollen',k31==[True,True,True],k31)
+    pg.click('#exitGame');pg.wait_for_selector('.story-chapter');pg.goto(URL+'?story');pg.wait_for_selector('.story-next');pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200)
+    check('Kapitel 31: gelegter Sammler bleibt nach dem Verlassen erhalten','Sammler' in pg.get_attribute('[data-cell="13"]','aria-label'))
+    pg.click('#exitGame');pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));s.story.done.UA1=1;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(s))}")
+    pg.goto(URL+'?story');pg.wait_for_selector('.story-next');pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show')
+    check('Kapitel 31: zweite Mission ohne Kurzerklärung','SAMMLER' not in pg.inner_text('#modalExtra').upper(),pg.inner_text('#modalExtra'))
+    pg.click('#modalBackdrop [data-modal-close]');pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
     pg.evaluate("v=>v===null?localStorage.removeItem('hydra-logic-v2-save'):localStorage.setItem('hydra-logic-v2-save',v)",vor)
     # V2.55.0: Prototyp Nachwachsen (?phasen) – Übersicht, Erklärung, Phase 1 ohne Eingriffszähler, kein Spielstand
     pg.goto(URL+'?phasen');pg.wait_for_selector('[data-phase]')

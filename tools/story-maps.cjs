@@ -4,13 +4,13 @@
 // ASCII-Lageplan je Etage mit Lösungsweg (Kleinbuchstabe = Leitung, Großbuchstabe = Quelle/Senke)
 const fs=require('fs'),path=require('path');const ROOT=path.join(__dirname,'..');global.window=global;
 require(ROOT+'/src/engine.js');require(ROOT+'/src/levels.js');const E=window.HydraEngine;const {solve,toPlacements}=require('./layersolve.cjs');
-const INV=i=>({straight:0,elbow:0,shaft:0,splitter:0,cross:0,...i});const want=process.argv.slice(2);
+const INV=i=>({straight:0,elbow:0,shaft:0,splitter:0,merger:0,cross:0,...i});const want=process.argv.slice(2);
 for(const f of fs.readdirSync(ROOT+'/levels').filter(f=>/^story-\d\d/.test(f)).sort()){const c=JSON.parse(fs.readFileSync(ROOT+'/levels/'+f));
  for(const m of c.missions){if(m.kind==='workshop'||m.fixed)continue;if(want.length&&!want.includes(m.id))continue;
   const L={...m,inventory:INV(m.inventory)};const s=solve(L,2);const pm=toPlacements(L,s.sols[0],E.portsFor);const sim=E.simulateLayers(L,pm);
   const g=[];for(let z=0;z<L.layers;z++){g.push([]);for(let y=0;y<L.rows;y++)g[z].push(Array(L.cols).fill('.'))}
   for(const w of L.walls||[])g[w.z||0][w.y][w.x]='#';
-  for(const r of sim.routes)for(const q of r.path){const t=pm.get((q.z*L.rows+q.y)*L.cols+q.x);const ch=r.id.toLowerCase();g[q.z][q.y][q.x]=t&&t.type==='shaft'?(ch==='a'?'^':'~'):t&&t.type==='splitter'?'*':t&&t.type==='cross'?'+':ch}
+  for(const r of sim.routes)for(const q of r.path){const t=pm.get((q.z*L.rows+q.y)*L.cols+q.x);const ch=r.id.toLowerCase();g[q.z][q.y][q.x]=t&&t.type==='shaft'?(ch==='a'?'^':'~'):t&&t.type==='splitter'?'*':t&&t.type==='merger'?'M':t&&t.type==='cross'?'+':ch}
   for(const o of L.sources){g[o.z||0][o.y][o.x]='Q'+o.id;if(o.from)g[o.from.z||0][o.from.y][o.from.x]='o'+o.id}for(const o of L.targets)g[o.z||0][o.y][o.x]=(o.isNew?'N':'S')+o.id;for(const w of L.walls||[])if(w.crack)g[w.z||0][w.y][w.x]='X';
   for(const o of L.valves||[])g[o.z||0][o.y][o.x]='V'+o.id;for(const o of L.checkpoints||[])g[o.z||0][o.y][o.x]=(g[o.z||0][o.y][o.x]==='.'?'M':'m')+o.id;
   console.log(`== ${m.id} ${m.title}  (oben = Norden; ^ Schacht Cyan, ~ Schacht Violett)`);

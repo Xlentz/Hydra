@@ -9,7 +9,7 @@ require(ROOT + '/src/levels.js');
   await pg.addInitScript(() => { window.HYDRA_NO_INTRO = true; });
   for (const [chap, choice, tag, extra] of [[13, 'restart', 'kap13', 0], [12, 'restart', 'akt2', 0], [6, null, 'akt1', 0], [1, null, 'kap1', 0]]) {
     const ms = window.HydraStory[chap - 1].missions, m = ms[ms.length - 1];
-    const L = { ...m, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0, ...m.inventory } }; const r = solve(L, 2);
+    const L = { ...m, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, merger: 0, cross: 0, ...m.inventory } }; const r = solve(L, 2);
     const board = [...toPlacements(L, r.sols[0], E.portsFor)].map(([k, p]) => p.type === 'shaft' ? [k, 'portal', p.rotation, p.link] : [k, p.type, p.rotation || 0]);
     await pg.goto('file://' + ROOT + '/index.html'); await pg.waitForSelector('.home-screen');
     const mi = await pg.evaluate(([n, c, id, board]) => {

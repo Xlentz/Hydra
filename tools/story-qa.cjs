@@ -9,7 +9,7 @@ const fs = require('fs'); const path = require('path'); const ROOT = path.join(_
 require(path.join(ROOT, 'src/engine.js')); require(path.join(ROOT, 'src/levels.js'));
 const E = window.HydraEngine; const { solve, toPlacements } = require('./layersolve.cjs');
 const tiers = require(path.join(ROOT, 'levels/tiers.json')).tiers; const FACTS = process.argv.includes('--facts');
-const INV = inv => ({ straight: 0, elbow: 0, shaft: 0, splitter: 0, cross: 0, ...inv });
+const INV = inv => ({ straight: 0, elbow: 0, shaft: 0, splitter: 0, merger: 0, cross: 0, ...inv });
 const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' Mio' : n >= 1e3 ? Math.round(n / 1e3) + ' T' : String(n);
 const median = a => { a = [...a].sort((x, y) => x - y); return a[Math.floor((a.length - 1) / 2)]; };
 
@@ -33,7 +33,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'levels')).filter(f => /^story-\d
     if (m.kind === 'workshop' || m.fixed) { console.log(`  ${m.id.padEnd(3)} Werkstatt: ${m.title}`); continue; }
     const L = { ...m, inventory: INV(m.inventory) }; const s = solve(L, 3); const pm = toPlacements(L, s.sols[0], E.portsFor); const sim = E.simulateLayers(L, pm);
     const ok = s.count === 1 && sim.ok; if (!ok) problems++;
-    const mech = [['splitter', 'Splitter'], ['cross', 'Kreuzung']].filter(([k]) => m.inventory[k]).map(x => x[1]).concat((m.valves || []).length ? ['Ventil'] : [], (m.checkpoints || []).length ? ['Messpunkt'] : [], (m.tubes || []).length ? ['Rohrpost'] : [], (m.trafos || []).length ? ['Umspanner'] : []);
+    const mech = [['splitter', 'Splitter'], ['merger', 'Sammler'], ['cross', 'Kreuzung']].filter(([k]) => m.inventory[k]).map(x => x[1]).concat((m.valves || []).length ? ['Ventil'] : [], (m.checkpoints || []).length ? ['Messpunkt'] : [], (m.tubes || []).length ? ['Rohrpost'] : [], (m.trafos || []).length ? ['Umspanner'] : []);
     console.log(`  ${m.id.padEnd(3)} ${fmt(s.nodes).padStart(8)}  ${classify(s.nodes).padEnd(13)} ${L.layers} Et. ${L.cols}x${L.rows}  ${mech.join('+') || '–'}${ok ? '' : `  !! Lösungen ${s.count}, Fluss ${sim.ok}`}`);
     if (!FACTS) continue;
     console.log(`      Beschreibung: ${m.description}\n      H1: ${m.hints[0]}\n      H2: ${m.hints[1]}${m.hints[2] ? `\n      H3: ${m.hints[2]}` : ''}\n      Vorher: ${(m.before || {}).text || ''}`);
