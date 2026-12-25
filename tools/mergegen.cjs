@@ -4,7 +4,7 @@
 //   net = je Farbe Zahl der Quellen und Senken; raw = je Eintrag eine Werksquelle und ein Umspanner dieser Farbe;
 //   budget = Obergrenze der Suchschritte je Prüfung (gehört zur Spec, damit ein Seed wiederholbar bleibt).
 //   {reverse:{…layergen-Spec mit splitters}} = Splitter-Brett aus layergen rückwärts gelesen: Quellen und Senken tauschen, Splitter werden
-//   Sammler. Ein Sammler ist genau die Umkehrung des Splitters, die Lösungszahl bleibt gleich. Für mehrere Etagen, wo die Zufallssuche versagt.
+//   Sammler; mit only:["A"] nur bei diesen Farben, die anderen teilen weiter (seit V2.76.0). Ein Sammler ist genau die Umkehrung des Splitters, die Lösungszahl bleibt gleich. Für mehrere Etagen, wo die Zufallssuche versagt.
 // Lageplan:  node tools/mergegen.cjs show '<spec>' seed
 // Schreiben: node tools/mergegen.cjs write   (tools/story-src/sammler-proto.json -> levels/proto-sammler.json; --check vergleicht)
 const path=require('path'),fs=require('fs');const H=path.join(__dirname,'..')+'/';global.window=global;require(H+'src/engine.js');const E=window.HydraEngine;
@@ -12,8 +12,10 @@ const {solve,toPlacements}=require(H+'tools/layersolve.cjs'),{generate}=require(
 const COL={A:'#19e5ff',B:'#b28aff',C:'#ffbd59',W:'#c8ff3d'},ZERO={straight:0,elbow:0,splitter:0,merger:0,cross:0,shaft:0};
 function rng(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
 function finish(L,pick,lim){const r=solve(L,3,lim);if(r.cut||r.count!==1||r.sols[0]!==pick||!E.simulateLayers(L,toPlacements(L,pick,E.portsFor)).ok)return null;return {level:L,solution:pick,nodes:r.nodes,pieces:pick.split(' ').length}}
-function reverse(spec,seed,lim){const r0=generate({...spec,seed}),g=r0&&r0.level;if(!g)return null;const pos=({x,y,z})=>({x,y,z}),i=g.inventory;
- const L={cols:spec.cols,rows:spec.rows,layers:spec.layers,sources:g.targets.map(t=>({id:t.id,color:t.color,...pos(t),out:t.entry})),targets:g.sources.map(s=>({id:s.id,color:s.color,...pos(s),entry:s.out})),walls:g.walls,trafos:[],valves:[],checkpoints:[],inventory:{...ZERO,straight:i.straight||0,elbow:i.elbow||0,shaft:i.shaft||0,merger:i.splitter||0}};
+function reverse(spec,seed,lim){const r0=generate({...spec,seed}),g=r0&&r0.level;if(!g)return null;const pos=({x,y,z})=>({x,y,z}),i=g.inventory,only=o=>!spec.only||spec.only.includes(o.id);
+ const S=[...g.targets.filter(only).map(t=>({id:t.id,color:t.color,...pos(t),out:t.entry})),...g.sources.filter(o=>!only(o))],T=[...g.sources.filter(only).map(s=>({id:s.id,color:s.color,...pos(s),entry:s.out})),...g.targets.filter(o=>!only(o))];
+ const forks=spec.only?g.targets.filter(t=>!only(t)).length-g.sources.filter(o=>!only(o)).length:0; // Splitter, die Splitter bleiben
+ const L={cols:spec.cols,rows:spec.rows,layers:spec.layers,sources:S,targets:T,walls:g.walls,trafos:[],valves:[],checkpoints:[],inventory:{...ZERO,straight:i.straight||0,elbow:i.elbow||0,shaft:i.shaft||0,splitter:forks,merger:(i.splitter||0)-forks}};
  L.sources.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);const r=solve(L,2,lim);return r.cut||r.count!==1?null:finish(L,r.sols[0],lim)}
 function gen(spec,seed){const lim=spec.budget||60000;if(spec.reverse)return reverse(spec.reverse,seed,spec.budget||2e6);
  const R=rng(seed*7919+13),ri=n=>Math.floor(R()*n),{cols,rows,layers}=spec,N=cols*rows,occ=new Set(),pos=k=>({x:k%cols,y:Math.floor(k%N/cols),z:Math.floor(k/N)});

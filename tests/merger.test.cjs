@@ -80,4 +80,8 @@ for (const m of proto) {
     map.set(p.index, { ...w }); } else if (p.kind === 'shaft') { map.set(p.index, sol.get(p.index)); map.set(p.link, sol.get(p.link)); }
 }
 check(right / parts > 0.9, `Auto: ${right} von ${parts} Teilen sofort richtig oder als offen erkannt`);
+{ // V2.76.0: reverse mit only – nur eine Farbe wird umgekehrt, die andere teilt weiter; genau eine Lösung, vom Spiel bestätigt
+  const spec = { reverse: { cols: 5, rows: 4, layers: 2, colors: ['A', 'B'], splitters: [1, 1], only: ['A'], shafts: [1, 1], len: [5, 9], tries: 3, genLimit: 60000 } }, g = gen(spec, 598), n = (o, id) => o.filter(q => q.id === id).length;
+  check(g && [n(g.level.sources, 'A'), n(g.level.targets, 'A'), n(g.level.sources, 'B'), n(g.level.targets, 'B'), g.level.inventory.merger, g.level.inventory.splitter].join() === '2,1,1,2,1,1', 'only: Cyan sammelt, Violett teilt');
+  check(solve(g.level, 3).count === 1 && E.simulateLayers(g.level, toPlacements(g.level, g.solution, E.portsFor)).ok, 'only: genau eine Lösung, vom Spiel bestätigt'); }
 console.log(fails ? `FEHLER: ${fails}` : 'Alle Sammler-Tests bestanden.'); process.exit(fails ? 1 : 0);

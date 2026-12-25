@@ -1,7 +1,7 @@
 # Akt VI „Die sechs Rechner“ – Kapitelplan (24.12.2026)
 
 Status: **freigegeben am 24.12.2026** (alle vier Entscheidungen wie vorgeschlagen, dazu „Nachtschicht“ in Kapitel 28 → „Spätschicht“). Umgesetzt ist der
-Prototyp (V2.74.0) und Kapitel 31 (V2.75.0). Grundlage: `docs/STORY-GESAMTBILD.md` (Akt VI, Kopf 5, Wendung W4, Easter Egg 10),
+Prototyp (V2.74.0) und die Kapitel 31 (V2.75.0) und 32 (V2.76.0). Grundlage: `docs/STORY-GESAMTBILD.md` (Akt VI, Kopf 5, Wendung W4, Easter Egg 10),
 Abschlusstext von Akt V, offene Fäden aus `docs/STORY-AKT5-PLAN.md`.
 
 ## Rahmen
@@ -119,3 +119,23 @@ in 50 Sekunden auf vier Kernen. Noch ohne Sammler: `faultgen`, `phasegen`, `graf
 2. **Aufbau:** ein Rechner je Kapitel, mit eigener Stimme (Vorschlag)?
 3. **Mira und Brandt:** bleiben zerstritten, sind sich nur gegen Vell einig (Vorschlag)?
 4. **Umfang:** 53 Aufgaben, 67.400 XP, zuerst der Prototyp (Vorschlag)?
+
+## Stand V2.76.0 (Kapitel 32)
+| ID | Titel | Inhalt | Suchaufwand |
+|---|---|---|---|
+| UB1 | Schrank eins | erst sammeln, dann teilen | 2.180 |
+| UB2 | Umgekehrt | Cyan sammelt, Violett teilt | 3.370 |
+| UB3 | Drei Leitungen | drei Quellen, zwei Sammler | 5.149 |
+| UB4 | Das Bandgerät | sammeln und teilen, Fund Bandlaufwerk | 12.401 |
+| R27 | Bandlaufwerk | Werkstatt | 678 |
+| UB5 | Band eins | sammeln und teilen, dazu Violett | 18.548 |
+| UB6 | Im Bandraum | zwei Etagen, eine Farbe sammelt, eine teilt | 27.512 |
+| UB7 | Quittungen | drei Quellen, dazu Violett | 29.948 |
+| UB8 | Band neun | drei Quellen auf zwei Etagen, Logbuch L31 | 71.385 |
+| UB9 | Der erste Rechner | zwei Etagen, drei Schächte, sammeln und teilen | 231.326 |
+
+- **HL-1** spricht in Warnungen und hat neun Bänder gefüllt. Antwort der Bauleitung war immer „weiterbauen“. Logbuch L31 ist seine Abschiedsmeldung.
+- **Spur für W4 (Kapitel 36):** Jede Warnung ist als gelesen quittiert, ohne Namen, mit einem Haken in grüner Tinte. Dass es Vells Haken ist, erst dort auflösen.
+- **Vorbereitung Kopf 5:** Der Boden unter dem Archiv wird warm.
+- **Technik:** `mergegen` mit `reverse.only`: Eine Farbe sammelt, die andere teilt, auch über mehrere Etagen (4 × 50 s Suche: 296 und 171 Bretter mit zwei
+  Etagen). Dieselbe Farbe über zwei Etagen sammeln **und** teilen fand die Zufallssuche in 50 Sekunden nicht.

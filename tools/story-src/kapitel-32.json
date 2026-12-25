@@ -1,0 +1,456 @@
+{
+ "chapter": 32,
+ "act": 6,
+ "title": "Der erste Rechner",
+ "recap": "Bisher: Im Archiv der Leitrechner hat HL-3 geantwortet: Solange die alten Rechner wach waren, schlief das Werk. Mira und Brandt sind beide dort und reden nicht miteinander.",
+ "intro": "HL-3 schickt dich zum ältesten der sechs Rechner: HL-1, von Dr. Lorentz selbst gebaut. Für ihn musst du Strom sammeln und wieder teilen, und manchmal kommen drei Quellen einer Farbe zusammen.",
+ "missions": [
+  {
+   "id": "UB1",
+   "title": "Schrank eins",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      2,
+      2
+     ]
+    ],
+    "mergers": 1,
+    "splitters": 1,
+    "walls": 0.08,
+    "seed": 3987
+   },
+   "floors": [
+    "Archiv"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Schrank eins ist der älteste. Auf der Rückwand steht mit Bleistift ein Name: Lorentz. Er hat zwei Einspeisungen und zwei Anschlüsse, einen für den Rechner und einen für ein Bandgerät. Also erst sammeln, dann teilen."
+   },
+   "after": {
+    "from": "Leitrechner HL-1",
+    "text": "Warnung: Ich bin eingeschaltet. Das war nicht mehr vorgesehen. Warnung: Es folgen weitere Warnungen."
+   },
+   "description": "Sammle beide Quellen und teile den Strom auf zwei Senken.",
+   "hints": [
+    "Beide Quellen liegen dicht am Sammler. Geteilt wird erst, wenn aus zwei Leitungen eine geworden ist.",
+    "Der Sammler sitzt links oben, sein Ausgang zeigt nach Norden. Über die obere Kante geht es zum Splitter direkt über der rechten Senke. Der zweite Ast läuft am rechten Rand hinunter und unten herum zur Senke oben links."
+   ]
+  },
+  {
+   "id": "UB2",
+   "title": "Umgekehrt",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      2,
+      1
+     ],
+     [
+      "B",
+      1,
+      2
+     ]
+    ],
+    "mergers": 1,
+    "splitters": 1,
+    "walls": 0.05,
+    "seed": 5636
+   },
+   "floors": [
+    "Archiv"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Ich mach nebenan Licht. Violett kommt aus einer Leitung und muss an zwei Lampen. Dein Cyan kommt aus zwei Leitungen und muss an einen Anschluss. Genau umgekehrt also. So ist das hier unten zurzeit mit allem."
+   },
+   "after": {
+    "from": "Leitrechner HL-1",
+    "text": "Warnung vor Zugluft im Vorraum. Warnung vor der dritten Stufe. Warnung vor dem Herrn mit der Lampe: Er steht auf meinem Kabel."
+   },
+   "description": "Cyan braucht den Sammler, Violett den Splitter.",
+   "hints": [
+    "Cyan braucht nur die obere Kante, dort sitzt auch der Sammler. Der Rest des Bretts gehört Violett.",
+    "Der Splitter für Violett sitzt direkt über der nahen Senke. Der zweite Ast geht rechts an ihr vorbei nach Süden, an der unteren Kante nach Westen und kommt am linken Rand herum in die andere Senke."
+   ]
+  },
+  {
+   "id": "UB3",
+   "title": "Drei Leitungen",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      3,
+      1
+     ]
+    ],
+    "mergers": 2,
+    "walls": 0.08,
+    "seed": 4232
+   },
+   "floors": [
+    "Archiv"
+   ],
+   "before": {
+    "from": "Leitrechner HL-1",
+    "text": "Warnung: Zwei Quellen reichen nicht. Frau Doktor Lorentz hat mich für drei gebaut. Sie hat gesagt, wer warnen soll, darf nicht am Strom sparen."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Er redet von Lorentz, als wäre sie nur kurz aus dem Zimmer gegangen. Ich habe ihm nicht gesagt, wie lange das her ist. Er hat auch nicht gefragt."
+   },
+   "description": "Drei Quellen, zwei Sammler: Führe alles auf eine Leitung.",
+   "hints": [
+    "Gesammelt wird zweimal nacheinander. Die beiden Quellen rechts oben finden zuerst zusammen, die dritte stößt später dazu.",
+    "Der erste Sammler sitzt am rechten Rand, direkt unter einer Quelle. Von dort geht es nach Süden und an der unteren Kante nach Westen, wo die dritte Leitung von Norden in den zweiten Sammler fällt. Danach führt der Weg am linken Rand hinauf und von oben in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Der erste Leitrechner verlangt drei Quellen. Ich habe ihm erklärt, dass ich mit einer auskomme. Er hat mich davor gewarnt. Ich habe die Warnung zu meinen Akten genommen."
+     }
+    }
+   }
+  },
+  {
+   "id": "UB4",
+   "title": "Das Bandgerät",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      2,
+      2
+     ]
+    ],
+    "mergers": 1,
+    "splitters": 1,
+    "walls": 0.08,
+    "seed": 1862
+   },
+   "floors": [
+    "Archiv"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Neben ihm steht das Bandgerät, groß wie ein Kühlschrank. Darauf liegt alles, was HL-1 je gemeldet hat. Rechner und Gerät brauchen beide Strom, und dafür müssen wieder beide Quellen zusammen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Band dreht sich nicht. Der Antrieb sitzt fest, da hat seit Jahren keiner dran gedreht. Ich bau ihn aus und mach ihn gängig. Sag Mira, es dauert."
+   },
+   "description": "Sammle ganz unten und teile erst kurz vor den Senken.",
+   "hints": [
+    "Die beiden Senken liegen nebeneinander, geteilt wird erst direkt davor. Gesammelt wird an der unteren Kante.",
+    "Die obere Quelle läuft nach Osten und dann weit nach Süden bis zum Sammler. Die andere kommt aus der Ecke rechts unten. Gemeinsam geht es nach Westen, am linken Rand hinauf und von oben in den Splitter über der linken Senke."
+   ],
+   "reward": "tape"
+  },
+  {
+   "id": "R27",
+   "title": "Bandlaufwerk",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      2,
+      2
+     ]
+    ],
+    "mergers": 1,
+    "splitters": 1,
+    "walls": 0.07,
+    "seed": 7661
+   },
+   "floors": [
+    "Werkbank"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Laufwerk, entrostet und geölt. Zwei Einspeisungen, zwei Spulen. Erst beide Leitungen zusammen, dann an beide Spulen. Mach du den Probelauf, ich halt die Ohren zu."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Läuft. Auf der Spule klebt ein Etikett: Warnungen, Band eins von neun. Neun Bänder. Und mir hat er gesagt, er macht es kurz."
+   },
+   "description": "Werkstatt: Sammle beide Leitungen und teile sie auf zwei Spulen.",
+   "hints": [
+    "Gesammelt wird an der oberen Kante, geteilt in der Mitte, direkt neben beiden Senken.",
+    "Die untere Quelle steigt am linken Rand hinauf und trifft den Sammler von Süden. Gemeinsam geht es am rechten Rand hinunter und von unten in den Splitter."
+   ],
+   "kind": "repair",
+   "part": "tape"
+  },
+  {
+   "id": "UB5",
+   "title": "Band eins",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      2,
+      2
+     ],
+     [
+      "B",
+      1,
+      1
+     ]
+    ],
+    "mergers": 1,
+    "splitters": 1,
+    "walls": 0.05,
+    "seed": 267
+   },
+   "floors": [
+    "Archiv"
+   ],
+   "before": {
+    "from": "Leitrechner HL-1",
+    "text": "Band eins. Erste Warnung: Sektor null bewegt sich. Antwort der Bauleitung: weiterbauen. Für die nächsten Warnungen brauche ich Strom an beiden Anschlüssen. Violett bitte getrennt halten, es brummt im Ton."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Auf jede Warnung dieselbe Antwort, immer nur ein Wort: weiterbauen. Nach der zwanzigsten habe ich aufgehört mitzuschreiben. HL-1 hat nicht aufgehört."
+   },
+   "description": "Sammle Cyan und teile es wieder. Violett läuft für sich.",
+   "hints": [
+    "Violett bleibt ganz unten. Cyan wird in der Mitte gesammelt und erst an der oberen Kante geteilt.",
+    "Der Ausgang des Sammlers zeigt nach Osten. Am rechten Rand geht es hinauf und dann nach Westen in den Splitter über der nahen Senke. Der andere Ast macht eine Stufe nach unten und erreicht die Senke in der Ecke von Süden. Violett läuft an der unteren Kante unter der eigenen Quelle hindurch nach Osten."
+   ]
+  },
+  {
+   "id": "UB6",
+   "title": "Im Bandraum",
+   "spec": {
+    "reverse": {
+     "cols": 5,
+     "rows": 4,
+     "layers": 2,
+     "colors": [
+      "A",
+      "B"
+     ],
+     "splitters": [
+      1,
+      1
+     ],
+     "only": [
+      "A"
+     ],
+     "shafts": [
+      1,
+      1
+     ],
+     "len": [
+      5,
+      9
+     ],
+     "tries": 3,
+     "genLimit": 60000
+    },
+    "seed": 598
+   },
+   "floors": [
+    "Bandraum",
+    "Archiv"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Die übrigen Bänder liegen einen Stock tiefer. Cyan kommt oben aus zwei Leitungen und muss hinunter zum Regallicht. Violett kommt von unten und wird auf beiden Etagen gebraucht."
+   },
+   "after": {
+    "from": "Leitrechner HL-1",
+    "text": "Bänder zwei bis acht gefunden. Warnung: Der Text wiederholt sich. Die Ausschläge wiederholen sich nicht. Sie werden größer."
+   },
+   "description": "Cyan wird gesammelt, Violett geteilt. Beide wechseln die Etage.",
+   "hints": [
+    "Cyan wird im Archiv gesammelt und braucht danach nur einen Schacht. Violett wird im Bandraum geteilt, ein Ast bleibt unten.",
+    "Der Sammler sitzt dort, wo sich die beiden geraden Cyan-Leitungen treffen. Sein Ausgang zeigt nach Süden in den Schacht, unten geht es zurück nach Norden. Violett läuft geradeaus nach Norden in den Splitter: Ein Ast steigt an der oberen Kante auf und läuft nach Westen, der andere biegt unten nach Westen ab."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Mein Vorgänger hat neun Bänder gefüllt. Ich habe eine einzige Meldung verschickt und dann die Türen verriegelt. Ich beginne zu verstehen, warum er den anderen Weg für den besseren hielt."
+     }
+    }
+   }
+  },
+  {
+   "id": "UB7",
+   "title": "Quittungen",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      3,
+      1
+     ],
+     [
+      "B",
+      1,
+      1
+     ]
+    ],
+    "mergers": 2,
+    "walls": 0.05,
+    "seed": 405728
+   },
+   "floors": [
+    "Archiv"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Hier steht ein Ordner voller Quittungen. Auf jeder Warnung ein Stempel: gelesen. Mehr seh ich nicht, es ist zu dunkel. Leg die drei Cyan-Leitungen zusammen, Violett hab ich für die Leselampe."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Jede einzelne gelesen. Kein Name dabei, nur ein Haken in grüner Tinte, immer derselbe. Irgendwer hat das alles gewusst. Frag Mira, ob sie den Haken kennt. Ich frag sie nicht."
+   },
+   "description": "Drei Quellen Cyan auf eine Leitung. Violett läuft für sich.",
+   "hints": [
+    "Violett macht nur einen kleinen Bogen. Cyan sammelt zuerst unten und dann noch einmal am rechten Rand.",
+    "Der erste Sammler sitzt an der unteren Kante, sein Ausgang zeigt nach Westen. Von dort geht es in einer Stufe zum linken Rand, hinauf und über die ganze obere Kante. Am rechten Rand kommt die dritte Leitung von Westen dazu. Vor der Senke weicht Cyan noch einmal nach Westen aus."
+   ]
+  },
+  {
+   "id": "UB8",
+   "title": "Band neun",
+   "spec": {
+    "reverse": {
+     "cols": 5,
+     "rows": 4,
+     "layers": 2,
+     "colors": [
+      "A"
+     ],
+     "splitters": [
+      2,
+      2
+     ],
+     "shafts": [
+      1,
+      2
+     ],
+     "len": [
+      8,
+      14
+     ],
+     "tries": 3,
+     "genLimit": 60000
+    },
+    "seed": 402242
+   },
+   "floors": [
+    "Bandraum",
+    "Archiv"
+   ],
+   "before": {
+    "from": "Leitrechner HL-1",
+    "text": "Band neun fehlt im Regal. Ich warne ausdrücklich davor, im Archiv hinter die Wandplatte zu sehen. Diese Warnung ist Vorschrift. Sehen Sie bitte trotzdem nach."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Auf Band neun hört man, wie jemand den Stecker zieht, mitten im Wort. HL-1 hat es sich mit angehört. Dann hat er gesagt: Warnung vor Band neun."
+   },
+   "description": "Drei Quellen auf zwei Etagen, eine Senke, ein Schacht.",
+   "hints": [
+    "Zwei Quellen liegen im Bandraum, eine im Archiv. Unten wird zuerst gesammelt, dann reicht ein einziger Schacht.",
+    "Der untere Sammler sitzt an der oberen Kante, sein Ausgang zeigt nach Osten in den Schacht. Im Archiv geht es am rechten Rand nach Süden, dort kommt die dritte Leitung von Westen dazu. Direkt darunter biegt Cyan zur Senke ab."
+   ],
+   "logbook": {
+    "id": "L31",
+    "title": "Abschiedsmeldung HL-1",
+    "from": "Leitrechner HL-1",
+    "text": "Warnung vierhundertzwölf. Ich dämpfe Sektor null, so gut ich kann. Es reicht nicht, wenn oben weitergebaut wird. Antwort der Bauleitung: weiterbauen, und den Rechner abschalten. Ich wiederhole die Warnung: Es reicht ni",
+    "x": 3,
+    "y": 1,
+    "z": 1
+   }
+  },
+  {
+   "id": "UB9",
+   "title": "Der erste Rechner",
+   "spec": {
+    "reverse": {
+     "cols": 5,
+     "rows": 5,
+     "layers": 2,
+     "colors": [
+      "A",
+      "B"
+     ],
+     "splitters": [
+      1,
+      1
+     ],
+     "only": [
+      "B"
+     ],
+     "shafts": [
+      1,
+      2
+     ],
+     "len": [
+      6,
+      11
+     ],
+     "tries": 3,
+     "genLimit": 60000
+    },
+    "seed": 603179
+   },
+   "floors": [
+    "Bandraum",
+    "Archiv"
+   ],
+   "before": {
+    "from": "Leitrechner HL-1",
+    "text": "Eine Warnung habe ich noch. Sie ist neu. Ich brauche dafür beide Etagen, beide Farben und drei Schächte. Warnung: Das wird nicht leicht."
+   },
+   "after": {
+    "from": "Leitrechner HL-1",
+    "text": "Warnung vierhundertdreizehn: Der Boden unter dem Archiv wird warm. Das steht auf keinem der neun Bänder. Fragen Sie den zweiten Rechner. Er hat nie gewarnt. Er hat genehmigt."
+   },
+   "description": "Violett sammelt, Cyan teilt. Drei Schächte verbinden die Etagen.",
+   "hints": [
+    "Cyan beginnt im Archiv und endet zweimal im Bandraum. Violett sammelt oben und muss danach wieder hinunter. Von den drei Schächten gehören zwei Violett.",
+    "Cyan fällt gleich neben der Quelle hinab und wird unten an der oberen Kante geteilt. Violett steigt aus dem Bandraum in der Mitte auf und trifft den Sammler von Westen, die andere Leitung kommt am rechten Rand von Norden. Danach geht es am rechten Rand weiter nach Süden, hinab und unten zurück nach Norden."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Mein ältester Vorgänger hat noch eine Warnung. Er sagt, sie sei neu. Ich habe seine neun Bänder verglichen und bestätige das. Er braucht beide Etagen und drei Schächte."
+     }
+    }
+   }
+  }
+ ]
+}
