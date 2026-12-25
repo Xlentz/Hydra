@@ -298,7 +298,7 @@
     for (const v of level.valves || []) fixed.set(at(v.x, v.y, v.z), { kind: "valve", data: v }); // seit V2.29.0
     for (const s of level.stumps || []) fixed.set(at(s.x, s.y, s.z), { kind: "stump", data: s }); // seit V2.81.0
     const zone = stumpZones(level), near = (i, id) => zone.size > 0 && zone.has(i) && zone.get(i).some(q => q.id === id);
-    const nearText = id => `${STUMP_COLOR[id] || id} fließt neben einem ${STUMP_COLOR[id] || id}-Stumpf.`;
+    const nearText = id => `${STUMP_COLOR[id] || id} fließt neben einem ${id === "W" ? "W" : STUMP_COLOR[id] || id}-Stumpf.`;
     // Rohrpost (seit V2.46.0, Prototyp Akt III): zwei feste Stationen mit je einer festen Öffnung, beliebig weit
     // auseinander (auch andere Etage); neutral – jede Farbe, aber nur eine Leitung; in beide Richtungen; keine Pflicht.
     for (const t of level.tubes || []) for (const [e, o] of [["a", "b"], ["b", "a"]])
@@ -346,7 +346,7 @@
           if (f && f.kind === "stump") return fail("Der Fluss trifft auf einen Stumpf.");
           if (near(i, cur.id)) { // Sperrzone (V2.81.0); endet die Leitung davor, bleibt das offene Ende sichtbar
             if (f || map.get(i)) return fail(nearText(cur.id));
-            route.open.push(tag({ x, y, z, dir: out, from: at(px, py, pz) })); return fail(`Leitung unterbrochen – neben dem Stumpf darf ${STUMP_COLOR[cur.id] || cur.id} nicht weiter.`);
+            route.open.push(tag({ x, y, z, dir: out, from: at(px, py, pz) })); return fail(`Neben dem Stumpf darf kein ${STUMP_COLOR[cur.id] || cur.id} fließen.`);
           }
           // Ventil (seit V2.29.0 auf Etagen): festes Feld, nur Leitung seiner Kennung, nur in Pfeilrichtung, Pflicht
           if (f && f.kind === "valve") {

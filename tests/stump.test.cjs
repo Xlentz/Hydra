@@ -15,7 +15,7 @@ const L = { cols: 5, rows: 3, layers: 1, sources: [o('A', 0, 1, 0, { out: 1 })],
 check(E.simulateLayers(L, line).ok, 'ohne Stumpf fließt der Strom');
 let r = E.simulateLayers({ ...L, stumps: [o('A', 2, 0, 0)] }, line);
 check(!r.ok && why(r) === 'Cyan fließt neben einem Cyan-Stumpf.' && r.routes[0].errAt === 7, 'eigene Farbe in der Sperrzone: Meldung und Feld');
-r = E.simulateLayers({ ...L, stumps: [o('A', 2, 0, 0)] }, new Map([[6, S(0)]])); check(/unterbrochen – neben dem Stumpf/.test(why(r)) && r.routes[0].open.length === 1 && r.routes[0].open[0].x === 2, 'Leitung endet vor der Sperrzone: offenes Ende bleibt bekannt');
+r = E.simulateLayers({ ...L, stumps: [o('A', 2, 0, 0)] }, new Map([[6, S(0)]])); check(/^Neben dem Stumpf darf kein Cyan fließen/.test(why(r)) && r.routes[0].open.length === 1 && r.routes[0].open[0].x === 2, 'Leitung endet vor der Sperrzone: offenes Ende bleibt bekannt');
 check(E.simulateLayers({ ...L, stumps: [o('B', 2, 0, 0)] }, line).ok, 'andere Farbe darf vorbei');
 check(E.simulateLayers({ ...L, rows: 4, sources: [o('A', 0, 2, 0, { out: 1 })], targets: [o('A', 4, 2, 0, { entry: 3 })], stumps: [o('A', 2, 0, 0)] }, new Map([[11, S(0)], [12, S(0)], [13, S(0)]])).ok, 'zwei Felder Abstand genügen');
 check(E.simulateLayers({ ...L, targets: [o('A', 3, 1, 0, { entry: 3 })], stumps: [o('A', 4, 0, 0)] }, new Map([[6, S(0)], [7, S(0)]])).ok, 'schräg daneben ist erlaubt');
