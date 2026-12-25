@@ -60,7 +60,7 @@ function graftTrafos(r, spec) {
 // Danach kommen Hindernisse dazu, bis wieder genau eine Lösung bleibt. Zufall aus dem Seed, damit wiederholbar.
 function graftTubes(r, spec) {
   let st = (spec.seed * 2654435761) >>> 0 || 1; const R = () => { st ^= st << 13; st >>>= 0; st ^= st >> 17; st ^= st << 5; st >>>= 0; return st / 4294967296; };
-  const pick = a => a[Math.floor(R() * a.length)], big = { straight: 99, elbow: 99, splitter: 99, cross: 99, shaft: 99 }, lim = spec.budget && spec.trafo ? spec.budget : Infinity;
+  const pick = a => a[Math.floor(R() * a.length)], big = { straight: 99, elbow: 99, splitter: 99, merger: 99, cross: 99, shaft: 99 }, lim = spec.budget && spec.trafo ? spec.budget : Infinity;
   const L = { ...r.level, walls: [...r.level.walls], tubes: [] }, idx = o => (o.z * L.rows + o.y) * L.cols + o.x;
   const map = toPlacements(L, r.solution, E.portsFor), minGap = spec.minGap || 3;
   const add = (a, b) => L.tubes.push({ id: 'R' + (L.tubes.length + 1), a, b });

@@ -22,11 +22,12 @@ global.window = global.window || global; require('../src/engine.js'); const E = 
 const { gen: mergeGen } = require('./mergegen.cjs'); // V2.78.0: Phasen mit Sammlern (spec.mergers oder spec.reverse, Kapitel 34)
 const TYPES = ['straight', 'elbow', 'splitter', 'merger', 'cross', 'shaft'];
 // V2.71.0: Werksquellen heißen alle W; serves = Farben, die sie in der Lösung der letzten Phase versorgen. Sie erscheinen mit der ersten davon.
-const inIds = (ids, o) => o.raw ? o.serves.some(id => ids.includes(id)) : ids.includes(o.tok || o.id);
+const inIds = (ids, o) => o.raw && !o.tok ? o.serves.some(id => ids.includes(id)) : ids.includes(o.tok || o.id);
 // V2.78.0: Hat eine Farbe mehrere Quellen, heißt die zweite in spec.grow "+A", die dritte "++A"; sie kann später erscheinen als die erste.
-const plain = ids => [...new Set(ids.map(t => t.replace(/^\++/, '')))];
+// V2.79.0: "~A" = Werksquelle, die über einen Umspanner in die Stadtleitung derselben Farbe kommt (Kapitel 35).
+const plain = ids => [...new Set(ids.map(t => t.replace(/^[+~]+/, '')))];
 function tokens(L) { const n = {}; return { ...L, sources: L.sources.map(s => { if (s.raw) return s; const k = n[s.id] = (n[s.id] || 0) + 1; return k > 1 ? { ...s, tok: '+'.repeat(k - 1) + s.id } : s; }) }; }
-const mergersOf = L => { const n = {}; for (const s of L.sources) if (!s.raw) n[s.id] = (n[s.id] || 0) + 1; return Object.values(n).reduce((a, k) => a + k - 1, 0); };
+const mergersOf = L => { const n = {}; for (const s of L.sources) if (!s.raw || s.tok) { const c = s.raw ? s.tok.slice(1) : s.id; n[c] = (n[c] || 0) + 1; } return Object.values(n).reduce((a, k) => a + k - 1, 0); };
 const sub = (L, ids) => ({ ...L, sources: L.sources.filter(s => inIds(ids, s)), targets: L.targets.filter(t => ids.includes(t.id)) });
 const rebuildOf = (a, b) => { let n = 0; for (const [k, p] of a) if (sig(b.get(k)) !== sig(p)) n++; return n; }; // Felder des alten Netzes, die sich ändern
 
@@ -45,6 +46,7 @@ function makePhases(spec) {
   const N = LF.cols * LF.rows, idx = o => (o.z * LF.rows + o.y) * LF.cols + o.x;
   const SF = toPlacements(LF, r.solution, E.portsFor), end = E.simulateLayers(LF, SF); if (!end.ok) return null;
   if (LF.trafos) LF.sources = LF.sources.map((s, i) => s.raw ? { ...s, serves: [...new Set(end.routes[i].path.filter(q => q.kind === 'trafo').map(q => q.id))] } : s);
+  if (mg) LF.sources = LF.sources.map(s => s.raw && s.serves.length === 1 && LF.sources.some(o => !o.raw && o.id === s.serves[0]) ? { ...s, tok: '~' + s.serves[0] } : s);
   const grown = spec.grow.flat(), base = [...new Set([...LF.targets.map(t => t.id), ...LF.sources.filter(s => s.tok).map(s => s.tok)])].filter(id => !grown.includes(id));
   if (!base.length) return null;
   const idsAt = [base]; for (const g of spec.grow) idsAt.push([...idsAt[idsAt.length - 1], ...g]);

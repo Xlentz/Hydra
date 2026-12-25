@@ -1,0 +1,472 @@
+{
+ "chapter": 35,
+ "act": 6,
+ "title": "Gemeinsame Leitung",
+ "recap": "Bisher: HL-4 hat den Baustopp neu verhängt. Solange er früher galt, brach keine einzige Quelle auf. Auf seiner Abschaltung sitzt wieder der grüne Haken. Er verweist auf den fünften Rechner, der mit allen redet, auch mit unten.",
+ "intro": "HL-5 hat zwischen Stadt und Werk vermittelt, und sein Strom kommt von beiden: Der Werksstrom wird umgespannt und fließt im Sammler mit dem Stadtstrom derselben Farbe zusammen. Auch die Rohrpost ist hier wieder in Betrieb.",
+ "missions": [
+  {
+   "id": "UE1",
+   "title": "Bitte warten",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      2,
+      1
+     ]
+    ],
+    "mergers": 1,
+    "walls": 0.04,
+    "mix": {
+     "A": 1
+    },
+    "seed": 239
+   },
+   "floors": [
+    "Zentrale"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Schrank fünf ist eine alte Telefonvermittlung, mit Stöpseln und Kopfhörer. Er nimmt nur Strom, in dem Stadt und Werk zusammen sind. Spann den Werksstrom um und führ ihn im Sammler mit dem Stadtstrom zusammen."
+   },
+   "after": {
+    "from": "Leitrechner HL-5",
+    "text": "Vermittlung, guten Tag. Ich habe zwei Teilnehmer in der Leitung: die Stadt und unten. Bitte legen Sie nicht auf."
+   },
+   "description": "Führe Stadtstrom und Werksstrom in Cyan zusammen.",
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Schrank fünf ist eine Vermittlung. Er verlangt Strom von der Stadt und vom Werk, in einer einzigen Leitung. Ich habe beides immer getrennt gehalten. Das war vermutlich mein Fehler."
+     }
+    }
+   },
+   "hints": [
+    "Der Sammler sitzt direkt vor der Senke, sein Ausgang zeigt nach Westen. Eine Leitung kommt von Norden hinein, die andere von Osten.",
+    "Der Werksstrom geht links unten durch den Umspanner, dann unter seiner eigenen Quelle hindurch und in der mittleren Spalte wieder hinauf. Die Stadtleitung macht oben einen großen Bogen um das Hindernis."
+   ]
+  },
+  {
+   "id": "UE2",
+   "title": "Weiterleitung",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      2,
+      1
+     ]
+    ],
+    "mergers": 1,
+    "walls": 0.04,
+    "mix": {
+     "A": 1
+    },
+    "posts": [
+     "W"
+    ],
+    "seed": 891
+   },
+   "floors": [
+    "Zentrale"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der schickt den Werksstrom durch die Rohrpost, weil da angeblich keiner mithört. Häng die Leitung dran, spann sie um, und dann alles auf einen Anschluss."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Eben fällt mir eine Kapsel vor die Füße. Drin ein Zettel: Frau Okafor lässt fragen, ob Sie schon gegessen haben. Der Kasten vermittelt auch, wenn ihn keiner darum bittet."
+   },
+   "description": "Nutze die Rohrpost und sammle beide Leitungen.",
+   "hints": [
+    "Der Werksstrom geht unten nach Westen durch den Umspanner und gleich dahinter in die Rohrpost. Am anderen Ende kommt er zwei Reihen höher wieder heraus.",
+    "Der Sammler sitzt unter dem Hindernis, sein Ausgang zeigt nach Osten. Die Stadtleitung kommt von Westen, der Werksstrom von Süden. Danach geht es am rechten Rand hinunter."
+   ]
+  },
+  {
+   "id": "UE3",
+   "title": "Störung in der Leitung",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      2,
+      1
+     ],
+     [
+      "B",
+      1,
+      1
+     ]
+    ],
+    "mergers": 1,
+    "walls": 0.04,
+    "mix": {
+     "A": 1
+    },
+    "fault": "bruch",
+    "seed": 25578
+   },
+   "floors": [
+    "Zentrale"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Mitten im Satz ist die Leitung gerissen, direkt hinter dem Sammler. HL-5 sagt, das war kein Zufall. Unten mag es nicht, wenn alle durcheinanderreden."
+   },
+   "after": {
+    "from": "Leitrechner HL-5",
+    "text": "Verbindung wiederhergestellt. Unten lässt ausrichten: zu laut. Die Stadt lässt ausrichten: zu leise. Ich habe beiden gesagt, der andere bitte um Entschuldigung."
+   },
+   "description": "Hinter dem Sammler ist die Leitung gerissen. Flicke sie.",
+   "hints": [
+    "Violett und der Umspanner bleiben, wie sie sind. Der Strom muss unter dem Riss hindurch, durch die unterste Reihe.",
+    "Der Sammler rückt eine Reihe tiefer, sein Ausgang zeigt jetzt nach Süden. An seinem alten Platz lenkt ein Bogen den umgespannten Strom nach Süden hinein."
+   ]
+  },
+  {
+   "id": "UE4",
+   "title": "Zwei Stimmen",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      2,
+      1
+     ],
+     [
+      "B",
+      1,
+      1
+     ]
+    ],
+    "mergers": 1,
+    "walls": 0.03,
+    "mix": {
+     "A": 2
+    },
+    "seed": 513
+   },
+   "floors": [
+    "Zentrale"
+   ],
+   "before": {
+    "from": "Leitrechner HL-5",
+    "text": "Unten meldet sich mit zwei Stimmen zugleich. Ich kann nur eine übersetzen. Bitte sammeln Sie beide, bevor sie in den Umspanner gehen. Violett ist die Wartemusik."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Hinter der Rückwand hat es aufgehört zu ticken. Der Taktgeber, das Pendel ist ab. Ohne den reden alle durcheinander. Ich nehm ihn mit."
+   },
+   "description": "Zwei Werksquellen, ein Umspanner. Sammle vorher.",
+   "reward": "pacer",
+   "hints": [
+    "Violett läuft in der zweiten Reihe gerade nach Osten. Der Sammler sitzt direkt vor dem Umspanner, sein Ausgang zeigt nach Westen.",
+    "Die linke Werksquelle geht unten um sich selbst herum und in der Reihe über dem Umspanner nach Osten, sie kommt von Norden in den Sammler. Die rechte macht einen kleinen Bogen nach oben und kommt von Osten."
+   ]
+  },
+  {
+   "id": "R30",
+   "title": "Taktgeber",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      2,
+      1
+     ]
+    ],
+    "mergers": 1,
+    "walls": 0.05,
+    "mix": {
+     "A": 1
+    },
+    "seed": 2500
+   },
+   "floors": [
+    "Werkbank"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Taktgeber, mit neuem Pendel. Er hat zwei Eingänge, einmal Stadt, einmal Werk. Rund läuft er nur, wenn beide ziehen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Tick, tack. Ich hab die Hand auf den Boden gelegt. Da klopft was im selben Takt. Ich schreib es auf, aber ich sag es keinem."
+   },
+   "description": "Werkstatt: Führe Stadtstrom und Werksstrom zusammen.",
+   "kind": "repair",
+   "part": "pacer",
+   "hints": [
+    "Der Sammler sitzt gleich neben dem Umspanner, sein Ausgang zeigt nach Osten.",
+    "Die Stadtleitung läuft unten nach Westen und steigt in der Spalte unter dem Hindernis von Süden in den Sammler. Dahinter führen zwei Bögen hinauf zur Senke."
+   ]
+  },
+  {
+   "id": "UE5",
+   "title": "Durchgestellt",
+   "spec": {
+    "reverse": {
+     "cols": 5,
+     "rows": 4,
+     "layers": 2,
+     "colors": [
+      "A",
+      "B"
+     ],
+     "splitters": [
+      0,
+      1
+     ],
+     "shafts": [
+      1,
+      1
+     ],
+     "len": [
+      6,
+      10
+     ],
+     "tries": 3,
+     "genLimit": 60000
+    },
+    "mix": {
+     "*": 1
+    },
+    "posts": [
+     "B"
+    ],
+    "tubeDecoys": 1,
+    "budget": 100000,
+    "seed": 35955
+   },
+   "floors": [
+    "Kabelraum",
+    "Zentrale"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "HL-5 hat gefragt, ob er Brandt etwas von mir ausrichten soll. Ich habe Nein gesagt. Er hat es trotzdem durchgestellt. Jetzt braucht er beide Etagen. Nur eine der beiden Rohrposten hilft dir weiter."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Antwort von Brandt, per Kapsel: ein belegtes Brot. Kein Wort dazu. HL-5 sagt, das sei mehr, als er in manchen Jahren von unten bekommen habe."
+   },
+   "description": "Zwei Etagen, zwei Rohrposten. Nur eine hilft dir.",
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "HL-5 will zwischen Frau Okafor und Herrn Brandt vermitteln. Ich habe ihm die Erfolgsaussichten berechnet. Er sagt, darum gehe es nicht. Er braucht beide Etagen. Nur eine der beiden Rohrposten hilft Ihnen weiter."
+     }
+    }
+   },
+   "hints": [
+    "Im Kabelraum sitzt der Sammler am linken Rand neben dem Umspanner, sein Ausgang zeigt nach Norden. Dahinter geht Cyan durch den Schacht hinauf.",
+    "Violett steigt in der Spalte links von seiner Quelle am oberen Rand in die Zentrale und biegt dort nach Osten in die Rohrpost. Die Rohrpost im Kabelraum brauchst du nicht."
+   ]
+  },
+  {
+   "id": "UE6",
+   "title": "Unten meldet sich",
+   "spec": {
+    "reverse": {
+     "cols": 5,
+     "rows": 4,
+     "layers": 2,
+     "colors": [
+      "A",
+      "B"
+     ],
+     "splitters": [
+      0,
+      1
+     ],
+     "shafts": [
+      1,
+      1
+     ],
+     "len": [
+      5,
+      9
+     ],
+     "tries": 3,
+     "genLimit": 60000
+    },
+    "mix": {
+     "*": 1
+    },
+    "grow": [
+     [
+      "~B"
+     ]
+    ],
+    "rebuild": 2,
+    "budget": 100000,
+    "fit": 3,
+    "maxWalls": 4,
+    "minPieces": 6,
+    "seed": 31514
+   },
+   "floors": [
+    "Kabelraum",
+    "Zentrale"
+   ],
+   "before": {
+    "from": "Leitrechner HL-5",
+    "text": "Ich stelle jetzt eine Verbindung nach unten her. Legen Sie bitte zuerst die Leitungen der Stadt. Ob sich danach jemand meldet, entscheidet unten."
+   },
+   "growText": [
+    "Da ist unten. Nicht im Kabelraum, sondern hier oben in der Zentrale. Die neue Werksquelle gehört zu Violett, der Umspanner direkt darunter wartet schon."
+   ],
+   "after": {
+    "from": "Leitrechner HL-5",
+    "text": "Unten fragt, wo die Stimmen geblieben sind. Ich habe gesagt: im Urlaub. Es war sehr lange still in der Leitung."
+   },
+   "description": "Lege die Stadtleitungen. Danach bricht das Werk auf.",
+   "hints": [
+    "Cyan geht in der Zentrale oben herum und am rechten Rand durch den Schacht. Violett läuft am unteren Rand nach Westen und dort durch den Schacht hinunter.",
+    "Cyan bleibt, wie es ist. Am Platz des linken Schachts sitzt jetzt der Sammler, sein Ausgang zeigt nach Westen. Der Schacht rückt ein Feld weiter nach links. Der Werksstrom fällt gerade nach Süden durch den Umspanner hinein."
+   ]
+  },
+  {
+   "id": "UE7",
+   "title": "Gesprächsnotiz",
+   "spec": {
+    "reverse": {
+     "cols": 5,
+     "rows": 4,
+     "layers": 2,
+     "colors": [
+      "A",
+      "B"
+     ],
+     "splitters": [
+      0,
+      1
+     ],
+     "shafts": [
+      1,
+      1
+     ],
+     "len": [
+      5,
+      9
+     ],
+     "tries": 3,
+     "genLimit": 60000
+    },
+    "mix": {
+     "*": 1
+    },
+    "budget": 100000,
+    "seed": 2877
+   },
+   "floors": [
+    "Kabelraum",
+    "Zentrale"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "HL-5 hat jedes Gespräch mitgeschrieben. Die Notizen stecken hinter der Wandplatte in der Zentrale, oben links in der Ecke. Für das Leselicht brauche ich Strom auf beiden Etagen."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Am Rand der letzten Notiz steht ein Wort in grüner Tinte: lächerlich. Den Haken darunter kenne ich inzwischen auswendig. Den Namen dazu noch nicht."
+   },
+   "description": "Zwei Etagen. Stadt- und Werksstrom gehören zusammen.",
+   "logbook": {
+    "id": "L34",
+    "title": "Abschiedsmeldung HL-5",
+    "from": "Leitrechner HL-5",
+    "text": "Letztes Gespräch, drei Teilnehmer. Die Bauleitung sagt: abschalten. Unten sagt: nicht abschalten. Ich habe beides ausgerichtet, wörtlich, zum ersten Mal ohne Höflichkeiten. Die Bauleitung hat aufgelegt. Unten ist noch dran. Falls jemand diese Leitung findet: Bitte legen Sie nicht auf.",
+    "x": 0,
+    "y": 0,
+    "z": 1
+   },
+   "hints": [
+    "Cyan wechselt am linken Rand gleich über seiner Quelle in den Kabelraum. Violett läuft in der Zentrale am oberen Rand nach Osten und geht erst in der Ecke durch den Schacht.",
+    "Der Sammler sitzt im Kabelraum am oberen Rand, sein Ausgang zeigt nach Osten. Der Werksstrom steigt gerade durch den Umspanner nach Norden hinein, die Stadtleitung kommt von Westen."
+   ]
+  },
+  {
+   "id": "UE8",
+   "title": "Gemeinsame Leitung",
+   "spec": {
+    "reverse": {
+     "cols": 5,
+     "rows": 5,
+     "layers": 2,
+     "colors": [
+      "A",
+      "B"
+     ],
+     "splitters": [
+      1,
+      1
+     ],
+     "only": [
+      "A"
+     ],
+     "shafts": [
+      1,
+      1
+     ],
+     "len": [
+      5,
+      10
+     ],
+     "tries": 3,
+     "genLimit": 60000
+    },
+    "mix": {
+     "A": 1
+    },
+    "budget": 300000,
+    "seed": 940
+   },
+   "floors": [
+    "Kabelraum",
+    "Zentrale"
+   ],
+   "before": {
+    "from": "Leitrechner HL-5",
+    "text": "Ein Gespräch noch, über beide Etagen. Cyan kommt von der Stadt und von unten, Violett geht an zwei Mithörer. Bitte sehr sorgfältig. Unten möchte zum ersten Mal selbst etwas sagen."
+   },
+   "after": {
+    "from": "Leitrechner HL-5",
+    "text": "Nachricht von unten, wörtlich, ein Wort: Fünf. Sonst richte ich immer noch etwas Freundliches dazu aus. Mir fällt nichts ein. Fragen Sie den sechsten Rechner. Er war als Letzter wach."
+   },
+   "description": "Cyan sammelt über zwei Etagen, Violett teilt sich.",
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "HL-5 bereitet ein letztes Gespräch vor. Cyan kommt von der Stadt und von unten, Violett geht an zwei Mithörer. Einer davon bin ich. Ich habe noch nie nur zugehört."
+     }
+    }
+   },
+   "hints": [
+    "Beide Farben wechseln die Etage: Cyan am oberen Rand, Violett am linken. Gesammelt wird im Kabelraum, geteilt in der Zentrale.",
+    "Der Sammler sitzt direkt hinter dem Umspanner, sein Ausgang zeigt nach Norden. Die Stadtleitung kommt über zwei Bögen von Süden hinein. Oben teilt sich Violett direkt neben dem Schacht: Ein Ast geht nach Norden, der andere nach Osten."
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 # Akt VI „Die sechs Rechner“ – Kapitelplan (24.12.2026)
 
 Status: **freigegeben am 24.12.2026** (alle vier Entscheidungen wie vorgeschlagen, dazu „Nachtschicht“ in Kapitel 28 → „Spätschicht“). Umgesetzt ist der
-Prototyp (V2.74.0) und die Kapitel 31 (V2.75.0), 32 (V2.76.0), 33 (V2.77.0) und 34 (V2.78.0). Grundlage: `docs/STORY-GESAMTBILD.md` (Akt VI, Kopf 5, Wendung W4, Easter Egg 10),
+Prototyp (V2.74.0) und die Kapitel 31 (V2.75.0), 32 (V2.76.0), 33 (V2.77.0), 34 (V2.78.0) und 35 (V2.79.0). Grundlage: `docs/STORY-GESAMTBILD.md` (Akt VI, Kopf 5, Wendung W4, Easter Egg 10),
 Abschlusstext von Akt V, offene Fäden aus `docs/STORY-AKT5-PLAN.md`.
 
 ## Rahmen
@@ -179,3 +179,24 @@ in 50 Sekunden auf vier Kernen. Noch ohne Sammler: `faultgen`, `phasegen`, `graf
 - **Übergang zu Kapitel 35:** „Fragen Sie den fünften Rechner. Er redet mit allen. Auch mit unten.“
 - **Technik:** `phasegen` mit Sammlern (`grow:[["+A"]]`), Feld `phase` auch an normalen Quellen. Suche je 40–50 s: eine Etage 1 bis 456 Bretter je Art,
   zwei Etagen 0 bis 16. Der Spielstand bleibt unverändert.
+
+## Stand V2.79.0 (Kapitel 35)
+| ID | Titel | Inhalt | Ziel | Suchaufwand |
+|---|---|---|---|---|
+| UE1 | Bitte warten | Stadt- und Werksstrom in Cyan | – | 3.279 |
+| UE2 | Weiterleitung | dazu Rohrpost | – | 11.671 |
+| UE3 | Störung in der Leitung | Störfall: Riss hinter dem Sammler | 5 | 16.260 |
+| UE4 | Zwei Stimmen | zwei Werksquellen vor einem Umspanner, Fund Taktgeber | – | 25.598 |
+| R30 | Taktgeber | Werkstatt | – | 869 |
+| UE5 | Durchgestellt | zwei Etagen, Rohrpost und eine Täuschung | – | 40.049 |
+| UE6 | Unten meldet sich | zwei Etagen, eine Werksquelle wächst nach | 5 | 65.119 |
+| UE7 | Gesprächsnotiz | zwei Etagen, Logbuch L34 | – | 80.312 |
+| UE8 | Gemeinsame Leitung | zwei Etagen, sammeln und teilen | – | 298.926 |
+
+- **HL-5** vermittelt: Er richtet Nachrichten aus und macht sie dabei höflicher. Unten hat ihm geantwortet, er war der einzige, der mit dem Werk sprach.
+- **Vorbereitung Kopf 5:** Unten schickt zum ersten Mal ein eigenes Wort: „Fünf.“ Dass das Archiv der Ort ist, löst erst Kapitel 36 auf.
+- **Spur für W4:** Am Rand der letzten Notiz steht in grüner Tinte „lächerlich“, darunter der bekannte Haken. Der Name fehlt noch.
+- **Mira und Brandt:** HL-5 stellt ungefragt eine Nachricht durch, Brandt antwortet mit einem belegten Brot. Versöhnt sind sie nicht.
+- **Übergang zu Kapitel 36:** „Fragen Sie den sechsten Rechner. Er war als Letzter wach.“
+- **Technik:** `mergegen` mit `mix`, `posts` und `decoys`, `phasegen` mit `"~A"`. Suche je 22–80 s: je Art 1 bis mehrere Hundert Bretter; zwei Sammler mit
+  Rohrpost über zwei Etagen lieferten keines. Der Spielstand bleibt unverändert.

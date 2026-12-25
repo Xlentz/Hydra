@@ -100,4 +100,15 @@ check(right / parts > 0.9, `Auto: ${right} von ${parts} Teilen sofort richtig od
   check(L && !L.phases[0].inventory.merger && L.phases[1].inventory.merger === 1 && L.phases[1].minChanges === 4, 'Phasen: Sammler kommt als Nachschub, Ziel stimmt');
   const story = window.HydraStory.find(c => c.chapter === 34).missions;
   check(story.every(m => m.phases && m.sources.some(q => q.phase)) && story.some(m => m.phases.length === 3) && story.some(m => new Set(m.sources.filter(q => q.phase === 1).map(q => q.id)).size === 2), 'Kapitel 34: überall wächst eine Quelle derselben Farbe nach, einmal zwei zugleich, einmal drei Phasen'); }
+{ // V2.79.0: Stadt- und Werksstrom in einer Farbe (Kapitel 35) – mix, Rohrpost auf Sammler-Brettern, Werksquelle wächst nach
+  const { gen } = require('../tools/mergegen.cjs'), { solve } = require('../tools/layersolve.cjs'), { makePhases } = require('../tools/phasegen.cjs');
+  const one = { cols: 5, rows: 5, layers: 1, net: [['A', 2, 1]], mergers: 1, walls: 0.04, mix: { A: 1 } }, g = gen(one, 239), L = g && g.level;
+  check(L && L.sources.filter(s => s.raw).length === 1 && L.sources.filter(s => s.id === 'A').length === 1 && L.trafos.length === 1 && solve(L, 3).count === 1, 'mix: eine Cyan-Quelle wird Werksquelle mit Umspanner, genau eine Lösung');
+  const noTrafo = { ...L, trafos: [], walls: [...L.walls, ...L.trafos.map(({ x, y, z }) => ({ x, y, z }))] }; check(L && solve(noTrafo, 2).count === 0, 'mix: ohne Umspanner nicht lösbar');
+  const src = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../tools/story-src/kapitel-35.json'), 'utf8')), two = gen(src.missions.find(m => m.id === 'UE4').spec, 513).level;
+  check(two.sources.filter(s => s.raw).length === 2 && two.trafos.length === 1 && !two.sources.some(s => s.id === 'A'), 'mix: zwei Werksquellen, ein Umspanner hinter dem Sammler');
+  const ms = window.HydraStory.find(c => c.chapter === 35).missions, col = m => m.trafos[0].id;
+  check(ms.length === 9 && ms.every(m => m.sources.some(s => s.raw) && m.inventory.merger >= 1 && m.targets.some(t => t.id === col(m))), 'Kapitel 35: überall Werksstrom, Umspanner und Sammler');
+  check(ms.filter(m => m.id !== 'UE4').every(m => m.sources.some(s => s.id === col(m)) && /Werksstrom/.test(m.hints[2]) && /Stadtleitung/.test(m.hints[2])), 'Kapitel 35: dritter Hinweis beschreibt Stadtleitung und Werksstrom');
+  const p = ms.find(m => m.id === 'UE6'), w = p.sources.find(s => s.raw); check(w.phase === 1 && !E.phaseHas(p, 0, w) && E.phaseNew(p, 1, w) && p.phases[1].ids.join() === 'B' && !p.phases[0].inventory.merger, 'Phasen: Werksquelle wächst nach, Sammler als Nachschub'); }
 console.log(fails ? `FEHLER: ${fails}` : 'Alle Sammler-Tests bestanden.'); process.exit(fails ? 1 : 0);

@@ -64,9 +64,13 @@ function describe(L, route) {
 const rawName = (L, x) => 'Werksstrom' + (L.sources.filter(s => s.raw).length < 2 ? '' : ' zu ' + [...new Set(x.path.filter(q => q.kind === 'trafo').map(q => COLW[q.id]))].sort().join(' und '));
 
 // V2.75.0: alle Leitungen einer gesammelten Farbe beschreiben, die Leitung bis zur Senke zuletzt
+// V2.79.0: Werksleitungen zählen zu der Farbe, in die sie umgespannt werden (Kapitel 35)
+const rawRoute = (lv, routes, x) => !!lv.sources[routes.indexOf(x)].raw;
+function flowColor(lv, routes, x) { if (!rawRoute(lv, routes, x)) return x.id; const c = r => (r.path.find(q => q.kind === 'trafo') || {}).id; return c(x) || routes.filter(r => rawRoute(lv, routes, r)).map(c).find(Boolean); }
+const members = (lv, routes, id) => (lv.inventory.merger || 0) > 0 ? routes.filter(x => flowColor(lv, routes, x) === id) : routes.filter(x => x.id === id);
 function gathered(lv, routes, id) {
-  const ends = x => x.path.some(q => q.kind === 'target'), W = ['Eine Leitung', 'Die andere', 'Die dritte'];
-  return routes.filter(x => x.id === id).sort((a, b) => ends(a) - ends(b)).map((x, i) => W[i] + ' ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
+  const ends = x => x.path.some(q => q.kind === 'target'), W = ['Eine Leitung', 'Die andere', 'Die dritte'], all = members(lv, routes, id), raws = all.filter(x => rawRoute(lv, routes, x)).length; let n = 0;
+  return all.sort((a, b) => ends(a) - ends(b)).map(x => (raws === 1 && rawRoute(lv, routes, x) ? 'Der Werksstrom' : raws === 1 && all.length === 2 ? 'Die Stadtleitung' : W[n++]) + ' ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
 }
 function build(n) {
   const T = JSON.parse(fs.readFileSync(path.join(SRC, typeof n === 'string' ? n : `kapitel-${n}.json`), 'utf8'));
@@ -80,7 +84,7 @@ function build(n) {
       const res = E.simulateLayers(lv, g.nets[g.nets.length - 1]); if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt das Netz der letzten Phase ab`);
       usedZ = res.routes; const gids = lv.phases[lv.phases.length - 1].ids; // V2.58.0: wachsen zwei Farben zugleich nach, beschreibt der Hinweis beide
       // V2.71.0: Kommt die Farbe aus einem Umspanner, beschreibt der Hinweis die Werksleitung, die ihn versorgt
-      const isRaw = x => lv.sources[res.routes.indexOf(x)].raw, many = gids.filter(id => lv.sources.filter(s => s.id === id && !s.raw).length > 1), show = [...new Set(gids.filter(id => !many.includes(id)).map(id => res.routes.find(x => isRaw(x) ? x.path.some(q => q.kind === 'trafo' && q.id === id) : x.id === id)))];
+      const isRaw = x => lv.sources[res.routes.indexOf(x)].raw, many = gids.filter(id => members(lv, res.routes, id).length > 1), show = [...new Set(gids.filter(id => !many.includes(id)).map(id => res.routes.find(x => isRaw(x) ? x.path.some(q => q.kind === 'trafo' && q.id === id) : x.id === id)))];
       h3 = [...many.map(id => COLW[id] + ' am Ende: ' + gathered(lv, res.routes, id)), // V2.78.0: gesammelte Farbe – alle Leitungen
         ...show.map(x => (isRaw(x) ? rawName(lv, x) : COLW[x.id]) + ' am Ende: ' + describe(lv, x).replace(/\.$/, '') + '.')].join(' ');
     } else if (m.spec && m.spec.fault) { // Störfall (seit V2.37.0, Prototyp): Startbrett mit altem Netz, Ziel = kleinste Zahl an Eingriffen
@@ -94,10 +98,10 @@ function build(n) {
       const hit = res.routes.filter(x => x.path.some(q => changed.has(q.index))), isRaw = x => lv.sources[res.routes.indexOf(x)].raw;
       const show = hit.length && hit.every(isRaw) ? hit : [hit[0] || res.routes[0]]; // V2.70.0: ändern sich zwei Werksleitungen, beschreibt der Hinweis beide
       usedZ = res.routes;
-      const many = hit.length && lv.sources.filter(s => s.id === hit[0].id && !s.raw).length > 1; // V2.77.0: Farbe mit mehreren Quellen – alle Leitungen bis zum Sammler beschreiben
-      h3 = many ? COLW[hit[0].id] + ' nach der Reparatur: ' + gathered(lv, res.routes, hit[0].id)
+      const hc = hit.length && flowColor(lv, res.routes, hit[0]), many = hit.length && members(lv, res.routes, hc).length > 1; // V2.77.0: Farbe mit mehreren Quellen – alle Leitungen bis zum Sammler beschreiben
+      h3 = many ? COLW[hc] + ' nach der Reparatur: ' + gathered(lv, res.routes, hc)
         : show.map(x => (isRaw(x) ? rawName(lv, x) : COLW[x.id]) + ' nach der Reparatur: ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
-    } else if (m.spec && (m.spec.trafo || m.spec.posts)) { // V2.72.0: Neubau mit Umspanner und/oder Rohrpost auf einem Leitungsbrett (Kapitel 29), tools/graft.cjs
+    } else if (m.spec && (m.spec.trafo || m.spec.posts) && !m.spec.mergers && !m.spec.reverse) { // V2.72.0: Neubau mit Umspanner und/oder Rohrpost auf einem Leitungsbrett (Kapitel 29), tools/graft.cjs
       const r = graft(m.spec); if (!r) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein Level`);
       lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor)), isRaw = x => lv.sources[res.routes.indexOf(x)].raw;
       if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt die Solver-Lösung ab`);
@@ -114,7 +118,7 @@ function build(n) {
       const r = mergeGen(m.spec, m.spec.seed); if (!r) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein Sammler-Level`);
       lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));
       if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt die Solver-Lösung ab`);
-      usedZ = res.routes; const id = ['A', 'B', 'C'].find(c => lv.sources.filter(s => s.id === c && !s.raw).length > 1);
+      usedZ = res.routes; const id = ['A', 'B', 'C'].find(c => members(lv, res.routes, c).length > 1);
       h3 = COLW[id] + ': ' + gathered(lv, res.routes, id);
     } else if (m.spec && m.spec.raw) { // V2.68.0: Umspanner (Akt V), Generator tools/trafogen.cjs; Hinweis drei beschreibt die Werksleitungen
       const r = trafoGen(m.spec, m.spec.seed); if (!r) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein Umspanner-Level`);

@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.78.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.79.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -481,6 +481,16 @@ with sync_playwright() as p:
     k34=pg.evaluate("["+chips+",!!document.querySelector('[data-piece=\"merger\"]'),document.documentElement.scrollHeight<=innerHeight]")
     check('Kapitel 34: Phase 2 mit Ziel A×2 → A und Sammler in der Leiste',k34==[['0/4','A×2→A'],True,True],k34)
     pg.click('#exitGame');pg.wait_for_selector('.story-chapter')
+    # V2.79.0: Kapitel 35 – Zielanzeige für Stadt- und Werksstrom, zwei Werksquellen, Werksquelle wächst nach
+    def k35(done_ids,phases='{}'):
+        pg.evaluate("([ids,ph])=>{const done={};for(const ch of HydraStory.filter(c=>c.chapter<35))for(const m of ch.missions)done[m.id]=1;for(const i of ids)done[i]=1;localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{},story:{done,choices:{hl7:'restart'},phases:JSON.parse(ph)}}))}",[done_ids,phases])
+        pg.goto(URL+'?story');pg.wait_for_selector('.story-next');pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show')
+        tx=pg.inner_text('#modalExtra');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200)
+        r=pg.evaluate("["+chips+",document.documentElement.scrollHeight<=innerHeight]");pg.click('#exitGame');pg.wait_for_selector('.story-chapter');return r,tx
+    r35,_=k35([]);check('Kapitel 35: Ziele W → A und A → A',r35==[['W→A','A→A'],True],r35)
+    r35,_=k35(['UE1','UE2','UE3']);check('Kapitel 35: zwei Werksquellen als W×2 → A',r35==[['W×2→A','B→B'],True],r35)
+    r35,_=k35(['UE1','UE2','UE3','UE4','R30','UE5']);check('Kapitel 35: Phase 1 ohne Werksstrom in der Zielanzeige',r35==[['A→A','B→B'],True],r35)
+    r35,tx=k35(['UE1','UE2','UE3','UE4','R30','UE5'],'{"UE6":{"p":1,"start":[],"r":[0]}}');check('Kapitel 35: „Nachgewachsen“ nennt Umspanner und Sammler','über Umspanner und Sammler in deine Leitung' in tx and 'W→B' in r35[0] and r35[1],[r35,tx])
     # V2.36.0: Story im Spielstand – Startbildschirm-Karte, Übernahme des Prototyp-Fortschritts, XP
     pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:700,levels:{1:{completed:true,stars:3,bestPieces:3}},settings:{}}));localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:{S1:3,S2:2,XX:3},hint:{layers:1}}))")
     pg.goto(URL);pg.wait_for_selector('.hs-story')
