@@ -1,4 +1,4 @@
-# Roadmap und offene Punkte (Stand V2.82.0)
+# Roadmap und offene Punkte (Stand V2.83.0)
 
 - **Gesamt-Audit:** Plan `docs/AUDIT-PLAN.md` (freigegeben am 23.12.2026), Ergebnisse und Abschlussbericht `docs/AUDIT-V2.62.md`. Etappe 1
   V2.63.0, Etappe 2 V2.64.0 (veröffentlicht am 23.12.2026), Etappe 3 V2.65.0, Etappe 4 V2.66.0. Die sechs Fragen aus Etappe 3 sind wie
@@ -14,7 +14,7 @@
   macht Spaß; Aussehen zu nah am Splitter, geändert in V2.75.0 und abgenommen). Kapitel 31 „Wer zählt da?“ seit V2.75.0, Kapitel 32 „Der erste Rechner“ seit V2.76.0, Kapitel 33 „Anforderung von unten“ (Störfälle mit Sammler) seit V2.77.0, Kapitel 34 „Baustopp“ (Nachwachsen mit Sammler) seit V2.78.0, Kapitel 35 „Gemeinsame Leitung“ (Stadt- und Werksstrom, Rohrpost) seit V2.79.0. Kapitel 36 „Die sechs Rechner“ (Finale) seit V2.80.0 – Akt VI abgeschlossen. Danach
   Akt VII „Ausnahmezustand“ (Mechanik „Stumpf und Sperrzone“): Kapitelplan `docs/STORY-AKT7-PLAN.md` freigegeben (25.12.2026).
   Prototyp „Stumpf“ mit 5 Übungen seit V2.81.0 (`?stumpf`), auf dem iPhone abgenommen am 25.12.2026 (Regel klar, Sperrzonen gut zu
-  erkennen, macht Spaß). Kapitel 37 „Betreten verboten“ seit V2.82.0. Danach Kapitel 38 „Ausgangssperre“.
+  erkennen, macht Spaß). Kapitel 37 „Betreten verboten“ seit V2.82.0, Kapitel 38 „Ausgangssperre“ seit V2.83.0. Danach Kapitel 39 „Der erste Schnitt“ (Störfälle).
 
 ## Empfohlene Reihenfolge
 1. ~~**Abnahme Level 21–150**~~ Stand 14.12.2026: Projektinhaber hat 140 Missionen gelöst (Einfach 46/46, Mittel 40/40, Schwer 51/65, Experte 3/49), keine besonderen Auffälligkeiten. Rückmeldungen zu einzelnen Leveln weiterhin willkommen.

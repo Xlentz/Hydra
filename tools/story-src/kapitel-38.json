@@ -1,0 +1,511 @@
+{
+ "chapter": 38,
+ "act": 7,
+ "title": "Ausgangssperre",
+ "recap": "Bisher: Vell leitet die Stadtwerke und lässt Quellen kappen. Zurück bleiben Stümpfe, die ihren eigenen Strom durch Decke und Boden spüren. Eure Leitungen im Sperrgebiet hat er entdeckt.",
+ "intro": "Ab heute Abend gilt die Ausgangssperre, für Menschen und für Strom. Ihr arbeitet nachts, mit Splitter und Kreuzung, vom Keller bis unters Dach. Und an jeder Ecke sitzt ein Stumpf.",
+ "missions": [
+  {
+   "id": "VB1",
+   "title": "Ab acht Uhr",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "len": [
+     7,
+     13
+    ],
+    "stumps": 2,
+    "maxWalls": 3,
+    "budget": 60000,
+    "seed": 1312
+   },
+   "floors": [
+    "Straße"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Ab acht Uhr darf niemand mehr auf die Straße, und Strom auch nicht. Zwei Treppenhäuser brauchen trotzdem Licht und hängen an einer einzigen Quelle. Nimm den Splitter, und halte beide Äste von den Stümpfen fern."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Beide Treppenhäuser sind hell. In einem sitzt die halbe Nachbarschaft und spielt Karten. Ausgangssperre heißt ja nur, dass keiner hinausdarf."
+   },
+   "description": "Teile Cyan. Kein Ast darf neben einem Stumpf verlaufen.",
+   "hints": [
+    "Der Splitter sitzt gleich links neben der Quelle. Cyan kommt von Süden hinein.",
+    "Ein Ast läuft gerade nach Norden und an der oberen Kante nach Osten bis in die Ecke. Der andere biegt nach Westen ab, geht zur unteren Kante hinunter und dort nach Osten in die Senke."
+   ]
+  },
+  {
+   "id": "VB2",
+   "title": "Taschenlampen",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "len": [
+     5,
+     11
+    ],
+    "stumps": 2,
+    "maxWalls": 4,
+    "budget": 100000,
+    "seed": 21201
+   },
+   "floors": [
+    "Straße"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Streife läuft mit Taschenlampen feste Runden, ich hab mitgezählt. Dazwischen bleiben elf Minuten. Cyan muss zu zwei Abnehmern, Violett zu einem, und mitten im Weg hockt ein Stumpf in Violett."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Neun Minuten. Zwei übrig für ein Brot. Die Streife hat gegrüßt, ich hab zurückgegrüßt. Im Blaumann hält dich jeder für zuständig."
+   },
+   "description": "Teile Cyan. Violett muss um den Stumpf in der Mitte herum.",
+   "hints": [
+    "Cyan teilt sich nahe am linken Rand. Beide Äste dürfen durch die Sperrzone von Violett.",
+    "Ein Ast von Cyan geht oben nach Osten, der andere macht eine Stufe nach Süden und dann nach Osten. Violett läuft an der unteren Kante nach Osten und steigt erst rechts vom Stumpf in Stufen nach Norden."
+   ]
+  },
+  {
+   "id": "VB3",
+   "title": "Wachwechsel",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     11
+    ],
+    "stumps": 2,
+    "maxWalls": 4,
+    "budget": 100000,
+    "seed": 9183
+   },
+   "floors": [
+    "Hof"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Um Mitternacht wechselt die Wache, dann ist der Hof kurz leer. Zwei Leitungen müssen sich hier kreuzen. Beide Stümpfe sind violett, und Violett muss genau zwischen ihnen hindurch."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Geschafft, kurz bevor die neue Wache kam. Sie hat das Licht im Hof gesehen und es für das der alten Wache gehalten. Manchmal hilft uns seine Ordnung."
+   },
+   "description": "Kreuze Cyan und Violett. Beide Stümpfe sperren nur Violett.",
+   "hints": [
+    "Die Kreuzung sitzt direkt unter der Quelle von Violett.",
+    "Cyan geht ein Feld nach Norden, dann nach Westen durch die Kreuzung und an der oberen Kante weiter zur Senke. Violett fällt gerade durch die Kreuzung, läuft zwischen den Stümpfen nach Westen und steigt in einer Stufe zum linken Rand hinauf."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Um Mitternacht kreuzen sich die Streifen im Hof. Danach ist er vier Minuten leer. Zwei Leitungen müssen sich an derselben Stelle kreuzen. Ich finde das passend, aber Mira sagt, ich soll weniger beobachten und mehr rechnen."
+     }
+    }
+   }
+  },
+  {
+   "id": "VB4",
+   "title": "Unter dem Markt",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 2,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "len": [
+     7,
+     13
+    ],
+    "stumps": 2,
+    "vertical": true,
+    "maxWalls": 4,
+    "budget": 100000,
+    "seed": 682
+   },
+   "floors": [
+    "Keller",
+    "Straße"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Im Keller unter dem Markt hat Vell gleich zwei Quellen gekappt. Cyan fängt oben an, wird unten geteilt, und ein Ast muss wieder hinauf. Denk an die Felder genau über den Stümpfen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "An der Markthalle hängt eine alte Warnsirene, völlig verrostet. Die hat früher vor Hochwasser gewarnt. Ich nehm sie mit. So was brauchen wir bald."
+   },
+   "description": "Teile Cyan im Keller. Ein Ast muss wieder auf die Straße.",
+   "hints": [
+    "Der Splitter sitzt im Keller, genau unter der Quelle.",
+    "Cyan geht auf der Straße nach Süden und fällt hinab. Im Keller läuft ein Ast nach Westen bis an den Rand und im Bogen in die Senke. Der andere geht nach Norden, steigt in der Ecke auf und kommt auf der Straße von Süden in seine Senke."
+   ],
+   "reward": "siren"
+  },
+  {
+   "id": "R32",
+   "title": "Warnsirene",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 1,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "splitters": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     9
+    ],
+    "stumps": 1,
+    "maxWalls": 2,
+    "seed": 76656
+   },
+   "floors": [
+    "Werkbank"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Sirene hat zwei Trichter, und jeder braucht eine eigene Leitung. Das Stück Stumpf hab ich zum Prüfen noch mal aus dem Tresor geholt, also halt Abstand. Und wenn sie heult, halt dir die Ohren zu."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Sie heult. Drei Straßen weiter hat die Streife salutiert. Mira sagt, die ist nur für den Ernstfall. Ich sag, wir haben einen."
+   },
+   "description": "Werkstatt: Teile Cyan und versorge beide Trichter.",
+   "hints": [
+    "Die Leitung läuft zuerst an der unteren Kante ganz nach Westen. Geteilt wird erst danach.",
+    "Vom linken Rand geht es ein Feld nach Norden und dann von Westen in den Splitter. Ein Ast steigt in einer Stufe zur linken Senke, der andere läuft nach Osten und dann nach Norden zur rechten."
+   ],
+   "kind": "repair",
+   "part": "siren"
+  },
+  {
+   "id": "VB5",
+   "title": "Hintereingang",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "len": [
+     5,
+     11
+    ],
+    "stumps": 2,
+    "vertical": true,
+    "maxWalls": 4,
+    "budget": 200000,
+    "seed": 398
+   },
+   "floors": [
+    "Keller",
+    "Straße"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Die Haustüren sind versiegelt, die Kellerfenster hat Vell vergessen. Violett kommt unten herum zu zwei Abnehmern. Cyan bleibt oben und hat zwei Stümpfe im Weg, einen davon unter dem Pflaster."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Zwei Wohnungen haben wieder Licht, und im dritten Stock hat jemand angefangen, Klavier zu spielen. Ganz leise. So klingt also eine Ausgangssperre."
+   },
+   "description": "Violett wird im Keller geteilt. Cyan steigt gleich auf.",
+   "hints": [
+    "Violett wird im Keller am rechten Rand geteilt. Cyan braucht den Keller nur für den ersten Schritt.",
+    "Violett läuft auf der Straße nach Osten bis in die Ecke und fällt hinab. Vom Splitter geht ein Ast weiter nach Norden und dann nach Westen, der andere gleich nach Westen und dann nach Süden. Cyan steigt neben der Quelle auf und zieht wie auf einer Treppe nach Nordosten."
+   ]
+  },
+  {
+   "id": "VB6",
+   "title": "Dachlicht",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "len": [
+     5,
+     11
+    ],
+    "stumps": 3,
+    "vertical": true,
+    "maxWalls": 5,
+    "budget": 300000,
+    "seed": 126
+   },
+   "floors": [
+    "Keller",
+    "Straße",
+    "Hochhaus"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Hochhaus ist dunkel, vom Dach bis zum Keller. Cyan beginnt oben und soll auch die Straße versorgen, Violett kommt von ganz unten. Zwei Stümpfe sitzen im Keller, einer oben. Über drei Etagen vergisst man leicht einen."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Von hier oben sieht man die ganze Stadt. Alles dunkel, nur wo wir waren, brennt Licht. Es sieht aus wie eine Spur. Brandt findet es schön. Mir macht es Sorgen."
+   },
+   "description": "Drei Etagen, drei Stümpfe. Cyan wird ganz oben geteilt.",
+   "hints": [
+    "Cyan wird im Hochhaus geteilt, am linken Rand. Nur einer der Äste bleibt oben.",
+    "Cyan macht einen kleinen Bogen über Norden zum linken Rand. Vom Splitter läuft ein Ast nach Osten in die Senke, der andere fällt in der Ecke auf die Straße. Violett läuft im Keller bis in die Ecke, steigt auf und zieht auf der Straße nach Westen."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Das Hochhaus ist dunkel. Cyan beginnt unter dem Dach, Violett im Keller, und auf drei Etagen sitzen drei Stümpfe. Sie sind der Einzige, der heute Nacht nach oben geht. Bitte sagen Sie mir, wie es dort aussieht."
+     }
+    }
+   }
+  },
+  {
+   "id": "VB7",
+   "title": "Dunkelkammer",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     11
+    ],
+    "stumps": 2,
+    "vertical": true,
+    "maxWalls": 5,
+    "budget": 200000,
+    "seed": 1036
+   },
+   "floors": [
+    "Keller",
+    "Straße"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "In diesem Keller hat Vells Stab sein Quartier, und heute Nacht ist niemand da. Das Haus braucht Cyan und Violett. Wenn du schon unten bist, klopf die Wände ab. Eine davon ist frisch gemauert."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Darum ist die Stadt dunkel. Er will sehen, wo es leuchtet. Und wir haben ihm die halbe Nacht Lampen angezündet."
+   },
+   "description": "Kreuze beide Farben auf der Straße. Im Keller klingt es hohl.",
+   "hints": [
+    "Cyan und Violett kreuzen sich auf der Straße, eine Spalte neben dem linken Rand.",
+    "Violett steigt gleich neben der Quelle auf, läuft auf der Straße gerade nach Süden durch die Kreuzung und an der unteren Kante nach Osten. Cyan macht eine Stufe nach Südwesten, geht gerade durch die Kreuzung bis zum Rand und fällt gleich danach in den Keller."
+   ],
+   "logbook": {
+    "id": "L38",
+    "title": "Ausgangssperre, Blatt eins",
+    "from": "Direktor Vell",
+    "text": "Begründung für die Bürger: Sicherheit. Begründung für den Stab: In einer dunklen Stadt sieht man jede Quelle von selbst leuchten. Alle Fundstellen auf der Karte markieren. Gekappt wird vorerst einzeln.",
+    "x": 1,
+    "y": 1,
+    "z": 0
+   }
+  },
+  {
+   "id": "VB8",
+   "title": "Falsche Fährte",
+   "spec": {
+    "cols": 6,
+    "rows": 6,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     12
+    ],
+    "stumps": 2,
+    "maxWalls": 5,
+    "budget": 200000,
+    "seed": 392
+   },
+   "floors": [
+    "Gaswerk"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Wenn er nach Licht sucht, geben wir ihm welches, nur an der falschen Stelle. Das alte Gaswerk steht leer. Teile Cyan, führ Violett quer hindurch, und dann verschwinden wir."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Sämtliche Streifen sind zum Gaswerk gefahren. Ich hab Mira gesagt, das war ein guter Plan. Sie hat gesagt, es war meiner. War es nicht. Aber ich lass das mal so stehen."
+   },
+   "description": "Cyan wird geteilt, und ein Ast kreuzt Violett.",
+   "hints": [
+    "Cyan wird kurz vor dem rechten Rand geteilt. Ein Ast kreuzt Violett, der andere geht gerade nach Süden.",
+    "Cyan läuft am rechten Rand hinauf und kommt von Osten in den Splitter. Ein Ast geht weiter nach Westen durch die Kreuzung zur Senke. Violett steigt in Stufen nach Nordosten, geht gerade nach Norden durch die Kreuzung und darüber nach Osten."
+   ]
+  },
+  {
+   "id": "VB9",
+   "title": "Ausgangssperre",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     11
+    ],
+    "stumps": 2,
+    "vertical": true,
+    "maxWalls": 6,
+    "budget": 300000,
+    "seed": 4011
+   },
+   "floors": [
+    "Keller",
+    "Straße",
+    "Hochhaus"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Der letzte Weg dieser Nacht geht durch das ganze Hochhaus. Cyan muss vom Dach in den Keller, Violett vom Keller aufs Dach, und oben kreuzen sie sich. Danach wird es hell, und Vell macht seine Runde."
+   },
+   "after": {
+    "from": "Direktor Vell",
+    "text": "Guten Morgen. Danke für die Beleuchtung, meine Karte ist jetzt vollständig. Um neun Uhr schneide ich die erste Quelle eigenhändig ab. Vor Publikum. Sie sind eingeladen."
+   },
+   "description": "Drei Etagen: Cyan muss ganz hinunter, Violett ganz hinauf.",
+   "hints": [
+    "Cyan beginnt im Hochhaus und endet im Keller, bei Violett ist es umgekehrt. Beide kreuzen sich im Hochhaus.",
+    "Violett steigt am rechten Rand über beide Etagen auf, läuft oben nach Westen, dann gerade nach Süden durch die Kreuzung und zuletzt nach Osten. Cyan geht nach Westen durch die Kreuzung, fällt an der oberen Kante auf die Straße und in der Ecke daneben weiter in den Keller."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Der letzte Weg dieser Nacht. Cyan will vom Dach in den Keller, Violett vom Keller aufs Dach. Ich habe berechnet, wann es hell wird. Es ist nicht viel Zeit. Ich habe es zweimal berechnet und gehofft, dass ich mich irre."
+     }
+    }
+   }
+  }
+ ]
+}

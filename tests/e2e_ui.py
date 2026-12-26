@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.82.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.83.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -538,6 +538,17 @@ with sync_playwright() as p:
     r37=pg.evaluate("[document.querySelectorAll('.stump-svg').length,/Sperrzone|gesperrt/.test(document.querySelector('[data-cell=\"30\"]').getAttribute('aria-label')),document.documentElement.scrollHeight<=innerHeight]")
     check('Kapitel 37: Stumpf im Keller sperrt das Feld auf der Straße',r37==[0,True,True],[r37,pg.get_attribute('[data-cell="30"]','aria-label')]);pg.click('#exitGame')
     k37(4);w37=pg.inner_text('.gs-top') if pg.query_selector('.gs-top') else pg.inner_text('body');check('Kapitel 37: Werkstatt Isolator öffnet','ISOLATOR' in pg.inner_text('body').upper(),w37[:200]);pg.click('#exitGame')
+    # V2.83.0: Kapitel 38 – Splitter und Kreuzung neben Stümpfen, Finale über drei Etagen
+    def k38(n):
+        pg.evaluate("n=>{const done={};HydraStory.filter(x=>x.chapter<=38).forEach(x=>x.missions.forEach((m,i)=>{if(x.chapter<38||i<n)done[m.id]=1}));localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{},story:{done,choices:{hl7:'restart'},hint:{layers:1}}}))}",n)
+        pg.goto(URL+'?story');pg.wait_for_selector('.story-next');pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');t=pg.inner_text('#modalBackdrop')
+        pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200);return t
+    t38=k38(0);check('Kapitel 38: öffnet nach Kapitel 37, ohne erneute Kurzerklärung','Treppenhäuser' in t38 and 'NEU: STUMPF' not in t38.upper(),t38)
+    r38=pg.evaluate("[document.querySelectorAll('.stump-svg').length,!!document.querySelector('[data-piece=\"splitter\"]'),document.documentElement.scrollHeight<=innerHeight]")
+    check('Kapitel 38: zwei Stümpfe und Splitter, kein Scrollen',r38==[2,True,True],r38);pg.click('#exitGame')
+    k38(4);check('Kapitel 38: Werkstatt Warnsirene öffnet','WARNSIRENE' in pg.inner_text('body').upper());pg.click('#exitGame')
+    t38=k38(9);r38=pg.evaluate("[document.querySelectorAll('#layerTabs [data-layer]').length,!!document.querySelector('[data-piece=\"cross\"]'),document.documentElement.scrollHeight<=innerHeight]")
+    check('Kapitel 38: Finale mit Funkspruch von HL-7, drei Etagen und Kreuzung','HL-7' in t38 and r38[0]>=3 and r38[1:]==[True,True],[r38,t38]);pg.click('#exitGame')
     # V2.36.0: Story im Spielstand – Startbildschirm-Karte, Übernahme des Prototyp-Fortschritts, XP
     pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:700,levels:{1:{completed:true,stars:3,bestPieces:3}},settings:{}}));localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:{S1:3,S2:2,XX:3},hint:{layers:1}}))")
     pg.goto(URL);pg.wait_for_selector('.hs-story')

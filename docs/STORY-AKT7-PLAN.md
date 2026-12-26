@@ -102,6 +102,17 @@ Bretter. **Wirksam** heißt: Mit einer gewöhnlichen Wand an derselben Stelle h�
 - **Bretter mit Splitter sind selten:** eins bis sechs in 32 Sekunden je Brettart, weil sie oft schon ohne Stumpf eindeutig sind. Für Kapitel 38 mehr Suchzeit einplanen.
 - **Rohrpost:** einzelne Bretter gefunden. Umspanner, Sammler, Kreuzung, Störfälle und Phasen mit Stümpfen sind weiter nicht erprobt.
 
+## Stand V2.83.0 (Kapitel 38 „Ausgangssperre“)
+- 9 Missionen (VB1–VB9, je 1.500 XP) und Werkstatt „Warnsirene“ (R32, 100 XP); fünf Missionen über zwei oder drei Etagen, sechs mit Splitter, vier mit
+  Kreuzung (eine davon mit beidem).
+- Einordnung nach Suchaufwand: Werkstatt Einfach, sieben Missionen Mittel, die letzten beiden Schwer (98.000 und 273.000).
+- Splitter und Kreuzung neben Stümpfen: Mit richtig gesetzter Spec (`splitters` ist ein Bereich je Farbe, `[0,1]` oder `[1,1]`) finden sich auf einer Etage
+  59 bis 290 Bretter in 32 Sekunden, über mehrere Etagen 3 bis 95. Zwei geteilte Farben zugleich gelangen fast nie (2 auf einer Etage, 0 auf zwei).
+  Bei drei Etagen lassen manche Bretter eine Etage leer; solche vor der Auswahl aussortieren.
+- Logbuch L38 „Ausgangssperre, Blatt eins“ (Vell): Im Dunkeln sieht man jede Quelle leuchten, die Fundstellen kommen auf eine Karte.
+- Aufhänger für Kapitel 39: Vells Karte ist vollständig, um neun Uhr schneidet er die erste Quelle vor Publikum ab.
+- Easter Egg 8 „Der Krebs“ ist noch nicht eingebaut (geplant für eine Werkstatt der Kapitel 39–41).
+
 ## Stand V2.82.0 (Kapitel 37 „Betreten verboten“)
 - 8 Missionen (VA1–VA8, je 1.500 XP) und Werkstatt „Isolator“ (R31, 100 XP), eine und zwei Etagen, bis zu drei Farben und drei Stümpfe.
 - Einordnung nach Suchaufwand: vier Einfach, fünf Mittel; der höchste Wert ist 32.000 im letzten Brett.
