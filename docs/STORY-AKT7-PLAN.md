@@ -102,6 +102,17 @@ Bretter. **Wirksam** heißt: Mit einer gewöhnlichen Wand an derselben Stelle h�
 - **Bretter mit Splitter sind selten:** eins bis sechs in 32 Sekunden je Brettart, weil sie oft schon ohne Stumpf eindeutig sind. Für Kapitel 38 mehr Suchzeit einplanen.
 - **Rohrpost:** einzelne Bretter gefunden. Umspanner, Sammler, Kreuzung, Störfälle und Phasen mit Stümpfen sind weiter nicht erprobt.
 
+## Stand V2.86.0 (Kapitel 41 „Keine Leitung ist sicher“)
+- 8 Missionen (VE1–VE8, je 1.700 XP) und Werkstatt „Löschpumpe“ (R35, 100 XP): sieben Neubauten und zwei Störfälle „Schnitt“ (Ziele 4 und 12 Eingriffe).
+- Grundbretter: `stumpgen` nimmt jetzt auch `graft`-Specs (Umspanner und Rohrpost auf einem Leitungsbrett).
+- **Rohrpost als sicherer Weg:** In VE1 und VE4 ist das nachgerechnet: Ohne Rohrpost gibt es auch mit reichlich Material keine Lösung, ohne Sperrzonen gäbe es eine.
+  Solche Bretter sind selten (2 bis 23 in 100 Sekunden, vier Bauarten parallel). In VE6 und VE7 gehört die Rohrpost nur zur einzigen Lösung mit dem gegebenen Material.
+- **Ausbeute** (je 48–105 Sekunden): Umspanner auf einer Etage 60, auf zweien 10–28; Rohrpost über drei Etagen 109; Sammler mit Umspanner 4–11; Splitter, Sammler und
+  Umspanner zusammen 2; Schnitt am Umspanner 42; Schnitt mit Rohrpost über zwei Etagen 84. Eine Werksquelle für zwei Umspanner neben Stümpfen: keine.
+- Einordnung: drei Einfach, vier Mittel, zwei Schwer (76.000 und 103.000).
+- Logbuch L41 „Sechster Speicherauszug HL-7“, nur bei „HL-7 isoliert“. Der Eintrag in Kapitel 42 gilt damit für beide Entscheidungen.
+- Aufhänger für Kapitel 42: Vell hat vierhundert Sägen und eine Uhr, morgen um zwölf wird überall im selben Augenblick gekappt.
+
 ## Stand V2.85.0 (Kapitel 40 „Aus eins mach zwei“)
 - 8 Missionen (VD1–VD8, je 1.600 XP) und Werkstatt „Kabeltrommel“ (R34, 100 XP), alle in zwei oder drei Phasen. Zwischen zwei Phasen kappt Vells Trupp eine Quelle;
   an ihrem Platz sitzt ein Stumpf, in der Nähe brechen zwei neue auf: beide in derselben Farbe (Sammler nötig) oder eine davon in Orange mit eigener Senke.

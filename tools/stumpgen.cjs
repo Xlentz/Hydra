@@ -15,6 +15,7 @@ function base(spec,seed){const {stumps,vertical,cross,maxWalls,tries2,seed:_,...
  if(b.tubes)return require(H+'tools/tubegen.cjs').gen(b,seed);
  if(b.raw)return require(H+'tools/trafogen.cjs').gen(b,seed);
  if(b.mergers||b.reverse)return require(H+'tools/mergegen.cjs').gen(b,seed);
+ if(b.trafo||b.posts)return require(H+'tools/graft.cjs').graft({tries:3,...b,genLimit:b.genLimit||b.budget,seed}); // V2.86.0: Umspanner und Rohrpost auf einem Leitungsbrett
  const g=generate({tries:3,...b,genLimit:b.genLimit||b.budget,seed});return g&&{level:g.level,solution:g.solution}}
 // Stümpfe in ein eindeutiges Brett setzen; null, wenn es mit diesem Zufall nicht gelingt
 function addStumps(level,solution,spec,seed){const R=rng(seed*48271+11),lim=spec.budget||Infinity,L={...level,inventory:{...ZERO,...level.inventory},walls:[...level.walls],stumps:[]};

@@ -72,4 +72,11 @@ for (const [i, m] of proto.entries()) {
   check(!m.sources.some(s => (E.stumpZones(m).get((s.z * m.rows + s.y) * m.cols + s.x) || []).some(z => z.id === s.id)), `${m.id}: keine Quelle in der eigenen Sperrzone`);
 }
 check(solve({ ...proto[2], stumpZone: 'flat' }, 2).count > 1 && solve({ ...proto[4], stumpZone: 'flat' }, 2).count > 1, 'K3 und K5 brauchen die Sperrzone über Etagen hinweg');
+// V2.86.0: Kapitel 41 – Rohrpost als einziger Weg am Stumpf vorbei, Werksstrom-Stumpf
+{
+  require('../src/levels.js'); const S41 = window.HydraStory.find(c => c.chapter === 41).missions, by = id => S41.find(m => m.id === id), lots = { ...INV, straight: 14, elbow: 14, shaft: 5 };
+  for (const id of ['VE1', 'VE4']) { const m = by(id), no = { ...m, tubes: [], inventory: lots }, a = solve(no, 1, 3e5), b = solve({ ...no, stumpZone: 'wall' }, 1, 3e5);
+    check(!a.cut && a.count === 0 && b.count === 1, `${id}: ohne Rohrpost unlösbar, und zwar nur wegen der Sperrzonen`); }
+  check(by('VE2').stumps.some(s => s.id === 'W') && by('VE3').fault.type === 'schnitt' && by('VE3').sources.some(s => s.raw && s.isMoved), 'Kapitel 41: Werksstrom-Stumpf und gekappte Werksquelle');
+}
 console.log(fails ? `FEHLER: ${fails}` : 'STUMPF: ALLE PRÜFUNGEN BESTANDEN'); process.exit(fails ? 1 : 0);

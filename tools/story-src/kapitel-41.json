@@ -1,0 +1,439 @@
+{
+ "chapter": 41,
+ "act": 7,
+ "title": "Keine Leitung ist sicher",
+ "recap": "Bisher: Vell kappt, sobald ein Netz läuft, und jedes Mal werden aus einer Quelle zwei. Er hat vorgelesen, was noch auf seiner Liste steht.",
+ "intro": "Umspannwerk, Talsperre, alles: Vell arbeitet seine Liste ab. Auch Werksstrom lässt er kappen. Nur in der Rohrpost ist der Strom vor den Stümpfen sicher, denn dort spüren sie ihn nicht.",
+ "missions": [
+  {
+   "id": "VE1",
+   "title": "Sichere Röhre",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A",
+     "C"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     6,
+     11
+    ],
+    "posts": [
+     "A"
+    ],
+    "stumps": 1,
+    "budget": 60000,
+    "seed": 480957
+   },
+   "floors": [
+    "Postamt"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Vell hat dem Postamt einen Stumpf hinterlassen. Er sperrt den Weg am linken Rand, und die Senke liegt dahinter. Aber mir ist etwas aufgefallen: In der Rohrpost spürt der Stumpf nichts. Nur an den Stationen musst du Abstand halten."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Durchgesaust, und der Stumpf hat nicht mal gezuckt. Die alte Post. Auf die war schon immer mehr Verlass als auf die neue."
+   },
+   "description": "Bring Cyan mit der Rohrpost am Stumpf vorbei.",
+   "hints": [
+    "Der Stumpf sperrt am linken Rand ein Feld auf halber Höhe. Nur die Rohrpost bringt Cyan daran vorbei. Es muss also zuerst zur Station in der oberen Ecke.",
+    "Cyan geht nach Norden, macht eine Stufe nach Westen und läuft an der oberen Kante in die Station. Orange nimmt die untere Kante und den rechten Rand bis ganz nach oben."
+   ]
+  },
+  {
+   "id": "VE2",
+   "title": "Zweierlei Strom",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     "B"
+    ],
+    "raw": [
+     [
+      "A"
+     ]
+    ],
+    "walls": 0.05,
+    "stumps": 2,
+    "budget": 100000,
+    "seed": 14906
+   },
+   "floors": [
+    "Werk"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Jetzt hat er sogar eine Werksquelle gekappt, der Stumpf ist grün wie die Leitung. Der hört nur auf Werksstrom. Und der andere nur auf Cyan. Also überleg dir, was vor dem Umspanner fließt und was dahinter."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Vorn grün, hinten Cyan, und jeder Stumpf hat auf das Falsche gewartet. Ich mag Umspanner. Sie sind die einzigen hier, die sich noch verstellen können."
+   },
+   "description": "Spann den Werksstrom um. Zwei Stümpfe hören zu.",
+   "hints": [
+    "Der Werksstrom geht nach Norden, ein Feld nach Westen und dann direkt am Cyan-Stumpf vorbei nach Süden. Das darf er: Cyan ist er erst hinter dem Umspanner.",
+    "Kurz vor dem Umspanner weicht der Werksstrom ein Feld nach Westen aus und kommt im Bogen von Westen hinein, schräg am grünen Stumpf vorbei. Dahinter geht Cyan an der unteren Kante nach Osten und steigt eine Stufe hinauf."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Der Direktor hat eine Werksquelle kappen lassen. Ihr Stumpf reagiert nur auf Werksstrom, der andere nur auf Cyan. Ich reagiere auf beides. Ich finde es gerade nicht leicht, ein Leitrechner zu sein."
+     }
+    }
+   }
+  },
+  {
+   "id": "VE3",
+   "title": "Punkt eins",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     "B"
+    ],
+    "raw": [
+     [
+      "A"
+     ]
+    ],
+    "walls": 0.05,
+    "stumps": 2,
+    "budget": 60000,
+    "fault": "schnitt",
+    "rebuild": 4,
+    "seed": 8920
+   },
+   "floors": [
+    "Werk"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Punkt eins auf Vells Liste: das Umspannwerk. Er hat die Werksquelle vor dem Umspanner gekappt, und sie ist in der Ecke wieder aufgebrochen. Hinter dem Umspanner ist noch alles heil. Such nur einen neuen Weg hinein."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Punkt eins kann er streichen. Neben dem Umspanner stand eine alte Löschpumpe, trocken seit Jahren. Die nehm ich mit. Wo so viel geschnitten wird, brennt’s irgendwann."
+   },
+   "description": "Schließ die neue Werksquelle an den Umspanner an.",
+   "hints": [
+    "Hinter dem Umspanner bleibt alles, wie es ist. Auch der Bogen genau nördlich davon bleibt liegen.",
+    "Die neue Quelle geht am linken Rand nach Süden, biegt in der dritten Reihe nach Osten ab und läuft gerade in den alten Bogen. Dir fehlt eine Gerade, die findest du im alten Stück."
+   ],
+   "reward": "firepump"
+  },
+  {
+   "id": "R35",
+   "title": "Löschpumpe",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 1,
+    "net": [],
+    "raw": [
+     [
+      "A"
+     ]
+    ],
+    "walls": 0.05,
+    "stumps": 1,
+    "budget": 50000,
+    "seed": 203158
+   },
+   "floors": [
+    "Werkstatt"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Löschpumpe braucht Cyan, aber hier hinten liegt nur Werksstrom. Also durch den Umspanner. Und lach nicht: Der Trupp hat gestern auch in meiner Werkstatt geschnitten. In meiner Werkstatt!"
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Sie pumpt. Der Boden ist nass, der Trupp ist nass, und keiner will’s gewesen sein. Die stell ich mir griffbereit hin."
+   },
+   "description": "Werkstatt: Versorge die Löschpumpe mit Cyan.",
+   "hints": [
+    "Der Werksstrom läuft an der unteren Kante nach Osten, biegt in der Mitte nach Norden ab und kommt am rechten Rand von Süden in den Umspanner.",
+    "Hinter dem Umspanner läuft Cyan an der oberen Kante nach Westen. Kurz vor der Senke weicht es eine Reihe nach Süden aus und kommt von dort hinein."
+   ],
+   "kind": "repair",
+   "part": "firepump"
+  },
+  {
+   "id": "VE4",
+   "title": "Zwischen zwei Stationen",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     2
+    ],
+    "len": [
+     6,
+     11
+    ],
+    "posts": [
+     "A"
+    ],
+    "stumps": 2,
+    "budget": 60000,
+    "seed": 1201
+   },
+   "floors": [
+    "Kanal",
+    "Straße"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Unter der Straße läuft noch ein Stück Rohrpost. Die Stümpfe sitzen oben auf dem Pflaster, aber sie hören bis in den Kanal. Zwischen den beiden Stationen kommt Cyan nur in der Röhre durch."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Vell hat heute die Rohrpost von seiner Liste gestrichen. Er hält sie für Papierkram. Bitte sag ihm niemand, was wir da verschicken."
+   },
+   "description": "Zwei Farben, zwei Etagen. Nutze die Rohrpost.",
+   "hints": [
+    "Violett taucht gleich neben seiner Quelle in den Kanal, läuft dort an der unteren Kante nach Osten und steigt vor der Ecke wieder auf. Cyan geht oben ein Feld nach Norden und dann bis zum linken Rand.",
+    "Am linken Rand taucht Cyan in den Kanal und geht nach Norden in die Station. Auf der anderen Seite folgt es der oberen Kante bis in die Ecke und fällt am rechten Rand in die Senke."
+   ],
+   "variants": {
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Unter der Straße läuft noch ein Stück Rohrpost, und zwischen den Stationen kommt Cyan nur in der Röhre durch. Eine Wand im Kanal brummt. Genau so hat HL-7 gebrummt, bevor wir ihn isoliert haben."
+     }
+    }
+   },
+   "logbook": {
+    "id": "L41",
+    "choice": "isolate",
+    "title": "Sechster Speicherauszug HL-7",
+    "from": "Leitrechner HL-7 (isoliert)",
+    "text": "Sechster Auszug. Ich zähle Schnitte. Einer ergibt zwei Quellen, zwei ergeben vier. Ich habe weitergerechnet, bis die Quellen mehr waren als die Leitungen. Ich würde gern jemanden warnen. Ich habe keine Verbindung.",
+    "x": 2,
+    "y": 2,
+    "z": 0
+   }
+  },
+  {
+   "id": "VE5",
+   "title": "Punkt zwei",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      2,
+      1
+     ]
+    ],
+    "mergers": 1,
+    "walls": 0.03,
+    "mix": {
+     "A": 1
+    },
+    "stumps": 2,
+    "budget": 100000,
+    "seed": 1549
+   },
+   "floors": [
+    "Talsperre"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Punkt zwei: die Talsperre. Das Tal hängt an einer einzigen Leitung, und die braucht Stadtstrom und Werksstrom zusammen. Beide Stümpfe sind Cyan. Spann erst um, dann sammeln, und dann schön leise vorbei."
+   },
+   "after": {
+    "from": "Direktor Vell",
+    "text": "Die Talsperre läuft weiter. Ich habe drei Männer hingeschickt, und alle drei berichten mir, das Licht sei jetzt heller. Das war nicht der Auftrag."
+   },
+   "description": "Führ Stadtstrom und Werksstrom zu Cyan zusammen.",
+   "hints": [
+    "Der Werksstrom geht über die rechte obere Ecke in den Umspanner und danach in der vorletzten Reihe nach Westen. Der Stadtstrom läuft darunter an der unteren Kante und biegt nach Norden ab.",
+    "Der Sammler sitzt dort, wo sich beide treffen, sein Ausgang zeigt nach Norden. Geh weiter bis in die zweite Reihe und erst dort nach Westen, sonst hört der linke Stumpf mit. Am Rand geht es hinauf und von Westen in die Senke."
+   ]
+  },
+  {
+   "id": "VE6",
+   "title": "Eilsendung",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     2
+    ],
+    "len": [
+     6,
+     11
+    ],
+    "posts": [
+     "A"
+    ],
+    "stumps": 2,
+    "budget": 60000,
+    "fault": "schnitt",
+    "rebuild": 4,
+    "seed": 8741
+   },
+   "floors": [
+    "Keller",
+    "Straße"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Schnitt auf der Straße, Violett ist in den Keller gerutscht. Sein neuer Weg führt genau dort entlang, wo Cyan liegt. Die Rohrpost kann bleiben, aber dahinter musst du fast alles anfassen. Lass dir Zeit. Ich halte den Trupp mit Formularen auf."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Vierzehn Formulare haben sie ausgefüllt. In grüner Tinte, das ist jetzt Vorschrift. Auf dem letzten stand eine Bestellung: vierhundert Sägen."
+   },
+   "description": "Violett ist umgezogen. Räum ihm den Keller frei.",
+   "hints": [
+    "Violett kommt nur von Osten in seine Senke. Es geht im Keller nach Norden bis an die obere Kante, dann nach Osten und östlich der Wand wieder hinunter. Der letzte Bogen vor der Senke bleibt.",
+    "Cyan bleibt hinter der Rohrpost auf der Straße: ein Feld nach Süden, dann zum rechten Rand. Dort taucht es in den Keller, geht nur ein Feld weiter und steigt neben der Senke wieder auf."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Violett ist in den Keller gefallen. Cyan liegt im Weg. Ich habe elf Lösungen verworfen, bevor mir auffiel, dass Sie schneller sind. Mira hält den Trupp mit Formularen auf. Ich habe vierzehn davon neu erfunden."
+     }
+    }
+   }
+  },
+  {
+   "id": "VE7",
+   "title": "Letzte Reserve",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     6,
+     11
+    ],
+    "posts": [
+     "A"
+    ],
+    "stumps": 2,
+    "vertical": true,
+    "budget": 300000,
+    "seed": 333
+   },
+   "floors": [
+    "Keller",
+    "Straße",
+    "Dach"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Lager hat nur noch, was du hier siehst. Cyan muss aufs Dach, Violett quer über die Straße. Ein Stumpf sitzt im Keller, einer auf dem Dach, und auf der Straße dazwischen hören dich beide."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Vom Dach aus sieht man den Hof des Bauamts. Dort stehen sie in Reihen, Trupp neben Trupp, jeder mit einer Säge. Sie üben, alle im selben Augenblick anzufangen."
+   },
+   "description": "Zwei Farben, drei Etagen, knappes Material.",
+   "hints": [
+    "Cyan steigt gleich neben seiner Quelle bis aufs Dach und geht dort zurück nach Westen in die Rohrpost. Hinter der Gegenstation folgt es der oberen Kante bis in die Ecke und kommt von Norden in die Senke.",
+    "Violett darf auf der Straße nicht geradeaus, ein Feld ist von oben gesperrt und eins von unten. Es taucht südlich der Quelle für ein Feld in den Keller, läuft dann oben in der dritten Reihe nach Westen und am linken Rand hinauf."
+   ]
+  },
+  {
+   "id": "VE8",
+   "title": "Keine Leitung ist sicher",
+   "spec": {
+    "reverse": {
+     "cols": 5,
+     "rows": 4,
+     "layers": 2,
+     "colors": [
+      "A",
+      "B"
+     ],
+     "splitters": [
+      1,
+      1
+     ],
+     "only": [
+      "A"
+     ],
+     "shafts": [
+      1,
+      1
+     ],
+     "len": [
+      5,
+      9
+     ],
+     "tries": 3,
+     "genLimit": 60000
+    },
+    "mix": {
+     "A": 1
+    },
+    "stumps": 2,
+    "budget": 300000,
+    "seed": 9969
+   },
+   "floors": [
+    "Stollen",
+    "Halle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Der letzte Punkt auf der Liste heißt: alles. Hier hängt das halbe Viertel dran. Violett muss zu zwei Abnehmern, Cyan braucht Stadtstrom und Werksstrom zusammen. Wenn das heute hält, haben wir ein Netz, das er nicht kleinkriegt. Einzeln jedenfalls nicht."
+   },
+   "after": {
+    "from": "Direktor Vell",
+    "text": "Einzeln war ein Fehler, das gebe ich zu. Jeder Schnitt gibt dem Gegner Zeit. Ich habe jetzt vierhundert Sägen und eine Uhr. Morgen um zwölf, überall, im selben Augenblick."
+   },
+   "description": "Teile Violett. Sammle Cyan aus zwei Quellen.",
+   "hints": [
+    "Violett geht nach Norden, steigt an der oberen Kante in die Halle auf und kommt dort von Osten in den Splitter. Ein Ast geht weiter nach Westen und um die Ecke, der andere gerade nach Süden.",
+    "Der Sammler liegt im Stollen gleich südlich vom Umspanner, sein Ausgang zeigt nach Westen. Der Werksstrom kommt von Norden, der Stadtstrom von Osten. Danach läuft Cyan bis in die Ecke, steigt auf und geht nach Norden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Auf der Liste steht als letzter Punkt: alles. Ich habe nachgefragt, ob das wörtlich gemeint ist. Die Antwort war ein Haken in Grün. Teilen Sie Violett, sammeln Sie Cyan. Dieses Netz kenne ich nicht. Es gefällt mir."
+     }
+    }
+   }
+  }
+ ]
+}

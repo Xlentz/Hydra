@@ -98,6 +98,8 @@ Eine Mission hat `id` (eindeutig, z. B. `S4`), `title`, `description`, `hints` (
 - Hinweise: Hinweis 1 beschreibt Phase 1, Hinweis 2 den Umbau nach dem Nachwachsen, Hinweis 3 erzeugt der Builder (Weg der
   zuletzt nachgewachsenen Farbe am Ende). Missions-IDs dürfen in keinem anderen Kapitel vorkommen.
 - Werkstatt mit Phasen ist erlaubt (`kind: "repair"`, `part`, ohne festes Teil).
+- **Stümpfe neben Umspanner, Sammler und Rohrpost (seit V2.86.0):** Spec mit `stumps` und zusätzlich `raw`, `mergers`/`reverse`, `mix`, `posts` oder `trafo`. Ob die Rohrpost wirklich der einzige Weg ist,
+  sagt der Generator nicht: mit dem Löser ohne `tubes` und mit reichlich Material nachrechnen (Beispiel in `tests/stump.test.cjs`).
 - **Gekappte Quelle zwischen zwei Phasen (seit V2.85.0):** statt `grow` eine Spec mit `stumps` und `steps` (`["cut:A"]`, `["cut:A+C"]`, `["B","cut:A"]` …), Seeds mit
   `node tools/cutgen.cjs '<spec>' von bis` suchen. `growText` je Phase ab der zweiten; Hinweis 2 beschreibt den Umbau nach dem letzten Schnitt. Level-Felder: `until`, `phase`, `from`, `phases[k].cut`.
 

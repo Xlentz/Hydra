@@ -1,0 +1,1198 @@
+{
+ "chapter": 41,
+ "act": 7,
+ "title": "Keine Leitung ist sicher",
+ "intro": "Umspannwerk, Talsperre, alles: Vell arbeitet seine Liste ab. Auch Werksstrom lässt er kappen. Nur in der Rohrpost ist der Strom vor den Stümpfen sicher, denn dort spüren sie ihn nicht.",
+ "recap": "Bisher: Vell kappt, sobald ein Netz läuft, und jedes Mal werden aus einer Quelle zwei. Er hat vorgelesen, was noch auf seiner Liste steht.",
+ "missions": [
+  {
+   "id": "VE1",
+   "title": "Sichere Röhre",
+   "floors": [
+    "Postamt"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Vell hat dem Postamt einen Stumpf hinterlassen. Er sperrt den Weg am linken Rand, und die Senke liegt dahinter. Aber mir ist etwas aufgefallen: In der Rohrpost spürt der Stumpf nichts. Nur an den Stationen musst du Abstand halten."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Durchgesaust, und der Stumpf hat nicht mal gezuckt. Die alte Post. Auf die war schon immer mehr Verlass als auf die neue."
+   },
+   "description": "Bring Cyan mit der Rohrpost am Stumpf vorbei.",
+   "hints": [
+    "Der Stumpf sperrt am linken Rand ein Feld auf halber Höhe. Nur die Rohrpost bringt Cyan daran vorbei. Es muss also zuerst zur Station in der oberen Ecke.",
+    "Cyan geht nach Norden, macht eine Stufe nach Westen und läuft an der oberen Kante in die Station. Orange nimmt die untere Kante und den rechten Rand bis ganz nach oben.",
+    "Cyan: zwei Felder nach Norden, ein Feld nach Westen, ein Feld nach Norden, zwei Felder nach Westen, in die Rohrpost, ein Feld nach Süden in die Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "out": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "C",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "out": 1,
+     "color": "#ffbd59"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "C",
+     "x": 3,
+     "y": 0,
+     "z": 0,
+     "entry": 1,
+     "color": "#ffbd59"
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 7,
+    "elbow": 5,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "dir": 1
+     },
+     "b": {
+      "x": 0,
+      "y": 3,
+      "z": 0,
+      "dir": 2
+     }
+    }
+   ],
+   "stumps": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 2,
+     "z": 0
+    }
+   ]
+  },
+  {
+   "id": "VE2",
+   "title": "Zweierlei Strom",
+   "floors": [
+    "Werk"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Jetzt hat er sogar eine Werksquelle gekappt, der Stumpf ist grün wie die Leitung. Der hört nur auf Werksstrom. Und der andere nur auf Cyan. Also überleg dir, was vor dem Umspanner fließt und was dahinter."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Vorn grün, hinten Cyan, und jeder Stumpf hat auf das Falsche gewartet. Ich mag Umspanner. Sie sind die einzigen hier, die sich noch verstellen können."
+   },
+   "description": "Spann den Werksstrom um. Zwei Stümpfe hören zu.",
+   "hints": [
+    "Der Werksstrom geht nach Norden, ein Feld nach Westen und dann direkt am Cyan-Stumpf vorbei nach Süden. Das darf er: Cyan ist er erst hinter dem Umspanner.",
+    "Kurz vor dem Umspanner weicht der Werksstrom ein Feld nach Westen aus und kommt im Bogen von Westen hinein, schräg am grünen Stumpf vorbei. Dahinter geht Cyan an der unteren Kante nach Osten und steigt eine Stufe hinauf.",
+    "Werksstrom: ein Feld nach Norden, ein Feld nach Westen, drei Felder nach Süden, ein Feld nach Westen, ein Feld nach Süden, ein Feld nach Osten, in den Umspanner, als Cyan weiter, zwei Felder nach Osten, ein Feld nach Norden, ein Feld nach Osten in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Der Direktor hat eine Werksquelle kappen lassen. Ihr Stumpf reagiert nur auf Werksstrom, der andere nur auf Cyan. Ich reagiere auf beides. Ich finde es gerade nicht leicht, ein Leitrechner zu sein."
+     }
+    }
+   },
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "out": 3
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "out": 0,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 5,
+     "y": 2,
+     "z": 0,
+     "entry": 3
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 5,
+     "y": 3,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 4,
+    "elbow": 9,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "in": 3,
+     "out": 1
+    }
+   ],
+   "stumps": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 0,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 2,
+     "z": 0
+    }
+   ]
+  },
+  {
+   "id": "VE3",
+   "title": "Punkt eins",
+   "floors": [
+    "Werk"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Punkt eins auf Vells Liste: das Umspannwerk. Er hat die Werksquelle vor dem Umspanner gekappt, und sie ist in der Ecke wieder aufgebrochen. Hinter dem Umspanner ist noch alles heil. Such nur einen neuen Weg hinein."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Punkt eins kann er streichen. Neben dem Umspanner stand eine alte Löschpumpe, trocken seit Jahren. Die nehm ich mit. Wo so viel geschnitten wird, brennt’s irgendwann."
+   },
+   "description": "Schließ die neue Werksquelle an den Umspanner an.",
+   "hints": [
+    "Hinter dem Umspanner bleibt alles, wie es ist. Auch der Bogen genau nördlich davon bleibt liegen.",
+    "Die neue Quelle geht am linken Rand nach Süden, biegt in der dritten Reihe nach Osten ab und läuft gerade in den alten Bogen. Dir fehlt eine Gerade, die findest du im alten Stück.",
+    "Werksstrom nach der Reparatur: zwei Felder nach Süden, zwei Felder nach Osten, ein Feld nach Süden, in den Umspanner, als Cyan weiter, ein Feld nach Osten, zwei Felder nach Norden, zwei Felder nach Osten, ein Feld nach Norden, ein Feld nach Westen in die Senke."
+   ],
+   "reward": "firepump",
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 5,
+     "y": 4,
+     "z": 0,
+     "out": 3
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "raw": true,
+     "isMoved": true,
+     "from": {
+      "x": 2,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   "targets": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "entry": 2
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "entry": 1
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 8,
+    "elbow": 8
+   },
+   "prebuilt": [
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 0,
+     "y": 4,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 0
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 2,
+     "y": 4,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 3,
+     "y": 4,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 4,
+     "y": 4,
+     "z": 0,
+     "type": "straight",
+     "rotation": 0
+    },
+    {
+     "x": 5,
+     "y": 0,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 1
+    }
+   ],
+   "fault": {
+    "type": "schnitt",
+    "minChanges": 4
+   },
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "in": 0,
+     "out": 1
+    }
+   ],
+   "stumps": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 2,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 5,
+     "y": 3,
+     "z": 0
+    }
+   ]
+  },
+  {
+   "id": "R35",
+   "title": "Löschpumpe",
+   "floors": [
+    "Werkstatt"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Löschpumpe braucht Cyan, aber hier hinten liegt nur Werksstrom. Also durch den Umspanner. Und lach nicht: Der Trupp hat gestern auch in meiner Werkstatt geschnitten. In meiner Werkstatt!"
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Sie pumpt. Der Boden ist nass, der Trupp ist nass, und keiner will’s gewesen sein. Die stell ich mir griffbereit hin."
+   },
+   "description": "Werkstatt: Versorge die Löschpumpe mit Cyan.",
+   "hints": [
+    "Der Werksstrom läuft an der unteren Kante nach Osten, biegt in der Mitte nach Norden ab und kommt am rechten Rand von Süden in den Umspanner.",
+    "Hinter dem Umspanner läuft Cyan an der oberen Kante nach Westen. Kurz vor der Senke weicht es eine Reihe nach Süden aus und kommt von dort hinein.",
+    "Werksstrom: zwei Felder nach Osten, zwei Felder nach Norden, zwei Felder nach Osten, ein Feld nach Norden, in den Umspanner, als Cyan weiter, drei Felder nach Westen, ein Feld nach Süden, ein Feld nach Westen, ein Feld nach Norden in die Senke."
+   ],
+   "kind": "repair",
+   "part": "firepump",
+   "cols": 5,
+   "rows": 4,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "out": 1,
+     "raw": true
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "entry": 2
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 5,
+    "elbow": 6,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "in": 2,
+     "out": 3
+    }
+   ],
+   "stumps": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 4,
+     "y": 3,
+     "z": 0
+    }
+   ]
+  },
+  {
+   "id": "VE4",
+   "title": "Zwischen zwei Stationen",
+   "floors": [
+    "Kanal",
+    "Straße"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Unter der Straße läuft noch ein Stück Rohrpost. Die Stümpfe sitzen oben auf dem Pflaster, aber sie hören bis in den Kanal. Zwischen den beiden Stationen kommt Cyan nur in der Röhre durch."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Vell hat heute die Rohrpost von seiner Liste gestrichen. Er hält sie für Papierkram. Bitte sag ihm niemand, was wir da verschicken."
+   },
+   "description": "Zwei Farben, zwei Etagen. Nutze die Rohrpost.",
+   "hints": [
+    "Violett taucht gleich neben seiner Quelle in den Kanal, läuft dort an der unteren Kante nach Osten und steigt vor der Ecke wieder auf. Cyan geht oben ein Feld nach Norden und dann bis zum linken Rand.",
+    "Am linken Rand taucht Cyan in den Kanal und geht nach Norden in die Station. Auf der anderen Seite folgt es der oberen Kante bis in die Ecke und fällt am rechten Rand in die Senke.",
+    "Cyan: ein Feld nach Norden, zwei Felder nach Westen, durch den Schacht eine Etage hinab, zwei Felder nach Norden, in die Rohrpost, zwei Felder nach Osten, zwei Felder nach Süden in die Senke."
+   ],
+   "variants": {
+    "isolate": {
+     "before": {
+      "from": "Werkmeister Brandt",
+      "text": "Unter der Straße läuft noch ein Stück Rohrpost, und zwischen den Stationen kommt Cyan nur in der Röhre durch. Eine Wand im Kanal brummt. Genau so hat HL-7 gebrummt, bevor wir ihn isoliert haben."
+     }
+    }
+   },
+   "logbook": {
+    "id": "L41",
+    "choice": "isolate",
+    "title": "Sechster Speicherauszug HL-7",
+    "from": "Leitrechner HL-7 (isoliert)",
+    "text": "Sechster Auszug. Ich zähle Schnitte. Einer ergibt zwei Quellen, zwei ergeben vier. Ich habe weitergerechnet, bis die Quellen mehr waren als die Leitungen. Ich würde gern jemanden warnen. Ich habe keine Verbindung.",
+    "x": 2,
+    "y": 2,
+    "z": 0
+   },
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 2,
+     "y": 3,
+     "z": 1,
+     "out": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "out": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 4,
+     "y": 1,
+     "z": 1,
+     "entry": 3,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 7,
+    "elbow": 3,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 3
+   },
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "dir": 2
+     },
+     "b": {
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "dir": 1
+     }
+    }
+   ],
+   "stumps": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 0,
+     "z": 1
+    }
+   ]
+  },
+  {
+   "id": "VE5",
+   "title": "Punkt zwei",
+   "floors": [
+    "Talsperre"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Punkt zwei: die Talsperre. Das Tal hängt an einer einzigen Leitung, und die braucht Stadtstrom und Werksstrom zusammen. Beide Stümpfe sind Cyan. Spann erst um, dann sammeln, und dann schön leise vorbei."
+   },
+   "after": {
+    "from": "Direktor Vell",
+    "text": "Die Talsperre läuft weiter. Ich habe drei Männer hingeschickt, und alle drei berichten mir, das Licht sei jetzt heller. Das war nicht der Auftrag."
+   },
+   "description": "Führ Stadtstrom und Werksstrom zu Cyan zusammen.",
+   "hints": [
+    "Der Werksstrom geht über die rechte obere Ecke in den Umspanner und danach in der vorletzten Reihe nach Westen. Der Stadtstrom läuft darunter an der unteren Kante und biegt nach Norden ab.",
+    "Der Sammler sitzt dort, wo sich beide treffen, sein Ausgang zeigt nach Norden. Geh weiter bis in die zweite Reihe und erst dort nach Westen, sonst hört der linke Stumpf mit. Am Rand geht es hinauf und von Westen in die Senke.",
+    "Cyan: Der Werksstrom ein Feld nach Osten, zwei Felder nach Süden, in den Umspanner, als Cyan weiter, ein Feld nach Süden, drei Felder nach Westen in den Sammler. Die Stadtleitung drei Felder nach Westen, ein Feld nach Norden, durch den Sammler, zwei Felder nach Norden, zwei Felder nach Westen, ein Feld nach Norden, ein Feld nach Osten in die Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "out": 1,
+     "raw": true
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 5,
+     "y": 4,
+     "z": 0,
+     "out": 3
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 0,
+     "z": 0,
+     "entry": 3
+    }
+   ],
+   "walls": [],
+   "inventory": {
+    "straight": 7,
+    "elbow": 6,
+    "splitter": 0,
+    "merger": 1,
+    "cross": 0,
+    "shaft": 0
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 5,
+     "y": 2,
+     "z": 0,
+     "in": 0,
+     "out": 2
+    }
+   ],
+   "stumps": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 3,
+     "z": 0
+    }
+   ]
+  },
+  {
+   "id": "VE6",
+   "title": "Eilsendung",
+   "floors": [
+    "Keller",
+    "Straße"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Schnitt auf der Straße, Violett ist in den Keller gerutscht. Sein neuer Weg führt genau dort entlang, wo Cyan liegt. Die Rohrpost kann bleiben, aber dahinter musst du fast alles anfassen. Lass dir Zeit. Ich halte den Trupp mit Formularen auf."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Vierzehn Formulare haben sie ausgefüllt. In grüner Tinte, das ist jetzt Vorschrift. Auf dem letzten stand eine Bestellung: vierhundert Sägen."
+   },
+   "description": "Violett ist umgezogen. Räum ihm den Keller frei.",
+   "hints": [
+    "Violett kommt nur von Osten in seine Senke. Es geht im Keller nach Norden bis an die obere Kante, dann nach Osten und östlich der Wand wieder hinunter. Der letzte Bogen vor der Senke bleibt.",
+    "Cyan bleibt hinter der Rohrpost auf der Straße: ein Feld nach Süden, dann zum rechten Rand. Dort taucht es in den Keller, geht nur ein Feld weiter und steigt neben der Senke wieder auf.",
+    "Cyan nach der Reparatur: ein Feld nach Norden, in die Rohrpost, ein Feld nach Osten, ein Feld nach Süden, ein Feld nach Osten, durch den Schacht eine Etage hinab, ein Feld nach Süden, durch den Schacht eine Etage hinauf, ein Feld nach Westen in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Violett ist in den Keller gefallen. Cyan liegt im Weg. Ich habe elf Lösungen verworfen, bevor mir auffiel, dass Sie schneller sind. Mira hält den Trupp mit Formularen auf. Ich habe vierzehn davon neu erfunden."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 3,
+     "z": 1,
+     "out": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 3,
+     "z": 0,
+     "out": 0,
+     "color": "#b28aff",
+     "isMoved": true,
+     "from": {
+      "x": 2,
+      "y": 2,
+      "z": 1
+     }
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 3,
+     "z": 1,
+     "entry": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 3,
+     "z": 0,
+     "entry": 1,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 3,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 5,
+    "shaft": 3
+   },
+   "prebuilt": [
+    {
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 1,
+     "link": {
+      "x": 3,
+      "y": 2,
+      "z": 1
+     }
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "type": "straight",
+     "rotation": 1
+    },
+    {
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 3
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 3,
+     "link": {
+      "x": 4,
+      "y": 3,
+      "z": 1
+     }
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 3,
+      "y": 1,
+      "z": 0
+     }
+    },
+    {
+     "x": 3,
+     "y": 2,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 3,
+      "y": 2,
+      "z": 0
+     }
+    },
+    {
+     "x": 4,
+     "y": 3,
+     "z": 1,
+     "type": "shaft",
+     "rotation": 2,
+     "link": {
+      "x": 4,
+      "y": 3,
+      "z": 0
+     }
+    },
+    {
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "type": "shaft",
+     "rotation": 0,
+     "link": {
+      "x": 3,
+      "y": 1,
+      "z": 1
+     }
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "z": 0,
+     "type": "elbow",
+     "rotation": 2
+    }
+   ],
+   "fault": {
+    "type": "schnitt",
+    "minChanges": 12
+   },
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 1,
+      "y": 2,
+      "z": 1,
+      "dir": 2
+     },
+     "b": {
+      "x": 2,
+      "y": 1,
+      "z": 1,
+      "dir": 1
+     }
+    }
+   ],
+   "stumps": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 2,
+     "z": 1
+    }
+   ]
+  },
+  {
+   "id": "VE7",
+   "title": "Letzte Reserve",
+   "floors": [
+    "Keller",
+    "Straße",
+    "Dach"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Lager hat nur noch, was du hier siehst. Cyan muss aufs Dach, Violett quer über die Straße. Ein Stumpf sitzt im Keller, einer auf dem Dach, und auf der Straße dazwischen hören dich beide."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Vom Dach aus sieht man den Hof des Bauamts. Dort stehen sie in Reihen, Trupp neben Trupp, jeder mit einer Säge. Sie üben, alle im selben Augenblick anzufangen."
+   },
+   "description": "Zwei Farben, drei Etagen, knappes Material.",
+   "hints": [
+    "Cyan steigt gleich neben seiner Quelle bis aufs Dach und geht dort zurück nach Westen in die Rohrpost. Hinter der Gegenstation folgt es der oberen Kante bis in die Ecke und kommt von Norden in die Senke.",
+    "Violett darf auf der Straße nicht geradeaus, ein Feld ist von oben gesperrt und eins von unten. Es taucht südlich der Quelle für ein Feld in den Keller, läuft dann oben in der dritten Reihe nach Westen und am linken Rand hinauf.",
+    "Cyan: ein Feld nach Osten, durch den Schacht eine Etage hinauf, ein Feld nach Westen, in die Rohrpost, ein Feld nach Norden, drei Felder nach Osten, ein Feld nach Süden in die Senke."
+   ],
+   "cols": 4,
+   "rows": 4,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 3,
+     "z": 1,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 0,
+     "z": 1,
+     "out": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 1,
+     "z": 2,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "entry": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 0,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "x": 0,
+     "y": 2,
+     "z": 2
+    },
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "inventory": {
+    "straight": 5,
+    "elbow": 3,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 3
+   },
+   "tubes": [
+    {
+     "id": "R1",
+     "a": {
+      "x": 0,
+      "y": 3,
+      "z": 2,
+      "dir": 1
+     },
+     "b": {
+      "x": 0,
+      "y": 1,
+      "z": 2,
+      "dir": 0
+     }
+    }
+   ],
+   "stumps": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 0,
+     "z": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 1,
+     "z": 2
+    }
+   ]
+  },
+  {
+   "id": "VE8",
+   "title": "Keine Leitung ist sicher",
+   "floors": [
+    "Stollen",
+    "Halle"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Der letzte Punkt auf der Liste heißt: alles. Hier hängt das halbe Viertel dran. Violett muss zu zwei Abnehmern, Cyan braucht Stadtstrom und Werksstrom zusammen. Wenn das heute hält, haben wir ein Netz, das er nicht kleinkriegt. Einzeln jedenfalls nicht."
+   },
+   "after": {
+    "from": "Direktor Vell",
+    "text": "Einzeln war ein Fehler, das gebe ich zu. Jeder Schnitt gibt dem Gegner Zeit. Ich habe jetzt vierhundert Sägen und eine Uhr. Morgen um zwölf, überall, im selben Augenblick."
+   },
+   "description": "Teile Violett. Sammle Cyan aus zwei Quellen.",
+   "hints": [
+    "Violett geht nach Norden, steigt an der oberen Kante in die Halle auf und kommt dort von Osten in den Splitter. Ein Ast geht weiter nach Westen und um die Ecke, der andere gerade nach Süden.",
+    "Der Sammler liegt im Stollen gleich südlich vom Umspanner, sein Ausgang zeigt nach Westen. Der Werksstrom kommt von Norden, der Stadtstrom von Osten. Danach läuft Cyan bis in die Ecke, steigt auf und geht nach Norden in die Senke.",
+    "Cyan: Die Stadtleitung ein Feld nach Süden, ein Feld nach Westen in den Sammler. Der Werksstrom ein Feld nach Süden, ein Feld nach Osten, in den Umspanner, als Cyan weiter, ein Feld nach Süden, durch den Sammler, zwei Felder nach Westen, durch den Schacht eine Etage hinauf, zwei Felder nach Norden in die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Auf der Liste steht als letzter Punkt: alles. Ich habe nachgefragt, ob das wörtlich gemeint ist. Die Antwort war ein Haken in Grün. Teilen Sie Violett, sammeln Sie Cyan. Dieses Netz kenne ich nicht. Es gefällt mir."
+     }
+    }
+   },
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 2,
+     "z": 0,
+     "out": 2
+    },
+    {
+     "id": "W",
+     "color": "#c8ff3d",
+     "x": 1,
+     "y": 1,
+     "z": 0,
+     "out": 2,
+     "raw": true
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 1,
+     "z": 0,
+     "out": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 0,
+     "y": 1,
+     "z": 1,
+     "entry": 2
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "entry": 0,
+     "color": "#b28aff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 3,
+     "z": 1,
+     "entry": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 0,
+     "z": 1
+    }
+   ],
+   "inventory": {
+    "straight": 3,
+    "elbow": 5,
+    "splitter": 1,
+    "merger": 1,
+    "cross": 0,
+    "shaft": 2
+   },
+   "valves": [],
+   "trafos": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 2,
+     "z": 0,
+     "in": 3,
+     "out": 2
+    }
+   ],
+   "stumps": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 4,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 0,
+     "y": 0,
+     "z": 1
+    }
+   ]
+  }
+ ]
+}

@@ -110,6 +110,14 @@ function build(n) {
       const hc = hit.length && flowColor(lv, res.routes, hit[0]), many = hit.length && members(lv, res.routes, hc).length > 1; // V2.77.0: Farbe mit mehreren Quellen – alle Leitungen bis zum Sammler beschreiben
       h3 = many ? COLW[hc] + ' nach der Reparatur: ' + gathered(lv, res.routes, hc)
         : show.map(x => (isRaw(x) ? rawName(lv, x) : COLW[x.id]) + ' nach der Reparatur: ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
+    } else if (m.spec && m.spec.stumps) { // V2.82.0: Stümpfe (Akt VII), Generator tools/stumpgen.cjs; Hinweis drei beschreibt die Farbe mit den meisten Stümpfen
+      const r = stumpGen(m.spec, m.spec.seed); if (!r) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein Stumpf-Level`);
+      lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));
+      if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt die Solver-Lösung ab`);
+      usedZ = res.routes; const cnt = id => lv.stumps.filter(o => o.id === id).length, id = ['A', 'B', 'C'].reduce((a, b) => cnt(b) > cnt(a) ? b : a);
+      // V2.86.0 (Kapitel 41): mit Sammler, Umspanner oder Rohrpost beschreibt der Hinweis die gesammelte Farbe, den Werksstrom oder die Leitung durch die Röhre
+      const isRaw = x => lv.sources[res.routes.indexOf(x)].raw, many = ['A', 'B', 'C'].find(c => members(lv, res.routes, c).length > 1), one = x => (isRaw(x) ? rawName(lv, x) : COLW[x.id]) + ': ' + describe(lv, x).replace(/\.$/, '') + '.';
+      h3 = many ? COLW[many] + ': ' + gathered(lv, res.routes, many) : res.routes.some(isRaw) ? res.routes.filter(isRaw).map(one).join(' ') : one(res.routes.find(x => x.path.some(q => q.kind === 'tube')) || res.routes.find(x => x.id === id));
     } else if (m.spec && (m.spec.trafo || m.spec.posts) && !m.spec.mergers && !m.spec.reverse) { // V2.72.0: Neubau mit Umspanner und/oder Rohrpost auf einem Leitungsbrett (Kapitel 29), tools/graft.cjs
       const r = graft(m.spec); if (!r) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein Level`);
       lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor)), isRaw = x => lv.sources[res.routes.indexOf(x)].raw;
@@ -135,12 +143,6 @@ function build(n) {
       if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt die Solver-Lösung ab`);
       usedZ = res.routes;
       h3 = res.routes.filter((x, i) => lv.sources[i].raw).map(x => rawName(lv, x) + ': ' + describe(lv, x).replace(/\.$/, '') + '.').join(' ');
-    } else if (m.spec && m.spec.stumps) { // V2.82.0: Stümpfe (Akt VII), Generator tools/stumpgen.cjs; Hinweis drei beschreibt die Farbe mit den meisten Stümpfen
-      const r = stumpGen(m.spec, m.spec.seed); if (!r) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein Stumpf-Level`);
-      lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));
-      if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt die Solver-Lösung ab`);
-      usedZ = res.routes; const cnt = id => lv.stumps.filter(o => o.id === id).length, id = ['A', 'B', 'C'].reduce((a, b) => cnt(b) > cnt(a) ? b : a);
-      h3 = COLW[id] + ': ' + describe(lv, res.routes.find(x => x.id === id)).replace(/\.$/, '') + '.';
     } else if (m.spec) {
       const r = generate(m.spec); if (!r || r.count !== 1) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert kein eindeutiges Level`);
       lv = r.level; const res = E.simulateLayers(lv, toPlacements(lv, r.solution, E.portsFor));
