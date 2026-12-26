@@ -1,0 +1,498 @@
+{
+ "chapter": 39,
+ "act": 7,
+ "title": "Der erste Schnitt",
+ "recap": "Bisher: In der dunklen Stadt hat Vell jede leuchtende Quelle auf seiner Karte markiert. Sein Stab wollte vorsichtig einzeln kappen. Nun greift er selbst zur Säge, vor Publikum.",
+ "intro": "Vell schneidet, und die Quellen wandern. An jedem alten Platz bleibt ein Stumpf zurück, und dein altes Netz läuft genau daran vorbei. Bau es mit wenigen Eingriffen um.",
+ "missions": [
+  {
+   "id": "VC1",
+   "title": "Der erste Schnitt",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     6,
+     12
+    ],
+    "stumps": 2,
+    "maxWalls": 5,
+    "budget": 60000,
+    "fault": "schnitt",
+    "rebuild": 4,
+    "seed": 32897
+   },
+   "floors": [
+    "Markt"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Punkt neun, der Marktplatz ist voll. Vell schneidet die Quelle ab, und alle klatschen. Zwei Minuten später bricht sie in der Ecke wieder auf, und er sieht es nicht. Das alte Netz liegt noch da. Bau es um, und halte Abstand zum Stumpf."
+   },
+   "after": {
+    "from": "Direktor Vell",
+    "text": "Die Quelle ist beseitigt, der Platz ist sicher. Dass die Lampen noch brennen, liegt am Notstrom. Wir haben doch Notstrom?"
+   },
+   "description": "Cyan ist umgezogen. Am alten Platz sitzt jetzt ein Stumpf.",
+   "hints": [
+    "Der hintere Teil der alten Leitung bis zur Senke passt weiter. Nur der Anfang neben dem Stumpf ist verloren.",
+    "Geh von der neuen Quelle nach Norden, ein Feld nach Osten und wieder nach Norden in die alte Leitung. Die Bögen dafür holst du dir neben dem Stumpf."
+   ]
+  },
+  {
+   "id": "VC2",
+   "title": "Zugabe",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     5,
+     11
+    ],
+    "stumps": 2,
+    "maxWalls": 5,
+    "budget": 60000,
+    "fault": "schnitt",
+    "rebuild": 5,
+    "seed": 29192
+   },
+   "floors": [
+    "Markt"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Er gibt eine Zugabe, diesmal in Violett, und sie klatschen schon wieder. Die Quelle ist an den linken Rand gewandert, als wär nichts gewesen. Cyan geht uns nichts an. Halt Violett vom neuen Stumpf weg."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Zwei Schnitte, zwei Stümpfe, und keine Quelle weniger. Ich führe jetzt eine Strichliste. Vell führt auch eine, aber seine hat nur eine Spalte."
+   },
+   "description": "Violett kommt jetzt von links. Cyan kann so bleiben.",
+   "hints": [
+    "Cyan bleibt, wie es ist. Violett läuft künftig fast nur geradeaus.",
+    "Violett geht ein Feld nach Süden und dann ohne Umweg nach Osten bis in die Senke. Die Gerade unter dem neuen Stumpf brauchst du dafür an anderer Stelle."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Der Direktor hat Violett gekappt. Meine Anzeige meldet eine Quelle weniger und eine Quelle mehr. Ich habe beide Meldungen an sein Büro geschickt. Bestätigt wurde nur die erste. Bitte versorgen Sie die zweite."
+     }
+    }
+   }
+  },
+  {
+   "id": "VC3",
+   "title": "Sanitätszelt",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "len": [
+     5,
+     11
+    ],
+    "stumps": 2,
+    "maxWalls": 5,
+    "budget": 60000,
+    "fault": "abnehmer",
+    "seed": 3859
+   },
+   "floors": [
+    "Markt"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Mitten auf dem Markt steht jetzt ein Sanitätszelt und braucht Cyan. Beide Stümpfe sperren nur Violett, und Violett läuft schon. Du musst Cyan also bloß teilen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Zelt hat Strom. Drei Leute sind umgekippt, sagen die Sanitäter. Vom langen Stehen und vom Klatschen."
+   },
+   "description": "Neuer Abnehmer: Teile Cyan mit wenigen Eingriffen.",
+   "hints": [
+    "Der Splitter ersetzt den Bogen, der genau unter der neuen Senke liegt.",
+    "Ein Ast läuft vom Splitter weiter nach Süden wie bisher. Der andere geht nach Westen an den Rand, biegt nach Norden und kommt von Westen in die neue Senke."
+   ]
+  },
+  {
+   "id": "VC4",
+   "title": "Versteckspiel",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "len": [
+     5,
+     11
+    ],
+    "stumps": 2,
+    "maxWalls": 5,
+    "budget": 100000,
+    "fault": "schnitt",
+    "rebuild": 5,
+    "seed": 22873
+   },
+   "floors": [
+    "Straße"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Violett ist schon wieder umgezogen, diesmal nach unten in die Ecke. Zwei Stümpfe sitzen dort, und der einzige Weg führt zwischen ihnen hindurch. Mit Kappen hat das nichts mehr zu tun, das ist ein Versteckspiel."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Im Verteiler nebenan hing ein alter Trennschalter. Damit schaltet man Leitungen ab, ohne sie abzuschneiden. Hat hier anscheinend keiner gewusst. Den nehm ich mit."
+   },
+   "description": "Führe Violett zwischen beiden Stümpfen hindurch.",
+   "hints": [
+    "Cyan und der Splitter bleiben unberührt. Violett muss in Stufen zwischen den Stümpfen hinauf.",
+    "Violett geht nach Norden, ein Feld nach Osten, wieder nach Norden und dann gerade nach Osten in die alte Leitung. Wo sie früher abbog, liegt künftig eine Gerade, und die Gerade darunter muss weg."
+   ],
+   "reward": "breaker"
+  },
+  {
+   "id": "R33",
+   "title": "Trennschalter",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 1,
+    "colors": [
+     "A"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     5,
+     9
+    ],
+    "stumps": 1,
+    "maxWalls": 3,
+    "budget": 60000,
+    "fault": "schnitt",
+    "rebuild": 3,
+    "seed": 6072
+   },
+   "floors": [
+    "Werkstor"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Trennschalter, frisch geölt. Zum Prüfen nehm ich das Stück Netz am Werkstor, da hat Vell heute früh geschnitten. Die Quelle sitzt jetzt eine Ecke weiter. Bau die Leitung um, dann leg ich den Hebel um."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Klick, aus. Klick, an. Kein Schnitt, kein Stumpf, kein Publikum. Ich hab Vell eine Zeichnung davon geschickt. Er wird sie abheften."
+   },
+   "description": "Werkstatt: Häng die umgezogene Quelle ans alte Netz.",
+   "hints": [
+    "Am rechten Rand passt der obere Teil der alten Leitung weiter. Der Schlenker auf der linken Seite ist zu lang.",
+    "Von der neuen Quelle geht es zum rechten Rand, dort nach Norden und an der oberen Kante zurück nach Westen. Bieg eine Spalte früher als bisher nach Süden ab und lauf gerade hinunter zum letzten Bogen."
+   ],
+   "kind": "repair",
+   "part": "breaker"
+  },
+  {
+   "id": "VC5",
+   "title": "Erschütterung",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     11
+    ],
+    "stumps": 2,
+    "maxWalls": 6,
+    "budget": 100000,
+    "fault": "bruch",
+    "rebuild": 5,
+    "seed": 1249
+   },
+   "floors": [
+    "Straße"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Jedes Mal, wenn er schneidet, wackelt das Pflaster. Jetzt ist eine alte Leitung gerissen, mitten im Cyan. Die zwei Stümpfe links oben sitzen schon länger da, die lass in Ruhe."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Ich habe die Erschütterungen gemessen. Nach jedem Schnitt kommt von unten eine Antwort. Ein Schlag, dann eine Pause. Als würde etwas warten, ob noch einer folgt."
+   },
+   "description": "Cyan ist gerissen. Die Kreuzung muss mit umziehen.",
+   "hints": [
+    "An der Bruchstelle kommt Cyan nicht vorbei, es muss unten herum. Die Kreuzung wandert dabei nach links unten.",
+    "Cyan läuft an der unteren Kante weiter nach Westen, biegt kurz vor der Quelle von Violett nach Norden ab und geht gerade durch die Kreuzung. Darüber biegt es zur Senke. Violett behält seinen Weg und läuft jetzt quer durch die Kreuzung."
+   ]
+  },
+  {
+   "id": "VC6",
+   "title": "Ortswechsel",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     5,
+     11
+    ],
+    "stumps": 2,
+    "vertical": true,
+    "maxWalls": 5,
+    "budget": 100000,
+    "fault": "schnitt",
+    "rebuild": 5,
+    "seed": 1316
+   },
+   "floors": [
+    "Keller",
+    "Straße"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Violett saß im Keller. Nach dem Schnitt ist die Quelle oben auf der Straße aufgebrochen, und Cyan liegt ihr im Weg. Ach ja: Eine Kellerwand klingt hohl. Klopf bitte mal dagegen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Alle zugleich. So was kann nur einem einfallen, der nie eine Leitung geflickt hat. Mira ist ganz still geworden. Das ist kein gutes Zeichen."
+   },
+   "description": "Violett kommt jetzt von der Straße. Cyan muss Platz machen.",
+   "hints": [
+    "Cyan wird kürzer und braucht die linke Hälfte der Straße nicht mehr. Diesen Weg übernimmt Violett.",
+    "Cyan läuft im Keller gerade nach Osten bis zum rechten Rand und steigt erst dort auf. Violett fällt gleich neben der neuen Quelle in den Keller, geht ein Feld nach Süden, steigt in der Ecke wieder auf und läuft an der unteren Kante nach Osten und im Bogen zurück zur Senke."
+   ],
+   "logbook": {
+    "id": "L39",
+    "title": "Randnotiz",
+    "from": "Dr. Lorentz",
+    "text": "Wer eine Quelle kappt, verschiebt sie nur. Der Strom sucht sich die nächste dünne Stelle. Daneben steht, in anderer Schrift und mit grünem Stift: Dann muss man eben alle zugleich kappen.",
+    "x": 2,
+    "y": 1,
+    "z": 0
+   }
+  },
+  {
+   "id": "VC7",
+   "title": "Eine Etage tiefer",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     5,
+     11
+    ],
+    "stumps": 3,
+    "vertical": true,
+    "maxWalls": 6,
+    "budget": 200000,
+    "fault": "schnitt",
+    "rebuild": 5,
+    "seed": 335
+   },
+   "floors": [
+    "Keller",
+    "Straße",
+    "Hochhaus"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Jetzt hat er auf der Straße geschnitten, und die Quelle ist in den Keller gerutscht. Wir laufen ihr nur noch hinterher. Cyan und das Hochhaus bleiben, wie sie sind. Violett braucht bloß unten einen neuen Anfang."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Sie weicht ihm aus, zur Seite, nach oben, nach unten. Brandt sagt, Quellen denken nicht. Ich habe gefragt, woher er das weiß. Da hat er lange nichts gesagt."
+   },
+   "description": "Violett beginnt im Keller. Achte auf die Felder am Stumpf.",
+   "hints": [
+    "Im Hochhaus musst du nichts ändern. Auf der Straße genügt ein einziger neuer Schacht.",
+    "Violett macht im Keller einen kleinen Bogen über Norden nach Westen und steigt an der unteren Kante auf. Auf der Straße liegt gleich daneben der alte Schacht ins Hochhaus."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Die Quelle ist gefallen, von der Straße in den Keller. Quellen fallen nicht, das steht in jedem Handbuch, auch in meinem. Ich streiche den Satz. Violett braucht unten einen neuen Anfang. Cyan kann bleiben."
+     }
+    }
+   }
+  },
+  {
+   "id": "VC8",
+   "title": "Zu wenig Bögen",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 2,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     5,
+     11
+    ],
+    "stumps": 2,
+    "vertical": true,
+    "maxWalls": 5,
+    "budget": 100000,
+    "fault": "schnitt",
+    "rebuild": 5,
+    "seed": 337
+   },
+   "floors": [
+    "Keller",
+    "Straße"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Der nächste Schnitt, wieder Violett, wieder vom Keller auf die Straße. Diesmal reicht das Material nicht: Ein Schacht ist übrig, aber ein Bogen fehlt. Vielleicht kann Cyan einen abgeben."
+   },
+   "after": {
+    "from": "Direktor Vell",
+    "text": "Man berichtet mir, dass jeder Schnitt eine Wanderung auslöst. Das ist eine Frage der Reihenfolge. Ich werde die Reihenfolge ändern."
+   },
+   "description": "Violett fehlt ein Bogen. Sieh nach, ob Cyan einen abgeben kann.",
+   "hints": [
+    "Der größte Teil von Violett passt weiter, nur der alte Schacht wird durch einen Bogen ersetzt. Cyan läuft auf der Straße umständlicher als nötig.",
+    "Cyan biegt am rechten Rand ein Feld früher nach Westen ab und läuft gerade bis unter seine Senke. Violett geht von der neuen Quelle nach Osten und gleich nach Norden in die alte Leitung."
+   ]
+  },
+  {
+   "id": "VC9",
+   "title": "Letzter Vorhang",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "crosses": [
+     1,
+     1
+    ],
+    "len": [
+     5,
+     12
+    ],
+    "stumps": 2,
+    "vertical": true,
+    "maxWalls": 7,
+    "budget": 300000,
+    "fault": "schnitt",
+    "rebuild": 6,
+    "seed": 197
+   },
+   "floors": [
+    "Keller",
+    "Straße",
+    "Hochhaus"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Er schneidet noch einmal, ganz oben im Hochhaus, und die ganze Stadt sieht zu. Violett ist nur ein Stück gewandert, aber der Stumpf sperrt den alten Weg zum Schacht. Cyan versorgt das Krankenhaus und darf nicht lange ausfallen."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Hast du mitgezählt? Ein Schnitt, und diesmal sind es zwei. Zwei neue Quellen, an zwei Stellen. Genau wie bei der alten Lorentz. Und Vell steht noch auf der Bühne und verbeugt sich."
+   },
+   "description": "Violett braucht einen neuen Weg nach unten, quer durch Cyan.",
+   "hints": [
+    "Im Keller dient die Kreuzung nur als Gerade. Auf der Straße wird sie wirklich gebraucht.",
+    "Violett fällt gleich neben der neuen Quelle auf die Straße, läuft dort am rechten Rand nach Süden, geht nach Westen quer durch Cyan und biegt unter der Senke nach Norden. Cyan behält seinen Weg, nur die Kreuzung tauscht den Platz mit einer Geraden."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Der Direktor schneidet im Hochhaus, vor laufender Kamera. Ich habe ihm Lorentz’ Notizen geschickt, mit Lesebestätigung. Er hat sie bestätigt und weitergemacht. Violett ist gewandert. Das Krankenhaus hängt an Cyan. Bitte beeilen Sie sich."
+     }
+    }
+   }
+  }
+ ]
+}

@@ -102,6 +102,17 @@ Bretter. **Wirksam** heißt: Mit einer gewöhnlichen Wand an derselben Stelle h�
 - **Bretter mit Splitter sind selten:** eins bis sechs in 32 Sekunden je Brettart, weil sie oft schon ohne Stumpf eindeutig sind. Für Kapitel 38 mehr Suchzeit einplanen.
 - **Rohrpost:** einzelne Bretter gefunden. Umspanner, Sammler, Kreuzung, Störfälle und Phasen mit Stümpfen sind weiter nicht erprobt.
 
+## Stand V2.84.0 (Kapitel 39 „Der erste Schnitt“)
+- 9 Missionen (VC1–VC9, je 1.600 XP) und Werkstatt „Trennschalter“ (R33, 100 XP); acht der zehn Aufgaben sind Störfälle der
+  neuen Art „schnitt“, dazu ein neuer Abnehmer (VC3) und ein Rohrbruch mit Kreuzung (VC5). Vier Missionen über zwei oder drei Etagen.
+- **Störfall-Art „schnitt“** (`tools/faultgen.cjs`): Brett aus `stumpgen`; einer der Stümpfe wird zum alten Ort einer Quelle seiner Farbe. Damit braucht
+  jedes Brett die Sperrzone von Anfang an. `rebuild` = Mindestzahl an Eingriffen; ohne sie genügte oft ein einziger.
+- **Ausbeute** in 110 Sekunden mit `rebuild` 4 bis 6: eine Etage 473 bis 7.108 Bretter (mit drei Farben nur 5), zwei Etagen 18, zwei Etagen mit Splitter 5, drei Etagen 17, drei Etagen mit
+  Kreuzung 1, zwei Etagen mit Kreuzung 0 (in sieben Minuten 1).
+- Einordnung nach Suchaufwand: zwei Einfach, sechs Mittel, zwei Schwer (58.000 und 170.000). Ziele zwischen 3 und 9 Eingriffen.
+- Logbuch L39 „Randnotiz“ (Lorentz, mit Zusatz in grünem Stift): „Dann muss man eben alle zugleich kappen.“ Vorbereitung für das Ende von Akt VII.
+- Aufhänger für Kapitel 40: Der letzte Schnitt lässt zwei Quellen aufbrechen.
+
 ## Stand V2.83.0 (Kapitel 38 „Ausgangssperre“)
 - 9 Missionen (VB1–VB9, je 1.500 XP) und Werkstatt „Warnsirene“ (R32, 100 XP); fünf Missionen über zwei oder drei Etagen, sechs mit Splitter, vier mit
   Kreuzung (eine davon mit beidem).

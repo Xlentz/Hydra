@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.83.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.84.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -549,6 +549,16 @@ with sync_playwright() as p:
     k38(4);check('Kapitel 38: Werkstatt Warnsirene öffnet','WARNSIRENE' in pg.inner_text('body').upper());pg.click('#exitGame')
     t38=k38(9);r38=pg.evaluate("[document.querySelectorAll('#layerTabs [data-layer]').length,!!document.querySelector('[data-piece=\"cross\"]'),document.documentElement.scrollHeight<=innerHeight]")
     check('Kapitel 38: Finale mit Funkspruch von HL-7, drei Etagen und Kreuzung','HL-7' in t38 and r38[0]>=3 and r38[1:]==[True,True],[r38,t38]);pg.click('#exitGame')
+    # V2.84.0: Kapitel 39 – Störfall „Schnitt“: Stumpf am alten Platz der Quelle, Kurzerklärung nur beim ersten Mal, altes Netz liegt auf dem Brett
+    def k39(n):
+        pg.evaluate("n=>{const done={};HydraStory.filter(x=>x.chapter<=39).forEach(x=>x.missions.forEach((m,i)=>{if(x.chapter<39||i<n)done[m.id]=1}));localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{},story:{done,choices:{hl7:'restart'},hint:{layers:1}}}))}",n)
+        pg.goto(URL+'?story');pg.wait_for_selector('.story-next');pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');t=pg.inner_text('#modalBackdrop')
+        pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200);return t
+    t39=k39(0);check('Kapitel 39: Kurzerklärung „Neu: Schnitt“ mit Ziel in der ersten Mission','NEU: SCHNITT' in t39.upper() and 'HÖCHSTENS 4 EINGRIFFE' in t39.upper(),t39)
+    a39=pg.evaluate("[...document.querySelectorAll('[data-cell]')].map(c=>c.getAttribute('aria-label'))")
+    check('Kapitel 39: Stumpf am früheren Platz, neue Quelle, altes Netz, kein Scrollen',sum('früherer Platz der Quelle' in a for a in a39)==1 and sum('Neue Quelle' in a for a in a39)==1 and sum('Bogen' in a for a in a39)>=5 and pg.evaluate('document.documentElement.scrollHeight<=innerHeight'),a39);pg.click('#exitGame')
+    t39=k39(1);check('Kapitel 39: zweite Mission mit Funkspruch von HL-7, ohne „Neu: Schnitt“','HL-7' in t39 and 'NEU: SCHNITT' not in t39.upper(),t39);pg.click('#exitGame')
+    k39(4);check('Kapitel 39: Werkstatt Trennschalter öffnet','TRENNSCHALTER' in pg.inner_text('body').upper());pg.click('#exitGame')
     # V2.36.0: Story im Spielstand – Startbildschirm-Karte, Übernahme des Prototyp-Fortschritts, XP
     pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:700,levels:{1:{completed:true,stars:3,bestPieces:3}},settings:{}}));localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:{S1:3,S2:2,XX:3},hint:{layers:1}}))")
     pg.goto(URL);pg.wait_for_selector('.hs-story')
