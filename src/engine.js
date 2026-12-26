@@ -597,8 +597,10 @@
 
   // V2.71.0: Quellen und Senken einer Phasen-Mission. Farben erscheinen mit ihrer Phase (phases[k].ids); Werksquellen heißen alle W und
   // tragen deshalb die Nummer ihrer Phase im Feld phase (fehlt = von Anfang an).
-  function phaseHas(m, p, o) { return o.raw || o.phase ? (o.phase || 0) <= p : /* V2.78.0: auch eine zweite Quelle derselben Farbe trägt phase */ m.phases.slice(0, p + 1).some(q => q.ids.includes(o.id)); }
+  function phaseHas(m, p, o) { if (o.until && p >= o.until) return false; /* V2.85.0: gekappte Quelle, until = Phase, ab der sie weg ist */ return o.raw || o.phase ? (o.phase || 0) <= p : /* V2.78.0: auch eine zweite Quelle derselben Farbe trägt phase */ m.phases.slice(0, p + 1).some(q => q.ids.includes(o.id)); }
+  function phaseStumps(m, p) { return (m.stumps || []).filter(o => (o.phase || 0) <= p); } // V2.85.0: Stümpfe, die in dieser Phase schon sitzen
+  function phaseBoard(m, p) { const has = o => phaseHas(m, p, o); return { ...m, sources: m.sources.filter(has), targets: m.targets.filter(has), ...(m.stumps ? { stumps: phaseStumps(m, p) } : {}) }; } // V2.85.0: Brett einer Phase
   function phaseNew(m, p, o) { return p > 0 && phaseHas(m, p, o) && !phaseHas(m, p - 1, o); }
 
-  root.HydraEngine = Object.freeze({ DIR, OPP, PIECES, portsFor, splitterDirections, mergerDirections, indexOf, validateLevel, simulate, solutionMap, withFixed, simulateLayers, stumpZones, STUMP_COLOR, shaftPort, suggestLayer, flat, faultCell, phaseHas, phaseNew });
+  root.HydraEngine = Object.freeze({ DIR, OPP, PIECES, portsFor, splitterDirections, mergerDirections, indexOf, validateLevel, simulate, solutionMap, withFixed, simulateLayers, stumpZones, STUMP_COLOR, shaftPort, suggestLayer, flat, faultCell, phaseHas, phaseNew, phaseStumps, phaseBoard });
 })(typeof window !== "undefined" ? window : globalThis);

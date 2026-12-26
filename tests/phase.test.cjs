@@ -16,10 +16,15 @@ for (const m of [...proto.missions, ...storyPh]) {
   const K = o => (o.z * m.rows + o.y) * m.cols + o.x; let prev = null, prevInv = null, ok = true, why = '';
   // V2.60.0: Hindernisse und feste Teile nie auf Quellen/Senken, auch nicht auf solchen, die erst später erscheinen
   const fixed = [...m.walls, ...m.sources, ...m.targets, ...(m.valves || []), ...(m.trafos || []), ...(m.tubes || []).flatMap(t => [t.a, t.b])].map(K);
+  // V2.85.0: gekappte Quelle – ab der Phase „until“ steht an ihrem Platz ein Stumpf ihrer Farbe, zwei neue Quellen nennen ihn als „from“
+  const cutAt = m.sources.filter(s => s.until), late = (m.stumps || []).filter(o => !cutAt.some(s => K(s) === K(o))); fixed.push(...late.map(K));
+  for (const [k, ph] of m.phases.entries()) if (ph.cut) { const old = cutAt.filter(s => s.until === k), next = m.sources.filter(s => s.phase === k);
+    if (old.length !== 1 || !(m.stumps || []).some(o => o.phase === k && o.id === old[0].id && K(o) === K(old[0])) || next.length !== 2 || next.some(s => !s.from || K(s.from) !== K(old[0]) || Math.abs(s.x - old[0].x) + Math.abs(s.y - old[0].y) > 4 || Math.abs(s.z - old[0].z) > 1)) { ok = false; why = `Phase ${k + 1}: Schnitt unvollständig`; } }
+  if (cutAt.length !== m.phases.filter(p => p.cut).length) { ok = false; why = 'Quelle verschwindet ohne Schnitt'; }
   if (new Set(fixed).size !== fixed.length) { ok = false; why = 'zwei feste Teile auf einem Feld'; }
   for (const [p, ph] of m.phases.entries()) {
-    const has = o => E.phaseHas(m, p, o), inv = Object.fromEntries(TYPES.map(t => [t, ph.inventory[t] || 0]));
-    const L = { ...m, sources: m.sources.filter(has), targets: m.targets.filter(has), inventory: inv };
+    const inv = Object.fromEntries(TYPES.map(t => [t, ph.inventory[t] || 0]));
+    const L = { ...E.phaseBoard(m, p), inventory: inv };
     const r = solve(L, 3); if (r.count !== 1) { ok = false; why = `Phase ${p + 1}: ${r.count} Lösungen`; break; }
     const S = toPlacements(L, r.sols[0], E.portsFor);
     if (!E.simulateLayers(L, S).ok) { ok = false; why = `Phase ${p + 1}: Engine lehnt ab`; break; }

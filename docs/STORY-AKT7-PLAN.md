@@ -102,6 +102,17 @@ Bretter. **Wirksam** heißt: Mit einer gewöhnlichen Wand an derselben Stelle h�
 - **Bretter mit Splitter sind selten:** eins bis sechs in 32 Sekunden je Brettart, weil sie oft schon ohne Stumpf eindeutig sind. Für Kapitel 38 mehr Suchzeit einplanen.
 - **Rohrpost:** einzelne Bretter gefunden. Umspanner, Sammler, Kreuzung, Störfälle und Phasen mit Stümpfen sind weiter nicht erprobt.
 
+## Stand V2.85.0 (Kapitel 40 „Aus eins mach zwei“)
+- 8 Missionen (VD1–VD8, je 1.600 XP) und Werkstatt „Kabeltrommel“ (R34, 100 XP), alle in zwei oder drei Phasen. Zwischen zwei Phasen kappt Vells Trupp eine Quelle;
+  an ihrem Platz sitzt ein Stumpf, in der Nähe brechen zwei neue auf: beide in derselben Farbe (Sammler nötig) oder eine davon in Orange mit eigener Senke.
+- Der Ersatzplan war nicht nötig. Generator `tools/cutgen.cjs`: baut zuerst das Endbrett und sucht dann rückwärts ein Netz vor dem Schnitt.
+- **Ausbeute:** Mit Stümpfen, die für die eindeutige Lösung nötig sind, viele Bretter, aber höchstens 46.000 Suchschritte und nie zwei Schnitte in derselben Farbe. Mit
+  `loose:true` (Stumpf muss nicht nötig sein) in 85 Sekunden 90 Bretter mit Splitter und Sammler über zwei Etagen (bis 738.000) und 15 mit zwei Schnitten derselben Farbe.
+  Diese Bauart nutzen VD5, VD7 und VD8; beim Umbau zählt die Sperrzone dort trotzdem.
+- Einordnung nach Suchaufwand der letzten Phase: zwei Einfach, fünf Mittel, zwei Schwer (143.000 und 302.000). Ziele zwischen 4 und 8 Eingriffen je Phase.
+- Logbuch L40 „Schichtbuch“ (Kapptrupp), bei beiden HL-7-Entscheidungen. Der Eintrag nur bei „HL-7 isoliert“ kommt in Kapitel 41 oder 42.
+- Aufhänger für Kapitel 41: Vell hat vorgelesen, was als Nächstes auf seiner Liste steht: das Umspannwerk, die Talsperre, alles.
+
 ## Stand V2.84.0 (Kapitel 39 „Der erste Schnitt“)
 - 9 Missionen (VC1–VC9, je 1.600 XP) und Werkstatt „Trennschalter“ (R33, 100 XP); acht der zehn Aufgaben sind Störfälle der
   neuen Art „schnitt“, dazu ein neuer Abnehmer (VC3) und ein Rohrbruch mit Kreuzung (VC5). Vier Missionen über zwei oder drei Etagen.
@@ -122,7 +133,7 @@ Bretter. **Wirksam** heißt: Mit einer gewöhnlichen Wand an derselben Stelle h�
   Bei drei Etagen lassen manche Bretter eine Etage leer; solche vor der Auswahl aussortieren.
 - Logbuch L38 „Ausgangssperre, Blatt eins“ (Vell): Im Dunkeln sieht man jede Quelle leuchten, die Fundstellen kommen auf eine Karte.
 - Aufhänger für Kapitel 39: Vells Karte ist vollständig, um neun Uhr schneidet er die erste Quelle vor Publikum ab.
-- Easter Egg 8 „Der Krebs“ ist noch nicht eingebaut (geplant für eine Werkstatt der Kapitel 39–41).
+- Easter Egg 8 „Der Krebs“ ist seit V2.85.0 eingebaut (Werkstatt „Kabeltrommel“ in Kapitel 40).
 
 ## Stand V2.82.0 (Kapitel 37 „Betreten verboten“)
 - 8 Missionen (VA1–VA8, je 1.500 XP) und Werkstatt „Isolator“ (R31, 100 XP), eine und zwei Etagen, bis zu drei Farben und drei Stümpfe.

@@ -57,7 +57,7 @@ for (const f of files) {
       return;
     }
     missions++;
-    const L = { ...m, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, merger: 0, cross: 0, ...m.inventory } };
+    const L = { ...(m.phases ? E.phaseBoard(m, m.phases.length - 1) : m), inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, merger: 0, cross: 0, ...m.inventory } };
     const r = solve(L, 10);
     assert.strictEqual(r.count, 1, `${tag}: genau eine Lösung (gefunden ${r.count})`);
     const pm = toPlacements(L, r.sols[0], E.portsFor);
@@ -90,7 +90,14 @@ console.log(`PASS V2.36.0: Story – ${files.length} Kapitel, ${missions} Missio
   console.log(`PASS V2.54.0: alle ${seen.size} Story-Bretter verschieden.`); }
 { // V2.69.0: Fundtext der Werkstatt-Teile – jedes gefundene Teil ist in STORY_PARTS bekannt, Kapitel und Geschlecht (f/n) stimmen
   const app = fs.readFileSync(path.join(__dirname, '..', 'src', 'app.js'), 'utf8'), P = new Function('return ' + app.match(/const STORY_PARTS=(\{.*?\}\});/)[1])();
-  const f = ['Kreuzung', 'Dichtmanschette', 'Messsonde', 'Rohrpostkapsel', 'Rückstaupumpe', 'Trafospule', 'Schütztafel', 'Sammelschiene', 'Warnsirene'], n = ['Ventil', 'Steuerventil', 'Weichenstellwerk', 'Schleusentor', 'Notaggregat', 'Schaltfeld', 'Turbinenlager', 'Handrad', 'Bandlaufwerk', 'Relais'];
+  const f = ['Kreuzung', 'Dichtmanschette', 'Messsonde', 'Rohrpostkapsel', 'Rückstaupumpe', 'Trafospule', 'Schütztafel', 'Sammelschiene', 'Warnsirene', 'Kabeltrommel'], n = ['Ventil', 'Steuerventil', 'Weichenstellwerk', 'Schleusentor', 'Notaggregat', 'Schaltfeld', 'Turbinenlager', 'Handrad', 'Bandlaufwerk', 'Relais'];
   for (const p of Object.values(P)) assert.deepStrictEqual([!!p.f, !!p.n], [f.includes(p.name), n.includes(p.name)], `${p.name}: Geschlecht für „defekte/defektes/defekter“`);
   let c = 0; for (const x of files) { const ch = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'levels', x), 'utf8')); for (const m of ch.missions) if (m.reward) { c++; assert.ok(P[m.reward] && P[m.reward].ch === ch.chapter, `${m.id}: Fundstück ${m.reward} in STORY_PARTS`); } }
   console.log(`PASS V2.69.0: Fundtext für ${c} Werkstatt-Teile.`); }
+{ // V2.85.0: Easter Egg 8 (Krebs) – genau ein Feld in der ganzen Story, frei in jeder Phase und in jeder Lösung
+  const E = global.window.HydraEngine, { solve } = require('../tools/layersolve.cjs'), { toPlacements } = require('../tools/layersolve.cjs'), hit = [];
+  for (const f of files) for (const m of JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'levels', f), 'utf8')).missions) if (m.crab) hit.push(m);
+  assert.strictEqual(hit.length, 1, 'genau ein Krebs'); const m = hit[0], at = o => (o.z * m.rows + o.y) * m.cols + o.x, c = at(m.crab);
+  (m.phases || [m]).forEach((ph, p) => { const b = m.phases ? E.phaseBoard(m, p) : m, L = { ...b, inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, merger: 0, cross: 0, ...ph.inventory } };
+    assert.ok(![...L.walls, ...L.sources, ...L.targets, ...(L.stumps || [])].some(o => at(o) === c), 'Krebs auf festem Feld'); assert.ok(!toPlacements(L, solve(L, 1).sols[0], E.portsFor).has(c), `Krebs liegt in Phase ${p + 1} auf dem Lösungsweg`); });
+  console.log(`PASS V2.85.0: Krebs auf freiem Feld in ${m.id}.`); }

@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.84.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.85.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -559,6 +559,19 @@ with sync_playwright() as p:
     check('Kapitel 39: Stumpf am früheren Platz, neue Quelle, altes Netz, kein Scrollen',sum('früherer Platz der Quelle' in a for a in a39)==1 and sum('Neue Quelle' in a for a in a39)==1 and sum('Bogen' in a for a in a39)>=5 and pg.evaluate('document.documentElement.scrollHeight<=innerHeight'),a39);pg.click('#exitGame')
     t39=k39(1);check('Kapitel 39: zweite Mission mit Funkspruch von HL-7, ohne „Neu: Schnitt“','HL-7' in t39 and 'NEU: SCHNITT' not in t39.upper(),t39);pg.click('#exitGame')
     k39(4);check('Kapitel 39: Werkstatt Trennschalter öffnet','TRENNSCHALTER' in pg.inner_text('body').upper());pg.click('#exitGame')
+    # V2.85.0: Kapitel 40 – Phasen, zwischen denen eine Quelle gekappt wird; Easter Egg Krebs in der Werkstatt
+    def k40(n,phase=None):
+        pg.evaluate("([n,ph])=>{const done={};HydraStory.filter(x=>x.chapter<=40).forEach(x=>x.missions.forEach((m,i)=>{if(x.chapter<40||i<n)done[m.id]=1}));localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{},story:{done,choices:{hl7:'restart'},hint:{layers:1},...(ph?{phases:ph}:{})}}))}",[n,phase])
+        pg.goto(URL+'?story');pg.wait_for_selector('.story-next');pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');t=pg.inner_text('#modalBackdrop')
+        pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200);return t
+    t40=k40(0);r40=pg.evaluate("[document.querySelectorAll('.stump-svg').length,document.documentElement.scrollHeight<=innerHeight]")
+    check('Kapitel 40: erste Phase kündigt den Schnitt an, noch ohne Stumpf','2 PHASEN' in t40.upper() and 'gekappt' in t40 and r40==[0,True],[t40,r40]);pg.click('#exitGame')
+    t40=k40(0,{'VD1':{'p':1,'start':[],'r':[]}});r40=pg.evaluate("[document.querySelectorAll('.stump-svg').length,document.querySelectorAll('#board .cell.new-target').length,document.querySelector('#faultCount').textContent]")
+    check('Kapitel 40: Wiedereinstieg in Phase zwei zeigt „Gekappt“, Stumpf und drei neue Felder','GEKAPPT' in t40.upper() and 'AUS EINS MACH ZWEI' in t40.upper() and r40==[1,3,'0/5'],[t40,r40]);pg.click('#exitGame')
+    t40=k40(2);check('Kapitel 40: dritte Mission mit Funkspruch von HL-7','HL-7' in t40,t40);pg.click('#exitGame')
+    k40(3);r40=pg.evaluate("document.querySelectorAll('.crab-svg').length");pg.click('[data-cell]:has(.crab-svg)');pg.wait_for_timeout(150)
+    s40=json.loads(pg.evaluate("localStorage.getItem('hydra-logic-v2-save')"))['story']
+    check('Kapitel 40: Werkstatt Kabeltrommel mit Krebs, Antippen vertreibt ihn und wird gemerkt',r40==1 and pg.query_selector('.crab-svg') is None and 'Ein Krebs!' in pg.inner_text('#gameFeedback') and s40.get('eggs')=={'krebs':1},[r40,s40.get('eggs')]);pg.click('#exitGame')
     # V2.36.0: Story im Spielstand – Startbildschirm-Karte, Übernahme des Prototyp-Fortschritts, XP
     pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:700,levels:{1:{completed:true,stars:3,bestPieces:3}},settings:{}}));localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:{S1:3,S2:2,XX:3},hint:{layers:1}}))")
     pg.goto(URL);pg.wait_for_selector('.hs-story')

@@ -10,6 +10,7 @@ global.window = global; require('../src/engine.js'); const E = window.HydraEngin
 const { generate } = require('./layergen.cjs'); const { toPlacements } = require('./layersolve.cjs');
 const { makeFault } = require('./faultgen.cjs');
 const { graft } = require('./graft.cjs');
+const { gen: cutGen } = require('./cutgen.cjs'); // V2.85.0: Phasen mit gekappter Quelle (Akt VII, spec.steps)
 const { makePhases } = require('./phasegen.cjs'); // V2.56.0: Nachwachsen (Akt IV, spec.grow)
 const { gen: tubeGen } = require('./tubegen.cjs'); // V2.47.0: Missionen mit Rohrpost (spec.tubes > 0)
 const { gen: trafoGen } = require('./trafogen.cjs'); // V2.68.0: Missionen mit Umspanner (Akt V, spec.raw)
@@ -88,6 +89,13 @@ function build(n) {
       const isRaw = x => lv.sources[res.routes.indexOf(x)].raw, many = gids.filter(id => members(lv, res.routes, id).length > 1), show = [...new Set(gids.filter(id => !many.includes(id)).map(id => res.routes.find(x => isRaw(x) ? x.path.some(q => q.kind === 'trafo' && q.id === id) : x.id === id)))];
       h3 = [...many.map(id => COLW[id] + ' am Ende: ' + gathered(lv, res.routes, id)), // V2.78.0: gesammelte Farbe – alle Leitungen
         ...show.map(x => (isRaw(x) ? rawName(lv, x) : COLW[x.id]) + ' am Ende: ' + describe(lv, x).replace(/\.$/, '') + '.')].join(' ');
+    } else if (m.spec && m.spec.steps) { // V2.85.0: Phasen mit gekappter Quelle (Kapitel 40); Hinweis drei beschreibt die Farben der letzten Phase am Ende
+      const g = cutGen(m.spec, m.spec.seed); if (!g) throw new Error(`Kapitel ${n} ${m.id}: Seed liefert keine Phasen-Mission`);
+      const P = g.level.phases, last = P.length - 1; if ((m.growText || []).length !== last) throw new Error(`Kapitel ${n} ${m.id}: growText braucht einen Text je Phase ab der zweiten`);
+      lv = { ...g.level, inventory: P[last].inventory, phases: P.map((p, k) => k ? { ...p, text: m.growText[k - 1] } : p) };
+      const end = { ...E.phaseBoard(lv, last), inventory: P[last].inventory }, res = E.simulateLayers(end, g.nets[last]); if (!res.ok) throw new Error(`Kapitel ${n} ${m.id}: Engine lehnt das Netz der letzten Phase ab`);
+      usedZ = res.routes;
+      h3 = P[last].ids.map(id => COLW[id] + ' am Ende: ' + (members(end, res.routes, id).length > 1 ? gathered(end, res.routes, id) : describe(end, res.routes.find(x => x.id === id)).replace(/\.$/, '') + '.')).join(' ');
     } else if (m.spec && m.spec.fault) { // Störfall (seit V2.37.0, Prototyp): Startbrett mit altem Netz, Ziel = kleinste Zahl an Eingriffen
       const f = makeFault(m.spec); if (!f) throw new Error(`${n} ${m.id}: Seed liefert keinen Störfall`);
       lv = f.level; const res = E.simulateLayers(lv, toPlacements(lv, f.solution, E.portsFor));

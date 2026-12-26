@@ -6,6 +6,7 @@
 // Prüft je Phase: Fluss-Test vor dem Bauen schlägt fehl, Eingriffszähler ab Phase 2 beginnt bei 0 und zeigt nach dem Umbau genau
 // das Ziel, nachgewachsene Quellen pulsieren, Nachschub-Anzeige, nach der letzten Phase „bestanden“ mit allen Zielen erreicht;
 // kein Scrollen bei 390 × 844, keine Konsolenfehler, Spielstand unverändert.
+// Mit --part 1-5 (seit V2.85.0) nur die erste bis fünfte Aufgabe eines Story-Kapitels, für parallele Läufe; die davor gelten als gelöst.
 'use strict';
 const fs = require('fs'), path = require('path');
 global.window = global; require('../src/engine.js'); const E = window.HydraEngine;
@@ -13,7 +14,7 @@ const { solve, toPlacements } = require('./layersolve.cjs');
 const { sig } = require('./faultgen.cjs');
 const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..'), DW = ['Norden', 'Osten', 'Süden', 'Westen'], TYPES = ['straight', 'elbow', 'splitter', 'merger', 'cross', 'shaft'];
-const argv = process.argv.slice(2), sti = argv.indexOf('--story'), STORY = sti >= 0 ? +argv[sti + 1] : 0, chi = argv.indexOf('--choice'), CHOICE = chi >= 0 ? argv[chi + 1] : 'restart';
+const argv = process.argv.slice(2), sti = argv.indexOf('--story'), STORY = sti >= 0 ? +argv[sti + 1] : 0, chi = argv.indexOf('--choice'), CHOICE = chi >= 0 ? argv[chi + 1] : 'restart', pai = argv.indexOf('--part'), PART = pai >= 0 ? argv[pai + 1].split('-').map(Number) : [1, 99];
 const storyFile = STORY ? fs.readdirSync(path.join(ROOT, 'levels')).find(f => f.startsWith(`story-${String(STORY).padStart(2, '0')}-`)) : null;
 const proto = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels', STORY ? storyFile : 'proto-phasen.json'), 'utf8'));
 const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : `[data-phase="${mi}"]`, LIST = STORY ? '.story-chapter' : '[data-phase]';
@@ -26,14 +27,14 @@ const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : `[data-phase="$
   const errs = []; pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await pg.addInitScript(() => { window.HYDRA_NO_INTRO = true; });
   if (STORY) { await pg.goto('file://' + path.join(ROOT, 'index.html')); await pg.waitForTimeout(300);
-    await pg.evaluate(([n, c]) => { const done = {}; for (const ch of window.HydraStory.filter(x => x.chapter < n)) for (const m of ch.missions) done[m.id] = 1;
-      localStorage.setItem('hydra-logic-v2-save', JSON.stringify({ version: 2, xp: 0, levels: {}, settings: {}, story: { done, choices: { hl7: c } } })); }, [STORY, CHOICE]);
+    await pg.evaluate(([n, c, pre]) => { const done = {}; pre.forEach(i => done[i] = 2); for (const ch of window.HydraStory.filter(x => x.chapter < n)) for (const m of ch.missions) done[m.id] = 1;
+      localStorage.setItem('hydra-logic-v2-save', JSON.stringify({ version: 2, xp: 0, levels: {}, settings: {}, story: { done, choices: { hl7: c } } })); }, [STORY, CHOICE, proto.missions.slice(0, PART[0] - 1).map(m => m.id)]);
     await pg.goto('file://' + path.join(ROOT, 'index.html') + '?story'); await pg.waitForSelector('.story-chapter'); }
   else { await pg.goto('file://' + path.join(ROOT, 'index.html') + '?phasen'); await pg.waitForSelector('[data-phase]'); }
   const saveBefore = await pg.evaluate(() => localStorage.getItem('hydra-logic-v2-save'));
   if (shots) await pg.screenshot({ path: path.join(shots, 'uebersicht.png') });
   let fails = 0, celebrated = '';
-  for (const [mi, m] of proto.missions.entries()) {
+  for (const [mi, m] of proto.missions.entries()) { if (mi + 1 < PART[0] || mi + 1 > PART[1]) continue;
     await pg.click(OPEN(mi)); await pg.waitForSelector('#modalBackdrop.show');
     if (shots) await pg.screenshot({ path: path.join(shots, `${m.id}-p1-funk.png`) });
     await pg.click('#modalBackdrop [data-modal-close]'); await pg.waitForTimeout(150);
@@ -46,8 +47,7 @@ const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : `[data-phase="$
     const F = m.fault ? 1 : 0, at = o => (o.z * m.rows + o.y) * m.cols + o.x, phasesOf = F ? [{ ids: [...new Set(m.sources.map(s => s.id))], inventory: m.inventory, minChanges: m.fault.minChanges }] : m.phases || [{ ids: m.sources.map(s => s.id), inventory: m.inventory }];
     let start = new Map(F ? m.prebuilt.map(o => [at(o), { type: o.type, rotation: o.rotation || 0, ...(o.link ? { link: at(o.link) } : {}) }]) : []), ok = true;
     for (const [p, ph] of phasesOf.entries()) {
-      const has = o => !m.phases || E.phaseHas(m, p, o);
-      const L = { ...m, sources: m.sources.filter(has), targets: m.targets.filter(has), inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, merger: 0, cross: 0, ...ph.inventory } };
+      const L = { ...(m.phases ? E.phaseBoard(m, p) : m), inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, merger: 0, cross: 0, ...ph.inventory } };
       const r = solve(L, 3); if (r.count !== 1) throw new Error(`${m.id} Phase ${p + 1}: ${r.count} Lösungen`);
       const S = toPlacements(L, r.sols[0], E.portsFor);
       await layer(0);
@@ -61,7 +61,7 @@ const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : `[data-phase="$
         if (STORY) { // Verlassen und Wiederbetreten: Phase, Netz und Eingriffe bleiben erhalten
           await pg.click('#exitGame'); await pg.waitForSelector(LIST); await pg.click(OPEN(mi)); await pg.waitForSelector('#modalBackdrop.show');
           const kx = await pg.$eval('#modalKicker', e => e.textContent), tx = await pg.$eval('#modalTitle', e => e.textContent); await pg.click('#modalBackdrop [data-modal-close]'); await pg.waitForTimeout(200);
-          const cx = await pg.$eval('#faultCount', e => e.textContent), kk = await pg.$eval('.gs-kicker', e => e.textContent), rOk2 = kx.startsWith('PHASE 2/') && tx === 'Nachgewachsen' && cx === c1x && kk.includes('PHASE 2/');
+          const cx = await pg.$eval('#faultCount', e => e.textContent), kk = await pg.$eval('.gs-kicker', e => e.textContent), rOk2 = kx.startsWith('PHASE 2/') && tx === (phasesOf[1].cut ? 'Gekappt' : 'Nachgewachsen') && cx === c1x && kk.includes('PHASE 2/');
           if (!rOk2) ok = false; console.log(`  ${rOk2 ? 'ok ' : 'FEHLER'} ${m.id} Wiederbetreten in Phase 2: „${tx}“ (${kx}), Zähler ${cx}, Kopf ${kk.trim()}`); await layer(Math.floor(k0 / N)); }
         await pg.click('#resetBtn'); await pg.waitForTimeout(150);
         const ttl = await pg.$eval('#modalTitle', e => e.textContent).catch(() => ''); await pg.click('#modalActions .primary').catch(() => {}); await pg.waitForTimeout(150);
@@ -102,7 +102,7 @@ const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : `[data-phase="$
       const last = p === phasesOf.length - 1, nx = phasesOf[p + 1];
       const pOk = (!m.phases || kicker.includes(`PHASE ${p + 1}/${phasesOf.length}`)) && /Kein gültiger/.test(fb0) && sh[0] <= sh[1] && !cut.length
         && (!(p || F) || (c0 === `0/${ph.minChanges}` && c1 === `${ph.minChanges}/${ph.minChanges}` && (F || pulse === pulseWant)))
-        && (last ? /ALLE QUELLEN VERSORGT|MISSION ERFÜLLT|REPARATUR ABGESCHLOSSEN/.test(title) && extra.includes('BESTANDEN') && !extra.includes('überschritten') : /Nachgewachsen/i.test(title) && extra.includes('Nachschub') && extra.includes(`höchstens ${nx.minChanges}`));
+        && (last ? /ALLE QUELLEN VERSORGT|MISSION ERFÜLLT|REPARATUR ABGESCHLOSSEN/.test(title) && extra.includes('BESTANDEN') && !extra.includes('überschritten') : title === (nx.cut ? 'Gekappt' : 'Nachgewachsen') && extra.includes('Nachschub') && extra.includes(`höchstens ${nx.minChanges}`));
       if (!pOk) ok = false;
       console.log(`  ${pOk ? 'ok ' : 'FEHLER'} ${m.id} ${F ? 'Störfall' : m.phases ? 'Phase' : 'Neubau'} ${p + 1}/${phasesOf.length}: Start ${c0}, pulsierend ${pulse}, nach Bau ${c1} → ${title} | ${extra.replace(/\s+/g, ' ').slice(0, 110)} | Höhe ${sh.join('/')}`);
       start = S;
@@ -117,7 +117,7 @@ const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : `[data-phase="$
     : await pg.$$eval('[data-phase] .level-status.complete', e => e.length);
   const same = STORY ? true : saveBefore === await pg.evaluate(() => localStorage.getItem('hydra-logic-v2-save'));
   if (celebrated) console.log('Abschluss-Feier:', celebrated);
-  if (!same || errs.length || done !== proto.missions.length) fails++;
+  if (!same || errs.length || done !== Math.min(PART[1], proto.missions.length)) fails++;
   console.log(`Übersicht: ${done}/${proto.missions.length} erledigt${STORY ? ' (Story: Ziel erreicht bzw. Neubau gelöst, keine offene Phase)' : ''}; Spielstand unverändert: ${same}; Konsolenfehler: ${errs.length ? errs.join(' | ') : 'keine'}`);
   await br.close();
   console.log(fails ? `FEHLER: ${fails}` : 'ALLE PHASEN-ÜBUNGEN GELÖST'); process.exit(fails ? 1 : 0);

@@ -1,0 +1,512 @@
+{
+ "chapter": 40,
+ "act": 7,
+ "title": "Aus eins mach zwei",
+ "recap": "Bisher: Vell hat vor Publikum gekappt. Jede Quelle ist woanders wieder aufgebrochen, die letzte gleich doppelt. Er will das Tempo erhöhen.",
+ "intro": "Sobald ein Netz läuft, steht der Kapptrupp vor der Tür. Er kappt die Quelle, an ihrem Platz bleibt ein Stumpf, und in der Nähe brechen zwei neue auf. Bau dein Netz um, Schnitt für Schnitt.",
+ "missions": [
+  {
+   "id": "VD1",
+   "title": "Mitten in der Schicht",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A",
+     "C"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     4,
+     9
+    ],
+    "stumps": 1,
+    "steps": [
+     "cut:A+C"
+    ],
+    "rebuild": 4,
+    "budget": 60000,
+    "seed": 19897
+   },
+   "floors": [
+    "Straße"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Vell hat die Reihenfolge geändert. Sein Kapptrupp wartet jetzt, bis ein Netz läuft, dann sieht er die Quelle am besten. Bau Cyan ganz normal an. Und dann halt dich bereit."
+   },
+   "growText": [
+    "Kaum leuchtet die Lampe, setzt der Kapptrupp die Säge an. Weiter links brechen zwei neue Quellen auf, eine in Cyan und eine in Orange."
+   ],
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Eine weg, zwei da. Ich sag ja nichts. Aber rechnen kann ich noch."
+   },
+   "description": "Versorge Cyan. Danach wird die Quelle gekappt.",
+   "hints": [
+    "Cyan geht in zwei Stufen nach Westen und Süden, läuft dann in der Mitte hinunter und in der vorletzten Reihe nach Osten bis über die Senke.",
+    "Nach dem Schnitt steht Cyan genau über der alten Leitung und läuft gerade nach Süden hinein. Orange biegt gleich daneben ebenfalls nach Süden ab und geht gerade hinunter in seine Senke."
+   ]
+  },
+  {
+   "id": "VD2",
+   "title": "Der Backofen",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      2,
+      1
+     ]
+    ],
+    "mergers": 1,
+    "walls": 0.06,
+    "stumps": 1,
+    "steps": [
+     "cut:A"
+    ],
+    "rebuild": 4,
+    "budget": 60000,
+    "seed": 3258
+   },
+   "floors": [
+    "Bäckerei"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Eine Bäckerei, eine Leitung, eine Farbe. Klingt einfach, oder? Der Kapptrupp steht schon auf der anderen Straßenseite und trinkt Kaffee."
+   },
+   "growText": [
+    "Sie haben nicht einmal ausgetrunken. Beide neuen Quellen führen Cyan, und der Ofen braucht sie zusammen in einer Leitung."
+   ],
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Mit zwei Quellen läuft der Ofen heißer als vorher. Die Brötchen sind schwarz. Der Kapptrupp hat sie trotzdem gekauft."
+   },
+   "description": "Versorge Cyan. Danach müssen zwei Quellen zusammen.",
+   "hints": [
+    "Cyan geht am rechten Rand hinunter, in der vorletzten Reihe nach Westen und in der Mitte wieder hinauf. In der zweiten Reihe läuft es bis zum linken Rand und im Bogen zurück in die Senke.",
+    "Die untere Quelle nimmt fast den ganzen alten Weg. Die obere läuft an der oberen Kante nach Westen und biegt vor der Ecke nach Süden ab. Dort ersetzt der Sammler die alte Gerade, sein Ausgang zeigt nach Westen."
+   ]
+  },
+  {
+   "id": "VD3",
+   "title": "Sammeln, dann teilen",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      2,
+      2
+     ]
+    ],
+    "mergers": 1,
+    "splitters": 1,
+    "walls": 0.05,
+    "stumps": 1,
+    "steps": [
+     "cut:A"
+    ],
+    "rebuild": 4,
+    "minPieces": 5,
+    "budget": 60000,
+    "seed": 4934
+   },
+   "floors": [
+    "Hof"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Zwei Abnehmer an einer Quelle, dazwischen ein Splitter. Wenn sie hier kappen, musst du erst sammeln und dann teilen. Merk dir also, wo der Splitter sitzt."
+   },
+   "growText": [
+    "Schnitt. Eine neue Quelle sitzt dicht neben der alten Leitung, die andere links unten in der Ecke."
+   ],
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Im Hof lag eine Kabeltrommel, halb voll und völlig verrostet. Wenn wir jetzt jede Leitung zweimal bauen, kann ich die gut brauchen."
+   },
+   "description": "Versorge zwei Abnehmer, vor und nach dem Schnitt.",
+   "hints": [
+    "Cyan geht in der Mitte hinauf, macht einen Schritt nach Osten und fällt von Norden in den Splitter. Ein Ast geht gerade weiter in die untere Senke, der andere steigt am rechten Rand hinauf und läuft oben nach Westen.",
+    "Der Splitter und alles dahinter bleiben. Der Bogen schräg links über ihm wird zum Sammler, sein Ausgang zeigt nach Osten. Eine Quelle läuft gerade hinein. Die andere geht am linken Rand hinauf, dann nach Osten und kommt von Süden."
+   ],
+   "reward": "reel",
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Ich habe die Meldungen des Kapptrupps gezählt. Heute gekappt: zwei. Heute gefunden: vier. Das Ergebnis habe ich dem Direktor geschickt, mit der Bitte um Prüfung der Grundrechenarten. Hier brauchen zwei Abnehmer Cyan."
+     }
+    }
+   }
+  },
+  {
+   "id": "R34",
+   "title": "Kabeltrommel",
+   "spec": {
+    "cols": 5,
+    "rows": 4,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      2,
+      1
+     ]
+    ],
+    "mergers": 1,
+    "walls": 0.05,
+    "stumps": 1,
+    "steps": [
+     "cut:A"
+    ],
+    "rebuild": 4,
+    "minPieces": 4,
+    "budget": 40000,
+    "seed": 13575
+   },
+   "floors": [
+    "Hinterhof"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Die Kabeltrommel dreht sich wieder. Zum Abrollen nehm ich die Leitung hinter der Werkstatt. Und falls da unten was krabbelt: Das war schon vor mir hier."
+   },
+   "growText": [
+    "Sie sägen jetzt sogar hinter der Werkstatt. Zwei neue Quellen, beide in Cyan. Brandt rollt schon Kabel ab."
+   ],
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Läuft rund. Reicht für eine Menge Leitung. Ich fürchte, die werden wir brauchen."
+   },
+   "description": "Werkstatt: Versorge Cyan, auch nach dem Schnitt.",
+   "hints": [
+    "Cyan geht über die obere Ecke am rechten Rand hinunter, in der dritten Reihe nach Westen und steigt dann in Stufen bis zur Senke hinauf.",
+    "Der Bogen schräg unter der Senke wird zum Sammler, sein Ausgang zeigt nach Norden. Die rechte Quelle nimmt den alten Weg. Die linke geht nach Süden, ein Feld nach Osten und von unten hinein."
+   ],
+   "kind": "repair",
+   "part": "reel",
+   "crab": {
+    "x": 1,
+    "y": 3,
+    "z": 0
+   }
+  },
+  {
+   "id": "VD4",
+   "title": "Drei Häuser",
+   "spec": {
+    "cols": 6,
+    "rows": 5,
+    "layers": 1,
+    "colors": [
+     "A",
+     "B",
+     "C"
+    ],
+    "shafts": [
+     0,
+     0
+    ],
+    "len": [
+     4,
+     8
+    ],
+    "stumps": 2,
+    "steps": [
+     "B",
+     "cut:A+C"
+    ],
+    "rebuild": 3,
+    "minPieces": 4,
+    "budget": 60000,
+    "seed": 11571
+   },
+   "floors": [
+    "Hinterhof"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Ein Hinterhof mit drei Häusern. Fang mit Cyan an. Im zweiten Haus rumort es schon, und der Kapptrupp hat sich auch angemeldet."
+   },
+   "growText": [
+    "Violett wächst nach, ganz von allein. Achtung: Geraden sind knapp. Cyan muss einen Umweg aus Bögen nehmen.",
+    "Und da ist der Kapptrupp. Cyan bricht rechts am Rand neu auf, Orange an der unteren Kante."
+   ],
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Drei Farben in einem Hinterhof. Früher hatte hier jeder Angst vor Leitungen. Jetzt winken sie aus den Fenstern."
+   },
+   "description": "Beginne mit Cyan. Violett und der Kapptrupp folgen.",
+   "hints": [
+    "Cyan geht gerade nach Norden und oben nach Westen. Kommt Violett dazu, weicht Cyan auf halber Höhe mit vier Bögen nach Osten aus. Violett geht rechts an der Wand vorbei nach Norden und in der zweiten Reihe nach Westen.",
+    "Nach dem Schnitt kommt Cyan vom rechten Rand in denselben Schlenker, alles darüber bleibt. Orange läuft an der unteren Kante nach Westen und am linken Rand hinauf in seine Senke."
+   ]
+  },
+  {
+   "id": "VD5",
+   "title": "Überstunden",
+   "spec": {
+    "cols": 5,
+    "rows": 5,
+    "layers": 1,
+    "net": [
+     [
+      "A",
+      3,
+      1
+     ]
+    ],
+    "mergers": 2,
+    "walls": 0.06,
+    "loose": true,
+    "stumps": [
+     "A",
+     "A"
+    ],
+    "steps": [
+     "cut:A",
+     "cut:A"
+    ],
+    "rebuild": 3,
+    "minPieces": 3,
+    "budget": 60000,
+    "seed": 274
+   },
+   "floors": [
+    "Straße"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Der Kapptrupp macht Überstunden. Die kommen heute zweimal, hat mir einer von denen gesteckt. Er hat sich dabei umgesehen, als würd er sich schämen."
+   },
+   "growText": [
+    "Der erste Schnitt. Am linken Rand brechen zwei neue Cyan-Quellen auf, eine oben und eine unten.",
+    "Der zweite Schnitt trifft ausgerechnet die obere der beiden. Jetzt sind es drei, und alle müssen in dieselbe Leitung."
+   ],
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Aus einer Quelle sind drei geworden. Ich habe es ausgerechnet: Wenn er in dem Tempo weiterschneidet, hat in einer Woche jedes Haus der Stadt seine eigene."
+   },
+   "description": "Versorge Cyan. Heute wird zweimal gekappt.",
+   "hints": [
+    "Zuerst geht Cyan oben nach Osten, in der Mitte hinunter, weicht ein Feld nach Westen aus und kommt im Bogen von unten in die Senke. Nach dem ersten Schnitt ersetzt der Sammler die Gerade direkt links neben der Senke.",
+    "Der erste Sammler bleibt. Der zweite sitzt genau über der Senke, sein Ausgang zeigt nach Westen. Eine neue Quelle steht direkt daneben. Die andere geht über die rechte obere Ecke, kommt in der zweiten Reihe zurück und fällt von Norden hinein."
+   ]
+  },
+  {
+   "id": "VD6",
+   "title": "Hausbesuch",
+   "spec": {
+    "reverse": {
+     "cols": 4,
+     "rows": 4,
+     "layers": 3,
+     "colors": [
+      "A"
+     ],
+     "splitters": [
+      1,
+      1
+     ],
+     "shafts": [
+      2,
+      3
+     ],
+     "len": [
+      5,
+      11
+     ],
+     "tries": 3,
+     "genLimit": 60000
+    },
+    "stumps": 2,
+    "steps": [
+     "cut:A"
+    ],
+    "rebuild": 6,
+    "minPieces": 6,
+    "budget": 300000,
+    "moreWalls": 2,
+    "seed": 3546
+   },
+   "floors": [
+    "Keller",
+    "Laden",
+    "Wohnung"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Ein Haus mit drei Etagen. Ganz oben wohnt einer vom Kapptrupp. Er ist nicht da, aber eine Wand in seiner Wohnung klingt hohl. Du weißt ja, was zu tun ist."
+   },
+   "growText": [
+    "Sein eigener Trupp hat im Keller gekappt, unter seiner eigenen Wohnung. Beide neuen Quellen sitzen jetzt im Laden."
+   ],
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Er ist nach Hause gekommen und hat das Licht angemacht. Dann hat er uns angesehen und gesagt: Ich war nie hier. Dabei wohnt er da."
+   },
+   "description": "Versorge Cyan über drei Etagen, auch nach dem Schnitt.",
+   "hints": [
+    "Cyan geht im Keller am linken Rand ganz nach Norden und steigt in der Ecke auf. Im Laden läuft es an der oberen Kante nach Osten und steigt in der anderen Ecke in die Wohnung.",
+    "Der Sammler liegt im Laden, gleich neben dem linken Schacht, sein Ausgang zeigt nach Osten. Die linke Quelle taucht direkt vor sich in den Keller und kommt durch den alten Schacht von Westen. Die andere biegt zweimal ab und kommt von Süden."
+   ],
+   "logbook": {
+    "id": "L40",
+    "title": "Schichtbuch",
+    "from": "Kapptrupp",
+    "text": "Montag: eine gekappt, zwei gefunden. Dienstag: zwei gekappt, vier gefunden. Mittwoch: vier gekappt, acht gefunden. Donnerstag: Ich habe dem Direktor die Rechnung gezeigt. Er hat gefragt, wie viele Sägen wir für alle auf einmal brauchen.",
+    "x": 1,
+    "y": 1,
+    "z": 2
+   }
+  },
+  {
+   "id": "VD7",
+   "title": "Mit Ansage",
+   "spec": {
+    "reverse": {
+     "cols": 5,
+     "rows": 4,
+     "layers": 2,
+     "colors": [
+      "A",
+      "B"
+     ],
+     "splitters": [
+      1,
+      1
+     ],
+     "only": [
+      "A"
+     ],
+     "shafts": [
+      1,
+      1
+     ],
+     "len": [
+      4,
+      9
+     ],
+     "tries": 3,
+     "genLimit": 60000
+    },
+    "loose": true,
+    "stumps": [
+     "A"
+    ],
+    "steps": [
+     "cut:A"
+    ],
+    "rebuild": 4,
+    "minPieces": 6,
+    "budget": 150000,
+    "seed": 858
+   },
+   "floors": [
+    "Keller",
+    "Straße"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Violett versorgt die Schule, Cyan die Feuerwache nebenan. Violett lassen sie in Ruhe, sagt der Trupp. Cyan nicht. Wenigstens sagen sie’s jetzt vorher."
+   },
+   "growText": [
+    "Sie haben sogar angeklopft. Cyan ist im Keller gekappt. Eine neue Quelle bricht oben auf der Straße auf, die andere unten an der Kellerwand. Violett kann bleiben, wie es ist."
+   ],
+   "after": {
+    "from": "Direktor Vell",
+    "text": "Ihre Statistik liegt mir vor. Sie beweist nur, dass wir zu langsam sind. Wer einen Gegner einzeln bekämpft, gibt ihm Zeit zum Zählen."
+   },
+   "description": "Versorge beide Farben. Danach wird Cyan gekappt.",
+   "hints": [
+    "Violett taucht gleich neben seiner Quelle in den Keller und läuft nach Osten in den Splitter. Ein Ast geht geradeaus weiter, der andere nach Norden und oben nach Westen. Cyan macht im Keller eine kleine Schleife über die rechte obere Ecke und steigt auf dem Feld südlich seiner Quelle auf.",
+    "Violett bleibt. Der Sammler liegt auf der Straße, sein Ausgang zeigt nach Osten, dahinter biegt Cyan nach Süden in die Senke. Eine Quelle läuft gerade hinein. Die andere steigt gleich neben sich aus dem Keller auf und kommt von Süden."
+   ]
+  },
+  {
+   "id": "VD8",
+   "title": "Aus eins mach zwei",
+   "spec": {
+    "reverse": {
+     "cols": 5,
+     "rows": 4,
+     "layers": 2,
+     "colors": [
+      "A",
+      "B"
+     ],
+     "splitters": [
+      1,
+      1
+     ],
+     "only": [
+      "A"
+     ],
+     "shafts": [
+      1,
+      1
+     ],
+     "len": [
+      4,
+      9
+     ],
+     "tries": 3,
+     "genLimit": 60000
+    },
+    "loose": true,
+    "stumps": [
+     "A"
+    ],
+    "steps": [
+     "B",
+     "cut:A"
+    ],
+    "rebuild": 4,
+    "minPieces": 4,
+    "budget": 150000,
+    "seed": 294
+   },
+   "floors": [
+    "Rathaus",
+    "Turm"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Ausgerechnet das Rathaus. Vell will dort heute eine Rede halten, und dafür will er Licht. Cyan zuerst. Violett rumort schon oben im Turm."
+   },
+   "growText": [
+    "Violett bricht oben im Turm auf und muss hinunter ins Rathaus, in zwei Räume zugleich. Cyan darf bleiben, wo es ist.",
+    "Mitten in der Rede gibt Vell das Zeichen und lässt die Quelle im eigenen Haus kappen. Im Turm brechen zwei neue auf."
+   ],
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Er hat die Rede zu Ende gehalten, im Licht von zwei Quellen statt einer. Und dann hat er vorgelesen, was als Nächstes auf seiner Liste steht: das Umspannwerk. Die Talsperre. Alles."
+   },
+   "description": "Cyan zuerst. Dann kommt Violett dazu, dann der Schnitt.",
+   "hints": [
+    "Cyan geht an der oberen Kante nach Osten, am rechten Rand ganz hinunter und dann nach Westen in die Senke. Violett taucht gleich neben seiner Quelle ins Rathaus und läuft nach Westen in den Splitter. Ein Ast geht weiter nach Westen und dann nach Norden, der andere nach Süden und um die Ecke nach Osten.",
+    "Violett bleibt. Von der alten Cyan-Leitung brauchst du nur noch die Teile. Beide neuen Quellen treffen sich im Turm, der Ausgang des Sammlers zeigt nach Süden. Dahinter biegt Cyan nach Osten ab und taucht in der Ecke hinunter, direkt neben die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Der Direktor wünscht Licht für seine Rede. Thema: Ordnung. Ich habe den Text gelesen, er enthält kein Wort über Quellen. Bitte beginnen Sie mit Cyan. Violett ist wach und hört zu."
+     }
+    }
+   }
+  }
+ ]
+}
