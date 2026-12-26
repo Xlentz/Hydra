@@ -520,7 +520,9 @@ with sync_playwright() as p:
     ex=pg.inner_text('#modalExtra');check('Bonus-Eintrag: Hinweis beim sechsten Fund','Alle sechs Abschiedsmeldungen' in ex and '+1 Funkspruch' in ex,ex);pg.click('#modalBackdrop [data-modal-close]')
     pg.click('#exitGame');pg.wait_for_selector('.story-log');kick=pg.inner_text('.story-log .gs-kicker');pg.click('[data-log="LB1"]');pg.wait_for_selector('#modalBackdrop.show')
     check('Bonus-Eintrag: lesbar, zählt nicht mit','6/' in kick and 'Gemeinsames Protokoll' in pg.inner_text('#modalTitle') and pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('hydra-logic-v2-save')).story.logbook).length")==6,kick);pg.click('#modalBackdrop [data-modal-close]')
-    k36(five);e36=pg.inner_text('.story-end');check('Akt VI: nach dem Finale Abschlusstext und Hinweis auf Akt VII','ENDE VON AKT VI' in e36.upper() and 'grüner Unterschrift' in e36 and 'Akt VII „Ausnahmezustand“' in e36,e36)
+    k36(five)
+    check('Akt VII: nach dem Finale von Akt VI geöffnet',pg.query_selector('[data-story="36:0"]') is not None);pg.click('[data-act="6"]');pg.wait_for_timeout(200) # V2.82.0: Übersicht zeigt den neuen Akt
+    e36=pg.inner_text('.story-end');check('Akt VI: nach dem Finale Abschlusstext und Hinweis auf Akt VII','ENDE VON AKT VI' in e36.upper() and 'grüner Unterschrift' in e36 and 'Akt VII „Ausnahmezustand“' in e36,e36)
     # V2.82.0: Kapitel 37 – Stumpf in der Story: Kurzerklärung nur in der ersten Mission, Sperrzone, Wirkung durch die Decke, Brett bleibt erhalten
     def k37(n):
         pg.evaluate("n=>{const done={};HydraStory.filter(x=>x.chapter<=37).forEach(x=>x.missions.forEach((m,i)=>{if(x.chapter<37||i<n)done[m.id]=1}));localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{},story:{done,choices:{hl7:'restart'},hint:{layers:1}}}))}",n)
