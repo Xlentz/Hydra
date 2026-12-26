@@ -98,4 +98,6 @@ Eine Mission hat `id` (eindeutig, z. B. `S4`), `title`, `description`, `hints` (
 - Hinweise: Hinweis 1 beschreibt Phase 1, Hinweis 2 den Umbau nach dem Nachwachsen, Hinweis 3 erzeugt der Builder (Weg der
   zuletzt nachgewachsenen Farbe am Ende). Missions-IDs dürfen in keinem anderen Kapitel vorkommen.
 - Werkstatt mit Phasen ist erlaubt (`kind: "repair"`, `part`, ohne festes Teil).
+- **Gekappte Quelle zwischen zwei Phasen (seit V2.85.0):** statt `grow` eine Spec mit `stumps` und `steps` (`["cut:A"]`, `["cut:A+C"]`, `["B","cut:A"]` …), Seeds mit
+  `node tools/cutgen.cjs '<spec>' von bis` suchen. `growText` je Phase ab der zweiten; Hinweis 2 beschreibt den Umbau nach dem letzten Schnitt. Level-Felder: `until`, `phase`, `from`, `phases[k].cut`.
 
