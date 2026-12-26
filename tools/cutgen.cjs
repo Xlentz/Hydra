@@ -3,6 +3,7 @@
 //   spec = Spec des Endbretts für tools/stumpgen.cjs, dazu steps = was zwischen den Phasen geschieht, z. B. ["cut:A"]:
 //     "cut:A"   (auch zweimal hintereinander) Cyan wird gekappt, zwei neue Cyan-Quellen brechen auf (Endbrett braucht mergers, beide müssen über einen Sammler zusammen)
 //     "cut:A+C" Cyan wird gekappt, eine neue Cyan-Quelle und eine orange Quelle mit eigener Senke
+//     "cut:A&B" (seit V2.87.0, Kapitel 42) Cyan und Violett werden im selben Augenblick gekappt; jeder Teil wie oben, also auch "cut:A+C&B"
 //     "B"       Violett wächst nach wie in Akt IV
 //   rebuild = Mindestzahl an Eingriffen je Phase, near = größter Abstand der neuen Quellen vom Stumpf (Vorgabe 4), fit = geprüfte Vorgängernetze,
 //   moreWalls = höchstens so viele zusätzliche Hindernisse, budget = Obergrenze der Suchschritte
@@ -34,14 +35,14 @@ function gen(spec, seed) {
   if (new Set([...SF.keys()].map(k => Math.floor(k / N))).size < layers) return null;
   const cF = count(SF), P = steps.length + 1; let chains = [{ L: [LF], nets: [SF], cost: 0 }];
   for (let k = P - 2; k >= 0; k--) {
-    const next = [], cut = /^cut:(.)(?:\+(.))?$/.exec(steps[k]);
+    const next = [], parts = /^cut:/.test(steps[k]) ? steps[k].slice(4).split('&').map(p => p.split('+')) : null;
     for (const ch of chains) {
-      const L1 = ch.L[0], opts = [];
-      if (!cut) opts.push({ ...L1, sources: L1.sources.filter(s => s.id !== steps[k]), targets: L1.targets.filter(t => t.id !== steps[k]) });
-      else { const [, a, b] = cut, of = id => L1.sources.filter(s => s.id === id), pairs = b ? of(a).flatMap(p => of(b).map(q => [p, q])) : of(a).flatMap((p, i) => of(a).slice(i + 1).map(q => [p, q])); // drei Quellen einer Farbe: jedes Paar kann aus der gekappten entstanden sein
+      const L0 = ch.L[0]; let opts = [L0];
+      if (!parts) opts = [{ ...L0, sources: L0.sources.filter(s => s.id !== steps[k]), targets: L0.targets.filter(t => t.id !== steps[k]) }];
+      else for (const [a, b] of parts) { const from = opts; opts = []; for (const L1 of from) { const of = id => L1.sources.filter(s => s.id === id), pairs = b ? of(a).flatMap(p => of(b).map(q => [p, q])) : of(a).flatMap((p, i) => of(a).slice(i + 1).map(q => [p, q])); // drei Quellen einer Farbe: jedes Paar kann aus der gekappten entstanden sein
         for (const pair of pairs) for (const c of L1.stumps) { if (c.id !== a || pair.some(q => Math.abs(q.x - c.x) + Math.abs(q.y - c.y) > near || Math.abs(q.z - c.z) > 1)) continue;
           for (let out = 0; out < 4; out++) { const x = c.x + D[out][0], y = c.y + D[out][1]; if (x < 0 || y < 0 || x >= cols || y >= rows) continue;
-            opts.push({ ...L1, sources: [{ ...pair[0], x: c.x, y: c.y, z: c.z, out, pair }, ...L1.sources.filter(s => !pair.includes(s))], stumps: L1.stumps.filter(s => s !== c), targets: L1.targets.filter(t => !b || t.id !== b) }); } } }
+            opts.push({ ...L1, sources: [{ ...pair[0], x: c.x, y: c.y, z: c.z, out, pair }, ...L1.sources.filter(s => !pair.includes(s))], stumps: L1.stumps.filter(s => s !== c), targets: L1.targets.filter(t => !b || t.id !== b) }); } } } }
       const later = ch.L.flatMap(l => [...l.sources, ...l.targets, ...l.stumps]);
       for (const L of opts) {
         const own = new Set([...L.sources, ...L.targets, ...L.stumps].map(K)), late = later.map(K).filter(c => !own.has(c));
@@ -73,7 +74,7 @@ function gen(spec, seed) {
       for (const t of l.targets) if (!has(targets, t)) targets.push({ ...t, ...(k ? { phase: k } : {}) });
       for (const t of l.stumps) if (!has(stumps, t)) stumps.push({ ...t, ...(k ? { phase: k } : {}) }); });
     const clean = inv => Object.fromEntries(TYPES.filter(t => inv[t] > 0).map(t => [t, inv[t]]));
-    const ids = k => !k ? [...new Set(L[0].targets.map(t => t.id))] : steps[k - 1].startsWith('cut') ? steps[k - 1].slice(4).split('+') : [steps[k - 1]];
+    const ids = k => !k ? [...new Set(L[0].targets.map(t => t.id))] : steps[k - 1].startsWith('cut') ? steps[k - 1].slice(4).split(/[+&]/) : [steps[k - 1]];
     const phases = nets.map((n, k) => ({ ids: ids(k), ...(k && steps[k - 1].startsWith('cut') ? { cut: true } : {}), inventory: clean(Ts[k]), ...(k ? { minChanges: mc[k] } : {}) }));
     best = { level: { cols, rows, layers, sources, targets, walls, stumps, ...(LF.checkpoints && LF.checkpoints.length ? { checkpoints: LF.checkpoints } : {}), ...(LF.valves && LF.valves.length ? { valves: LF.valves } : {}), phases }, nets, nodes, boards: L.map((l, k) => ({ ...l, sources: l.sources.map(({ pair, ...s }) => s), walls, inventory: Ts[k] })) };
   }

@@ -19,11 +19,12 @@ const REV = { cols: 5, rows: 4, layers: 2, colors: ['A', 'B'], splitters: [1, 1]
 for (const [name, spec, seed, cuts] of [
   ['zwei Farben aus einer', require('../tools/story-src/kapitel-40.json').missions.find(q => q.id === 'VD1').spec, null, 1],
   ['zwei Schnitte in derselben Farbe', require('../tools/story-src/kapitel-40.json').missions.find(q => q.id === 'VD5').spec, null, 2],
-  ['mehrere Etagen mit zweiter Farbe', { reverse: REV, loose: true, stumps: ['A'], steps: ['cut:A'], rebuild: 4, minPieces: 6, budget: 150000 }, 858, 1]]) {
+  ['mehrere Etagen mit zweiter Farbe', { reverse: REV, loose: true, stumps: ['A'], steps: ['cut:A'], rebuild: 4, minPieces: 6, budget: 150000 }, 858, 1],
+  ['zwei Farben im selben Augenblick', require('../tools/story-src/kapitel-42.json').missions.find(q => q.id === 'VF3').spec, null, 2]]) {
   const { seed: sd, ...q } = spec, g = gen(q, seed || sd); if (!g) { check(false, name + ': kein Brett'); continue; }
   const L = g.level, one = L.phases.every((ph, p) => { const b = { ...E.phaseBoard(L, p), inventory: { straight: 0, elbow: 0, shaft: 0, splitter: 0, merger: 0, cross: 0, ...ph.inventory } }, r = solve(b, 3); return r.count === 1 && E.simulateLayers(b, toPlacements(b, r.sols[0], E.portsFor)).ok; });
   const old = L.sources.filter(x => x.until);
-  check(one && L.phases.filter(p => p.cut).length === cuts && old.length === cuts && old.every(x => L.stumps.some(t => t.phase === x.until && t.id === x.id && t.x === x.x && t.y === x.y && t.z === x.z)), `${name}: ${L.phases.length} Phasen eindeutig, Stumpf am alten Platz`);
+  check(one && new Set(old.map(x => x.until)).size === L.phases.filter(p => p.cut).length && old.length === cuts && old.every(x => L.stumps.some(t => t.phase === x.until && t.id === x.id && t.x === x.x && t.y === x.y && t.z === x.z)), `${name}: ${L.phases.length} Phasen eindeutig, Stumpf am alten Platz`);
   check(L.sources.filter(x => x.from).length === 2 * cuts, `${name}: je Schnitt zwei neue Quellen`);
 }
-if (fails) { console.log(`FEHLER: ${fails}`); process.exit(1); } console.log('PASS V2.85.0: Phasen mit gekappter Quelle.');
+if (fails) { console.log(`FEHLER: ${fails}`); process.exit(1); } console.log('PASS V2.85.0/V2.87.0: Phasen mit gekappter Quelle, auch zwei zugleich.');

@@ -19,8 +19,9 @@ for (const m of [...proto.missions, ...storyPh]) {
   // V2.85.0: gekappte Quelle – ab der Phase „until“ steht an ihrem Platz ein Stumpf ihrer Farbe, zwei neue Quellen nennen ihn als „from“
   const cutAt = m.sources.filter(s => s.until), late = (m.stumps || []).filter(o => !cutAt.some(s => K(s) === K(o))); fixed.push(...late.map(K));
   for (const [k, ph] of m.phases.entries()) if (ph.cut) { const old = cutAt.filter(s => s.until === k), next = m.sources.filter(s => s.phase === k);
-    if (old.length !== 1 || !(m.stumps || []).some(o => o.phase === k && o.id === old[0].id && K(o) === K(old[0])) || next.length !== 2 || next.some(s => !s.from || K(s.from) !== K(old[0]) || Math.abs(s.x - old[0].x) + Math.abs(s.y - old[0].y) > 4 || Math.abs(s.z - old[0].z) > 1)) { ok = false; why = `Phase ${k + 1}: Schnitt unvollständig`; } }
-  if (cutAt.length !== m.phases.filter(p => p.cut).length) { ok = false; why = 'Quelle verschwindet ohne Schnitt'; }
+    // V2.87.0: auch zwei Quellen im selben Augenblick, jede mit eigenem Stumpf und zwei Nachfolgern
+    if (!old.length || next.length !== 2 * old.length || old.some(q => !(m.stumps || []).some(o => o.phase === k && o.id === q.id && K(o) === K(q)) || next.filter(s => s.from && K(s.from) === K(q) && Math.abs(s.x - q.x) + Math.abs(s.y - q.y) <= 4 && Math.abs(s.z - q.z) <= 1).length !== 2)) { ok = false; why = `Phase ${k + 1}: Schnitt unvollständig`; } }
+  if (cutAt.some(s => !(m.phases[s.until] || {}).cut)) { ok = false; why = 'Quelle verschwindet ohne Schnitt'; }
   if (new Set(fixed).size !== fixed.length) { ok = false; why = 'zwei feste Teile auf einem Feld'; }
   for (const [p, ph] of m.phases.entries()) {
     const inv = Object.fromEntries(TYPES.map(t => [t, ph.inventory[t] || 0]));

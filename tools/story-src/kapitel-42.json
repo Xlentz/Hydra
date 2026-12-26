@@ -1,0 +1,379 @@
+{
+ "chapter": 42,
+ "act": 7,
+ "title": "Ausnahmezustand",
+ "recap": "Bisher: Einzeln zu kappen hat Vell nichts gebracht. Jetzt stehen vierhundert Sägen bereit, und um zwölf Uhr sollen alle Quellen im selben Augenblick fallen.",
+ "intro": "Der Tag, an dem Vell alles auf einmal kappen lässt. Es sind die schwersten Missionen dieses Akts, alle über drei Etagen. Neu ist: Zwei Quellen können zugleich fallen, dann brechen vier neue auf.",
+ "outro": "Um zwölf Uhr fielen alle Sägen zugleich, und seitdem ist der sechste Kopf wach. Für jede gekappte Quelle sind zwei neue da, im Keller, auf der Straße, in den Türmen. Direktor Vell sitzt auf einer Bordsteinkante und gibt keine Anweisungen mehr. Brandt steht vor der Löschpumpe, einen alten Lötbrenner in der Hand. Er sagt: Kappen allein reicht nicht. Man braucht Feuer.",
+ "missions": [
+  {
+   "id": "VF1",
+   "title": "Elf Uhr",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "len": [
+     5,
+     10
+    ],
+    "trafo": {
+     "A": [
+      "A"
+     ]
+    },
+    "posts": [
+     "B"
+    ],
+    "stumps": 2,
+    "budget": 150000,
+    "seed": 1200
+   },
+   "floors": [
+    "Keller",
+    "Straße",
+    "Hochhaus"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Noch eine Stunde. Auf jedem Platz steht ein Trupp und wartet auf die Glocke. Wir bauen, was wir noch bauen können: Werksstrom aus dem Keller ins Hochhaus und Violett durch die Rohrpost. Beide Stümpfe sind Cyan."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Steht. Ich hab bei jedem Trupp gefragt, ob sie wissen, was sie da tun. Sie wissen, wann. Mehr hat ihnen keiner gesagt."
+   },
+   "description": "Zwei Farben, drei Etagen, Umspanner und Rohrpost.",
+   "hints": [
+    "Der Werksstrom geht gerade nach Norden und durch den Umspanner. Dahinter steigt Cyan sofort auf die Straße, geht dort nur ein Feld nach Westen und steigt weiter ins Hochhaus.",
+    "Im Hochhaus läuft Cyan nach Süden, geht dann eine Stufe nach Osten und eine nach Süden und erreicht so die Senke. Violett taucht südlich seiner Quelle auf die Straße und nimmt dort die Rohrpost."
+   ]
+  },
+  {
+   "id": "VF2",
+   "title": "Fünf vor zwölf",
+   "spec": {
+    "reverse": {
+     "cols": 4,
+     "rows": 4,
+     "layers": 3,
+     "colors": [
+      "A",
+      "B"
+     ],
+     "splitters": [
+      1,
+      1
+     ],
+     "shafts": [
+      1,
+      2
+     ],
+     "len": [
+      5,
+      10
+     ],
+     "tries": 3,
+     "genLimit": 200000
+    },
+    "stumps": 2,
+    "budget": 1000000,
+    "seed": 590
+   },
+   "floors": [
+    "Keller",
+    "Straße",
+    "Hochhaus"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Ich habe Vell noch einmal angerufen, jede Zahl von meiner Strichliste. Er hat zugehört und dann gesagt, um zwölf sei das alles Geschichte. Vier Quellen laufen hier noch. Bring sie zusammen, solange sie da sind."
+   },
+   "after": {
+    "from": "Direktor Vell",
+    "text": "Eine Minute. Ich danke der Leitwarte für das saubere Netz. So finden meine Leute jede Quelle auf Anhieb."
+   },
+   "description": "Sammle beide Farben, bevor die Glocke schlägt.",
+   "hints": [
+    "Cyan sammelt auf der Straße am linken Rand, der Ausgang zeigt nach Norden. Violett sammelt im Hochhaus, der Ausgang zeigt nach Süden.",
+    "Beide Cyan-Quellen gehen im Keller ein Feld nach Westen und steigen dort auf die Straße. Violett biegt hinter dem Sammler nach Osten ab und taucht in der Ecke hinunter, direkt neben die Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Ich habe alle Uhren der Stadt fünf Minuten nachgestellt. Direktor Vell trägt eine eigene. Es ist fünf vor zwölf, auf seiner. Vier Quellen laufen noch. Bitte bringen Sie sie zusammen, ich halte so lange die Glocke an."
+     }
+    }
+   }
+  },
+  {
+   "id": "VF3",
+   "title": "Punkt zwölf",
+   "spec": {
+    "reverse": {
+     "cols": 4,
+     "rows": 4,
+     "layers": 3,
+     "colors": [
+      "A",
+      "B"
+     ],
+     "splitters": [
+      1,
+      1
+     ],
+     "shafts": [
+      1,
+      2
+     ],
+     "len": [
+      4,
+      9
+     ],
+     "tries": 3,
+     "genLimit": 60000
+    },
+    "loose": true,
+    "stumps": [
+     "A",
+     "B"
+    ],
+    "steps": [
+     "cut:A&B"
+    ],
+    "rebuild": 4,
+    "minPieces": 6,
+    "budget": 100000,
+    "seed": 794
+   },
+   "floors": [
+    "Keller",
+    "Straße",
+    "Hochhaus"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Leg noch schnell zwei Leitungen, die hier brauchen Licht. Und dann hör auf die Glocke. Ich zähl mit. Ich will nicht, aber ich zähl mit."
+   },
+   "growText": [
+    "Zwölf Schläge, und beim letzten fallen alle Sägen zugleich. In der ganzen Stadt ist es einen Atemzug lang still. Dann bricht es überall auf: zweimal Cyan, zweimal Violett."
+   ],
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Auf meiner Strichliste ist kein Platz mehr. Vierhundert Schnitte, und die Zahl daneben verdoppelt sich, während ich sie schreibe."
+   },
+   "description": "Versorge beide Farben. Um zwölf werden beide gekappt.",
+   "hints": [
+    "Violett geht am linken Rand hinauf und an der oberen Kante bis in die Ecke. Cyan steigt gleich neben seiner Quelle ins Hochhaus, läuft dort gerade nach Süden und biegt erst in der untersten Reihe zum linken Rand ab.",
+    "Nach dem Schnitt sammelt Violett im Keller an der oberen Kante, der Ausgang zeigt nach Osten. Cyan sammelt im Hochhaus in der untersten Reihe, der Ausgang zeigt nach Westen. Der letzte Bogen von Violett und der Schacht zur Cyan-Senke bleiben."
+   ]
+  },
+  {
+   "id": "VF4",
+   "title": "Zwölf Uhr eins",
+   "spec": {
+    "cols": 4,
+    "rows": 4,
+    "layers": 3,
+    "colors": [
+     "A",
+     "B"
+    ],
+    "shafts": [
+     1,
+     2
+    ],
+    "splitters": [
+     0,
+     1
+    ],
+    "len": [
+     4,
+     9
+    ],
+    "stumps": 2,
+    "fault": "schnitt",
+    "rebuild": 6,
+    "budget": 100000,
+    "seed": 381
+   },
+   "floors": [
+    "Keller",
+    "Straße",
+    "Hochhaus"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Eine Minute später. Violett ist von der Straße ins Hochhaus gesprungen und braucht genau den Platz, an dem Cyan liegt. Hier musst du fast alles umbauen. Und im Keller klingt eine Wand hohl, falls du dafür noch Zeit hast."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Das Haus hat wieder Licht, das nebenan nicht. Aus dem Keller drückt es, aus dem Dach auch. Oben und unten zugleich. So hab ich das noch nie gesehen, und ich hab viel gesehen."
+   },
+   "description": "Violett ist ins Hochhaus gesprungen. Bau das Netz um.",
+   "hints": [
+    "Cyan muss früher hinauf: auf der Straße zwei Felder nach Osten, dort ins Hochhaus und über die rechte obere Ecke hinunter. Das letzte Rohr vor der Senke bleibt liegen.",
+    "Violett geht im Hochhaus unten nach Osten, biegt vor der Cyan-Senke nach Norden ab und taucht auf die Straße. Dort läuft es über den rechten Rand in die Ecke, taucht in den Keller und geht an der oberen Kante nach Westen."
+   ],
+   "logbook": {
+    "id": "L42",
+    "title": "Der Lehrling",
+    "from": "Dr. Lorentz",
+    "text": "Drei Quellen zugleich gekappt, am nächsten Morgen waren es sechs. Nur eine Stelle blieb still: dort, wo der Lehrling seinen Lötbrenner vergessen hatte. Er schämt sich. Er heißt Brandt. Den Namen sollte man sich merken.",
+    "x": 3,
+    "y": 1,
+    "z": 0
+   },
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Zwölf Uhr und eine Minute. Ich empfange vierhundert Meldungen zugleich und beantworte sie der Reihe nach. Violett ist ins Hochhaus gesprungen. Im Keller meldet eine Wand, dass sie hohl ist. Wände melden sich sonst nie."
+     }
+    }
+   }
+  },
+  {
+   "id": "VF5",
+   "title": "Noch einmal",
+   "spec": {
+    "reverse": {
+     "cols": 4,
+     "rows": 4,
+     "layers": 3,
+     "colors": [
+      "A",
+      "B"
+     ],
+     "splitters": [
+      1,
+      1
+     ],
+     "shafts": [
+      1,
+      2
+     ],
+     "len": [
+      4,
+      9
+     ],
+     "tries": 3,
+     "genLimit": 60000
+    },
+    "loose": true,
+    "stumps": [
+     "A",
+     "B"
+    ],
+    "steps": [
+     "cut:A&B"
+    ],
+    "rebuild": 5,
+    "minPieces": 7,
+    "budget": 300000,
+    "seed": 3939
+   },
+   "floors": [
+    "Keller",
+    "Straße",
+    "Hochhaus"
+   ],
+   "before": {
+    "from": "Direktor Vell",
+    "text": "Es waren zu wenige Sägen. Wir wiederholen den Vorgang. Um halb eins, alle zugleich, dasselbe Zeichen. Sorgen Sie dafür, dass meine Leute bis dahin Licht haben."
+   },
+   "growText": [
+    "Halb eins. Die Hälfte der Trupps hat die Säge hingelegt und ist gegangen. Die andere Hälfte schneidet. Es reicht."
+   ],
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Ich bin zu ihm hin und habe ihm den grünen Stift aus der Hand genommen. Er hat mich nicht einmal angesehen. Er hat auf den Boden gesehen. Der Boden hat sich bewegt."
+   },
+   "description": "Versorge beide Farben. Dann wird noch einmal gekappt.",
+   "hints": [
+    "Violett geht im Keller bis an den linken Rand und im Bogen zurück in die Senke. Cyan biegt auf der Straße gleich nach Norden ab, läuft bis an die obere Kante und steigt in der rechten Ecke ins Hochhaus.",
+    "Nach dem Schnitt sitzen beide Sammler auf der Straße. Violett sammelt am linken Rand, der Ausgang zeigt nach Norden, und braucht in der Ecke einen Schacht hinunter. Cyan sammelt an der oberen Kante, der Ausgang zeigt nach Osten. Der alte Schacht in der rechten Ecke bleibt."
+   ]
+  },
+  {
+   "id": "VF6",
+   "title": "Ausnahmezustand",
+   "spec": {
+    "reverse": {
+     "cols": 4,
+     "rows": 4,
+     "layers": 3,
+     "colors": [
+      "A",
+      "B"
+     ],
+     "splitters": [
+      1,
+      1
+     ],
+     "shafts": [
+      1,
+      2
+     ],
+     "len": [
+      4,
+      9
+     ],
+     "tries": 3,
+     "genLimit": 60000
+    },
+    "loose": true,
+    "stumps": [
+     "A",
+     "B"
+    ],
+    "steps": [
+     "B",
+     "cut:A&B"
+    ],
+    "rebuild": 3,
+    "minPieces": 4,
+    "budget": 300000,
+    "seed": 27
+   },
+   "floors": [
+    "Keller",
+    "Straße",
+    "Hochhaus"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Der Boden hebt sich, von hier bis zum Fluss. Das ist kein Kopf wie die anderen. Fang mit Cyan an, das Krankenhaus zuerst. Brandt ist losgelaufen, ohne ein Wort. Ich hoffe, er weiß, was er tut."
+   },
+   "growText": [
+    "Der sechste Kopf ist wach. Violett bricht auf der Straße auf und muss über das Hochhaus in seine Senke.",
+    "Einer von Vells Trupps schneidet noch immer. Niemand hat ihm gesagt, dass es vorbei ist. Beide Quellen fallen im selben Augenblick, und aus zwei werden vier."
+   ],
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Mein Vater hat bei der alten Lorentz gelernt. Einmal hat er seinen Brenner auf einem Stumpf vergessen, und der hat sich nie wieder gerührt. Wir heißen nicht umsonst Brandt. Hol die Löschpumpe."
+   },
+   "description": "Cyan zuerst. Dann Violett. Dann werden beide gekappt.",
+   "hints": [
+    "Cyan geht an die obere Kante, zwei Felder nach Westen, gerade hinunter bis in die unterste Reihe und kommt von Süden in die Senke. Violett steigt gleich neben seiner Quelle ins Hochhaus, läuft an der oberen Kante nach Osten und kommt hinter der Senke wieder herunter.",
+    "Nach dem Schnitt sammelt Cyan auf der Straße, der Ausgang zeigt nach Süden, und fällt darunter in den Keller. Violett sammelt im Hochhaus, der Ausgang zeigt nach Norden. Von der alten Cyan-Leitung bleibt nichts, von Violett nur der Schacht neben der Senke."
+   ],
+   "variants": {
+    "restart": {
+     "before": {
+      "from": "Leitrechner HL-7",
+      "text": "Ich messe unter der Stadt eine Bewegung. Sie passt zu keinem der fünf Muster, die ich kenne. Meine sechs Vorgänger hätten jetzt jeder einen Satz gesagt. Ich habe nur diesen: Bitte fangen Sie mit Cyan an, das Krankenhaus zuerst."
+     }
+    }
+   }
+  }
+ ]
+}

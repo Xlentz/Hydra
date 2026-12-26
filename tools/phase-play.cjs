@@ -27,8 +27,8 @@ const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : `[data-phase="$
   const errs = []; pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await pg.addInitScript(() => { window.HYDRA_NO_INTRO = true; });
   if (STORY) { await pg.goto('file://' + path.join(ROOT, 'index.html')); await pg.waitForTimeout(300);
-    await pg.evaluate(([n, c, pre]) => { const done = {}; pre.forEach(i => done[i] = 2); for (const ch of window.HydraStory.filter(x => x.chapter < n)) for (const m of ch.missions) done[m.id] = 1;
-      localStorage.setItem('hydra-logic-v2-save', JSON.stringify({ version: 2, xp: 0, levels: {}, settings: {}, story: { done, choices: { hl7: c } } })); }, [STORY, CHOICE, proto.missions.slice(0, PART[0] - 1).map(m => m.id)]);
+    await pg.evaluate(([n, c, pre]) => { const done = {}; pre.forEach(([i, v]) => done[i] = v); for (const ch of window.HydraStory.filter(x => x.chapter < n)) for (const m of ch.missions) done[m.id] = 1;
+      localStorage.setItem('hydra-logic-v2-save', JSON.stringify({ version: 2, xp: 0, levels: {}, settings: {}, story: { done, choices: { hl7: c } } })); }, [STORY, CHOICE, proto.missions.slice(0, PART[0] - 1).map(m => [m.id, m.fault || m.phases ? 2 : 1])]); // V2.87.0: Neubau davor gilt mit 1 als gelöst
     await pg.goto('file://' + path.join(ROOT, 'index.html') + '?story'); await pg.waitForSelector('.story-chapter'); }
   else { await pg.goto('file://' + path.join(ROOT, 'index.html') + '?phasen'); await pg.waitForSelector('[data-phase]'); }
   const saveBefore = await pg.evaluate(() => localStorage.getItem('hydra-logic-v2-save'));
@@ -75,7 +75,7 @@ const OPEN = mi => STORY ? `[data-story="${STORY - 1}:${mi}"]` : `[data-phase="$
       for (const [k, q] of start) if (S.has(k) && sig(S.get(k)) !== sig(q)) { erase.add(k); if (q.type === 'shaft') erase.add(q.link); }
       const keep = Object.fromEntries(TYPES.map(t => [t, 0])), need = Object.fromEntries(TYPES.map(t => [t, 0]));
       for (const q of S.values()) need[q.type] += q.type === 'shaft' ? 0.5 : 1;
-      const left = [...start].filter(([k]) => !S.has(k));
+      const left = [...start].filter(([k]) => !S.has(k) && !erase.has(k)); // V2.87.0: schon entfernte Schachtenden zählen nicht mehr mit
       for (const [, q] of left) keep[q.type] += q.type === 'shaft' ? 0.5 : 1;
       for (const t of TYPES) { let over = need[t] + keep[t] - L.inventory[t]; for (const [k, q] of left) if (over > 0 && q.type === t && !erase.has(k)) { erase.add(k); if (t === 'shaft') erase.add(q.link); over -= 1; } }
       if (erase.size) { await pg.click('[data-piece="erase"]'); for (const k of erase) { await layer(Math.floor(k / N)); if (!(await label(k)).startsWith('Freies')) { await pg.click(`[data-cell="${k}"]`); await pg.waitForTimeout(30); } } }

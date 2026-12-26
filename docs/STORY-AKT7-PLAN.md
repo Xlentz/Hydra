@@ -102,6 +102,17 @@ Bretter. **Wirksam** heißt: Mit einer gewöhnlichen Wand an derselben Stelle h�
 - **Bretter mit Splitter sind selten:** eins bis sechs in 32 Sekunden je Brettart, weil sie oft schon ohne Stumpf eindeutig sind. Für Kapitel 38 mehr Suchzeit einplanen.
 - **Rohrpost:** einzelne Bretter gefunden. Umspanner, Sammler, Kreuzung, Störfälle und Phasen mit Stümpfen sind weiter nicht erprobt.
 
+## Stand V2.87.0 (Kapitel 42 „Ausnahmezustand“, Akt VII abgeschlossen)
+- 6 Missionen (VF1–VF6, je 2.600 XP), alle über drei Etagen: zwei Neubauten, ein Störfall „Schnitt“ (Ziel 14), zwei Missionen mit zwei Phasen (Ziel je 9) und das
+  Finale mit drei Phasen (Ziele 5 und 14).
+- **Neu: zwei Quellen im selben Augenblick gekappt** (`steps` mit `cut:A&B`): zwei Stümpfe, vier neue Quellen, zwei Sammler.
+- **Ausbeute** (je 52–54 Sekunden): doppelter Schnitt über zwei Etagen 32, über drei 9; drei Phasen über drei Etagen mit doppeltem Schnitt 5, mit einfachem 13; dazu eine
+  dritte Farbe: keine.
+- Einordnung: eine Mittel, vier Schwer, eine Experte („Noch einmal“, 1,5 Millionen). Das Finale liegt mit 399.000 darunter.
+- Logbuch L42 „Der Lehrling“ (Lorentz), bei beiden HL-7-Entscheidungen: Wo der Lehrling Brandt seinen Lötbrenner vergaß, blieb der Stumpf still. Der Lehrling ist
+  der **Vater** von Werkmeister Brandt (Lorentz' letzte Anmeldung liegt 31 Jahre zurück, Brandt arbeitet seit dreißig Jahren).
+- Aufhänger für Akt VIII: Brandt steht mit dem Brenner vor der Löschpumpe: „Kappen allein reicht nicht. Man braucht Feuer.“ Wie das Ausbrennen funktioniert, ist noch offen.
+
 ## Stand V2.86.0 (Kapitel 41 „Keine Leitung ist sicher“)
 - 8 Missionen (VE1–VE8, je 1.700 XP) und Werkstatt „Löschpumpe“ (R35, 100 XP): sieben Neubauten und zwei Störfälle „Schnitt“ (Ziele 4 und 12 Eingriffe).
 - Grundbretter: `stumpgen` nimmt jetzt auch `graft`-Specs (Umspanner und Rohrpost auf einem Leitungsbrett).

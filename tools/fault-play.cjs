@@ -62,7 +62,7 @@ const TYPES = ['straight', 'elbow', 'splitter', 'merger', 'cross', 'shaft'];
     for (const [k, p] of start) if (S2.has(k) && sig(S2.get(k)) !== sig(p)) { erase.add(k); if (p.type === 'shaft') erase.add(p.link); }
     const keep = Object.fromEntries(TYPES.map(t => [t, 0])), need = Object.fromEntries(TYPES.map(t => [t, 0]));
     for (const p of S2.values()) need[p.type] += p.type === 'shaft' ? 0.5 : 1;
-    const left = [...start].filter(([k]) => !S2.has(k));
+    const left = [...start].filter(([k]) => !S2.has(k) && !erase.has(k)); // V2.87.0: schon entfernte Schachtenden zählen nicht mehr mit
     for (const [, p] of left) keep[p.type] += p.type === 'shaft' ? 0.5 : 1;
     for (const t of TYPES) { let over = need[t] + keep[t] - L.inventory[t]; for (const [k, p] of left) if (over > 0 && p.type === t && !erase.has(k)) { erase.add(k); if (t === 'shaft') erase.add(p.link); over -= t === 'shaft' ? 1 : 1; } }
     await pg.click('[data-piece="erase"]');

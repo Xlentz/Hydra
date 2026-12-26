@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.86.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.87.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -583,6 +583,20 @@ with sync_playwright() as p:
     check('Kapitel 41: Stumpf in Werksstrom neben Cyan-Stumpf, Funkspruch von HL-7','HL-7' in t41 and r41==[2,'AW'],[t41,r41]);pg.click('#exitGame')
     t41=k41(3);check('Kapitel 41: Werkstatt Löschpumpe','Löschpumpe' in t41,t41);pg.click('#exitGame')
     t41=k41(4,'isolate');check('Kapitel 41: Brandt nennt die brummende Wand, wenn HL-7 isoliert ist','brummt' in t41,t41);pg.click('#exitGame')
+    # V2.87.0: Kapitel 42 – Finale von Akt VII: zwei Quellen im selben Augenblick gekappt, Abschlusstext, Hinweis auf Akt VIII
+    def k42(n,phase=None,c='restart'):
+        pg.evaluate("([n,ph,c])=>{const done={};HydraStory.filter(x=>x.chapter<=42).forEach(x=>x.missions.forEach((m,i)=>{if(x.chapter<42||i<n)done[m.id]=1}));localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{},story:{done,choices:{hl7:c},hint:{layers:1},...(ph?{phases:ph}:{})}}))}",[n,phase,c])
+        pg.goto(URL+'?story');pg.wait_for_selector('.story-next');pg.click('.story-next');pg.wait_for_selector('#modalBackdrop.show');t=pg.inner_text('#modalBackdrop')
+        pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(200);return t
+    t42=k42(2);r42=pg.evaluate("[document.querySelectorAll('.stump-svg').length,document.documentElement.scrollHeight<=innerHeight]")
+    check('Kapitel 42: erste Phase kündigt zwei Schnitte zugleich an, noch ohne Stumpf','zwei Quellen zugleich gekappt, und vier neue' in t42 and r42==[0,True],[t42,r42]);pg.click('#exitGame')
+    t42=k42(2,{'VF3':{'p':1,'start':[],'r':[]}});r42=pg.evaluate("[document.querySelector('#faultCount').textContent,Array.from(document.querySelectorAll('.gs-chips')).map(e=>e.textContent).join().includes('A×2'),document.documentElement.scrollHeight<=innerHeight]")
+    check('Kapitel 42: Wiedereinstieg nach dem doppelten Schnitt','AUS ZWEI MACH VIER' in t42.upper() and 'zwei Stümpfe' in t42 and r42==['0/9',True,True],[t42,r42]);pg.click('#exitGame')
+    t42=k42(5);check('Kapitel 42: Finale nennt Nachwachsen und doppelten Schnitt, Funkspruch von HL-7','HL-7' in t42 and '3 PHASEN' in t42.upper() and 'wächst Violett nach' in t42,t42);pg.click('#exitGame')
+    pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('hydra-logic-v2-save'));s.story.done.VF6=1;localStorage.setItem('hydra-logic-v2-save',JSON.stringify(s))}")
+    pg.goto(URL+'?story');pg.wait_for_selector('.story-chapter')
+    if not pg.query_selector('[data-story="41:5"]'):pg.click('[data-act="7"]');pg.wait_for_timeout(200)
+    e42=pg.inner_text('.story-end');check('Akt VII: nach dem Finale Abschlusstext','ENDE VON AKT VII' in e42.upper() and 'Man braucht Feuer' in e42 and 'Akt VIII' in e42,e42)
     # V2.36.0: Story im Spielstand – Startbildschirm-Karte, Übernahme des Prototyp-Fortschritts, XP
     pg.evaluate("localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:700,levels:{1:{completed:true,stars:3,bestPieces:3}},settings:{}}));localStorage.setItem('hydra-logic-story-proto',JSON.stringify({done:{S1:3,S2:2,XX:3},hint:{layers:1}}))")
     pg.goto(URL);pg.wait_for_selector('.hs-story')

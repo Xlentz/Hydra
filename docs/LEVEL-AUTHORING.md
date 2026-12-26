@@ -102,4 +102,6 @@ Eine Mission hat `id` (eindeutig, z. B. `S4`), `title`, `description`, `hints` (
   sagt der Generator nicht: mit dem Löser ohne `tubes` und mit reichlich Material nachrechnen (Beispiel in `tests/stump.test.cjs`).
 - **Gekappte Quelle zwischen zwei Phasen (seit V2.85.0):** statt `grow` eine Spec mit `stumps` und `steps` (`["cut:A"]`, `["cut:A+C"]`, `["B","cut:A"]` …), Seeds mit
   `node tools/cutgen.cjs '<spec>' von bis` suchen. `growText` je Phase ab der zweiten; Hinweis 2 beschreibt den Umbau nach dem letzten Schnitt. Level-Felder: `until`, `phase`, `from`, `phases[k].cut`.
+- **Zwei Quellen zugleich gekappt (seit V2.87.0):** `steps:["cut:A&B"]` mit `loose:true` und `stumps:["A","B"]`. Beide Farben bekommen je einen Stumpf und zwei neue Quellen;
+  das Brett braucht damit zwei Sammler (`reverse` mit `splitters:[1,1]` für beide Farben). `["B","cut:A&B"]` lässt Violett vorher nachwachsen.
 
