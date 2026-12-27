@@ -83,6 +83,11 @@ for (const m of stumpProto.missions) {
     throw new Error(`Stumpf ${m.id}: title, before, after, drei Hinweise und stumps sind Pflicht.`);
   for (const t of m.stumps) if (!['A', 'B', 'C', 'W'].includes(t.id) || !t.color || t.z >= m.layers || m.sources.some(o => o.id === t.id && Math.abs(o.x - t.x) + Math.abs(o.y - t.y) + Math.abs(o.z - t.z) === 1)) throw new Error(`Stumpf ${m.id}: Stumpf ${t.id} ungültig oder neben einer Quelle seiner Farbe.`);
 }
+// --- Prototyp Ausbrennen (seit V2.88.0, Akt VIII): levels/proto-feuer.json -> root.HydraFireProto (nur über ?feuer)
+const fireProto = fs.existsSync(path.join(root, 'levels', 'proto-feuer.json')) ? JSON.parse(read('levels/proto-feuer.json')) : { missions: [] };
+for (const m of fireProto.missions)
+  if (!m.id || !m.title || !m.before || !m.after || !Array.isArray(m.hints) || m.hints.length !== 3 || !(m.stumps || []).length || !m.sources.some(s => s.fire && s.id === 'F'))
+    throw new Error(`Feuer ${m.id}: title, before, after, drei Hinweise, ein Brenner und stumps sind Pflicht.`);
 // --- Prototyp Nachwachsen (seit V2.55.0, Akt IV): levels/proto-phasen.json -> root.HydraPhaseProto (nur über ?phasen)
 const phaseProto = fs.existsSync(path.join(root, 'levels', 'proto-phasen.json')) ? JSON.parse(read('levels/proto-phasen.json')) : { missions: [] };
 for (const m of phaseProto.missions) {
@@ -91,7 +96,7 @@ for (const m of phaseProto.missions) {
   m.phases.forEach((p, k) => { if (!p.ids || !p.ids.length || !p.inventory || (k && (!(p.minChanges >= 1) || !p.text))) throw new Error(`Phasen ${m.id}: Phase ${k + 1} unvollständig.`); });
 }
 const tiersOut = { openAfter: tierData.openAfter, tiers: tierData.tiers.map(({ key, title, xp, ids }) => ({ key, title, xp, ids })) };
-const levelsJs = '(function(root){\n"use strict";\n// GENERIERT aus levels/*.json durch tools/build.cjs – nicht von Hand bearbeiten.\nconst levels = [\n' + allLevels.map(l => JSON.stringify(l)).join(',\n') + '\n];\nroot.HydraLevels = Object.freeze(levels);\nroot.HydraChapters = Object.freeze(' + JSON.stringify(chapters) + ');\nroot.HydraTiers = Object.freeze(' + JSON.stringify(tiersOut) + ');\nroot.HydraStory = Object.freeze(' + JSON.stringify(story) + ');\nroot.HydraFaultProto = Object.freeze(' + JSON.stringify(faultProto) + ');\nroot.HydraTubeProto = Object.freeze(' + JSON.stringify(tubeProto) + ');root.HydraTrafoProto = Object.freeze(' + JSON.stringify(trafoProto) + ');\nroot.HydraMergeProto = Object.freeze(' + JSON.stringify(mergeProto) + ');\nroot.HydraStumpProto = Object.freeze(' + JSON.stringify(stumpProto) + ');\nroot.HydraPhaseProto = Object.freeze(' + JSON.stringify(phaseProto) + ');\n})(typeof window !== "undefined" ? window : globalThis);\n';
+const levelsJs = '(function(root){\n"use strict";\n// GENERIERT aus levels/*.json durch tools/build.cjs – nicht von Hand bearbeiten.\nconst levels = [\n' + allLevels.map(l => JSON.stringify(l)).join(',\n') + '\n];\nroot.HydraLevels = Object.freeze(levels);\nroot.HydraChapters = Object.freeze(' + JSON.stringify(chapters) + ');\nroot.HydraTiers = Object.freeze(' + JSON.stringify(tiersOut) + ');\nroot.HydraStory = Object.freeze(' + JSON.stringify(story) + ');\nroot.HydraFaultProto = Object.freeze(' + JSON.stringify(faultProto) + ');\nroot.HydraTubeProto = Object.freeze(' + JSON.stringify(tubeProto) + ');root.HydraTrafoProto = Object.freeze(' + JSON.stringify(trafoProto) + ');\nroot.HydraMergeProto = Object.freeze(' + JSON.stringify(mergeProto) + ');\nroot.HydraStumpProto = Object.freeze(' + JSON.stringify(stumpProto) + ');\nroot.HydraFireProto = Object.freeze(' + JSON.stringify(fireProto) + ');\nroot.HydraPhaseProto = Object.freeze(' + JSON.stringify(phaseProto) + ');\n})(typeof window !== "undefined" ? window : globalThis);\n';
 const levelsSource = levelsJs;
 // --- Build-Kennung: Hash über alle ausgelieferten Quellen. Jede Änderung ergibt eine neue Kennung,
 // an der die installierte App erkennt, dass sie neu laden muss (version.json vs. src/build-info.js).

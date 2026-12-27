@@ -1,0 +1,473 @@
+{
+ "missions": [
+  {
+   "id": "F1",
+   "title": "Zündprobe",
+   "floors": [
+    "Werkstatt"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Mein Vater hat gesagt: Ein Stumpf gibt erst Ruhe, wenn man ihn ausbrennt. Also habe ich einen Lötbrenner auf eine Löschpumpe geschraubt. Leg ihm eine Leitung, den Rest macht das Feuer."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Aus. Kein Zucken mehr, und Cyan läuft direkt daneben. Genau so stand es in seinem Werkstattheft."
+   },
+   "description": "Brenne den Stumpf aus und führe Cyan an ihm vorbei zur Senke.",
+   "hints": [
+    "Cyan muss dicht am Stumpf vorbei. Das geht erst, wenn er ausgebrannt ist.",
+    "Führe das Feuer von Norden in den Stumpf. Cyan läuft östlich und südlich um ihn herum.",
+    "Vollständig: Feuer: Bogen nach Osten, Gerade, Bogen nach Süden in den Stumpf. Cyan: Gerade, Bogen nach Westen, zwei Geraden, Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "F",
+     "x": 0,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#ff4a2e",
+     "fire": true
+    },
+    {
+     "id": "A",
+     "x": 3,
+     "y": 1,
+     "z": 0,
+     "out": 2,
+     "color": "#19e5ff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "entry": 1,
+     "color": "#19e5ff"
+    }
+   ],
+   "walls": [],
+   "stumps": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "valves": [],
+   "checkpoints": [],
+   "inventory": {
+    "straight": 4,
+    "elbow": 3,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "nodes": 116
+  },
+  {
+   "id": "F2",
+   "title": "Welcher von beiden?",
+   "floors": [
+    "Hof"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Zwei Stümpfe, aber der Tank reicht nur für einen. Bevor du zündest: Welcher von beiden steht uns wirklich im Weg?"
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Der andere darf bleiben, er stört niemanden. Brandt wollte trotzdem beide. Ich habe den Tank versteckt."
+   },
+   "description": "Brenne den richtigen Stumpf aus und versorge beide Senken.",
+   "hints": [
+    "Das Feuer kann beide Stümpfe erreichen. Sieh nach, welcher direkt neben einer Senke seiner eigenen Farbe steht.",
+    "Die Senke Violett liegt neben dem violetten Stumpf. Das Feuer läuft deshalb am cyanfarbenen vorbei und kommt von Osten.",
+    "Vollständig: Feuer: Gerade, Bogen nach Westen, Gerade in den violetten Stumpf. Violett: Gerade, Bogen nach Osten, Bogen nach Süden, Senke. Cyan: Bogen nach Norden, Gerade, Bogen nach Osten, Gerade, Senke."
+   ],
+   "cols": 5,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "F",
+     "x": 4,
+     "y": 2,
+     "z": 0,
+     "out": 2,
+     "color": "#ff4a2e",
+     "fire": true
+    },
+    {
+     "id": "A",
+     "x": 1,
+     "y": 2,
+     "z": 0,
+     "out": 1,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 1,
+     "z": 0,
+     "out": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "entry": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "stumps": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 3,
+     "y": 3,
+     "z": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 4,
+     "z": 0
+    }
+   ],
+   "valves": [],
+   "checkpoints": [],
+   "inventory": {
+    "straight": 5,
+    "elbow": 5,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "nodes": 321
+  },
+  {
+   "id": "F3",
+   "title": "Zwei Flammen",
+   "floors": [
+    "Hof"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Ein Splitter teilt Strom, warum also nicht auch Feuer? Jeder Ast braucht aber seinen eigenen Stumpf. Eine Flamme ins Leere, und wir stehen im Freien."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Zwei auf einmal! Mira hat genickt. Das ist bei ihr schon fast Applaus."
+   },
+   "description": "Teile das Feuer auf zwei Stümpfe und versorge beide Farben.",
+   "hints": [
+    "Drei Stümpfe, aber nur zwei Flammen. Einer darf bleiben, weil an ihm niemand vorbeimuss.",
+    "Der südliche violette Stumpf bleibt stehen. Das Feuer muss zum nördlichen violetten und zum cyanfarbenen.",
+    "Vollständig: Feuer: Gerade, Splitter; nach Norden zwei Geraden in den violetten Stumpf; nach Osten Bogen nach Norden, Gerade in den cyanfarbenen. Violett: Bogen nach Westen, Gerade, Bogen nach Süden, Gerade, Senke. Cyan: Bogen nach Osten, Bogen nach Süden, Gerade, Senke."
+   ],
+   "cols": 6,
+   "rows": 5,
+   "layers": 1,
+   "sources": [
+    {
+     "id": "F",
+     "x": 1,
+     "y": 4,
+     "z": 0,
+     "out": 1,
+     "color": "#ff4a2e",
+     "fire": true
+    },
+    {
+     "id": "A",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 2,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 5,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 0,
+     "y": 3,
+     "z": 0,
+     "entry": 0,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "stumps": [
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 1,
+     "z": 0
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 2,
+     "y": 3,
+     "z": 0
+    }
+   ],
+   "valves": [],
+   "checkpoints": [],
+   "inventory": {
+    "straight": 7,
+    "elbow": 5,
+    "splitter": 1,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 0
+   },
+   "nodes": 1018
+  },
+  {
+   "id": "F4",
+   "title": "Heiß von unten",
+   "floors": [
+    "Keller",
+    "Straße"
+   ],
+   "before": {
+    "from": "Mira Okafor",
+    "text": "Oben auf der Straße ist alles frei, und trotzdem darf Cyan nicht zur Senke. Der Stumpf sitzt genau darunter. Der Brenner steht aber oben."
+   },
+   "after": {
+    "from": "Mira Okafor",
+    "text": "Der Asphalt dampft noch ein wenig, aber die Straße hat wieder Licht. Ich stelle ein Schild auf."
+   },
+   "description": "Brenne den Stumpf im Keller aus, der die Straße darüber sperrt.",
+   "hints": [
+    "Ein Stumpf im Keller sperrt auch das Feld genau über ihm. Sieh nach, was auf der Straße vor der Senke liegt.",
+    "Das Feuer muss sofort in den Keller und dort von Norden in den westlichen Stumpf. Cyan steigt gleich zu Beginn zur Straße hinauf.",
+    "Vollständig: Feuer: Schacht hinab, Gerade nach Westen, Bogen nach Süden in den Stumpf. Cyan: Schacht hinauf, Bogen nach Westen, zwei Geraden, Bogen nach Norden, Senke."
+   ],
+   "cols": 5,
+   "rows": 4,
+   "layers": 2,
+   "sources": [
+    {
+     "id": "F",
+     "x": 3,
+     "y": 0,
+     "z": 1,
+     "out": 2,
+     "color": "#ff4a2e",
+     "fire": true
+    },
+    {
+     "id": "A",
+     "x": 4,
+     "y": 0,
+     "z": 0,
+     "out": 2,
+     "color": "#19e5ff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 1,
+     "y": 1,
+     "z": 1,
+     "entry": 2,
+     "color": "#19e5ff"
+    }
+   ],
+   "walls": [
+    {
+     "x": 2,
+     "y": 2,
+     "z": 0
+    }
+   ],
+   "stumps": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 1,
+     "y": 2,
+     "z": 0
+    },
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 4,
+     "y": 3,
+     "z": 0
+    }
+   ],
+   "valves": [],
+   "checkpoints": [],
+   "inventory": {
+    "straight": 3,
+    "elbow": 3,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 2
+   },
+   "nodes": 5438
+  },
+  {
+   "id": "F5",
+   "title": "Drei Etagen, eine Flamme",
+   "floors": [
+    "Keller",
+    "Straße",
+    "Dach"
+   ],
+   "before": {
+    "from": "Werkmeister Brandt",
+    "text": "Eine Flamme, drei Stümpfe, und der Brenner steht im Keller. Such dir den aus, der wirklich stört. Mein Vater hätte vorher einen Kaffee getrunken."
+   },
+   "after": {
+    "from": "Werkmeister Brandt",
+    "text": "Sitzt. Den Brenner nehme ich mit, der wird noch gebraucht. In dieser Stadt gibt es mehr Stümpfe als Kaffee."
+   },
+   "description": "Bringe das Feuer zum richtigen Stumpf und versorge beide Farben.",
+   "hints": [
+    "Das Feuer startet im Keller und muss eine Etage höher. Von den drei Stümpfen dort versperrt nur einer einen Weg, den du wirklich brauchst.",
+    "Cyan bleibt auf der Straße und läuft südlich am cyanfarbenen Stumpf vorbei, der muss also ausbrennen. Violett weicht über das Dach aus.",
+    "Vollständig: Feuer: zwei Geraden, Schacht hinauf, Ausgang nach Westen in den cyanfarbenen Stumpf. Cyan: Bogen nach Osten, zwei Geraden, Senke. Violett: Schacht hinauf, Ausgang nach Osten, Bogen nach Norden, Gerade, Bogen nach Osten, Bogen nach Norden, Senke."
+   ],
+   "cols": 4,
+   "rows": 4,
+   "layers": 3,
+   "sources": [
+    {
+     "id": "F",
+     "x": 3,
+     "y": 3,
+     "z": 0,
+     "out": 0,
+     "color": "#ff4a2e",
+     "fire": true
+    },
+    {
+     "id": "A",
+     "x": 0,
+     "y": 2,
+     "z": 1,
+     "out": 0,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 1,
+     "y": 2,
+     "z": 1,
+     "out": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "targets": [
+    {
+     "id": "A",
+     "x": 3,
+     "y": 1,
+     "z": 1,
+     "entry": 3,
+     "color": "#19e5ff"
+    },
+    {
+     "id": "B",
+     "x": 3,
+     "y": 0,
+     "z": 2,
+     "entry": 2,
+     "color": "#b28aff"
+    }
+   ],
+   "walls": [],
+   "stumps": [
+    {
+     "id": "A",
+     "color": "#19e5ff",
+     "x": 2,
+     "y": 0,
+     "z": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 2,
+     "z": 1
+    },
+    {
+     "id": "B",
+     "color": "#b28aff",
+     "x": 3,
+     "y": 3,
+     "z": 1
+    }
+   ],
+   "valves": [],
+   "checkpoints": [],
+   "inventory": {
+    "straight": 5,
+    "elbow": 4,
+    "splitter": 0,
+    "merger": 0,
+    "cross": 0,
+    "shaft": 2
+   },
+   "nodes": 47494
+  }
+ ]
+}

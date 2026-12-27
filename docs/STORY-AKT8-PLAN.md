@@ -1,6 +1,6 @@
-# Akt VIII „Brandts Feuer“ – Kapitelplan (Entwurf vom 27.12.2026)
+# Akt VIII „Brandts Feuer“ – Kapitelplan (27.12.2026)
 
-Status: **Entwurf, noch nicht freigegeben.** Grundlage: `docs/STORY-GESAMTBILD.md` (Akt VIII, Köpfe 7 und 8, Mechanik „Ausbrennen“, Wendung W5, Entscheidung 2),
+Status: **freigegeben am 27.12.2026** (alle vier Entscheidungen wie vorgeschlagen). Grundlage: `docs/STORY-GESAMTBILD.md` (Akt VIII, Köpfe 7 und 8, Mechanik „Ausbrennen“, Wendung W5, Entscheidung 2),
 Abschlusstext von Akt VII, offene Fäden aus `docs/STORY-AKT7-PLAN.md`.
 
 ## Rahmen
@@ -98,3 +98,11 @@ einer Lösung über alle Wahlmöglichkeiten. **Echte Wahl** heißt: Das Feuer k�
 1. Freigabe dieses Plans.
 2. V2.88.0: Prototyp mit 5 Übungen (`index.html?feuer`), ohne Spielstand.
 3. Kapitel 43–48 einzeln, je mit Freigabe vor der Veröffentlichung.
+
+## Stand V2.88.0 (Prototyp „Ausbrennen“)
+- Spiellogik, Löser, „Auto“, Darstellung und Handbuch umgesetzt wie oben beschrieben; Feuer darf außerdem durch Rohrpost, Kreuzung und Sammler, nicht in Ventil oder Senke.
+- Der ausgebrannte Stumpf und seine verschwundene Sperrzone sind schon beim Legen der Feuerleitung zu sehen, nicht erst nach dem Fluss-Test.
+- **Farbe:** kräftiges Rot mit hellem, gestricheltem Kern. Neben Orange auf Bildschirmfotos klar zu unterscheiden; echtes iPhone ausstehend.
+- **Übungen:** F1 ein Stumpf, F2 Wahl zwischen zweien, F3 geteiltes Feuer, F4 Sperrzone aus dem Keller, F5 drei Etagen. Suchaufwand 116 bis 47.494.
+- **Ausbeute des Generators** (je 40–50 Sekunden auf einem Kern): eine Etage mit Wahl 85, geteiltes Feuer 10, zwei Etagen 40, drei Etagen 4 × 4 43 (der Versuch fand nur 8).
+  Eine Etage mit zwei übrigen Stümpfen fand so gut wie nichts; dort bleibt es bei einem.

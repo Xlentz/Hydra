@@ -593,3 +593,12 @@ button.ws-part{width:100%;text-align:left;font:inherit;color:inherit;cursor:poin
 .ly-pipe2.raw .ly-core,.ly-shaft.raw .ly-core{stroke-dasharray:13 6}
 .gs-chip b.raw{color:#c8ff3d}
 .ly-flow.raw{animation-duration:.75s}.ly-flow.late{animation-duration:.6s;animation-delay:.7s}
+/* Brenner und Ausbrennen (seit V2.88.0) */
+.ly-spark{fill:none;stroke:#ffe27a;stroke-width:5;stroke-dasharray:8 7}
+.ly-ispark{stroke:#ffe27a;stroke-width:1.6;stroke-dasharray:3 3}
+.ly-flow.fire{animation-duration:.7s}
+.ly-fspark{fill:none;stroke:#ffe27a;stroke-width:2;stroke-dasharray:4 4;animation:lyspark .25s .6s both}@keyframes lyspark{from{opacity:0}to{opacity:1}}
+.reduce-motion .ly-fspark{animation:none}
+.gs .board .cell.stump.burnt{background:#12161d;border-color:#3f4a5a}
+.stump-lbl.burnt{font-size:22px}
+.gs-chip.fire-chip svg{width:17px;height:17px;vertical-align:-3px}

@@ -13,7 +13,12 @@ function solve(L, cap = 50, limit = Infinity) {
   const forb = new Set();
   for (const s of L.stumps || []) { block.add(K(s.x,s.y,s.z)); if (L.stumpZone === 'wall' || s.zone === 'wall') continue;
     for (const [a,b,c] of [[0,-1,0],[1,0,0],[0,1,0],[-1,0,0],[0,0,1],[0,0,-1]]) { const x=s.x+a,y=s.y+b,z=s.z+c; if (x<0||y<0||z<0||x>=cols||y>=rows||z>=L.layers||(c&&L.stumpZone==='flat')) continue; forb.add(K(x,y,z)+s.id); } }
-  const near = forb.size ? (k, id) => forb.has(k + id) : () => false;
+  // Ausbrennen (seit V2.88.0): Feuer (Quelle mit fire, Kennung F) endet in einem Stumpf, dessen Sperrzone dann entfällt. Feuerleitungen kommen zuerst.
+  // Ohne Brenner bleiben Suche und Zahl der Suchschritte unverändert.
+  const fire = L.sources.some(s => s.fire), burnt = new Set(), stumpAt = new Set((L.stumps || []).map(s => K(s.x,s.y,s.z)));
+  const zoneBy = new Map(); if (fire) for (const s of L.stumps || []) { if (L.stumpZone === 'wall' || s.zone === 'wall') continue; const me = K(s.x,s.y,s.z);
+    for (const e of forb) { const k = parseInt(e, 10), id = e.slice(-1); if (id !== s.id) continue; const x=k%cols,y=Math.floor(k/cols)%rows,z=Math.floor(k/(cols*rows)); if (Math.abs(x-s.x)+Math.abs(y-s.y)+Math.abs(z-s.z) !== 1) continue; if (!zoneBy.has(e)) zoneBy.set(e, []); zoneBy.get(e).push(me); } }
+  const near = fire ? (k, id) => { const l = zoneBy.get(k + id); return !!l && l.some(s => !burnt.has(s)); } : forb.size ? (k, id) => forb.has(k + id) : () => false;
   const tgt = new Map(L.targets.map(t => [K(t.x,t.y,t.z), t]));
   // Ventile und Messpunkte (seit V2.29.0): Ventil = festes Feld (nur Farbe und Richtung), Messpunkt = Pflichtfeld der Farbe
   const valveAt = new Map((L.valves || []).map(v => [K(v.x,v.y,v.z), v])), vUsed = new Set();
@@ -25,7 +30,7 @@ function solve(L, cap = 50, limit = Infinity) {
   const active = id => id === 'W' || L.targets.some(t => t.id === id); // V2.71.0: Farben späterer Phasen zählen noch nicht
   const onColor = (k, id) => { const u = used.get(k); return u === 'X' ? pass.get(k+':0') === id || pass.get(k+':1') === id : !!u && u.endsWith(id); };
   const used = new Map(); const inv = { splitter: 0, cross: 0, ...L.inventory }; const pass = new Map(); const reached = new Set(); const sols = []; let nodes = 0;
-  const srcs = L.sources;
+  const srcs = fire ? [...L.sources.filter(s => s.fire), ...L.sources.filter(s => !s.fire)] : L.sources;
   // Sammler (V2.74.0): Die erste Leitung wartet (pend), die zweite läuft weiter; mask = Quellen im Strom. Jede Senke braucht alle Netzquellen ihrer Farbe.
   // Nur mit Sammlern im Inventar (mg); ohne sie bleiben Suche und Zahl der Suchschritte unverändert.
   const mg = (inv.merger || 0) > 0, pend = new Map(), need = {};
@@ -44,6 +49,7 @@ function solve(L, cap = 50, limit = Infinity) {
       if (near(k, id)) return false;
       const t = tgt.get(k);
       if (t) { if (t.id === id && t.entry === (out+2)%4 && !reached.has(k) && !(mg && (mask & need[id]) !== (need[id] || 0))) { reached.add(k); const r = done(); reached.delete(k); return r; } return false; }
+      if (fire && id === 'F' && stumpAt.has(k)) { if (burnt.has(k)) return false; burnt.add(k); const r = done(); burnt.delete(k); return r; }
       const tb = tubeAt.get(k);
       if (tb) { const [t, e, o] = tb; if (e.dir !== (out+2)%4 || tUsed.has(t.id) || near(K(o.x,o.y,o.z), id)) return false; tUsed.add(t.id); const r = walk(o.x,o.y,o.z,o.dir,id,done,mask); tUsed.delete(t.id); return r; }
       const tr = trAt.get(k);

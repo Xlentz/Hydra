@@ -48,6 +48,7 @@
     }
     const keySet = new Set();
     if ((level.stumps || []).length) errors.push("Stümpfe gibt es nur auf Etagen-Brettern."); // V2.81.0
+    if (Array.isArray(level.sources) && level.sources.some(s => s && s.fire)) errors.push("Brenner gibt es nur auf Etagen-Brettern."); // V2.88.0
     if (!Array.isArray(level.sources) || level.sources.length === 0) errors.push("Jedes Level benötigt mindestens eine Quelle.");
     if (!Array.isArray(level.targets) || level.targets.length === 0) errors.push("Jedes Level benötigt mindestens eine Senke.");
     if (!level.inventory || typeof level.inventory !== "object" || Array.isArray(level.inventory)) {
@@ -275,10 +276,11 @@
   // Stumpf (seit V2.81.0, Prototyp Akt VII): festes Feld in einer Farbe. Strom derselben Farbe darf nicht durch seine Sperrzone fließen:
   // die vier Nachbarfelder und die Felder direkt darüber und darunter. Andere Farben dürfen vorbei.
   // Rückgabe: Feldnummer → [{id, color, dz}], dz = Lage des Stumpfs (1 = eine Etage höher, -1 = tiefer, 0 = dieselbe Etage)
-  const STUMP_COLOR = Object.freeze({ A: "Cyan", B: "Violett", C: "Orange", W: "Werksstrom" });
-  function stumpZones(level) {
+  const STUMP_COLOR = Object.freeze({ A: "Cyan", B: "Violett", C: "Orange", W: "Werksstrom", F: "Feuer" });
+  // burnt (seit V2.88.0) = Feldnummern ausgebrannter Stümpfe, sie haben keine Sperrzone mehr
+  function stumpZones(level, burnt) {
     const zone = new Map();
-    for (const s of level.stumps || []) for (const [dx, dy, dz] of [[0, -1, 0], [1, 0, 0], [0, 1, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]]) {
+    for (const s of level.stumps || []) if (!burnt || !burnt.has((s.z * level.rows + s.y) * level.cols + s.x)) for (const [dx, dy, dz] of [[0, -1, 0], [1, 0, 0], [0, 1, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]]) {
       const x = s.x + dx, y = s.y + dy, z = s.z + dz;
       if (x < 0 || y < 0 || z < 0 || x >= level.cols || y >= level.rows || z >= level.layers) continue;
       const i = (z * level.rows + y) * level.cols + x; if (!zone.has(i)) zone.set(i, []);
@@ -297,7 +299,11 @@
     for (const w of level.walls || []) fixed.set(at(w.x, w.y, w.z), { kind: "wall" });
     for (const v of level.valves || []) fixed.set(at(v.x, v.y, v.z), { kind: "valve", data: v }); // seit V2.29.0
     for (const s of level.stumps || []) fixed.set(at(s.x, s.y, s.z), { kind: "stump", data: s }); // seit V2.81.0
-    const zone = stumpZones(level), near = (i, id) => zone.size > 0 && zone.has(i) && zone.get(i).some(q => q.id === id);
+    // Ausbrennen (seit V2.88.0, Prototyp Akt VIII): Ein Brenner (Quelle mit fire, Kennung F) schickt Feuer durch eine eigene Leitung. Sie muss in einen
+    // Stumpf münden, von einer beliebigen Seite; dieser verliert seine Sperrzone. Feuerleitungen werden deshalb zuerst verfolgt (order).
+    const burnt = new Set(), hot = level.sources.some(s => s.fire);
+    const order = level.sources.map((s, i) => i); if (hot) order.sort((a, b) => !!level.sources[b].fire - !!level.sources[a].fire || a - b);
+    let zone = stumpZones(level); const near = (i, id) => zone.size > 0 && zone.has(i) && zone.get(i).some(q => q.id === id);
     const nearText = id => `${STUMP_COLOR[id] || id} fließt neben einem ${id === "W" ? "W" : STUMP_COLOR[id] || id}-Stumpf.`;
     // Rohrpost (seit V2.46.0, Prototyp Akt III): zwei feste Stationen mit je einer festen Öffnung, beliebig weit
     // auseinander (auch andere Etage); neutral – jede Farbe, aber nur eine Leitung; in beide Richtungen; keine Pflicht.
@@ -326,7 +332,8 @@
     // Sammler (V2.74.0): Die erste Leitung wartet im Sammler, die zweite läuft mit dem Strom beider Quellen weiter (from = Quellen im Strom).
     // Es kann mehrere Quellen einer Farbe geben; jede muss alle Senken ihrer Farbe erreichen.
     const joins = new Map(), arrivals = [], many = ((level.inventory || {}).merger || 0) > 0;
-    for (const [si, source] of level.sources.entries()) {
+    for (const si of order) {
+      const source = level.sources[si]; if (hot && !source.fire && burnt.size) zone = stumpZones(level, burnt);
       const line = `${source.id}#${si}`; // mehrere Quellen derselben Kennung haben getrennte Leitungen
       const route = { id: source.id, color: source.color, ok: false, reason: "", path: [], open: [], errAt: null };
       const share = many ? "Zwei Leitungen dürfen sich kein Rohr teilen." : "Zwei Farben dürfen sich kein Rohr teilen.";
@@ -343,7 +350,11 @@
           const fail = t => { if (route.errAt === null) route.errAt = i; return t; };
           if (f && f.kind === "wall") return fail("Der Fluss trifft auf ein Hindernis.");
           if (f && f.kind === "source") return fail("Der Fluss trifft auf eine andere Quelle.");
-          if (f && f.kind === "stump") return fail("Der Fluss trifft auf einen Stumpf.");
+          if (f && f.kind === "stump") {
+            if (!source.fire) return fail("Der Fluss trifft auf einen Stumpf.");
+            if (burnt.has(i)) return fail("Dieser Stumpf ist schon ausgebrannt.");
+            burnt.add(i); route.path.push({ index: i, x, y, z, kind: "burn", type: "burn", entry, exit: null }); return "";
+          }
           if (near(i, cur.id)) { // Sperrzone (V2.81.0); endet die Leitung davor, bleibt das offene Ende sichtbar
             if (f || map.get(i)) return fail(nearText(cur.id));
             route.open.push(tag({ x, y, z, dir: out, from: at(px, py, pz) })); return fail(`Neben dem Stumpf darf kein ${STUMP_COLOR[cur.id] || cur.id} fließen.`);
@@ -351,6 +362,7 @@
           // Ventil (seit V2.29.0 auf Etagen): festes Feld, nur Leitung seiner Kennung, nur in Pfeilrichtung, Pflicht
           if (f && f.kind === "valve") {
             const v = f.data;
+            if (source.fire) return fail("Ein Ventil lässt kein Feuer durch.");
             if (v.id !== cur.id) return fail(`Das Ventil ${v.id} sperrt Leitung ${cur.id}, es ist nur für ${v.id}.`);
             if (v.dir !== out) return fail(`Das Ventil ${v.id} lässt Strom nur in Pfeilrichtung durch.`);
             if (seen.has(i)) return fail("Kreislauf erkannt.");
@@ -389,14 +401,15 @@
             x = o.x; y = o.y; z = o.z; continue;
           }
           if (f && f.kind === "target") {
-            const t = f.data; route.path.push(tag({ index: i, x, y, z, kind: "target", entry, exit: null }));
+            const t = f.data; if (source.fire) return fail("Das Feuer darf nicht in eine Senke.");
+            route.path.push(tag({ index: i, x, y, z, kind: "target", entry, exit: null }));
             if (cur.raw) return fail("Senken nehmen keinen Werksstrom, erst umspannen.");
             if (t.id !== cur.id) return fail("Der Fluss erreicht die falsche Senke.");
             if (t.entry !== entry) return fail("Falsche Seite – die Senke nimmt Strom nur am Stutzen.");
             arrivals.push({ i, from: cur.from }); return "";
           }
           const p = map.get(i);
-          if (!p) { route.open.push(tag({ x, y, z, dir: out, from: at(px, py, pz) })); if (route.errAt === null) route.errAt = i; return "Leitung unterbrochen – am Pfeil geht es weiter."; }
+          if (!p) { route.open.push(tag({ x, y, z, dir: out, from: at(px, py, pz) })); if (route.errAt === null) route.errAt = i; return source.fire ? "Das Feuer erreicht keinen Stumpf." : "Leitung unterbrochen – am Pfeil geht es weiter."; }
           if (p.type === "merger") {
             const md = mergerDirections(p), j = joins.get(i), g = tag({ index: i, x, y, z, kind: "pipe", type: "merger", rotation: p.rotation, entry, exit: null });
             if (entry === md.output) return fail("Hier ist der Ausgang des Sammlers – drehe ihn.");
@@ -444,7 +457,7 @@
       route.path.push({ index: at(source.x, source.y, source.z), x: source.x, y: source.y, z: source.z, kind: "source", entry: null, exit: source.out, ...(source.raw ? { id: source.id, color: source.color } : {}) });
       const reason = walk(source.x, source.y, source.z, source.out, new Set([at(source.x, source.y, source.z)]), { id: source.id, color: source.color, raw: !!source.raw, from: [si] });
       route.reason = reason;
-      routes.push(route);
+      routes[si] = route;
     }
     // Sammler, denen die zweite Leitung fehlt: Ursache ist meist eine unterbrochene Leitung derselben Farbe, sonst der Sammler selbst.
     const waits = [...joins].filter(([, j]) => !j.by).map(([index, j]) => ({ index, id: j.id, missing: j.missing }));
@@ -482,7 +495,7 @@
       if (o) Object.assign(last, { ok: false, errAt: at(o.x, o.y, o.z), reason: t ? `Senke ${o.id} bekommt noch keinen Strom.` : c ? `Strom ${o.id} muss durch seinen Messpunkt laufen.` : `Strom ${o.id} muss durch sein Ventil laufen.` });
     }
     const ok = !errors.length && routes.every(r => r.ok);
-    return { ok, errors, routes, waits };
+    return { ok, errors, routes, waits, burnt: [...burnt] };
   }
 
   // V2.62.0: Auto-Ausrichtung auf Etagen-Brettern (Story). Berücksichtigt stromführende Enden, Quellen, Senken (Stutzen und Farbe),
@@ -494,7 +507,7 @@
     const at = (x, y, z) => (z * rows + y) * cols + x, pos = i => [i % cols, Math.floor(i % N / cols), Math.floor(i / N)];
     const key = o => at(o.x, o.y, o.z), fixed = new Map();
     for (const o of [...(level.walls || []), ...(level.stumps || [])]) fixed.set(key(o), { kind: "wall" });
-    const zone = stumpZones(level); // V2.81.0: Felder in der Sperrzone der eigenen Farbe gelten als Sackgasse
+    let zone = stumpZones(level); const stumpAt = new Set(level.sources.some(s => s.fire) ? (level.stumps || []).map(key) : []); // V2.81.0: Felder in der Sperrzone der eigenen Farbe gelten als Sackgasse
     for (const o of level.sources) fixed.set(key(o), { kind: "source", o });
     for (const o of level.targets) fixed.set(key(o), { kind: "target", o });
     for (const o of level.valves || []) fixed.set(key(o), { kind: "valve", o });
@@ -508,7 +521,8 @@
         for (const o of r.open) { const k = at(o.x, o.y, o.z); ends.add(o.from + ":" + o.dir); if (!fixed.has(k) && !tips.has(k)) tips.set(k, { dir: o.dir, id: o.id || r.id, from: o.from }); }
         for (const g of r.path) { if (g.kind === "target") reached.add(g.index); else if (!color.has(g.index)) color.set(g.index, g.id || r.id); }
       }
-      return { tips, color, reached, ends, waits: sim.waits };
+      if (stumpAt.size) zone = stumpZones(level, new Set(sim.burnt)); // V2.88.0
+      return { tips, color, reached, ends, waits: sim.waits, burnt: new Set(sim.burnt) };
     };
     let A = analyse(), turned = null;
     const ports = p => p.type === "shaft" ? [shaftPort(p)] : p.type === "splitter" ? [splitterDirections(p).input, ...splitterDirections(p).outputs] : p.type === "merger" ? [...mergerDirections(p).inputs, mergerDirections(p).output] : p.type === "cross" ? [0, 1, 2, 3] : portsFor(p);
@@ -528,6 +542,7 @@
       const n = step(i, d); if (n < 0 || (id && zone.has(n) && zone.get(n).some(q => q.id === id))) return -8;
       const f = fixed.get(n), foreign = o => id && o.id && o.id !== id;
       if (f) {
+        if (stumpAt.has(n) && !A.burnt.has(n)) { if (id === "F" && role !== "in") return 10; if (!id && role !== "in") return 0; } // V2.88.0: Feuer mündet in einen Stumpf
         if (f.kind === "wall") return -8;
         if (f.kind === "source") return f.o.out === OPP(d) && !foreign(f.o) && role !== "out" ? 10 : -8;
         if (f.kind === "target") return f.o.entry === OPP(d) && !foreign(f.o) && role !== "in" && !A.reached.has(n) ? 10 : -8;

@@ -137,6 +137,7 @@ jobs:
               node tools/fault-play.cjs --trafo
               node tools/fault-play.cjs --merge
               node tools/fault-play.cjs --stump
+              node tools/fault-play.cjs --fire
               npm run test:fault
           - gruppe: Phasen Kapitel 19–24, 28–30, 34–36, 40, 42 und Logbuch
             befehle: |

@@ -1,5 +1,5 @@
 # Optionaler Browser-Test (benötigt: pip install playwright && playwright install chromium)
-# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.87.0_Standalone.html]
+# Aufruf: python3 tests/e2e_ui.py [index.html|Hydra-Logic_V2.88.0_Standalone.html]
 import json,os,sys
 from playwright.sync_api import sync_playwright
 target=sys.argv[1] if len(sys.argv)>1 else 'index.html'
@@ -286,7 +286,7 @@ with sync_playwright() as p:
     # V2.23.0: Handbuch und Kurzerklärung bei neuen Bauteilen
     pg.click('.topbrand [data-nav="handbook"]');pg.wait_for_selector('.hb-list')
     hb=pg.eval_on_selector_all('.hb-list .hb-item b','e=>e.map(x=>x.textContent)')
-    check('Handbuch über die Kopfzeile: alle Bauteile und Regeln',all(k in hb for k in ['Gerade','Bogen','Splitter','Kreuzung','Portal','Messpunkt','Ventil','Etagen','Schacht','Umspanner','Sammler','Stumpf und Sperrzone']) and pg.eval_on_selector_all('.hb-item svg','e=>e.length')==len(hb),hb)
+    check('Handbuch über die Kopfzeile: alle Bauteile und Regeln',all(k in hb for k in ['Gerade','Bogen','Splitter','Kreuzung','Portal','Messpunkt','Ventil','Etagen','Schacht','Umspanner','Sammler','Stumpf und Sperrzone','Brenner und Ausbrennen']) and pg.eval_on_selector_all('.hb-item svg','e=>e.length')==len(hb),hb)
     pg.click('.ps-head .back-btn');pg.wait_for_selector('.home-screen')
     pg.click('[data-nav="settings"]');pg.wait_for_selector('.ps-head')
     check('Handbuch in den Einstellungen verlinkt',pg.is_visible('.settings-group [data-nav="handbook"]'))
@@ -372,6 +372,25 @@ with sync_playwright() as p:
     pg.click('#ly3d');pg.wait_for_selector('.ly-iso');check('Stumpf: 3D-Ansicht zeigt beide Stümpfe',pg.eval_on_selector_all('.iso-stump','e=>e.length')==2)
     pg.click('#exitGame');pg.wait_for_selector('[data-stump]')
     check('Stumpf: Zurück zur Übersicht, Spielstand unverändert',pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")==vor)
+    # V2.88.0: Prototyp Ausbrennen (?feuer) – Übersicht, Erklärung, Brenner, Sperrzone verschwindet in der Vorschau und kommt zurück, Meldungen, 3D, kein Spielstand
+    pg.goto(URL+'?feuer');pg.wait_for_selector('[data-fire]')
+    check('?feuer: Übersicht mit 5 Übungen',pg.eval_on_selector_all('[data-fire]','e=>e.length')==5 and 'Brandts Feuer' in pg.inner_text('.ps-head'))
+    pg.click('[data-fire="0"]');pg.wait_for_selector('#modalBackdrop.show')
+    check('Feuer: Kurzerklärung in der ersten Übung','neu: ausbrennen' in pg.inner_text('#modalExtra').lower())
+    pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(300)
+    fz=lambda:pg.evaluate("[document.querySelectorAll('.ep-fire').length,document.querySelectorAll('.cell.stump.burnt').length,document.querySelectorAll('.zone-svg').length]")
+    check('Feuer: Brenner, Anzeige über dem Brett, Sperrzone, kein Scrollen',fz()==[1,0,4] and pg.query_selector('.fire-chip svg') is not None and pg.evaluate("document.documentElement.scrollHeight<=innerHeight"),fz())
+    pg.click('[data-cell="0"]');check('Feuer: Brenner ist fest eingebaut','Führe sein Feuer in einen Stumpf' in pg.inner_text('#gameFeedback'))
+    pg.click('#testBtn');pg.wait_for_selector('.ly-err',timeout=6000)
+    check('Feuer: Fluss-Test ohne Leitung nennt die Ursache','Das Feuer erreicht keinen Stumpf' in pg.inner_text('#gameFeedback'),pg.inner_text('#gameFeedback'))
+    for t,c in [('elbow',5),('straight',6),('elbow',7)]:pg.click(f'[data-piece="{t}"]');pg.click(f'[data-cell="{c}"]')
+    check('Feuer: Auto legt die Leitung, Stumpf brennt aus, Sperrzone verschwindet',fz()==[1,1,0] and 'ausgebrannt' in pg.get_attribute('.cell.stump','aria-label') and pg.eval_on_selector_all('.ly-spark','e=>e.length')==3,fz())
+    pg.click('.cell.stump');check('Feuer: Meldung am ausgebrannten Stumpf','Seine Sperrzone ist weg' in pg.inner_text('#gameFeedback'))
+    pg.click('[data-piece="erase"]');pg.click('[data-cell="6"]');check('Feuer: Leitung unterbrochen, Sperrzone ist wieder da',fz()==[1,0,4],fz())
+    pg.click('#exitGame');pg.wait_for_selector('[data-fire]');pg.click('[data-fire="3"]');pg.click('#modalBackdrop [data-modal-close]');pg.wait_for_timeout(300)
+    pg.click('#ly3d');pg.wait_for_selector('.ly-iso');check('Feuer: 3D-Ansicht zeigt Brenner und beide Stümpfe',pg.eval_on_selector_all('.iso-fire','e=>e.length')==1 and pg.eval_on_selector_all('.iso-stump','e=>e.length')==2)
+    pg.click('#exitGame');pg.wait_for_selector('[data-fire]')
+    check('Feuer: Zurück zur Übersicht, Spielstand unverändert',pg.evaluate("localStorage.getItem('hydra-logic-v2-save')")==vor)
     # V2.68.0: Umspanner in der Story (Kapitel 25) – Akt V offen, Kurzerklärung, Brett bleibt erhalten, unpassendes gespeichertes Brett wird verworfen
     TA="HydraStory.findIndex(c=>c.chapter===25)"
     pg.evaluate("(ci)=>{const done={};HydraStory.forEach((c,i)=>{if(i<ci)c.missions.forEach(m=>done[m.id]=1)});localStorage.setItem('hydra-logic-v2-save',JSON.stringify({version:2,xp:0,levels:{},settings:{},story:{done,choices:{hl7:'isolate'},hint:{layers:1,radio:1}}}))}",pg.evaluate(TA))
